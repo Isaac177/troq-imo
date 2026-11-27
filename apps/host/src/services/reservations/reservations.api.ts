@@ -24,6 +24,11 @@ export type ReservationQuery = {
 
 const fail = <T>(error: unknown): RequestResult<T> => ({ data: null, error: apiErrorCode(error) });
 
+const mapReservation = (item: components['schemas']['OperatorReservationView']): HostReservation => ({
+  ...item,
+  unitType: item.unitType as HostReservation['unitType'],
+});
+
 const reservationQuery = (query: ReservationQuery) => ({
   hostId: query.hostId,
   page: query.page,
@@ -39,13 +44,13 @@ const reservationQuery = (query: ReservationQuery) => ({
 export const listReservations = async (client: SessionClient, query: ReservationQuery): Promise<RequestResult<HostReservationPage>> => {
   const response = await client.api.GET('/api/host/reservations', { params: { query: reservationQuery(query) } });
   if (response.error || !response.data) return fail(response.error);
-  return { data: response.data.data, error: null };
+  return { data: { ...response.data.data, items: response.data.data.items.map(mapReservation) }, error: null };
 };
 
 export const exportReservations = async (client: SessionClient, query: ReservationQuery): Promise<RequestResult<HostReservationPage>> => {
   const response = await client.api.GET('/api/host/reservations/export', { params: { query: reservationQuery(query) } });
   if (response.error || !response.data) return fail(response.error);
-  return { data: response.data.data, error: null };
+  return { data: { ...response.data.data, items: response.data.data.items.map(mapReservation) }, error: null };
 };
 
 export const getReservation = async (client: SessionClient, reservationId: string, locale: string): Promise<RequestResult<HostReservation>> => {
@@ -53,7 +58,7 @@ export const getReservation = async (client: SessionClient, reservationId: strin
     params: { path: { reservationId }, query: { locale } },
   });
   if (response.error || !response.data) return fail(response.error);
-  return { data: response.data.data, error: null };
+  return { data: mapReservation(response.data.data), error: null };
 };
 
 export const decideReservation = async (client: SessionClient, reservationId: string, action: 'ACCEPT' | 'DECLINE', expectedVersion: number): Promise<RequestResult<ReservationView>> => {

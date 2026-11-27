@@ -44,7 +44,7 @@ export default function CaseEvidenceList({ view }: Props) {
               <p className="truncate text-label text-muted-foreground">
                 {view.sizeText(item.sizeBytes)} · <span className="tabular-nums">{view.dateText(item.createdAt)}</span>
               </p>
-              <p className="truncate text-label text-muted-foreground" title={item.addedByUserId}>{view.addedBy(item.addedByUserId)}</p>
+              <p className="truncate text-label text-muted-foreground">{view.addedBy(item.addedByUserId)}</p>
             </div>
             <Button size="sm" variant="outline" icon={<Eye />} collapseLabel aria-label={view.labels.preview} title={view.labels.preview} onClick={() => void view.openPreview(item)}>{view.labels.preview}</Button>
           </li>

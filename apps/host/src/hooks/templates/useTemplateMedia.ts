@@ -86,7 +86,7 @@ export const useTemplateMedia = (templateId: string | null, onChanged: () => voi
       setFormError(message('MEDIA_CONTENT_INVALID'));
       return;
     }
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    if (!['image/jpeg', 'image/png'].includes(file.type)) {
       setFormError(message('MEDIA_MIME_TYPE_INVALID'));
       return;
     }

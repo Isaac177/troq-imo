@@ -48,6 +48,8 @@ export const admin = {
   navReservations: 'R\u00e9servations',
   navTasks: 'T\u00e2ches',
   navCredits: 'Cr\u00e9dits',
+  navAmenities: '\u00c9quipements',
+  navCatalog: 'Catalogue',
   navReviews: 'Avis',
   navCases: 'Dossiers',
   navListings: 'Revues d’annonces',

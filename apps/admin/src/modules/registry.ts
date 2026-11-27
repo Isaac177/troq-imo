@@ -1,4 +1,4 @@
-import { BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, ListChecks, ShieldAlert, Star, Users, Wallet, CalendarDays } from 'lucide-react';
+import { BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -14,6 +14,8 @@ import PropertiesView from '@/views/properties/PropertiesView';
 import NotificationsView from '@/views/notifications/NotificationsView';
 import TasksView from '@/views/tasks/TasksView';
 import CreditsView from '@/views/credits/CreditsView';
+import AmenitiesView from '@/views/amenities/AmenitiesView';
+import CatalogView from '@/views/catalog/CatalogView';
 import type { ModuleDefinition } from '@/types/modules/module';
 
 export const moduleRegistry: ModuleDefinition[] = [
@@ -76,6 +78,16 @@ export const moduleRegistry: ModuleDefinition[] = [
   {
     id: 'credits', component: CreditsView, labelKey: 'navCredits',
     section: 'sectionOperations', route: '/credits', icon: Wallet,
+    permission: 'properties.moderate',
+  },
+  {
+    id: 'amenities', component: AmenitiesView, labelKey: 'navAmenities',
+    section: 'sectionOperations', route: '/amenities', icon: Tags,
+    permission: 'properties.moderate',
+  },
+  {
+    id: 'catalog', component: CatalogView, labelKey: 'navCatalog',
+    section: 'sectionOperations', route: '/catalog', icon: LayoutTemplate,
     permission: 'properties.moderate',
   },
   {

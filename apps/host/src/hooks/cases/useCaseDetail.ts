@@ -151,7 +151,6 @@ export const useCaseDetail = (caseId: string | null, canWrite: boolean, onChange
       confirmClose: translate('confirmClose'),
       dismiss: translate('dismiss'),
       closed: translate('closed'),
-      error: translate('error'),
       loading: translate('detailLoading'),
       state: translate('state'),
       reservation: translate('reservation'),

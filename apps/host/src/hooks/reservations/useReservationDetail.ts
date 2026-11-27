@@ -150,9 +150,20 @@ export const useReservationDetail = (reservationId: string | null, onChanged: ()
 
   const can = (action: string) => detail?.allowedActions.includes(action) ?? false;
   const nights = (detail?.nights ?? []).map((night) => ({ date: formatIsoDay(night.date), amount: formatCdf(night.amount, i18n.language) }));
+  const sourceImages = detail?.unitType?.images?.length
+    ? detail.unitType.images
+    : detail?.unitTypeCoverUrl
+      ? [{ id: `${detail.id}-cover`, url: detail.unitTypeCoverUrl, altEn: detail.unitTypeName, altFr: detail.unitTypeName, isCover: true }]
+      : [];
+  const unitPhotos = sourceImages.map((image) => ({
+    id: image.id,
+    url: image.url,
+    alt: (i18n.language.startsWith('fr') ? image.altFr : image.altEn) || image.altEn || image.altFr || detail?.unitTypeName || '',
+  }));
 
   return {
     detail,
+    unitPhotos,
     loading,
     loadError,
     busy,

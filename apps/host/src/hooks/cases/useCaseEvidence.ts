@@ -14,6 +14,7 @@ const KNOWN_ERRORS = [
   'EVIDENCE_SIZE_INVALID',
   'EVIDENCE_TYPE_INVALID',
   'EVIDENCE_CONTENT_MISMATCH',
+  'FILE_NAME_INVALID',
   'FORBIDDEN',
 ];
 
@@ -45,7 +46,7 @@ export const useCaseEvidence = (caseId: string | null, canUpload: boolean, onCha
   const { t } = useTranslation();
   const translateRaw = t as unknown as (key: string, options?: Record<string, unknown>) => string;
   const translate = useCallback((key: string, options?: Record<string, unknown>) => translateRaw(key, { ...options, ns: NAMESPACE }), [translateRaw]);
-  const { client } = useSession();
+  const { client, session } = useSession();
   const timezone = useCityTimezone();
   const fileInput = useRef<HTMLInputElement>(null);
   const [evidence, setEvidence] = useState<CaseEvidence[]>([]);
@@ -176,7 +177,7 @@ export const useCaseEvidence = (caseId: string | null, canUpload: boolean, onCha
     closePreview,
     downloadPreview,
     dateText: (value: string) => formatDateTime(value, timezone),
-    addedBy: (userId: string) => translate('addedBy', { id: userId }),
+    addedBy: (userId: string) => (userId === session?.user.id ? translate('addedByYou') : translate('addedByOther')),
     sizeText,
     labels: {
       evidence: translate('evidence'),

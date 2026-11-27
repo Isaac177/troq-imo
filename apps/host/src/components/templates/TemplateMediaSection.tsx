@@ -46,7 +46,7 @@ export default function TemplateMediaSection({ templateId, onChanged }: Props) {
             <label>
               <ImagePlus aria-hidden="true" />
               {view.labels.choosePhoto}
-              <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={view.chooseFile} />
+              <input type="file" accept="image/jpeg,image/png" className="sr-only" onChange={view.chooseFile} />
             </label>
           </Button>
           {view.picked ? <p className="text-label text-muted-foreground">{view.picked.fileName}</p> : null}

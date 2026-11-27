@@ -135,6 +135,7 @@ pub const PRESETS: &[Preset] = &[
         audience: PresetAudience::Platform,
         permissions: &[
             names::PROPERTIES_READ,
+            names::PROPERTIES_CONFIGURE,
             names::PROPERTIES_MODERATE,
             names::REVIEWS_MODERATE,
             names::HOSTS_REVIEW_APPLICATIONS,

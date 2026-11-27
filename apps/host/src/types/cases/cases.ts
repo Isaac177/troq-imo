@@ -6,7 +6,7 @@ export type CaseEvidence = components['schemas']['EvidenceView'];
 export type CaseEvidenceContent = components['schemas']['EvidenceContent'];
 export type CaseState = 'OPEN' | 'AWAITING_RESPONSE' | 'RESOLVED' | 'CLOSED';
 export type CaseType = 'GUEST_COMPLAINT' | 'OPERATOR_COMPLAINT' | 'DAMAGE_CLAIM' | 'REFUND_DISPUTE' | 'NO_SHOW_DISPUTE' | 'GENERAL';
-export type HostCaseType = Exclude<CaseType, 'REFUND_DISPUTE'>;
+export type HostCaseType = 'OPERATOR_COMPLAINT' | 'DAMAGE_CLAIM' | 'GENERAL';
 export type HostCasePage = { items: HostCase[]; total: number; page: number; pageSize: number };
 export type CaseOption = { value: string; label: string };
 export type RequestResult<T> = { data: T | null; error: string | null };
@@ -28,7 +28,7 @@ export type AddEvidencePayload = {
 
 export const CASE_STATES: CaseState[] = ['OPEN', 'AWAITING_RESPONSE', 'RESOLVED', 'CLOSED'];
 
-export const HOST_CASE_TYPES: HostCaseType[] = ['GUEST_COMPLAINT', 'OPERATOR_COMPLAINT', 'DAMAGE_CLAIM', 'NO_SHOW_DISPUTE', 'GENERAL'];
+export const HOST_CASE_TYPES: HostCaseType[] = ['OPERATOR_COMPLAINT', 'DAMAGE_CLAIM', 'GENERAL'];
 
 export const OPEN_CASE_STATES = ['OPEN', 'AWAITING_RESPONSE'];
 

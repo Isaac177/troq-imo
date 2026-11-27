@@ -25,6 +25,7 @@ const KNOWN_ERRORS = [
 ];
 
 const NAMESPACE = 'hostCases';
+const DEFAULT_CASE_TYPE: HostCaseType = 'OPERATOR_COMPLAINT';
 
 type Options = {
   hostId: string;
@@ -38,7 +39,7 @@ export const useOpenCase = ({ hostId, canWrite, onOpened }: Options) => {
   const translate = useCallback((key: string, options?: Record<string, unknown>) => translateRaw(key, { ...options, ns: NAMESPACE }), [translateRaw]);
   const { client } = useSession();
   const [open, setOpen] = useState(false);
-  const [caseType, setCaseType] = useState<HostCaseType>(HOST_CASE_TYPES[0] ?? 'OPERATOR_COMPLAINT');
+  const [caseType, setCaseType] = useState<HostCaseType>(DEFAULT_CASE_TYPE);
   const [reservationId, setReservationId] = useState('');
   const [reason, setReason] = useState('');
   const [claimAmount, setClaimAmount] = useState('');
@@ -78,11 +79,12 @@ export const useOpenCase = ({ hostId, canWrite, onOpened }: Options) => {
 
   const openDialog = () => {
     if (!canWrite || !hostId) return;
-    setCaseType(HOST_CASE_TYPES[0] ?? 'OPERATOR_COMPLAINT');
+    setCaseType(DEFAULT_CASE_TYPE);
     setReservationId('');
     setReason('');
     setClaimAmount('');
     setFormError('');
+    setReservations([]);
     setReservationsError('');
     setOpen(true);
   };
@@ -131,7 +133,7 @@ export const useOpenCase = ({ hostId, canWrite, onOpened }: Options) => {
     onOpenChange,
     close,
     caseType,
-    selectCaseType: (value: string) => setCaseType(value as HostCaseType),
+    selectCaseType: (value: string) => setCaseType(HOST_CASE_TYPES.includes(value as HostCaseType) ? (value as HostCaseType) : DEFAULT_CASE_TYPE),
     reservationId,
     setReservationId,
     reason,

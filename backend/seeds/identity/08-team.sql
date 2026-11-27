@@ -28,6 +28,7 @@ INSERT INTO identity_grants (id, user_id, permission, scope_type, scope_id, host
 VALUES
     ('seed-grant-admin-properties-read', 'seed-user-platform-admin', 'properties.read', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-properties-moderate', 'seed-user-platform-admin', 'properties.moderate', 'PLATFORM', NULL, NULL, NULL),
+    ('seed-grant-admin-properties-configure', 'seed-user-platform-admin', 'properties.configure', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-hosts-review', 'seed-user-platform-admin', 'hosts.review_applications', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-reviews-moderate', 'seed-user-platform-admin', 'reviews.moderate', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-reservations-read', 'seed-user-platform-admin', 'reservations.read', 'PLATFORM', NULL, NULL, NULL),

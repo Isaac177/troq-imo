@@ -53,7 +53,7 @@ export default function PropertyPhotos({ propertyId, onChanged }: Props) {
             <label>
               <ImagePlus aria-hidden="true" />
               {view.labels.choosePhoto}
-              <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) view.pickFile(file); }} />
+              <input type="file" accept="image/jpeg,image/png" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) view.pickFile(file); }} />
             </label>
           </Button>
           {view.picked ? <p className="text-label text-muted-foreground">{view.picked.fileName}</p> : null}

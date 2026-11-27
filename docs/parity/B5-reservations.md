@@ -92,7 +92,7 @@ Routes are mounted under `/api/guest`, `/api/host`, `/api/admin`. Permission nam
 | `STAY_EXPORT_DATA` | `analytics.export` | host export |
 | `STAY_MANAGE_CHECKIN`, `STAY_MANAGE_HOUSEKEEPING`, `STAY_MANAGE_MAINTENANCE` | `operations.checkin`, `operations.housekeeping`, `operations.maintenance` | check-in flow, task types |
 | `STAY_MANAGE_MESSAGES` | `messages.write` | host side of messages |
-| `STAY_MANAGE_CASES` | `cases.write` | open, close, evidence on the host side |
+| `STAY_MANAGE_CASES` | `cases.write` | open, close, evidence on the host side; delegable to host owners and in the property manager and reservations desk presets |
 | `STAY_MODERATE_LISTINGS` through `auth.stay.platform_moderator` | `properties.moderate` with `require_platform` | admin cases, tasks, claims, platform cancel |
 
 ## Notifications

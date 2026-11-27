@@ -1,6 +1,6 @@
 # Offline cutover reconciliation
 
-This tool compares exported identifiers from the city databases and Mungini without connecting to or modifying a database. It is a preflight and reconciliation aid, not a copy script or proof that all data was copied.
+This tool compares exported identifiers from the city databases and Mungini without connecting to or modifying a database. It is a preflight and reconciliation aid, not a copy script or proof that all data was copied. The reviewed source-to-target table mapping is in `TABLE-MAPPING.md`; read it before preparing the exports.
 
 Prepare UTF-8 JSON Lines files containing one object per record. Each object has `table`, `city` and `key`; `key` is an array of strings in primary-key column order. Use the destination table name in both files after confirming the source-to-target mapping, use Mungini city codes consistently, and include the same city-owned tables and scope in both exports. Include both source cities in the source file. Export the source and target from consistent snapshots and keep any personal identifiers and results protected.
 

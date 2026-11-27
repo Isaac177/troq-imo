@@ -29,3 +29,5 @@ export { hostTemplates } from './hostTemplates';
 export { hostCases } from './hostCases';
 export { adminTasks } from './adminTasks';
 export { adminCredits } from './adminCredits';
+export { adminAmenities } from './adminAmenities';
+export { adminCatalog } from './adminCatalog';
