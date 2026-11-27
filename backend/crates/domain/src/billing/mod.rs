@@ -8,6 +8,11 @@ mod validators;
 pub mod admin;
 pub mod commission;
 pub mod credits;
+pub mod settlements;
+pub mod settlement_writes;
+pub mod payouts;
+
+pub use settlements::{get_settlement, list_settlements, SettlementDetailView, SettlementItemView, SettlementView};
 
 use axum::Router;
 use kernel::KernelState;

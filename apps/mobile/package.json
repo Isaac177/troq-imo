@@ -10,12 +10,17 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@mungini/api": "workspace:*",
     "@mungini/i18n": "workspace:*",
+    "@mungini/session": "workspace:*",
     "@mungini/ui-native": "workspace:*",
+    "@mungini/utils": "workspace:*",
     "expo": "~57.0.33",
+    "expo-secure-store": "~57.0.4",
     "expo-status-bar": "~57.0.1",
     "react": "19.2.3",
-    "react-native": "0.86.3"
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "~5.7.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",

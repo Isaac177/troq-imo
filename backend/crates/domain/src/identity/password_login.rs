@@ -15,7 +15,7 @@ const MAX_PASSWORD_BYTES: usize = 1024;
 
 type LoginAccount = (String, String, Option<String>, Option<String>, String, Option<i64>);
 
-fn verify(password: &str, hash: &str) -> bool {
+pub(super) fn verify(password: &str, hash: &str) -> bool {
     if hash.starts_with("$2") {
         return bcrypt::verify(password, hash).unwrap_or(false);
     }

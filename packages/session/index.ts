@@ -5,5 +5,7 @@ export type { SessionClient } from './src/client';
 export { SessionProvider } from './src/SessionProvider';
 export { useSession } from './src/useSession';
 export { apiErrorCode } from './src/errors';
+export { extendedApi } from './src/apiExtensions';
+export type { ExtendedApi, ExtendedEnvelope } from './src/apiExtensions';
 export type { SessionContextValue, SessionStatus, RegisterInput } from './src/context';
 export type { SessionView, TokenPair } from './src/types';

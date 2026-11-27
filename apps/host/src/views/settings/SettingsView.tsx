@@ -1,6 +1,8 @@
 import { Button, Dialog, Input, Section, Select, Skeleton, Switch } from '@mungini/ui-web';
 import { useHostSettings } from '@/hooks/settings/useHostSettings';
+import { AccountSecuritySection } from '@/components/settings/AccountSecuritySection';
 import { HostContactSection } from '@/components/settings/HostContactSection';
+import { PayoutAccountSection } from '@/components/settings/PayoutAccountSection';
 
 export default function SettingsView() {
   const view = useHostSettings();
@@ -32,7 +34,11 @@ export default function SettingsView() {
         </dl>
       </Section>
 
+      <AccountSecuritySection />
+
       <HostContactSection />
+
+      <PayoutAccountSection />
 
       <Section title={view.labels.notifications} description={view.labels.notificationsHint}>
         {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}

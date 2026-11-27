@@ -1,4 +1,4 @@
-import { BarChart3, BadgePercent, Bell, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, Settings, Star, Users, Wallet } from 'lucide-react';
+import { BarChart3, BadgePercent, Bell, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, ReceiptText, Settings, Star, Users, Wallet } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import PropertiesView from '@/views/properties/PropertiesView';
@@ -15,6 +15,7 @@ import SettingsView from '@/views/settings/SettingsView';
 import TasksView from '@/views/tasks/TasksView';
 import TemplatesView from '@/views/templates/TemplatesView';
 import CasesView from '@/views/cases/CasesView';
+import SettlementsView from '@/views/settlements/SettlementsView';
 import type { ModuleDefinition } from '@/types/modules/module';
 
 export const moduleRegistry: ModuleDefinition[] = [
@@ -92,6 +93,14 @@ export const moduleRegistry: ModuleDefinition[] = [
     section: 'sectionWorkspace',
     route: '/credits',
     icon: Wallet,
+    permission: 'billing.read',
+  },
+  {
+    id: 'settlements', component: SettlementsView,
+    labelKey: 'navSettlements',
+    section: 'sectionWorkspace',
+    route: '/settlements',
+    icon: ReceiptText,
     permission: 'billing.read',
   },
   {

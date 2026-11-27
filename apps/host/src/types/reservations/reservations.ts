@@ -10,3 +10,39 @@ export type ReservationState = 'PENDING_PAYMENT' | 'REQUESTED' | 'CONFIRMED' | '
 export type HostReservationPage = { items: HostReservation[]; total: number; page: number; pageSize: number };
 export type PropertyOption = { value: string; label: string };
 export type RequestResult<T> = { data: T | null; error: string | null };
+export type OperatorReservationCounts = {
+  total: number;
+  requested: number;
+  pendingPayment: number;
+  confirmed: number;
+  checkedIn: number;
+  checkedOut: number;
+  cancelled: number;
+  noShow: number;
+  declined: number;
+  expired: number;
+};
+export type ReservationCountsQuery = {
+  hostId: string;
+  propertyId: string;
+  search: string;
+  checkInFrom: string | null;
+  checkInTo: string | null;
+};
+export type ReservationTabItem = { value: string; label: string; count?: number };
+export type ReservationSummaryCard = { key: string; label: string; value: string };
+export type ReservationSummaryView = {
+  visible: boolean;
+  items: ReservationSummaryCard[];
+  error: string | null;
+};
+export type ReservationCreditStripView = {
+  visible: boolean;
+  balanceLabel: string;
+  balance: string;
+  rateLabel: string;
+  rate: string;
+  status: string;
+  tone: 'success' | 'warning' | 'danger';
+  error: string | null;
+};

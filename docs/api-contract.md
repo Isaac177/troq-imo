@@ -9,3 +9,7 @@ Identity is wired: `GET /api/guest/session` resolves the caller from the signed 
 Every response carries a request ID. The error body is `{ success: false, error: { code, params? } }`; clients translate codes through their locale files. A tracing subscriber reads `RUST_LOG` and defaults to `info`.
 
 CORS origins come from `CORS_ALLOWED_ORIGINS` and an invalid entry prevents startup. Compression and Redis rate limiting are not implemented.
+
+## Pending regeneration
+
+Endpoints added after the last successful generation are called through `extendedApi` in `packages/session/src/apiExtensions.ts`. They are typed locally at the call site and isolated in the matching service file. Once the owner rebuilds the API binary and `bun run generate` passes its freshness guard, replace each `extendedApi` call with the generated client operation and delete the bridge if it has no remaining callers. Pending endpoints: host reservation summary, guest contact OTP/change, password change, host and admin commission settlements, settlement create/approve/pay/fail, host payout accounts, property grants, agreements, ownership transfers, admin agreement versions and the session permission host id.

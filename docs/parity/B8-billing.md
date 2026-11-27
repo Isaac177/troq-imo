@@ -63,3 +63,23 @@ Read dependencies owned elsewhere: `hosts` (B1), `stay_reservations` with `commi
 ## Seeds
 
 `backend/seeds/billing/`: `01-hosts-rates.sql` (rate history with a past, current and future rate, a zero rate, both cities), `02-reservations.sql` (minimal reservations `seed-res-bill-*`; their `propertyId` values are placeholders because no foreign key exists yet), `03-credits.sql` (TOPUP in all four reasons, COMMISSION, full and partial REFUND, ADJUSTMENT credit, debit and amendment, accounts that are healthy, low, zero and without a row), `04-batches.sql` (PENDING, APPROVED, PAID, FAILED in both cities).
+
+## Host commission settlement history
+
+| Legacy capability | Legacy location | Mungini location | Status |
+|---|---|---|---|
+| Settlement batches and lines | `stay_commission_batches`, `stay_commission_batch_items` (no legacy API or UI) | `backend/crates/domain/src/billing/settlements.rs`, `GET /api/host/commission-settlements`, `GET /api/host/commission-settlements/{settlementId}`, `apps/host/src/{views,components,hooks,services,types}/settlements` | implemented read-only: paginated host-scoped batches with period, count, commission total, state and payment reference, plus reservation lines with rate, base and earned date. Seeds cover PENDING, APPROVED, PAID and FAILED. |
+| Settlement write flow | none (new Mungini flow) | `billing/settlement_writes.rs`, admin settlement routes, migration reuse of `stay_commission_batches` | implemented: create a batch from unbilled COMMISSION credit entries in a period, approve, mark paid with a reference, or fail with a reason, with version checks. Type-checked and read-checked only; rules are documented here. |
+
+Settlement limits:
+
+- Type-checked only; live requests and 375px checks were not run.
+- The host screen is read-only. Payout bank or mobile-money details are not modelled because no legacy schema or flow exists; the batch payment reference is the only payout fact shown.
+
+Settlement write rules: a batch contains COMMISSION credit entries not already in a batch, in the chosen period, for one host. Commission amount is the positive value of the negative ledger entry; base amount is the reservation total and rate is the reservation commission rate. Only PENDING can be approved, only APPROVED can be paid, and PENDING or APPROVED can fail. Paying does not change the credit ledger because commission was already deducted. Seeds cover all four states.
+
+## Admin settlement management
+
+| Legacy capability | Legacy location | Mungini location | Status |
+|---|---|---|---|
+| Create, approve, pay and fail a settlement batch | no legacy code, tables only | `billing/settlement_writes.rs`, admin settlement routes, `apps/admin/src/{views,components,hooks,services,types}/settlements` | implemented: period batch from unbilled commission, versioned transitions, payment reference and failure reason, payout account read. Type-checked and read-checked only. |

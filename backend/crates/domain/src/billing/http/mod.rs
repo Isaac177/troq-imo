@@ -3,7 +3,7 @@ mod admin_rates;
 mod extract;
 mod host;
 
-use axum::routing::{get, post};
+use axum::routing::{get, post, put};
 use axum::Router;
 use kernel::KernelState;
 use utoipa::OpenApi;
@@ -15,6 +15,9 @@ where
     Router::new()
         .route("/credits", get(host::summary::<S>))
         .route("/credits/ledger", get(host::ledger::<S>))
+        .route("/commission-settlements", get(crate::billing::settlements::settlements::<S>))
+        .route("/commission-settlements/:settlement_id", get(crate::billing::settlements::settlement::<S>))
+        .route("/hosts/:host_id/payout-account", get(crate::billing::payouts::host_get::<S>).put(crate::billing::payouts::host_set::<S>))
 }
 
 pub fn admin_routes<S>() -> Router<S>
@@ -33,12 +36,29 @@ where
         .route("/credits/hosts/:host_id/ledger", get(admin_credits::ledger_page::<S>))
         .route("/credits/hosts/:host_id/topup", post(admin_credits::topup::<S>))
         .route("/credits/hosts/:host_id/adjust", post(admin_credits::adjust::<S>))
+        .route("/hosts/:host_id/payout-account", get(crate::billing::payouts::admin_get::<S>))
+        .route("/commission-settlements", get(crate::billing::settlements::admin_settlements::<S>).post(crate::billing::settlement_writes::create_handler::<S>))
+        .route("/commission-settlements/:batch_id", get(crate::billing::settlements::admin_settlement::<S>))
+        .route("/commission-settlements/:batch_id/approve", post(crate::billing::settlement_writes::approve_handler::<S>))
+        .route("/commission-settlements/:batch_id/pay", post(crate::billing::settlement_writes::pay_handler::<S>))
+        .route("/commission-settlements/:batch_id/fail", post(crate::billing::settlement_writes::fail_handler::<S>))
 }
 
 #[derive(OpenApi)]
 #[openapi(paths(
     host::summary,
     host::ledger,
+    crate::billing::settlements::settlements,
+    crate::billing::settlements::settlement,
+    crate::billing::payouts::host_get,
+    crate::billing::payouts::host_set,
+    crate::billing::payouts::admin_get,
+    crate::billing::settlement_writes::create_handler,
+    crate::billing::settlements::admin_settlements,
+    crate::billing::settlements::admin_settlement,
+    crate::billing::settlement_writes::approve_handler,
+    crate::billing::settlement_writes::pay_handler,
+    crate::billing::settlement_writes::fail_handler,
     admin_rates::current,
     admin_rates::history,
     admin_rates::set,
@@ -48,7 +68,15 @@ where
     admin_credits::ledger_page,
     admin_credits::topup,
     admin_credits::adjust,
-))]
+), components(schemas(
+    crate::billing::settlements::SettlementView,
+    crate::billing::settlements::SettlementItemView,
+    crate::billing::settlements::SettlementDetailView,
+    crate::billing::payouts::PayoutAccountView,
+    crate::billing::payouts::PayoutAccountInput,
+    crate::billing::settlement_writes::CreateSettlementInput,
+    crate::billing::settlement_writes::SettlementActionInput,
+)))]
 struct BillingDoc;
 
 pub fn document() -> utoipa::openapi::OpenApi {

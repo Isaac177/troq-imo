@@ -36,9 +36,18 @@ impl AccessDirectory for IdentityDirectory {
             .await?;
             let host_ids: Vec<HostId> = memberships.iter().map(|(host_id, _)| HostId::new(host_id)).collect();
             let rows = sqlx::query_as::<_, (String, String, Option<String>)>(
-                "SELECT g.permission, g.scope_type, g.scope_id FROM identity_grants g WHERE g.user_id = $1 AND g.scope_type <> 'PROPERTY' AND (g.expires_at IS NULL OR g.expires_at > now()) AND (g.scope_type = 'PLATFORM' OR EXISTS (SELECT 1 FROM host_members m JOIN hosts h ON h.id = m.host_id WHERE m.user_id = g.user_id AND m.host_id = g.host_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE')) ORDER BY g.id",
+                "SELECT g.permission, g.scope_type, g.scope_id FROM identity_grants g WHERE g.user_id = $1 AND (g.expires_at IS NULL OR g.expires_at > now()) AND (
+                    g.scope_type = 'PLATFORM'
+                    OR (g.scope_type = 'HOST' AND EXISTS (SELECT 1 FROM host_members m JOIN hosts h ON h.id = m.host_id WHERE m.user_id = g.user_id AND m.host_id = g.host_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE'))
+                    OR (g.scope_type = 'PROPERTY' AND EXISTS (
+                        SELECT 1 FROM host_members m
+                        JOIN hosts h ON h.id = m.host_id
+                        JOIN stay_properties p ON p.id = g.scope_id AND p.\"operatorId\" = g.host_id AND p.city_id = $2
+                        WHERE m.user_id = g.user_id AND m.host_id = g.host_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE'))
+                ) ORDER BY g.id",
             )
             .bind(user_id.as_str())
+            .bind(&auth_city)
             .fetch_all(&self.pool)
             .await?;
             let mut grants: Vec<Grant> = rows

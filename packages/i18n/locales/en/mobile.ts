@@ -1,0 +1,40 @@
+export const mobile = {
+  citiesError: 'Could not load cities.',
+  tabs: {
+    trips: 'Trips',
+    saved: 'Saved',
+    notifications: 'Notifications',
+    account: 'Account',
+  },
+  favorites: {
+    lists: 'Lists',
+    savedOn: 'Saved on',
+    nameTooLong: 'List names must contain at most 80 characters.',
+    retry: 'Try again',
+  },
+  account: {
+    title: 'Account',
+    personalInfo: 'Profile',
+    name: 'Name',
+    email: 'Email',
+    phone: 'Phone',
+    homeCity: 'Home city',
+    firstName: 'First name',
+    lastName: 'Last name',
+    language: 'Preferred language',
+    languageEnglish: 'English',
+    languageFrench: 'French',
+    save: 'Save changes',
+    saving: 'Saving...',
+    saved: 'Profile updated.',
+    saveError: 'Could not update your profile. Try again.',
+    nameRequired: 'Enter a name instead of clearing it.',
+    nameTooLong: 'Names must contain at most 80 characters.',
+    languagesError: 'Languages could not be loaded.',
+    signOut: 'Sign out',
+    signedOut: 'Sign in to manage your account.',
+    notSet: 'Not set',
+  },
+};
+
+export type MobileLocale = typeof mobile;

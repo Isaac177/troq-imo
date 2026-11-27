@@ -31,8 +31,7 @@ pub fn property_notices(event: &str, data: &Value) -> Vec<Notice> {
     found.into_iter().collect()
 }
 
-pub fn case_notices(event: &str, data: &Value) -> Vec<Notice> {
-    let host = text(data, "ownerUserId");
+pub fn case_notices(event: &str, data: &Value) -> Vec<Notice> {    let host = text(data, "ownerUserId");
     let case_id = text(data, "caseId");
     match event {
         "case.opened" => {
@@ -56,9 +55,36 @@ pub fn case_notices(event: &str, data: &Value) -> Vec<Notice> {
     }
 }
 
+pub fn host_notices(event: &str, data: &Value) -> Vec<Notice> {
+    let host_id = text(data, "hostId");
+    let transfer_id = text(data, "transferId");
+    let user = match event {
+        "host.transfer_requested" => text(data, "toUserId"),
+        "host.transfer_accepted" => text(data, "fromUserId"),
+        "host.transfer_cancelled" => text(data, "toUserId"),
+        _ => String::new(),
+    };
+    if user.is_empty() {
+        return Vec::new();
+    }
+    let event_key = match event {
+        "host.transfer_requested" => events::TRANSFER_REQUESTED_HOST,
+        "host.transfer_accepted" => events::TRANSFER_ACCEPTED_HOST,
+        "host.transfer_cancelled" => events::TRANSFER_CANCELLED_HOST,
+        _ => return Vec::new(),
+    };
+    vec![Notice::user(event_key, &user)
+        .param("hostName", text(data, "hostName"))
+        .param("fromName", text(data, "fromName"))
+        .param("toName", text(data, "toName"))
+        .entity("host", host_id)
+        .dedupe(format!("{event}:{transfer_id}"))]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::notifications::notice::Target;
     use serde_json::json;
 
     #[test]
@@ -92,5 +118,15 @@ mod tests {
         assert_eq!(case_notices("case.opened", &json!({"caseId": "c1"})).len(), 1);
         assert_eq!(case_notices("case.closed", &data)[0].event, events::CASE_CLOSED_PARTIES);
         assert!(case_notices("case.closed", &json!({"caseId": "c1"})).is_empty());
+    }
+
+    #[test]
+    fn transfer_request_targets_the_named_recipient() {
+        let data = json!({"hostId": "h1", "transferId": "t1", "toUserId": "u2", "hostName": "Villa", "fromName": "Ada"});
+        let found = host_notices("host.transfer_requested", &data);
+        assert_eq!(found[0].event, events::TRANSFER_REQUESTED_HOST);
+        assert_eq!(found[0].target, Target::User("u2".into()));
+        assert_eq!(found[0].params["fromName"], "Ada");
+        assert_eq!(found[0].dedupe_key.as_deref(), Some("host.transfer_requested:t1"));
     }
 }

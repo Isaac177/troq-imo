@@ -42,6 +42,7 @@ pub fn host_routes<S: AppState>() -> Router<S> {
     Router::new()
         .route("/message-conversations", get(host::message_conversations::<S>))
         .route("/reservations", get(host::list::<S>))
+        .route("/reservations/summary", get(host::reservation_summary_handler::<S>))
         .route("/reservations/export", get(host::export::<S>))
         .route("/reservations/:reservation_id", get(host::get::<S>))
         .route("/reservations/:reservation_id/decision", post(host::decide::<S>))
@@ -94,7 +95,7 @@ pub fn admin_routes<S: AppState>() -> Router<S> {
     guest::propose, guest::accept, guest::decline, guest::messages_list, guest::messages_send,
     guest_cases::open, guest_cases::mine, guest_cases::get, guest_cases::close, guest_cases::evidence_list,
     guest_cases::evidence_add, guest_cases::evidence_get,
-    host::list, host::export, host::get, host::decide, host::special_request, host::check_in, host::check_out,
+    host::list, host::reservation_summary_handler, host::export, host::get, host::decide, host::special_request, host::check_in, host::check_out,
     host::no_show, host::cancel, host::amend, host::messages_list, host::messages_send, host::messages_mark_read, host::message_conversations,
     host_cases::list, host_cases::open, host_cases::get, host_cases::close, host_cases::evidence_list,
     host_cases::evidence_add, host_cases::evidence_get, host_cases::tasks_list, host_cases::tasks_create,

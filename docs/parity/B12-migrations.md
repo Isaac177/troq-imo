@@ -17,3 +17,5 @@ The first migration implements the kernel contract in `P0-2-kernel.md`. It has b
 The seed order was reconciled from the current foreign keys and seed references: hosts and properties precede inventory; inventory and policies precede rates; reservations precede assignments and reviews; billing reservations precede credit entries and settlement items. The paused Kinshasa billing example uses a property owned by the paused host. This was a static review only, not a database rehearsal; existing database rows are not updated by conflict-ignoring seed inserts.
 
 All currently present SQL seed files are listed exactly once in `00-order.txt`; this only checks file coverage and does not prove that their SQL or data dependencies execute successfully.
+
+Recent migrations written but not applied in the working session: `00032_message_read_markers.sql`, `00033_agreements_transfers.sql` and `00034_payout_accounts.sql`. The owner applies them after a local database backup. Seeds `reservations/09`, `reservations/10`, `reviews/03`, `notifications/03`, `identity/11` and `billing/05` are also unapplied.

@@ -1,0 +1,40 @@
+import type { MobileLocale } from '../en/mobile';
+
+export const mobile = {
+  citiesError: 'Impossible de charger les villes.',
+  tabs: {
+    trips: 'Séjours',
+    saved: 'Enregistrés',
+    notifications: 'Notifications',
+    account: 'Compte',
+  },
+  favorites: {
+    lists: 'Listes',
+    savedOn: 'Enregistré le',
+    nameTooLong: 'Les noms de liste ne doivent pas dépasser 80 caractères.',
+    retry: 'Réessayer',
+  },
+  account: {
+    title: 'Compte',
+    personalInfo: 'Profil',
+    name: 'Nom complet',
+    email: 'E-mail',
+    phone: 'Téléphone',
+    homeCity: 'Ville de résidence',
+    firstName: 'Prénom',
+    lastName: 'Nom',
+    language: 'Langue préférée',
+    languageEnglish: 'Anglais',
+    languageFrench: 'Français',
+    save: 'Enregistrer',
+    saving: 'Enregistrement...',
+    saved: 'Profil mis à jour.',
+    saveError: 'Impossible de mettre à jour votre profil. Réessayez.',
+    nameRequired: 'Saisissez un nom au lieu de le supprimer.',
+    nameTooLong: 'Les noms ne doivent pas dépasser 80 caractères.',
+    languagesError: 'Impossible de charger les langues.',
+    signOut: 'Se déconnecter',
+    signedOut: 'Connectez-vous pour gérer votre compte.',
+    notSet: 'Non renseigné',
+  },
+} satisfies MobileLocale;

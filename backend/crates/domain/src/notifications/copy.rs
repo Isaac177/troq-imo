@@ -157,6 +157,27 @@ pub static TEMPLATES: &[Template] = &[
         "Dossier clôturé",
         "Un dossier sur vos propriétés a été clôturé.",
     ),
+    tpl(
+        "stay.transfer_requested.host",
+        "Ownership transfer requested",
+        "{fromName} wants to transfer ownership of {hostName} to you. Sign in to accept or decline.",
+        "Transfert de propriété demandé",
+        "{fromName} souhaite vous transférer la propriété de {hostName}. Connectez-vous pour accepter ou refuser.",
+    ),
+    tpl(
+        "stay.transfer_accepted.host",
+        "Ownership transferred",
+        "{toName} is now the owner of {hostName}.",
+        "Propriété transférée",
+        "{toName} est désormais propriétaire de {hostName}.",
+    ),
+    tpl(
+        "stay.transfer_cancelled.host",
+        "Ownership transfer cancelled",
+        "The ownership transfer for {hostName} was cancelled.",
+        "Transfert de propriété annulé",
+        "Le transfert de propriété de {hostName} a été annulé.",
+    ),
 ];
 
 pub fn find(key: &str) -> Option<&'static Template> {

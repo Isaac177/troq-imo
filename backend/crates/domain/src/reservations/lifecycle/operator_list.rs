@@ -7,7 +7,7 @@ use super::access::hide_membership;
 use super::operator_queries::{self, ListFilter};
 use super::operator_view::build;
 use super::state::ensure_known;
-use super::types::{OperatorReservationQuery, OperatorReservationView};
+use super::types::{OperatorReservationQuery, OperatorReservationView, OperatorSummaryQuery, OperatorReservationCounts};
 use crate::reservations::codes::{HOST_NOT_FOUND, HOST_REQUIRED, RESERVATION_NOT_FOUND};
 use crate::reservations::links::properties::{covers_for_unit_types, unit_type_summary};
 use crate::reservations::support::paging;
@@ -54,8 +54,31 @@ async fn list_scoped(kernel: &Kernel, actor: &Actor, query: OperatorReservationQ
     Ok(Page::new(items, total, page))
 }
 
-pub async fn get_operator_reservation(kernel: &Kernel, actor: &Actor, reservation_id: &str, locale: Option<&str>) -> Result<OperatorReservationView> {
+pub async fn summary(kernel: &Kernel, actor: &Actor, query: OperatorSummaryQuery) -> Result<OperatorReservationCounts> {
     actor.require(RESERVATIONS_READ)?;
+    if query.check_in_from.zip(query.check_in_to).is_some_and(|(from, to)| from > to) {
+        return Err(Error::bad_request(MALFORMED_REQUEST));
+    }
+    if query.host_id.trim().is_empty() {
+        return Err(Error::bad_request(HOST_REQUIRED));
+    }
+    if !actor.access.is_member_of(&query.host_id) {
+        return Err(Error::not_found(HOST_NOT_FOUND));
+    }
+    actor.require_scoped(RESERVATIONS_READ, Some(query.host_id.as_str()), query.property_id.as_deref())?;
+    let filter = ListFilter {
+        city: actor.city,
+        host_id: &query.host_id,
+        property_id: query.property_id.as_deref(),
+        state: None,
+        search: query.search.as_deref().map(str::trim).filter(|value| !value.is_empty()),
+        check_in_from: query.check_in_from,
+        check_in_to: query.check_in_to,
+    };
+    operator_queries::counts(kernel.db.pool(), &filter).await
+}
+
+pub async fn get_operator_reservation(kernel: &Kernel, actor: &Actor, reservation_id: &str, locale: Option<&str>) -> Result<OperatorReservationView> {    actor.require(RESERVATIONS_READ)?;
     let pool = kernel.db.pool();
     let row = operator_queries::find(pool, actor.city, reservation_id)
         .await?

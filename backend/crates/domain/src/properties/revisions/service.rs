@@ -107,6 +107,7 @@ pub async fn submit(pool: &PgPool, actor: &Actor, property_id: &str, revision_id
     let mut tx = pool.begin().await?;
     let property = crate::properties::property::queries::lock(&mut tx, property_id).await?
         .ok_or_else(|| Error::not_found(crate::properties::messages::PROPERTY_NOT_FOUND))?;
+    crate::identity::ensure_agreement_accepted(&mut *tx, &property.operator_id).await?;
     let revision = queries::lock(&mut tx, property_id, revision_id).await?.ok_or_else(|| Error::not_found(REVISION_NOT_FOUND))?;
     if property.status == "ARCHIVED" { return Err(Error::conflict(LISTING_ARCHIVED)); }
     ensure_state(&revision, &["DRAFT", "CHANGES_REQUESTED"], input.expected_version)?;

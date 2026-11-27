@@ -1,7 +1,7 @@
 import type { components } from '@mungini/api';
 import type { SessionClient } from '@mungini/session';
-import { apiErrorCode } from '@mungini/session';
-import type { HostReservation, HostReservationPage, RequestResult } from '@/types/reservations/reservations';
+import { apiErrorCode, extendedApi } from '@mungini/session';
+import type { HostReservation, HostReservationPage, OperatorReservationCounts, ReservationCountsQuery, RequestResult } from '@/types/reservations/reservations';
 
 type ReservationView = components['schemas']['ReservationView'];
 type AmendmentProposal = components['schemas']['AmendmentProposal'];
@@ -45,6 +45,20 @@ export const listReservations = async (client: SessionClient, query: Reservation
   const response = await client.api.GET('/api/host/reservations', { params: { query: reservationQuery(query) } });
   if (response.error || !response.data) return fail(response.error);
   return { data: { ...response.data.data, items: response.data.data.items.map(mapReservation) }, error: null };
+};
+
+const countsQuery = (query: ReservationCountsQuery) => ({
+  hostId: query.hostId,
+  ...(query.propertyId ? { propertyId: query.propertyId } : {}),
+  ...(query.search.trim() ? { search: query.search.trim() } : {}),
+  ...(query.checkInFrom ? { checkInFrom: query.checkInFrom } : {}),
+  ...(query.checkInTo ? { checkInTo: query.checkInTo } : {}),
+});
+
+export const getReservationCounts = async (client: SessionClient, query: ReservationCountsQuery): Promise<RequestResult<OperatorReservationCounts>> => {
+  const response = await extendedApi(client).GET<OperatorReservationCounts>('/api/host/reservations/summary', { params: { query: countsQuery(query) } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
 };
 
 export const exportReservations = async (client: SessionClient, query: ReservationQuery): Promise<RequestResult<HostReservationPage>> => {

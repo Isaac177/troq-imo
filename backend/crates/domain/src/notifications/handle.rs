@@ -5,10 +5,10 @@ use sqlx::{PgConnection, Postgres, Transaction};
 use super::deliveries::{self, Channel, NewDelivery};
 use super::dispatch::{send, EventContext};
 use super::documents::DocumentKind;
-use super::property_events::{case_notices, property_notices};
+use super::property_events::{case_notices, host_notices, property_notices};
 use super::reservation_events::notices;
 
-const FAMILIES: [&str; 3] = ["reservation.", "property.", "case."];
+const FAMILIES: [&str; 4] = ["reservation.", "property.", "case.", "host."];
 
 pub fn accepts(event_type: &str) -> bool {
     event_type == "identity.invitation.created" || FAMILIES.iter().any(|family| event_type.starts_with(family))
@@ -47,6 +47,7 @@ pub async fn handle_event(tx: &mut Transaction<'_, Postgres>, ctx: &EventContext
         "reservation" => notices(ctx.event_type, ctx.data),
         "property" => property_notices(ctx.event_type, ctx.data),
         "case" => case_notices(ctx.event_type, ctx.data),
+        "host" => host_notices(ctx.event_type, ctx.data),
         _ => Vec::new(),
     };
     for notice in found {
@@ -64,6 +65,7 @@ mod tests {
         assert!(accepts("reservation.held"));
         assert!(accepts("property.revision.submitted"));
         assert!(accepts("case.closed"));
+        assert!(accepts("host.transfer_requested"));
         assert!(accepts("identity.invitation.created"));
         assert!(!accepts("identity.invitation.revoked"));
         assert!(!accepts("operations.task.created"));

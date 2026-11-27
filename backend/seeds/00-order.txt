@@ -8,6 +8,7 @@ identity/07-registration-otp.sql
 identity/08-team.sql
 identity/09-host-onboarding.sql
 identity/10-invitees.sql
+identity/11-agreements-transfers.sql
 properties/01-amenities.sql
 billing/01-hosts-rates.sql
 properties/02-properties.sql
@@ -50,3 +51,4 @@ notifications/03-audience-expiry.sql
 billing/02-reservations.sql
 billing/03-credits.sql
 billing/04-batches.sql
+billing/05-payout-accounts.sql

@@ -11,6 +11,7 @@ fn host(entity_type: &str, id: &str) -> String {
         "property" => format!("/properties/{id}"),
         "case" => format!("/cases?case={id}"),
         "task" => format!("/tasks?task={id}"),
+        "host" => "/team".to_string(),
         _ => "/".to_string(),
     }
 }

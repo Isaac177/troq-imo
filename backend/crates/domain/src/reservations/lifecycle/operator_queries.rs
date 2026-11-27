@@ -3,6 +3,7 @@ use kernel::{City, PageRequest, Result};
 use serde_json::Value;
 use sqlx::{FromRow, PgPool, Postgres, QueryBuilder};
 
+use super::types::OperatorReservationCounts;
 use crate::reservations::support::escape_like;
 
 #[derive(Debug, FromRow)]
@@ -104,8 +105,7 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, filter: &ListFilter<'_
     }
 }
 
-pub async fn list(pool: &PgPool, filter: &ListFilter<'_>, page: PageRequest) -> Result<(Vec<OperatorReservationRow>, i64)> {
-    let mut count = QueryBuilder::<Postgres>::new(
+pub async fn list(pool: &PgPool, filter: &ListFilter<'_>, page: PageRequest) -> Result<(Vec<OperatorReservationRow>, i64)> {    let mut count = QueryBuilder::<Postgres>::new(
         r#"SELECT COUNT(*) FROM stay_reservations r
            JOIN stay_reservation_items i ON i."reservationId" = r.id
            LEFT JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
@@ -126,6 +126,28 @@ pub async fn list(pool: &PgPool, filter: &ListFilter<'_>, page: PageRequest) -> 
         .push_bind(page.offset());
     let rows = items.build_query_as::<OperatorReservationRow>().fetch_all(pool).await?;
     Ok((rows, total))
+}
+
+pub async fn counts(pool: &PgPool, filter: &ListFilter<'_>) -> Result<OperatorReservationCounts> {
+    let mut query = QueryBuilder::<Postgres>::new(
+        r#"SELECT COUNT(*) AS total,
+                  COUNT(*) FILTER (WHERE r.state = 'REQUESTED') AS requested,
+                  COUNT(*) FILTER (WHERE r.state = 'PENDING_PAYMENT') AS pending_payment,
+                  COUNT(*) FILTER (WHERE r.state = 'CONFIRMED') AS confirmed,
+                  COUNT(*) FILTER (WHERE r.state = 'CHECKED_IN') AS checked_in,
+                  COUNT(*) FILTER (WHERE r.state = 'CHECKED_OUT') AS checked_out,
+                  COUNT(*) FILTER (WHERE r.state = 'CANCELLED') AS cancelled,
+                  COUNT(*) FILTER (WHERE r.state = 'NO_SHOW') AS no_show,
+                  COUNT(*) FILTER (WHERE r.state = 'DECLINED') AS declined,
+                  COUNT(*) FILTER (WHERE r.state = 'EXPIRED') AS expired
+           FROM stay_reservations r
+           JOIN stay_reservation_items i ON i."reservationId" = r.id
+           LEFT JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
+           WHERE r."operatorId" = "#,
+    );
+    query.push_bind(filter.host_id.to_string());
+    push_filters(&mut query, filter);
+    Ok(query.build_query_as::<OperatorReservationCounts>().fetch_one(pool).await?)
 }
 
 pub async fn find(pool: &PgPool, city: City, reservation_id: &str) -> Result<Option<OperatorReservationRow>> {

@@ -38,6 +38,9 @@ pub const PROPERTY_REINSTATED_HOST: &str = "stay.property_reinstated.host";
 pub const CASE_OPENED_ADMIN: &str = "stay.case_opened.admin";
 pub const CASE_OPENED_HOST: &str = "stay.case_opened.host";
 pub const CASE_CLOSED_PARTIES: &str = "stay.case_closed.parties";
+pub const TRANSFER_REQUESTED_HOST: &str = "stay.transfer_requested.host";
+pub const TRANSFER_ACCEPTED_HOST: &str = "stay.transfer_accepted.host";
+pub const TRANSFER_CANCELLED_HOST: &str = "stay.transfer_cancelled.host";
 
 pub static EVENTS: &[EventDef] = &[
     def(RESERVATION_HELD_HOST, "host", "HIGH", "REMINDER", false),
@@ -60,6 +63,9 @@ pub static EVENTS: &[EventDef] = &[
     def(CASE_OPENED_ADMIN, "admin", "HIGH", "ALERT", false),
     def(CASE_OPENED_HOST, "host", "HIGH", "ALERT", false),
     def(CASE_CLOSED_PARTIES, "host", "NORMAL", "INFO", false),
+    def(TRANSFER_REQUESTED_HOST, "host", "HIGH", "REMINDER", true),
+    def(TRANSFER_ACCEPTED_HOST, "host", "HIGH", "INFO", true),
+    def(TRANSFER_CANCELLED_HOST, "host", "NORMAL", "INFO", false),
 ];
 
 pub fn find(key: &str) -> Option<&'static EventDef> {
@@ -76,7 +82,7 @@ mod tests {
             assert!(event.key.starts_with("stay."));
             assert!(EVENTS.iter().skip(index + 1).all(|other| other.key != event.key));
         }
-        assert_eq!(EVENTS.len(), 20);
+        assert_eq!(EVENTS.len(), 23);
     }
 
     #[test]

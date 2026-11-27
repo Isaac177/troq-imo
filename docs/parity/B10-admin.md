@@ -114,3 +114,15 @@ Catalog limits:
 - The template form lists hosts from the first admin hosts page (up to 100) and narrows properties by the selected host.
 
 Access note: the backend amenity and category routes require platform `properties.configure`, while the template routes require `properties.moderate`. The platform reviewer preset and the demo platform admin now carry both, so the catalog screens are reachable. A custom platform account with only `properties.moderate` will see the forbidden state on the amenity and category tabs.
+
+## Host breakdown report
+
+| Legacy capability | Legacy location | Mungini location | Status |
+|---|---|---|---|
+| Per-host figures for a date range | platform report extension, dashboard host breakdown | `apps/admin/src/{views,hooks,services,types}/reports`, `GET /api/admin/dashboard/hosts` | implemented: paginated host rows with bookings, cancellations, gross revenue, commission taken, nights sold, pending requests and open cases for the selected range. Type-checked only; runtime and 375px checks remain. |
+
+## Commission settlements
+
+| Legacy capability | Legacy location | Mungini location | Status |
+|---|---|---|---|
+| Settlement batch list, detail and payout account | platform finance, tables only | `apps/admin/src/{views,components,hooks,services,types}/settlements`, admin settlement routes | implemented: host selector, server-paginated batches with state filter, detail items and payout account, create, approve, pay and fail actions. Type-checked only; runtime and 375px checks remain. |

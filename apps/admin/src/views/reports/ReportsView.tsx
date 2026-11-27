@@ -1,5 +1,5 @@
 import { CalendarCheck, CircleDollarSign, Star, Users } from 'lucide-react';
-import { DateRangePicker, Section, Skeleton, StatCard } from '@mungini/ui-web';
+import { DateRangePicker, EmptyState, PagedTable, Section, Skeleton, StatCard } from '@mungini/ui-web';
 import { useReports } from '@/hooks/reports/useReports';
 
 export default function ReportsView() {
@@ -30,6 +30,21 @@ export default function ReportsView() {
           </Section>
         </>
       ) : null}
+      <Section title={view.labels.hostsTitle} description={view.labels.hostsSubtitle}>
+        <PagedTable
+          rows={view.hostRows}
+          columns={view.hostColumns}
+          getRowId={(row) => row.hostId}
+          page={view.hostPage}
+          pageSize={view.hostPageSize}
+          total={view.hostTotal}
+          onPageChange={view.setHostPage}
+          ariaLabel={view.labels.hostsTitle}
+          loading={view.hostsLoading}
+          error={view.hostsError ? view.labels.hostsError : null}
+          emptyState={<EmptyState title={view.labels.hostsEmpty} />}
+        />
+      </Section>
     </div>
   );
 }

@@ -1,67 +1,14 @@
 import { Plus } from 'lucide-react';
-import { Button, Checkbox, Dialog, EmptyState, Input, PagedTable, Section, Select, type TableColumn } from '@mungini/ui-web';
+import { Button, Checkbox, Dialog, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
+import TeamAgreementPanel from '@/components/team/TeamAgreementPanel';
+import TeamPropertyAccessDialog from '@/components/team/TeamPropertyAccessDialog';
+import TeamTransfersPanel from '@/components/team/TeamTransfersPanel';
 import { useTeam } from '@/hooks/team/useTeam';
-import type { InvitationView, MemberView } from '@/services/host/host.api';
+import { useTeamColumns } from '@/hooks/team/useTeamColumns';
 
 export default function TeamView() {
   const view = useTeam();
-
-  const memberColumns: TableColumn<MemberView>[] = [
-    {
-      key: 'member',
-      header: view.labels.member,
-      cell: (row) => (
-        <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{[row.firstName, row.lastName].filter(Boolean).join(' ') || row.email || row.userId}</p>
-          {row.email ? <p className="truncate text-label text-muted-foreground">{row.email}</p> : null}
-        </div>
-      ),
-    },
-    {
-      key: 'role',
-      header: view.labels.owner,
-      cell: (row) => (row.isOwner ? view.labels.owner : ''),
-      hideBelow: 'sm',
-    },
-    {
-      key: 'permissions',
-      header: view.labels.permissions,
-      cell: (row) => <span className="tabular-nums text-muted-foreground">{row.permissions.length}</span>,
-      align: 'right',
-      hideBelow: 'sm',
-    },
-    {
-      key: 'actions',
-      header: '',
-      align: 'right',
-      cell: (row) =>
-        row.isOwner ? null : (
-          <div className="flex justify-end gap-1">
-            <Button variant="ghost" size="sm" onClick={() => view.openEditor(row)}>
-              {view.labels.permissions}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => void view.removeMember(row)}>
-              {view.labels.remove}
-            </Button>
-          </div>
-        ),
-    },
-  ];
-
-  const invitationColumns: TableColumn<InvitationView>[] = [
-    { key: 'email', header: view.labels.email, cell: (row) => row.email },
-    { key: 'permissions', header: view.labels.permissions, cell: (row) => row.permissions.length, align: 'right', hideBelow: 'sm' },
-    {
-      key: 'actions',
-      header: '',
-      align: 'right',
-      cell: (row) => (
-        <Button variant="ghost" size="sm" onClick={() => void view.revoke(row)}>
-          {view.labels.revoke}
-        </Button>
-      ),
-    },
-  ];
+  const { memberColumns, invitationColumns } = useTeamColumns(view);
 
   return (
     <div className="flex flex-col gap-4 md:gap-6">
@@ -116,6 +63,9 @@ export default function TeamView() {
           emptyState={<EmptyState title={view.labels.inviteEmpty} />}
         />
       </Section>
+
+      <TeamAgreementPanel view={view.agreement} />
+      <TeamTransfersPanel view={view.transfers} />
 
       <Dialog
         open={view.editing !== null}
@@ -178,6 +128,8 @@ export default function TeamView() {
           </label>
         </div>
       </Dialog>
+
+      <TeamPropertyAccessDialog view={view.propertyAccess} />
     </div>
   );
 }

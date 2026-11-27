@@ -119,12 +119,20 @@ export const useSessionProvider = (client: SessionClient): SessionContextValue =
   );
 
   const can = useCallback<SessionContextValue['can']>(
-    (permission, hostId) =>
-      session?.permissions.some(
-        (grant) =>
-          grant.permission === permission &&
-          (grant.scopeType === 'PLATFORM' || hostId === undefined || hostId === null || grant.scopeId === hostId),
-      ) ?? false,
+    (permission, hostId, propertyId) =>
+      session?.permissions.some((grant) => {
+        if (grant.permission !== permission) return false;
+        if (grant.scopeType === 'PLATFORM') return true;
+        if (propertyId) {
+          if (grant.scopeType === 'PROPERTY') return grant.scopeId === propertyId;
+          return Boolean(hostId) && grant.scopeType === 'HOST' && grant.scopeId === hostId;
+        }
+        if (hostId) {
+          if (grant.scopeType === 'HOST') return grant.scopeId === hostId;
+          return grant.scopeType === 'PROPERTY' && grant.hostId === hostId;
+        }
+        return true;
+      }) ?? false,
     [session],
   );
 

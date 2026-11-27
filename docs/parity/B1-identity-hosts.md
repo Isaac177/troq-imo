@@ -29,3 +29,25 @@ Verification on 26/11/2026: `cargo check --workspace --all-targets` and `cargo t
 - Contact migration from TROQ auth is part of cutover C1.
 
 - Registration and invitation cities: a verified email may have pending invitations in several cities. Registration must not be blocked or have its home city selected by an unsolicited invitation. Show a warning after OTP verification listing eligible invitation cities while preserving the user's choice; the response contract, generated client and guest UI remain open.
+
+## Property grants, agreements and ownership transfers
+
+| Legacy capability | Legacy location | Mungini location | Status |
+|---|---|---|---|
+| Property-scoped grants | `auth-service` `stay_property_assignments`, scoped grants | `identity/directory.rs`, `identity/property_grants.rs`, `GET /api/host/hosts/{hostId}/property-grants`, `PUT /api/host/hosts/{hostId}/members/{userId}/property-grants`, migration reuse of `identity_grants` | implemented: a property grant is accepted only when the property belongs to the same host and the account home city, and the member is active. Owners and managers can replace a member's property grant set. Host team UI is wired. |
+| Agreement versions and acceptance | `stay_agreement_versions`, `stay_agreement_acceptances` | `migration 00033`, `identity/agreements.rs`, admin `/api/admin/agreements`, host `/api/host/hosts/{hostId}/agreement`, seeds | implemented: publish and retire versions, host owner acceptance, admin and host screens. Host property publish and revision submit require current acceptance; other actions are not blocked. |
+| Ownership transfer | `stay_ownership_transfers` | `migration 00033`, `identity/transfers.rs`, host transfer routes, seeds | implemented: owner requests a transfer to an active member in the same home city, target accepts, sender cancels, expiry and one pending transfer per host. Notifications for these events are not queued yet. |
+| Property grant effective UI scope | legacy scoped grants | `packages/session` `can` | partial: backend enforcement is complete. Screens that pass a property id receive property-scoped access; screens that gate only on host see host grants and hide property-only actions. A property-aware session shape is still needed for full UI parity. |
+
+## Open
+
+- Agreement enforcement: property publish and revision submit are enforced. Decide whether reservation acceptance and payout also require acceptance.
+- Transfer notifications: add catalog entries and bilingual copy for request, acceptance and cancellation.
+- Property-scoped session shape: expose property grants per host so `can` can gate actions on a specific property.
+
+## Account security
+
+| Legacy capability | Legacy location | Mungini location | Status |
+|---|---|---|---|
+| Change login contact with OTP | legacy profile editing | `identity/contact_change.rs`, `/api/guest/profile/contact/otp`, `/api/guest/profile/contact`, guest and host editors | implemented: the new contact is validated and must be unique, the OTP proof is single use, email verification timestamp is updated, and the session reloads after the change. Type-checked; no live provider check. |
+| Change password | legacy password login | `identity/contact_change.rs`, `/api/guest/profile/password`, guest and host editors | implemented: current Argon2 or bcrypt password is verified off-thread and the new password is hashed with Argon2. Existing sessions are not revoked. |

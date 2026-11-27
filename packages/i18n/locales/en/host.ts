@@ -147,6 +147,7 @@ export const host = {
     LISTING_VERSION_CONFLICT: 'This revision changed. Reload and try again.',
     LISTING_ARCHIVED: 'Archived properties cannot be edited.',
     CHECK_IN_WINDOW_INVALID: 'Check-in until must be after check-in from.',
+    AGREEMENT_REQUIRED: 'Accept the current host agreement in Team before submitting a revision.',
     FORBIDDEN: 'You do not have permission for this action.',
   },
   photoErrors: {
@@ -177,6 +178,7 @@ export const host = {
   confirmArchiveTitle: 'Archive this property?',
   confirmArchiveBody: 'Archived properties leave the catalogue. This is refused while upcoming stays exist.',
   lifecycleSaved: 'Property updated.',
+  agreementRequired: 'Accept the host agreement in Team before publishing.',
   blockers: 'Missing before publishing',
   blockerLabels: {
     MISSING_NAME_EN: 'English name',

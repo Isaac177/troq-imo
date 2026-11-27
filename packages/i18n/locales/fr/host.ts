@@ -147,6 +147,7 @@ export const host = {
     LISTING_VERSION_CONFLICT: 'Cette révision a changé. Rechargez et réessayez.',
     LISTING_ARCHIVED: 'Les hébergements archivés ne peuvent pas être modifiés.',
     CHECK_IN_WINDOW_INVALID: 'L’heure de fin d’arrivée doit suivre l’heure de début.',
+    AGREEMENT_REQUIRED: 'Acceptez le contrat hôte en vigueur dans Équipe avant de soumettre une révision.',
     FORBIDDEN: 'Vous n’avez pas la permission pour cette action.',
   },
   photoErrors: {
@@ -177,6 +178,7 @@ export const host = {
   confirmArchiveTitle: 'Archiver cet h\u00e9bergement ?',
   confirmArchiveBody: 'Les h\u00e9bergements archiv\u00e9s quittent le catalogue. L\u2019action est refus\u00e9e s\u2019il reste des s\u00e9jours \u00e0 venir.',
   lifecycleSaved: 'H\u00e9bergement mis \u00e0 jour.',
+  agreementRequired: 'Acceptez le contrat h\u00f4te dans \u00c9quipe avant de publier.',
   blockers: 'Manque avant publication',
   blockerLabels: {
     MISSING_NAME_EN: 'Nom en anglais',

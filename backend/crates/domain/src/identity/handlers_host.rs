@@ -10,6 +10,9 @@ use super::api_types::MessageResponse;
 use super::clear_override::clear_host_override;
 use super::manage_overrides::{set_host_override, HostOverride, SetHostOverride};
 use super::team::{list_members, remove_member, set_member_permissions, MemberView, SetMemberPermissions};
+use super::property_grants::{list_property_grants, set_property_grants, PropertyGrantView, SetPropertyGrants};
+use super::agreements::{self, HostAgreementView};
+use super::transfers::{self, CreateTransfer, TransferView};
 use crate::hosts::{self, HostContact, HostMembership, UpdateHostContact};
 
 fn body<T>(input: std::result::Result<Json<T>, JsonRejection>) -> Result<T> {
@@ -59,6 +62,31 @@ pub async fn update_contact<S>(
 where S: KernelState + Clone + Send + Sync + 'static {
     let contact = hosts::update_contact(state.kernel().db.pool(), &actor, &host_id, body(input)?).await?;
     Ok(Json(Envelope::ok(contact, id)))
+}
+
+#[utoipa::path(
+    get, path = "/api/host/hosts/{hostId}/property-grants", operation_id = "host_property_grants_list",
+    params(("hostId" = String, Path)),
+    responses((status = 200, body = Envelope<Vec<PropertyGrantView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
+)]
+pub async fn list_property_access<S>(
+    State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(host_id): Path<String>,
+) -> Result<Json<Envelope<Vec<PropertyGrantView>>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(list_property_grants(state.kernel().db.pool(), &actor, &host_id).await?, id)))
+}
+
+#[utoipa::path(
+    put, path = "/api/host/hosts/{hostId}/members/{userId}/property-grants", operation_id = "host_property_grants_set",
+    params(("hostId" = String, Path), ("userId" = String, Path)), request_body = SetPropertyGrants,
+    responses((status = 200, body = Envelope<Vec<PropertyGrantView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
+)]
+pub async fn set_property_access<S>(
+    State(state): State<S>, actor: Actor, RequestId(id): RequestId,
+    Path((host_id, user_id)): Path<(String, String)>, input: std::result::Result<Json<SetPropertyGrants>, JsonRejection>,
+) -> Result<Json<Envelope<Vec<PropertyGrantView>>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(set_property_grants(state.kernel().db.pool(), &actor, &host_id, &user_id, body(input)?).await?, id)))
 }
 
 #[utoipa::path(
@@ -131,4 +159,64 @@ pub async fn clear_override<S>(
 where S: KernelState + Clone + Send + Sync + 'static {
     clear_host_override(state.kernel().db.pool(), &actor, &host_id, &override_id).await?;
     Ok(Json(Envelope::ok(MessageResponse { message: "host.member.override_cleared".into() }, id)))
+}
+
+#[utoipa::path(
+    get, path = "/api/host/hosts/{hostId}/agreement", operation_id = "host_agreement_get",
+    params(("hostId" = String, Path)),
+    responses((status = 200, body = Envelope<HostAgreementView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
+)]
+pub async fn get_agreement<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(host_id): Path<String>) -> Result<Json<Envelope<HostAgreementView>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(agreements::current_for_host(state.kernel().db.pool(), &actor, &host_id).await?, id)))
+}
+
+#[utoipa::path(
+    post, path = "/api/host/hosts/{hostId}/agreement/{versionId}/accept", operation_id = "host_agreement_accept",
+    params(("hostId" = String, Path), ("versionId" = String, Path)),
+    responses((status = 200, body = Envelope<HostAgreementView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
+)]
+pub async fn accept_agreement<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path((host_id, version_id)): Path<(String, String)>) -> Result<Json<Envelope<HostAgreementView>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(agreements::accept(state.kernel().db.pool(), &actor, &host_id, &version_id).await?, id)))
+}
+
+#[utoipa::path(
+    get, path = "/api/host/hosts/{hostId}/transfers", operation_id = "host_transfers_list",
+    params(("hostId" = String, Path)),
+    responses((status = 200, body = Envelope<Vec<TransferView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
+)]
+pub async fn list_transfers<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(host_id): Path<String>) -> Result<Json<Envelope<Vec<TransferView>>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(transfers::list(state.kernel().db.pool(), &actor, &host_id).await?, id)))
+}
+
+#[utoipa::path(
+    post, path = "/api/host/hosts/{hostId}/transfers", operation_id = "host_transfers_create",
+    params(("hostId" = String, Path)), request_body = CreateTransfer,
+    responses((status = 200, body = Envelope<TransferView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 409, body = ErrorBody))
+)]
+pub async fn create_transfer<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(host_id): Path<String>, input: std::result::Result<Json<CreateTransfer>, JsonRejection>) -> Result<Json<Envelope<TransferView>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(transfers::create(state.kernel().db.pool(), &actor, &host_id, body(input)?).await?, id)))
+}
+
+#[utoipa::path(
+    post, path = "/api/host/hosts/{hostId}/transfers/{transferId}/accept", operation_id = "host_transfers_accept",
+    params(("hostId" = String, Path), ("transferId" = String, Path)),
+    responses((status = 200, body = Envelope<TransferView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
+)]
+pub async fn accept_transfer<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path((host_id, transfer_id)): Path<(String, String)>) -> Result<Json<Envelope<TransferView>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(transfers::accept(state.kernel().db.pool(), &actor, &host_id, &transfer_id).await?, id)))
+}
+
+#[utoipa::path(
+    post, path = "/api/host/hosts/{hostId}/transfers/{transferId}/cancel", operation_id = "host_transfers_cancel",
+    params(("hostId" = String, Path), ("transferId" = String, Path)),
+    responses((status = 200, body = Envelope<TransferView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
+)]
+pub async fn cancel_transfer<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path((host_id, transfer_id)): Path<(String, String)>) -> Result<Json<Envelope<TransferView>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(transfers::cancel(state.kernel().db.pool(), &actor, &host_id, &transfer_id).await?, id)))
 }

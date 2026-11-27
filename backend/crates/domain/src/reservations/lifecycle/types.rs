@@ -207,6 +207,32 @@ pub struct OperatorReservationQuery {
     pub page_size: Option<u32>,
 }
 
+#[derive(Debug, Deserialize, Default, IntoParams)]
+#[serde(rename_all = "camelCase", default)]
+#[into_params(parameter_in = Query)]
+pub struct OperatorSummaryQuery {
+    pub host_id: String,
+    pub property_id: Option<String>,
+    pub search: Option<String>,
+    pub check_in_from: Option<NaiveDate>,
+    pub check_in_to: Option<NaiveDate>,
+}
+
+#[derive(Debug, Serialize, sqlx::FromRow, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OperatorReservationCounts {
+    pub total: i64,
+    pub requested: i64,
+    pub pending_payment: i64,
+    pub confirmed: i64,
+    pub checked_in: i64,
+    pub checked_out: i64,
+    pub cancelled: i64,
+    pub no_show: i64,
+    pub declined: i64,
+    pub expired: i64,
+}
+
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OperatorReservationView {

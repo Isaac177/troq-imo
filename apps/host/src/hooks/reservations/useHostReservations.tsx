@@ -5,18 +5,19 @@ import { useDebouncedValue, type TableColumn } from '@mungini/ui-web';
 import { formatCdf, formatIsoDay } from '@mungini/utils';
 import { hostApi } from '@/services/host/host.api';
 import { listReservations } from '@/services/reservations/reservations.api';
-import type { HostReservation, PropertyOption, ReservationState } from '@/types/reservations/reservations';
+import { useReservationCreditStrip } from '@/hooks/reservations/useReservationCreditStrip';
+import { useReservationStatusCounts } from '@/hooks/reservations/useReservationStatusCounts';
+import { useReservationSummaryCards } from '@/hooks/reservations/useReservationSummaryCards';
+import type { HostReservation, PropertyOption } from '@/types/reservations/reservations';
 
 const PAGE_SIZE = 20;
-
-const STATES: ReservationState[] = ['PENDING_PAYMENT', 'REQUESTED', 'CONFIRMED', 'DECLINED', 'CANCELLED', 'EXPIRED', 'CHECKED_IN', 'CHECKED_OUT', 'NO_SHOW'];
 
 export const useHostReservations = () => {
   const { t, i18n } = useTranslation('hostReservations');
   const { t: th } = useTranslation('host');
   const translate = t as unknown as (key: string) => string;
   const translateHost = th as unknown as (key: string) => string;
-  const { session, client } = useSession();
+  const { session, client, can } = useSession();
   const hosts = session?.hosts ?? [];
   const [hostId, setHostId] = useState(hosts[0]?.hostId ?? '');
   const [state, setState] = useState('all');
@@ -95,10 +96,34 @@ export const useHostReservations = () => {
     };
   }, [client, hostId, propertyId, state, term, range.start, range.end, page, locale, refreshToken, translate]);
 
-  const stateOptions = useMemo(
-    () => [{ value: 'all', label: translate('allStates') }, ...STATES.map((value) => ({ value, label: translate(`states.${value}`) }))],
-    [translate],
-  );
+  const counts = useReservationStatusCounts({
+    client,
+    hostId,
+    propertyId: propertyId === 'all' ? '' : propertyId,
+    search: term,
+    checkInFrom: range.start,
+    checkInTo: range.end,
+    refreshToken,
+    translate,
+  });
+  const summary = useReservationSummaryCards({
+    client,
+    hostId,
+    propertyId,
+    enabled: Boolean(hostId) && can('analytics.read', hostId),
+    refreshToken,
+    language: i18n.language,
+    translate,
+  });
+  const credit = useReservationCreditStrip({
+    client,
+    hostId,
+    enabled: Boolean(hostId) && can('billing.read', hostId),
+    refreshToken,
+    language: i18n.language,
+    translate,
+  });
+
   const propertyOptions = useMemo(
     () => [{ value: 'all', label: translate('allProperties') }, ...properties],
     [properties, translate],
@@ -169,7 +194,10 @@ export const useHostReservations = () => {
     loading,
     error,
     columns,
-    stateOptions,
+    tabItems: counts.tabItems,
+    countsError: counts.error,
+    summary,
+    credit,
     propertyOptions,
     selected,
     setSelected,

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Download, Search } from 'lucide-react';
-import { Button, DateRangePicker, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
+import { Button, DateRangePicker, EmptyState, FadeIn, Input, PagedTable, Section, Select, UnderlineTabs } from '@mungini/ui-web';
+import ReservationCreditStrip from '@/components/reservations/ReservationCreditStrip';
 import ReservationDrawer from '@/components/reservations/ReservationDrawer';
+import ReservationSummaryCards from '@/components/reservations/ReservationSummaryCards';
 import { useHostReservations } from '@/hooks/reservations/useHostReservations';
 import { useReservationsExport } from '@/hooks/reservations/useReservationsExport';
 
@@ -42,9 +44,6 @@ export default function ReservationsView() {
             <div className="w-full sm:w-[180px]">
               <Select options={view.propertyOptions} value={view.propertyId} onValueChange={view.setPropertyId} ariaLabel={view.labels.propertyFilter} />
             </div>
-            <div className="w-full sm:w-[180px]">
-              <Select options={view.stateOptions} value={view.state} onValueChange={view.setState} ariaLabel={view.labels.statusFilter} />
-            </div>
             <div className="w-full sm:w-[220px]">
               <DateRangePicker value={view.range} onChange={view.setRange} ariaLabel={view.labels.checkInRange} placeholder={view.labels.checkInRange} clearable />
             </div>
@@ -69,22 +68,30 @@ export default function ReservationsView() {
           </div>
         }
       >
+        {view.credit.visible ? <ReservationCreditStrip credit={view.credit} /> : null}
+        {view.credit.error ? <p role="status" className="text-label text-muted-foreground">{view.credit.error}</p> : null}
+        {view.summary.visible ? <ReservationSummaryCards items={view.summary.items} /> : null}
+        {view.summary.error ? <p role="status" className="text-label text-muted-foreground">{view.summary.error}</p> : null}
+        <UnderlineTabs items={view.tabItems} value={view.state} onChange={view.setState} ariaLabel={view.labels.statusFilter} />
+        {view.countsError ? <p role="status" className="text-label text-muted-foreground">{view.countsError}</p> : null}
         {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
         {exporter.error ? <p role="alert" className="text-label text-destructive">{exporter.error}</p> : null}
         {exporter.notice ? <p role="status" className="text-label text-muted-foreground">{exporter.notice}</p> : null}
-        <PagedTable
-          rows={view.rows}
-          columns={view.columns}
-          getRowId={(row) => row.id}
-          page={view.page}
-          pageSize={view.pageSize}
-          total={view.total}
-          onPageChange={view.setPage}
-          ariaLabel={view.labels.title}
-          loading={view.loading}
-          onRowClick={(row) => view.setSelected(row.id)}
-          emptyState={<EmptyState title={view.labels.empty} />}
-        />
+        <FadeIn swapKey={view.state}>
+          <PagedTable
+            rows={view.rows}
+            columns={view.columns}
+            getRowId={(row) => row.id}
+            page={view.page}
+            pageSize={view.pageSize}
+            total={view.total}
+            onPageChange={view.setPage}
+            ariaLabel={view.labels.title}
+            loading={view.loading}
+            onRowClick={(row) => view.setSelected(row.id)}
+            emptyState={<EmptyState title={view.labels.empty} />}
+          />
+        </FadeIn>
       </Section>
       <ReservationDrawer reservationId={view.selected} onClose={() => view.setSelected(null)} onChanged={view.refresh} />
     </>

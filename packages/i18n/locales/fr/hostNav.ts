@@ -8,6 +8,7 @@ export const hostNav = {
   navCases: 'Dossiers',
   navCalendar: 'Calendrier',
   navCredits: 'Crédits',
+  navSettlements: 'Décomptes',
   navRates: 'Tarifs',
   navReviews: 'Avis',
   navNotifications: 'Notifications',

@@ -124,7 +124,7 @@ export const useProperties = () => {
     setLifecycleBusy(false);
     if (result.error || !result.data) {
       setAction(null);
-      setLifecycleError(translate('error'));
+      setLifecycleError(result.error === 'AGREEMENT_REQUIRED' ? translate('agreementRequired') : translate('error'));
       setBlockers(result.blockers);
       return;
     }

@@ -1,4 +1,4 @@
-import { BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
+import { BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -16,6 +16,8 @@ import TasksView from '@/views/tasks/TasksView';
 import CreditsView from '@/views/credits/CreditsView';
 import AmenitiesView from '@/views/amenities/AmenitiesView';
 import CatalogView from '@/views/catalog/CatalogView';
+import AgreementsView from '@/views/agreements/AgreementsView';
+import SettlementsView from '@/views/settlements/SettlementsView';
 import type { ModuleDefinition } from '@/types/modules/module';
 
 export const moduleRegistry: ModuleDefinition[] = [
@@ -52,6 +54,11 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'hosts.review_applications',
   },
   {
+    id: 'agreements', component: AgreementsView, labelKey: 'navAgreements',
+    section: 'sectionOperations', route: '/agreements', icon: ScrollText,
+    permission: 'hosts.review_applications',
+  },
+  {
     id: 'guests',
     component: GuestsView,
     labelKey: 'navGuests',
@@ -79,6 +86,11 @@ export const moduleRegistry: ModuleDefinition[] = [
     id: 'credits', component: CreditsView, labelKey: 'navCredits',
     section: 'sectionOperations', route: '/credits', icon: Wallet,
     permission: 'properties.moderate',
+  },
+  {
+    id: 'settlements', component: SettlementsView, labelKey: 'navSettlements',
+    section: 'sectionOperations', route: '/settlements', icon: ReceiptText,
+    permission: 'billing.settlements',
   },
   {
     id: 'amenities', component: AmenitiesView, labelKey: 'navAmenities',

@@ -33,6 +33,7 @@ VALUES
     ('seed-grant-admin-reviews-moderate', 'seed-user-platform-admin', 'reviews.moderate', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-reservations-read', 'seed-user-platform-admin', 'reservations.read', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-billing-read', 'seed-user-platform-admin', 'billing.read', 'PLATFORM', NULL, NULL, NULL),
+    ('seed-grant-admin-billing-settlements', 'seed-user-platform-admin', 'billing.settlements', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-audit-read', 'seed-user-platform-admin', 'audit.read', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-analytics-read', 'seed-user-platform-admin', 'analytics.read', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-kin-hosts-review', 'seed-user-platform-kin', 'hosts.review_applications', 'PLATFORM', NULL, NULL, NULL),

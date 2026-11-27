@@ -30,11 +30,23 @@ pub use registration_otp::{consume_verification, issue_registration_otp, purge_e
 mod account;
 pub use account::{register, update_profile, ProfileLanguage, RegisterInput, UpdateProfileInput};
 
+mod contact_change;
+pub use contact_change::{change_contact, change_password, issue_contact_otp, ContactChangeInput, ContactOtpInput, PasswordChangeInput};
+
 mod presets;
 pub use presets::{is_delegable, preset, DELEGABLE, PLATFORM_ONLY, PRESETS};
 
 mod team;
 pub use team::{list_members, remove_member, set_member_permissions, MemberOverride, MemberView, SetMemberPermissions};
+
+mod property_grants;
+pub use property_grants::{list_property_grants, set_property_grants, PropertyGrantView, SetPropertyGrants};
+
+mod agreements;
+pub use agreements::{accept as accept_agreement, admin_list as list_agreements, create as create_agreement, current_for_host as current_agreement, ensure_accepted as ensure_agreement_accepted, publish as publish_agreement, retire as retire_agreement, AgreementInput, AgreementView, HostAgreementView};
+
+mod transfers;
+pub use transfers::{accept as accept_transfer, cancel as cancel_transfer, create as create_transfer, list as list_transfers, CreateTransfer, TransferView};
 
 mod accept_invitation;
 mod invitation_inbox;
@@ -49,6 +61,8 @@ mod handlers_host;
 mod handlers_invitations;
 mod handlers_public;
 mod handlers_session;
+mod handlers_contact;
+mod handlers_admin_identity;
 mod routes;
 
 pub use routes::{admin_routes, guest_routes, host_routes, openapi, public_routes};

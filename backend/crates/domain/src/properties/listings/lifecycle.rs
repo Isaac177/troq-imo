@@ -42,6 +42,9 @@ pub async fn apply(
         .ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))?;
     actor.ensure_city(kernel::City::from_code(&property.city)?)?;
     ensure_version(property.version, input.expected_version)?;
+    if input.action == "PUBLISH" && !platform {
+        crate::identity::ensure_agreement_accepted(&mut *tx, &property.operator_id).await?;
+    }
     let step = transition(&mut tx, &property, &input.action, platform).await?;
     queries::set_property_status(&mut tx, &property.id, step.status).await?;
     let data = payload(&mut tx, &property.id, None, json!({ "status": step.status })).await?;

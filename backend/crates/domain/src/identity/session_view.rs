@@ -24,6 +24,7 @@ pub struct PermissionGrantView {
     pub permission: String,
     pub scope_type: String,
     pub scope_id: Option<String>,
+    pub host_id: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -52,6 +53,14 @@ fn scope_view(scope: &Scope) -> (String, Option<String>) {
     }
 }
 
+fn host_for(scope: &Scope, property_hosts: &std::collections::HashMap<String, String>) -> Option<String> {
+    match scope {
+        Scope::Platform => None,
+        Scope::Host(id) => Some(id.as_str().to_string()),
+        Scope::Property(id) => property_hosts.get(id.as_str()).cloned(),
+    }
+}
+
 pub async fn session_view(pool: &PgPool, actor: &Actor) -> Result<SessionView> {
     let row = sqlx::query_as::<_, AccountRow>(
         "SELECT id, first_name, last_name, email, phone, role, preferred_language FROM identity_users WHERE id = $1 AND status = 'ACTIVE'",
@@ -70,13 +79,22 @@ pub async fn session_view(pool: &PgPool, actor: &Actor) -> Result<SessionView> {
     .into_iter()
     .map(|(host_id, display_name, is_owner)| SessionHost { host_id, display_name, is_owner })
     .collect();
+    let property_hosts: std::collections::HashMap<String, String> = sqlx::query_as::<_, (String, String)>(
+        "SELECT scope_id, host_id FROM identity_grants WHERE user_id = $1 AND scope_type = 'PROPERTY' AND host_id IS NOT NULL",
+    )
+    .bind(&id)
+    .fetch_all(pool)
+    .await?
+    .into_iter()
+    .collect();
     let mut permissions: Vec<PermissionGrantView> = actor
         .access
         .grants
         .iter()
         .map(|grant| {
             let (scope_type, scope_id) = scope_view(&grant.scope);
-            PermissionGrantView { permission: grant.permission.clone(), scope_type, scope_id }
+            let host_id = host_for(&grant.scope, &property_hosts);
+            PermissionGrantView { permission: grant.permission.clone(), scope_type, scope_id, host_id }
         })
         .collect();
     permissions.sort_by(|left, right| {

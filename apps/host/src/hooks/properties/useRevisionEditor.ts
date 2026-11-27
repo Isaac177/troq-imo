@@ -4,7 +4,7 @@ import { useSession } from '@mungini/session';
 import { listAmenities, submitRevision, updateRevision } from '@/services/properties/properties.api';
 import type { Amenity, ListingContent, Revision } from '@/services/properties/properties.api';
 
-const KNOWN_ERRORS = ['REVISION_NOT_FOUND', 'REVISION_ALREADY_OPEN', 'LISTING_NOT_READY', 'LISTING_STATUS_INVALID', 'LISTING_VERSION_CONFLICT', 'LISTING_ARCHIVED', 'CHECK_IN_WINDOW_INVALID', 'FORBIDDEN'];
+const KNOWN_ERRORS = ['REVISION_NOT_FOUND', 'REVISION_ALREADY_OPEN', 'LISTING_NOT_READY', 'LISTING_STATUS_INVALID', 'LISTING_VERSION_CONFLICT', 'LISTING_ARCHIVED', 'CHECK_IN_WINDOW_INVALID', 'AGREEMENT_REQUIRED', 'FORBIDDEN'];
 
 export const useRevisionEditor = (propertyId: string | null, revision: Revision | null, onSaved: (next: Revision) => void, onSubmitted: () => void) => {
   const { t } = useTranslation('host');

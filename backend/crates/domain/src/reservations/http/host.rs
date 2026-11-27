@@ -10,12 +10,12 @@ use crate::reservations::amendments::propose::propose_operator_amendment;
 use crate::reservations::amendments::types::{AmendmentProposal, ProposeInput};
 use crate::reservations::lifecycle::decision::decide_request;
 use crate::reservations::lifecycle::operator_cancel::operator_cancel;
-use crate::reservations::lifecycle::operator_list::{export_operator_reservations, get_operator_reservation, list_operator_reservations};
+use crate::reservations::lifecycle::operator_list::{export_operator_reservations, get_operator_reservation, list_operator_reservations, summary as reservation_summary};
 use crate::reservations::lifecycle::special_request::decide_special_request;
 use crate::reservations::lifecycle::stay_flow::{transition, StayAction};
 use crate::reservations::lifecycle::types::{
-    DecisionInput, HostLocaleQuery, OperatorCancelInput, OperatorReservationQuery, OperatorReservationView,
-    ReservationView, SpecialRequestDecisionInput, VersionedAction,
+    DecisionInput, HostLocaleQuery, OperatorCancelInput, OperatorReservationCounts, OperatorReservationQuery, OperatorReservationView,
+    OperatorSummaryQuery, ReservationView, SpecialRequestDecisionInput, VersionedAction,
 };
 use crate::reservations::messages::service as messages;
 use crate::reservations::messages::types::{MessageView, MessagesQuery, SendMessageInput};
@@ -26,6 +26,14 @@ use crate::reservations::messages::types::{MessageView, MessagesQuery, SendMessa
 )]
 pub async fn list<S: AppState>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Params(query): Params<OperatorReservationQuery>) -> Reply<Page<OperatorReservationView>> {
     Ok(reply(list_operator_reservations(app_kernel(&state), &actor, query).await?, id))
+}
+
+#[utoipa::path(
+    get, path = "/api/host/reservations/summary", operation_id = "host_reservations_summary", params(OperatorSummaryQuery),
+    responses((status = 200, body = Envelope<OperatorReservationCounts>), (status = 404, body = ErrorBody))
+)]
+pub async fn reservation_summary_handler<S: AppState>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Params(query): Params<OperatorSummaryQuery>) -> Reply<OperatorReservationCounts> {
+    Ok(reply(reservation_summary(app_kernel(&state), &actor, query).await?, id))
 }
 
 #[utoipa::path(

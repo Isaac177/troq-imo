@@ -1,16 +1,40 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { hostApi, type InvitationView, type MemberView, type PermissionView, type PresetView } from '@/services/host/host.api';
+import { hostApi, type InvitationView, type MemberView } from '@/services/host/host.api';
+import { useTeamAgreement } from './useTeamAgreement';
+import { useTeamCopy } from './useTeamCopy';
+import { useTeamDirectory } from './useTeamDirectory';
+import { useTeamPropertyAccess } from './useTeamPropertyAccess';
+import { useTeamTransfers } from './useTeamTransfers';
 
 const PAGE_SIZE = 20;
+const PROPERTY_PERMISSIONS = [
+  'properties.read',
+  'properties.write',
+  'properties.configure',
+  'inventory.write',
+  'inventory.integrations',
+  'pricing.write',
+  'pricing.campaigns',
+  'reservations.read',
+  'reservations.write',
+  'reservations.guest_details',
+  'operations.checkin',
+  'operations.housekeeping',
+  'operations.maintenance',
+  'messages.write',
+  'cases.write',
+  'reviews.write',
+];
 
 export const useTeam = () => {
-  const { t } = useTranslation('host');
-  const translate = t as unknown as (key: string) => string;
-  const { session, client } = useSession();
+  const { copy, french } = useTeamCopy();
+  const { session, client, can, city, reload } = useSession();
   const api = useMemo(() => hostApi(client), [client]);
   const hosts = session?.hosts ?? [];
+  const userId = session?.user.id ?? '';
+  const permissionLabels = copy.permissionLabels as Record<string, string>;
+  const presetLabels = copy.presetLabels as Record<string, string>;
   const [hostId, setHostId] = useState(hosts[0]?.hostId ?? '');
   const [members, setMembers] = useState<MemberView[]>([]);
   const [memberTotal, setMemberTotal] = useState(0);
@@ -18,8 +42,7 @@ export const useTeam = () => {
   const [invitations, setInvitations] = useState<InvitationView[]>([]);
   const [invitationTotal, setInvitationTotal] = useState(0);
   const [invitationPage, setInvitationPage] = useState(1);
-  const [permissions, setPermissions] = useState<PermissionView[]>([]);
-  const [presets, setPresets] = useState<PresetView[]>([]);
+  const [refreshKey, setRefreshKey] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -30,17 +53,18 @@ export const useTeam = () => {
   const [email, setEmail] = useState('');
   const [preset, setPreset] = useState('');
 
+  const membership = hosts.find((host) => host.hostId === hostId);
+  const isOwner = membership?.isOwner ?? false;
+  const canManage = Boolean(hostId) && can('hosts.team', hostId);
+  const directory = useTeamDirectory({ client, hostId, canManage, refreshKey, city, french, permissionLabels });
+  const propertyPermissionNames = useMemo(
+    () => PROPERTY_PERMISSIONS.filter((name) => directory.permissions.some((item) => item.name === name)),
+    [directory.permissions],
+  );
+
   useEffect(() => {
     if (!hostId && hosts[0]) setHostId(hosts[0].hostId);
   }, [hosts, hostId]);
-
-  useEffect(() => {
-    void api.catalog().then((result) => {
-      if (result.error) return;
-      setPermissions(result.data?.permissions.filter((item) => item.delegable) ?? []);
-      setPresets(result.data?.presets.filter((item) => item.audience === 'HOST') ?? []);
-    });
-  }, [api]);
 
   useEffect(() => {
     if (!hostId) return;
@@ -51,7 +75,7 @@ export const useTeam = () => {
       if (!active) return;
       setLoading(false);
       if (memberResult.error || invitationResult.error) {
-        setError(t('error'));
+        setError(copy.error);
         return;
       }
       setMembers(memberResult.data?.items ?? []);
@@ -62,7 +86,38 @@ export const useTeam = () => {
     return () => {
       active = false;
     };
-  }, [api, hostId, memberPage, invitationPage, t]);
+  }, [api, hostId, memberPage, invitationPage, refreshKey]);
+
+  const refreshTeam = async () => {
+    await reload();
+    setRefreshKey((value) => value + 1);
+  };
+
+  const propertyAccess = useTeamPropertyAccess({
+    client,
+    hostId,
+    enabled: canManage,
+    properties: directory.properties,
+    grants: directory.grants,
+    permissionNames: propertyPermissionNames,
+    onGrantsChange: directory.setGrants,
+    onNotice: setNotice,
+    onError: setError,
+  });
+
+  const agreement = useTeamAgreement({ client, hostId, enabled: canManage, timeZone: directory.timeZone, onNotice: setNotice, onError: setError });
+
+  const transfers = useTeamTransfers({
+    client,
+    hostId,
+    userId,
+    isOwner,
+    timeZone: directory.timeZone,
+    members: directory.memberOptions,
+    onCompleted: refreshTeam,
+    onNotice: setNotice,
+    onError: setError,
+  });
 
   const openEditor = (member: MemberView) => {
     setEditing(member);
@@ -77,38 +132,38 @@ export const useTeam = () => {
     if (!editing) return;
     const result = await api.setPermissions(hostId, editing.userId, draft);
     if (result.error) {
-      setError(t('error'));
+      setError(copy.error);
       return;
     }
     setMembers((current) => current.map((member) => (member.userId === editing.userId ? { ...member, permissions: draft } : member)));
     setEditing(null);
-    setNotice(t('saved'));
+    setNotice(copy.saved);
   };
 
   const removeMember = async (member: MemberView) => {
     const result = await api.removeMember(hostId, member.userId);
     if (result.error) {
-      setError(t('error'));
+      setError(copy.error);
       return;
     }
     setMembers((current) => current.filter((item) => item.userId !== member.userId));
     setMemberTotal((current) => Math.max(0, current - 1));
-    setNotice(t('removed'));
+    setNotice(copy.removed);
   };
 
   const sendInvite = async () => {
-    const selected = presets.find((item) => item.code === preset);
+    const selected = directory.presets.find((item) => item.code === preset);
     if (!selected) return;
     setInviteError(null);
     const result = await api.invite(hostId, email.trim(), selected.permissions);
     if (result.error) {
-      setInviteError(result.error === 'INVITEE_CITY_MISMATCH' ? t('inviteCityMismatch') : t('error'));
+      setInviteError(result.error === 'INVITEE_CITY_MISMATCH' ? copy.inviteCityMismatch : copy.error);
       return;
     }
     setInviteOpen(false);
     setEmail('');
     setPreset('');
-    setNotice(t('movedToInvitations'));
+    setNotice(copy.movedToInvitations);
     const refreshed = await api.invitations(hostId, invitationPage, PAGE_SIZE);
     setInvitations(refreshed.data?.items ?? []);
     setInvitationTotal(refreshed.data?.total ?? 0);
@@ -117,7 +172,7 @@ export const useTeam = () => {
   const revoke = async (invitation: InvitationView) => {
     const result = await api.revokeInvitation(hostId, invitation.id);
     if (result.error) {
-      setError(t('error'));
+      setError(copy.error);
       return;
     }
     setInvitations((current) => current.filter((item) => item.id !== invitation.id));
@@ -136,8 +191,8 @@ export const useTeam = () => {
     invitationTotal,
     invitationPage,
     setInvitationPage,
-    permissions,
-    presets,
+    permissions: directory.permissions,
+    presets: directory.presets,
     loading,
     error,
     notice,
@@ -158,27 +213,35 @@ export const useTeam = () => {
     sendInvite,
     revoke,
     pageSize: PAGE_SIZE,
+    canManage,
+    isOwner,
+    memberGrants: directory.memberGrants,
+    propertyAccess,
+    agreement,
+    transfers,
     labels: {
-      title: t('teamTitle'),
-      subtitle: t('teamSubtitle'),
-      members: t('members'),
-      invitations: t('invitations'),
-      member: t('member'),
-      owner: t('owner'),
-      permissions: t('permissions'),
-      save: t('savePermissions'),
-      remove: t('removeMember'),
-      invite: t('invite'),
-      email: t('inviteEmail'),
-      inviteSend: t('inviteSend'),
-      inviteCityHint: t('inviteCityHint'),
-      inviteEmpty: t('inviteEmpty'),
-      membersEmpty: t('membersEmpty'),
-      cancel: t('cancel'),
-      revoke: t('revoke'),
-      error: t('error'),
-      permissionLabels: (permission: string) => translate(`permissionLabels.${permission}`),
-      presetLabels: (code: string) => translate(`presetLabels.${code}`),
+      title: copy.title,
+      subtitle: copy.subtitle,
+      members: copy.members,
+      invitations: copy.invitations,
+      member: copy.member,
+      owner: copy.owner,
+      permissions: copy.permissions,
+      save: copy.savePermissions,
+      remove: copy.removeMember,
+      invite: copy.invite,
+      email: copy.inviteEmail,
+      inviteSend: copy.inviteSend,
+      inviteCityHint: copy.inviteCityHint,
+      inviteEmpty: copy.invitationsEmpty,
+      membersEmpty: copy.membersEmpty,
+      cancel: copy.cancel,
+      revoke: copy.revoke,
+      error: copy.error,
+      permissionLabels: (permission: string) => permissionLabels[permission] ?? permission,
+      presetLabels: (code: string) => presetLabels[code] ?? code,
     },
   };
 };
+
+export type TeamView = ReturnType<typeof useTeam>;
