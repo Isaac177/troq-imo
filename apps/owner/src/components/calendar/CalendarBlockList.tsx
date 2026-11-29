@@ -20,7 +20,7 @@ export default function CalendarBlockList({ rows, empty, removeLabel, onRemove }
             <span className="block truncate font-medium text-foreground">{row.reason}</span>
             <span className="block truncate text-label text-muted-foreground">{row.unit} · {row.start} – {row.end}</span>
           </span>
-          {onRemove && removeLabel ? <Button size="sm" variant="outline" icon={<Ban />} collapseLabel aria-label={removeLabel} title={removeLabel} onClick={() => onRemove(row)}>{removeLabel}</Button> : null}
+          {onRemove && removeLabel ? <Button size="sm" variant="outlineDanger" icon={<Ban />} collapseLabel aria-label={removeLabel} title={removeLabel} onClick={() => onRemove(row)}>{removeLabel}</Button> : null}
         </li>
       ))}
     </ul>

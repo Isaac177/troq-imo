@@ -1,7 +1,8 @@
+import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { Thumbnail, useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { listProperties } from '@/services/properties/properties.api';
 import type { AdminProperty } from '@/types/properties/properties';
@@ -77,7 +78,7 @@ export const useAdminProperties = () => {
         </div>
       ),
     },
-    { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => statusLabel(row.status) },
+    { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={statusLabel(row.status)} /> },
     { key: 'revisions', header: translate('openRevisions'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.openRevisions}</span> },
     { key: 'units', header: translate('unitTypes'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.unitTypeCount} / {row.unitCount}</span> },
     { key: 'city', header: translate('city'), hideBelow: 'sm', cell: (row) => row.city },

@@ -9,6 +9,7 @@ pub mod files;
 pub mod idempotency;
 pub mod ids;
 pub mod kernel;
+pub mod migrations;
 pub mod money;
 pub mod outbox;
 pub mod paging;

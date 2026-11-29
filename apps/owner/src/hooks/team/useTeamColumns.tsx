@@ -34,7 +34,7 @@ export const useTeamColumns = (view: TeamView) => {
             <Button variant="ghost" size="sm" icon={<ShieldCheck />} collapseLabel aria-label={view.labels.permissions} title={view.labels.permissions} onClick={() => view.openEditor(row)}>
               {view.labels.permissions}
             </Button>
-            <Button variant="ghost" size="sm" icon={<UserMinus />} collapseLabel aria-label={view.labels.remove} title={view.labels.remove} onClick={() => void view.removeMember(row)}>
+            <Button variant="ghostDanger" size="sm" icon={<UserMinus />} collapseLabel aria-label={view.labels.remove} title={view.labels.remove} onClick={() => void view.removeMember(row)}>
               {view.labels.remove}
             </Button>
           </div>
@@ -50,7 +50,7 @@ export const useTeamColumns = (view: TeamView) => {
       header: '',
       align: 'right',
       cell: (row) => (
-        <Button variant="ghost" size="sm" icon={<Ban />} collapseLabel aria-label={view.labels.revoke} title={view.labels.revoke} onClick={() => void view.revoke(row)}>
+        <Button variant="ghostDanger" size="sm" icon={<Ban />} collapseLabel aria-label={view.labels.revoke} title={view.labels.revoke} onClick={() => void view.revoke(row)}>
           {view.labels.revoke}
         </Button>
       ),

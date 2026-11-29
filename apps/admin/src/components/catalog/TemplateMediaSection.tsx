@@ -49,7 +49,7 @@ export default function TemplateMediaSection({ templateId, onChanged }: Props) {
               <Button size="icon" variant="ghost" disabled={index === view.media.length - 1} aria-label={view.labels.moveDown} title={view.labels.moveDown} onClick={() => view.move(photo, 1)}>
                 <ArrowDown />
               </Button>
-              <Button size="sm" variant="outline" icon={<Trash2 />} collapseLabel aria-label={view.labels.removePhoto} title={view.labels.removePhoto} onClick={() => view.setRemoveTarget(photo)}>
+              <Button size="sm" variant="outlineDanger" icon={<Trash2 />} collapseLabel aria-label={view.labels.removePhoto} title={view.labels.removePhoto} onClick={() => view.setRemoveTarget(photo)}>
                 {view.labels.removePhoto}
               </Button>
             </div>
@@ -60,7 +60,7 @@ export default function TemplateMediaSection({ templateId, onChanged }: Props) {
       {view.uploadOpen ? (
         <div className="mt-3 flex animate-fade-in flex-col gap-3 border-t border-border pt-3">
           {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outlinePositive" size="sm">
             <label>
               <ImagePlus aria-hidden="true" />
               {view.labels.choosePhoto}

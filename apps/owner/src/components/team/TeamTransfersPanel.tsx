@@ -76,7 +76,7 @@ export default function TeamTransfersPanel({ view }: Props) {
                 ) : null}
                 {row.canCancel ? (
                   <Button
-                    variant="ghost"
+                    variant="ghostDanger"
                     size="sm"
                     icon={<X />}
                     collapseLabel

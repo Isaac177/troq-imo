@@ -32,8 +32,8 @@ export default function PropertyDetailView() {
           {view.blockerLabels.length > 0 ? <div><p className="text-label text-muted-foreground">{view.labels.blockers}</p><ul className="list-inside list-disc text-body">{view.blockerLabels.map((label) => <li key={label}>{label}</li>)}</ul></div> : null}
           <div className="flex flex-wrap gap-2">
             {view.canPublish ? <Button size="sm" variant="primary" icon={<CheckCircle2 />} onClick={() => view.openLifecycle('PUBLISH')}>{view.labels.publish}</Button> : null}
-            {view.canPause ? <Button size="sm" variant="outline" icon={<PauseCircle />} onClick={() => view.openLifecycle('PAUSE')}>{view.labels.pause}</Button> : null}
-            {view.canArchive ? <Button size="sm" variant="outline" icon={<Archive />} onClick={() => view.openLifecycle('ARCHIVE')}>{view.labels.archive}</Button> : null}
+            {view.canPause ? <Button size="sm" variant="outlineCaution" icon={<PauseCircle />} onClick={() => view.openLifecycle('PAUSE')}>{view.labels.pause}</Button> : null}
+            {view.canArchive ? <Button size="sm" variant="outlineDanger" icon={<Archive />} onClick={() => view.openLifecycle('ARCHIVE')}>{view.labels.archive}</Button> : null}
           </div>
         </Section>
         <EvidenceList recordType="property" recordId={view.propertyId} />

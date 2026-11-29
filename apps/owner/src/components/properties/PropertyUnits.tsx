@@ -26,7 +26,7 @@ export default function PropertyUnits({ propertyId, onChanged }: Props) {
             </div>
             <div className="flex gap-1">
               <Button size="sm" variant="ghost" onClick={() => view.openEdit(unit)}>{view.labels.editUnit}</Button>
-              <Button size="sm" variant="outline" onClick={() => view.setArchiveTarget(unit)}>{view.labels.unitArchive}</Button>
+              <Button size="sm" variant="outlineDanger" onClick={() => view.setArchiveTarget(unit)}>{view.labels.unitArchive}</Button>
             </div>
           </li>
         ))}

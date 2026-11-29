@@ -23,7 +23,7 @@ export const ActionMenu = ({ items, trigger, triggerLabel, align = 'end' }: Acti
           {items.map((item) => (
             <Fragment key={item.key}>
               {item.separatorBefore ? <DropdownPrimitive.Separator className={menuSeparatorClasses} /> : null}
-              <DropdownPrimitive.Item disabled={item.disabled} onSelect={item.onSelect} className={menuRowClasses(item.destructive)}>
+              <DropdownPrimitive.Item disabled={item.disabled} onSelect={item.onSelect} className={menuRowClasses(item)}>
                 {item.icon}
                 {item.label}
               </DropdownPrimitive.Item>

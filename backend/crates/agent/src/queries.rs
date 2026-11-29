@@ -3,9 +3,13 @@ use kernel::paging::PageRequest;
 use serde_json::Value;
 use sqlx::{PgConnection, PgPool};
 
-use crate::types::{AgentQuestionView, AgentStepView, TaskRow, COMPLETED, READY_FOR_REVIEW};
+use crate::evidence::CheckedEvidence;
+use crate::types::{
+    AgentEvidenceView, AgentQuestionView, AgentStepView, AttachmentRow, AttachmentView, EvidenceRow, ObservationView, TaskRow, COMPLETED,
+    READY_FOR_REVIEW,
+};
 
-const TASK_COLUMNS: &str = "id, city_id, owner_id, user_id, user_role, status, request, locale, allow_submit, property_id, offer_id, summary, error_code, current_step, step_count, retry_count, model, provider, input_tokens, output_tokens, version, created_at, updated_at";
+const TASK_COLUMNS: &str = "id, city_id, owner_id, user_id, user_role, status, request, locale, allow_submit, property_id, offer_id, summary, error_code, current_step, step_count, retry_count, model, version, created_at, updated_at";
 
 pub async fn find(pool: &PgPool, task_id: &str) -> Result<Option<TaskRow>> {
     let sql = format!("SELECT {TASK_COLUMNS} FROM agent_tasks WHERE id = $1");

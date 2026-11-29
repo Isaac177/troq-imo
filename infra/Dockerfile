@@ -19,5 +19,6 @@ ENTRYPOINT ["/sbin/tini", "--"]
 COPY --from=builder /mungini-api /usr/local/bin/mungini-api
 COPY --from=builder /app/migrations /migrations
 ENV APP_ENV=production
+ENV MIGRATIONS_DIR=/migrations
 EXPOSE 8080
 CMD ["mungini-api"]

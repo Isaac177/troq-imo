@@ -32,8 +32,8 @@ export default function CreditsView() {
         {view.summary ? (
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-3">
-              <StatCard label={view.labels.balance} value={view.balance} icon={<Wallet />} hint={view.labels.lowThreshold + ' ' + view.threshold} />
-              <StatCard label={view.labels.commissionRate} value={view.rate} icon={<Percent />} />
+              <StatCard label={view.labels.balance} value={view.balance} tone="positive" icon={<Wallet />} hint={view.labels.lowThreshold + ' ' + view.threshold} />
+              <StatCard label={view.labels.commissionRate} value={view.rate} tone="count" icon={<Percent />} />
             </div>
             <div className="flex flex-wrap items-center gap-2 text-body">
               <span className="text-label text-muted-foreground">{view.labels.status}</span>

@@ -19,7 +19,7 @@ export default function AssistantRequestForm({ view }: Props) {
       {view.hasContext ? (
         <div className="flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2">
           <p className="text-label text-foreground">{view.contextLabel}</p>
-          <Button variant="ghost" size="icon" icon={<X />} aria-label={t('clearContext')} title={t('clearContext')} onClick={view.clearContext} />
+          <Button variant="ghostDanger" size="icon" icon={<X />} aria-label={t('clearContext')} title={t('clearContext')} onClick={view.clearContext} />
         </div>
       ) : null}
       <label className="flex flex-col gap-1 text-label text-muted-foreground">
@@ -49,7 +49,7 @@ export default function AssistantRequestForm({ view }: Props) {
           {view.files.map((file, index) => (
             <li key={`${file.name}-${index}`} className="flex items-center gap-2 py-1">
               <span className="min-w-0 flex-1 truncate text-body text-foreground">{file.name}</span>
-              <Button variant="ghost" size="icon" icon={<Trash2 />} aria-label={t('removeFile')} title={t('removeFile')} onClick={() => view.removeFile(index)} />
+              <Button variant="ghostDanger" size="icon" icon={<Trash2 />} aria-label={t('removeFile')} title={t('removeFile')} onClick={() => view.removeFile(index)} />
             </li>
           ))}
         </ul>

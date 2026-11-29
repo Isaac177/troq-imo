@@ -57,8 +57,8 @@ export default function PropertyDrawer({ view }: Props) {
 
             <div className="flex flex-col gap-2 border-t border-border pt-3 sm:flex-row sm:flex-wrap">
               {canPublish ? <Button size="sm" variant="primary" icon={<CheckCircle2 />} onClick={() => view.openLifecycle('PUBLISH')}>{view.labels.publish}</Button> : null}
-              {canPause ? <Button size="sm" variant="outline" icon={<PauseCircle />} onClick={() => view.openLifecycle('PAUSE')}>{view.labels.pause}</Button> : null}
-              {canArchive ? <Button size="sm" variant="outline" icon={<Archive />} onClick={() => view.openLifecycle('ARCHIVE')}>{view.labels.archive}</Button> : null}
+              {canPause ? <Button size="sm" variant="outlineCaution" icon={<PauseCircle />} onClick={() => view.openLifecycle('PAUSE')}>{view.labels.pause}</Button> : null}
+              {canArchive ? <Button size="sm" variant="outlineDanger" icon={<Archive />} onClick={() => view.openLifecycle('ARCHIVE')}>{view.labels.archive}</Button> : null}
             </div>
 
             <PropertyUnits propertyId={item.id} onChanged={() => void view.refresh()} />

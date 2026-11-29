@@ -15,7 +15,7 @@ export default function PlanPendingNotice({ view }: Props) {
           <p className="text-label text-muted-foreground">{view.labels.pendingBody}</p>
         </div>
       </div>
-      <Button variant="outline" size="sm" loading={view.busy} onClick={() => void view.cancelPending()}>{view.labels.cancelRequest}</Button>
+      <Button variant="outlineDanger" size="sm" loading={view.busy} onClick={() => void view.cancelPending()}>{view.labels.cancelRequest}</Button>
     </div>
   );
 }

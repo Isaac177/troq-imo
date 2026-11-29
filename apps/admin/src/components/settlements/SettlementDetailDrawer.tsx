@@ -18,7 +18,7 @@ export default function SettlementDetailDrawer({ open, detail, actions, onClose,
       footer={
         <>
           <Button variant="outline" onClick={onClose}>{detail.labels.close}</Button>
-          {detail.canFail ? <Button variant="outline" icon={<Ban />} collapseLabel onClick={() => actions.request('fail')}>{actions.labels.fail}</Button> : null}
+          {detail.canFail ? <Button variant="outlineDanger" icon={<Ban />} collapseLabel onClick={() => actions.request('fail')}>{actions.labels.fail}</Button> : null}
           {detail.canApprove ? <Button variant="primary" icon={<Check />} collapseLabel onClick={() => actions.request('approve')}>{actions.labels.approve}</Button> : null}
           {detail.canPay ? <Button variant="primary" icon={<Banknote />} collapseLabel onClick={() => actions.request('pay')}>{actions.labels.pay}</Button> : null}
         </>

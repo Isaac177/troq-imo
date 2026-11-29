@@ -119,7 +119,7 @@ export const useRateRules = (propertyId: string, plan: RatePlan | null, canWrite
     { key: 'weekdays', header: translate('weekdays'), hideBelow: 'sm', cell: (row) => row.weekdays.map(weekdayLabel).join(' ') },
     { key: 'adjustment', header: translate('adjustment'), cell: (row) => <div className="min-w-0"><p>{translate(`adjustments.${row.adjustmentType}`)}</p><p className="text-label tabular-nums text-muted-foreground">{row.adjustmentType === 'PERCENTAGE' ? `${Number(row.amount).toFixed(2)}%` : formatCdf(row.amount, i18n.language)}</p></div> },
     { key: 'priority', header: translate('priority'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.priority}</span> },
-    { key: 'actions', header: '', align: 'right', cell: (row) => (canWrite ? <Button size="sm" variant="outline" onClick={() => setRemoveTarget(row)}>{translate('removeRule')}</Button> : null) },
+    { key: 'actions', header: '', align: 'right', cell: (row) => (canWrite ? <Button size="sm" variant="outlineDanger" onClick={() => setRemoveTarget(row)}>{translate('removeRule')}</Button> : null) },
   ];
 
   return {

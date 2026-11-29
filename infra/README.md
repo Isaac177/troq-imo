@@ -17,7 +17,7 @@ Local development, from the Mungini root:
 
 When editing `infra/.env.dev`, keep the PostgreSQL password in `DATABASE_URL` in sync with `POSTGRES_PASSWORD`, the Redis password in `REDIS_URL` in sync with `REDIS_PASSWORD`, and the MinIO root credentials in sync with the storage access keys.
 
-The API does not apply migrations or load seeds at startup. `JOBS_ENABLED` defaults to `false`; set it to `true` only after the required schema, notification configuration and contact migration are ready. The owner handles local database migrations and seed runs after the required backup.
+The API never loads seeds. It applies migrations at startup only when `AUTO_MIGRATE=true` (the dev env file sets it; examples and production leave it false). `MIGRATIONS_DIR` defaults to `migrations` for `cargo run` from `backend/` and is `/migrations` in the image. `MIGRATIONS_BASELINE=44` records migrations up to 00044 as applied when `_sqlx_migrations` does not exist yet, for databases migrated by hand; remove it once the table exists. `JOBS_ENABLED` defaults to `false`; set it to `true` only after the required schema, notification configuration and contact migration are ready. The owner handles local database migrations and seed runs after the required backup.
 
 Production configuration:
 

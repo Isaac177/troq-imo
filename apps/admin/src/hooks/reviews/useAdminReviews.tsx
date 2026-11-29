@@ -1,7 +1,8 @@
+import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { Button, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { Button, useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { formatDateTime } from '@mungini/utils';
 import { decideReview, listCities, listReviews } from '@/services/reviews/reviews.api';
 import type { AdminReview } from '@/types/reviews/reviews';
@@ -108,7 +109,7 @@ export const useAdminReviews = () => {
       ),
     },
     { key: 'rating', header: translate('rating'), cell: (row) => <span className="tabular-nums font-medium">{row.rating} / 5</span> },
-    { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => translate(`statuses.${row.status}`) },
+    { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={translate(`statuses.${row.status}`)} /> },
     { key: 'date', header: translate('date'), hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
     { key: 'actions', header: '', align: 'right', cell: (row) => <Button size="sm" variant="outline" onClick={() => open(row)}>{translate('moderate')}</Button> },
   ];

@@ -6,3 +6,4 @@ export { useGridPrefs } from './useGridPrefs';
 export type { GridColumnDef } from './useGridPrefs';
 export { nextSortState } from './sortState';
 export type { SortState, SortDirection, TableColumn, TableSelection } from './tableTypes';
+export type { ColumnTone } from './columnTone';

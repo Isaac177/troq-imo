@@ -74,7 +74,7 @@ export default function OnboardingView() {
                     </p>
                   </div>
                   {view.application?.status === 'DRAFT' && document.status === 'PENDING' ? (
-                    <Button variant="ghost" size="sm" onClick={() => void view.removeDocument(document.id)}>
+                    <Button variant="ghostDanger" size="sm" onClick={() => void view.removeDocument(document.id)}>
                       {view.labels.remove}
                     </Button>
                   ) : null}

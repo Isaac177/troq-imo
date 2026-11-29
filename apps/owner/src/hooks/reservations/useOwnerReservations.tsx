@@ -1,7 +1,8 @@
+import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { formatCdf, formatIsoDay } from '@mungini/utils';
 import { ownerApi } from '@/services/owner/owner.api';
 import { listReservations } from '@/services/reservations/reservations.api';
@@ -163,7 +164,7 @@ export const useOwnerReservations = () => {
       key: 'status',
       header: translate('colStatus'),
       hideBelow: 'sm',
-      cell: (row) => stateLabel(row.state),
+      cell: (row) => <StatusDot tone={statusToneFor(row.state)} label={stateLabel(row.state)} />,
     },
     {
       key: 'total',

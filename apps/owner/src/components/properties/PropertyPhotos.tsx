@@ -31,7 +31,7 @@ export default function PropertyPhotos({ propertyId, onChanged }: Props) {
               {!photo.isCover ? <Button size="sm" variant="outline" icon={<Star />} aria-label={view.labels.setCover} title={view.labels.setCover} onClick={() => void view.setCoverPhoto(photo)}>{view.labels.setCover}</Button> : null}
               <Button size="sm" variant="ghost" disabled={index === 0} aria-label={view.labels.moveUp} title={view.labels.moveUp} onClick={() => void view.move(photo, -1)}><ArrowUp /></Button>
               <Button size="sm" variant="ghost" disabled={index === view.media.length - 1} aria-label={view.labels.moveDown} title={view.labels.moveDown} onClick={() => void view.move(photo, 1)}><ArrowDown /></Button>
-              <Button size="sm" variant="outline" icon={<Trash2 />} aria-label={view.labels.removePhoto} title={view.labels.removePhoto} onClick={() => view.setRemoveTarget(photo)}>{view.labels.removePhoto}</Button>
+              <Button size="sm" variant="outlineDanger" icon={<Trash2 />} aria-label={view.labels.removePhoto} title={view.labels.removePhoto} onClick={() => view.setRemoveTarget(photo)}>{view.labels.removePhoto}</Button>
             </div>
           </li>
         ))}

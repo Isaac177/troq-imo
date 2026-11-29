@@ -109,7 +109,7 @@ export default function CalendarView() {
             <div className="border-t border-border pt-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-title font-semibold text-foreground">{view.labels.restrictions}</h2>
-                {view.canWrite && view.propertyId ? <Button variant="outline" size="sm" icon={<Ban />} collapseLabel aria-label={restrictions.labels.addRestriction} title={restrictions.labels.addRestriction} onClick={() => restrictions.openCreate()}>{restrictions.labels.addRestriction}</Button> : null}
+                {view.canWrite && view.propertyId ? <Button variant="outlineDanger" size="sm" icon={<Ban />} collapseLabel aria-label={restrictions.labels.addRestriction} title={restrictions.labels.addRestriction} onClick={() => restrictions.openCreate()}>{restrictions.labels.addRestriction}</Button> : null}
               </div>
               {restrictions.error ? <p role="alert" className="mt-2 text-label text-destructive">{restrictions.error}</p> : null}
               {restrictions.notice ? <p role="status" className="mt-2 text-label text-muted-foreground">{restrictions.notice}</p> : null}

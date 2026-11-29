@@ -1,7 +1,8 @@
+import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { formatCdf, formatDateTime } from '@mungini/utils';
 import { listCities, listCases } from '@/services/cases/cases.api';
 import type { AdminCase } from '@/types/cases/cases';
@@ -75,7 +76,7 @@ export const useAdminCases = () => {
         </div>
       ),
     },
-    { key: 'state', header: translate('state'), hideBelow: 'sm', cell: (row) => translate(`states.${row.state}`) },
+    { key: 'state', header: translate('state'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.state)} label={translate(`states.${row.state}`)} /> },
     { key: 'deadline', header: translate('deadline'), hideBelow: 'sm', cell: (row) => <span className={row.isOverdue ? 'tabular-nums text-destructive' : 'tabular-nums'}>{formatDateTime(row.deadlineAt, timezone)}</span> },
     { key: 'claim', header: translate('claimAmount'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.claimAmount ? formatCdf(row.claimAmount, i18n.language) : '—'}</span> },
   ];

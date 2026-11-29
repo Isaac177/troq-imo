@@ -1,7 +1,8 @@
+import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { Button, type TableColumn } from '@mungini/ui-web';
+import { Button, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { formatDateTime } from '@mungini/utils';
 import { ownerApi } from '@/services/owner/owner.api';
 import { listCities, listReviews, replyToReview } from '@/services/reviews/reviews.api';
@@ -128,7 +129,7 @@ export const useOwnerReviews = () => {
       cell: (row) => <div className="min-w-0"><p className="truncate font-medium text-foreground">{row.guestName || translate('unknownGuest')}</p><p className="truncate text-label text-muted-foreground">{unitName(row) || translate('unit')}</p><p className="truncate text-label text-muted-foreground">{row.comment || ''}</p></div>,
     },
     { key: 'date', header: translate('date'), hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
-    { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => translate(`statuses.${row.status}`) },
+    { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={translate(`statuses.${row.status}`)} /> },
     { key: 'replyState', header: translate('replyStatus'), hideBelow: 'sm', cell: (row) => (row.operatorReply ? translate('replied') : translate('notReplied')) },
     {
       key: 'actions',

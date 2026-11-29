@@ -1,10 +1,33 @@
 # Mungini property and post experience
 
-Status: discussion draft, 29/11/2026. This document describes a proposed product and implementation direction. It is not a statement that the described features already exist. Read it with `AGENTS.md`, `MUNGINI_UI_DESIGN.md`, `MUNGINI_ARCHITECTURE.md`, `MUNGINI_ANNOUNCEMENTS_PLAN.md`, and `MUNGINI_AGENTIC_PROPERTY_PLAN.md`.
+Status: partly implemented, 29/11/2026. Sections 1 and later describe the target; the implementation status below says what exists. Read it with `AGENTS.md`, `MUNGINI_UI_DESIGN.md`, `MUNGINI_ARCHITECTURE.md`, `MUNGINI_ANNOUNCEMENTS_PLAN.md`, and `MUNGINI_AGENTIC_PROPERTY_PLAN.md`.
 
 ## Implementation status, 29/11/2026
 
-Built, read-checked and type-checked only: property pages (list, new, detail, edit, media, activity, posts section), post pages (list, new, detail, edit, preview), property type fields in create and revision flows, offer readiness with price and both descriptions required, stay readiness only when nightly rentals are enabled for the city, public sale and rental pages in `apps/web` (`/[city]/posts`, `/[city]/posts/[slug]`, sitemap, contact, message and report). Not built: shared media assets and batch upload, performance events and page, post conversations as a separate page, saved searches, price on request, live post revisions.
+Everything below is written and type-checked (`bunx tsc` clean in every workspace). Rust is read-checked only: cargo has never compiled it. Nothing has been run against a database, a model or a browser, and no screen was checked at 375px. The slice log is in `MUNGINI_AGENT_TASKS.md`.
+
+### Built
+
+- Phase 0 repairs: property type fields in the create form and revision editor, revision editing keeps untouched fields, offer readiness enforces the property type catalog, a price above zero and both descriptions (`OFFER_PRICE_REQUIRED`, `OFFER_DESCRIPTION_REQUIRED`), renew re-checks readiness, paused edits check the updated data, property readiness asks for check-in and check-out times, a sellable unit and a base rate only when `rent_nightly` is enabled for the city.
+- Owner properties: `/properties`, `/new`, `/:id`, `/:id/edit` (opens or creates the editable revision), `/:id/media`, `/:id/activity` (audit trail endpoint `GET /api/owner/properties/{propertyId}/activity`), `/:id/posts/new`, a paged posts section with a `propertyId` filter on the owner offers list, Ask AI and evidence sections.
+- Owner posts: `/posts`, `/new`, `/:id`, `/:id/edit`, `/:id/preview`, buyer conversations, photos; the drawer and dialog are gone.
+- Media: multi-file upload queue with per-file status, retry and alt text for properties and posts; "Use property photos" on a post copies references (`POST .../offers/{offerId}/media/from-property`, `offer_media.source_property_media_id`, migration 00046); a stored file is deleted only when no property photo, post photo or assistant attachment still uses it.
+- Public web (`apps/web`): `/[city]/posts` with filters and pagination, `/[city]/posts/[slug--id]` with canonical redirect, metadata, sitemap, contact, message and report; home redirects to posts when nightly rentals are off.
+- Assistant: see `MUNGINI_AGENTIC_PROPERTY_PLAN.md`.
+
+### Not built
+
+- A single shared `media_assets` table, resumable or parallel uploads, image decoding and resized variants, metadata policy, photo rights statement.
+- Post performance events (impressions, views, saves, contact intent), the performance page, owner funnel metrics.
+- Saved searches and alerts, ranking and duplicate or fraud controls, load tests and query plans for public search.
+- Price on request, live post revisions while the old version stays visible, a property-level completeness score, compare and restore in activity.
+- Buyer conversations as their own page, plan and quota inside the post flow beyond the existing `/plan` page.
+- Paid promotion.
+- Browser and 375px checks in English and French, light and dark.
+
+### Before it runs
+
+Rebuild the API, apply migrations 00045 to 00050 and the seeds in `seeds/00-order.txt`, run `bun run generate` in `packages/api` (the client files were hand-edited), set `OPENROUTER_API_KEY`, restart the owner dev server.
 
 ## 1. Purpose and product principles
 

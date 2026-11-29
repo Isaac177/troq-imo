@@ -2703,6 +2703,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/agent/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_agent_evidence_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/evidence/{evidenceId}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_evidence_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/evidence/{evidenceId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_evidence_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_agent_status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_agent_tasks_list"];
+        put?: never;
+        post: operations["owner_agent_tasks_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/tasks/{taskId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_agent_tasks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/tasks/{taskId}/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_tasks_answer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/tasks/{taskId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_tasks_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/tasks/{taskId}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_tasks_retry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/analytics/summary": {
         parameters: {
             query?: never;
@@ -3423,150 +3567,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/owner/agent/evidence": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_agent_evidence_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/agent/evidence/{evidenceId}/confirm": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_agent_evidence_confirm"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/agent/evidence/{evidenceId}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_agent_evidence_reject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/agent/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_agent_status"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/agent/tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_agent_tasks_list"];
-        put?: never;
-        post: operations["owner_agent_tasks_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/agent/tasks/{taskId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_agent_tasks_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/agent/tasks/{taskId}/answers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_agent_tasks_answer"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/agent/tasks/{taskId}/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_agent_tasks_cancel"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/agent/tasks/{taskId}/retry": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_agent_tasks_retry"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/owner/owners/{ownerId}/offers": {
         parameters: {
             query?: never;
@@ -3983,6 +3983,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/properties/{propertyId}/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_property_activity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/properties/{propertyId}/blocks": {
         parameters: {
             query?: never;
@@ -4167,22 +4183,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["reviews_owner_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/properties/{propertyId}/activity": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_property_activity"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5164,6 +5164,15 @@ export interface components {
             ownerName: string;
             rateBps: number;
         };
+        ActivityView: {
+            action: string;
+            byYou: boolean;
+            createdAt: string;
+            id: string;
+            reason?: string | null;
+            resourceId: string;
+            resourceType: string;
+        };
         AddDocumentInput: {
             contentBase64: string;
             fileName: string;
@@ -5420,6 +5429,102 @@ export interface components {
             content: components["schemas"]["ListingContent"];
             expectedVersion: number;
         };
+        AgentAnswerInput: {
+            answer: string;
+            questionId: string;
+        };
+        AgentAttachmentInput: {
+            contentBase64: string;
+            fileName: string;
+            mimeType: string;
+        };
+        AgentCreateTaskInput: {
+            allowSubmit?: boolean;
+            attachments?: components["schemas"]["AgentAttachmentInput"][];
+            idempotencyKey?: string | null;
+            locale?: string | null;
+            offerId?: string | null;
+            ownerId: string;
+            propertyId?: string | null;
+            request: string;
+        };
+        AgentEvidenceAckView: {
+            id: string;
+            status: string;
+        };
+        AgentEvidenceView: {
+            confidence?: number | null;
+            createdAt: string;
+            detail: string;
+            fieldPath: string;
+            id: string;
+            mediaIds: unknown;
+            needsConfirmation: boolean;
+            recordId: string;
+            recordType: string;
+            replacement?: string | null;
+            source: string;
+            status: string;
+            taskId: string;
+            value: string;
+        };
+        AgentLinkView: {
+            recordId: string;
+            recordType: string;
+            route: string;
+        };
+        AgentQuestionView: {
+            answer?: string | null;
+            answeredAt?: string | null;
+            createdAt: string;
+            fieldPath?: string | null;
+            id: string;
+            prompt: string;
+            status: string;
+        };
+        AgentRejectInput: {
+            replacement?: string | null;
+        };
+        AgentStatusView: {
+            configured: boolean;
+        };
+        AgentStepView: {
+            createdAt: string;
+            errorCode?: string | null;
+            position: number;
+            recordId?: string | null;
+            recordType?: string | null;
+            status: string;
+            tool: string;
+        };
+        AgentTaskDetailView: {
+            attachments: components["schemas"]["AttachmentView"][];
+            evidence: components["schemas"]["AgentEvidenceView"][];
+            links: components["schemas"]["AgentLinkView"][];
+            observations: components["schemas"]["ObservationView"][];
+            questions: components["schemas"]["AgentQuestionView"][];
+            steps: components["schemas"]["AgentStepView"][];
+            task: components["schemas"]["AgentTaskView"];
+        };
+        AgentTaskView: {
+            allowSubmit: boolean;
+            createdAt: string;
+            currentStep?: string | null;
+            errorCode?: string | null;
+            id: string;
+            locale: string;
+            model?: string | null;
+            offerId?: string | null;
+            ownerId: string;
+            propertyId?: string | null;
+            request: string;
+            retryCount: number;
+            status: string;
+            stepCount: number;
+            summary?: string | null;
+            updatedAt: string;
+            version: number;
+        };
         AgreementInput: {
             bodyEn: string;
             bodyFr: string;
@@ -5541,6 +5646,15 @@ export interface components {
             releasedAt?: string | null;
             reservationItemId: string;
             startDate: string;
+        };
+        AttachPropertyMediaInput: {
+            propertyMediaIds: string[];
+        };
+        AttachmentView: {
+            attachedId?: string | null;
+            attachedType?: string | null;
+            fileName: string;
+            id: string;
         };
         AvailabilityOptionView: {
             bookingMode: string;
@@ -5857,107 +5971,6 @@ export interface components {
             rooms?: number | null;
             titleEn?: string;
             titleFr?: string;
-        };
-        AgentAnswerInput: {
-            questionId: string;
-            answer: string;
-        };
-        AgentAttachmentInput: {
-            fileName: string;
-            mimeType: string;
-            contentBase64: string;
-        };
-        AgentCreateTaskInput: {
-            ownerId: string;
-            request: string;
-            propertyId?: string | null;
-            offerId?: string | null;
-            locale?: string | null;
-            allowSubmit?: boolean;
-            idempotencyKey?: string | null;
-            attachments?: components["schemas"]["AgentAttachmentInput"][];
-        };
-        AgentLinkView: {
-            recordType: string;
-            recordId: string;
-            route: string;
-        };
-        AgentQuestionView: {
-            id: string;
-            fieldPath?: string | null;
-            prompt: string;
-            status: string;
-            answer?: string | null;
-            createdAt: string;
-            answeredAt?: string | null;
-        };
-        AgentStatusView: {
-            configured: boolean;
-        };
-        AgentStepView: {
-            position: number;
-            tool: string;
-            status: string;
-            errorCode?: string | null;
-            recordType?: string | null;
-            recordId?: string | null;
-            createdAt: string;
-        };
-        AgentTaskDetailView: {
-            task: components["schemas"]["AgentTaskView"];
-            steps: components["schemas"]["AgentStepView"][];
-            questions: components["schemas"]["AgentQuestionView"][];
-            links: components["schemas"]["AgentLinkView"][];
-            observations: components["schemas"]["ObservationView"][];
-            attachments: components["schemas"]["AttachmentView"][];
-            evidence: components["schemas"]["AgentEvidenceView"][];
-        };
-        AgentTaskView: {
-            id: string;
-            ownerId: string;
-            status: string;
-            request: string;
-            locale: string;
-            allowSubmit: boolean;
-            propertyId?: string | null;
-            offerId?: string | null;
-            summary?: string | null;
-            errorCode?: string | null;
-            currentStep?: string | null;
-            stepCount: number;
-            retryCount: number;
-            model?: string | null;
-            version: number;
-            createdAt: string;
-            updatedAt: string;
-        };
-        Envelope_AgentStatusView: {
-            data: components["schemas"]["AgentStatusView"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_AgentTaskDetailView: {
-            data: components["schemas"]["AgentTaskDetailView"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_AgentTaskView: {
-            data: components["schemas"]["AgentTaskView"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_Page_AgentTaskView: {
-            data: {
-                items: components["schemas"]["AgentTaskView"][];
-                page: number;
-                pageSize: number;
-                total: number;
-            };
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        AttachPropertyMediaInput: {
-            propertyMediaIds: string[];
         };
         CreateOfferReportInput: {
             note?: string;
@@ -6292,6 +6305,57 @@ export interface components {
                 state: string;
                 taskType: string;
                 unitCode?: string | null;
+                version: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentEvidenceAckView: {
+            data: {
+                id: string;
+                status: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentStatusView: {
+            data: {
+                configured: boolean;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentTaskDetailView: {
+            data: {
+                attachments: components["schemas"]["AttachmentView"][];
+                evidence: components["schemas"]["AgentEvidenceView"][];
+                links: components["schemas"]["AgentLinkView"][];
+                observations: components["schemas"]["ObservationView"][];
+                questions: components["schemas"]["AgentQuestionView"][];
+                steps: components["schemas"]["AgentStepView"][];
+                task: components["schemas"]["AgentTaskView"];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentTaskView: {
+            data: {
+                allowSubmit: boolean;
+                createdAt: string;
+                currentStep?: string | null;
+                errorCode?: string | null;
+                id: string;
+                locale: string;
+                model?: string | null;
+                offerId?: string | null;
+                ownerId: string;
+                propertyId?: string | null;
+                request: string;
+                retryCount: number;
+                status: string;
+                stepCount: number;
+                summary?: string | null;
+                updatedAt: string;
                 version: number;
             };
             metadata: components["schemas"]["Metadata"];
@@ -6854,34 +6918,6 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
-        Envelope_Vec_OfferMediaView: {
-            data: {
-                altEn: string;
-                altFr: string;
-                createdAt: string;
-                fileName: string;
-                id: string;
-                isCover: boolean;
-                mimeType: string;
-                offerId: string;
-                position: number;
-                sizeBytes: number;
-                status: string;
-                url?: string | null;
-            }[];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_AgentEvidenceAckView: {
-            data: components["schemas"]["AgentEvidenceAckView"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_Vec_AgentEvidenceView: {
-            data: components["schemas"]["AgentEvidenceView"][];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
         Envelope_OfferMessageView: {
             data: {
                 body: string;
@@ -7145,6 +7181,24 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_ActivityView: {
+            data: {
+                items: {
+                    action: string;
+                    byYou: boolean;
+                    createdAt: string;
+                    id: string;
+                    reason?: string | null;
+                    resourceId: string;
+                    resourceType: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_AdminApplicationView: {
             data: {
                 items: {
@@ -7392,6 +7446,34 @@ export interface components {
                     state: string;
                     taskType: string;
                     unitCode?: string | null;
+                    version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AgentTaskView: {
+            data: {
+                items: {
+                    allowSubmit: boolean;
+                    createdAt: string;
+                    currentStep?: string | null;
+                    errorCode?: string | null;
+                    id: string;
+                    locale: string;
+                    model?: string | null;
+                    offerId?: string | null;
+                    ownerId: string;
+                    propertyId?: string | null;
+                    request: string;
+                    retryCount: number;
+                    status: string;
+                    stepCount: number;
+                    summary?: string | null;
+                    updatedAt: string;
                     version: number;
                 }[];
                 page: number;
@@ -8328,24 +8410,6 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
-        Envelope_Page_ActivityView: {
-            data: {
-                items: {
-                    action: string;
-                    byYou: boolean;
-                    createdAt: string;
-                    id: string;
-                    reason?: string | null;
-                    resourceId: string;
-                    resourceType: string;
-                }[];
-                page: number;
-                pageSize: number;
-                total: number;
-            };
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
         Envelope_Page_RevisionSummary: {
             data: {
                 items: {
@@ -9230,6 +9294,26 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Vec_AgentEvidenceView: {
+            data: {
+                confidence?: number | null;
+                createdAt: string;
+                detail: string;
+                fieldPath: string;
+                id: string;
+                mediaIds: unknown;
+                needsConfirmation: boolean;
+                recordId: string;
+                recordType: string;
+                replacement?: string | null;
+                source: string;
+                status: string;
+                taskId: string;
+                value: string;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Vec_AssignmentView: {
             data: {
                 createdAt: string;
@@ -9285,6 +9369,24 @@ export interface components {
                 id: string;
                 mimeType: string;
                 sizeBytes: number;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_OfferMediaView: {
+            data: {
+                altEn: string;
+                altFr: string;
+                createdAt: string;
+                fileName: string;
+                id: string;
+                isCover: boolean;
+                mimeType: string;
+                offerId: string;
+                position: number;
+                sizeBytes: number;
+                status: string;
+                url?: string | null;
             }[];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -9735,6 +9837,13 @@ export interface components {
             title: string;
             type: string;
         };
+        ObservationView: {
+            createdAt: string;
+            id: string;
+            observation: unknown;
+            recordId: string;
+            recordType: string;
+        };
         OfferActionInput: {
             expectedVersion: number;
         };
@@ -9771,42 +9880,6 @@ export interface components {
         };
         OfferMediaRemoved: {
             mediaId: string;
-        };
-        AttachmentView: {
-            id: string;
-            fileName: string;
-            attachedType?: string | null;
-            attachedId?: string | null;
-        };
-        AgentRejectInput: {
-            replacement?: string | null;
-        };
-        AgentEvidenceAckView: {
-            id: string;
-            status: string;
-        };
-        AgentEvidenceView: {
-            id: string;
-            taskId: string;
-            recordType: string;
-            recordId: string;
-            fieldPath: string;
-            value: string;
-            source: string;
-            detail: string;
-            mediaIds: unknown;
-            confidence?: number | null;
-            needsConfirmation: boolean;
-            status: string;
-            createdAt: string;
-            replacement?: string | null;
-        };
-        ObservationView: {
-            createdAt: string;
-            id: string;
-            observation: unknown;
-            recordId: string;
-            recordType: string;
         };
         OfferMediaView: {
             altEn: string;
@@ -19016,6 +19089,443 @@ export interface operations {
             };
         };
     };
+    owner_agent_evidence_list: {
+        parameters: {
+            query: {
+                recordType: string;
+                recordId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_AgentEvidenceView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_evidence_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                evidenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentEvidenceAckView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_evidence_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                evidenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentRejectInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentEvidenceAckView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentStatusView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_tasks_list: {
+        parameters: {
+            query?: {
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AgentTaskView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_tasks_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentCreateTaskInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentTaskView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_tasks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentTaskDetailView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_tasks_answer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentAnswerInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentTaskDetailView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_tasks_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentTaskDetailView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_tasks_retry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentTaskDetailView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_analytics_summary: {
         parameters: {
             query: {
@@ -21067,443 +21577,6 @@ export interface operations {
             };
         };
     };
-    owner_agent_evidence_list: {
-        parameters: {
-            query: {
-                recordType: string;
-                recordId: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Vec_AgentEvidenceView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_evidence_reject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                evidenceId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AgentRejectInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AgentEvidenceAckView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_evidence_confirm: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                evidenceId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AgentEvidenceAckView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_status: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AgentStatusView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_tasks_list: {
-        parameters: {
-            query?: {
-                status?: string;
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_AgentTaskView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_tasks_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AgentCreateTaskInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AgentTaskView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_tasks_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                taskId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AgentTaskDetailView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_tasks_answer: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                taskId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AgentAnswerInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AgentTaskDetailView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_tasks_cancel: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                taskId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AgentTaskDetailView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_tasks_retry: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                taskId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AgentTaskDetailView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
     owner_offers_create: {
         parameters: {
             query?: never;
@@ -21736,7 +21809,7 @@ export interface operations {
             };
         };
     };
-    owner_offer_media_attach: {
+    owner_offer_media_add: {
         parameters: {
             query?: never;
             header?: never;
@@ -21748,7 +21821,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AttachPropertyMediaInput"];
+                "application/json": components["schemas"]["AddOfferMediaInput"];
             };
         };
         responses: {
@@ -21757,7 +21830,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_Vec_OfferMediaView"];
+                    "application/json": components["schemas"]["Envelope_OfferMediaView"];
                 };
             };
             400: {
@@ -21794,7 +21867,7 @@ export interface operations {
             };
         };
     };
-    owner_offer_media_add: {
+    owner_offer_media_attach: {
         parameters: {
             query?: never;
             header?: never;
@@ -21806,7 +21879,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AddOfferMediaInput"];
+                "application/json": components["schemas"]["AttachPropertyMediaInput"];
             };
         };
         responses: {
@@ -21815,7 +21888,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_OfferMediaView"];
+                    "application/json": components["schemas"]["Envelope_Vec_OfferMediaView"];
                 };
             };
             400: {
@@ -23046,6 +23119,54 @@ export interface operations {
             };
         };
     };
+    owner_property_activity: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_ActivityView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     inventory_blocks_list: {
         parameters: {
             query?: {
@@ -23704,54 +23825,6 @@ export interface operations {
                 };
             };
             400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_property_activity: {
-        parameters: {
-            query?: {
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path: {
-                propertyId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_ActivityView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
                 headers: {
                     [name: string]: unknown;
                 };

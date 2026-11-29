@@ -21,7 +21,7 @@ export default function TeamAgreementPanel({ view }: Props) {
               {view.publishedLabel ? <p className="text-label text-muted-foreground">{view.publishedLabel}</p> : null}
             </div>
             {view.canAccept ? (
-              <Button variant="outline" size="sm" onClick={view.openConfirm}>
+              <Button variant="outlinePositive" size="sm" onClick={view.openConfirm}>
                 {view.labels.accept}
               </Button>
             ) : null}

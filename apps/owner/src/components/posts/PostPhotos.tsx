@@ -39,7 +39,7 @@ export default function PostPhotos({ post, onChanged }: Props) {
                 {!photo.isCover ? <Button size="sm" variant="outline" icon={<Star />} collapseLabel aria-label={t('setCover')} title={t('setCover')} onClick={() => void view.setCover(photo)}>{t('setCover')}</Button> : null}
                 <Button size="sm" variant="ghost" disabled={index === 0} aria-label={t('moveUp')} title={t('moveUp')} onClick={() => void view.move(photo, -1)}><ArrowUp /></Button>
                 <Button size="sm" variant="ghost" disabled={index === view.photos.length - 1} aria-label={t('moveDown')} title={t('moveDown')} onClick={() => void view.move(photo, 1)}><ArrowDown /></Button>
-                <Button size="sm" variant="outline" icon={<Trash2 />} collapseLabel aria-label={t('removePhoto')} title={t('removePhoto')} onClick={() => view.setRemoveTarget(photo)}>{t('removePhoto')}</Button>
+                <Button size="sm" variant="outlineDanger" icon={<Trash2 />} collapseLabel aria-label={t('removePhoto')} title={t('removePhoto')} onClick={() => view.setRemoveTarget(photo)}>{t('removePhoto')}</Button>
               </div>
             ) : null}
           </li>

@@ -10,12 +10,12 @@ export default function ClaimsView() {
       <div className="flex flex-col gap-4 md:gap-6">
         {view.summary ? (
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-            <StatCard label={view.labels.total} value={String(view.summary.total)} />
-            <StatCard label={view.labels.undecided} value={String(view.summary.undecided)} />
-            <StatCard label={view.labels.claimed} value={view.money(view.summary.claimed)} />
-            <StatCard label={view.labels.approved} value={view.money(view.summary.approved)} />
-            <StatCard label={view.labels.paid} value={view.money(view.summary.paid)} />
-            <StatCard label={view.labels.payoutPending} value={view.money(view.summary.payoutPending)} />
+            <StatCard label={view.labels.total} value={String(view.summary.total)} tone="count" />
+            <StatCard label={view.labels.undecided} value={String(view.summary.undecided)} tone="attention" />
+            <StatCard label={view.labels.claimed} value={view.money(view.summary.claimed)} tone="identity" />
+            <StatCard label={view.labels.approved} value={view.money(view.summary.approved)} tone="positive" />
+            <StatCard label={view.labels.paid} value={view.money(view.summary.paid)} tone="positive" />
+            <StatCard label={view.labels.payoutPending} value={view.money(view.summary.payoutPending)} tone="attention" />
           </div>
         ) : null}
 

@@ -19,10 +19,10 @@ export default function ReportsView() {
       {view.loading && !view.summary ? <Skeleton className="h-[100px]" /> : view.summary ? (
         <>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
-            <StatCard label={view.labels.revenue} value={view.revenue} icon={<CircleDollarSign />} />
-            <StatCard label={view.labels.reservations} value={String(view.summary.reservations)} icon={<CalendarCheck />} />
-            <StatCard label={view.labels.reviews} value={String(view.summary.approvedReviews)} icon={<Users />} />
-            <StatCard label={view.labels.rating} value={view.rating} icon={<Star />} />
+            <StatCard label={view.labels.revenue} value={view.revenue} tone="positive" icon={<CircleDollarSign />} />
+            <StatCard label={view.labels.reservations} value={String(view.summary.reservations)} tone="count" icon={<CalendarCheck />} />
+            <StatCard label={view.labels.reviews} value={String(view.summary.approvedReviews)} tone="people" icon={<Users />} />
+            <StatCard label={view.labels.rating} value={view.rating} tone="attention" icon={<Star />} />
           </div>
           <Section title={view.labels.reservations}>
             <dl className="divide-y divide-border text-body">

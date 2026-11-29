@@ -40,7 +40,7 @@ export default function BatchUploadPanel({ view, labels }: Props) {
               {item.status === 'error' ? <TriangleAlert className="size-4 shrink-0 text-destructive" aria-hidden="true" /> : null}
               <span className="min-w-0 flex-1 truncate text-body text-foreground">{item.file.name}</span>
               <span className="text-label text-muted-foreground">{item.status === 'pending' ? labels.pending : item.status === 'uploading' ? labels.uploading : item.status === 'done' ? labels.done : labels.failed}</span>
-              {item.status !== 'uploading' && item.status !== 'done' ? <Button variant="ghost" size="icon" icon={<Trash2 />} aria-label={labels.remove} title={labels.remove} onClick={() => view.remove(item.key)} /> : null}
+              {item.status !== 'uploading' && item.status !== 'done' ? <Button variant="ghostDanger" size="icon" icon={<Trash2 />} aria-label={labels.remove} title={labels.remove} onClick={() => view.remove(item.key)} /> : null}
             </div>
             {item.error ? <p role="alert" className="text-label text-destructive">{item.error}</p> : null}
             {item.status === 'pending' ? (

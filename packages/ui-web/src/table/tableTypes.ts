@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { ColumnTone } from './columnTone';
 
 export type SortDirection = 'asc' | 'desc';
 
@@ -15,6 +16,7 @@ export type TableColumn<Row> = {
   sticky?: boolean;
   width?: number;
   className?: string;
+  tone?: ColumnTone;
 };
 
 export type TableSelection = {

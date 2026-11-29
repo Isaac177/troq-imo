@@ -19,6 +19,14 @@ Mungini has its own visual identity. The rules below supersede the earlier TROQ 
 6. Everything moves. Panels, drawers, dialogs, tab changes, row reordering and layout shifts ship with a transition.
 7. No template tells: no eyebrow or kicker labels above titles, no coloured accent bars or borders on cards, toasts or emails, no unicode arrows as UI glyphs, no cards inside cards. The one allowed bar is the 2px active marker at the left of the active nav item. Section openings carry real information, not generic marketing lines.
 8. Interactive states never rely on colour alone.
+9. Text colour carries meaning. A screen is never monochrome: every piece of text that expresses something takes the colour of what it expresses, and plain foreground is for running prose only. Roles, all from `@mungini/theme/tones` and never raw colour classes:
+   - Destructive or irreversible text and controls (delete, remove, revoke, reject, decline, suspend, archive, cancel a booking) use the problem tone, in menus, text buttons, outline buttons and links.
+   - Positive actions (approve, accept, confirm, publish, activate, reinstate, resolve, mark paid) use the success tone. Cautious actions (pause, hold, flag) use the attention tone.
+   - Statuses show a dot and a label in the status colour (`StatusDot`, `TonePill`, `statusToneFor(code)`): success, warning, danger, info, muted.
+   - Data roles: names and titles identity, locations place, quantities and amounts count, earnings and balances positive, people and roles people, deadlines and ratings attention, dates and ids muted.
+   - KPI cards tint their figure and icon with `StatCard tone`, chosen by what the figure means.
+   - Table columns take their tone from `columnToneFor(key)` unless the column sets `tone`; a column that renders its own element sets the colour on that element.
+   - One tone per piece of text, no coloured rows or backgrounds, no accent bars. A new component, menu item, button or column that expresses a role without its tone is unfinished.
 
 ## 2. Look and feel (decision D11)
 

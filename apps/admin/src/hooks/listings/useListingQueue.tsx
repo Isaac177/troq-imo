@@ -1,7 +1,8 @@
+import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { Thumbnail, type TableColumn } from '@mungini/ui-web';
+import { Thumbnail, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { formatDateTime } from '@mungini/utils';
 import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { listCities, listQueue } from '@/services/listings/listings.api';
@@ -81,7 +82,7 @@ export const useListingQueue = () => {
         </div>
       ),
     },
-    { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => translate(`statuses.${row.reviewStatus}`) },
+    { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.reviewStatus)} label={translate(`statuses.${row.reviewStatus}`)} /> },
     { key: 'changed', header: translate('changedFields'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.changedFields}</span> },
     { key: 'submitted', header: translate('submittedAt'), hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{row.submittedAt ? formatDateTime(row.submittedAt, timezone) : '—'}</span> },
   ];

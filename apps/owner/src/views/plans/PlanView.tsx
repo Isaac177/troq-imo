@@ -35,10 +35,10 @@ export default function PlanView() {
         {view.quota ? (
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <StatCard label={view.labels.currentPlan} value={view.currentName} icon={<Layers />} />
-              <StatCard label={view.labels.postsUsed} value={view.usage} icon={<ListChecks />} />
-              <StatCard label={view.labels.postsRemaining} value={view.remaining} icon={<Ticket />} />
-              <StatCard label={view.labels.endsOn} value={view.endsOn} icon={<CalendarClock />} />
+              <StatCard label={view.labels.currentPlan} value={view.currentName} tone="identity" icon={<Layers />} />
+              <StatCard label={view.labels.postsUsed} value={view.usage} tone="count" icon={<ListChecks />} />
+              <StatCard label={view.labels.postsRemaining} value={view.remaining} tone="positive" icon={<Ticket />} />
+              <StatCard label={view.labels.endsOn} value={view.endsOn} tone="attention" icon={<CalendarClock />} />
             </div>
             <PlanPendingNotice view={view} />
           </div>

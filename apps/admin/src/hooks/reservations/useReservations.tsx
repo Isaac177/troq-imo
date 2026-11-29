@@ -1,7 +1,8 @@
+import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { formatCdf, formatIsoDay } from '@mungini/utils';
 import { listReservations, listReservationsExport } from '@/services/reservations/reservations.api';
 import { buildReservationsCsv, downloadCsv, reservationsCsvFilename } from '@/utils/reservations/reservationsCsv';
@@ -59,7 +60,7 @@ export const useReservations = () => {
   const propertyName = (row: ReservationRow) => (i18n.language.startsWith('fr') ? row.propertyNameFr || row.propertyNameEn : row.propertyNameEn || row.propertyNameFr);
   const columns: TableColumn<ReservationRow>[] = [
     { key: 'property', header: labels.property, cell: row => <div className="min-w-0"><p className="truncate font-medium">{propertyName(row)}</p><p className="truncate text-label text-muted-foreground">{row.reference}</p></div> },
-    { key: 'status', header: tr('status'), cell: row => stateLabel(row.state), hideBelow: 'sm' },
+    { key: 'status', header: tr('status'), cell: row => <StatusDot tone={statusToneFor(row.state)} label={stateLabel(row.state)} />, hideBelow: 'sm' },
     { key: 'guest', header: labels.guest, cell: row => row.guestName || '', hideBelow: 'sm' },
     { key: 'dates', header: labels.dates, cell: row => <span className="tabular-nums">{formatIsoDay(row.checkIn)} – {formatIsoDay(row.checkOut)}</span>, hideBelow: 'sm' },
     { key: 'amount', header: labels.amount, align: 'right', cell: row => <span className="tabular-nums">{formatCdf(row.totalAmount, i18n.language)}</span> },

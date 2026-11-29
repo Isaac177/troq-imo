@@ -1,15 +1,34 @@
 # Mungini agent platform and property management
 
-Status: discussion draft, 29/11/2026. This is a proposed architecture and product plan, not a claim that the agent, tools, or flows already exist. Read with `AGENTS.md`, `MUNGINI_ARCHITECTURE.md`, `MUNGINI_UI_DESIGN.md`, `MUNGINI_ANNOUNCEMENTS_PLAN.md`, and `MUNGINI_PROPERTY_EXPERIENCE_PLAN.md`.
+Status: partly implemented, 29/11/2026. Sections 1 and later describe the target; the implementation status below says what exists. Read with `AGENTS.md`, `MUNGINI_ARCHITECTURE.md`, `MUNGINI_UI_DESIGN.md`, `MUNGINI_ANNOUNCEMENTS_PLAN.md`, and `MUNGINI_PROPERTY_EXPERIENCE_PLAN.md`.
 
 ## Implementation status, 29/11/2026
 
-Phase 1 foundation is written, read-checked only, nothing compiled or run:
+Written and type-checked, Rust read-checked only, never run against a database or a model.
 
-- Crate `backend/crates/agent`: OpenRouter adapter, typed tool registry (context, property and post reads, property and post draft writes, ask_owner, finish, submit_post only when the owner allowed it for the task), durable task orchestrator claimed by a scheduled job, authorization rebuilt from the access directory before every tool call, migration `00045_agent.sql`, seeds `seeds/agent`, owner routes under `/api/owner/agent`.
-- Owner app: `/assistant` list and request form, `/assistant/tasks/:taskId` with polling, questions, cancel and retry, Ask AI links on the property and post pages.
-- Not built: image analysis and multi-photo upload (needs the shared media model), proposal and evidence records per field, buyer preview inside the task page, voice input, batch plans, cost budgets per owner, evaluation set. The task statuses `READY_FOR_REVIEW` and `COMPLETED` are set from whether drafts were created and whether submission happened.
-- Configuration: `OPENROUTER_API_KEY` (required), `OPENROUTER_MODEL`, `OPENROUTER_BASE_URL`, `AGENT_MAX_STEPS`, `AGENT_MAX_RETRIES`, `AGENT_TIMEOUT_SECS`.
+### Built
+
+- Crate `backend/crates/agent` (workspace member, wired in `api` and `jobs`): OpenRouter adapter (tools, vision, structured parsing), durable tasks claimed by a scheduled job, bounded steps, authorization rebuilt from the access directory before every tool call, audit on create, answer and cancel. Migrations 00045 to 00050, seeds `seeds/agent/01..04`.
+- Tools: `get_creation_context`, `find_properties`, `get_property`, `get_property_posts`, `get_property_type_catalog`, `get_post_readiness`, `analyze_photos`, `attach_photos`, `create_property_draft`, `create_post_draft`, `update_post_draft`, `submit_post` (only when the owner allowed it for the task), `ask_owner`, `finish`.
+- Photos: up to 6 JPEG or PNG photos sent with a request (before any record exists), stored city-scoped under `agent/attachments`; `analyze_photos` stores one observation per photo (room, features, condition, quality issues, alt text, confidence) as visual evidence only; `attach_photos` adds them to a property or post draft.
+- Evidence: every fact field the assistant writes (price, documentType, addressLine, areaSqm, plotAreaSqm, bedrooms, bathrooms, rooms, propertyType) needs an `evidence` entry; owner numbers must appear in the owner's words; photos cannot prove price, document, address or areas; photo facts stay proposals until the owner confirms; `submit_post` refuses while photo facts are unconfirmed or a fact is rejected.
+- Owner actions on facts: confirm, reject (post numbers are corrected on the spot with the owner's own permissions, other facts are marked rejected for manual correction).
+- Owner UI: `/assistant` (request form with photos and an allow-submit option, task list), `/assistant/tasks/:id` (polling, questions, results, photo observations, evidence, cancel, retry), Ask AI on property and post pages, evidence lists on task, property and post pages, evidence badges under each field on the post and property edit pages.
+- Evaluation: `evals/agent` with 30 guard cases (`guards.json`, run by `cargo test -p agent`), 15 live scenarios (`cases.json`), a runner, a scorer with 7 passing tests, proposed thresholds. See `evals/agent/README.md`.
+- Configuration: `OPENROUTER_API_KEY` (required), `OPENROUTER_MODEL`, `OPENROUTER_VISION_MODEL`, `OPENROUTER_BASE_URL`, `AGENT_MAX_STEPS`, `AGENT_MAX_RETRIES`, `AGENT_TIMEOUT_SECS`.
+
+### Not built
+
+- Clearing a rejected value without a replacement; evidence for facts written by hand.
+- Shell-level assistant button (only the sidebar entry and Ask AI links exist), voice input, batch requests with per-record plans, background autonomy.
+- Token cost tracking, spend limits per owner and task, cost dashboards, queue and job health dashboards.
+- A retention and deletion policy for assistant photos and task history; consent text for sending photos to a provider.
+- Streaming progress, buyer preview inside the task page, moderation feedback tool ("fix what the moderator asked"), performance analysis (needs real events).
+- A reviewed evaluation set and agreed thresholds; real Mungini photos; the photo that contains written instructions.
+
+### Rules the code enforces today
+
+Drafts only unless the owner ticked allow-submit for that task; facts need evidence; photo facts need the owner's confirmation before submission; text in photos and tool results is data; the model never gets SQL, URLs or storage credentials; every write goes through the same domain services as the manual UI.
 
 ## 1. Purpose
 

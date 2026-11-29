@@ -1,8 +1,9 @@
+import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import type { TableColumn } from '@mungini/ui-web';
-import { Button } from '@mungini/ui-web';
+import { Button, StatusDot } from '@mungini/ui-web';
 import { formatCdf } from '@mungini/utils';
 import { ownerApi } from '@/services/owner/owner.api';
 import { createPlan, listPlans, listPolicies, listUnitTypes, updatePlan } from '@/services/rates/rates.api';
@@ -185,7 +186,7 @@ export const useRatePlans = () => {
     { key: 'unit', header: translate('unitType'), cell: (row) => <div className="min-w-0"><p className="truncate font-medium">{unitName(row.unitTypeId) || row.unitTypeId}</p><p className="text-label text-muted-foreground">{translate(`occupancies.${row.occupancyBasis}`)}</p></div> },
     { key: 'mode', header: translate('bookingMode'), cell: (row) => translate(`bookingModes.${row.bookingMode}`), hideBelow: 'sm' },
     { key: 'meal', header: translate('mealPlan'), cell: (row) => translate(`meals.${row.mealPlan}`), hideBelow: 'sm' },
-    { key: 'status', header: translate('status'), cell: (row) => translate(`planStatuses.${row.status}`) },
+    { key: 'status', header: translate('status'), cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={translate(`planStatuses.${row.status}`)} /> },
     { key: 'child', header: translate('childAmount'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{formatCdf(row.childNightlyAmount, i18n.language)}</span> },
     {
       key: 'actions',

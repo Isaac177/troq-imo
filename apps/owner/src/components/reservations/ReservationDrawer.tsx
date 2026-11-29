@@ -58,7 +58,7 @@ export default function ReservationDrawer({ reservationId, onClose, onChanged }:
                 {detail.specialRequestState === 'REQUESTED' && detail.allowedActions.includes('ACCEPT_SPECIAL_REQUEST') ? (
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Button size="sm" variant="primary" icon={<Check />} collapseLabel aria-label={view.labels.acceptSpecialRequest} title={view.labels.acceptSpecialRequest} loading={view.busy === 'ACCEPT_REQUEST'} disabled={view.busy !== null} onClick={view.acceptRequest}>{view.labels.acceptSpecialRequest}</Button>
-                    <Button size="sm" variant="outline" icon={<X />} collapseLabel aria-label={view.labels.declineSpecialRequest} title={view.labels.declineSpecialRequest} loading={view.busy === 'DECLINE_REQUEST'} disabled={view.busy !== null} onClick={view.declineRequest}>{view.labels.declineSpecialRequest}</Button>
+                    <Button size="sm" variant="outlineDanger" icon={<X />} collapseLabel aria-label={view.labels.declineSpecialRequest} title={view.labels.declineSpecialRequest} loading={view.busy === 'DECLINE_REQUEST'} disabled={view.busy !== null} onClick={view.declineRequest}>{view.labels.declineSpecialRequest}</Button>
                   </div>
                 ) : null}
               </div>
@@ -90,10 +90,10 @@ export default function ReservationDrawer({ reservationId, onClose, onChanged }:
 
             <div className="flex flex-col gap-2 border-t border-border pt-3 sm:flex-row sm:flex-wrap">
               {view.can('ACCEPT') ? <Button size="sm" variant="primary" icon={<Check />} collapseLabel aria-label={view.labels.accept} title={view.labels.accept} loading={view.busy === 'ACCEPT'} disabled={view.busy !== null} onClick={view.accept}>{view.labels.accept}</Button> : null}
-              {view.can('DECLINE') ? <Button size="sm" variant="outline" icon={<X />} collapseLabel aria-label={view.labels.decline} title={view.labels.decline} disabled={view.busy !== null} onClick={() => view.setConfirmAction('DECLINE')}>{view.labels.decline}</Button> : null}
+              {view.can('DECLINE') ? <Button size="sm" variant="outlineDanger" icon={<X />} collapseLabel aria-label={view.labels.decline} title={view.labels.decline} disabled={view.busy !== null} onClick={() => view.setConfirmAction('DECLINE')}>{view.labels.decline}</Button> : null}
               {view.can('CHECK_IN') ? <Button size="sm" variant="primary" icon={<LogIn />} collapseLabel aria-label={view.labels.checkIn} title={view.labels.checkIn} loading={view.busy === 'CHECK_IN'} disabled={view.busy !== null} onClick={view.checkIn}>{view.labels.checkIn}</Button> : null}
               {view.can('CHECK_OUT') ? <Button size="sm" variant="primary" icon={<LogOut />} collapseLabel aria-label={view.labels.checkOut} title={view.labels.checkOut} loading={view.busy === 'CHECK_OUT'} disabled={view.busy !== null} onClick={view.checkOut}>{view.labels.checkOut}</Button> : null}
-              {view.can('NO_SHOW') ? <Button size="sm" variant="outline" icon={<UserX />} collapseLabel aria-label={view.labels.noShow} title={view.labels.noShow} disabled={view.busy !== null} onClick={() => view.setConfirmAction('NO_SHOW')}>{view.labels.noShow}</Button> : null}
+              {view.can('NO_SHOW') ? <Button size="sm" variant="outlineDanger" icon={<UserX />} collapseLabel aria-label={view.labels.noShow} title={view.labels.noShow} disabled={view.busy !== null} onClick={() => view.setConfirmAction('NO_SHOW')}>{view.labels.noShow}</Button> : null}
               {view.can('AMEND') ? <Button size="sm" variant="outline" icon={<CalendarClock />} collapseLabel aria-label={view.labels.modifyDates} title={view.labels.modifyDates} disabled={view.busy !== null} onClick={() => view.setAmendOpen(true)}>{view.labels.modifyDates}</Button> : null}
               {view.can('CANCEL') ? <Button size="sm" variant="destructive" icon={<Ban />} collapseLabel aria-label={view.labels.cancelReservation} title={view.labels.cancelReservation} disabled={view.busy !== null} onClick={() => view.setCancelOpen(true)}>{view.labels.cancelReservation}</Button> : null}
             </div>

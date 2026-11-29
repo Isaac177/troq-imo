@@ -25,8 +25,8 @@ export default function EvidenceList(props: Props) {
               {item.detail ? <p className="text-label text-muted-foreground">{item.detail}</p> : null}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {item.needsConfirmation ? <Button size="sm" variant="outline" loading={view.busyId === item.id} onClick={() => void view.confirm(item.id)}>{view.labels.confirm}</Button> : null}
-              {item.canReject ? <Button size="sm" variant="ghost" onClick={() => view.openReject(item.id)}>{view.labels.reject}</Button> : null}
+              {item.needsConfirmation ? <Button size="sm" variant="outlinePositive" loading={view.busyId === item.id} onClick={() => void view.confirm(item.id)}>{view.labels.confirm}</Button> : null}
+              {item.canReject ? <Button size="sm" variant="ghostDanger" onClick={() => view.openReject(item.id)}>{view.labels.reject}</Button> : null}
               {item.confirmed ? <span className="text-label text-muted-foreground">{view.labels.confirmed}</span> : null}
               {item.rejected ? <span className="text-label text-muted-foreground">{view.labels.rejectedFact}</span> : null}
               {item.replaced ? <span className="text-label text-muted-foreground">{view.labels.replacedFact}: {item.replacement}</span> : null}

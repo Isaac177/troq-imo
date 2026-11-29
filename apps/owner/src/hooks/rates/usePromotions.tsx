@@ -1,7 +1,8 @@
+import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { Button, type TableColumn } from '@mungini/ui-web';
+import { Button, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { formatCdf, formatIsoDay } from '@mungini/utils';
 import { createPromotion, listPlans, listPromotions, updatePromotion } from '@/services/rates/rates.api';
 import type { Promotion, RatePlan } from '@/types/rates/rates';
@@ -141,8 +142,8 @@ export const usePromotions = (propertyId: string, unitName: (id: string) => stri
     },
     { key: 'cap', header: translate('capAmount'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.capAmount ? formatCdf(row.capAmount, i18n.language) : '—'}</span> },
     { key: 'redemptions', header: translate('redeemed'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.redeemed}{row.redemptionLimit ? ` / ${row.redemptionLimit}` : ''}</span> },
-    { key: 'status', header: translate('promotionStatus'), cell: (row) => translate(`promotionStatuses.${row.status}`) },
-    { key: 'actions', header: '', align: 'right', cell: (row) => (canWrite ? <Button size="sm" variant="outline" onClick={() => void toggle(row)}>{row.status === 'ACTIVE' ? translate('pause') : translate('activate')}</Button> : null) },
+    { key: 'status', header: translate('promotionStatus'), cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={translate(`promotionStatuses.${row.status}`)} /> },
+    { key: 'actions', header: '', align: 'right', cell: (row) => (canWrite ? <Button size="sm" variant="outlinePositive" onClick={() => void toggle(row)}>{row.status === 'ACTIVE' ? translate('pause') : translate('activate')}</Button> : null) },
   ];
 
   return {

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { ActionTone } from '@mungini/theme/tones';
 
 export type ActionItem = {
   key: string;
@@ -6,6 +7,7 @@ export type ActionItem = {
   icon?: ReactNode;
   onSelect: () => void;
   destructive?: boolean;
+  tone?: ActionTone;
   disabled?: boolean;
   separatorBefore?: boolean;
 };

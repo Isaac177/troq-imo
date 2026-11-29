@@ -27,7 +27,7 @@ export default function CalendarDaySheet({ view, actions }: Props) {
         <div className="border-t border-border pt-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-body font-semibold text-foreground">{view.labels.blocks}</h3>
-            {actions.canWrite ? <Button size="sm" variant="outline" icon={<Ban />} collapseLabel aria-label={actions.labels.block} title={actions.labels.block} onClick={actions.addBlock}>{actions.labels.block}</Button> : null}
+            {actions.canWrite ? <Button size="sm" variant="outlineDanger" icon={<Ban />} collapseLabel aria-label={actions.labels.block} title={actions.labels.block} onClick={actions.addBlock}>{actions.labels.block}</Button> : null}
           </div>
           <div className="mt-1">
             <CalendarBlockList rows={view.blocks} empty={view.labels.noBlocks} removeLabel={actions.labels.removeBlock} onRemove={actions.canWrite ? actions.removeBlock : undefined} />

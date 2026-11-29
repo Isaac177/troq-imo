@@ -1,6 +1,6 @@
 use kernel::config::optional;
 
-const DEFAULT_MODEL: &str = "openai/gpt-4o-mini";
+const DEFAULT_MODEL: &str = "anthropic/claude-haiku-5.5";
 const DEFAULT_BASE_URL: &str = "https://openrouter.ai/api/v1";
 
 #[derive(Debug, Clone)]

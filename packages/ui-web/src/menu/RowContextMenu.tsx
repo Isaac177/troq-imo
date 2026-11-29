@@ -16,7 +16,7 @@ export const RowContextMenu = ({ items, children }: RowContextMenuProps) => (
         {items.map((item) => (
           <Fragment key={item.key}>
             {item.separatorBefore ? <ContextPrimitive.Separator className={menuSeparatorClasses} /> : null}
-            <ContextPrimitive.Item disabled={item.disabled} onSelect={item.onSelect} className={menuRowClasses(item.destructive)}>
+            <ContextPrimitive.Item disabled={item.disabled} onSelect={item.onSelect} className={menuRowClasses(item)}>
               {item.icon}
               {item.label}
             </ContextPrimitive.Item>

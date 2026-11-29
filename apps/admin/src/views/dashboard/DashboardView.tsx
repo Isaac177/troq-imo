@@ -26,10 +26,10 @@ export default function DashboardView() {
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
-          <StatCard label={view.labels.revenue} value={view.values.revenue} icon={<CircleDollarSign />} />
-          <StatCard label={view.labels.bookings} value={view.values.bookings} icon={<CalendarCheck />} />
-          <StatCard label={view.labels.pending} value={view.values.pending} icon={<Inbox />} />
-          <StatCard label={view.labels.credit} value={view.values.credit} icon={<Wallet />} />
+          <StatCard label={view.labels.revenue} value={view.values.revenue} tone="positive" icon={<CircleDollarSign />} />
+          <StatCard label={view.labels.bookings} value={view.values.bookings} tone="count" icon={<CalendarCheck />} />
+          <StatCard label={view.labels.pending} value={view.values.pending} tone="attention" icon={<Inbox />} />
+          <StatCard label={view.labels.credit} value={view.values.credit} tone="positive" icon={<Wallet />} />
         </div>
       )}
       <Section title={view.labels.owners}>

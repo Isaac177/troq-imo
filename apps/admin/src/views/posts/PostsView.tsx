@@ -10,9 +10,9 @@ export default function PostsView() {
     <div className="flex flex-col gap-4 md:gap-6">
       <Section title={t('title')} description={t('subtitle')}>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          <StatCard label={t('pendingCount')} value={view.pending} icon={<Clock />} />
-          <StatCard label={t('liveCount')} value={view.live} icon={<Megaphone />} />
-          <StatCard label={t('openReports')} value={view.openReports} icon={<Flag />} />
+          <StatCard label={t('pendingCount')} value={view.pending} tone="attention" icon={<Clock />} />
+          <StatCard label={t('liveCount')} value={view.live} tone="positive" icon={<Megaphone />} />
+          <StatCard label={t('openReports')} value={view.openReports} tone="problem" icon={<Flag />} />
         </div>
         {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
         {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}

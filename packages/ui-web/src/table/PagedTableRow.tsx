@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { Checkbox } from '../form/Checkbox';
 import { useUiCopy } from '../copy/useUiCopy';
+import { columnToneClass, columnToneFor } from './columnTone';
 import { hideBelowClasses, numberColumnClasses, selectColumnClasses, stickyCellClasses } from './tableClasses';
 import type { TableColumn, TableSelection } from './tableTypes';
 
@@ -43,7 +44,8 @@ export const PagedTableRow = <Row,>({ row, id, rowNumber, columns, selection, on
         <td
           key={column.key}
           className={cn(
-            'px-2 py-2.5 align-middle text-body text-foreground',
+            'px-2 py-2.5 align-middle text-body',
+            columnToneClass(column.tone ?? columnToneFor(column.key)),
             column.align === 'right' && 'text-right tabular-nums',
             column.hideBelow && hideBelowClasses[column.hideBelow],
             column.sticky && cn(stickyCellClasses, firstStickyLeft),

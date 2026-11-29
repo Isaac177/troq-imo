@@ -123,7 +123,7 @@ export default function ApplicationsView() {
                             ariaLabel={view.labels.rejectDocument}
                           />
                         </div>
-                        <Button variant="ghost" size="sm" disabled={!view.docReason} onClick={() => void view.reviewDocument(document.id, 'REJECTED')}>
+                        <Button variant="ghostDanger" size="sm" disabled={!view.docReason} onClick={() => void view.reviewDocument(document.id, 'REJECTED')}>
                           {view.labels.reject}
                         </Button>
                       </div>
