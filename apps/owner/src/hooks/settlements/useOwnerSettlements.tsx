@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
@@ -81,7 +83,7 @@ export const useOwnerSettlements = () => {
       header: translate('colReference'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.reference}</p>
+          <p className={cn(textTones.identity, 'truncate font-medium')}>{row.reference}</p>
           <p className="text-label whitespace-nowrap tabular-nums text-muted-foreground sm:hidden">{periodText(row)}</p>
         </div>
       ),

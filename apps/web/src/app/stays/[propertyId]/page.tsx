@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import Link from 'next/link';
 import { SaveFavorite } from '@/components/favorites/SaveFavorite';
 import { BookingPanel } from '@/components/booking/BookingPanel';
@@ -76,7 +78,7 @@ export default async function StayPage({ params, searchParams }: StayProps) {
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {stay.unitTypes.map((unit) => (
               <li key={unit.id} className="flex flex-col gap-1 rounded-card border border-border bg-card p-3">
-                <p className="text-body font-medium text-foreground">{unit.name}</p>
+                <p className={cn(textTones.identity, 'text-body font-medium')}>{unit.name}</p>
                 <p className="text-label text-muted-foreground">{unit.description}</p>
                 <p className="text-label text-muted-foreground tabular-nums">
                   {t('adults')}: {unit.maxAdults} · {t('children')}: {unit.maxChildren}

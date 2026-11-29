@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Drawer, Skeleton, StatusDot } from '@mungini/ui-web';
 import SettlementItemList from '@/components/settlements/SettlementItemList';
 import { useSettlementDetail } from '@/hooks/settlements/useSettlementDetail';
@@ -33,25 +35,25 @@ export default function SettlementDrawer({ settlementId, ownerId, onClose }: Pro
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.period}</dt>
-              <dd className="whitespace-nowrap tabular-nums">{view.periodText}</dd>
+              <dd className="whitespace-nowrap tabular-nums text-muted-foreground">{view.periodText}</dd>
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.reservationCount}</dt>
-              <dd className="tabular-nums">{detail.reservationCount}</dd>
+              <dd className={cn(textTones.count, 'tabular-nums')}>{detail.reservationCount}</dd>
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.commissionTotal}</dt>
-              <dd className="whitespace-nowrap font-medium tabular-nums">{view.commissionText}</dd>
+              <dd className={cn(textTones.count, 'whitespace-nowrap font-medium tabular-nums')}>{view.commissionText}</dd>
             </div>
             {detail.paymentRef ? (
               <div>
                 <dt className="text-label text-muted-foreground">{view.labels.paymentReference}</dt>
-                <dd className="break-words">{detail.paymentRef}</dd>
+                <dd className={cn(textTones.identity, 'break-words')}>{detail.paymentRef}</dd>
               </div>
             ) : null}
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.updated}</dt>
-              <dd className="whitespace-nowrap tabular-nums">{view.updatedText}</dd>
+              <dd className="whitespace-nowrap tabular-nums text-muted-foreground">{view.updatedText}</dd>
             </div>
           </dl>
 

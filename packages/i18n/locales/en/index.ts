@@ -42,3 +42,5 @@ export { adminCatalog } from './adminCatalog';
 export { adminAgreements } from './adminAgreements';
 export { adminSettlements } from './adminSettlements';
 export { mobile } from './mobile';
+export { ownerAssistantCredits } from './ownerAssistantCredits';
+export { adminAssistantCredits } from './adminAssistantCredits';

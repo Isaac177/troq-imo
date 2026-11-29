@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
+import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
 import { useProduct } from '@/hooks/layout/useProduct';
 import { moduleRegistry } from '@/modules/registry';
 
@@ -30,6 +31,17 @@ export const useAppShell = () => {
     setMenuOpen(false);
   }, [location.pathname]);
 
+  const [usageTick, setUsageTick] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setUsageTick((value) => value + 1), 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const ownerId = session?.owners[0]?.ownerId ?? '';
+  useEffect(() => {
+    setUsageTick((value) => value + 1);
+  }, [location.pathname]);
+  const usage = useAssistantUsage(can('offers.read') ? ownerId : '', usageTick);
+
   const modules = moduleRegistry.filter((module) => {
     if (module.requires === 'stays' && !stays) return false;
     if (module.permissions?.length) return module.permissions.some((permission) => can(permission));
@@ -38,6 +50,7 @@ export const useAppShell = () => {
   const name = [session?.user.firstName, session?.user.lastName].filter(Boolean).join(' ') || ''; 
 
   return {
+    usage, showUsage: can('offers.read') && Boolean(ownerId),
     modules,
     activePath: location.pathname,
     menuOpen,

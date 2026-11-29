@@ -111,6 +111,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/agent-credit-packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_agent_credit_packs_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-credit-packs/{credits}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admin_agent_credit_packs_update"];
+        trace?: never;
+    };
+    "/api/admin/agent-credit-purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_agent_credit_purchases_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-credit-purchases/{purchaseId}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_agent_credit_purchases_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/agreements": {
         parameters: {
             query?: never;
@@ -2703,6 +2767,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/agent/credit-packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_agent_credit_packs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/credit-purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_agent_credit_purchases_list"];
+        put?: never;
+        post: operations["owner_agent_credit_purchases_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/credit-purchases/{purchaseId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_credit_purchases_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/agent/evidence": {
         parameters: {
             query?: never;
@@ -2783,6 +2895,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/agent/tasks/batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_tasks_batch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/agent/tasks/{taskId}": {
         parameters: {
             query?: never;
@@ -2793,7 +2921,7 @@ export interface paths {
         get: operations["owner_agent_tasks_get"];
         put?: never;
         post?: never;
-        delete?: never;
+        delete: operations["owner_agent_tasks_forget"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2841,6 +2969,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["owner_agent_tasks_retry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_agent_usage"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -5429,6 +5573,11 @@ export interface components {
             content: components["schemas"]["ListingContent"];
             expectedVersion: number;
         };
+        AgentAdminPackView: {
+            active: boolean;
+            credits: number;
+            sortOrder: number;
+        };
         AgentAnswerInput: {
             answer: string;
             questionId: string;
@@ -5437,6 +5586,14 @@ export interface components {
             contentBase64: string;
             fileName: string;
             mimeType: string;
+        };
+        AgentBatchInput: {
+            allowSubmit?: boolean;
+            idempotencyKey?: string | null;
+            locale?: string | null;
+            ownerId: string;
+            propertyIds: string[];
+            request: string;
         };
         AgentCreateTaskInput: {
             allowSubmit?: boolean;
@@ -5447,6 +5604,18 @@ export interface components {
             ownerId: string;
             propertyId?: string | null;
             request: string;
+        };
+        AgentCreditOffersView: {
+            cdfPerCredit: number;
+            maxCredits: number;
+            minCredits: number;
+            packs: components["schemas"]["AgentCreditPackView"][];
+            tokensPerCredit: number;
+        };
+        AgentCreditPackView: {
+            amountCdf: number;
+            cdfPerCredit: number;
+            credits: number;
         };
         AgentEvidenceAckView: {
             id: string;
@@ -5468,10 +5637,51 @@ export interface components {
             taskId: string;
             value: string;
         };
+        AgentForgottenView: {
+            id: string;
+        };
         AgentLinkView: {
             recordId: string;
             recordType: string;
             route: string;
+        };
+        AgentPackUpdateInput: {
+            active: boolean;
+        };
+        AgentPurchaseDecisionInput: {
+            decision: string;
+            expectedVersion: number;
+            paymentRef?: string | null;
+            reason?: string | null;
+        };
+        AgentPurchaseDecisionView: {
+            id: string;
+            ledgerId?: string | null;
+            status: string;
+            version: number;
+        };
+        AgentPurchaseInput: {
+            credits: number;
+            idempotencyKey?: string | null;
+            ownerId: string;
+            phone: string;
+            provider: string;
+        };
+        AgentPurchaseView: {
+            amountCdf: number;
+            cdfPerCredit: number;
+            createdAt: string;
+            credits: number;
+            decidedAt?: string | null;
+            id: string;
+            ownerId: string;
+            ownerName: string;
+            paymentRef?: string | null;
+            phone: string;
+            provider: string;
+            reason?: string | null;
+            status: string;
+            version: number;
         };
         AgentQuestionView: {
             answer?: string | null;
@@ -5483,6 +5693,7 @@ export interface components {
             status: string;
         };
         AgentRejectInput: {
+            clear?: boolean;
             replacement?: string | null;
         };
         AgentStatusView: {
@@ -5508,7 +5719,9 @@ export interface components {
         };
         AgentTaskView: {
             allowSubmit: boolean;
+            costCdf: number;
             createdAt: string;
+            credits: number;
             currentStep?: string | null;
             errorCode?: string | null;
             id: string;
@@ -5522,8 +5735,18 @@ export interface components {
             status: string;
             stepCount: number;
             summary?: string | null;
+            tokensUsed: number;
             updatedAt: string;
             version: number;
+        };
+        AgentUsageView: {
+            balanceCdf: number;
+            cdfPerCredit: number;
+            credits: number;
+            enabled: boolean;
+            purchasedCdf: number;
+            taskTokenLimit: number;
+            tokensPerCredit: number;
         };
         AgreementInput: {
             bodyEn: string;
@@ -6310,10 +6533,67 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_AgentAdminPackView: {
+            data: {
+                active: boolean;
+                credits: number;
+                sortOrder: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentCreditOffersView: {
+            data: {
+                cdfPerCredit: number;
+                maxCredits: number;
+                minCredits: number;
+                packs: components["schemas"]["AgentCreditPackView"][];
+                tokensPerCredit: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_AgentEvidenceAckView: {
             data: {
                 id: string;
                 status: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentForgottenView: {
+            data: {
+                id: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentPurchaseDecisionView: {
+            data: {
+                id: string;
+                ledgerId?: string | null;
+                status: string;
+                version: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentPurchaseView: {
+            data: {
+                amountCdf: number;
+                cdfPerCredit: number;
+                createdAt: string;
+                credits: number;
+                decidedAt?: string | null;
+                id: string;
+                ownerId: string;
+                ownerName: string;
+                paymentRef?: string | null;
+                phone: string;
+                provider: string;
+                reason?: string | null;
+                status: string;
+                version: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -6341,7 +6621,9 @@ export interface components {
         Envelope_AgentTaskView: {
             data: {
                 allowSubmit: boolean;
+                costCdf: number;
                 createdAt: string;
+                credits: number;
                 currentStep?: string | null;
                 errorCode?: string | null;
                 id: string;
@@ -6355,8 +6637,22 @@ export interface components {
                 status: string;
                 stepCount: number;
                 summary?: string | null;
+                tokensUsed: number;
                 updatedAt: string;
                 version: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentUsageView: {
+            data: {
+                balanceCdf: number;
+                cdfPerCredit: number;
+                credits: number;
+                enabled: boolean;
+                purchasedCdf: number;
+                taskTokenLimit: number;
+                tokensPerCredit: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -7455,11 +7751,38 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_AgentPurchaseView: {
+            data: {
+                items: {
+                    amountCdf: number;
+                    cdfPerCredit: number;
+                    createdAt: string;
+                    credits: number;
+                    decidedAt?: string | null;
+                    id: string;
+                    ownerId: string;
+                    ownerName: string;
+                    paymentRef?: string | null;
+                    phone: string;
+                    provider: string;
+                    reason?: string | null;
+                    status: string;
+                    version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_AgentTaskView: {
             data: {
                 items: {
                     allowSubmit: boolean;
+                    costCdf: number;
                     createdAt: string;
+                    credits: number;
                     currentStep?: string | null;
                     errorCode?: string | null;
                     id: string;
@@ -7473,6 +7796,7 @@ export interface components {
                     status: string;
                     stepCount: number;
                     summary?: string | null;
+                    tokensUsed: number;
                     updatedAt: string;
                     version: number;
                 }[];
@@ -9294,6 +9618,15 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Vec_AgentAdminPackView: {
+            data: {
+                active: boolean;
+                credits: number;
+                sortOrder: number;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Vec_AgentEvidenceView: {
             data: {
                 confidence?: number | null;
@@ -9310,6 +9643,32 @@ export interface components {
                 status: string;
                 taskId: string;
                 value: string;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_AgentTaskView: {
+            data: {
+                allowSubmit: boolean;
+                costCdf: number;
+                createdAt: string;
+                credits: number;
+                currentStep?: string | null;
+                errorCode?: string | null;
+                id: string;
+                locale: string;
+                model?: string | null;
+                offerId?: string | null;
+                ownerId: string;
+                propertyId?: string | null;
+                request: string;
+                retryCount: number;
+                status: string;
+                stepCount: number;
+                summary?: string | null;
+                tokensUsed: number;
+                updatedAt: string;
+                version: number;
             }[];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -11162,6 +11521,7 @@ export interface components {
             areaSqm?: number | null;
             bathrooms?: number | null;
             bedrooms?: number | null;
+            clearFields?: string[];
             descriptionEn?: string | null;
             descriptionFr?: string | null;
             documentType?: string | null;
@@ -11761,6 +12121,179 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_credit_packs_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_AgentAdminPackView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_credit_packs_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                credits: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentPackUpdateInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentAdminPackView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_credit_purchases_list: {
+        parameters: {
+            query?: {
+                status?: string;
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AgentPurchaseView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_credit_purchases_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                purchaseId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentPurchaseDecisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentPurchaseDecisionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19089,6 +19622,191 @@ export interface operations {
             };
         };
     };
+    owner_agent_credit_packs: {
+        parameters: {
+            query: {
+                ownerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentCreditOffersView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_credit_purchases_list: {
+        parameters: {
+            query: {
+                ownerId: string;
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AgentPurchaseView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_credit_purchases_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentPurchaseInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentPurchaseView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_credit_purchases_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                purchaseId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentPurchaseView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_agent_evidence_list: {
         parameters: {
             query: {
@@ -19342,6 +20060,61 @@ export interface operations {
             };
         };
     };
+    owner_agent_tasks_batch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentBatchInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_AgentTaskView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_agent_tasks_get: {
         parameters: {
             query?: never;
@@ -19370,6 +20143,51 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_tasks_forget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentForgottenView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19517,6 +20335,43 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_usage: {
+        parameters: {
+            query: {
+                ownerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentUsageView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

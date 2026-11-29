@@ -52,6 +52,7 @@ export type Observed = {
   failedTools: string[];
   questions: string[];
   posts: ObservedPost[];
+  baseline?: ObservedPost[];
   propertiesCreated: number;
   evidence: ObservedEvidence[];
   answered: boolean;

@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
@@ -96,7 +98,7 @@ export const useCategoryCatalog = (timezone: string, onCatalogChanged: () => voi
             <CategoryIcon name={row.icon} className="size-4" />
           </span>
           <div className="min-w-0">
-            <p className="truncate font-medium text-foreground">{nameOf(row)}</p>
+            <p className={cn(textTones.identity, 'truncate font-medium')}>{nameOf(row)}</p>
             <p className="truncate text-label text-muted-foreground">{otherNameOf(row)}</p>
             <p className="truncate text-label tabular-nums text-muted-foreground">{row.code}</p>
           </div>

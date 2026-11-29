@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { ShieldAlert, Undo2 } from 'lucide-react';
 import { Button, Dialog, Drawer, Select, Skeleton } from '@mungini/ui-web';
 import AdminPropertyPhotos from '@/components/properties/AdminPropertyPhotos';
@@ -19,15 +21,15 @@ export default function AdminPropertyDrawer({ propertyId, onClose, onChanged }: 
           <div className="flex flex-col gap-4">
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd>{view.statusLabel(item.status)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd>{item.ownerName} · {item.ownerStatus}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd>{item.city}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.neighborhood}</dt><dd>{item.neighborhood}</dd></div>
-              <div className="sm:col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd>{item.addressLine}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes} / {view.labels.units}</dt><dd className="tabular-nums">{item.unitTypeCount} / {item.unitCount}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className="tabular-nums">{item.photoCount}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums">{item.publishedRevision}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd className={textTones.people}>{item.ownerName} · {item.ownerStatus}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd className={textTones.place}>{item.city}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.neighborhood}</dt><dd className={textTones.place}>{item.neighborhood}</dd></div>
+              <div className="sm:col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd className={textTones.place}>{item.addressLine}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes} / {view.labels.units}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.unitTypeCount} / {item.unitCount}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.photoCount}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums text-muted-foreground">{item.publishedRevision}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums">{item.pendingRequests}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className="tabular-nums">{item.openReservations}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.openReservations}</dd></div>
             </dl>
 
             {propertyId ? <AdminPropertyPhotos propertyId={propertyId} /> : null}
@@ -41,10 +43,10 @@ export default function AdminPropertyDrawer({ propertyId, onClose, onChanged }: 
 
             <div className="border-t border-border pt-3">
               <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
-                <div><dt className="text-label text-muted-foreground">{view.labels.checkIn} / {view.labels.checkOut}</dt><dd className="tabular-nums">{item.checkInFrom ?? '—'} / {item.checkOutBy ?? '—'}</dd></div>
+                <div><dt className="text-label text-muted-foreground">{view.labels.checkIn} / {view.labels.checkOut}</dt><dd className="tabular-nums text-muted-foreground">{item.checkInFrom ?? '—'} / {item.checkOutBy ?? '—'}</dd></div>
                 <div><dt className="text-label text-muted-foreground">{view.labels.pets} / {view.labels.smoking}</dt><dd>{item.petsPolicy ?? '—'} / {item.smokingPolicy ?? '—'}</dd></div>
                 <div className="sm:col-span-2"><dt className="text-label text-muted-foreground">{view.labels.amenities}</dt><dd className="break-words">{view.amenities || '—'}</dd></div>
-                <div className="sm:col-span-2"><dt className="text-label text-muted-foreground">{view.labels.guestContact}</dt><dd>{item.guestContactEmail} · {item.guestContactPhone}</dd></div>
+                <div className="sm:col-span-2"><dt className="text-label text-muted-foreground">{view.labels.guestContact}</dt><dd className={textTones.people}>{item.guestContactEmail} · {item.guestContactPhone}</dd></div>
               </dl>
             </div>
 

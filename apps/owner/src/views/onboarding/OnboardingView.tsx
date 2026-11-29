@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Upload } from 'lucide-react';
 import { Button, EmptyState, Input, Section, Select } from '@mungini/ui-web';
 import { useOnboarding } from '@/hooks/onboarding/useOnboarding';
@@ -14,7 +16,7 @@ export default function OnboardingView() {
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-body font-medium text-foreground">{view.application.displayName}</p>
+                <p className={cn(textTones.identity, 'text-body font-medium')}>{view.application.displayName}</p>
                 <p className="text-label text-muted-foreground">{view.labels.status(view.application.status)}</p>
               </div>
               <div className="flex gap-2">
@@ -68,7 +70,7 @@ export default function OnboardingView() {
               {view.application.documents.map((document) => (
                 <li key={document.id} className="flex items-center justify-between gap-2 py-2">
                   <div className="min-w-0">
-                    <p className="truncate text-body font-medium text-foreground">{document.fileName}</p>
+                    <p className={cn(textTones.identity, 'truncate text-body font-medium')}>{document.fileName}</p>
                     <p className="text-label text-muted-foreground">
                       {view.labels.documentKindLabel(document.kind)} · {document.status}
                     </p>

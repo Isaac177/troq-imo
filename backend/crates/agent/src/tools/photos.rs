@@ -97,8 +97,7 @@ pub async fn analyze(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOut
         return Ok(ToolOutcome::data(json!({ "analyzed": 0, "note": "The photos could not be read." })));
     }
     let messages = vec![json!({ "role": "system", "content": VISION_PROMPT }), json!({ "role": "user", "content": parts })];
-    let completion = provider::complete(ctx.client, &config, &messages, &[]).await.map_err(|code| code.to_string())?;
-    queries::add_usage(ctx.kernel.db.pool(), &ctx.task.id, &completion.model, completion.input_tokens, completion.output_tokens).await.map_err(failure)?;
+    let completion = crate::credits::metered(ctx.kernel.db.pool(), ctx.task, || provider::complete(ctx.client, &config, &messages, &[])).await.map_err(|code| code.to_string())?;
     let parsed = completion.content.as_deref().and_then(extract_json).ok_or_else(|| "AGENT_OUTPUT_INVALID".to_string())?;
     let images = parsed.get("images").and_then(Value::as_array).cloned().unwrap_or_default();
     let mut observations = Vec::new();

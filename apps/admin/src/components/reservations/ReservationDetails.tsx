@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Drawer, Pagination } from '@mungini/ui-web';
 import { useReservationDetails } from '@/hooks/reservations/useReservationDetails';
 
@@ -12,12 +14,12 @@ export default function ReservationDetails({ id, onClose }: Props) {
       {view.detail ? (
         <div className="space-y-5">
           <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
-            <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd>{view.french ? view.detail.propertyNameFr || view.detail.propertyNameEn : view.detail.propertyNameEn || view.detail.propertyNameFr}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd>{view.detail.operatorName}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd className={textTones.identity}>{view.french ? view.detail.propertyNameFr || view.detail.propertyNameEn : view.detail.propertyNameEn || view.detail.propertyNameFr}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd className={textTones.people}>{view.detail.operatorName}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd>{view.state(view.detail.state)}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.amount}</dt><dd className="tabular-nums">{view.money(view.detail.totalAmount)}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.commission}</dt><dd className="tabular-nums">{view.money(view.detail.commissionAmount)}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.net}</dt><dd className="tabular-nums">{view.money(view.detail.operatorNetAmount)}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.amount}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(view.detail.totalAmount)}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.commission}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(view.detail.commissionAmount)}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.net}</dt><dd className={cn(textTones.positive, 'tabular-nums')}>{view.money(view.detail.operatorNetAmount)}</dd></div>
           </dl>
 
           <section className="border-t border-border pt-3">

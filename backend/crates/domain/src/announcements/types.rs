@@ -155,6 +155,8 @@ pub struct UpdateOfferInput {
     pub bathrooms: Option<i16>,
     pub rooms: Option<i16>,
     pub document_type: Option<String>,
+    #[serde(default)]
+    pub clear_fields: Vec<String>,
 }
 
 #[derive(Debug, Deserialize, ToSchema)]

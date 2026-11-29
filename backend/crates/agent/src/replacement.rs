@@ -26,6 +26,12 @@ pub fn update_body(field: &str, replacement: &str, expected_version: i32) -> Opt
     Some(body)
 }
 
+pub const CLEARABLE: [&str; 6] = ["areaSqm", "plotAreaSqm", "bedrooms", "bathrooms", "rooms", "documentType"];
+
+pub fn clear_body(field: &str, expected_version: i32) -> Option<Value> {
+    CLEARABLE.contains(&field).then(|| json!({ "expectedVersion": expected_version, "clearFields": [field] }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -43,6 +49,12 @@ mod tests {
         assert!(update_body("bedrooms", "-1", 1).is_none());
         assert!(update_body("documentType", "x", 1).is_none());
         assert!(update_body("rooms", "", 1).is_none());
+    }
+
+    #[test]
+    fn clears_only_optional_facts() {
+        assert_eq!(clear_body("bedrooms", 2).unwrap(), json!({ "expectedVersion": 2, "clearFields": ["bedrooms"] }));
+        assert!(clear_body("price", 2).is_none());
     }
 
     #[test]

@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { CheckCircle2, FileText, TriangleAlert } from 'lucide-react';
 import { Button, Dialog, Drawer, Skeleton, Textarea } from '@mungini/ui-web';
 import CaseAssignment from '@/components/cases/CaseAssignment';
@@ -23,8 +25,8 @@ export default function CaseDetailDrawer({ caseId, onClose, onChanged }: Props) 
               <div><dt className="text-label text-muted-foreground">{view.labels.state}</dt><dd>{view.stateLabel(item.state)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.operator}</dt><dd>{item.operatorName}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.reservation}</dt><dd>{item.reservationReference ?? '—'}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.claimAmount}</dt><dd className="tabular-nums">{view.money(item.claimAmount)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.createdAt}</dt><dd className="tabular-nums">{view.time(item.createdAt)}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.claimAmount}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.claimAmount)}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.createdAt}</dt><dd className="tabular-nums text-muted-foreground">{view.time(item.createdAt)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.deadline}</dt><dd className={item.isOverdue ? 'tabular-nums text-destructive' : 'tabular-nums'}>{view.time(item.deadlineAt)}</dd></div>
             </dl>
 

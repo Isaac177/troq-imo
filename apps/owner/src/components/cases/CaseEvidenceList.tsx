@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Eye, FileText, Upload } from 'lucide-react';
 import { Button, Skeleton } from '@mungini/ui-web';
 import type { CaseEvidenceView } from '@/hooks/cases/useCaseEvidence';
@@ -40,7 +42,7 @@ export default function CaseEvidenceList({ view }: Props) {
           <li key={item.id} className="flex items-center gap-2 py-2">
             <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-body text-foreground">{item.fileName}</p>
+              <p className={cn(textTones.identity, 'truncate text-body')}>{item.fileName}</p>
               <p className="truncate text-label text-muted-foreground">
                 {view.sizeText(item.sizeBytes)} · <span className="tabular-nums">{view.dateText(item.createdAt)}</span>
               </p>

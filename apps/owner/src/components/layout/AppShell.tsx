@@ -3,6 +3,9 @@ import { Menu, X } from 'lucide-react';
 import { Button, Select, ThemeToggle, cn } from '@mungini/ui-web';
 import { SidebarNav } from './SidebarNav';
 import { AccountMenu } from './AccountMenu';
+import AssistantShortcut from './AssistantShortcut';
+import UsageBadge from './UsageBadge';
+import UsageCard from './UsageCard';
 import { useAppShell } from '@/hooks/layout/useAppShell';
 
 export default function AppShell() {
@@ -12,7 +15,7 @@ export default function AppShell() {
     <div className="h-dvh overflow-hidden bg-muted">
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-30 w-[240px] bg-muted transition-transform duration-200 ease-in-out lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-30 flex w-[240px] flex-col bg-muted transition-transform duration-200 ease-in-out lg:translate-x-0',
           shell.menuOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -22,9 +25,10 @@ export default function AppShell() {
             <X aria-hidden="true" />
           </Button>
         </div>
-        <div className="max-h-[calc(100dvh-52px)] overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto">
           <SidebarNav modules={shell.modules} label={shell.owner} onNavigate={shell.closeMenu} />
         </div>
+        {shell.showUsage ? <div className="shrink-0 p-3"><UsageCard view={shell.usage} onNavigate={shell.closeMenu} /></div> : null}
       </aside>
 
       {shell.menuOpen ? <button type="button" className="fixed inset-0 z-20 bg-scrim/40 transition-opacity duration-200 ease-in-out lg:hidden" aria-label={shell.common('closeMenu')} onClick={shell.closeMenu} /> : null}
@@ -35,6 +39,8 @@ export default function AppShell() {
             <Menu aria-hidden="true" />
           </Button>
           <div className="min-w-0 flex-1" />
+          {shell.showUsage ? <UsageBadge view={shell.usage} /> : null}
+          <AssistantShortcut />
           <div className="w-[130px] md:w-[160px]">
             <Select options={shell.cities} value={shell.city} onValueChange={shell.setCity} ariaLabel={shell.common('city')} placeholder={shell.common('city')} />
           </div>

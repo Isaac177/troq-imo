@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Pencil } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
@@ -57,7 +59,7 @@ export const usePlans = () => {
       header: labels.t('name'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{labels.planName(row)}{row.isFree ? ` (${labels.t('free')})` : ''}</p>
+          <p className={cn(textTones.identity, 'truncate font-medium')}>{labels.planName(row)}{row.isFree ? ` (${labels.t('free')})` : ''}</p>
           <p className="truncate text-label text-muted-foreground">{row.code}</p>
         </div>
       ),

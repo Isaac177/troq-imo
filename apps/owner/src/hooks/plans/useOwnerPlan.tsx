@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { useCallback, useEffect, useState } from 'react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useTranslation } from '@mungini/i18n';
@@ -146,7 +148,7 @@ export const useOwnerPlan = () => {
       header: translate('planName'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="font-medium text-foreground">{planName(row)}</p>
+          <p className={cn(textTones.identity, 'font-medium')}>{planName(row)}</p>
           <p className="text-label text-muted-foreground sm:hidden">{row.activeOfferLimit} {translate('postLimit').toLowerCase()}</p>
         </div>
       ),
@@ -182,7 +184,7 @@ export const useOwnerPlan = () => {
       header: translate('planName'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="font-medium text-foreground">{paymentPlanName(row)}</p>
+          <p className={cn(textTones.identity, 'font-medium')}>{paymentPlanName(row)}</p>
           <p className="truncate text-label text-muted-foreground">{row.reasonCode ? reasonLabel(row.reasonCode) : row.paymentRef ?? ''}</p>
           <p className="text-label tabular-nums text-muted-foreground sm:hidden">{formatDateTime(row.createdAt, timezone)}</p>
         </div>

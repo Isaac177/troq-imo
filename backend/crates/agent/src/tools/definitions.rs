@@ -58,6 +58,7 @@ pub fn definitions() -> Vec<Value> {
         tool("get_property", "Load one property of the owner. Defaults to the property attached to the task.", json!({ "propertyId": { "type": "string" } }), &[]),
         tool("get_property_posts", "List the posts of a property. Defaults to the property attached to the task.", json!({ "propertyId": { "type": "string" }, "page": { "type": "integer" } }), &[]),
         tool("get_property_type_catalog", "Return the active property types with their fields, required fields and compatible offer kinds.", json!({}), &[]),
+        tool("get_moderation_feedback", "Return the moderation decision on a post: its status, the reason code and the guidance the reviewer wrote. Use it when a post was sent back or rejected, then fix what the guidance asks and never repeat the rejected content. Defaults to the post attached to the task.", json!({ "offerId": { "type": "string" } }), &[]),
         tool("get_post_readiness", "Check whether a post can be submitted and return the first blocker. Defaults to the post attached to the task.", json!({ "offerId": { "type": "string" } }), &[]),
         tool(
             "analyze_photos",
@@ -67,8 +68,8 @@ pub fn definitions() -> Vec<Value> {
         ),
         tool(
             "attach_photos",
-            "Add the photos the owner sent with the request to a property or to a post draft, with alt text taken from the photo analysis. Call it after the record exists.",
-            json!({ "target": { "type": "string", "enum": ["property", "post"] }, "propertyId": { "type": "string" }, "offerId": { "type": "string" } }),
+            "Add photos to a property or to a post draft. By default it adds the photos the owner sent with the request, with alt text taken from the photo analysis. With source property and target post it reuses the ready photos of the property on the post, without uploading anything. Call it after the record exists.",
+            json!({ "target": { "type": "string", "enum": ["property", "post"] }, "source": { "type": "string", "enum": ["attachments", "property"], "description": "attachments (default) are the photos the owner sent; property reuses the property's own photos and needs target post." }, "propertyId": { "type": "string" }, "offerId": { "type": "string" } }),
             &["target"],
         ),
         tool(
@@ -120,7 +121,7 @@ mod tests {
     #[test]
     fn every_dispatchable_tool_is_defined_once() {
         let names: Vec<String> = definitions().iter().filter_map(|item| item.pointer("/function/name").and_then(Value::as_str).map(String::from)).collect();
-        for name in ["get_creation_context", "find_properties", "get_property", "get_property_posts", "get_property_type_catalog", "get_post_readiness", "analyze_photos", "attach_photos", "create_property_draft", "create_post_draft", "update_post_draft", "submit_post", "ask_owner", "finish"] {
+        for name in ["get_creation_context", "find_properties", "get_property", "get_property_posts", "get_property_type_catalog", "get_post_readiness", "get_moderation_feedback", "analyze_photos", "attach_photos", "create_property_draft", "create_post_draft", "update_post_draft", "submit_post", "ask_owner", "finish"] {
             assert_eq!(names.iter().filter(|candidate| candidate.as_str() == name).count(), 1, "{name}");
         }
     }

@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Dialog, Input, Select, Switch } from '@mungini/ui-web';
 import CategoryIcon from './CategoryIcon';
 import type { CategoryEditorView } from '@/hooks/catalog/useCategoryEditor';
@@ -46,7 +48,7 @@ export default function CategoryEditorDialog({ view }: Props) {
         </div>
         <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
           <div className="min-w-0">
-            <p className="text-body text-foreground">{view.labels.active}</p>
+            <p className={cn(textTones.identity, 'text-body')}>{view.labels.active}</p>
             <p className="text-label text-muted-foreground">{view.labels.activeHint}</p>
           </div>
           <Switch checked={view.active} onCheckedChange={view.setActive} ariaLabel={view.labels.active} />
@@ -55,7 +57,7 @@ export default function CategoryEditorDialog({ view }: Props) {
           <p className="text-label text-muted-foreground">{view.labels.code}</p>
           {view.target ? (
             <>
-              <p className="text-body font-medium tabular-nums text-foreground">{view.target.code}</p>
+              <p className={cn(textTones.identity, 'text-body font-medium tabular-nums')}>{view.target.code}</p>
               <p className="text-label text-muted-foreground">{view.labels.codeReadOnly}</p>
             </>
           ) : (

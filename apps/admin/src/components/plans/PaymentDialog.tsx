@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Dialog, Select } from '@mungini/ui-web';
 import type { PaymentsView } from '@/hooks/plans/usePayments';
 
@@ -22,13 +24,13 @@ export default function PaymentDialog({ view }: Props) {
         <div className="flex flex-col gap-3">
           {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
           <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div><dt className="text-label text-muted-foreground">{t('amount')}</dt><dd className="text-title tabular-nums text-foreground">{view.selectedAmount}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{t('reference')}</dt><dd className="break-all text-body text-foreground">{payment.paymentRef}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{t('requestedOn')}</dt><dd className="text-body tabular-nums text-foreground">{view.requestedAt}</dd></div>
-            {view.decidedAt ? <div><dt className="text-label text-muted-foreground">{t('decidedOn')}</dt><dd className="text-body tabular-nums text-foreground">{view.decidedAt}</dd></div> : null}
+            <div><dt className="text-label text-muted-foreground">{t('amount')}</dt><dd className={cn(textTones.count, 'text-title tabular-nums text-foreground')}>{view.selectedAmount}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{t('reference')}</dt><dd className={cn(textTones.identity, 'break-all text-body text-foreground')}>{payment.paymentRef}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{t('requestedOn')}</dt><dd className="text-body tabular-nums text-muted-foreground">{view.requestedAt}</dd></div>
+            {view.decidedAt ? <div><dt className="text-label text-muted-foreground">{t('decidedOn')}</dt><dd className="text-body tabular-nums text-muted-foreground">{view.decidedAt}</dd></div> : null}
           </dl>
           {payment.note ? <div><p className="text-label text-muted-foreground">{t('note')}</p><p className="whitespace-pre-line text-body text-foreground">{payment.note}</p></div> : null}
-          {payment.reasonCode ? <div><p className="text-label text-muted-foreground">{t('reason')}</p><p className="text-body text-foreground">{view.labels.reason(payment.reasonCode)}</p></div> : null}
+          {payment.reasonCode ? <div><p className="text-label text-muted-foreground">{t('reason')}</p><p className={cn(textTones.identity, 'text-body')}>{view.labels.reason(payment.reasonCode)}</p></div> : null}
           {view.canDecide ? (
             <>
               <div className="flex flex-col gap-1 text-label text-muted-foreground">

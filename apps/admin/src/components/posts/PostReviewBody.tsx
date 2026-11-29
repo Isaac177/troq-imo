@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Skeleton, StatusDot } from '@mungini/ui-web';
 import { formatCdf } from '@mungini/utils';
 import PostDecisionForm from '@/components/posts/PostDecisionForm';
@@ -31,11 +33,11 @@ export default function PostReviewBody({ view }: Props) {
         ))}
       </dl>
       <div className="flex flex-col gap-1">
-        <p className="text-body font-semibold text-foreground">{t('description')}</p>
-        <p className="whitespace-pre-line text-body text-foreground">{view.labels.language === 'fr' ? post.descriptionFr || post.descriptionEn : post.descriptionEn || post.descriptionFr}</p>
+        <p className={cn(textTones.identity, 'text-body font-semibold')}>{t('description')}</p>
+        <p className={cn(textTones.identity, 'whitespace-pre-line text-body')}>{view.labels.language === 'fr' ? post.descriptionFr || post.descriptionEn : post.descriptionEn || post.descriptionFr}</p>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-body font-semibold text-foreground">{t('photos')}</p>
+        <p className={cn(textTones.identity, 'text-body font-semibold')}>{t('photos')}</p>
         {post.photos.length === 0 ? <p className="text-label text-muted-foreground">{t('noPhotos')}</p> : null}
         <ul className="grid grid-cols-2 gap-2">
           {post.photos.map((photo) => (

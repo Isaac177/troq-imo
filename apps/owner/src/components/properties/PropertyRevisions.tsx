@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Plus } from 'lucide-react';
 import { Button, ConfirmDialog, Skeleton } from '@mungini/ui-web';
 import { usePropertyRevisions } from '@/hooks/properties/usePropertyRevisions';
@@ -11,7 +13,7 @@ export default function PropertyRevisions({ propertyId, onChanged }: Props) {
   return (
     <div className="border-t border-border pt-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-body font-semibold text-foreground">{view.labels.revisions}</p>
+        <p className={cn(textTones.identity, 'text-body font-semibold')}>{view.labels.revisions}</p>
         <Button size="sm" variant="outline" icon={<Plus />} collapseLabel aria-label={view.labels.newRevision} title={view.labels.newRevision} loading={view.busy} onClick={() => void view.createNew()}>{view.labels.newRevision}</Button>
       </div>
       {view.error ? <p role="alert" className="mt-2 text-label text-destructive">{view.error}</p> : null}

@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Calculator } from 'lucide-react';
 import { Button, DatePicker, Input, Section } from '@mungini/ui-web';
 import { usePricePreview } from '@/hooks/rates/usePricePreview';
@@ -35,9 +37,9 @@ export default function PricePreview({ propertyId, plan }: Props) {
       {view.result ? (
         <div className="mt-4 border-t border-border pt-3">
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <div><dt className="text-label text-muted-foreground">{view.labels.subtotal}</dt><dd className="text-body tabular-nums">{view.result.subtotal}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.discount}</dt><dd className="text-body tabular-nums">{view.result.discount}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.total}</dt><dd className="text-body font-semibold tabular-nums">{view.result.total}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.subtotal}</dt><dd className={cn(textTones.count, 'text-body tabular-nums')}>{view.result.subtotal}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.discount}</dt><dd className={cn(textTones.count, 'text-body tabular-nums')}>{view.result.discount}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.total}</dt><dd className={cn(textTones.count, 'text-body font-semibold tabular-nums')}>{view.result.total}</dd></div>
           </dl>
           <p className="mt-4 text-body font-semibold">{view.labels.breakdown}</p>
           <div className="divide-y divide-border">

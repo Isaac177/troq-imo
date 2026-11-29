@@ -1,0 +1,157 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
+import { X } from 'lucide-react';
+import { useSession } from '@mungini/session';
+import { formatCdf, formatDateTime } from '@mungini/utils';
+import { statusToneFor } from '@mungini/theme/tones';
+import { useCreditConverter } from '@/hooks/assistant/useCreditConverter';
+import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
+import { useCreditLabels } from '@/hooks/assistant/useCreditLabels';
+import { cancelCreditPurchase, createCreditPurchase, listCreditPacks, listCreditPurchases } from '@/services/assistant/credits.api';
+import { listCities } from '@/services/properties/properties.api';
+import type { CreditOffers, CreditPurchase } from '@/types/assistant/credits';
+
+const PAGE_SIZE = 8;
+const PROVIDERS = ['MPESA', 'ORANGE', 'AIRTEL'];
+
+export const useAssistantCredits = () => {
+  const labels = useCreditLabels();
+  const t = labels.translate;
+  const { session, client, city } = useSession();
+  const owners = session?.owners ?? [];
+  const [ownerId, setOwnerId] = useState(owners[0]?.ownerId ?? '');
+  const [offers, setOffers] = useState<CreditOffers | null>(null);
+  const converter = useCreditConverter(offers);
+  const [provider, setProvider] = useState('');
+  const [phone, setPhone] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState('');
+  const [rows, setRows] = useState<CreditPurchase[]>([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [reload, setReload] = useState(0);
+  const [timezone, setTimezone] = useState('UTC');
+  const usage = useAssistantUsage(ownerId, reload);
+
+  useEffect(() => {
+    if (!owners.some((owner) => owner.ownerId === ownerId)) setOwnerId(owners[0]?.ownerId ?? '');
+  }, [owners, ownerId]);
+
+  useEffect(() => {
+    let active = true;
+    void listCities(client).then(({ data }) => {
+      const match = data?.data.find((item) => item.code === city);
+      if (active && match) setTimezone(match.timezone);
+    }).catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [client, city]);
+
+  useEffect(() => {
+    if (!ownerId) return;
+    let active = true;
+    void listCreditPacks(client, ownerId).then((result) => {
+      if (!active || !result.data) return;
+      setOffers(result.data);
+    }).catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [client, ownerId, city, reload]);
+
+  const load = useCallback(async () => {
+    if (!ownerId) return;
+    setLoading(true);
+    try {
+      const result = await listCreditPurchases(client, ownerId, page, PAGE_SIZE);
+      if (result.data) {
+        setRows(result.data.items);
+        setTotal(result.data.total);
+      } else setError(labels.error(result.error));
+    } catch {
+      setError(labels.error(null));
+    } finally {
+      setLoading(false);
+    }
+  }, [client, ownerId, page, city, reload]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const submit = async () => {
+    if (!ownerId || !converter.credits || !converter.inRange || !provider || !phone) return;
+    setBusy(true);
+    setError(null);
+    setNotice('');
+    try {
+      const result = await createCreditPurchase(client, { ownerId, credits: converter.credits, provider, phone });
+      if (result.error) setError(labels.error(result.error));
+      else {
+        setNotice(t('requested'));
+        setPage(1);
+        setReload((value) => value + 1);
+      }
+    } catch {
+      setError(labels.error(null));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const cancel = async (id: string) => {
+    setError(null);
+    try {
+      const result = await cancelCreditPurchase(client, id);
+      if (result.error) setError(labels.error(result.error));
+      else setReload((value) => value + 1);
+    } catch {
+      setError(labels.error(null));
+    }
+  };
+
+  const money = (value: number) => formatCdf(value, labels.language, 0);
+  const number = new Intl.NumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
+
+  const columns: TableColumn<CreditPurchase>[] = [
+    {
+      key: 'credits',
+      header: t('colCredits'),
+      align: 'right',
+      cell: (row) => (
+        <div className="min-w-0">
+          <p className="tabular-nums">{number.format(row.credits)}</p>
+          <div className="text-label sm:hidden"><StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} /></div>
+        </div>
+      ),
+    },
+    { key: 'amount', header: t('colAmount'), align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{money(row.amountCdf)}</span> },
+    { key: 'provider', header: t('colProvider'), hideBelow: 'md', cell: (row) => labels.provider(row.provider) },
+    { key: 'status', header: t('colStatus'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} /> },
+    { key: 'date', header: t('colDate'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
+    {
+      key: 'actions',
+      header: '',
+      align: 'right',
+      cell: (row) => (row.status === 'PENDING' ? <Button variant="ghostDanger" size="icon" icon={<X />} aria-label={t('cancel')} title={t('cancel')} onClick={() => void cancel(row.id)} /> : null),
+    },
+  ];
+
+  return {
+    labels, t, usage, owners, ownerId, setOwnerId, converter, provider, setProvider, phone, setPhone, busy, error, notice, submit,
+    rows, total, page, setPage, pageSize: PAGE_SIZE, loading, columns,
+    ownerOptions: owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName })),
+    providerOptions: PROVIDERS.map((value) => ({ value, label: labels.provider(value) })),
+    totalText: converter.credits > 0 ? money(converter.total) : '',
+    creditsText: number.format(converter.credits),
+    tokensText: number.format(converter.tokens),
+    rangeText: `${t('rangeMin')} ${number.format(converter.min)}, ${t('rangeMax')} ${number.format(converter.max)}`,
+    packView: (offers?.packs ?? []).map((pack) => ({ credits: pack.credits, credits_text: number.format(pack.credits), price: money(pack.amountCdf), tokens: number.format(pack.credits * (offers?.tokensPerCredit ?? 0)), active: pack.credits === converter.credits })),
+    canSubmit: Boolean(ownerId && converter.credits && converter.inRange && provider && phone.trim()) && !busy,
+  };
+};
+
+export type AssistantCreditsView = ReturnType<typeof useAssistantCredits>;

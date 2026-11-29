@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
@@ -156,7 +158,7 @@ export const useProperties = () => {
         const secondary = i18n.language === 'fr' ? row.nameEn : row.nameFr;
         return (
           <div className="min-w-0">
-            <p className="truncate font-medium text-foreground">{name || secondary}</p>
+            <p className={cn(textTones.identity, 'truncate font-medium')}>{name || secondary}</p>
             <p className="truncate text-label text-muted-foreground">{row.addressLine}</p>
             <p className="text-label text-muted-foreground sm:hidden">{statusLabel(row.status)}</p>
           </div>

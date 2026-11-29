@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Archive, ArrowLeft, CheckCircle2, History, Image, PauseCircle, Pencil, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button, ConfirmDialog, Section, Skeleton } from '@mungini/ui-web';
@@ -19,13 +21,13 @@ export default function PropertyDetailView() {
         <Section title={view.name} description={view.labels.details} actions={<div className="flex gap-2"><Button asChild variant="outline" size="sm"><Link to={view.editHref} aria-label={view.labels.edit} title={view.labels.edit}><Pencil aria-hidden="true" /><span className="hidden sm:inline">{view.labels.edit}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.assistantHref} aria-label={view.labels.askAi} title={view.labels.askAi}><Sparkles aria-hidden="true" /><span className="hidden sm:inline">{view.labels.askAi}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.activityHref} aria-label={view.labels.activity} title={view.labels.activity}><History aria-hidden="true" /><span className="hidden sm:inline">{view.labels.activity}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.mediaHref} aria-label={view.labels.photos} title={view.labels.photos}><Image aria-hidden="true" /><span className="hidden sm:inline">{view.labels.photos}</span></Link></Button></div>}>
           <dl className="grid grid-cols-2 gap-4 text-body md:grid-cols-4">
             <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd className="font-medium">{view.status}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd>{view.item.city}</dd></div>
-            <div className="col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd>{view.item.addressLine}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className="tabular-nums">{view.item.photoCount}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums">{view.item.publishedRevision}</dd></div>
-            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes}</dt><dd className="tabular-nums">{view.item.unitTypeCount}</dd></div> : null}
-            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.units}</dt><dd className="tabular-nums">{view.item.unitCount}</dd></div> : null}
-            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className="tabular-nums">{view.item.openReservations}</dd></div> : null}
+            <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd className={textTones.place}>{view.item.city}</dd></div>
+            <div className="col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd className={textTones.place}>{view.item.addressLine}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.item.photoCount}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums text-muted-foreground">{view.item.publishedRevision}</dd></div>
+            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.item.unitTypeCount}</dd></div> : null}
+            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.units}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.item.unitCount}</dd></div> : null}
+            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.item.openReservations}</dd></div> : null}
             {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums">{view.item.pendingRequests}</dd></div> : null}
           </dl>
           <div><p className="text-label text-muted-foreground">{view.labels.guestContact}</p><p className="text-body">{view.item.effectiveGuestContactEmail}</p><p className="text-body tabular-nums">{view.item.effectiveGuestContactPhone}</p></div>

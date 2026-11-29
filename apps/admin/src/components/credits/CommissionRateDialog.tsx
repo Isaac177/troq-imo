@@ -21,7 +21,7 @@ export default function CommissionRateDialog({ ownerId, currentBps, open, onOpen
     >
       <div className="flex flex-col gap-3">
         {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
-        <p className="text-label text-muted-foreground">{view.labels.current} <span className="tabular-nums text-foreground">{view.currentText}</span></p>
+        <p className="text-label text-muted-foreground">{view.labels.current} <span className="tabular-nums text-muted-foreground">{view.currentText}</span></p>
         <label className="flex flex-col gap-1 text-label text-muted-foreground">
           {view.labels.value}
           <Input inputMode="decimal" maxLength={6} value={view.rate} onChange={(event) => view.setRate(event.target.value)} aria-label={view.labels.value} aria-invalid={view.unchanged || undefined} />

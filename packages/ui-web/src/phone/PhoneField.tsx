@@ -11,6 +11,7 @@ type PhoneFieldProps = {
   value: string;
   onChange: (value: string) => void;
   fallbackCountry?: string;
+  fixedCountry?: string;
   detectCountry?: () => Promise<string | null>;
   placeholder?: string;
   id?: string;
@@ -19,9 +20,9 @@ type PhoneFieldProps = {
   className?: string;
 };
 
-export const PhoneField = ({ value, onChange, fallbackCountry = 'CD', detectCountry, placeholder, id, disabled, invalid, className }: PhoneFieldProps) => {
+export const PhoneField = ({ value, onChange, fallbackCountry = 'CD', fixedCountry, detectCountry, placeholder, id, disabled, invalid, className }: PhoneFieldProps) => {
   const { phone } = useUiCopy();
-  const view = usePhoneField({ value, onChange, fallbackCountry, detectCountry });
+  const view = usePhoneField({ value, onChange, fallbackCountry, fixedCountry, detectCountry });
   return (
     <div className={cn('flex w-full items-center gap-2', className)}>
       <Popover

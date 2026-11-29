@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { createServerI18n } from '@mungini/i18n/server';
@@ -58,13 +60,13 @@ export default async function Page({ searchParams }: HomeProps) {
                 <div className="h-[160px] w-full bg-muted" aria-hidden="true" />
               )}
               <div className="flex flex-col gap-1 p-3">
-                <p className="truncate text-body font-medium text-foreground">{stay.name}</p>
+                <p className={cn(textTones.identity, 'truncate text-body font-medium')}>{stay.name}</p>
                 <p className="text-label text-muted-foreground">
                   {stay.best.propertyType} · {stay.reviewCount} {t('reviews')}
                   {stay.verifiedRating ? ` · ${stay.verifiedRating.toFixed(1)}` : ''}
                 </p>
                 <p className="mt-1 text-body text-foreground">
-                  {t('from')} <span className="font-semibold tabular-nums">{formatCdf(stay.best.nightly, language, 0)}</span> {t('perNight')}
+                  {t('from')} <span className="font-semibold tabular-nums text-tone-count">{formatCdf(stay.best.nightly, language, 0)}</span> {t('perNight')}
                 </p>
               </div>
             </Link>

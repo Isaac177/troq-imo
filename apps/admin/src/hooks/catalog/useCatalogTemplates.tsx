@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { useTranslation } from '@mungini/i18n';
@@ -121,7 +123,7 @@ export const useCatalogTemplates = ({ timezone, ownerNameOf, categoryNameOf, own
         <div className="flex min-w-0 items-center gap-2">
           {cover(row)}
           <div className="min-w-0">
-            <p className="truncate font-medium text-foreground">{nameOf(row)}</p>
+            <p className={cn(textTones.identity, 'truncate font-medium')}>{nameOf(row)}</p>
             <p className="truncate text-label text-muted-foreground">{otherNameOf(row)}</p>
             <p className="truncate text-label text-muted-foreground sm:hidden">{ownerNameOf(row.ownerId)}</p>
           </div>

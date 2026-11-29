@@ -38,6 +38,10 @@ pub async fn deliver_notifications(
     notifications::deliver_pending(kernel, config, Some(&contacts), limit).await
 }
 
+pub async fn purge_agent_data(kernel: &Kernel) -> Result<usize> {
+    agent::purge_expired(kernel).await
+}
+
 pub async fn run_agent_tasks(kernel: &Kernel, batch: i64) -> Result<usize> {
     agent::run_due_tasks(kernel, batch).await
 }

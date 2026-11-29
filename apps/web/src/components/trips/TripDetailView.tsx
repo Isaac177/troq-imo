@@ -1,4 +1,6 @@
 'use client';
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 
 import Link from 'next/link';
 import { Button } from '@mungini/ui-web';
@@ -21,19 +23,19 @@ export const TripDetailView = ({ reservationId }: Props) => {
       {view.trip ? (
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <p className="text-body font-medium text-foreground">{view.state}</p>
+            <p className={cn(textTones.identity, 'text-body font-medium')}>{view.state}</p>
             {view.stateInfo ? <p className="text-label text-muted-foreground">{view.stateInfo}</p> : null}
           </div>
           <dl className="grid grid-cols-1 gap-4 rounded-card border border-border bg-card p-4 text-body sm:grid-cols-2">
-            <div><dt className="text-muted-foreground">{view.labels.reference}</dt><dd>{view.trip.reference}</dd></div>
+            <div><dt className="text-muted-foreground">{view.labels.reference}</dt><dd className={textTones.identity}>{view.trip.reference}</dd></div>
             <div><dt className="text-muted-foreground">{view.labels.status}</dt><dd>{view.state}</dd></div>
-            <div><dt className="text-muted-foreground">{view.labels.checkIn}</dt><dd>{view.checkIn}</dd></div>
-            <div><dt className="text-muted-foreground">{view.labels.checkOut}</dt><dd>{view.checkOut}</dd></div>
-            <div><dt className="text-muted-foreground">{view.labels.nights}</dt><dd className="tabular-nums">{view.nights}</dd></div>
-            <div><dt className="text-muted-foreground">{view.labels.guest}</dt><dd>{view.trip.guest.fullName}</dd></div>
-            <div><dt className="text-muted-foreground">{view.labels.adults} / {view.labels.children}</dt><dd>{view.trip.adultCount} / {view.trip.childCount}</dd></div>
-            <div><dt className="text-muted-foreground">{view.labels.total}</dt><dd className="tabular-nums">{view.total}</dd></div>
-            {view.approvalDeadline ? <div><dt className="text-muted-foreground">{view.labels.approvalDeadline}</dt><dd className="tabular-nums">{view.approvalDeadline}</dd></div> : null}
+            <div><dt className="text-muted-foreground">{view.labels.checkIn}</dt><dd className="text-muted-foreground">{view.checkIn}</dd></div>
+            <div><dt className="text-muted-foreground">{view.labels.checkOut}</dt><dd className="text-muted-foreground">{view.checkOut}</dd></div>
+            <div><dt className="text-muted-foreground">{view.labels.nights}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.nights}</dd></div>
+            <div><dt className="text-muted-foreground">{view.labels.guest}</dt><dd className={textTones.people}>{view.trip.guest.fullName}</dd></div>
+            <div><dt className="text-muted-foreground">{view.labels.adults} / {view.labels.children}</dt><dd className={textTones.people}>{view.trip.adultCount} / {view.trip.childCount}</dd></div>
+            <div><dt className="text-muted-foreground">{view.labels.total}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.total}</dd></div>
+            {view.approvalDeadline ? <div><dt className="text-muted-foreground">{view.labels.approvalDeadline}</dt><dd className={cn(textTones.attention, 'tabular-nums')}>{view.approvalDeadline}</dd></div> : null}
             {view.holdExpiry ? <div><dt className="text-muted-foreground">{view.labels.holdExpiry}</dt><dd className="tabular-nums">{view.holdExpiry}</dd></div> : null}
             {view.trip.specialRequest ? <div className="sm:col-span-2"><dt className="text-muted-foreground">{view.labels.request}</dt><dd>{view.trip.specialRequest}</dd></div> : null}
           </dl>

@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Dialog, Input } from '@mungini/ui-web';
 import { useEvidence } from '@/hooks/assistant/useEvidence';
 import type { AssistantEvidence } from '@/types/assistant/assistant';
@@ -41,13 +43,15 @@ export default function EvidenceList(props: Props) {
         footer={
           <div className="flex justify-end gap-2">
             <Button variant="outline" disabled={view.rejectBusy} onClick={view.closeReject}>{view.labels.cancel}</Button>
+            {view.rejectCanClear ? <Button variant="outlineDanger" disabled={view.rejectBusy} onClick={() => void view.submitReject(true)}>{view.labels.clear}</Button> : null}
             <Button variant="primary" loading={view.rejectBusy} disabled={view.rejectNeedsValue && !view.replacement.trim()} onClick={() => void view.submitReject()}>{view.labels.reject}</Button>
           </div>
         }
       >
         <div className="flex flex-col gap-3">
           {view.rejectError ? <p role="alert" className="text-label text-destructive">{view.rejectError}</p> : null}
-          <p className="text-body text-foreground">{view.rejectNeedsValue ? view.labels.rejectBody : view.labels.rejectManualBody}</p>
+          <p className={cn(textTones.identity, 'text-body')}>{view.rejectNeedsValue ? view.labels.rejectBody : view.labels.rejectManualBody}</p>
+          {view.rejectCanClear ? <p className="text-label text-muted-foreground">{view.labels.clearBody}</p> : null}
           {view.rejectNeedsValue ? (
             <label className="flex flex-col gap-1 text-label text-muted-foreground">
               {view.labels.replacement}

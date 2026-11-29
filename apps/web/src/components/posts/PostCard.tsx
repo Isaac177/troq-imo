@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import Link from 'next/link';
 
 type Props = { href: string; title: string; price: string; place: string; kind: string; coverUrl: string | null | undefined; noPhoto: string };
@@ -12,8 +14,8 @@ export default function PostCard({ href, title, price, place, kind, coverUrl, no
       )}
       <div className="flex flex-col gap-1 p-3">
         <p className="text-label text-muted-foreground">{kind}</p>
-        <p className="truncate text-body font-medium text-foreground">{title}</p>
-        <p className="text-body font-semibold tabular-nums text-foreground">{price}</p>
+        <p className={cn(textTones.identity, 'truncate text-body font-medium')}>{title}</p>
+        <p className={cn(textTones.count, 'text-body font-semibold tabular-nums')}>{price}</p>
         <p className="truncate text-label text-muted-foreground">{place}</p>
       </div>
     </Link>

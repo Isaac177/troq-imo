@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Checkbox, Dialog, FadeIn, Select } from '@mungini/ui-web';
 import type { TeamPropertyAccessView } from '@/hooks/team/useTeamPropertyAccess';
 
@@ -24,7 +26,7 @@ export default function TeamPropertyAccessDialog({ view }: Props) {
       }
     >
       <div className="flex flex-col gap-3">
-        <p className="truncate text-body font-medium text-foreground">{view.memberName}</p>
+        <p className={cn(textTones.people, 'truncate text-body font-medium')}>{view.memberName}</p>
         {!view.hasProperties ? <p className="text-body text-muted-foreground">{view.labels.emptyProperties}</p> : null}
         {view.hasProperties ? (
           <label className="flex flex-col gap-1 text-label text-muted-foreground">

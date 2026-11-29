@@ -1,18 +1,20 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
 import { parseObservation } from '@/utils/assistant/observation';
 import { useAssistantLabels } from '@/hooks/assistant/useAssistantLabels';
-import { answerAssistantTask, cancelAssistantTask, getAssistantTask, retryAssistantTask } from '@/services/assistant/assistant.api';
+import { answerAssistantTask, cancelAssistantTask, forgetAssistantTask, getAssistantTask, retryAssistantTask } from '@/services/assistant/assistant.api';
 import { listCities } from '@/services/properties/properties.api';
 import type { AssistantDetail, AssistantResult } from '@/types/assistant/assistant';
 
-const POLL_MS = 3000;
+const POLL_MS = 1500;
 const RUNNING = ['QUEUED', 'WORKING'];
 
 export const useAssistantTask = () => {
   const { taskId = '' } = useParams();
+  const navigate = useNavigate();
+  const endRef = useRef<HTMLDivElement>(null);
   const labels = useAssistantLabels();
   const t = labels.translate;
   const { client, city } = useSession();
@@ -22,6 +24,7 @@ export const useAssistantTask = () => {
   const [busy, setBusy] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [timezone, setTimezone] = useState('UTC');
+  const [forgetOpen, setForgetOpen] = useState(false);
 
   const apply = (result: AssistantResult<AssistantDetail>) => {
     if (result.error || !result.data) {
@@ -89,8 +92,50 @@ export const useAssistantTask = () => {
   };
 
   const status = detail?.task.status ?? '';
+  const stepCount = detail?.steps.length ?? 0;
+  const summary = detail?.task.summary ?? '';
+  const questionCount = detail?.questions.length ?? 0;
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [stepCount, status, summary, questionCount]);
+
+  const openQuestions = detail?.questions.filter((question) => question.status === 'OPEN') ?? [];
+  const firstQuestion = openQuestions[0] ?? null;
+  const forget = async () => {
+    setBusy(true);
+    try {
+      const result = await forgetAssistantTask(client, taskId);
+      if (result.error) setError(labels.error(result.error));
+      else navigate('/assistant');
+    } catch {
+      setError(labels.error(null));
+    } finally {
+      setBusy(false);
+      setForgetOpen(false);
+    }
+  };
   return {
-    labels, detail, loading, error, busy, running, status, refresh,
+    labels, detail, loading, error, busy, running, status, refresh, endRef,
+    question: firstQuestion ? { id: firstQuestion.id, prompt: firstQuestion.prompt } : null,
+    reply: async (text: string) => {
+      if (!firstQuestion || !text) return false;
+      setBusy(true);
+      try {
+        const result = await answerAssistantTask(client, taskId, firstQuestion.id, text);
+        apply(result);
+        return Boolean(result.data);
+      } catch {
+        setError(labels.error(null));
+        return false;
+      } finally {
+        setBusy(false);
+      }
+    },
+    forgetOpen, askForget: () => setForgetOpen(true), cancelForget: () => setForgetOpen(false), forget,
+    context: { propertyId: detail?.task.propertyId ?? undefined, offerId: detail?.task.offerId ?? undefined },
+    title: detail?.task.request ?? '',
+    forgetLabels: { action: t('forgetAction'), title: t('forgetTitle'), body: t('forgetBody'), confirm: t('forgetConfirm') },
     statusLabel: labels.status(status),
     answers,
     setAnswer: (questionId: string, value: string) => setAnswers((current) => ({ ...current, [questionId]: value })),
@@ -103,7 +148,7 @@ export const useAssistantTask = () => {
     retry: () => act(() => retryAssistantTask(client, taskId)),
     canCancel: ['QUEUED', 'WORKING', 'NEEDS_INFORMATION'].includes(status),
     canRetry: status === 'FAILED',
-    openQuestions: detail?.questions.filter((question) => question.status === 'OPEN') ?? [],
+    openQuestions,
     errorLabel: detail?.task.errorCode ? labels.error(detail.task.errorCode) : '',
     observations: (detail?.observations ?? []).map((item) => {
       const parsed = parseObservation(item.observation);

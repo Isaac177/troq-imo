@@ -32,6 +32,12 @@ async fn content(ctx: &ToolContext<'_>, attachment: &AttachmentRow) -> Result<St
 
 pub async fn attach_photos(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
     let target = text(arguments, "target").ok_or_else(invalid)?;
+    if text(arguments, "source").as_deref() == Some("property") {
+        if target != "post" {
+            return Err(invalid());
+        }
+        return super::attach_property::reuse_property_photos(ctx, arguments).await;
+    }
     let pool = ctx.kernel.db.pool();
     let attachments = queries::attachment_rows(pool, &ctx.task.id).await.map_err(failure)?;
     if attachments.is_empty() {

@@ -5,7 +5,7 @@ use kernel::kernel::Kernel;
 use serde_json::{json, Value};
 
 use crate::config::AgentConfig;
-use crate::messages::{ACCESS_LOST, OUTPUT_INVALID, STEP_LIMIT};
+use crate::messages::{ACCESS_LOST, OUTPUT_INVALID, STEP_LIMIT, TASK_BUDGET};
 use crate::prompt;
 use crate::provider;
 use crate::queries;
@@ -82,8 +82,10 @@ async fn drive(kernel: &Kernel, client: &reqwest::Client, config: &AgentConfig, 
         if cancelled(kernel, &task.id).await {
             return Ok(());
         }
-        let completion = provider::complete(client, config, &messages, &definitions).await?;
-        queries::add_usage(pool, &task.id, &completion.model, completion.input_tokens, completion.output_tokens).await.map_err(|_| OUTPUT_INVALID)?;
+        let completion = crate::credits::metered(pool, task, || provider::complete(client, config, &messages, &definitions)).await?;
+        if crate::budget::task_tokens(pool, &task.id).await.map_err(|_| OUTPUT_INVALID)? >= config.task_tokens {
+            return Err(TASK_BUDGET);
+        }
         let assistant = completion.assistant_message();
         persist(kernel, &task.id, "assistant", &assistant).await.map_err(|_| OUTPUT_INVALID)?;
         messages.push(assistant);

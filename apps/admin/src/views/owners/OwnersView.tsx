@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
 import { Button, Dialog, EmptyState, Input, PagedTable, Section, Select, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useOwners } from '@/hooks/owners/useOwners';
@@ -12,7 +14,7 @@ export default function OwnersView() {
       header: view.labels.owner,
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.displayName}</p>
+          <p className={cn(textTones.identity, 'truncate font-medium')}>{row.displayName}</p>
           <p className="truncate text-label text-muted-foreground">{row.cityId}</p>
         </div>
       ),

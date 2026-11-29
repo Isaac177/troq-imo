@@ -196,7 +196,7 @@ export const useOwnerTasks = () => {
     {
       key: 'task',
       header: translate('colTask'),
-      cell: (row) => <span className="font-medium text-foreground">{typeLabel(row.taskType)}</span>,
+      cell: (row) => <span className={cn(textTones.identity, 'font-medium')}>{typeLabel(row.taskType)}</span>,
     },
     {
       key: 'state',

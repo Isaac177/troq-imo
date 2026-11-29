@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { StatusDot, type TableColumn } from '@mungini/ui-web';
 import { amenityIcon } from './amenityIcons';
 import type { AdminAmenity, AdminAmenityGroup } from '@/types/amenities/amenities';
@@ -22,7 +24,7 @@ export const amenityColumns = ({ translate, statusLabel, formatTimestamp, groupN
         <div className="flex min-w-0 items-center gap-2">
           <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <div className="min-w-0">
-            <p className="truncate font-medium text-foreground">{row.name}</p>
+            <p className={cn(textTones.identity, 'truncate font-medium')}>{row.name}</p>
             <p className="hidden truncate text-label text-muted-foreground sm:block">{row.code}</p>
             <p className="truncate text-label text-muted-foreground sm:hidden">{groupName(row.groupCode)} · {statusLabel(row.active)}</p>
           </div>
@@ -42,7 +44,7 @@ export const groupColumns = ({ translate, statusLabel, formatTimestamp }: Column
     header: translate('columns.group'),
     cell: (row) => (
       <div className="min-w-0">
-        <p className="truncate font-medium text-foreground">{row.name}</p>
+        <p className={cn(textTones.identity, 'truncate font-medium')}>{row.name}</p>
         <p className="hidden truncate text-label text-muted-foreground sm:block">{row.code}</p>
         <p className="truncate text-label text-muted-foreground sm:hidden">{statusLabel(row.active)}</p>
       </div>

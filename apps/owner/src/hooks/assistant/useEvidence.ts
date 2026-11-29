@@ -5,6 +5,7 @@ import { confirmEvidence, listRecordEvidence, rejectEvidence } from '@/services/
 import type { AssistantEvidence } from '@/types/assistant/assistant';
 
 const REPLACEABLE = ['price', 'areaSqm', 'plotAreaSqm', 'bedrooms', 'bathrooms', 'rooms'];
+const CLEARABLE = ['areaSqm', 'plotAreaSqm', 'bedrooms', 'bathrooms', 'rooms', 'documentType'];
 
 type Props = { recordType: 'property' | 'offer'; recordId: string; preloaded?: AssistantEvidence[]; onChanged?: () => Promise<void> | void };
 
@@ -65,18 +66,18 @@ export const useEvidence = ({ recordType, recordId, preloaded, onChanged }: Prop
     setRejectError(null);
   };
 
-  const submitReject = async () => {
+  const submitReject = async (clear = false) => {
     if (!rejectTarget) return;
     setRejectBusy(true);
     setRejectError(null);
     try {
-      const result = await rejectEvidence(client, rejectTarget.id, replacement);
+      const result = await rejectEvidence(client, rejectTarget.id, clear ? '' : replacement, clear);
       if (result.error || !result.data) {
         setRejectError(labels.error(result.error));
         return;
       }
       const status = result.data.status;
-      setItems((current) => current.map((item) => (item.id === rejectTarget.id ? { ...item, status, replacement: replacement.trim() || null } : item)));
+      setItems((current) => current.map((item) => (item.id === rejectTarget.id ? { ...item, status, replacement: clear ? null : replacement.trim() || null } : item)));
       setRejectTarget(null);
       await onChanged?.();
     } catch {
@@ -109,8 +110,9 @@ export const useEvidence = ({ recordType, recordId, preloaded, onChanged }: Prop
     closeReject: () => setRejectTarget(null),
     rejectField: rejectTarget ? labels.field(rejectTarget.fieldPath) : '',
     rejectNeedsValue: rejectTarget ? replaceable(rejectTarget) : false,
+    rejectCanClear: rejectTarget ? rejectTarget.recordType === 'offer' && CLEARABLE.includes(rejectTarget.fieldPath) : false,
     rejectInputMode: rejectTarget && ['areaSqm', 'plotAreaSqm', 'price'].includes(rejectTarget.fieldPath) ? 'decimal' as const : 'numeric' as const,
-    labels: { title: t('evidenceTitle'), note: t('evidenceNote'), confirm: t('confirmFact'), confirmed: t('confirmedFact'), needsConfirmation: t('needsConfirmation'), photos: t('evidencePhotos'), confidence: t('confidence'), reject: t('rejectFact'), rejectTitle: t('rejectFactTitle'), rejectBody: t('rejectFactBody'), rejectManualBody: t('rejectFactManualBody'), replacement: t('replacementLabel'), rejectedFact: t('rejectedFact'), replacedFact: t('replacedFact'), cancel: t('close') },
+    labels: { title: t('evidenceTitle'), note: t('evidenceNote'), confirm: t('confirmFact'), confirmed: t('confirmedFact'), needsConfirmation: t('needsConfirmation'), photos: t('evidencePhotos'), confidence: t('confidence'), reject: t('rejectFact'), rejectTitle: t('rejectFactTitle'), rejectBody: t('rejectFactBody'), rejectManualBody: t('rejectFactManualBody'), clear: t('clearFact'), clearBody: t('clearFactBody'), replacement: t('replacementLabel'), rejectedFact: t('rejectedFact'), replacedFact: t('replacedFact'), cancel: t('close') },
   };
 };
 

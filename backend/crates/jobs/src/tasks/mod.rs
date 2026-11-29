@@ -142,6 +142,14 @@ pub fn spawn(tasks: &mut JoinSet<()>, kernel: &Kernel, stop: &Stop) {
         stop.clone(),
         |kernel| async move { adapters::run_agent_tasks(&kernel, AGENT_BATCH as i64).await },
     ));
+    tasks.spawn(every(
+        "agent_retention",
+        OFFER_EXPIRY_INTERVAL,
+        AGENT_BATCH,
+        kernel.clone(),
+        stop.clone(),
+        |kernel| async move { adapters::purge_agent_data(&kernel).await },
+    ));
     let config = Arc::new(NotificationsConfig::from_env());
     tasks.spawn(every(
         "notification_delivery",

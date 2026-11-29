@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { ChevronRight } from 'lucide-react';
 import { StatusDot } from '@mungini/ui-web';
 import type { NotificationRowView } from '@/types/notifications/notifications';
@@ -17,7 +19,7 @@ export const NotificationRow = ({ row }: Props) => {
               <span className="text-label text-muted-foreground">{row.typeLabel}</span>
               <span className="text-label text-muted-foreground">{row.priorityLabel}</span>
             </span>
-            <span className="break-words text-body text-foreground">{row.title}</span>
+            <span className={cn(textTones.identity, 'break-words text-body')}>{row.title}</span>
             <span className="break-words text-body text-muted-foreground">{row.body}</span>
             <span className="text-label tabular-nums text-muted-foreground">{row.timestamp}</span>
           </span>
@@ -39,7 +41,7 @@ export const NotificationRow = ({ row }: Props) => {
             <span className="text-label text-muted-foreground">{row.typeLabel}</span>
             <span className="text-label text-muted-foreground">{row.priorityLabel}</span>
           </span>
-          <span className={row.read ? 'break-words text-body text-foreground' : 'break-words text-body font-semibold text-foreground'}>{row.title}</span>
+          <span className={row.read ? 'break-words text-body text-muted-foreground' : cn('break-words text-body font-semibold', textTones.identity)}>{row.title}</span>
           <span className="break-words text-body text-muted-foreground">{row.body}</span>
           <span className="text-label tabular-nums text-muted-foreground">{row.timestamp}</span>
         </span>

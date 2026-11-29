@@ -9,7 +9,7 @@ use crate::types::{
     READY_FOR_REVIEW,
 };
 
-const TASK_COLUMNS: &str = "id, city_id, owner_id, user_id, user_role, status, request, locale, allow_submit, property_id, offer_id, summary, error_code, current_step, step_count, retry_count, model, version, created_at, updated_at";
+const TASK_COLUMNS: &str = "id, city_id, owner_id, user_id, user_role, status, request, locale, allow_submit, property_id, offer_id, summary, error_code, current_step, step_count, retry_count, model, input_tokens, output_tokens, credits, cost_cdf, version, created_at, updated_at";
 
 pub async fn find(pool: &PgPool, task_id: &str) -> Result<Option<TaskRow>> {
     let sql = format!("SELECT {TASK_COLUMNS} FROM agent_tasks WHERE id = $1");
@@ -28,7 +28,7 @@ pub async fn find_by_key(pool: &PgPool, owner_id: &str, key: &str) -> Result<Opt
 
 pub async fn list(pool: &PgPool, city: &str, user_id: &str, status: Option<&str>, page: PageRequest) -> Result<(Vec<TaskRow>, i64)> {
     let total: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM agent_tasks WHERE city_id = $1 AND user_id = $2 AND ($3::text IS NULL OR status = $3)",
+        "SELECT COUNT(*) FROM agent_tasks WHERE city_id = $1 AND user_id = $2 AND forgotten_at IS NULL AND ($3::text IS NULL OR status = $3)",
     )
     .bind(city)
     .bind(user_id)
@@ -36,7 +36,7 @@ pub async fn list(pool: &PgPool, city: &str, user_id: &str, status: Option<&str>
     .fetch_one(pool)
     .await?;
     let sql = format!(
-        "SELECT {TASK_COLUMNS} FROM agent_tasks WHERE city_id = $1 AND user_id = $2 AND ($3::text IS NULL OR status = $3)
+        "SELECT {TASK_COLUMNS} FROM agent_tasks WHERE city_id = $1 AND user_id = $2 AND forgotten_at IS NULL AND ($3::text IS NULL OR status = $3)
          ORDER BY updated_at DESC, id LIMIT $4 OFFSET $5"
     );
     let rows = sqlx::query_as::<_, TaskRow>(&sql)
@@ -169,19 +169,6 @@ pub async fn finish(pool: &PgPool, task_id: &str, status: &str, summary: Option<
     .bind(status)
     .bind(summary)
     .bind(error_code)
-    .execute(pool)
-    .await?;
-    Ok(())
-}
-
-pub async fn add_usage(pool: &PgPool, task_id: &str, model: &str, input: i64, output: i64) -> Result<()> {
-    sqlx::query(
-        "UPDATE agent_tasks SET model = $2, provider = 'openrouter', input_tokens = input_tokens + $3, output_tokens = output_tokens + $4, updated_at = now() WHERE id = $1",
-    )
-    .bind(task_id)
-    .bind(model)
-    .bind(input)
-    .bind(output)
     .execute(pool)
     .await?;
     Ok(())

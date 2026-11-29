@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ImageOff } from 'lucide-react';
@@ -147,7 +149,7 @@ export const useOwnerTemplates = () => {
         <div className="flex min-w-0 items-center gap-2">
           {cover(row)}
           <div className="min-w-0">
-            <p className="truncate font-medium text-foreground">{nameOf(row)}</p>
+            <p className={cn(textTones.identity, 'truncate font-medium')}>{nameOf(row)}</p>
             <p className="truncate text-label text-muted-foreground">{otherNameOf(row)}</p>
           </div>
         </div>

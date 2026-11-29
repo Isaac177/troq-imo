@@ -1,4 +1,4 @@
-import { Sparkles, BarChart3, BadgePercent, Bell, Megaphone, Layers, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, ReceiptText, Settings, Star, Users, Wallet } from 'lucide-react';
+import { Coins, Sparkles, BarChart3, BadgePercent, Bell, Megaphone, Layers, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, ReceiptText, Settings, Star, Users, Wallet } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import PropertyRoutes from '@/views/properties/PropertyRoutes';
@@ -16,6 +16,7 @@ import TasksView from '@/views/tasks/TasksView';
 import TemplatesView from '@/views/templates/TemplatesView';
 import PostRoutes from '@/views/posts/PostRoutes';
 import AssistantRoutes from '@/views/assistant/AssistantRoutes';
+import AssistantCreditsPage from '@/views/assistant/CreditsView';
 import PlanView from '@/views/plans/PlanView';
 import CasesView from '@/views/cases/CasesView';
 import SettlementsView from '@/views/settlements/SettlementsView';
@@ -57,6 +58,14 @@ export const moduleRegistry: ModuleDefinition[] = [
     route: '/assistant',
     icon: Sparkles,
     permission: 'offers.read',
+  },
+  {
+    id: 'assistantCredits', component: AssistantCreditsPage,
+    labelKey: 'navAssistantCredits',
+    section: 'sectionWorkspace',
+    route: '/buy-credits',
+    icon: Coins,
+    permission: 'plans.purchase',
   },
   {
     id: 'plan', component: PlanView,

@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Input, Textarea } from '@mungini/ui-web';
 import PropertyTypeFields from '@/components/properties/PropertyTypeFields';
 import type { PropertiesView } from '@/hooks/properties/useProperties';
@@ -31,7 +33,7 @@ export default function PropertyCreateForm({ view, onCancel }: Props) {
       </label>
       <div className="flex flex-col gap-1 text-label text-muted-foreground">
         <span>{view.labels.timezone}</span>
-        <p className="text-body text-foreground">{view.timezone || '—'}</p>
+        <p className={cn(textTones.place, 'text-body')}>{view.timezone || '—'}</p>
       </div>
       <div className="flex justify-end gap-2">
         <Button variant="outline" disabled={view.busy} onClick={onCancel}>{view.labels.close}</Button>

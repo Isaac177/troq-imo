@@ -73,6 +73,10 @@ pub struct TaskRow {
     pub step_count: i32,
     pub retry_count: i32,
     pub model: Option<String>,
+    pub input_tokens: i64,
+    pub output_tokens: i64,
+    pub credits: i32,
+    pub cost_cdf: i64,
     pub version: i32,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
@@ -95,6 +99,9 @@ pub struct AgentTaskView {
     pub step_count: i32,
     pub retry_count: i32,
     pub model: Option<String>,
+    pub tokens_used: i64,
+    pub credits: i32,
+    pub cost_cdf: i64,
     pub version: i32,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
@@ -117,6 +124,9 @@ impl TaskRow {
             step_count: self.step_count,
             retry_count: self.retry_count,
             model: self.model,
+            tokens_used: self.input_tokens + self.output_tokens,
+            credits: self.credits,
+            cost_cdf: self.cost_cdf,
             version: self.version,
             created_at: self.created_at,
             updated_at: self.updated_at,
@@ -190,6 +200,45 @@ pub struct AgentEvidenceView {
 #[serde(rename_all = "camelCase")]
 pub struct AgentRejectInput {
     pub replacement: Option<String>,
+    #[serde(default)]
+    pub clear: bool,
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentBatchInput {
+    pub owner_id: String,
+    pub request: String,
+    pub property_ids: Vec<String>,
+    pub locale: Option<String>,
+    #[serde(default)]
+    pub allow_submit: bool,
+    pub idempotency_key: Option<String>,
+}
+
+#[derive(Debug, Deserialize, IntoParams)]
+#[serde(rename_all = "camelCase")]
+#[into_params(parameter_in = Query)]
+pub struct AgentUsageQuery {
+    pub owner_id: String,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentForgottenView {
+    pub id: String,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentUsageView {
+    pub balance_cdf: i64,
+    pub purchased_cdf: i64,
+    pub cdf_per_credit: i64,
+    pub tokens_per_credit: i64,
+    pub credits: i64,
+    pub enabled: bool,
+    pub task_token_limit: i64,
 }
 
 #[derive(Debug, sqlx::FromRow)]

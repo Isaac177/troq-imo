@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Archive, CheckCircle2, PauseCircle } from 'lucide-react';
 import { Button, ConfirmDialog, Drawer } from '@mungini/ui-web';
 import type { PropertiesView } from '@/hooks/properties/useProperties';
@@ -30,13 +32,13 @@ export default function PropertyDrawer({ view }: Props) {
             {view.lifecycleError ? <p role="alert" className="text-label text-destructive">{view.lifecycleError}</p> : null}
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd>{view.statusText(item.status)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd>{item.city}</dd></div>
-              <div className="sm:col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd>{item.addressLine}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes}</dt><dd className="tabular-nums">{item.unitTypeCount}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.units}</dt><dd className="tabular-nums">{item.unitCount}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className="tabular-nums">{item.photoCount}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums">{item.publishedRevision}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className="tabular-nums">{item.openReservations}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd className={textTones.place}>{item.city}</dd></div>
+              <div className="sm:col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd className={textTones.place}>{item.addressLine}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.unitTypeCount}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.units}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.unitCount}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.photoCount}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums text-muted-foreground">{item.publishedRevision}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.openReservations}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums">{item.pendingRequests}</dd></div>
             </dl>
 

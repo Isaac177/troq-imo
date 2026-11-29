@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Dialog, Select, Textarea } from '@mungini/ui-web';
 import type { ReportQueueView } from '@/hooks/posts/useReportQueue';
 
@@ -22,10 +24,10 @@ export default function ReportDialog({ view }: Props) {
         <div className="flex flex-col gap-3">
           {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
           <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div><dt className="text-label text-muted-foreground">{t('owner')}</dt><dd className="text-body text-foreground">{report.ownerName}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{t('reporter')}</dt><dd className="text-body text-foreground">{report.reporterName}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{t('reportReason')}</dt><dd className="text-body text-foreground">{view.labels.reportReason(report.reasonCode)}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{t('reportedAt')}</dt><dd className="text-body tabular-nums text-foreground">{view.reportedAt}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{t('owner')}</dt><dd className={cn(textTones.people, 'text-body text-foreground')}>{report.ownerName}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{t('reporter')}</dt><dd className={cn(textTones.identity, 'text-body')}>{report.reporterName}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{t('reportReason')}</dt><dd className={cn(textTones.identity, 'text-body')}>{view.labels.reportReason(report.reasonCode)}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{t('reportedAt')}</dt><dd className="text-body tabular-nums text-muted-foreground text-muted-foreground">{view.reportedAt}</dd></div>
           </dl>
           {report.note ? <div><p className="text-label text-muted-foreground">{t('note')}</p><p className="whitespace-pre-line text-body text-foreground">{report.note}</p></div> : null}
           {report.resolutionNote ? <div><p className="text-label text-muted-foreground">{t('resolutionNote')}</p><p className="whitespace-pre-line text-body text-foreground">{report.resolutionNote}</p></div> : null}

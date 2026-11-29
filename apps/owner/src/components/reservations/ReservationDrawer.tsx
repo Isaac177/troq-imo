@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Ban, CalendarClock, Check, LogIn, LogOut, UserX, X } from 'lucide-react';
 import { Button, ConfirmDialog, DateRangePicker, Dialog, Drawer, Skeleton, Textarea } from '@mungini/ui-web';
 import { useReservationDetail } from '@/hooks/reservations/useReservationDetail';
@@ -26,15 +28,15 @@ export default function ReservationDrawer({ reservationId, onClose, onChanged }:
             {view.actionError ? <p role="alert" className="text-label text-destructive">{view.actionError}</p> : null}
             {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
-              <div><dt className="text-label text-muted-foreground">{view.labels.reference}</dt><dd className="font-medium">{detail.reference}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.reference}</dt><dd className={cn(textTones.identity, 'font-medium')}>{detail.reference}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd>{view.stateLabel(detail.state)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd>{detail.propertyName}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.unit}</dt><dd>{detail.unitTypeName}</dd>{view.unitPhotos.length ? <ul className="mt-2 flex gap-2 overflow-x-auto pb-1">{view.unitPhotos.map((photo) => <li key={photo.id} className="size-16 shrink-0 overflow-hidden rounded-md bg-muted"><img src={photo.url} alt={photo.alt} loading="lazy" className="size-full object-cover" /></li>)}</ul> : null}</div>
-              {detail.assignedUnitCode ? <div><dt className="text-label text-muted-foreground">{view.labels.assignedUnit}</dt><dd>{detail.assignedUnitCode}</dd></div> : null}
-              <div><dt className="text-label text-muted-foreground">{view.labels.stay}</dt><dd className="tabular-nums">{view.day(detail.checkIn)} – {view.day(detail.checkOut)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.adults} / {view.labels.children}</dt><dd className="tabular-nums">{detail.adultCount} / {detail.childCount}</dd></div>
-              {detail.approvalDeadlineAt ? <div><dt className="text-label text-muted-foreground">{view.labels.approvalDeadline}</dt><dd className="tabular-nums">{view.day(detail.approvalDeadlineAt)}</dd></div> : null}
-              <div><dt className="text-label text-muted-foreground">{view.labels.createdAt}</dt><dd className="tabular-nums">{view.day(detail.createdAt)}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd className={textTones.identity}>{detail.propertyName}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.unit}</dt><dd className={textTones.identity}>{detail.unitTypeName}</dd>{view.unitPhotos.length ? <ul className="mt-2 flex gap-2 overflow-x-auto pb-1">{view.unitPhotos.map((photo) => <li key={photo.id} className="size-16 shrink-0 overflow-hidden rounded-md bg-muted"><img src={photo.url} alt={photo.alt} loading="lazy" className="size-full object-cover" /></li>)}</ul> : null}</div>
+              {detail.assignedUnitCode ? <div><dt className="text-label text-muted-foreground">{view.labels.assignedUnit}</dt><dd className={textTones.identity}>{detail.assignedUnitCode}</dd></div> : null}
+              <div><dt className="text-label text-muted-foreground">{view.labels.stay}</dt><dd className="tabular-nums text-muted-foreground">{view.day(detail.checkIn)} – {view.day(detail.checkOut)}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.adults} / {view.labels.children}</dt><dd className={cn(textTones.people, 'tabular-nums')}>{detail.adultCount} / {detail.childCount}</dd></div>
+              {detail.approvalDeadlineAt ? <div><dt className="text-label text-muted-foreground">{view.labels.approvalDeadline}</dt><dd className={cn(textTones.attention, 'tabular-nums')}>{view.day(detail.approvalDeadlineAt)}</dd></div> : null}
+              <div><dt className="text-label text-muted-foreground">{view.labels.createdAt}</dt><dd className="tabular-nums text-muted-foreground">{view.day(detail.createdAt)}</dd></div>
             </dl>
 
             <div className="border-t border-border pt-3">
@@ -70,20 +72,20 @@ export default function ReservationDrawer({ reservationId, onClose, onChanged }:
                 {view.nights.map((night) => (
                   <div key={night.date} className="flex justify-between gap-4">
                     <dt className="text-muted-foreground tabular-nums">{night.date}</dt>
-                    <dd className="tabular-nums">{night.amount}</dd>
+                    <dd className={cn(textTones.count, 'tabular-nums')}>{night.amount}</dd>
                   </div>
                 ))}
                 <div className="flex justify-between gap-4 border-t border-border pt-2 font-medium">
                   <dt>{view.labels.total}</dt>
-                  <dd className="tabular-nums">{view.money(detail.total)}</dd>
+                  <dd className={cn(textTones.count, 'tabular-nums')}>{view.money(detail.total)}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">{view.labels.commission} ({view.rate})</dt>
-                  <dd className="tabular-nums">{view.money(detail.commissionAmount)}</dd>
+                  <dd className={cn(textTones.count, 'tabular-nums')}>{view.money(detail.commissionAmount)}</dd>
                 </div>
                 <div className="flex justify-between gap-4 font-medium">
                   <dt>{view.labels.net}</dt>
-                  <dd className="tabular-nums">{view.money(detail.netAmount)}</dd>
+                  <dd className={cn(textTones.positive, 'tabular-nums')}>{view.money(detail.netAmount)}</dd>
                 </div>
               </dl>
             </div>

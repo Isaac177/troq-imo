@@ -14,7 +14,7 @@ export const TripActions = ({ view }: Props) => (
         <dl className="mt-2 divide-y divide-border">
           <div className="flex justify-between gap-4 py-1.5">
             <dt className="text-muted-foreground">{view.labels.chargeDue}</dt>
-            <dd className="tabular-nums">{view.chargeDue}</dd>
+            <dd className={cn(textTones.attention, 'tabular-nums')}>{view.chargeDue}</dd>
           </div>
           {view.refunded && (
             <div className="flex justify-between gap-4 py-1.5">
@@ -71,7 +71,7 @@ export const TripActions = ({ view }: Props) => (
         <dl className="divide-y divide-border text-body">
           <div className="flex justify-between gap-4 py-2">
             <dt className="text-muted-foreground">{view.labels.total}</dt>
-            <dd className="tabular-nums">{view.money(view.preview.total)}</dd>
+            <dd className={cn(textTones.count, 'tabular-nums')}>{view.money(view.preview.total)}</dd>
           </div>
           <div className="flex justify-between gap-4 py-2">
             <dt className="text-muted-foreground">{view.labels.refundLabel}</dt>

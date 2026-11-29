@@ -71,7 +71,8 @@ pub fn admin(product: &Product) -> Router<Kernel> {
         .merge(domain::announcements::admin_routes::<Kernel>())
         .merge(domain::plans::admin_routes::<Kernel>())
         .merge(domain::properties::admin_routes::<Kernel>())
-        .merge(domain::notifications::admin_routes::<Kernel>());
+        .merge(domain::notifications::admin_routes::<Kernel>())
+        .merge(agent::admin_routes::<Kernel>());
     if product.nightly() {
         router
             .merge(domain::guests::admin_routes::<Kernel>())

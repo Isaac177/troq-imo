@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Ban } from 'lucide-react';
 import { Button } from '@mungini/ui-web';
 
@@ -17,7 +19,7 @@ export default function CalendarBlockList({ rows, empty, removeLabel, onRemove }
       {rows.map((row) => (
         <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-body">
           <span className="min-w-0">
-            <span className="block truncate font-medium text-foreground">{row.reason}</span>
+            <span className={cn(textTones.identity, 'block truncate font-medium')}>{row.reason}</span>
             <span className="block truncate text-label text-muted-foreground">{row.unit} · {row.start} – {row.end}</span>
           </span>
           {onRemove && removeLabel ? <Button size="sm" variant="outlineDanger" icon={<Ban />} collapseLabel aria-label={removeLabel} title={removeLabel} onClick={() => onRemove(row)}>{removeLabel}</Button> : null}

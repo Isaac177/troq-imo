@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Dialog, Select, Textarea } from '@mungini/ui-web';
 import type { TaskCreateView } from '@/hooks/tasks/useTaskCreate';
 import type { TaskPriority } from '@/types/tasks/tasks';
@@ -24,7 +26,7 @@ export default function TaskCreateDialog({ view }: Props) {
         {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
         <div className="flex flex-col gap-1 text-label text-muted-foreground">
           <span>{view.labels.property}</span>
-          <p className="text-body font-medium text-foreground">{view.propertyName || view.labels.chooseProperty}</p>
+          <p className={cn(textTones.identity, 'text-body font-medium')}>{view.propertyName || view.labels.chooseProperty}</p>
         </div>
         <label className="flex flex-col gap-1 text-label text-muted-foreground">
           {view.labels.type}

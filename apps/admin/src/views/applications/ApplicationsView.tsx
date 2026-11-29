@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
 import { Button, Dialog, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
 import { useApplications } from '@/hooks/applications/useApplications';
@@ -104,7 +106,7 @@ export default function ApplicationsView() {
                 {view.selected.documents.map((document) => (
                   <li key={document.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                     <div className="min-w-0">
-                      <p className="truncate text-body font-medium text-foreground">{document.fileName}</p>
+                      <p className={cn(textTones.identity, 'truncate text-body font-medium')}>{document.fileName}</p>
                       <p className="text-label text-muted-foreground">
                         {view.labels.documentKindLabel(document.kind)} · {view.labels.documentStatus(document.status)}
                       </p>

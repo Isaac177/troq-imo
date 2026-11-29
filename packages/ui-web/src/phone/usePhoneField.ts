@@ -7,10 +7,11 @@ type Options = {
   value: string;
   onChange: (value: string) => void;
   fallbackCountry: string;
+  fixedCountry?: string;
   detectCountry?: () => Promise<string | null>;
 };
 
-export const usePhoneField = ({ value, onChange, fallbackCountry, detectCountry }: Options) => {
+export const usePhoneField = ({ value, onChange, fallbackCountry, fixedCountry, detectCountry }: Options) => {
   const { locale } = useUiCopy();
   const [open, setOpen] = useState(false);
   const digits = digitsOf(value);
@@ -18,7 +19,7 @@ export const usePhoneField = ({ value, onChange, fallbackCountry, detectCountry 
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
   const selectedCountry = selectedCode ? findCountry(selectedCode) : null;
   const country = selectedCountry && selectedCountry.dial === inferredCountry?.dial ? selectedCountry : inferredCountry;
-  const initial = useRef({ value, fallbackCountry, detectCountry });
+  const initial = useRef({ value, fallbackCountry, fixedCountry, detectCountry });
   const currentValue = useRef(value);
   const change = useRef(onChange);
   const interacted = useRef(false);
@@ -27,7 +28,7 @@ export const usePhoneField = ({ value, onChange, fallbackCountry, detectCountry 
 
   useEffect(() => {
     if (initial.current.value) return;
-    const fallbackCountry = findCountry(detectCountryCode(initial.current.fallbackCountry));
+    const fallbackCountry = findCountry(initial.current.fixedCountry ?? detectCountryCode(initial.current.fallbackCountry));
     const fallback = toE164(fallbackCountry.dial);
     if (!currentValue.current) {
       setSelectedCode(fallbackCountry.code);

@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
@@ -73,7 +75,7 @@ export const useAdminCredits = () => {
       header: translate('owner'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.ownerName}</p>
+          <p className={cn(textTones.people, 'truncate font-medium')}>{row.ownerName}</p>
           <div className="mt-0.5 sm:hidden">
             <StatusDot tone={toneOf(stateOf(row))} label={stateLabel(stateOf(row))} />
           </div>

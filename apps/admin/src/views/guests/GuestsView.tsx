@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
 import { Dialog, EmptyState, Input, PagedTable, Section, Select, type TableColumn } from '@mungini/ui-web';
 import { useGuests } from '@/hooks/guests/useGuests';
@@ -12,7 +14,7 @@ export default function GuestsView() {
       header: view.labels.guest,
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.fullName || row.userId}</p>
+          <p className={cn(textTones.people, 'truncate font-medium')}>{row.fullName || row.userId}</p>
           <p className="truncate text-label text-muted-foreground">{row.contactEmail || row.contactPhone}</p>
         </div>
       ),
@@ -90,7 +92,7 @@ export default function GuestsView() {
           <dl className="grid grid-cols-2 gap-3 text-body">
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.bookings}</dt>
-              <dd className="tabular-nums">{view.selected.bookings}</dd>
+              <dd className={cn(textTones.count, 'tabular-nums')}>{view.selected.bookings}</dd>
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.active}</dt>
@@ -102,7 +104,7 @@ export default function GuestsView() {
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.spent}</dt>
-              <dd className="tabular-nums">{view.selected.totalSpent}</dd>
+              <dd className={cn(textTones.count, 'tabular-nums')}>{view.selected.totalSpent}</dd>
             </div>
           </dl>
         ) : null}

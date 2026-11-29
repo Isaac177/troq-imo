@@ -25,7 +25,7 @@ export const BulkActionBar = ({ selectedCount, onClear, children, className }: B
         className,
       )}
     >
-      <span className="whitespace-nowrap text-body font-medium tabular-nums text-foreground">{bulk.selected(selectedCount)}</span>
+      <span className="whitespace-nowrap text-body font-medium tabular-nums text-tone-count">{bulk.selected(selectedCount)}</span>
       <div className="flex items-center gap-1">{children}</div>
       <IconTooltipButton icon={<X />} label={bulk.clearSelection} onClick={onClear} />
     </div>

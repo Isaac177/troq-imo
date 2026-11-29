@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
@@ -126,7 +128,7 @@ export const useOwnerReviews = () => {
     {
       key: 'review',
       header: translate('comment'),
-      cell: (row) => <div className="min-w-0"><p className="truncate font-medium text-foreground">{row.guestName || translate('unknownGuest')}</p><p className="truncate text-label text-muted-foreground">{unitName(row) || translate('unit')}</p><p className="truncate text-label text-muted-foreground">{row.comment || ''}</p></div>,
+      cell: (row) => <div className="min-w-0"><p className={cn(textTones.people, 'truncate font-medium')}>{row.guestName || translate('unknownGuest')}</p><p className="truncate text-label text-muted-foreground">{unitName(row) || translate('unit')}</p><p className="truncate text-label text-muted-foreground">{row.comment || ''}</p></div>,
     },
     { key: 'date', header: translate('date'), hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
     { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={translate(`statuses.${row.status}`)} /> },

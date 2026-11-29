@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { CheckCircle2, ImagePlus, Loader2, Trash2, TriangleAlert } from 'lucide-react';
 import { Button, Input } from '@mungini/ui-web';
 import type { BatchUploadView } from '@/hooks/media/useBatchUpload';
@@ -38,7 +40,7 @@ export default function BatchUploadPanel({ view, labels }: Props) {
               {item.status === 'uploading' ? <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" aria-hidden="true" /> : null}
               {item.status === 'done' ? <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden="true" /> : null}
               {item.status === 'error' ? <TriangleAlert className="size-4 shrink-0 text-destructive" aria-hidden="true" /> : null}
-              <span className="min-w-0 flex-1 truncate text-body text-foreground">{item.file.name}</span>
+              <span className={cn(textTones.identity, 'min-w-0 flex-1 truncate text-body')}>{item.file.name}</span>
               <span className="text-label text-muted-foreground">{item.status === 'pending' ? labels.pending : item.status === 'uploading' ? labels.uploading : item.status === 'done' ? labels.done : labels.failed}</span>
               {item.status !== 'uploading' && item.status !== 'done' ? <Button variant="ghostDanger" size="icon" icon={<Trash2 />} aria-label={labels.remove} title={labels.remove} onClick={() => view.remove(item.key)} /> : null}
             </div>

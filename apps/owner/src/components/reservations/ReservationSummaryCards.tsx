@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import type { ReservationSummaryCard } from '@/types/reservations/reservations';
 
 export default function ReservationSummaryCards({ items }: { items: ReservationSummaryCard[] }) {
@@ -6,7 +8,7 @@ export default function ReservationSummaryCards({ items }: { items: ReservationS
       {items.map((item) => (
         <div key={item.key} className="min-w-0 rounded-card bg-muted/40 px-3 py-2 md:px-4 md:py-2.5">
           <p className="truncate text-label text-muted-foreground">{item.label}</p>
-          <p className="truncate text-[15px] font-semibold tabular-nums text-foreground md:text-title">{item.value}</p>
+          <p className={cn(textTones.identity, 'truncate text-[15px] font-semibold tabular-nums md:text-title')}>{item.value}</p>
         </div>
       ))}
     </div>

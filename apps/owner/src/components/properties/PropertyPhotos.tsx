@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { ArrowDown, ArrowUp, ImagePlus, Star, Trash2 } from 'lucide-react';
 import { Button, ConfirmDialog, Dialog, Skeleton } from '@mungini/ui-web';
 import BatchUploadPanel from '@/components/media/BatchUploadPanel';
@@ -11,7 +13,7 @@ export default function PropertyPhotos({ propertyId, onChanged }: Props) {
   return (
     <div className="border-t border-border pt-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-body font-semibold text-foreground">{view.labels.propertyMedia}</p>
+        <p className={cn(textTones.identity, 'text-body font-semibold')}>{view.labels.propertyMedia}</p>
         <Button size="sm" variant="outline" icon={<ImagePlus />} collapseLabel aria-label={view.labels.addPhoto} title={view.labels.addPhoto} onClick={view.openUpload}>{view.labels.addPhoto}</Button>
       </div>
       {view.error ? <p role="alert" className="mt-2 text-label text-destructive">{view.error}</p> : null}
@@ -23,7 +25,7 @@ export default function PropertyPhotos({ propertyId, onChanged }: Props) {
           <li key={photo.id} className="flex flex-col gap-2 rounded-md bg-muted/30 p-2">
             <div className="relative">
               {photo.url ? <img src={photo.url} alt={view.altFor(photo)} className="h-32 w-full rounded-md object-cover" /> : <div className="flex h-32 w-full items-center justify-center rounded-md bg-muted text-label text-muted-foreground">{photo.fileName}</div>}
-              {photo.isCover ? <span className="absolute left-2 top-2 rounded-full bg-background/90 px-2 py-0.5 text-micro font-medium text-foreground">{view.labels.cover}</span> : null}
+              {photo.isCover ? <span className={cn(textTones.identity, 'absolute left-2 top-2 rounded-full bg-background/90 px-2 py-0.5 text-micro font-medium')}>{view.labels.cover}</span> : null}
             </div>
             <p className="truncate text-label text-muted-foreground">{view.altFor(photo)}</p>
             {photo.status !== 'READY' ? <p className="text-label text-muted-foreground">{view.statusLabel(photo.status)}</p> : null}

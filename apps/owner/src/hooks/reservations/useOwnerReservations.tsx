@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
@@ -137,7 +139,7 @@ export const useOwnerReservations = () => {
       header: translate('colReservation'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.reference}</p>
+          <p className={cn(textTones.identity, 'truncate font-medium')}>{row.reference}</p>
           <p className="truncate text-label text-muted-foreground">{row.propertyName}</p>
           <p className="text-label text-muted-foreground sm:hidden">{stateLabel(row.state)}</p>
         </div>

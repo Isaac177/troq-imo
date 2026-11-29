@@ -59,6 +59,8 @@ pub async fn create_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<Too
     let items = checked_evidence(ctx, arguments).await?;
     let input: domain::announcements::CreateOfferInput = serde_json::from_value(body).map_err(|_| invalid())?;
     let offer = domain::announcements::create_offer(ctx.kernel, ctx.actor, owner_id(ctx), input).await.map_err(failure)?;
+    let mut items = items;
+    items.extend(super::inherited::inherited_evidence(&offer, &items));
     save_evidence(ctx, "offer", &offer.id, &items).await?;
     Ok(ToolOutcome::record(json!({ "offerId": offer.id, "status": offer.status, "version": offer.version }), "offer", &offer.id))
 }

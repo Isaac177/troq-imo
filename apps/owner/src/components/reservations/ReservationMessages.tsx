@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Button, Skeleton, Textarea } from '@mungini/ui-web';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useReservationMessages } from '@/hooks/reservations/useReservationMessages';
@@ -9,7 +11,7 @@ export default function ReservationMessages({ reservationId, enabled, onRead }: 
   if (!enabled) return null;
   return (
     <div className="border-t border-border pt-3">
-      <p className="text-body font-semibold text-foreground">{view.labels.messages}</p>
+      <p className={cn(textTones.identity, 'text-body font-semibold')}>{view.labels.messages}</p>
       {view.loading ? <div className="mt-2 space-y-2"><Skeleton shape="line" /><Skeleton shape="line" /></div> : null}
       {view.error ? <p role="alert" className="mt-2 text-label text-destructive">{view.error}</p> : null}
       {!view.loading && view.messages.length === 0 ? <p className="mt-2 text-label text-muted-foreground">{view.labels.empty}</p> : null}

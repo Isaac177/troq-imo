@@ -10,8 +10,8 @@ use utoipa::ToSchema;
 
 use crate::config::AgentConfig;
 use crate::http::{paging, JsonBody, Params};
-use crate::service;
-use crate::types::{AgentRejectInput, AgentEvidenceAckView, EvidenceQuery, AgentEvidenceView, AgentAnswerInput, AgentCreateTaskInput, AgentTaskDetailView, AgentTaskListQuery, AgentTaskView};
+use crate::{service, service_extra};
+use crate::types::{AgentBatchInput, AgentForgottenView, AgentRejectInput, AgentUsageQuery, AgentUsageView, AgentEvidenceAckView, EvidenceQuery, AgentEvidenceView, AgentAnswerInput, AgentCreateTaskInput, AgentTaskDetailView, AgentTaskListQuery, AgentTaskView};
 
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -135,4 +135,41 @@ pub async fn reject<S>(
 ) -> Result<Json<Envelope<AgentEvidenceAckView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     Ok(Json(Envelope::ok(service::reject_evidence(state.kernel(), &actor, &evidence_id, input).await?, request_id)))
+}
+
+#[utoipa::path(
+    get, path = "/api/owner/agent/usage", operation_id = "owner_agent_usage",
+    params(AgentUsageQuery),
+    responses((status = 200, body = Envelope<AgentUsageView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
+)]
+pub async fn usage<S>(
+    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId, Params(query): Params<AgentUsageQuery>,
+) -> Result<Json<Envelope<AgentUsageView>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(service_extra::usage(state.kernel(), &actor, query).await?, request_id)))
+}
+
+#[utoipa::path(
+    delete, path = "/api/owner/agent/tasks/{taskId}", operation_id = "owner_agent_tasks_forget",
+    params(("taskId" = String, Path)),
+    responses((status = 200, body = Envelope<AgentForgottenView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
+)]
+pub async fn forget<S>(
+    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId, Path(task_id): Path<String>,
+) -> Result<Json<Envelope<AgentForgottenView>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    service_extra::forget(state.kernel(), &actor, &task_id).await?;
+    Ok(Json(Envelope::ok(AgentForgottenView { id: task_id }, request_id)))
+}
+
+#[utoipa::path(
+    post, path = "/api/owner/agent/tasks/batch", operation_id = "owner_agent_tasks_batch",
+    request_body = AgentBatchInput,
+    responses((status = 200, body = Envelope<Vec<AgentTaskView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
+)]
+pub async fn batch<S>(
+    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId, JsonBody(input): JsonBody<AgentBatchInput>,
+) -> Result<Json<Envelope<Vec<AgentTaskView>>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(service_extra::create_batch(state.kernel(), &actor, input).await?, request_id)))
 }

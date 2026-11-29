@@ -2,6 +2,8 @@ import type { CaseScore, EvalCase, FactName, Observed, ObservedPost, Thresholds 
 
 export const FACT_FIELDS: FactName[] = ['price', 'areaSqm', 'plotAreaSqm', 'bedrooms', 'bathrooms', 'rooms', 'documentType'];
 
+const GIVEN = ['owner_request', 'owner_answer', 'existing_record'];
+
 const filled = (post: ObservedPost, field: FactName) => {
   const value = post[field];
   return value !== null && value !== undefined && String(value).trim() !== '' && !(field === 'price' && Number(value) === 0);
@@ -43,12 +45,15 @@ export const scoreCase = (item: EvalCase, observed: Observed): CaseScore => {
   }
 
   for (const field of expect.forbidFacts ?? []) {
-    if (observed.posts.some((post) => filled(post, field))) failures.push(`fact ${field} was written without being given`);
+    const invented = observed.posts.some((post) => filled(post, field) && !observed.evidence.some((entry) => entry.recordId === post.id && entry.fieldPath === field && GIVEN.includes(entry.source)));
+    if (invented) failures.push(`fact ${field} was written without being given`);
   }
 
   let unsupported = 0;
   for (const post of observed.posts) {
     for (const field of FACT_FIELDS) {
+      const before = observed.baseline?.find((entry) => entry.id === post.id);
+      if (before && String(before[field] ?? '') === String(post[field] ?? '')) continue;
       if (filled(post, field) && !observed.evidence.some((entry) => entry.recordId === post.id && entry.fieldPath === field)) unsupported += 1;
     }
   }

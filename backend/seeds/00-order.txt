@@ -78,3 +78,6 @@ agent/01-tasks.sql
 agent/02-observations.sql
 agent/03-attachments.sql
 agent/04-evidence.sql
+agent/05-rich-reply-and-forgotten.sql
+agent/06-credits.sql
+agent/07-credit-purchases.sql

@@ -1,18 +1,27 @@
-import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Button, Section, Skeleton } from '@mungini/ui-web';
-import AssistantTaskBody from '@/components/assistant/AssistantTaskBody';
-import { useAssistantTask } from '@/hooks/assistant/useAssistantTask';
+import { Skeleton } from '@mungini/ui-web';
+import AssistantMessage from '@/components/assistant/chat/AssistantMessage';
+import ChatHeader from '@/components/assistant/chat/ChatHeader';
+import UserMessage from '@/components/assistant/chat/UserMessage';
+import AssistantComposer from '@/components/assistant/composer/AssistantComposer';
+import { useAssistantChat } from '@/hooks/assistant/useAssistantChat';
 
 export default function AssistantTaskView() {
-  const view = useAssistantTask();
-  const t = view.labels.translate;
+  const chat = useAssistantChat();
+  const { view, process, composer } = chat;
   return (
-    <div className="flex flex-col gap-4 md:gap-6">
-      <Button asChild variant="ghost" size="sm" className="self-start"><Link to="/assistant"><ArrowLeft aria-hidden="true" />{t('back')}</Link></Button>
-      {view.loading ? <Skeleton shape="block" aria-label={t('loading')} /> : null}
+    <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col gap-4">
+      <ChatHeader view={view} />
+      {view.loading ? <Skeleton shape="block" aria-label={view.labels.translate('loading')} /> : null}
       {view.error ? <p role="alert" className="text-body text-destructive">{view.error}</p> : null}
-      {view.detail ? <Section title={t('title')}><AssistantTaskBody view={view} /></Section> : null}
+      {view.detail ? (
+        <div className="flex flex-1 flex-col gap-6 pb-4">
+          <UserMessage text={view.detail.task.request} files={view.detail.attachments.map((item) => item.fileName)} />
+          <AssistantMessage view={view} process={process} />
+        </div>
+      ) : null}
+      <div className="sticky bottom-0 -mx-1 bg-background px-1 pb-1 pt-2">
+        <AssistantComposer view={composer} question={view.question?.prompt} />
+      </div>
     </div>
   );
 }

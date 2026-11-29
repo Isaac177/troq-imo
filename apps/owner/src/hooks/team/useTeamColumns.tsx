@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Ban, KeyRound, ShieldCheck, UserMinus } from 'lucide-react';
 import { Button, type TableColumn } from '@mungini/ui-web';
 import TeamMemberGrants from '@/components/team/TeamMemberGrants';
@@ -11,7 +13,7 @@ export const useTeamColumns = (view: TeamView) => {
       header: view.labels.member,
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{[row.firstName, row.lastName].filter(Boolean).join(' ') || row.email || row.userId}</p>
+          <p className={cn(textTones.people, 'truncate font-medium')}>{[row.firstName, row.lastName].filter(Boolean).join(' ') || row.email || row.userId}</p>
           {row.email ? <p className="truncate text-label text-muted-foreground">{row.email}</p> : null}
           {!row.isPrimary && view.canManage ? <TeamMemberGrants rows={view.memberGrants(row.userId)} emptyLabel={view.propertyAccess.labels.none} /> : null}
         </div>

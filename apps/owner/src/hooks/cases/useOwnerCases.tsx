@@ -90,7 +90,7 @@ export const useOwnerCases = () => {
       header: translate('colCase'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{typeLabel(row.caseType)}</p>
+          <p className={cn(textTones.identity, 'truncate font-medium')}>{typeLabel(row.caseType)}</p>
           <p className="truncate text-label text-muted-foreground">{row.reservationReference ?? translate('noReservation')}</p>
           <p className="mt-1 sm:hidden"><StatusDot tone={CASE_STATE_TONES[row.state] ?? 'neutral'} label={stateLabel(row.state)} /></p>
           <p className={cn('text-label sm:hidden', textTones.attention)}>{formatDateTime(row.deadlineAt, timezone)}</p>

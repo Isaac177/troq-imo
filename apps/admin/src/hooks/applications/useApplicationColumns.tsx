@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { StatusDot, type TableColumn } from '@mungini/ui-web';
 import type { AdminApplicationView } from '@/services/admin/admin.api';
 import type { useApplications } from './useApplications';
@@ -18,7 +20,7 @@ export const useApplicationColumns = (view: ReturnType<typeof useApplications>) 
       className: 'max-w-0',
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.displayName}</p>
+          <p className={cn(textTones.identity, 'truncate font-medium')}>{row.displayName}</p>
           <p className="truncate text-label text-muted-foreground">{row.applicantName || row.applicantEmail || row.applicantUserId}</p>
           <div className="text-label sm:hidden"><StatusDot tone={tones[row.status] ?? 'muted'} label={view.labels.statusLabel(row.status)} /></div>
         </div>

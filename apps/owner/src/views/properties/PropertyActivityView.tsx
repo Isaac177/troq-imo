@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button, EmptyState, Pagination, Section, Skeleton } from '@mungini/ui-web';
@@ -15,7 +17,7 @@ export default function PropertyActivityView() {
         <ul className="flex flex-col divide-y divide-border">
           {view.items.map((item) => (
             <li key={item.id} className="flex flex-col gap-0.5 py-2">
-              <p className="text-body font-medium text-foreground">{view.actionLabel(item.action)}</p>
+              <p className={cn(textTones.identity, 'text-body font-medium')}>{view.actionLabel(item.action)}</p>
               <p className="text-label tabular-nums text-muted-foreground">{view.time(item.createdAt)} - {view.actor(item)}</p>
               {item.reason ? <p className="text-label text-muted-foreground">{view.labels.reason}: {item.reason}</p> : null}
             </li>

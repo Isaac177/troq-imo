@@ -16,6 +16,7 @@ export const ownerNav = {
   navOnboarding: 'Become an owner',
   navSettings: 'Settings',
   navAssistant: 'Assistant',
+  navAssistantCredits: 'Buy credits',
   navPosts: 'Posts',
   navPlan: 'Plan and quota',
   navMessages: 'Messages',

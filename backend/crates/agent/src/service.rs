@@ -28,7 +28,7 @@ pub fn role_from_code(code: &str) -> Role {
     }
 }
 
-fn own_task(actor: &Actor, row: Option<TaskRow>) -> Result<TaskRow> {
+pub(crate) fn own_task(actor: &Actor, row: Option<TaskRow>) -> Result<TaskRow> {
     let row = row.ok_or_else(|| Error::not_found(AGENT_TASK_NOT_FOUND))?;
     if row.user_id != actor.user_id().as_str() || row.city_id != actor.city.code() {
         return Err(Error::not_found(AGENT_TASK_NOT_FOUND));
@@ -49,7 +49,8 @@ fn clean_request(value: &str) -> Result<String> {
 
 pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentCreateTaskInput) -> Result<AgentTaskView> {
     actor.ensure_writable()?;
-    if !AgentConfig::from_env().configured() {
+    let config = AgentConfig::from_env();
+    if !config.configured() {
         return Err(Error::conflict(AGENT_NOT_CONFIGURED));
     }
     let request = clean_request(&input.request)?;
@@ -58,6 +59,7 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentCreateTaskInput)
         return Err(Error::not_found(AGENT_TASK_NOT_FOUND));
     }
     actor.require_scoped(OFFERS_READ, Some(input.owner_id.as_str()), None)?;
+    crate::credits::ensure_funded(pool, actor.city.code(), &input.owner_id).await?;
     if let Some(key) = input.idempotency_key.as_deref() {
         if let Some(existing) = queries::find_by_key(pool, &input.owner_id, key).await? {
             return Ok(own_task(actor, Some(existing))?.into_view());
@@ -257,7 +259,14 @@ pub async fn reject_evidence(kernel: &Kernel, actor: &Actor, evidence_id: &str, 
         return Err(Error::not_found(AGENT_EVIDENCE_NOT_FOUND));
     }
     let replacement = input.replacement.as_deref().map(str::trim).filter(|value| !value.is_empty());
-    let status = if crate::replacement::is_replaceable(&row.record_type, &row.field_path) {
+    let status = if input.clear && row.record_type == "offer" {
+        let current = domain::announcements::offer_detail(kernel, actor, &row.owner_id, &row.record_id).await?;
+        let body = crate::replacement::clear_body(&row.field_path, current.version).ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
+        let update: domain::announcements::UpdateOfferInput =
+            serde_json::from_value(body).map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
+        domain::announcements::update_offer(kernel, actor, &row.owner_id, &row.record_id, update).await?;
+        "REJECTED"
+    } else if crate::replacement::is_replaceable(&row.record_type, &row.field_path) {
         let value = replacement.ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_REQUIRED))?;
         let current = domain::announcements::offer_detail(kernel, actor, &row.owner_id, &row.record_id).await?;
         let body = crate::replacement::update_body(&row.field_path, value, current.version)

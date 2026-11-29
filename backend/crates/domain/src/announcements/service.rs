@@ -163,6 +163,7 @@ pub async fn update(
     );
     let document_type = validators::document_type(input.document_type.as_deref())?;
     let document_provided = input.document_type.is_some();
+    super::clear_fields::validate(&input.clear_fields)?;
     let mut tx = pool.begin().await?;
     let offer = locked_offer(&mut tx, actor, owner_id, offer_id, OFFERS_WRITE).await?;
     ensure_editable(&offer)?;
@@ -173,10 +174,13 @@ pub async fn update(
     sqlx::query(
         r#"UPDATE offers SET title_en = COALESCE($2, title_en), title_fr = COALESCE($3, title_fr),
            description_en = COALESCE($4, description_en), description_fr = COALESCE($5, description_fr),
-           price_cdf = COALESCE($6, price_cdf), area_sqm = COALESCE($7::float8, area_sqm::float8),
-           plot_area_sqm = COALESCE($8::float8, plot_area_sqm::float8), bedrooms = COALESCE($9::smallint, bedrooms),
-           bathrooms = COALESCE($10::smallint, bathrooms), rooms = COALESCE($11::smallint, rooms),
-           document_type = CASE WHEN $12 THEN $13 ELSE document_type END,
+           price_cdf = COALESCE($6, price_cdf),
+           area_sqm = CASE WHEN 'areaSqm' = ANY($15) THEN NULL ELSE COALESCE($7::float8, area_sqm::float8) END,
+           plot_area_sqm = CASE WHEN 'plotAreaSqm' = ANY($15) THEN NULL ELSE COALESCE($8::float8, plot_area_sqm::float8) END,
+           bedrooms = CASE WHEN 'bedrooms' = ANY($15) THEN NULL ELSE COALESCE($9::smallint, bedrooms) END,
+           bathrooms = CASE WHEN 'bathrooms' = ANY($15) THEN NULL ELSE COALESCE($10::smallint, bathrooms) END,
+           rooms = CASE WHEN 'rooms' = ANY($15) THEN NULL ELSE COALESCE($11::smallint, rooms) END,
+           document_type = CASE WHEN 'documentType' = ANY($15) THEN NULL WHEN $12 THEN $13 ELSE document_type END,
            status = CASE WHEN $14 THEN 'PENDING' ELSE status END,
            paused_at = CASE WHEN $14 THEN NULL ELSE paused_at END,
            moderation_reason_code = CASE WHEN $14 THEN NULL ELSE moderation_reason_code END,
@@ -197,6 +201,7 @@ pub async fn update(
     .bind(document_provided)
     .bind(document_type.as_deref())
     .bind(moves_to_review)
+    .bind(&input.clear_fields)
     .execute(&mut *tx)
     .await?;
     if moves_to_review {

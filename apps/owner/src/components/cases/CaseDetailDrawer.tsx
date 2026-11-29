@@ -50,7 +50,7 @@ export default function CaseDetailDrawer({ caseId, canWrite, onClose, onChanged 
               </div>
               <div>
                 <dt className="text-label text-muted-foreground">{detail.labels.opened}</dt>
-                <dd className="tabular-nums">{detail.openedText}</dd>
+                <dd className="tabular-nums text-muted-foreground">{detail.openedText}</dd>
               </div>
               <div>
                 <dt className="text-label text-muted-foreground">{detail.labels.deadline}</dt>
@@ -66,7 +66,7 @@ export default function CaseDetailDrawer({ caseId, canWrite, onClose, onChanged 
             {detail.resolutionText ? (
               <div className="border-t border-border pt-3">
                 <p className="text-label text-muted-foreground">{detail.labels.resolution}</p>
-                <p className="mt-1 whitespace-pre-wrap text-body text-foreground">{detail.resolutionText}</p>
+                <p className="mt-1 whitespace-pre-wrap text-body text-muted-foreground">{detail.resolutionText}</p>
               </div>
             ) : null}
 

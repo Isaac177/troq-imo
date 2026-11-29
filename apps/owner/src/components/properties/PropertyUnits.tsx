@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Plus } from 'lucide-react';
 import { Button, ConfirmDialog, Dialog, Input, Select, Skeleton } from '@mungini/ui-web';
 import { usePropertyUnits } from '@/hooks/properties/usePropertyUnits';
@@ -21,7 +23,7 @@ export default function PropertyUnits({ propertyId, onChanged }: Props) {
         {view.units.map((unit) => (
           <li key={unit.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-body">
             <div className="min-w-0">
-              <p className="truncate font-medium text-foreground">{view.unitName(unit)}</p>
+              <p className={cn(textTones.identity, 'truncate font-medium')}>{view.unitName(unit)}</p>
               <p className="truncate text-label text-muted-foreground">{view.categoryName(unit)} · {view.labels.unitQuantity}: {unit.sellableQuantity} · {unit.maxAdults + unit.maxChildren}</p>
             </div>
             <div className="flex gap-1">

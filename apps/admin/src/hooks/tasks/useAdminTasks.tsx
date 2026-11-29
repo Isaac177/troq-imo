@@ -1,3 +1,4 @@
+import { cn } from '@mungini/ui-web';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
@@ -210,7 +211,7 @@ export const useAdminTasks = () => {
       header: translate('columns.property'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{taskPropertyName(row)}</p>
+          <p className={cn(textTones.identity, 'truncate font-medium')}>{taskPropertyName(row)}</p>
           <p className="truncate text-label text-muted-foreground">{row.operatorName}</p>
         </div>
       ),

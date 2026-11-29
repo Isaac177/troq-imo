@@ -78,6 +78,8 @@
   --animate-sheet-in: mg-sheet-in 300ms ease-in-out both;
   --animate-sheet-out: mg-sheet-out 300ms ease-in-out both;
   --animate-toast-in: mg-toast-in 200ms ease-in-out both;
+  --animate-rise: mg-rise 300ms ease-in-out both;
+  --animate-dot: mg-dot 1.2s ease-in-out infinite;
 
   @keyframes mg-fade-in {
     from { opacity: 0; }
@@ -132,6 +134,38 @@
   @keyframes mg-toast-in {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes mg-rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes mg-dot {
+    0%, 100% { opacity: 0.35; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  @keyframes mg-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+@utility mg-shimmer {
+  background-image: linear-gradient(90deg, hsl(var(--muted-foreground)) 0%, hsl(var(--foreground)) 50%, hsl(var(--muted-foreground)) 100%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: mg-shimmer 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-dot,
+  .mg-shimmer {
+    animation: none;
   }
 }
 

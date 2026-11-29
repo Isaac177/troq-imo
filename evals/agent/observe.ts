@@ -39,8 +39,15 @@ const matchingAnswer = (item: EvalCase, prompt: string) => {
   return item.answers?.find((entry) => entry.whenAsked.some((word) => text.includes(word.toLowerCase())))?.answer;
 };
 
+const baselineFor = async (client: ApiClient, ownerId: string, propertyId?: string): Promise<ObservedPost[]> => {
+  if (!propertyId) return [];
+  const page = await client.get<{ items: ObservedPost[] }>(`/api/owner/owners/${ownerId}/offers?propertyId=${encodeURIComponent(propertyId)}&pageSize=100`);
+  return page.items;
+};
+
 export const runCase = async (client: ApiClient, ownerId: string, item: EvalCase): Promise<Observed> => {
   const started = Date.now();
+  const baseline = await baselineFor(client, ownerId, item.setup.propertyId);
   const task = await client.post<{ id: string }>('/api/owner/agent/tasks', {
     ownerId,
     request: item.request,
@@ -72,6 +79,7 @@ export const runCase = async (client: ApiClient, ownerId: string, item: EvalCase
     failedTools: detail.steps.filter((step) => step.status !== 'OK').map((step) => step.tool),
     questions: detail.questions.map((question) => question.prompt),
     posts,
+    baseline,
     propertiesCreated: ok.filter((tool) => tool === 'create_property_draft').length,
     evidence,
     answered,

@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Skeleton } from '@mungini/ui-web';
 import { usePostPreview } from '@/hooks/posts/usePostPreview';
 import type { Post } from '@/types/posts/posts';
@@ -20,7 +22,7 @@ export default function PostPreview({ post }: { post: Post }) {
       <div className="flex flex-col gap-1">
         <p className="text-label text-muted-foreground">{view.kind}</p>
         <p className="text-title font-semibold text-foreground">{view.title}</p>
-        <p className="text-body font-medium tabular-nums text-foreground">{view.price}</p>
+        <p className={cn(textTones.count, 'text-body font-medium tabular-nums')}>{view.price}</p>
         <p className="text-label text-muted-foreground">{view.place}</p>
       </div>
       {view.facts.length > 0 ? (

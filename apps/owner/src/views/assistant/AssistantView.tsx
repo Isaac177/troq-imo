@@ -1,33 +1,21 @@
-import { EmptyState, PagedTable, Section, Select } from '@mungini/ui-web';
-import AssistantRequestForm from '@/components/assistant/AssistantRequestForm';
-import { useAssistantTasks } from '@/hooks/assistant/useAssistantTasks';
+import AssistantComposer from '@/components/assistant/composer/AssistantComposer';
+import AssistantHero from '@/components/assistant/home/AssistantHero';
+import HistoryGrid from '@/components/assistant/home/HistoryGrid';
+import SuggestionChips from '@/components/assistant/home/SuggestionChips';
+import UsageMeter from '@/components/assistant/home/UsageMeter';
+import { useAssistantHome } from '@/hooks/assistant/useAssistantHome';
 
 export default function AssistantView() {
-  const view = useAssistantTasks();
-  const t = view.labels.translate;
+  const view = useAssistantHome();
   return (
-    <div className="flex flex-col gap-4 md:gap-6">
-      <Section title={t('title')} description={t('subtitle')}>
-        <AssistantRequestForm view={view} />
-      </Section>
-      <Section
-        title={t('request')}
-        actions={<div className="w-full sm:w-[200px]"><Select options={view.statusOptions} value={view.status} onValueChange={view.setStatus} ariaLabel={t('status')} /></div>}
-      >
-        <PagedTable
-          rows={view.items}
-          columns={view.columns}
-          getRowId={(row) => row.id}
-          onRowClick={view.openTask}
-          page={view.page}
-          pageSize={view.pageSize}
-          total={view.total}
-          onPageChange={view.setPage}
-          ariaLabel={t('title')}
-          loading={view.loading}
-          emptyState={<EmptyState title={t('listEmpty')} />}
-        />
-      </Section>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 pt-2 md:gap-10 md:pt-8">
+      <div className="mx-auto flex w-full max-w-[672px] flex-col gap-5 md:gap-6">
+        <AssistantHero greeting={view.greeting} subtitle={view.subtitle} />
+        <AssistantComposer view={view.composer} hero />
+        <SuggestionChips items={view.suggestions} onPick={view.applySuggestion} />
+        <UsageMeter view={view.usage} />
+      </div>
+      <HistoryGrid view={view.history} />
     </div>
   );
 }

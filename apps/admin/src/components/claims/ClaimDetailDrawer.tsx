@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Banknote, Gavel } from 'lucide-react';
 import { AmountInput, Button, Dialog, Drawer, Input, Select, Skeleton, Textarea } from '@mungini/ui-web';
 import { useClaimDetail } from '@/hooks/claims/useClaimDetail';
@@ -16,14 +18,14 @@ export default function ClaimDetailDrawer({ caseId, onClose, onChanged }: Props)
         {item ? (
           <div className="flex flex-col gap-4">
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
-              <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd>{view.propertyName}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd>{item.operatorName}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.guest}</dt><dd>{item.guestName ?? '—'}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.reference}</dt><dd>{item.reservationReference ?? '—'}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.claimAmount}</dt><dd className="tabular-nums">{view.money(item.claimAmount)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.stayTotal}</dt><dd className="tabular-nums">{view.money(item.stayTotal)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.checkIn} / {view.labels.checkOut}</dt><dd className="tabular-nums">{item.checkIn ?? '—'} / {item.checkOut ?? '—'}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.deadline}</dt><dd className="tabular-nums">{view.time(item.deadlineAt)}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd className={textTones.identity}>{view.propertyName}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd className={textTones.people}>{item.operatorName}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.guest}</dt><dd className={textTones.people}>{item.guestName ?? '—'}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.reference}</dt><dd className={textTones.identity}>{item.reservationReference ?? '—'}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.claimAmount}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.claimAmount)}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.stayTotal}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.stayTotal)}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.checkIn} / {view.labels.checkOut}</dt><dd className="tabular-nums text-muted-foreground">{item.checkIn ?? '—'} / {item.checkOut ?? '—'}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.deadline}</dt><dd className={cn(textTones.attention, 'tabular-nums')}>{view.time(item.deadlineAt)}</dd></div>
             </dl>
 
             <div className="border-t border-border pt-3">
@@ -64,7 +66,7 @@ export default function ClaimDetailDrawer({ caseId, onClose, onChanged }: Props)
               <div className="border-t border-border pt-3">
                 <p className="text-label text-muted-foreground">{view.labels.decision}</p>
                 <dl className="mt-1 space-y-1 text-body">
-                  <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{view.labels.approvedAmount}</dt><dd className="tabular-nums">{view.money(item.decision.approvedAmount)}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{view.labels.approvedAmount}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.decision.approvedAmount)}</dd></div>
                   <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{view.labels.reasons}</dt><dd>{view.reasonLabel(item.decision.reasonCode)}</dd></div>
                   <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{view.labels.payout}</dt><dd>{view.payoutLabel(item.decision.payoutState)}</dd></div>
                   {item.decision.payoutRef ? <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{view.labels.payoutRef}</dt><dd className="truncate">{item.decision.payoutRef}</dd></div> : null}

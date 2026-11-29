@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Pencil } from 'lucide-react';
 import { Button, EmptyState, FadeIn, Input, Section, Select, Skeleton } from '@mungini/ui-web';
 import { usePayoutAccount } from '@/hooks/settings/usePayoutAccount';
@@ -41,35 +43,35 @@ export const PayoutAccountSection = () => {
           <dl className="divide-y divide-border text-body">
             <div className="flex flex-wrap items-center justify-between gap-2 py-2">
               <dt className="text-muted-foreground">{view.labels.method}</dt>
-              <dd>{view.methodLabel}</dd>
+              <dd className={textTones.identity}>{view.methodLabel}</dd>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 py-2">
               <dt className="text-muted-foreground">{view.labels.accountName}</dt>
-              <dd className="break-all font-medium">{view.account.accountName}</dd>
+              <dd className={cn(textTones.count, 'break-all font-medium')}>{view.account.accountName}</dd>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 py-2">
               <dt className="text-muted-foreground">{view.labels.accountNumber}</dt>
-              <dd className="break-all tabular-nums">{view.maskedNumber}</dd>
+              <dd className={cn(textTones.count, 'break-all tabular-nums')}>{view.maskedNumber}</dd>
             </div>
             {view.account.method === 'MOBILE_MONEY' && view.account.provider ? (
               <div className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <dt className="text-muted-foreground">{view.labels.provider}</dt>
-                <dd>{view.account.provider}</dd>
+                <dd className={textTones.identity}>{view.account.provider}</dd>
               </div>
             ) : null}
             {view.account.method === 'BANK_TRANSFER' && view.account.branch ? (
               <div className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <dt className="text-muted-foreground">{view.labels.branch}</dt>
-                <dd>{view.account.branch}</dd>
+                <dd className={textTones.identity}>{view.account.branch}</dd>
               </div>
             ) : null}
             <div className="flex flex-wrap items-center justify-between gap-2 py-2">
               <dt className="text-muted-foreground">{view.labels.lastUpdated}</dt>
-              <dd className="tabular-nums">{view.updatedText}</dd>
+              <dd className="tabular-nums text-muted-foreground">{view.updatedText}</dd>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 py-2">
               <dt className="text-muted-foreground">{view.labels.version}</dt>
-              <dd className="tabular-nums">{view.account.version}</dd>
+              <dd className={cn(textTones.count, 'tabular-nums')}>{view.account.version}</dd>
             </div>
           </dl>
         ) : null}

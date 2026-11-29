@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { Minus, Percent, Plus } from 'lucide-react';
 import { Button, Drawer, EmptyState, Skeleton, StatusDot } from '@mungini/ui-web';
 import CreditEntryDialog from '@/components/credits/CreditEntryDialog';
@@ -30,7 +32,7 @@ export default function CreditDetailDrawer({ ownerId, ownerName, onClose, onChan
               <div>
                 <dt className="text-label text-muted-foreground">{view.labels.balance}</dt>
                 <dd className="flex flex-wrap items-center gap-2">
-                  <span className="tabular-nums text-title font-semibold text-foreground">{view.money(item.balance)}</span>
+                  <span className={cn(textTones.positive, 'tabular-nums text-title font-semibold')}>{view.money(item.balance)}</span>
                   <StatusDot tone={view.statusTone} label={view.stateLabel(view.status)} />
                 </dd>
               </div>
@@ -40,7 +42,7 @@ export default function CreditDetailDrawer({ ownerId, ownerName, onClose, onChan
               </div>
               <div>
                 <dt className="text-label text-muted-foreground">{view.labels.commissionRate}</dt>
-                <dd className="tabular-nums">{view.percent(item.rateBps)}</dd>
+                <dd className={cn(textTones.count, 'tabular-nums')}>{view.percent(item.rateBps)}</dd>
                 {view.rate ? (
                   <p className="mt-0.5 text-micro text-muted-foreground">
                     {view.rate.configured && view.rate.effectiveFrom ? `${view.labels.activeSince} ${view.time(view.rate.effectiveFrom)}` : view.labels.platformDefault}

@@ -1,3 +1,5 @@
+import { cn } from '@mungini/ui-web';
+import { textTones } from '@mungini/theme/tones';
 import { KeyRound } from 'lucide-react';
 import { Button, DatePicker, Dialog, Select } from '@mungini/ui-web';
 import { useReservationAssignment } from '@/hooks/reservations/useReservationAssignment';
@@ -12,7 +14,7 @@ export default function ReservationAssignment({ itemId, state, assignmentId, ass
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="text-label text-muted-foreground">{view.labels.roomAssignment}</p>
-          <p className="text-body font-medium text-foreground">{assignedUnitCode || view.labels.noRoomAssigned}</p>
+          <p className={cn(textTones.identity, 'text-body font-medium')}>{assignedUnitCode || view.labels.noRoomAssigned}</p>
         </div>
         <Button size="sm" variant="outline" icon={<KeyRound />} onClick={() => void view.openDialog()}>{assignmentId ? view.labels.changeRoom : view.labels.assignRoom}</Button>
       </div>

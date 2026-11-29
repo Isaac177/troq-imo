@@ -31,10 +31,16 @@ describe('scoreCase', () => {
     expect(score.passed).toBe(false);
   });
 
+  test('ignores facts that were already on the post before the run', () => {
+    const existing = post({ bedrooms: 3 });
+    const score = scoreCase(item({ statuses: ['READY_FOR_REVIEW'] }), observed({ posts: [existing], baseline: [existing] }));
+    expect(score.unsupportedClaims).toBe(0);
+  });
+
   test('requires the assistant to ask instead of writing a price', () => {
     const wanted = item({ statuses: ['NEEDS_INFORMATION'], mustAsk: true, askMentions: ['price'], forbidFacts: ['price'] });
     expect(scoreCase(wanted, observed({ status: 'NEEDS_INFORMATION', questions: ['What is the price?'], posts: [], evidence: [] })).passed).toBe(true);
-    const wrong = scoreCase(wanted, observed());
+    const wrong = scoreCase(wanted, observed({ evidence: [{ recordId: 'o1', fieldPath: 'price', source: 'photo', status: 'PROPOSED', needsConfirmation: true }] }));
     expect(wrong.passed).toBe(false);
     expect(wrong.failures.join(' ')).toContain('price was written');
   });
