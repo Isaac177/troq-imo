@@ -72,26 +72,26 @@ pub async fn find_case(pool: &PgPool, city: City, case_id: &str) -> Result<Optio
     Ok(row)
 }
 
-fn push_host_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, host_id: &str, state: Option<&str>) {
+fn push_owner_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, owner_id: &str, state: Option<&str>) {
     builder.push(" AND city_id = ").push_bind(city.code());
-    builder.push(r#" AND "operatorId" = "#).push_bind(host_id.to_string());
+    builder.push(r#" AND "operatorId" = "#).push_bind(owner_id.to_string());
     if let Some(state) = state {
         builder.push(" AND state = ").push_bind(state.to_string());
     }
 }
 
-pub async fn list_for_host(
+pub async fn list_for_owner(
     pool: &PgPool,
     city: City,
-    host_id: &str,
+    owner_id: &str,
     state: Option<&str>,
     page: PageRequest,
 ) -> Result<(Vec<CaseView>, i64)> {
     let mut count = QueryBuilder::<Postgres>::new("SELECT COUNT(*) FROM stay_cases WHERE TRUE");
-    push_host_filters(&mut count, city, host_id, state);
+    push_owner_filters(&mut count, city, owner_id, state);
     let total: i64 = count.build_query_scalar().fetch_one(pool).await?;
     let mut items = QueryBuilder::<Postgres>::new(format!("SELECT {CASE_COLUMNS} FROM stay_cases WHERE TRUE"));
-    push_host_filters(&mut items, city, host_id, state);
+    push_owner_filters(&mut items, city, owner_id, state);
     items
         .push(r#" ORDER BY "createdAt" DESC, id LIMIT "#)
         .push_bind(page.limit())

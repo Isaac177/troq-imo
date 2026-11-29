@@ -17,7 +17,7 @@ export default function TasksView() {
         }
       >
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <Select options={view.hostOptions} value={view.hostId} onValueChange={view.changeHost} ariaLabel={view.labels.host} />
+          <Select options={view.ownerOptions} value={view.ownerId} onValueChange={view.changeOwner} ariaLabel={view.labels.owner} />
           <Select options={view.propertyOptions} value={view.propertyId} onValueChange={view.setPropertyId} ariaLabel={view.labels.property} />
           <Select options={view.stateOptions} value={view.state} onValueChange={view.setState} ariaLabel={view.labels.state} />
           <Select options={view.typeOptions} value={view.taskType} onValueChange={view.setTaskType} ariaLabel={view.labels.taskType} />

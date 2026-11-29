@@ -2,10 +2,10 @@ import type { AdminTasksLocale } from '../en/adminTasks';
 
 export const adminTasks = {
   title: 'Tâches',
-  subtitle: 'Tâches d\'arrivée, de ménage et de maintenance, tous hôtes confondus.',
+  subtitle: 'Tâches d\'arrivée, de ménage et de maintenance, tous propriétaires confondus.',
   newTask: 'Nouvelle tâche',
-  search: 'Rechercher un bien, un hôte, une unité ou une référence',
-  allHosts: 'Tous les hôtes',
+  search: 'Rechercher un bien, un propriétaire, une unité ou une référence',
+  allOwners: 'Tous les propriétaires',
   allProperties: 'Tous les biens',
   allStates: 'Tous les statuts',
   allTypes: 'Tous les types de tâche',
@@ -21,7 +21,7 @@ export const adminTasks = {
   emptyHint: 'Modifiez les filtres ou créez une tâche.',
   columns: {
     property: 'Bien',
-    host: 'Hôte',
+    owner: 'Propriétaire',
     taskType: 'Tâche',
     reference: 'Unité ou réservation',
     state: 'Statut',
@@ -56,9 +56,9 @@ export const adminTasks = {
   },
   create: {
     title: 'Créer une tâche',
-    description: 'L\'hôte voit la tâche dans sa propre liste de tâches.',
-    host: 'Hôte',
-    allHosts: 'Tous les hôtes',
+    description: 'Le propriétaire voit la tâche dans sa propre liste de tâches.',
+    owner: 'Propriétaire',
+    allOwners: 'Tous les propriétaires',
     property: 'Bien',
     propertyPlaceholder: 'Choisir un bien',
     type: 'Type de tâche',

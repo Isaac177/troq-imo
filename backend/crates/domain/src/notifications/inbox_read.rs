@@ -126,15 +126,15 @@ mod tests {
     #[sqlx::test(migrator = "MIGRATOR")]
     async fn inbox_operations_respect_audience_and_expiry(pool: PgPool) {
         sqlx::query(
-            "INSERT INTO notifications (id, city_id, user_id, type, title, title_en, title_fr, body, body_en, body_fr, audience, expires_at) VALUES ('seed-host', 'GOMA', 'seed-user', 'INFO', 'Title', 'Title', 'Titre', 'Body', 'Body', 'Texte', 'host', NULL), ('seed-guest', 'GOMA', 'seed-user', 'INFO', 'Title', 'Title', 'Titre', 'Body', 'Body', 'Texte', 'guest', NULL), ('seed-expired', 'GOMA', 'seed-user', 'INFO', 'Title', 'Title', 'Titre', 'Body', 'Body', 'Texte', 'host', now() - interval '1 day'), ('seed-other-user', 'GOMA', 'seed-other', 'INFO', 'Title', 'Title', 'Titre', 'Body', 'Body', 'Texte', 'host', NULL)",
+            "INSERT INTO notifications (id, city_id, user_id, type, title, title_en, title_fr, body, body_en, body_fr, audience, expires_at) VALUES ('seed-owner', 'GOMA', 'seed-user', 'INFO', 'Title', 'Title', 'Titre', 'Body', 'Body', 'Texte', 'owner', NULL), ('seed-guest', 'GOMA', 'seed-user', 'INFO', 'Title', 'Title', 'Titre', 'Body', 'Body', 'Texte', 'guest', NULL), ('seed-expired', 'GOMA', 'seed-user', 'INFO', 'Title', 'Title', 'Titre', 'Body', 'Body', 'Texte', 'owner', now() - interval '1 day'), ('seed-other-user', 'GOMA', 'seed-other', 'INFO', 'Title', 'Title', 'Titre', 'Body', 'Body', 'Texte', 'owner', NULL)",
         ).execute(&pool).await.unwrap();
-        let host = list(&pool, "seed-user", "host", true, "en", PageRequest::default()).await.unwrap();
-        assert_eq!(host.total, 1);
-        assert_eq!(host.items[0].id, "seed-host");
-        assert_eq!(unread_count(&pool, "seed-user", "host").await.unwrap(), 1);
-        assert!(mark_read(&pool, "seed-user", "host", "seed-guest").await.is_err());
-        assert!(mark_read(&pool, "seed-user", "host", "seed-expired").await.is_err());
-        assert_eq!(mark_all_read(&pool, "seed-user", "host").await.unwrap().updated, 1);
+        let owner = list(&pool, "seed-user", "owner", true, "en", PageRequest::default()).await.unwrap();
+        assert_eq!(owner.total, 1);
+        assert_eq!(owner.items[0].id, "seed-owner");
+        assert_eq!(unread_count(&pool, "seed-user", "owner").await.unwrap(), 1);
+        assert!(mark_read(&pool, "seed-user", "owner", "seed-guest").await.is_err());
+        assert!(mark_read(&pool, "seed-user", "owner", "seed-expired").await.is_err());
+        assert_eq!(mark_all_read(&pool, "seed-user", "owner").await.unwrap().updated, 1);
         assert_eq!(unread_count(&pool, "seed-user", "guest").await.unwrap(), 1);
         let expired_read: Option<DateTime<Utc>> = sqlx::query_scalar("SELECT read_at FROM notifications WHERE id = 'seed-expired'")
             .fetch_one(&pool).await.unwrap();

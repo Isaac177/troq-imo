@@ -9,8 +9,8 @@ pub const REVIEW_REPLIED: &str = "reservation.review_replied";
 const AGGREGATE: &str = "reservation";
 
 const SNAPSHOT_SQL: &str = r#"SELECT r."guestUserId" AS guest_user_id, r."operatorId" AS operator_id,
-    (SELECT m.user_id FROM host_members m
-      WHERE m.host_id = r."operatorId" AND m.is_owner AND m.status = 'ACTIVE'
+    (SELECT m.user_id FROM owner_members m
+      WHERE m.owner_id = r."operatorId" AND m.is_primary AND m.status = 'ACTIVE'
       ORDER BY m.created_at LIMIT 1) AS owner_user_id,
     p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr,
     g."fullName" AS guest_name

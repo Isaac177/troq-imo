@@ -4,6 +4,8 @@ use utoipa::ToSchema;
 
 use crate::properties::messages::{CHECK_IN_WINDOW_INVALID, REVISION_SNAPSHOT_UNREADABLE};
 use crate::properties::property::types::PropertyView;
+use crate::properties::property_types::types::PropertyTypeFields;
+use crate::properties::property_types::field_rules::validate_values;
 use crate::properties::validation::{self, MAX_ADDRESS_LENGTH, MAX_DESCRIPTION_LENGTH, MAX_HOUSE_RULES_LENGTH, MAX_NAME_LENGTH, MAX_NEIGHBORHOOD_LENGTH};
 
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
@@ -27,6 +29,20 @@ pub struct ListingContent {
     pub guest_contact_phone: String,
     pub guest_contact_email: String,
     pub amenities: Vec<String>,
+    #[serde(default)]
+    pub property_type: Option<String>,
+    #[serde(default)]
+    pub area_sqm: Option<f64>,
+    #[serde(default)]
+    pub plot_area_sqm: Option<f64>,
+    #[serde(default)]
+    pub bedrooms: Option<i16>,
+    #[serde(default)]
+    pub bathrooms: Option<i16>,
+    #[serde(default)]
+    pub rooms: Option<i16>,
+    #[serde(default)]
+    pub document_type: Option<String>,
 }
 
 impl ListingContent {
@@ -37,6 +53,15 @@ impl ListingContent {
         if let (Some(from), Some(until)) = (&check_in_from, &check_in_until) {
             if until <= from { return Err(Error::bad_request(CHECK_IN_WINDOW_INVALID)); }
         }
+        let fields = validate_values(PropertyTypeFields {
+            property_type: self.property_type,
+            area_sqm: self.area_sqm,
+            plot_area_sqm: self.plot_area_sqm,
+            bedrooms: self.bedrooms,
+            bathrooms: self.bathrooms,
+            rooms: self.rooms,
+            document_type: self.document_type,
+        }, &[])?;
         Ok(Self {
             name_en: validation::required_text("nameEn", &self.name_en, MAX_NAME_LENGTH)?,
             name_fr: validation::required_text("nameFr", &self.name_fr, MAX_NAME_LENGTH)?,
@@ -56,7 +81,26 @@ impl ListingContent {
             guest_contact_phone: validation::phone(&self.guest_contact_phone)?,
             guest_contact_email: validation::email(&self.guest_contact_email)?,
             amenities: validation::amenity_codes(self.amenities)?,
+            property_type: fields.property_type,
+            area_sqm: fields.area_sqm,
+            plot_area_sqm: fields.plot_area_sqm,
+            bedrooms: fields.bedrooms,
+            bathrooms: fields.bathrooms,
+            rooms: fields.rooms,
+            document_type: fields.document_type,
         })
+    }
+
+    pub fn property_fields(&self) -> PropertyTypeFields {
+        PropertyTypeFields {
+            property_type: self.property_type.clone(),
+            area_sqm: self.area_sqm,
+            plot_area_sqm: self.plot_area_sqm,
+            bedrooms: self.bedrooms,
+            bathrooms: self.bathrooms,
+            rooms: self.rooms,
+            document_type: self.document_type.clone(),
+        }
     }
 
     pub fn from_snapshot(snapshot: &serde_json::Value) -> Result<Self> {
@@ -77,6 +121,10 @@ impl ListingContent {
             house_rules_fr: property.house_rules_fr.clone(), pets_policy: property.pets_policy.clone(),
             smoking_policy: property.smoking_policy.clone(), guest_contact_phone: property.guest_contact_phone.clone(),
             guest_contact_email: property.guest_contact_email.clone(), amenities,
+            property_type: property.property_type.clone(), area_sqm: property.area_sqm,
+            plot_area_sqm: property.plot_area_sqm, bedrooms: property.bedrooms,
+            bathrooms: property.bathrooms, rooms: property.rooms,
+            document_type: property.document_type.clone(),
         })
     }
 }
@@ -95,6 +143,8 @@ mod tests {
             check_out_by: Some("11:00".into()), house_rules_en: String::new(), house_rules_fr: String::new(),
             pets_policy: Some("ALLOWED".into()), smoking_policy: None, guest_contact_phone: "+243 800 000 001".into(),
             guest_contact_email: "stays@example.com".into(), amenities: vec!["WIFI".into(), " WIFI ".into()],
+            property_type: None, area_sqm: None, plot_area_sqm: None, bedrooms: None,
+            bathrooms: None, rooms: None, document_type: None,
         }
     }
 

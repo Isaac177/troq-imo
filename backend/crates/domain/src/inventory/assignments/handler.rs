@@ -10,11 +10,11 @@ use super::types::{AssignUnitInput, AssignmentView, MoveUnitInput, UnitOptionVie
 use crate::inventory::http::JsonBody;
 
 #[utoipa::path(
-    post, path = "/api/host/unit-assignments", operation_id = "inventory_assignments_assign",
+    post, path = "/api/owner/unit-assignments", operation_id = "inventory_assignments_assign",
     request_body = AssignUnitInput,
     responses((status = 200, body = Envelope<AssignmentView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn host_assign<S>(
+pub async fn owner_assign<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -28,11 +28,11 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/host/unit-assignments/{assignmentId}/move", operation_id = "inventory_assignments_move",
+    post, path = "/api/owner/unit-assignments/{assignmentId}/move", operation_id = "inventory_assignments_move",
     params(("assignmentId" = String, Path)), request_body = MoveUnitInput,
     responses((status = 200, body = Envelope<AssignmentView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn host_move<S>(
+pub async fn owner_move<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -47,11 +47,11 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/host/reservation-items/{itemId}/unit-assignments", operation_id = "inventory_assignments_history",
+    get, path = "/api/owner/reservation-items/{itemId}/unit-assignments", operation_id = "inventory_assignments_history",
     params(("itemId" = String, Path)),
     responses((status = 200, body = Envelope<Vec<AssignmentView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_history<S>(
+pub async fn owner_history<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -65,11 +65,11 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/host/reservation-items/{itemId}/unit-options", operation_id = "inventory_assignments_options",
+    get, path = "/api/owner/reservation-items/{itemId}/unit-options", operation_id = "inventory_assignments_options",
     params(("itemId" = String, Path)),
     responses((status = 200, body = Envelope<Vec<UnitOptionView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_options<S>(
+pub async fn owner_options<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,

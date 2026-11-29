@@ -5,7 +5,7 @@ use kernel::permissions::names::{PROPERTIES_READ, PROPERTIES_WRITE};
 use sqlx::PgPool;
 
 use super::kind::MediaKind;
-use super::service::{self, Owner};
+use super::service::{self, MediaTarget};
 use super::types::PropertyMediaView;
 use crate::properties::messages::MEDIA_NOT_FOUND;
 use crate::properties::scope::property_for_actor;
@@ -16,8 +16,8 @@ pub struct Scoped {
 }
 
 impl Scoped {
-    pub fn owner(&self) -> Owner<'_> {
-        Owner { kind: MediaKind::Property, id: &self.owner_id, city: self.city }
+    pub fn target(&self) -> MediaTarget<'_> {
+        MediaTarget { kind: MediaKind::Property, id: &self.owner_id, city: self.city }
     }
 }
 

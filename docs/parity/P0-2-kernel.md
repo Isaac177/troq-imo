@@ -2,7 +2,7 @@
 
 Source: `tzone-rs/stay-service/src` cross-cutting files, `troq-storage`, `troq-roles`, gateway city, auth and stay permission middleware. Target: `backend/crates/kernel/src`. Status: done, dropped by decision D#, open. Rust is read-checked only, never compiled by the agent.
 
-Defaults followed: D1 own identity (kernel verifies tokens through `AccessDirectory`, identity implements it), D2 own `hosts` entity (`HostId`, scope `HOST`), D4 one database with `city_id`, D5 billing module (billing permissions are plain names).
+Defaults followed: D1 own identity (kernel verifies tokens through `AccessDirectory`, identity implements it), D2 own `owners` entity (`OwnerId`, scope `OWNER`), D4 one database with `city_id`, D5 billing module (billing permissions are plain names).
 
 | Legacy location | Mungini location | Status |
 |---|---|---|
@@ -25,10 +25,10 @@ Defaults followed: D1 own identity (kernel verifies tokens through `AccessDirect
 | `error.rs` `From<sqlx::Error>` | same, to `Internal` | done |
 | `files.rs` `clean_file_name` | `files.rs` same rule (1 to 200 chars, no slashes), code `FILE_NAME_INVALID`, tests added | done |
 | `content.rs`, `change.rs`, `handler.rs` | byte-identical orphan copies of `template_media/{content,change,handler}.rs`, not declared in `main.rs`; the live code is ported by B2 | dropped (dead duplicates, no kernel behaviour) |
-| `membership.rs` `operator_ids_for` (NATS `auth.stay.my_operators`) | `AccessDirectory::access_for` returns `Access.host_ids`; `Actor::host_ids()` | done |
-| `operator_scope.rs` `ensure_operator_scope`, `allows` | `Access::ensure_host_scope`, `allows` (non-member is `NOT_FOUND`, then scoped permission) | done |
+| `membership.rs` `operator_ids_for` (NATS `auth.stay.my_operators`) | `AccessDirectory::access_for` returns `Access.owner_ids`; `Actor::owner_ids()` | done |
+| `operator_scope.rs` `ensure_operator_scope`, `allows` | `Access::ensure_owner_scope`, `allows` (non-member is `NOT_FOUND`, then scoped permission) | done |
 | `permissions.rs` 18 constants `STAY_*` | `permissions/names.rs` `<domain>.<action>` constants; `LEGACY` maps all 30 legacy keys used across stay-service, gateway and auth (including `STAY_MANAGE_TEAM`, `STAY_VIEW_AUDIT`, `STAY_MANAGE_BUSINESS_SETTINGS`, `STAY_APPROVE_PAYOUTS`) to the new names, `from_legacy` for copy and preset scripts | done |
-| `permissions.rs` `StayGrant`, scope types PLATFORM, BUSINESS, PROPERTY | `permissions/grants.rs` `Grant`, `Scope::{Platform, Host, Property}`, `GrantRow` wire shape with `HOST` replacing `BUSINESS` (copy scripts map it); unknown scope fails closed | done (D2) |
+| `permissions.rs` `StayGrant`, scope types PLATFORM, BUSINESS, PROPERTY | `permissions/grants.rs` `Grant`, `Scope::{Platform, Owner, Property}`, `GrantRow` wire shape with `OWNER` replacing `BUSINESS` (copy scripts map it); unknown scope fails closed | done (D2) |
 | `permissions.rs` `require`, `require_scoped`, `require_scoped_any`, `scoped_access`, `covers` | `permissions/access.rs` `Access` methods of the same names plus `require_platform` (replaces NATS `auth.stay.platform_moderator`) | done |
 | `permissions.rs` tests (2) | `grants.rs` and `access.rs` tests (11) | done |
 | `permissions.rs` non-`STAY_` keys from `metadata.permissions` | one grant list, no second path | dropped by decision D1 |
@@ -42,7 +42,7 @@ Defaults followed: D1 own identity (kernel verifies tokens through `AccessDirect
 | gateway `auth.rs` view-only city mode blocking writes | `auth/actor.rs` `city_access_for`, `CityAccess`; the `Actor` extractor rejects POST, PUT, PATCH, DELETE with `CITY_VIEW_ONLY`; `ensure_writable` for explicit checks | done |
 | gateway request id layer | `RequestId` extractor reads `x-request-id` or generates one; the api crate adds the header layer | done |
 | `outbox.rs` `enqueue` same-transaction writer | `outbox.rs` `enqueue(tx, city, aggregate_type, aggregate_id, event_type, data)` into `kernel_outbox`; same payload shape `{eventId, aggregateType, aggregateId, eventType, data, metadata}` | done |
-| `outbox.rs` `enqueue_reservation`, `reservation_snapshot` | reads `reservations`, `hosts`, `properties` tables, so the owning module calls `outbox::enqueue` with its own snapshot (B5) | done (handed to B5 by module rule 1) |
+| `outbox.rs` `enqueue_reservation`, `reservation_snapshot` | reads `reservations`, `owners`, `properties` tables, so the owning module calls `outbox::enqueue` with its own snapshot (B5) | done (handed to B5 by module rule 1) |
 | `outbox_enrich.rs` | same reason, enrichment reads domain tables; owners enrich before `enqueue` (B5, B2, B1) | done (handed to B1, B2, B5) |
 | `outbox.rs` `run_publisher`, `publish_batch`, `ensure_event_stream`, `subject_for` | jobs crate publisher over the outbox table (B11); NATS stream dropped | dropped by decision (no NATS) for the stream; publisher is B11 |
 | `consumers.rs`, `engagement.rs`, `guest_messages.rs`, `main.rs` | not cross-cutting plumbing: B11 (jobs and inbox), B5 | done (owned by B11, B5) |
@@ -62,7 +62,7 @@ Defaults followed: D1 own identity (kernel verifies tokens through `AccessDirect
 | `troq-storage` `StorageError` | `storage/error.rs` with conversion to `Error` (`STORAGE_KEY_INVALID`, `STORAGE_OBJECT_NOT_FOUND`, else internal) | done |
 | `troq-storage` tests (5) | `keys.rs`, `stored.rs`, `data_url.rs` tests | done |
 | `media/storage.rs` Stay upload helper (sha256 key from id, png and jpeg only, private bucket) | property and template image rules belong to B2 `properties`; kernel gives `Storage`, `key_for`, `Scope` | done (handed to B2) |
-| `troq-roles` role enum (`stay_manager`, platform roles) | `auth/claims.rs` `Role::{Guest, Host, Staff}`; fine access through permissions | dropped by decision D2 (no shared role enum) |
+| `troq-roles` role enum (`stay_manager`, platform roles) | `auth/claims.rs` `Role::{Guest, Owner, Staff}`; fine access through permissions | dropped by decision D2 (no shared role enum) |
 | `race_tests.rs`, `db_tests.rs` | test inventory and reservation queries, not kernel behaviour; ported with B3 and B5 | done (owned by B3, B5) |
 | OTP channel switch `AUTH_OTP_CHANNEL` | `Config::otp_channel` (`Email` default, `Whatsapp`) | done (identity owns the flow and the WhatsApp code) |
 
@@ -79,6 +79,6 @@ Tables the kernel reads and writes. Names use the module prefix `kernel_`, colum
 
 ## Contracts other slices implement
 
-- `identity` implements `kernel::auth::AccessDirectory` (`access_for` returns grants, host ids and optional home city; `revoked_before` returns the cutoff timestamp) and issues HS256 access tokens signed with `JWT_SECRET` with `Claims` (`sub`, `role`, `type = "access"`, `iat`, `exp`, optional `authCity`, `cityAccessMode`).
+- `identity` implements `kernel::auth::AccessDirectory` (`access_for` returns grants, owner ids and optional home city; `revoked_before` returns the cutoff timestamp) and issues HS256 access tokens signed with `JWT_SECRET` with `Claims` (`sub`, `role`, `type = "access"`, `iat`, `exp`, optional `authCity`, `cityAccessMode`).
 - `api` implements `KernelState` for its state, adds the `x-request-id` layer and calls `Db::migrate` when the owner decides.
 - No row is open.

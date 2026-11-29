@@ -30,13 +30,13 @@ pub fn content_blockers(content: &ListingContent) -> Vec<&'static str> {
 
 pub async fn blockers(
     conn: &mut PgConnection,
-    host_id: &str,
+    owner_id: &str,
     property_id: &str,
     content: &ListingContent,
 ) -> Result<Vec<&'static str>> {
     let mut blockers = content_blockers(content);
-    if queries::host_status(&mut *conn, host_id).await?.as_deref() != Some("ACTIVE") {
-        blockers.push("HOST_NOT_ACTIVE");
+    if queries::owner_status(&mut *conn, owner_id).await?.as_deref() != Some("ACTIVE") {
+        blockers.push("OWNER_NOT_ACTIVE");
     }
     let facts = queries::readiness_facts(&mut *conn, property_id).await?;
     if !facts.has_sellable_unit {
@@ -53,21 +53,21 @@ pub async fn blockers(
 
 pub async fn inspect(
     conn: &mut PgConnection,
-    host_id: &str,
+    owner_id: &str,
     property_id: &str,
     content: &ListingContent,
 ) -> Result<ReadinessView> {
-    let blockers = blockers(conn, host_id, property_id, content).await?;
+    let blockers = blockers(conn, owner_id, property_id, content).await?;
     Ok(ReadinessView { ready: blockers.is_empty(), blockers: blockers.into_iter().map(String::from).collect() })
 }
 
 pub async fn ensure_ready(
     conn: &mut PgConnection,
-    host_id: &str,
+    owner_id: &str,
     property_id: &str,
     content: &ListingContent,
 ) -> Result<()> {
-    let blockers = blockers(conn, host_id, property_id, content).await?;
+    let blockers = blockers(conn, owner_id, property_id, content).await?;
     if blockers.is_empty() {
         Ok(())
     } else {
@@ -99,6 +99,13 @@ mod tests {
             guest_contact_phone: String::new(),
             guest_contact_email: String::new(),
             amenities: Vec::new(),
+            property_type: None,
+            area_sqm: None,
+            plot_area_sqm: None,
+            bedrooms: None,
+            bathrooms: None,
+            rooms: None,
+            document_type: None,
         }
     }
 

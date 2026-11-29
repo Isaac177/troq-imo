@@ -11,7 +11,7 @@ export const adminReviews = {
   reference: 'Réservation',
   date: 'Date',
   comment: 'Commentaire',
-  reply: 'Réponse de l’hôte',
+  reply: 'Réponse du propriétaire',
   moderate: 'Modérer',
   moderationTitle: 'Modérer l’avis',
   moderationBody: 'Les avis publiés apparaissent sur l’hébergement. Masquer un avis exige un motif et reste audité.',

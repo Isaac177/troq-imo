@@ -13,13 +13,13 @@ const PAGE_SIZE = 20;
 
 type Options = {
   timezone: string;
-  hostNameOf: (hostId: string) => string;
+  ownerNameOf: (ownerId: string) => string;
   categoryNameOf: (code: string) => string;
-  hostFilterOptions: SelectOption[];
+  ownerFilterOptions: SelectOption[];
   categoryFilterOptions: SelectOption[];
 };
 
-export const useCatalogTemplates = ({ timezone, hostNameOf, categoryNameOf, hostFilterOptions, categoryFilterOptions }: Options) => {
+export const useCatalogTemplates = ({ timezone, ownerNameOf, categoryNameOf, ownerFilterOptions, categoryFilterOptions }: Options) => {
   const { t, i18n } = useTranslation('adminCatalog');
   const translate = t as unknown as (key: string, options?: Record<string, unknown>) => string;
   const message = useCatalogError();
@@ -29,7 +29,7 @@ export const useCatalogTemplates = ({ timezone, hostNameOf, categoryNameOf, host
   const statusParam = params.get('status') ?? 'ALL';
   const status = (TEMPLATE_STATUSES as readonly string[]).includes(statusParam) ? statusParam : 'ALL';
   const categoryCode = params.get('category') ?? 'ALL';
-  const hostId = params.get('host') ?? 'ALL';
+  const ownerId = params.get('owner') ?? 'ALL';
   const page = pageNumber(params.get('page'));
   const [searchInput, setSearchInput] = useState(search);
   const term = useDebouncedValue(searchInput, 250);
@@ -58,7 +58,7 @@ export const useCatalogTemplates = ({ timezone, hostNameOf, categoryNameOf, host
     setError(null);
     setForbidden(false);
     void listTemplates(client, {
-      hostId: hostId === 'ALL' ? '' : hostId,
+      ownerId: ownerId === 'ALL' ? '' : ownerId,
       search,
       status: status === 'ALL' ? '' : status,
       categoryCode: categoryCode === 'ALL' ? '' : categoryCode,
@@ -89,7 +89,7 @@ export const useCatalogTemplates = ({ timezone, hostNameOf, categoryNameOf, host
     return () => {
       active = false;
     };
-  }, [client, city, search, status, categoryCode, hostId, page, refreshToken, translate]);
+  }, [client, city, search, status, categoryCode, ownerId, page, refreshToken, translate]);
 
   useEffect(() => {
     if (settled && !loading && !error && !forbidden && rows.length === 0 && page > 1) update({ page: page > 2 ? String(page - 1) : null });
@@ -123,12 +123,12 @@ export const useCatalogTemplates = ({ timezone, hostNameOf, categoryNameOf, host
           <div className="min-w-0">
             <p className="truncate font-medium text-foreground">{nameOf(row)}</p>
             <p className="truncate text-label text-muted-foreground">{otherNameOf(row)}</p>
-            <p className="truncate text-label text-muted-foreground sm:hidden">{hostNameOf(row.hostId)}</p>
+            <p className="truncate text-label text-muted-foreground sm:hidden">{ownerNameOf(row.ownerId)}</p>
           </div>
         </div>
       ),
     },
-    { key: 'host', header: translate('templates.columns.host'), hideBelow: 'sm', cell: (row) => hostNameOf(row.hostId) },
+    { key: 'owner', header: translate('templates.columns.owner'), hideBelow: 'sm', cell: (row) => ownerNameOf(row.ownerId) },
     { key: 'category', header: translate('templates.columns.category'), hideBelow: 'sm', cell: (row) => categoryNameOf(row.categoryCode) },
     { key: 'model', header: translate('templates.columns.model'), hideBelow: 'md', cell: (row) => modelLabel(row.inventoryModel) },
     { key: 'capacity', header: translate('templates.columns.capacity'), hideBelow: 'md', cell: (row) => translate('templates.capacity', { adults: row.maxAdults, children: row.maxChildren }) },
@@ -156,16 +156,16 @@ export const useCatalogTemplates = ({ timezone, hostNameOf, categoryNameOf, host
     setStatus: (value: string) => update({ status: value === 'ALL' ? null : value, page: null }),
     categoryCode,
     setCategory: (value: string) => update({ category: value === 'ALL' ? null : value, page: null }),
-    hostId,
-    setHost: (value: string) => update({ host: value === 'ALL' ? null : value, page: null }),
+    ownerId,
+    setOwner: (value: string) => update({ owner: value === 'ALL' ? null : value, page: null }),
     statusOptions,
-    hostFilterOptions,
+    ownerFilterOptions,
     categoryFilterOptions,
     clearFilters: () => {
       setSearchInput('');
-      update({ q: null, status: null, category: null, host: null, page: null });
+      update({ q: null, status: null, category: null, owner: null, page: null });
     },
-    hasFilters: Boolean(search) || status !== 'ALL' || categoryCode !== 'ALL' || hostId !== 'ALL',
+    hasFilters: Boolean(search) || status !== 'ALL' || categoryCode !== 'ALL' || ownerId !== 'ALL',
     loading,
     error,
     forbidden,
@@ -183,7 +183,7 @@ export const useCatalogTemplates = ({ timezone, hostNameOf, categoryNameOf, host
       clearFilters: translate('clearFilters'),
       status: translate('templates.columns.status'),
       category: translate('templates.columns.category'),
-      host: translate('templates.columns.host'),
+      owner: translate('templates.columns.owner'),
       empty: translate('templates.empty'),
       emptyHint: translate('templates.emptyHint'),
       forbidden: translate('forbidden'),

@@ -13,13 +13,13 @@ use serde_json::json;
 use sqlx::{FromRow, PgPool};
 use utoipa::ToSchema;
 
-use super::messages::{HOST_NOT_FOUND, SETTLEMENT_EMPTY, SETTLEMENT_STATE_INVALID};
-use super::settlements::{HostQuery, SettlementDetailView, SettlementView};
+use super::messages::{OWNER_NOT_FOUND, SETTLEMENT_EMPTY, SETTLEMENT_STATE_INVALID};
+use super::settlements::{OwnerQuery, SettlementDetailView, SettlementView};
 
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateSettlementInput {
-    pub host_id: String,
+    pub owner_id: String,
     pub period_from: NaiveDate,
     pub period_to: NaiveDate,
 }
@@ -53,16 +53,16 @@ fn required(value: &Option<String>, max: usize) -> Result<String> {
     Ok(value.to_string())
 }
 
-async fn host_in_city(pool: &PgPool, actor: &Actor, host_id: &str) -> Result<()> {
-    let active: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM hosts WHERE id = $1 AND city_id = $2)")
-        .bind(host_id)
+async fn owner_in_city(pool: &PgPool, actor: &Actor, owner_id: &str) -> Result<()> {
+    let active: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM owners WHERE id = $1 AND city_id = $2)")
+        .bind(owner_id)
         .bind(actor.city.code())
         .fetch_one(pool)
         .await?;
     if active {
         Ok(())
     } else {
-        Err(Error::not_found(HOST_NOT_FOUND))
+        Err(Error::not_found(OWNER_NOT_FOUND))
     }
 }
 
@@ -72,7 +72,7 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: CreateSettlementInput
         return Err(Error::bad_request(codes::MALFORMED_REQUEST));
     }
     let pool = kernel.db.pool();
-    host_in_city(pool, actor, &input.host_id).await?;
+    owner_in_city(pool, actor, &input.owner_id).await?;
     let rows = sqlx::query_as::<_, EarnedCommission>(
         r#"SELECT e."reservationId" AS reservation_id, (-e.amount)::text AS amount, e."createdAt" AS created_at,
                   r."commissionRateBps" AS rate_bps, r."totalAmount"::text AS total_amount
@@ -83,7 +83,7 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: CreateSettlementInput
              AND NOT EXISTS (SELECT 1 FROM stay_commission_batch_items i WHERE i."reservationId" = e."reservationId")
            ORDER BY e."createdAt", e.id"#,
     )
-    .bind(&input.host_id)
+    .bind(&input.owner_id)
     .bind(actor.city.code())
     .bind(input.period_from)
     .bind(input.period_to)
@@ -104,7 +104,7 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: CreateSettlementInput
     .bind(&id)
     .bind(actor.city.code())
     .bind(reference)
-    .bind(&input.host_id)
+    .bind(&input.owner_id)
     .bind(input.period_from)
     .bind(input.period_to)
     .bind(rows.len() as i32)
@@ -122,7 +122,7 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: CreateSettlementInput
         .bind(actor.city.code())
         .bind(&id)
         .bind(&row.reservation_id)
-        .bind(&input.host_id)
+        .bind(&input.owner_id)
         .bind(row.rate_bps)
         .bind(&row.total_amount)
         .bind(commission)
@@ -135,14 +135,14 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: CreateSettlementInput
         resource_type: "commission_batch",
         resource_id: &id,
         reason: None,
-        change: json!({ "hostId": input.host_id, "count": rows.len(), "total": total_text }),
+        change: json!({ "ownerId": input.owner_id, "count": rows.len(), "total": total_text }),
     })
     .await?;
     tx.commit().await?;
-    super::settlements::detail(kernel.db.pool(), actor.city, &input.host_id, &id).await
+    super::settlements::detail(kernel.db.pool(), actor.city, &input.owner_id, &id).await
 }
 
-async fn transition(pool: &PgPool, actor: &Actor, host_id: &str, batch_id: &str, input: &SettlementActionInput, next: &str, reason: Option<&str>, guard: &str) -> Result<SettlementView> {
+async fn transition(pool: &PgPool, actor: &Actor, owner_id: &str, batch_id: &str, input: &SettlementActionInput, next: &str, reason: Option<&str>, guard: &str) -> Result<SettlementView> {
     let mut tx = pool.begin().await?;
     let sql = format!(
         r#"UPDATE stay_commission_batches SET state = $4, "stateChangedByUserId" = $5,
@@ -152,7 +152,7 @@ async fn transition(pool: &PgPool, actor: &Actor, host_id: &str, batch_id: &str,
     );
     let updated = sqlx::query(&sql)
     .bind(batch_id)
-    .bind(host_id)
+    .bind(owner_id)
     .bind(actor.city.code())
     .bind(next)
     .bind(actor.user_id().as_str())
@@ -169,7 +169,7 @@ async fn transition(pool: &PgPool, actor: &Actor, host_id: &str, batch_id: &str,
         resource_type: "commission_batch",
         resource_id: batch_id,
         reason,
-        change: json!({ "state": next, "hostId": host_id }),
+        change: json!({ "state": next, "ownerId": owner_id }),
     })
     .await?;
     tx.commit().await?;
@@ -181,15 +181,15 @@ async fn transition(pool: &PgPool, actor: &Actor, host_id: &str, batch_id: &str,
         .map_err(Into::into)
 }
 
-pub async fn approve(kernel: &Kernel, actor: &Actor, host_id: &str, batch_id: &str, input: SettlementActionInput) -> Result<SettlementView> {
+pub async fn approve(kernel: &Kernel, actor: &Actor, owner_id: &str, batch_id: &str, input: SettlementActionInput) -> Result<SettlementView> {
     actor.require_platform(BILLING_SETTLEMENTS)?;
-    host_in_city(kernel.db.pool(), actor, host_id).await?;
-    transition(kernel.db.pool(), actor, host_id, batch_id, &input, "APPROVED", None, "state = 'PENDING'").await
+    owner_in_city(kernel.db.pool(), actor, owner_id).await?;
+    transition(kernel.db.pool(), actor, owner_id, batch_id, &input, "APPROVED", None, "state = 'PENDING'").await
 }
 
-pub async fn pay(kernel: &Kernel, actor: &Actor, host_id: &str, batch_id: &str, input: SettlementActionInput) -> Result<SettlementView> {
+pub async fn pay(kernel: &Kernel, actor: &Actor, owner_id: &str, batch_id: &str, input: SettlementActionInput) -> Result<SettlementView> {
     actor.require_platform(BILLING_SETTLEMENTS)?;
-    host_in_city(kernel.db.pool(), actor, host_id).await?;
+    owner_in_city(kernel.db.pool(), actor, owner_id).await?;
     let reference = required(&input.payment_ref, 120)?;
     let expected_version = input.expected_version;
     let pool = kernel.db.pool();
@@ -200,7 +200,7 @@ pub async fn pay(kernel: &Kernel, actor: &Actor, host_id: &str, batch_id: &str, 
            WHERE id = $1 AND "operatorId" = $2 AND city_id = $3 AND version = $6 AND state = 'APPROVED'"#,
     )
     .bind(batch_id)
-    .bind(host_id)
+    .bind(owner_id)
     .bind(actor.city.code())
     .bind(actor.user_id().as_str())
     .bind(&reference)
@@ -215,7 +215,7 @@ pub async fn pay(kernel: &Kernel, actor: &Actor, host_id: &str, batch_id: &str, 
         resource_type: "commission_batch",
         resource_id: batch_id,
         reason: None,
-        change: json!({ "hostId": host_id, "paymentRef": reference }),
+        change: json!({ "ownerId": owner_id, "paymentRef": reference }),
     })
     .await?;
     tx.commit().await?;
@@ -223,11 +223,11 @@ pub async fn pay(kernel: &Kernel, actor: &Actor, host_id: &str, batch_id: &str, 
     sqlx::query_as::<_, SettlementView>(&sql).bind(batch_id).fetch_one(pool).await.map_err(Into::into)
 }
 
-pub async fn fail(kernel: &Kernel, actor: &Actor, host_id: &str, batch_id: &str, input: SettlementActionInput) -> Result<SettlementView> {
+pub async fn fail(kernel: &Kernel, actor: &Actor, owner_id: &str, batch_id: &str, input: SettlementActionInput) -> Result<SettlementView> {
     actor.require_platform(BILLING_SETTLEMENTS)?;
-    host_in_city(kernel.db.pool(), actor, host_id).await?;
+    owner_in_city(kernel.db.pool(), actor, owner_id).await?;
     let reason = required(&input.reason_code, 32)?;
-    transition(kernel.db.pool(), actor, host_id, batch_id, &input, "FAILED", Some(&reason), "state IN ('PENDING', 'APPROVED')").await
+    transition(kernel.db.pool(), actor, owner_id, batch_id, &input, "FAILED", Some(&reason), "state IN ('PENDING', 'APPROVED')").await
 }
 
 #[utoipa::path(
@@ -242,33 +242,33 @@ where S: KernelState + Clone + Send + Sync + 'static {
 
 #[utoipa::path(
     post, path = "/api/admin/commission-settlements/{batchId}/approve", operation_id = "admin_commission_settlements_approve",
-    params(("batchId" = String, Path), ("hostId" = String, Query)), request_body = SettlementActionInput,
+    params(("batchId" = String, Path), ("ownerId" = String, Query)), request_body = SettlementActionInput,
     responses((status = 200, body = Envelope<SettlementView>), (status = 409, body = ErrorBody))
 )]
-pub async fn approve_handler<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(batch_id): Path<String>, query: std::result::Result<Query<HostQuery>, QueryRejection>, input: std::result::Result<Json<SettlementActionInput>, JsonRejection>) -> Result<Json<Envelope<SettlementView>>>
+pub async fn approve_handler<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(batch_id): Path<String>, query: std::result::Result<Query<OwnerQuery>, QueryRejection>, input: std::result::Result<Json<SettlementActionInput>, JsonRejection>) -> Result<Json<Envelope<SettlementView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let Query(query) = query.map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))?;
-    Ok(Json(Envelope::ok(approve(state.kernel(), &actor, &query.host_id, &batch_id, body(input)?).await?, id)))
+    Ok(Json(Envelope::ok(approve(state.kernel(), &actor, &query.owner_id, &batch_id, body(input)?).await?, id)))
 }
 
 #[utoipa::path(
     post, path = "/api/admin/commission-settlements/{batchId}/pay", operation_id = "admin_commission_settlements_pay",
-    params(("batchId" = String, Path), ("hostId" = String, Query)), request_body = SettlementActionInput,
+    params(("batchId" = String, Path), ("ownerId" = String, Query)), request_body = SettlementActionInput,
     responses((status = 200, body = Envelope<SettlementView>), (status = 409, body = ErrorBody))
 )]
-pub async fn pay_handler<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(batch_id): Path<String>, query: std::result::Result<Query<HostQuery>, QueryRejection>, input: std::result::Result<Json<SettlementActionInput>, JsonRejection>) -> Result<Json<Envelope<SettlementView>>>
+pub async fn pay_handler<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(batch_id): Path<String>, query: std::result::Result<Query<OwnerQuery>, QueryRejection>, input: std::result::Result<Json<SettlementActionInput>, JsonRejection>) -> Result<Json<Envelope<SettlementView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let Query(query) = query.map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))?;
-    Ok(Json(Envelope::ok(pay(state.kernel(), &actor, &query.host_id, &batch_id, body(input)?).await?, id)))
+    Ok(Json(Envelope::ok(pay(state.kernel(), &actor, &query.owner_id, &batch_id, body(input)?).await?, id)))
 }
 
 #[utoipa::path(
     post, path = "/api/admin/commission-settlements/{batchId}/fail", operation_id = "admin_commission_settlements_fail",
-    params(("batchId" = String, Path), ("hostId" = String, Query)), request_body = SettlementActionInput,
+    params(("batchId" = String, Path), ("ownerId" = String, Query)), request_body = SettlementActionInput,
     responses((status = 200, body = Envelope<SettlementView>), (status = 409, body = ErrorBody))
 )]
-pub async fn fail_handler<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(batch_id): Path<String>, query: std::result::Result<Query<HostQuery>, QueryRejection>, input: std::result::Result<Json<SettlementActionInput>, JsonRejection>) -> Result<Json<Envelope<SettlementView>>>
+pub async fn fail_handler<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(batch_id): Path<String>, query: std::result::Result<Query<OwnerQuery>, QueryRejection>, input: std::result::Result<Json<SettlementActionInput>, JsonRejection>) -> Result<Json<Envelope<SettlementView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let Query(query) = query.map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))?;
-    Ok(Json(Envelope::ok(fail(state.kernel(), &actor, &query.host_id, &batch_id, body(input)?).await?, id)))
+    Ok(Json(Envelope::ok(fail(state.kernel(), &actor, &query.owner_id, &batch_id, body(input)?).await?, id)))
 }

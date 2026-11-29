@@ -6,7 +6,7 @@ use sqlx::{PgPool, Postgres, QueryBuilder};
 use super::credit_types::{AccountFilter, AccountRecord, AccountRow, CreditDetail, CreditSummary};
 use crate::billing::amounts::wire;
 use crate::billing::credits::state::disabled_sql;
-use crate::billing::messages::{CREDIT_STATUS_UNKNOWN, HOST_NOT_FOUND};
+use crate::billing::messages::{CREDIT_STATUS_UNKNOWN, OWNER_NOT_FOUND};
 use crate::billing::{scope, settings};
 
 const STATUSES: [&str; 3] = ["ENABLED", "DISABLED", "LOW"];
@@ -32,7 +32,7 @@ fn base_head() -> String {
                    {disabled} AS disabled,
                    (SELECT MAX(e."createdAt") FROM stay_credit_entries e
                      WHERE e."operatorId" = h.id AND e."entryType" = 'TOPUP') AS last_top_up_at
-              FROM hosts h
+              FROM owners h
               LEFT JOIN stay_credit_accounts a ON a."operatorId" = h.id
              WHERE h.city_id = "#,
         disabled = disabled_sql("h.id", "h.city_id")
@@ -45,8 +45,8 @@ fn builder<'a>(select: &str, filter: &'a AccountFilter, city: &'a str, low_minor
     builder.push(") SELECT ").push(select);
     builder.push(" FROM (SELECT b.*, (NOT b.disabled AND b.rate_bps > 0 AND b.balance_minor < ");
     builder.push_bind(low_minor).push(") AS low FROM base b) x WHERE TRUE");
-    if let Some(host_id) = filter.host_id.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
-        builder.push(" AND x.operator_id = ").push_bind(host_id);
+    if let Some(owner_id) = filter.owner_id.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
+        builder.push(" AND x.operator_id = ").push_bind(owner_id);
     }
     match filter.status.as_deref() {
         Some("ENABLED") => {
@@ -99,9 +99,9 @@ pub async fn list(pool: &PgPool, actor: &Actor, filter: AccountFilter, page: Pag
     Ok(Page::new(records.into_iter().map(AccountRow::from).collect(), total, page))
 }
 
-pub async fn summary(pool: &PgPool, actor: &Actor, host_id: Option<String>) -> Result<CreditSummary> {
+pub async fn summary(pool: &PgPool, actor: &Actor, owner_id: Option<String>) -> Result<CreditSummary> {
     scope::require_staff(actor)?;
-    let filter = AccountFilter { host_id, ..AccountFilter::default() };
+    let filter = AccountFilter { owner_id, ..AccountFilter::default() };
     let low = low_minor(pool, actor).await?;
     let city = actor.city.code();
     let (accounts, disabled, low_count, total_minor) = builder(TOTAL_COLUMNS, &filter, city, low)
@@ -117,7 +117,7 @@ pub async fn summary(pool: &PgPool, actor: &Actor, host_id: Option<String>) -> R
               AND ($2::text IS NULL OR e."operatorId" = $2)"#,
     )
     .bind(city)
-    .bind(filter.host_id.as_deref())
+    .bind(filter.owner_id.as_deref())
     .fetch_one(pool)
     .await?;
     Ok(CreditSummary {
@@ -131,17 +131,17 @@ pub async fn summary(pool: &PgPool, actor: &Actor, host_id: Option<String>) -> R
     })
 }
 
-pub async fn detail(pool: &PgPool, actor: &Actor, host_id: &str) -> Result<CreditDetail> {
+pub async fn detail(pool: &PgPool, actor: &Actor, owner_id: &str) -> Result<CreditDetail> {
     scope::require_staff(actor)?;
     let low_threshold = settings::low_credit_cdf(pool, actor.city).await?;
-    let filter = AccountFilter { host_id: Some(host_id.to_string()), ..AccountFilter::default() };
+    let filter = AccountFilter { owner_id: Some(owner_id.to_string()), ..AccountFilter::default() };
     let record = builder(ROW_COLUMNS, &filter, actor.city.code(), i64::from(low_threshold) * 100)
         .build_query_as::<AccountRecord>()
         .fetch_optional(pool)
         .await?
-        .ok_or_else(|| Error::not_found(HOST_NOT_FOUND))?;
+        .ok_or_else(|| Error::not_found(OWNER_NOT_FOUND))?;
     Ok(CreditDetail {
-        host_id: record.operator_id,
+        owner_id: record.operator_id,
         rate_bps: record.rate_bps,
         balance: wire(record.balance_minor),
         enabled: record.enabled,

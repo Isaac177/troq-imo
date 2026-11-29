@@ -11,7 +11,7 @@ use super::property::{queries, types::PropertyView};
 pub async fn property_for(pool: &PgPool, actor: &Actor, id: &str, permission: &str) -> Result<PropertyView> {
     let property = queries::find(pool, id).await?.ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))?;
     actor.ensure_city(City::from_code(&property.city)?)?;
-    actor.ensure_host_scope(permission, &property.operator_id, &property.id)?;
+    actor.ensure_owner_scope(permission, &property.operator_id, &property.id)?;
     Ok(property)
 }
 
@@ -40,9 +40,9 @@ pub async fn property_for_actor(
     }
 }
 
-pub fn ensure_host_scope(actor: &Actor, host_id: &str, permission: &str) -> Result<()> {
-    if !actor.access.is_member_of(host_id) {
+pub fn ensure_owner_scope(actor: &Actor, owner_id: &str, permission: &str) -> Result<()> {
+    if !actor.access.is_member_of(owner_id) {
         return Err(Error::not_found(NOT_FOUND));
     }
-    actor.require_scoped(permission, Some(host_id), None)
+    actor.require_scoped(permission, Some(owner_id), None)
 }

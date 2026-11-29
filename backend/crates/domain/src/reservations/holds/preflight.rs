@@ -79,7 +79,7 @@ pub async fn prepare(pool: &PgPool, city: City, session: &str, input: &HoldReque
         Some(snapshot) => snapshot,
         None => CommissionSnap::without_commission(&quote.total_amount)?,
     };
-    billing::ensure_can_book(pool, &context.host_id, parse_minor(&commission.amount)?).await?;
+    billing::ensure_can_book(pool, &context.owner_id, parse_minor(&commission.amount)?).await?;
     Ok(Prepared {
         quote,
         stored,

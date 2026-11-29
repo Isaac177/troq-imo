@@ -60,10 +60,10 @@ mod tests {
 
     #[test]
     fn authenticated_audiences_require_the_bearer_scheme() {
-        let mut host = document("/api/host/units", Some("units_list"));
-        finish(&mut host).unwrap();
-        assert_eq!(host["paths"]["/api/host/units"]["get"]["security"][0]["bearer"], json!([]));
-        assert_eq!(host["components"]["securitySchemes"]["bearer"]["scheme"], "bearer");
+        let mut owner = document("/api/owner/units", Some("units_list"));
+        finish(&mut owner).unwrap();
+        assert_eq!(owner["paths"]["/api/owner/units"]["get"]["security"][0]["bearer"], json!([]));
+        assert_eq!(owner["components"]["securitySchemes"]["bearer"]["scheme"], "bearer");
         let mut public = document("/api/public/health", Some("health_get"));
         finish(&mut public).unwrap();
         assert!(public["paths"]["/api/public/health"]["get"].get("security").is_none());
@@ -80,5 +80,29 @@ mod tests {
         let mut doc = document("/api/guest/trips", Some("same"));
         doc["paths"]["/api/guest/stays"] = doc["paths"]["/api/guest/trips"].clone();
         assert!(finish(&mut doc).is_err());
+    }
+
+    #[test]
+    fn product_switch_removes_and_restores_stay_paths() {
+        use kernel::product::Product;
+        let announcements = Product::parse("sale,rent_long").unwrap();
+        let stays = Product::parse("sale,rent_long,rent_nightly").unwrap();
+        let gated = [
+            "/api/owner/reservations",
+            "/api/owner/calendar",
+            "/api/owner/properties/{propertyId}/rate-plans",
+            "/api/guest/reservations",
+            "/api/admin/reservations",
+            "/api/admin/guests",
+            "/api/owner/dashboard",
+            "/api/owner/analytics/summary",
+            "/api/owner/commission-settlements",
+        ];
+        let without = crate::spec::document(&announcements).unwrap();
+        let with = crate::spec::document(&stays).unwrap();
+        for path in gated {
+            assert!(with["paths"].get(path).is_some(), "nightly on is missing {path}");
+            assert!(without["paths"].get(path).is_none(), "nightly off still has {path}");
+        }
     }
 }

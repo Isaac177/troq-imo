@@ -38,7 +38,7 @@ pub async fn propose_operator_amendment(kernel: &Kernel, actor: &Actor, reservat
         .await?
         .ok_or_else(|| Error::not_found(RESERVATION_NOT_FOUND))?;
     actor
-        .ensure_host_scope(RESERVATIONS_WRITE, &reservation.operator_id, &reservation.property_id)
+        .ensure_owner_scope(RESERVATIONS_WRITE, &reservation.operator_id, &reservation.property_id)
         .map_err(crate::reservations::lifecycle::access::hide_membership)?;
     create_proposal(kernel, actor, reservation, input).await
 }

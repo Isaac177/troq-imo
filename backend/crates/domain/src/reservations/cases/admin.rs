@@ -23,7 +23,7 @@ use crate::reservations::support::{escape_like, paging};
 pub struct AdminCaseQuery {
     pub state: Option<String>,
     pub case_type: Option<String>,
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
     pub overdue: Option<bool>,
     pub escalated: Option<bool>,
     pub assignee: Option<String>,
@@ -76,7 +76,7 @@ const SELECT_SQL: &str = r#"SELECT c.id, c."operatorId" AS operator_id, o.displa
        c."createdAt" AS created_at, c."closedAt" AS closed_at"#;
 
 const FROM_SQL: &str = r#" FROM stay_cases c
-       JOIN hosts o ON o.id = c."operatorId"
+       JOIN owners o ON o.id = c."operatorId"
        LEFT JOIN stay_reservations r ON r.id = c."reservationId"
        WHERE TRUE"#;
 
@@ -118,8 +118,8 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, query: &Ad
     if let Some(case_type) = query.case_type.as_deref() {
         builder.push(r#" AND c."caseType" = "#).push_bind(case_type.to_string());
     }
-    if let Some(host_id) = query.host_id.as_deref().filter(|value| !value.trim().is_empty()) {
-        builder.push(r#" AND c."operatorId" = "#).push_bind(host_id.to_string());
+    if let Some(owner_id) = query.owner_id.as_deref().filter(|value| !value.trim().is_empty()) {
+        builder.push(r#" AND c."operatorId" = "#).push_bind(owner_id.to_string());
     }
     if query.overdue == Some(true) {
         builder.push(r#" AND c.state IN ('OPEN', 'AWAITING_RESPONSE') AND c."deadlineAt" < now()"#);

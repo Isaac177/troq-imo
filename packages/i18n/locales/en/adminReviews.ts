@@ -11,7 +11,7 @@ export const adminReviews = {
   reference: 'Reservation',
   date: 'Date',
   comment: 'Comment',
-  reply: 'Host reply',
+  reply: 'Owner reply',
   moderate: 'Moderate',
   moderationTitle: 'Moderate review',
   moderationBody: 'Published reviews appear on the listing. Hiding a review requires a reason and is audited.',

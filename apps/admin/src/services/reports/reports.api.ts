@@ -1,5 +1,5 @@
 import type { SessionClient } from '@mungini/session';
-import type { ReportHostPage, ReportRange, ReportSummary } from '@/types/reports/reports';
+import type { ReportOwnerPage, ReportRange, ReportSummary } from '@/types/reports/reports';
 
 const rangeQuery = (range: ReportRange) => ({
   ...(range.start ? { from: range.start } : {}),
@@ -12,8 +12,8 @@ export const loadReport = async (client: SessionClient, range: ReportRange): Pro
   return response.data.data;
 };
 
-export const loadReportHosts = async (client: SessionClient, range: ReportRange, page: number, pageSize: number): Promise<ReportHostPage> => {
-  const response = await client.api.GET('/api/admin/dashboard/hosts', { params: { query: { ...rangeQuery(range), page, pageSize } } });
-  if (response.error || !response.data) throw new Error('REPORT_HOSTS_LOAD_FAILED');
+export const loadReportOwners = async (client: SessionClient, range: ReportRange, page: number, pageSize: number): Promise<ReportOwnerPage> => {
+  const response = await client.api.GET('/api/admin/dashboard/owners', { params: { query: { ...rangeQuery(range), page, pageSize } } });
+  if (response.error || !response.data) throw new Error('REPORT_OWNERS_LOAD_FAILED');
   return response.data.data;
 };

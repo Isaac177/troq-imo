@@ -1,6 +1,6 @@
 mod admin_rates;
 mod extract;
-mod host_rates;
+mod owner_rates;
 mod quotes;
 mod settings;
 
@@ -9,34 +9,34 @@ use axum::Router;
 use kernel::KernelState;
 use utoipa::OpenApi;
 
-pub fn host_routes<S>() -> Router<S>
+pub fn owner_routes<S>() -> Router<S>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
-        .route("/price-preview", post(host_rates::price_preview::<S>))
+        .route("/price-preview", post(owner_rates::price_preview::<S>))
         .route(
             "/properties/:property_id/rate-plans",
-            get(host_rates::list_plans::<S>).post(host_rates::create_plan::<S>),
+            get(owner_rates::list_plans::<S>).post(owner_rates::create_plan::<S>),
         )
-        .route("/properties/:property_id/rate-plans/:plan_id", patch(host_rates::update_plan::<S>))
+        .route("/properties/:property_id/rate-plans/:plan_id", patch(owner_rates::update_plan::<S>))
         .route(
             "/properties/:property_id/rate-plans/:plan_id/rules",
-            get(host_rates::list_rules::<S>).post(host_rates::create_rule::<S>),
+            get(owner_rates::list_rules::<S>).post(owner_rates::create_rule::<S>),
         )
         .route(
             "/properties/:property_id/rate-plans/:plan_id/rules/:rule_id",
-            delete(host_rates::remove_rule::<S>),
+            delete(owner_rates::remove_rule::<S>),
         )
         .route(
             "/properties/:property_id/promotions",
-            get(host_rates::list_promotions::<S>).post(host_rates::create_promotion::<S>),
+            get(owner_rates::list_promotions::<S>).post(owner_rates::create_promotion::<S>),
         )
         .route(
             "/properties/:property_id/promotions/:promotion_id",
-            patch(host_rates::update_promotion::<S>),
+            patch(owner_rates::update_promotion::<S>),
         )
-        .route("/rate-policies", get(host_rates::list_policies::<S>))
+        .route("/rate-policies", get(owner_rates::list_policies::<S>))
         .route("/quotes", post(quotes::create::<S>))
         .route("/quotes/:quote_id", get(quotes::get::<S>))
 }
@@ -85,17 +85,17 @@ where
 
 #[derive(OpenApi)]
 #[openapi(paths(
-    host_rates::list_plans,
-    host_rates::create_plan,
-    host_rates::update_plan,
-    host_rates::list_rules,
-    host_rates::create_rule,
-    host_rates::remove_rule,
-    host_rates::list_promotions,
-    host_rates::create_promotion,
-    host_rates::update_promotion,
-    host_rates::list_policies,
-    host_rates::price_preview,
+    owner_rates::list_plans,
+    owner_rates::create_plan,
+    owner_rates::update_plan,
+    owner_rates::list_rules,
+    owner_rates::create_rule,
+    owner_rates::remove_rule,
+    owner_rates::list_promotions,
+    owner_rates::create_promotion,
+    owner_rates::update_promotion,
+    owner_rates::list_policies,
+    owner_rates::price_preview,
     admin_rates::list_plans,
     admin_rates::create_plan,
     admin_rates::update_plan,

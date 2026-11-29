@@ -14,11 +14,11 @@ use crate::inventory::http::{JsonBody, Params};
 use crate::inventory::query::paging;
 
 #[utoipa::path(
-    get, path = "/api/host/properties/{propertyId}/unit-types", operation_id = "inventory_unit_types_list",
+    get, path = "/api/owner/properties/{propertyId}/unit-types", operation_id = "inventory_unit_types_list",
     params(("propertyId" = String, Path), UnitTypeListQuery),
     responses((status = 200, body = Envelope<Page<UnitTypeView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_list<S>(
+pub async fn owner_list<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -35,11 +35,11 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/host/properties/{propertyId}/unit-types", operation_id = "inventory_unit_types_create",
+    post, path = "/api/owner/properties/{propertyId}/unit-types", operation_id = "inventory_unit_types_create",
     params(("propertyId" = String, Path)), request_body = CreateUnitTypeInput,
     responses((status = 200, body = Envelope<UnitTypeView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn host_create<S>(
+pub async fn owner_create<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -54,11 +54,11 @@ where
 }
 
 #[utoipa::path(
-    patch, path = "/api/host/properties/{propertyId}/unit-types/{unitTypeId}", operation_id = "inventory_unit_types_update",
+    patch, path = "/api/owner/properties/{propertyId}/unit-types/{unitTypeId}", operation_id = "inventory_unit_types_update",
     params(("propertyId" = String, Path), ("unitTypeId" = String, Path)), request_body = UpdateUnitTypeInput,
     responses((status = 200, body = Envelope<UnitTypeView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn host_update<S>(
+pub async fn owner_update<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -73,11 +73,11 @@ where
 }
 
 #[utoipa::path(
-    delete, path = "/api/host/properties/{propertyId}/unit-types/{unitTypeId}", operation_id = "inventory_unit_types_archive",
+    delete, path = "/api/owner/properties/{propertyId}/unit-types/{unitTypeId}", operation_id = "inventory_unit_types_archive",
     params(("propertyId" = String, Path), ("unitTypeId" = String, Path), ArchiveUnitTypeQuery),
     responses((status = 200, body = Envelope<UnitTypeView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn host_archive<S>(
+pub async fn owner_archive<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,

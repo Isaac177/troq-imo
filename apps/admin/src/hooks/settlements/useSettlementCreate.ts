@@ -5,20 +5,20 @@ import { settlementMessage } from '@/hooks/settlements/settlementMessages';
 import type { SettlementTranslate } from '@/hooks/settlements/useSettlementCopy';
 import { createSettlement } from '@/services/settlements/settlements.api';
 
-type HostOption = { value: string; label: string };
+type OwnerOption = { value: string; label: string };
 
-type Args = { hostOptions: HostOption[]; currentHostId: string; translate: SettlementTranslate; onCreated: (batchId: string, hostId: string) => void; onDone: () => void };
+type Args = { ownerOptions: OwnerOption[]; currentOwnerId: string; translate: SettlementTranslate; onCreated: (batchId: string, ownerId: string) => void; onDone: () => void };
 
-export const useSettlementCreate = ({ hostOptions, currentHostId, translate, onCreated, onDone }: Args) => {
+export const useSettlementCreate = ({ ownerOptions, currentOwnerId, translate, onCreated, onDone }: Args) => {
   const { client } = useSession();
   const [open, setOpen] = useState(false);
-  const [hostId, setHostId] = useState('');
+  const [ownerId, setOwnerId] = useState('');
   const [range, setRange] = useState<CalendarRange>({ start: null, end: null });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const openDialog = () => {
-    setHostId(hostOptions.some((option) => option.value === currentHostId) ? currentHostId : hostOptions[0]?.value ?? '');
+    setOwnerId(ownerOptions.some((option) => option.value === currentOwnerId) ? currentOwnerId : ownerOptions[0]?.value ?? '');
     setRange({ start: null, end: null });
     setError(null);
     setOpen(true);
@@ -33,10 +33,10 @@ export const useSettlementCreate = ({ hostOptions, currentHostId, translate, onC
   };
 
   const submit = async () => {
-    if (!hostId || !range.start || !range.end) return;
+    if (!ownerId || !range.start || !range.end) return;
     setBusy(true);
     setError(null);
-    const result = await createSettlement(client, { hostId, periodFrom: range.start, periodTo: range.end });
+    const result = await createSettlement(client, { ownerId, periodFrom: range.start, periodTo: range.end });
     setBusy(false);
     if (result.error || !result.data) {
       setError(settlementMessage(translate, result.error));
@@ -44,7 +44,7 @@ export const useSettlementCreate = ({ hostOptions, currentHostId, translate, onC
     }
     setOpen(false);
     onDone();
-    onCreated(result.data.id, hostId);
+    onCreated(result.data.id, ownerId);
   };
 
   return {
@@ -52,19 +52,19 @@ export const useSettlementCreate = ({ hostOptions, currentHostId, translate, onC
     openDialog,
     closeDialog,
     onOpenChange,
-    hostId,
-    setHostId,
-    hostOptions,
+    ownerId,
+    setOwnerId,
+    ownerOptions,
     range,
     setRange,
     busy,
     error,
-    canSubmit: Boolean(hostId && range.start && range.end),
+    canSubmit: Boolean(ownerId && range.start && range.end),
     submit,
     labels: {
       title: translate('createTitle'),
       description: translate('createBody'),
-      host: translate('host'),
+      owner: translate('owner'),
       period: translate('createPeriod'),
       periodPlaceholder: translate('createPeriodPlaceholder'),
       submit: translate('createSubmit'),

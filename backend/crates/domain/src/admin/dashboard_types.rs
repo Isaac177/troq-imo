@@ -8,16 +8,16 @@ use utoipa::{IntoParams, ToSchema};
 pub struct DashboardQuery {
     pub from: Option<NaiveDate>,
     pub to: Option<NaiveDate>,
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
 }
 
 #[derive(Debug, Default, Deserialize, IntoParams)]
 #[serde(rename_all = "camelCase", default)]
 #[into_params(parameter_in = Query)]
-pub struct DashboardHostQuery {
+pub struct DashboardOwnerQuery {
     pub from: Option<NaiveDate>,
     pub to: Option<NaiveDate>,
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,
 }

@@ -19,8 +19,8 @@ export default function SettlementCreateDialog({ create }: { create: SettlementC
       <div className="flex flex-col gap-3">
         {create.error ? <p role="alert" className="text-label text-destructive">{create.error}</p> : null}
         <div className="flex flex-col gap-1 text-label text-muted-foreground">
-          <span>{create.labels.host}</span>
-          <Select options={create.hostOptions} value={create.hostId} onValueChange={create.setHostId} ariaLabel={create.labels.host} placeholder={create.labels.host} />
+          <span>{create.labels.owner}</span>
+          <Select options={create.ownerOptions} value={create.ownerId} onValueChange={create.setOwnerId} ariaLabel={create.labels.owner} placeholder={create.labels.owner} />
         </div>
         <div className="flex flex-col gap-1 text-label text-muted-foreground">
           <span>{create.labels.period}</span>

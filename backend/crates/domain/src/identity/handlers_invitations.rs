@@ -23,45 +23,45 @@ fn query(input: std::result::Result<Query<PageRequest>, QueryRejection>) -> Resu
 }
 
 #[utoipa::path(
-    post, path = "/api/host/hosts/{hostId}/invitations", operation_id = "host_invitation_create",
-    params(("hostId" = String, Path)), request_body = CreateInvitation,
+    post, path = "/api/owner/owners/{ownerId}/invitations", operation_id = "owner_invitation_create",
+    params(("ownerId" = String, Path)), request_body = CreateInvitation,
     responses((status = 200, body = Envelope<InvitationView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn create<S>(
     State(state): State<S>, actor: Actor, RequestId(id): RequestId,
-    Path(host_id): Path<String>, input: std::result::Result<Json<CreateInvitation>, JsonRejection>,
+    Path(owner_id): Path<String>, input: std::result::Result<Json<CreateInvitation>, JsonRejection>,
 ) -> Result<Json<Envelope<InvitationView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
-    let invitation = create_invitation(state.kernel().db.pool(), &actor, &host_id, body(input)?).await?;
+    let invitation = create_invitation(state.kernel().db.pool(), &actor, &owner_id, body(input)?).await?;
     Ok(Json(Envelope::ok(invitation, id)))
 }
 
 #[utoipa::path(
-    get, path = "/api/host/hosts/{hostId}/invitations", operation_id = "host_invitations_list",
-    params(("hostId" = String, Path), ("page" = Option<u32>, Query), ("pageSize" = Option<u32>, Query)),
+    get, path = "/api/owner/owners/{ownerId}/invitations", operation_id = "owner_invitations_list",
+    params(("ownerId" = String, Path), ("page" = Option<u32>, Query), ("pageSize" = Option<u32>, Query)),
     responses((status = 200, body = Envelope<Page<InvitationView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn list<S>(
     State(state): State<S>, actor: Actor, RequestId(id): RequestId,
-    Path(host_id): Path<String>, input: std::result::Result<Query<PageRequest>, QueryRejection>,
+    Path(owner_id): Path<String>, input: std::result::Result<Query<PageRequest>, QueryRejection>,
 ) -> Result<Json<Envelope<Page<InvitationView>>>>
 where S: KernelState + Clone + Send + Sync + 'static {
-    let page = list_invitations(state.kernel().db.pool(), &actor, &host_id, query(input)?).await?;
+    let page = list_invitations(state.kernel().db.pool(), &actor, &owner_id, query(input)?).await?;
     Ok(Json(Envelope::ok(page, id)))
 }
 
 #[utoipa::path(
-    delete, path = "/api/host/hosts/{hostId}/invitations/{invitationId}", operation_id = "host_invitation_revoke",
-    params(("hostId" = String, Path), ("invitationId" = String, Path)),
+    delete, path = "/api/owner/owners/{ownerId}/invitations/{invitationId}", operation_id = "owner_invitation_revoke",
+    params(("ownerId" = String, Path), ("invitationId" = String, Path)),
     responses((status = 200, body = Envelope<MessageResponse>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn revoke<S>(
     State(state): State<S>, actor: Actor, RequestId(id): RequestId,
-    Path((host_id, invitation_id)): Path<(String, String)>,
+    Path((owner_id, invitation_id)): Path<(String, String)>,
 ) -> Result<Json<Envelope<MessageResponse>>>
 where S: KernelState + Clone + Send + Sync + 'static {
-    revoke_invitation(state.kernel().db.pool(), &actor, &host_id, &invitation_id).await?;
-    Ok(Json(Envelope::ok(MessageResponse { message: "host.invitation.revoked".into() }, id)))
+    revoke_invitation(state.kernel().db.pool(), &actor, &owner_id, &invitation_id).await?;
+    Ok(Json(Envelope::ok(MessageResponse { message: "owner.invitation.revoked".into() }, id)))
 }
 
 #[utoipa::path(

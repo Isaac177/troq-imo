@@ -3,18 +3,18 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { formatCdf } from '@mungini/utils';
 import type { TableColumn } from '@mungini/ui-web';
-import { loadReport, loadReportHosts } from '@/services/reports/reports.api';
-import type { ReportHostRow, ReportRange, ReportSummary } from '@/types/reports/reports';
+import { loadReport, loadReportOwners } from '@/services/reports/reports.api';
+import type { ReportOwnerRow, ReportRange, ReportSummary } from '@/types/reports/reports';
 
-const hostPageSize = 20;
+const ownerPageSize = 20;
 
 const initialRange = (): ReportRange => {
   const query = new URLSearchParams(window.location.search);
   return { start: query.get('from'), end: query.get('to') };
 };
 
-const initialHostPage = (): number => {
-  const value = Number(new URLSearchParams(window.location.search).get('hostPage') ?? '1');
+const initialOwnerPage = (): number => {
+  const value = Number(new URLSearchParams(window.location.search).get('ownerPage') ?? '1');
   return Number.isFinite(value) && value >= 1 ? Math.floor(value) : 1;
 };
 
@@ -25,15 +25,15 @@ export const useReports = () => {
   const [summary, setSummary] = useState<ReportSummary | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
-  const [hostPage, setHostPage] = useState(initialHostPage);
-  const [hostRows, setHostRows] = useState<ReportHostRow[]>([]);
-  const [hostTotal, setHostTotal] = useState(0);
-  const [hostsLoading, setHostsLoading] = useState(false);
-  const [hostsError, setHostsError] = useState(false);
+  const [ownerPage, setOwnerPage] = useState(initialOwnerPage);
+  const [ownerRows, setOwnerRows] = useState<ReportOwnerRow[]>([]);
+  const [ownerTotal, setOwnerTotal] = useState(0);
+  const [ownersLoading, setOwnersLoading] = useState(false);
+  const [ownersError, setOwnersError] = useState(false);
 
   const setRange = (next: ReportRange) => {
     setRangeState(next);
-    setHostPage(1);
+    setOwnerPage(1);
   };
 
   useEffect(() => {
@@ -58,45 +58,45 @@ export const useReports = () => {
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    if (hostPage > 1) url.searchParams.set('hostPage', String(hostPage)); else url.searchParams.delete('hostPage');
+    if (ownerPage > 1) url.searchParams.set('ownerPage', String(ownerPage)); else url.searchParams.delete('ownerPage');
     window.history.replaceState(window.history.state, '', url);
-  }, [hostPage]);
+  }, [ownerPage]);
 
   useEffect(() => {
     let active = true;
-    setHostsLoading(true);
-    setHostsError(false);
-    void loadReportHosts(client, range, hostPage, hostPageSize).then((data) => {
+    setOwnersLoading(true);
+    setOwnersError(false);
+    void loadReportOwners(client, range, ownerPage, ownerPageSize).then((data) => {
       if (!active) return;
-      setHostRows(data.items);
-      setHostTotal(data.total);
+      setOwnerRows(data.items);
+      setOwnerTotal(data.total);
     }).catch(() => {
-      if (active) { setHostsError(true); setHostRows([]); setHostTotal(0); }
+      if (active) { setOwnersError(true); setOwnerRows([]); setOwnerTotal(0); }
     }).finally(() => {
-      if (active) setHostsLoading(false);
+      if (active) setOwnersLoading(false);
     });
     return () => { active = false; };
-  }, [client, city, range.start, range.end, hostPage]);
+  }, [client, city, range.start, range.end, ownerPage]);
 
   const labels = {
     title: t('title'), subtitle: t('subtitle'), dates: t('dates'), error: t('error'),
     revenue: t('revenue'), reservations: t('reservations'), confirmed: t('confirmed'),
     checkedIn: t('checkedIn'), checkedOut: t('checkedOut'), cancelled: t('cancelled'),
     noShow: t('noShow'), reviews: t('reviews'), rating: t('rating'), unavailable: t('unavailable'),
-    hostsTitle: t('hostsTitle'), hostsSubtitle: t('hostsSubtitle'), host: t('host'),
+    ownersTitle: t('ownersTitle'), ownersSubtitle: t('ownersSubtitle'), owner: t('owner'),
     bookings: t('bookings'), cancellations: t('cancellations'), grossRevenue: t('grossRevenue'),
     commissionTaken: t('commissionTaken'), nightsSold: t('nightsSold'),
     pendingRequests: t('pendingRequests'), openCases: t('openCases'),
-    hostsEmpty: t('hostsEmpty'), hostsError: t('hostsError'),
+    ownersEmpty: t('ownersEmpty'), ownersError: t('ownersError'),
   };
 
-  const hostColumns: TableColumn<ReportHostRow>[] = [
+  const ownerColumns: TableColumn<ReportOwnerRow>[] = [
     {
-      key: 'host',
-      header: labels.host,
+      key: 'owner',
+      header: labels.owner,
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.hostName}</p>
+          <p className="truncate font-medium text-foreground">{row.ownerName}</p>
           <p className="truncate text-label text-muted-foreground">{row.city}</p>
         </div>
       ),
@@ -112,7 +112,7 @@ export const useReports = () => {
 
   return {
     range, setRange, loading, error, summary, labels,
-    hostColumns, hostRows, hostPage, setHostPage, hostPageSize, hostTotal, hostsLoading, hostsError,
+    ownerColumns, ownerRows, ownerPage, setOwnerPage, ownerPageSize, ownerTotal, ownersLoading, ownersError,
     revenue: formatCdf(summary?.grossRevenue, i18n.language, 0),
     rating: summary?.averageRating == null ? t('unavailable') : new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(summary.averageRating),
   };

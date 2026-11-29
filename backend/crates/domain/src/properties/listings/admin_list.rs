@@ -17,18 +17,18 @@ pub async fn list(pool: &PgPool, city: City, query: &AdminPropertyQuery, page: P
     }
     let search = like_pattern(query.search.as_deref());
     let mut total = QueryBuilder::<Postgres>::new(
-        r#"SELECT COUNT(*) FROM stay_properties p JOIN hosts h ON h.id = p."operatorId" WHERE TRUE"#,
+        r#"SELECT COUNT(*) FROM stay_properties p JOIN owners h ON h.id = p."operatorId" WHERE TRUE"#,
     );
     push_filters(&mut total, city, query.status.as_deref(), search.as_deref());
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
     let mut items = QueryBuilder::<Postgres>::new(format!(
-        r#"SELECT p.id, p."nameEn" AS name_en, p."nameFr" AS name_fr, p."operatorId" AS host_id,
-                  h.display_name AS host_name, p.city_id AS city, p.neighborhood, p."addressLine" AS address_line,
-                  h.status AS host_status, p."publishedRevision" AS published_revision, p.status, p.version,
+        r#"SELECT p.id, p."nameEn" AS name_en, p."nameFr" AS name_fr, p."operatorId" AS owner_id,
+                  h.display_name AS owner_name, p.city_id AS city, p.neighborhood, p."addressLine" AS address_line,
+                  h.status AS owner_status, p."publishedRevision" AS published_revision, p.status, p.version,
                   (SELECT COUNT(*) FROM stay_property_revisions r
                      WHERE r."propertyId" = p.id AND r."reviewStatus" IN ('SUBMITTED', 'CHANGES_REQUESTED')) AS open_revisions,
                   p."updatedAt" AS updated_at, {}
-           FROM stay_properties p JOIN hosts h ON h.id = p."operatorId" WHERE TRUE"#,
+           FROM stay_properties p JOIN owners h ON h.id = p."operatorId" WHERE TRUE"#,
         property_facts_sql("p")
     ));
     push_filters(&mut items, city, query.status.as_deref(), search.as_deref());

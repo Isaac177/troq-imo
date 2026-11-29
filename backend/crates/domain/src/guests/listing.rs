@@ -1,20 +1,20 @@
-pub fn host_enabled(host: &str) -> String {
+pub fn owner_enabled(owner: &str) -> String {
     format!(
         r#"(NOT (COALESCE((SELECT cr."rateBps" FROM stay_operator_commission_rates cr
-              WHERE cr."operatorId" = {host}.id AND cr."effectiveFrom" <= now()
+              WHERE cr."operatorId" = {owner}.id AND cr."effectiveFrom" <= now()
               ORDER BY cr."effectiveFrom" DESC, cr."createdAt" DESC, cr.id DESC LIMIT 1),
               COALESCE((SELECT ps."valueInt" FROM stay_platform_settings ps
-                         WHERE ps.city_id = {host}.city_id AND ps.key = 'DEFAULT_COMMISSION_BPS'), 0)) > 0
-          AND COALESCE((SELECT a.balance FROM stay_credit_accounts a WHERE a."operatorId" = {host}.id), 0)
+                         WHERE ps.city_id = {owner}.city_id AND ps.key = 'DEFAULT_COMMISSION_BPS'), 0)) > 0
+          AND COALESCE((SELECT a.balance FROM stay_credit_accounts a WHERE a."operatorId" = {owner}.id), 0)
               <= COALESCE((SELECT ps."valueInt" FROM stay_platform_settings ps
-                            WHERE ps.city_id = {host}.city_id AND ps.key = 'MIN_CREDIT_CDF'), 0)))"#
+                            WHERE ps.city_id = {owner}.city_id AND ps.key = 'MIN_CREDIT_CDF'), 0)))"#
     )
 }
 
-pub fn listed(property: &str, host: &str) -> String {
+pub fn listed(property: &str, owner: &str) -> String {
     format!(
-        "({property}.status = 'PUBLISHED' AND {host}.status = 'ACTIVE' AND {gate})",
-        gate = host_enabled(host)
+        "({property}.status = 'PUBLISHED' AND {owner}.status = 'ACTIVE' AND {gate})",
+        gate = owner_enabled(owner)
     )
 }
 
@@ -54,7 +54,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn listed_requires_published_active_host_and_credit_gate() {
+    fn listed_requires_published_active_owner_and_credit_gate() {
         let sql = listed("p", "h");
         assert!(sql.contains("p.status = 'PUBLISHED'"));
         assert!(sql.contains("h.status = 'ACTIVE'"));

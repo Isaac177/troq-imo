@@ -104,6 +104,8 @@ pub async fn decide(pool: &PgPool, actor: &Actor, revision_id: &str, input: List
         Decision::Approve => {
             ensure_not_archived(&property)?;
             let content = ListingContent::from_snapshot(&revision.snapshot)?;
+            let fields = crate::properties::property_types::field_rules::validate_values(content.property_fields(), &[])?;
+            crate::properties::property_types::service::ensure_declared_on(&mut *tx, &fields).await?;
             readiness::ensure_ready(&mut tx, &property.operator_id, &property_id, &content).await?;
             apply_content(&mut tx, &property_id, &content, Some(revision.summary.revision_number)).await?;
             "APPROVED"

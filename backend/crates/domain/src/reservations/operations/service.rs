@@ -22,11 +22,11 @@ use crate::reservations::support::paging;
 const OPERATIONS_PERMISSIONS: [&str; 3] = [OPERATIONS_CHECKIN, OPERATIONS_HOUSEKEEPING, OPERATIONS_MAINTENANCE];
 
 async fn require_property_access(pool: &PgPool, actor: &Actor, property_id: &str) -> Result<()> {
-    let host = queries::property_host(pool, actor.city, property_id)
+    let owner = queries::property_owner(pool, actor.city, property_id)
         .await?
         .filter(|id| actor.access.is_member_of(id))
         .ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))?;
-    actor.require_scoped_any(&OPERATIONS_PERMISSIONS, Some(host.as_str()), Some(property_id))
+    actor.require_scoped_any(&OPERATIONS_PERMISSIONS, Some(owner.as_str()), Some(property_id))
 }
 
 pub async fn create_task(kernel: &Kernel, actor: &Actor, input: CreateTaskInput) -> Result<TaskView> {
@@ -36,8 +36,8 @@ pub async fn create_task(kernel: &Kernel, actor: &Actor, input: CreateTaskInput)
     let priority = validate_new(&input.task_type, input.priority.as_deref())?;
     ensure_task_type_allowed(&input.task_type, &permissions)?;
     let checklist = checklist(input.checklist)?;
-    let host = queries::property_host(pool, city, &input.property_id).await?;
-    if !host.is_some_and(|id| actor.access.is_member_of(&id)) {
+    let owner = queries::property_owner(pool, city, &input.property_id).await?;
+    if !owner.is_some_and(|id| actor.access.is_member_of(&id)) {
         return Err(Error::not_found(PROPERTY_NOT_FOUND));
     }
     if let Some(unit) = input.physical_unit_id.as_deref() {

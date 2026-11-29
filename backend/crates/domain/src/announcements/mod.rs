@@ -1,0 +1,133 @@
+mod admin_view;
+mod events;
+mod extract;
+mod handler_admin;
+mod handler_admin_reports;
+mod handler_guest;
+mod handler_owner;
+mod handler_owner_lifecycle;
+mod handler_owner_media;
+mod handler_owner_threads;
+mod handler_public;
+mod jobs;
+mod media_service;
+mod media_view;
+mod messages;
+mod owner_view;
+mod public_view;
+mod query_admin;
+mod query_media;
+mod query_owner;
+mod query_public;
+mod query_report;
+mod query_thread;
+mod readiness;
+mod report_service;
+mod routes;
+mod service;
+mod service_admin;
+mod service_lifecycle;
+mod service_public;
+mod service_scope;
+mod sql;
+mod thread_service;
+mod types;
+mod validators;
+
+use axum::Router;
+use kernel::KernelState;
+use utoipa::OpenApi;
+
+pub use jobs::{expire_offers, remind_expiring};
+
+pub fn public_routes<S>() -> Router<S>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    routes::public_routes()
+}
+
+pub fn guest_routes<S>() -> Router<S>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    routes::guest_routes()
+}
+
+pub fn owner_routes<S>() -> Router<S>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    routes::owner_routes()
+}
+
+pub fn admin_routes<S>() -> Router<S>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    routes::admin_routes()
+}
+
+#[derive(OpenApi)]
+#[openapi(
+    paths(
+        handler_public::list,
+        handler_public::detail,
+        handler_owner::list,
+        handler_owner::create,
+        handler_owner::get,
+        handler_owner::update,
+        handler_owner_lifecycle::submit,
+        handler_owner_lifecycle::pause,
+        handler_owner_lifecycle::resume,
+        handler_owner_lifecycle::renew,
+        handler_owner_lifecycle::remove,
+        handler_owner_media::list,
+        handler_owner_media::add,
+        handler_owner_media::update,
+        handler_owner_media::remove,
+        handler_owner_threads::list,
+        handler_owner_threads::messages,
+        handler_owner_threads::send,
+        handler_owner_threads::contact_count,
+        handler_guest::start,
+        handler_guest::thread,
+        handler_guest::send,
+        handler_guest::reveal,
+        handler_guest::report,
+        handler_admin::list,
+        handler_admin::summary,
+        handler_admin::detail,
+        handler_admin::decide,
+        handler_admin_reports::list,
+        handler_admin_reports::decide
+    ),
+    components(schemas(
+        public_view::PublicOfferItem,
+        public_view::PublicOfferDetail,
+        public_view::OfferPhotoView,
+        owner_view::OfferOwnerView,
+        owner_view::OfferThreadView,
+        owner_view::OfferMessageView,
+        owner_view::OfferThreadMessages,
+        owner_view::OfferContactCountView,
+        owner_view::OfferWhatsappView,
+        media_view::OfferMediaView,
+        media_view::OfferMediaRemoved,
+        admin_view::AdminOfferItem,
+        admin_view::AdminOfferDetail,
+        admin_view::AdminOfferOwnerView,
+        admin_view::AdminKindSummary,
+        admin_view::AdminStatusCount,
+        admin_view::AdminOffersSummary,
+        admin_view::AdminReportItem,
+        admin_view::OfferReportCreated,
+        admin_view::OfferReportDecision,
+        types::OfferActionView
+    ))
+)]
+struct Doc;
+
+pub fn openapi() -> utoipa::openapi::OpenApi {
+    Doc::openapi()
+}

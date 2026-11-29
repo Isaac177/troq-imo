@@ -1,0 +1,65 @@
+use kernel::audit::{self, AuditEntry};
+use kernel::auth::Actor;
+use kernel::error::{Error, Result};
+use kernel::kernel::Kernel;
+use kernel::paging::{Page, PageRequest};
+use kernel::permissions::names::{REPORTS_DECIDE, REPORTS_READ};
+use serde_json::json;
+
+use super::admin_view::{AdminReportItem, OfferReportDecision};
+use super::messages::{OFFER_REPORT_NOT_FOUND, OFFER_REPORT_STATUS_INVALID};
+use super::query_report;
+use super::types::{AdminReportQuery, DecideReportInput, DISMISSED, OPEN, REVIEWED};
+use super::validators;
+
+pub async fn list(
+    kernel: &Kernel,
+    actor: &Actor,
+    query: AdminReportQuery,
+    page: PageRequest,
+) -> Result<Page<AdminReportItem>> {
+    actor.require_platform(REPORTS_READ)?;
+    validators::optional_report_status(query.status.as_deref()).map(|_| ())?;
+    validators::optional_report_reason(query.reason_code.as_deref()).map(|_| ())?;
+    let (rows, total) = query_report::list(kernel.db.pool(), actor.city, &query, page).await?;
+    Ok(Page::new(rows.into_iter().map(AdminReportItem::from).collect(), total, page))
+}
+
+pub async fn decide(
+    kernel: &Kernel,
+    actor: &Actor,
+    report_id: &str,
+    input: DecideReportInput,
+) -> Result<OfferReportDecision> {
+    actor.ensure_writable()?;
+    actor.require_platform(REPORTS_DECIDE)?;
+    let status = validators::report_status(&input.status)?;
+    if !matches!(status, REVIEWED | DISMISSED) {
+        return Err(Error::bad_request(OFFER_REPORT_STATUS_INVALID)
+            .with_params(json!({ "allowed": [REVIEWED, DISMISSED] })));
+    }
+    let note = validators::report_note(input.note.as_deref().unwrap_or_default())?;
+    let pool = kernel.db.pool();
+    let current = query_report::status(pool, actor.city, report_id)
+        .await?
+        .ok_or_else(|| Error::not_found(OFFER_REPORT_NOT_FOUND))?;
+    if current != OPEN {
+        return Err(Error::conflict(OFFER_REPORT_STATUS_INVALID)
+            .with_params(json!({ "status": current, "allowed": [OPEN] })));
+    }
+    let mut tx = pool.begin().await?;
+    if !query_report::resolve(&mut tx, report_id, status, &note, actor.user_id().as_str()).await? {
+        return Err(Error::conflict(OFFER_REPORT_STATUS_INVALID)
+            .with_params(json!({ "status": current, "allowed": [OPEN] })));
+    }
+    audit::record(&mut tx, &actor.audit(), AuditEntry {
+        action: "offer_report.decide",
+        resource_type: "offer_report",
+        resource_id: report_id,
+        reason: (!note.is_empty()).then_some(note.as_str()),
+        change: json!({ "from": OPEN, "to": status }),
+    })
+    .await?;
+    tx.commit().await?;
+    Ok(OfferReportDecision { id: report_id.to_string(), status: status.to_string() })
+}

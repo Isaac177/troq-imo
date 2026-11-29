@@ -4,16 +4,20 @@ use kernel::KernelState;
 
 use super::property::handler;
 use super::revisions::handler as revisions;
+use super::{offer_kinds, property_types};
 
 pub fn public_routes<S>() -> Router<S> where S: KernelState + Clone + Send + Sync + 'static {
-    super::catalog_routes::public()
+    Router::new()
+        .route("/offer-kinds", get(offer_kinds::handler::public_list::<S>))
+        .route("/property-types", get(property_types::handler::public_list::<S>))
+        .merge(super::catalog_routes::public())
 }
 
 pub fn guest_routes<S>() -> Router<S> where S: KernelState + Clone + Send + Sync + 'static {
     Router::new()
 }
 
-pub fn host_routes<S>() -> Router<S> where S: KernelState + Clone + Send + Sync + 'static {
+pub fn owner_routes<S>() -> Router<S> where S: KernelState + Clone + Send + Sync + 'static {
     Router::new()
         .route("/properties", get(handler::list::<S>).post(handler::create::<S>))
         .route("/properties/:property_id", get(handler::get::<S>))
@@ -23,9 +27,14 @@ pub fn host_routes<S>() -> Router<S> where S: KernelState + Clone + Send + Sync 
         .route("/properties/:property_id/revisions/:revision_id/readiness", get(revisions::readiness::<S>))
         .route("/properties/:property_id/revisions/:revision_id/submit", axum::routing::post(revisions::submit::<S>))
         .route("/properties/:property_id/revisions/:revision_id/withdraw", axum::routing::post(revisions::withdraw::<S>))
-        .merge(super::catalog_routes::host())
+        .merge(super::catalog_routes::owner())
 }
 
 pub fn admin_routes<S>() -> Router<S> where S: KernelState + Clone + Send + Sync + 'static {
-    super::catalog_routes::admin()
+    Router::new()
+        .route("/offer-kinds", get(offer_kinds::handler::admin_list::<S>).post(offer_kinds::handler::admin_create::<S>))
+        .route("/offer-kinds/:code", axum::routing::patch(offer_kinds::handler::admin_update::<S>))
+        .route("/property-types", get(property_types::handler::admin_list::<S>).post(property_types::handler::admin_create::<S>))
+        .route("/property-types/:code", axum::routing::patch(property_types::handler::admin_update::<S>))
+        .merge(super::catalog_routes::admin())
 }

@@ -18,7 +18,7 @@ use crate::inventory::messages::{
     BLOCK_VERSION_CONFLICT, IDEMPOTENCY_IN_PROGRESS, NIGHTS_UNAVAILABLE, UNIT_TYPE_NOT_FOUND,
 };
 use crate::inventory::nights::{release, take_range, ReleaseState};
-use crate::inventory::scope::{actor_property, host_property, lock_property, unit_type_belongs};
+use crate::inventory::scope::{actor_property, owner_property, lock_property, unit_type_belongs};
 
 const CREATE_SCOPE: &str = "block.create";
 
@@ -180,6 +180,6 @@ pub async fn get(pool: &PgPool, actor: &Actor, block_id: &str) -> Result<BlockVi
     let block = queries::find(pool, block_id)
         .await?
         .ok_or_else(|| Error::not_found(BLOCK_NOT_FOUND))?;
-    host_property(pool, actor, &block.property_id, PROPERTIES_READ).await?;
+    owner_property(pool, actor, &block.property_id, PROPERTIES_READ).await?;
     Ok(block)
 }

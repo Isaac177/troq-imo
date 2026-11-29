@@ -22,9 +22,9 @@ import {
   type SettlementState,
 } from '@/types/settlements/settlements';
 
-type Args = { hostId: string; settlementId: string | null; timezone: string; language: string; translate: SettlementTranslate };
+type Args = { ownerId: string; settlementId: string | null; timezone: string; language: string; translate: SettlementTranslate };
 
-export const useSettlementDetail = ({ hostId, settlementId, timezone, language, translate }: Args) => {
+export const useSettlementDetail = ({ ownerId, settlementId, timezone, language, translate }: Args) => {
   const { client, city } = useSession();
   const [detail, setDetail] = useState<SettlementDetail | null>(null);
   const [payout, setPayout] = useState<PayoutAccount | null>(null);
@@ -39,7 +39,7 @@ export const useSettlementDetail = ({ hostId, settlementId, timezone, language, 
     setPayout(null);
     setError(null);
     setPayoutError(false);
-    if (!settlementId || !hostId) {
+    if (!settlementId || !ownerId) {
       setLoading(false);
       setPayoutLoading(false);
       return;
@@ -47,7 +47,7 @@ export const useSettlementDetail = ({ hostId, settlementId, timezone, language, 
     let active = true;
     setLoading(true);
     setPayoutLoading(true);
-    void Promise.all([getSettlement(client, hostId, settlementId), getPayoutAccount(client, hostId)]).then(([detailResult, payoutResult]) => {
+    void Promise.all([getSettlement(client, ownerId, settlementId), getPayoutAccount(client, ownerId)]).then(([detailResult, payoutResult]) => {
       if (!active) return;
       setLoading(false);
       setPayoutLoading(false);
@@ -67,7 +67,7 @@ export const useSettlementDetail = ({ hostId, settlementId, timezone, language, 
     return () => {
       active = false;
     };
-  }, [client, hostId, settlementId, city, refreshToken, translate]);
+  }, [client, ownerId, settlementId, city, refreshToken, translate]);
 
   const state = detail?.state ?? '';
   const facts: SettlementFact[] = detail

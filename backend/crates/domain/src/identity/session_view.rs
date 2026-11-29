@@ -24,15 +24,15 @@ pub struct PermissionGrantView {
     pub permission: String,
     pub scope_type: String,
     pub scope_id: Option<String>,
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct SessionHost {
-    pub host_id: String,
+pub struct SessionOwner {
+    pub owner_id: String,
     pub display_name: String,
-    pub is_owner: bool,
+    pub is_primary: bool,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -40,7 +40,7 @@ pub struct SessionHost {
 pub struct SessionView {
     pub user: SessionUser,
     pub permissions: Vec<PermissionGrantView>,
-    pub hosts: Vec<SessionHost>,
+    pub owners: Vec<SessionOwner>,
 }
 
 type AccountRow = (String, Option<String>, Option<String>, Option<String>, Option<String>, Option<String>, String);
@@ -48,16 +48,16 @@ type AccountRow = (String, Option<String>, Option<String>, Option<String>, Optio
 fn scope_view(scope: &Scope) -> (String, Option<String>) {
     match scope {
         Scope::Platform => ("PLATFORM".into(), None),
-        Scope::Host(id) => ("HOST".into(), Some(id.as_str().to_string())),
+        Scope::Owner(id) => ("OWNER".into(), Some(id.as_str().to_string())),
         Scope::Property(id) => ("PROPERTY".into(), Some(id.as_str().to_string())),
     }
 }
 
-fn host_for(scope: &Scope, property_hosts: &std::collections::HashMap<String, String>) -> Option<String> {
+fn owner_for(scope: &Scope, property_owners: &std::collections::HashMap<String, String>) -> Option<String> {
     match scope {
         Scope::Platform => None,
-        Scope::Host(id) => Some(id.as_str().to_string()),
-        Scope::Property(id) => property_hosts.get(id.as_str()).cloned(),
+        Scope::Owner(id) => Some(id.as_str().to_string()),
+        Scope::Property(id) => property_owners.get(id.as_str()).cloned(),
     }
 }
 
@@ -70,17 +70,17 @@ pub async fn session_view(pool: &PgPool, actor: &Actor) -> Result<SessionView> {
     .await?
     .ok_or_else(|| Error::unauthorized(codes::AUTH_REQUIRED))?;
     let (id, first_name, last_name, email, phone, role, preferred_language) = row;
-    let hosts = sqlx::query_as::<_, (String, String, bool)>(
-        "SELECT h.id, h.display_name, m.is_owner FROM host_members m JOIN hosts h ON h.id = m.host_id WHERE m.user_id = $1 AND m.status = 'ACTIVE' AND h.status = 'ACTIVE' ORDER BY h.display_name, h.id",
+    let owners = sqlx::query_as::<_, (String, String, bool)>(
+        "SELECT h.id, h.display_name, m.is_primary FROM owner_members m JOIN owners h ON h.id = m.owner_id WHERE m.user_id = $1 AND m.status = 'ACTIVE' AND h.status = 'ACTIVE' ORDER BY h.display_name, h.id",
     )
     .bind(&id)
     .fetch_all(pool)
     .await?
     .into_iter()
-    .map(|(host_id, display_name, is_owner)| SessionHost { host_id, display_name, is_owner })
+    .map(|(owner_id, display_name, is_primary)| SessionOwner { owner_id, display_name, is_primary })
     .collect();
-    let property_hosts: std::collections::HashMap<String, String> = sqlx::query_as::<_, (String, String)>(
-        "SELECT scope_id, host_id FROM identity_grants WHERE user_id = $1 AND scope_type = 'PROPERTY' AND host_id IS NOT NULL",
+    let property_owners: std::collections::HashMap<String, String> = sqlx::query_as::<_, (String, String)>(
+        "SELECT scope_id, owner_id FROM identity_grants WHERE user_id = $1 AND scope_type = 'PROPERTY' AND owner_id IS NOT NULL",
     )
     .bind(&id)
     .fetch_all(pool)
@@ -93,8 +93,8 @@ pub async fn session_view(pool: &PgPool, actor: &Actor) -> Result<SessionView> {
         .iter()
         .map(|grant| {
             let (scope_type, scope_id) = scope_view(&grant.scope);
-            let host_id = host_for(&grant.scope, &property_hosts);
-            PermissionGrantView { permission: grant.permission.clone(), scope_type, scope_id, host_id }
+            let owner_id = owner_for(&grant.scope, &property_owners);
+            PermissionGrantView { permission: grant.permission.clone(), scope_type, scope_id, owner_id }
         })
         .collect();
     permissions.sort_by(|left, right| {
@@ -115,21 +115,21 @@ pub async fn session_view(pool: &PgPool, actor: &Actor) -> Result<SessionView> {
             preferred_language,
         },
         permissions,
-        hosts,
+        owners,
     })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kernel::ids::{HostId, PropertyId};
+    use kernel::ids::{OwnerId, PropertyId};
 
     #[test]
     fn scopes_render_for_the_client() {
         assert_eq!(scope_view(&Scope::Platform), ("PLATFORM".into(), None));
         assert_eq!(
-            scope_view(&Scope::Host(HostId::new("h1"))),
-            ("HOST".into(), Some("h1".into()))
+            scope_view(&Scope::Owner(OwnerId::new("h1"))),
+            ("OWNER".into(), Some("h1".into()))
         );
         assert_eq!(
             scope_view(&Scope::Property(PropertyId::new("p1"))),

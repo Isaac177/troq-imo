@@ -90,7 +90,7 @@ pub async fn property_detail(
         name: property.name,
         description: property.description,
         verification_status: property.verification_status,
-        host_name: Some(property.host_name),
+        owner_name: Some(property.owner_name),
         amenities: queries::amenity_codes(pool, &property.id).await?,
         media: property_media(pool, storage, &property.id, locale).await?,
         unit_types: units

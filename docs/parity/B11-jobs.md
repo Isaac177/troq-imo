@@ -20,7 +20,7 @@ Design: no NATS. Modules write `kernel_outbox` rows in the same transaction as t
 | Guest anonymization after `retainUntil`, only when retention days is set | `reservations/retention.rs` `anonymize_expired`, `main.rs` | `jobs/src/tasks` `guest_retention` calling `domain::guests::anonymize_expired_guests(kernel, 100)`, started only when `GUEST_RETENTION_DAYS` is set, warning otherwise | done (logic lives in guests; jobs does not duplicate it) |
 | Retention date at write time (`configure`, `retain_until`) | `reservations/retention.rs` | `domain::guests::retain_until` | done (guests) |
 | Search-event purge older than 6 months, 1000 rows per run | `search_engine/events.rs` `purge_expired`, called from `expiry.rs` | `jobs/src/tasks` `search_event_purge` calling `domain::guests::purge_search_events(kernel, 1000)` | done |
-| Operator status sync consumer, `STAY_SYNC` stream | `sync/consumer.rs`, `sync/apply.rs` | none; hosts own status in process | dropped by decision D2 and no NATS |
+| Operator status sync consumer, `STAY_SYNC` stream | `sync/consumer.rs`, `sync/apply.rs` | none; owners own status in process | dropped by decision D2 and no NATS |
 | Property and template media blob to storage backfill loops | `media/storage.rs` `backfill`, `template_media/storage.rs`, `main.rs` | none; Mungini stores keys only, copy scripts (C1) upload legacy blobs | dropped (no inline content column in Mungini) |
 | CRM lead consumer | TROQ crm-service | none | dropped by decision D8 |
 | `consumers.rs`, `engagement.rs` NATS request and reply routers | `consumers.rs`, `engagement.rs` | HTTP routes in `api` per module | dropped (no NATS); routing is each module's API slice |

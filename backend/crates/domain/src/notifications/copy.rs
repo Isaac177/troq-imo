@@ -18,7 +18,7 @@ const fn tpl(
 
 pub static TEMPLATES: &[Template] = &[
     tpl(
-        "stay.reservation_held.host",
+        "stay.reservation_held.owner",
         "Reservation to confirm",
         "{guestName} requested {propertyName}. Please respond.",
         "Réservation à confirmer",
@@ -39,7 +39,7 @@ pub static TEMPLATES: &[Template] = &[
         "Votre séjour à {propertyName} a été annulé.",
     ),
     tpl(
-        "stay.reservation_cancelled.host",
+        "stay.reservation_cancelled.owner",
         "Reservation cancelled",
         "A reservation at {propertyName} was cancelled.",
         "Réservation annulée",
@@ -60,14 +60,14 @@ pub static TEMPLATES: &[Template] = &[
         "Une modification de votre séjour à {propertyName} a été proposée.",
     ),
     tpl(
-        "stay.amendment_declined.host",
+        "stay.amendment_declined.owner",
         "Change declined",
         "{guestName} declined the change for {propertyName}.",
         "Modification refusée",
         "{guestName} a refusé la modification pour {propertyName}.",
     ),
     tpl(
-        "stay.amendment_accepted.host",
+        "stay.amendment_accepted.owner",
         "Change accepted",
         "{guestName} accepted the change for {propertyName}.",
         "Modification acceptée",
@@ -75,20 +75,20 @@ pub static TEMPLATES: &[Template] = &[
     ),
     tpl(
         "stay.message.guest",
-        "New message from your host",
+        "New message from your owner",
         "{propertyName}: {preview}",
-        "Nouveau message de votre hôte",
+        "Nouveau message de votre propriétaire",
         "{propertyName} : {preview}",
     ),
     tpl(
-        "stay.message.host",
+        "stay.message.owner",
         "New message from a guest",
         "{propertyName}: {preview}",
         "Nouveau message d'un voyageur",
         "{propertyName} : {preview}",
     ),
     tpl(
-        "stay.review_submitted.host",
+        "stay.review_submitted.owner",
         "New stay review",
         "{propertyName} received a new review.",
         "Nouvel avis de séjour",
@@ -96,10 +96,10 @@ pub static TEMPLATES: &[Template] = &[
     ),
     tpl(
         "stay.review_replied.guest",
-        "Host replied to your review",
-        "The host of {propertyName} replied to your review.",
-        "L'hôte a répondu à votre avis",
-        "L'hôte de {propertyName} a répondu à votre avis.",
+        "Owner replied to your review",
+        "The owner of {propertyName} replied to your review.",
+        "Le propriétaire a répondu à votre avis",
+        "Le propriétaire de {propertyName} a répondu à votre avis.",
     ),
     tpl(
         "stay.special_request_decided.guest",
@@ -123,14 +123,14 @@ pub static TEMPLATES: &[Template] = &[
         "Une révision de {propertyName} attend validation.",
     ),
     tpl(
-        "stay.property_suspended.host",
+        "stay.property_suspended.owner",
         "Property suspended",
         "{propertyName} was suspended.",
         "Propriété suspendue",
         "{propertyName} a été suspendue.",
     ),
     tpl(
-        "stay.property_reinstated.host",
+        "stay.property_reinstated.owner",
         "Property reinstated",
         "{propertyName} is active again.",
         "Propriété réactivée",
@@ -144,7 +144,7 @@ pub static TEMPLATES: &[Template] = &[
         "Un nouveau dossier de séjour demande votre attention.",
     ),
     tpl(
-        "stay.case_opened.host",
+        "stay.case_opened.owner",
         "Case opened",
         "A case was opened on one of your properties.",
         "Dossier ouvert",
@@ -158,25 +158,88 @@ pub static TEMPLATES: &[Template] = &[
         "Un dossier sur vos propriétés a été clôturé.",
     ),
     tpl(
-        "stay.transfer_requested.host",
+        "stay.transfer_requested.owner",
         "Ownership transfer requested",
-        "{fromName} wants to transfer ownership of {hostName} to you. Sign in to accept or decline.",
+        "{fromName} wants to transfer ownership of {ownerName} to you. Sign in to accept or decline.",
         "Transfert de propriété demandé",
-        "{fromName} souhaite vous transférer la propriété de {hostName}. Connectez-vous pour accepter ou refuser.",
+        "{fromName} souhaite vous transférer la propriété de {ownerName}. Connectez-vous pour accepter ou refuser.",
     ),
     tpl(
-        "stay.transfer_accepted.host",
+        "stay.transfer_accepted.owner",
         "Ownership transferred",
-        "{toName} is now the owner of {hostName}.",
+        "{toName} is now the owner of {ownerName}.",
         "Propriété transférée",
-        "{toName} est désormais propriétaire de {hostName}.",
+        "{toName} est désormais propriétaire de {ownerName}.",
     ),
     tpl(
-        "stay.transfer_cancelled.host",
+        "stay.transfer_cancelled.owner",
         "Ownership transfer cancelled",
-        "The ownership transfer for {hostName} was cancelled.",
+        "The ownership transfer for {ownerName} was cancelled.",
         "Transfert de propriété annulé",
-        "Le transfert de propriété de {hostName} a été annulé.",
+        "Le transfert de propriété de {ownerName} a été annulé.",
+    ),
+    tpl(
+        "offer.submitted.admin",
+        "New ad to review",
+        "{offerTitle} was submitted for review.",
+        "Nouvelle annonce à valider",
+        "{offerTitleFr} a été soumise pour validation.",
+    ),
+    tpl(
+        "offer.approved.owner",
+        "Ad approved",
+        "Your ad {offerTitle} is live.",
+        "Annonce approuvée",
+        "Votre annonce {offerTitleFr} est en ligne.",
+    ),
+    tpl(
+        "offer.rejected.owner",
+        "Ad rejected",
+        "Your ad {offerTitle} was rejected. Open the app to see the reason.",
+        "Annonce refusée",
+        "Votre annonce {offerTitleFr} a été refusée. Ouvrez l'application pour voir la raison.",
+    ),
+    tpl(
+        "offer.changes_requested.owner",
+        "Changes requested",
+        "Your ad {offerTitle} needs changes before it can go live.",
+        "Modifications demandées",
+        "Votre annonce {offerTitleFr} doit être modifiée avant publication.",
+    ),
+    tpl(
+        "offer.message.owner",
+        "New message about your ad",
+        "{offerTitle}: {preview}",
+        "Nouveau message sur votre annonce",
+        "{offerTitleFr} : {preview}",
+    ),
+    tpl(
+        "offer.message.buyer",
+        "New reply from the owner",
+        "{offerTitle}: {preview}",
+        "Nouvelle réponse du propriétaire",
+        "{offerTitleFr} : {preview}",
+    ),
+    tpl(
+        "offer.expiring.owner",
+        "Your ad expires soon",
+        "Your ad {offerTitle} expires in a few days. Renew it to keep receiving contacts.",
+        "Votre annonce expire bientôt",
+        "Votre annonce {offerTitleFr} expire dans quelques jours. Renouvelez-la pour continuer à recevoir des contacts.",
+    ),
+    tpl(
+        "offer.expired.owner",
+        "Your ad has expired",
+        "Your ad {offerTitle} has expired. Renew it to publish it again.",
+        "Votre annonce a expiré",
+        "Votre annonce {offerTitleFr} a expiré. Renouvelez-la pour la publier à nouveau.",
+    ),
+    tpl(
+        "offer.report.admin",
+        "Ad reported",
+        "{offerTitle} was reported. Review the report.",
+        "Annonce signalée",
+        "{offerTitleFr} a été signalée. Examinez le signalement.",
     ),
 ];
 
@@ -224,10 +287,10 @@ pub static REGISTRATION_OTP: Template = tpl(
 );
 
 
-pub static HOST_INVITATION: Template = tpl(
+pub static OWNER_INVITATION: Template = tpl(
     "identity.invitation.created",
-    "Invitation to join a host team",
-    "{host} has invited you to join their team on Mungini. Sign in with this email address, or register with it and choose {city} as your home city to view your invitation.",
+    "Invitation to join an owner team",
+    "{owner} has invited you to join their team on Mungini. Sign in with this email address, or register with it and choose {city} as your home city to view your invitation.",
     "Invitation à rejoindre une équipe",
-    "{host} vous invite à rejoindre son équipe sur Mungini. Connectez-vous avec cette adresse e-mail, ou inscrivez-vous avec celle-ci en choisissant {city} comme ville de résidence pour consulter votre invitation.",
+    "{owner} vous invite à rejoindre son équipe sur Mungini. Connectez-vous avec cette adresse e-mail, ou inscrivez-vous avec celle-ci en choisissant {city} comme ville de résidence pour consulter votre invitation.",
 );

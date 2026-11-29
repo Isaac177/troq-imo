@@ -6,7 +6,7 @@ use super::access::can_view;
 use super::queries;
 use super::rules::CASE_STATES;
 use super::types::{CaseListQuery, CaseView, MyCasesQuery};
-use crate::reservations::codes::{CASE_NOT_FOUND, CASE_STATE_UNKNOWN, HOST_NOT_FOUND, HOST_REQUIRED};
+use crate::reservations::codes::{CASE_NOT_FOUND, CASE_STATE_UNKNOWN, OWNER_NOT_FOUND, OWNER_REQUIRED};
 use crate::reservations::support::paging;
 
 pub fn ensure_case_state(state: &str) -> Result<()> {
@@ -29,18 +29,18 @@ pub async fn get_case(kernel: &Kernel, actor: &Actor, case_id: &str) -> Result<C
 
 pub async fn list_cases(kernel: &Kernel, actor: &Actor, query: CaseListQuery) -> Result<Page<CaseView>> {
     actor.require(RESERVATIONS_READ)?;
-    if query.host_id.trim().is_empty() {
-        return Err(Error::bad_request(HOST_REQUIRED));
+    if query.owner_id.trim().is_empty() {
+        return Err(Error::bad_request(OWNER_REQUIRED));
     }
     if let Some(state) = query.state.as_deref() {
         ensure_case_state(state)?;
     }
-    if !actor.access.is_member_of(&query.host_id) {
-        return Err(Error::not_found(HOST_NOT_FOUND));
+    if !actor.access.is_member_of(&query.owner_id) {
+        return Err(Error::not_found(OWNER_NOT_FOUND));
     }
-    actor.require_scoped(RESERVATIONS_READ, Some(query.host_id.as_str()), None)?;
+    actor.require_scoped(RESERVATIONS_READ, Some(query.owner_id.as_str()), None)?;
     let page = paging(query.page, query.page_size)?;
-    let (items, total) = queries::list_for_host(kernel.db.pool(), actor.city, &query.host_id, query.state.as_deref(), page).await?;
+    let (items, total) = queries::list_for_owner(kernel.db.pool(), actor.city, &query.owner_id, query.state.as_deref(), page).await?;
     Ok(Page::new(items, total, page))
 }
 

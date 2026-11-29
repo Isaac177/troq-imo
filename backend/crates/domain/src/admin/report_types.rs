@@ -6,7 +6,7 @@ use utoipa::{IntoParams, ToSchema};
 #[serde(rename_all = "camelCase")]
 #[into_params(parameter_in = Query)]
 pub struct AnalyticsQuery {
-    pub host_id: String,
+    pub owner_id: String,
     pub property_id: Option<String>,
     pub from: Option<NaiveDate>,
     pub to: Option<NaiveDate>,

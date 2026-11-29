@@ -94,7 +94,7 @@ pub struct PropertyDetailView {
     pub name: String,
     pub description: String,
     pub verification_status: String,
-    pub host_name: Option<String>,
+    pub owner_name: Option<String>,
     pub amenities: Vec<String>,
     pub media: Vec<MediaView>,
     pub unit_types: Vec<UnitTypeView>,

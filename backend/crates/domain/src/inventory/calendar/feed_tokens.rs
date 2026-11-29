@@ -13,7 +13,7 @@ use utoipa::ToSchema;
 
 use super::view::feed_text;
 use crate::inventory::messages::FEED_NOT_FOUND;
-use crate::inventory::scope::host_property;
+use crate::inventory::scope::owner_property;
 
 const TOKEN_PREFIX: &str = "ftk-";
 const SECRET_LENGTH: usize = 64;
@@ -66,7 +66,7 @@ fn new_secret() -> String {
 
 pub async fn create(pool: &PgPool, actor: &Actor, input: CreateFeedTokenInput) -> Result<FeedTokenCreated> {
     actor.require(INVENTORY_INTEGRATIONS)?;
-    let property = host_property(pool, actor, &input.property_id, INVENTORY_INTEGRATIONS).await?;
+    let property = owner_property(pool, actor, &input.property_id, INVENTORY_INTEGRATIONS).await?;
     let token_id = format!("{TOKEN_PREFIX}{}", &new_id("t")[2..]);
     let secret = new_secret();
     let mut tx = pool.begin().await?;
@@ -109,7 +109,7 @@ pub async fn revoke(pool: &PgPool, actor: &Actor, token_id: &str) -> Result<Feed
     .fetch_optional(pool)
     .await?
     .ok_or_else(|| Error::not_found(FEED_NOT_FOUND))?;
-    host_property(pool, actor, &property_id, INVENTORY_INTEGRATIONS).await?;
+    owner_property(pool, actor, &property_id, INVENTORY_INTEGRATIONS).await?;
     let mut tx = pool.begin().await?;
     sqlx::query(r#"UPDATE stay_calendar_feed_tokens SET "revokedAt" = now() WHERE id = $1"#)
         .bind(token_id)
@@ -138,7 +138,7 @@ pub async fn list(
     page: PageRequest,
 ) -> Result<Page<FeedTokenView>> {
     actor.require(INVENTORY_INTEGRATIONS)?;
-    let property = host_property(pool, actor, property_id, INVENTORY_INTEGRATIONS).await?;
+    let property = owner_property(pool, actor, property_id, INVENTORY_INTEGRATIONS).await?;
     let total: i64 = sqlx::query_scalar(
         r#"SELECT COUNT(*) FROM stay_calendar_feed_tokens WHERE "propertyId" = $1 AND "revokedAt" IS NULL"#,
     )

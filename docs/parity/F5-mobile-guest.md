@@ -16,8 +16,8 @@ Limits:
 
 - No device, simulator, Metro bundle, Expo prebuild or live API call was run.
 - `LayoutAnimation`, base64/`atob` and `Request`/`Headers` behaviour under the React Native new architecture are unverified.
-- Booking, property detail, favorites, notifications, account editing and host screens are not ported yet.
-- `EXPO_PUBLIC_API_URL` must point at the API host; the fallback is `http://localhost:8080`.
+- Booking, property detail, favorites, notifications, account editing and owner screens are not ported yet.
+- `EXPO_PUBLIC_API_URL` must point at the API owner; the fallback is `http://localhost:8080`.
 
 | Guest notification inbox | legacy mobile notifications | `screens/notifications`, `hooks/notifications`, `GET /api/guest/notifications`, unread count and mark read | implemented: all/unread filter, pagination, translated types and priorities, city-time timestamps and read state. Type-checked only. |
 | Account profile | legacy mobile profile | `screens/account`, `hooks/account`, `PATCH /api/guest/profile`, `GET /api/public/languages` | implemented: name and preferred-language editing, account facts and sign out. Contact and password editing are not on mobile. |

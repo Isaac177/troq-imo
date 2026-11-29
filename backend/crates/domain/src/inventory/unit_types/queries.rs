@@ -110,14 +110,14 @@ pub async fn category_selectable(pool: &PgPool, code: &str, current: Option<&str
     Ok(found)
 }
 
-pub async fn template_host(pool: &PgPool, template_id: &str) -> Result<Option<String>> {
-    let host = sqlx::query_scalar::<_, String>(
+pub async fn template_owner(pool: &PgPool, template_id: &str) -> Result<Option<String>> {
+    let owner = sqlx::query_scalar::<_, String>(
         r#"SELECT "operatorId" FROM stay_accommodation_templates WHERE id = $1"#,
     )
     .bind(template_id)
     .fetch_optional(pool)
     .await?;
-    Ok(host)
+    Ok(owner)
 }
 
 pub async fn quantity_is_locked(tx: &mut Transaction<'_, Postgres>, unit_type_id: &str) -> Result<bool> {

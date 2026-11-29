@@ -11,7 +11,7 @@ async fn add_item(tx: &mut Transaction<'_, Postgres>, unit_type: &str, check_in:
     let item = new_id("test-room-item");
     sqlx::query(
         r#"INSERT INTO stay_reservations (id, reference, city_id, "propertyId", "operatorId", "guestUserId", state, "bookingMode", "totalAmount", "contractSnapshot")
-           VALUES ($1, $2, 'GOMA', $3, 'seed-host-goma-lake', 'seed-test', 'CONFIRMED', 'INSTANT', 100, '{}')"#,
+           VALUES ($1, $2, 'GOMA', $3, 'seed-owner-goma-lake', 'seed-test', 'CONFIRMED', 'INSTANT', 100, '{}')"#,
     )
     .bind(&reservation)
     .bind(format!("T-{}", &new_id("t")[2..22]))

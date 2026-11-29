@@ -17,7 +17,7 @@ Does not apply to Mungini, even though it is written in the Troqbound `AGENTS.md
 
 Applies, adapted:
 
-- Troqbound's backend principles map to Rust: thin handlers, validation apart from handlers, response messages from one place, permissions as named constants, host scoping enforced on the server, no giant files and no fake layers (section 4).
+- Troqbound's backend principles map to Rust: thin handlers, validation apart from handlers, response messages from one place, permissions as named constants, owner scoping enforced on the server, no giant files and no fake layers (section 4).
 - Troqbound's frontend structure rules apply as written (section 3).
 - Troqbound's migration safety, translation and process rules apply (sections 5, 6, 7).
 
@@ -40,13 +40,13 @@ Mungini is not allowed to grow new services, apps or databases for a new capabil
 13. Form controls are styled design-system components. No raw radio, checkbox or select elements.
 14. No decorative accent bars or coloured borders on cards, toasts or emails. No small eyebrow labels above section titles. No unicode arrows as UI glyphs (use the icon library). No cards inside cards: use spacing and dividers.
 15. Match existing UI patterns by reading the live page or its source first. Never guess a shared component from its name.
-16. Confirm the shape of anything with real business identity (host and property scoping, taxonomies, media reuse, schema) before writing it.
+16. Confirm the shape of anything with real business identity (owner and property scoping, taxonomies, media reuse, schema) before writing it.
 17. React components contain only JSX. State, effects, handlers, derived data, data fetching, validation, formatting and computed labels live in a custom hook next to the component or in the feature's `hooks/` folder.
 18. No placeholder, stub or throwaway code. If a feature is not ready, say so.
 19. Deploys are the owner's job. Do not push images, run production compose or deploy. When a change is done, list which services or apps changed and any manual step left.
 20. No security warnings in commits, backlogs or status lists. Mention a real secret problem once, plainly, in chat.
 21. Never make a user type an ID, slug, code or reference into a text input. Fetch the valid options from the API and show a selector or searchable list. This applies to every form in every app.
-22. Mobile first for the host app and for the guest experience. Hosts often run the business from a phone, so every host screen is designed and checked at 375px before desktop.
+22. Mobile first for the owner app and for the guest experience. Owners often run the business from a phone, so every owner screen is designed and checked at 375px before desktop.
     - Phone text: body and table text 12px, labels 11px, page titles 15px, card figures 15px, nothing above 18px.
     - Phone controls: every tappable control is 36px tall or less. A text button with a short verb label becomes icon-only with `aria-label` and `title` below `sm`, and shows its text from `sm` up.
     - Phone tables: keep the row number, the title and the main figure. Hide secondary columns with `hidden sm:table-cell`. The page never scrolls sideways. A table may scroll only inside its own panel, and only when nothing else fits.
@@ -63,7 +63,7 @@ Mungini is not allowed to grow new services, apps or databases for a new capabil
 - Form schemas and validators are separate from the UI.
 - Response and UI message text comes from locale files, never from literals in code.
 - Layer-first folders inside an app (`components/`, `hooks/`, `services/`, `types/`, `utils/`, `views/`), not feature dumps. A domain folder inside a layer is fine (`components/reservations/`).
-- Navigation is registry driven. Host and admin sidebars and route tables are generated from one module registry (`src/modules/registry.ts`: module, sidebar section, routes, required permission), filtered by permission. Never hardcode a new module's pages into `App.tsx` or the sidebar. A new page is a registry entry, an icon, a nav label in the locale files and a route.
+- Navigation is registry driven. Owner and admin sidebars and route tables are generated from one module registry (`src/modules/registry.ts`: module, sidebar section, routes, required permission), filtered by permission. Never hardcode a new module's pages into `App.tsx` or the sidebar. A new page is a registry entry, an icon, a nav label in the locale files and a route.
 - Roles and permissions only decide whether a module, route or action renders. Components never branch on role internally.
 - Vertical-free: screens are separate components composed from the shared `ui-web` primitives. No mega-component that switches on a mode.
 - No JS or TS `class` syntax in owned code. Use functions, closures and plain typed objects.
@@ -77,10 +77,10 @@ Mungini is not allowed to grow new services, apps or databases for a new capabil
 - Inside a module, one file per concern, earned by behaviour: `types`, `queries`, `service`, `validators`, `handler`, `messages`. Business rules live in `service`. Handlers are thin: parse, check permission, call the service, return.
 - Validation is never inline in handlers. A validator returns a typed error.
 - API error text is not free-form. Handlers return typed error codes, the kernel maps them to HTTP status, and clients translate the code through their locale files. Message strings and codes come from one place per module.
-- Route registration is declarative and grouped by audience (`public`, `guest`, `host`, `admin`), then by domain. Each registered route states its method, path, audience, required permission and whether it is host-scoped. No business logic in route registration.
+- Route registration is declarative and grouped by audience (`public`, `guest`, `owner`, `admin`), then by domain. Each registered route states its method, path, audience, required permission and whether it is owner-scoped. No business logic in route registration.
 - Permissions are named constants in `kernel`, shaped `<domain>.<action>` (for example `reservations.read`, `properties.write`). Adding a capability means adding its permissions there. No ad-hoc permission checks inside handlers.
-- Roles stay coarse (guest, host member, platform staff). Fine-grained access is permission based and scoped to a host or property. Staff job titles are permission presets, never new role values.
-- Host scoping is enforced on the server by the kernel extractor and the owning module for every host-scoped route. A route must never rely on the frontend hiding a button.
+- Roles stay coarse (guest, owner member, platform staff). Fine-grained access is permission based and scoped to an owner or property. Staff job titles are permission presets, never new role values.
+- Owner scoping is enforced on the server by the kernel extractor and the owning module for every owner-scoped route. A route must never rely on the frontend hiding a button.
 - Authorization comes from the authenticated session. Never trust a role or permission supplied by the client.
 - Writes are owned by one module. Reads may join across tables (see the architecture file).
 - Do not run `cargo`. The owner's `cargo watch` compiles. Read the code carefully and say "read-checked only" in the report.

@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import type { SelectOption } from '@mungini/ui-web';
-import { listCatalogCities, listCatalogHosts, listCategories } from '@/services/catalog/catalog.api';
+import { listCatalogCities, listCatalogOwners, listCategories } from '@/services/catalog/catalog.api';
 import { useCatalogParams } from './useCatalogParams';
-import type { CatalogCategory, CatalogHost } from '@/types/catalog/catalog';
+import type { CatalogCategory, CatalogOwner } from '@/types/catalog/catalog';
 
 export const useAdminCatalog = () => {
   const { t, i18n } = useTranslation('adminCatalog');
   const translate = t as unknown as (key: string) => string;
   const { client, city } = useSession();
   const { tab, setTab } = useCatalogParams();
-  const [hosts, setHosts] = useState<CatalogHost[]>([]);
+  const [owners, setOwners] = useState<CatalogOwner[]>([]);
   const [categories, setCategories] = useState<CatalogCategory[]>([]);
   const [timezone, setTimezone] = useState('UTC');
   const [refreshToken, setRefreshToken] = useState(0);
@@ -20,12 +20,12 @@ export const useAdminCatalog = () => {
   useEffect(() => {
     let active = true;
     void Promise.all([
-      listCatalogHosts(client),
+      listCatalogOwners(client),
       listCategories(client, { search: '', status: '', page: 1, pageSize: 100 }),
       listCatalogCities(client),
-    ]).then(([hostResult, categoryResult, cityResult]) => {
+    ]).then(([ownerResult, categoryResult, cityResult]) => {
       if (!active) return;
-      if (hostResult.data) setHosts(hostResult.data);
+      if (ownerResult.data) setOwners(ownerResult.data);
       if (categoryResult.data) setCategories(categoryResult.data.items);
       const match = cityResult.data?.find((item) => item.code === city);
       if (match) setTimezone(match.timezone);
@@ -40,10 +40,10 @@ export const useAdminCatalog = () => {
     const match = categories.find((item) => item.code === code);
     return match ? categoryName(match) : code;
   };
-  const hostNameOf = (hostId: string) => hosts.find((host) => host.id === hostId)?.displayName ?? hostId;
+  const ownerNameOf = (ownerId: string) => owners.find((owner) => owner.id === ownerId)?.displayName ?? ownerId;
 
   const categoryChoices: SelectOption[] = categories.map((category) => ({ value: category.code, label: categoryName(category) }));
-  const hostChoices: SelectOption[] = hosts.map((host) => ({ value: host.id, label: host.displayName }));
+  const ownerChoices: SelectOption[] = owners.map((owner) => ({ value: owner.id, label: owner.displayName }));
 
   return {
     tab,
@@ -52,10 +52,10 @@ export const useAdminCatalog = () => {
     french,
     categories,
     categoryFilterOptions: [{ value: 'ALL', label: translate('allCategories') }, ...categoryChoices],
-    hostChoices,
-    hostFilterOptions: [{ value: 'ALL', label: translate('allHosts') }, ...hostChoices],
+    ownerChoices,
+    ownerFilterOptions: [{ value: 'ALL', label: translate('allOwners') }, ...ownerChoices],
     categoryNameOf,
-    hostNameOf,
+    ownerNameOf,
     reload: () => setRefreshToken((value) => value + 1),
     tabItems: [
       { value: 'categories', label: translate('tabs.categories') },

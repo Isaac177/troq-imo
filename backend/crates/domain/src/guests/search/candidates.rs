@@ -15,7 +15,7 @@ WITH cand AS (
            u."bedroomCount" AS bedroom_count, u."bedCount" AS bed_count, u."bathroomCount" AS bathroom_count
     FROM stay_unit_types u
     JOIN stay_properties p ON p.id = u."propertyId"
-    JOIN hosts h ON h.id = p."operatorId"
+    JOIN owners h ON h.id = p."operatorId"
     WHERE p.city_id = $1 AND u.status = 'ACTIVE' AND @LISTED@
       AND u."maxAdults" >= $2 AND u."maxChildren" >= $3
       AND (cardinality($4::text[]) = 0 OR u.accessibility ?& $4::text[])

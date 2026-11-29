@@ -9,7 +9,7 @@ const TASK_COLUMNS: &str = r#"id, "propertyId" AS property_id, "physicalUnitId" 
     state, priority, checklist, version, "createdAt" AS created_at, "updatedAt" AS updated_at,
     "completedAt" AS completed_at"#;
 
-pub async fn property_host(pool: &PgPool, city: City, property_id: &str) -> Result<Option<String>> {
+pub async fn property_owner(pool: &PgPool, city: City, property_id: &str) -> Result<Option<String>> {
     Ok(sqlx::query_scalar::<_, String>(r#"SELECT "operatorId" FROM stay_properties WHERE id = $1 AND city_id = $2"#)
         .bind(property_id)
         .bind(city.code())

@@ -46,9 +46,9 @@ mod tests {
 
     #[test]
     fn deny_removes_only_the_exact_permission_and_scope() {
-        let denied = Grant::host(PROPERTIES_READ, "host-a");
-        let other_scope = Grant::host(PROPERTIES_READ, "host-b");
-        let other_permission = Grant::host(PROPERTIES_WRITE, "host-a");
+        let denied = Grant::owner(PROPERTIES_READ, "owner-a");
+        let other_scope = Grant::owner(PROPERTIES_READ, "owner-b");
+        let other_permission = Grant::owner(PROPERTIES_WRITE, "owner-a");
         let mut grants = vec![denied.clone(), other_scope.clone(), other_permission.clone()];
         apply_overrides(&mut grants, &[change(denied, OverrideEffect::Deny)]);
         assert_eq!(grants, vec![other_scope, other_permission]);
@@ -67,10 +67,10 @@ mod tests {
     }
 
     #[test]
-    fn denying_a_host_grant_does_not_remove_a_platform_grant() {
+    fn denying_a_owner_grant_does_not_remove_a_platform_grant() {
         let platform = Grant::platform(PROPERTIES_READ);
         let mut grants = vec![platform.clone()];
-        apply_overrides(&mut grants, &[change(Grant::host(PROPERTIES_READ, "host-a"), OverrideEffect::Deny)]);
+        apply_overrides(&mut grants, &[change(Grant::owner(PROPERTIES_READ, "owner-a"), OverrideEffect::Deny)]);
         assert_eq!(grants, vec![platform]);
     }
 }

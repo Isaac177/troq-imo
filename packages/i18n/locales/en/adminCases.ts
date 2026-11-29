@@ -18,7 +18,7 @@ export const adminCases = {
   allStates: 'All states',
   allTypes: 'All types',
   overdueOnly: 'Overdue only',
-  operator: 'Host',
+  operator: 'Owner',
   reservation: 'Reservation',
   deadline: 'Deadline',
   createdAt: 'Opened',
@@ -56,7 +56,7 @@ export const adminCases = {
   },
   types: {
     GUEST_COMPLAINT: 'Guest complaint',
-    OPERATOR_COMPLAINT: 'Host complaint',
+    OPERATOR_COMPLAINT: 'Owner complaint',
     DAMAGE_CLAIM: 'Damage claim',
     REFUND_DISPUTE: 'Refund dispute',
     NO_SHOW_DISPUTE: 'No-show dispute',

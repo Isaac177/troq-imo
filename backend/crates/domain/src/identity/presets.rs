@@ -4,6 +4,11 @@ pub const DELEGABLE: &[&str] = &[
     names::PROPERTIES_READ,
     names::PROPERTIES_WRITE,
     names::PROPERTIES_CONFIGURE,
+    names::OFFERS_READ,
+    names::OFFERS_WRITE,
+    names::OFFERS_PUBLISH,
+    names::OWNERS_READ,
+    names::OWNERS_WRITE,
     names::INVENTORY_WRITE,
     names::INVENTORY_INTEGRATIONS,
     names::PRICING_WRITE,
@@ -22,30 +27,33 @@ pub const DELEGABLE: &[&str] = &[
     names::BILLING_PAYOUT_DETAILS,
     names::ANALYTICS_READ,
     names::ANALYTICS_EXPORT,
-    names::HOSTS_TEAM,
-    names::HOSTS_SETTINGS,
+    names::OWNERS_TEAM,
+    names::OWNERS_SETTINGS,
     names::AUDIT_READ,
 ];
 
 pub const PLATFORM_ONLY: &[&str] = &[
     names::PROPERTIES_MODERATE,
+    names::OFFERS_MODERATE,
+    names::REPORTS_READ,
+    names::REPORTS_DECIDE,
     names::REVIEWS_MODERATE,
     names::BILLING_APPROVE_REFUNDS,
     names::BILLING_SETTLEMENTS,
     names::BILLING_APPROVE_PAYOUTS,
-    names::HOSTS_REVIEW_APPLICATIONS,
+    names::OWNERS_REVIEW_APPLICATIONS,
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PresetAudience {
-    Host,
+    Owner,
     Platform,
 }
 
 impl PresetAudience {
     pub fn as_str(self) -> &'static str {
         match self {
-            Self::Host => "HOST",
+            Self::Owner => "OWNER",
             Self::Platform => "PLATFORM",
         }
     }
@@ -60,17 +68,18 @@ pub struct Preset {
 
 pub const PRESETS: &[Preset] = &[
     Preset {
-        code: "HOST_OWNER",
-        audience: PresetAudience::Host,
+        code: "PRIMARY",
+        audience: PresetAudience::Owner,
         permissions: DELEGABLE,
     },
     Preset {
         code: "PROPERTY_MANAGER",
-        audience: PresetAudience::Host,
+        audience: PresetAudience::Owner,
         permissions: &[
             names::PROPERTIES_READ,
             names::PROPERTIES_WRITE,
             names::PROPERTIES_CONFIGURE,
+            names::OFFERS_READ,
             names::INVENTORY_WRITE,
             names::PRICING_WRITE,
             names::RESERVATIONS_READ,
@@ -84,7 +93,7 @@ pub const PRESETS: &[Preset] = &[
     },
     Preset {
         code: "RESERVATIONS_DESK",
-        audience: PresetAudience::Host,
+        audience: PresetAudience::Owner,
         permissions: &[
             names::RESERVATIONS_READ,
             names::RESERVATIONS_WRITE,
@@ -96,7 +105,7 @@ pub const PRESETS: &[Preset] = &[
     },
     Preset {
         code: "REVENUE_SPECIALIST",
-        audience: PresetAudience::Host,
+        audience: PresetAudience::Owner,
         permissions: &[
             names::PROPERTIES_READ,
             names::PRICING_WRITE,
@@ -107,7 +116,7 @@ pub const PRESETS: &[Preset] = &[
     },
     Preset {
         code: "HOUSEKEEPING",
-        audience: PresetAudience::Host,
+        audience: PresetAudience::Owner,
         permissions: &[
             names::PROPERTIES_READ,
             names::RESERVATIONS_READ,
@@ -117,12 +126,12 @@ pub const PRESETS: &[Preset] = &[
     },
     Preset {
         code: "MAINTENANCE",
-        audience: PresetAudience::Host,
+        audience: PresetAudience::Owner,
         permissions: &[names::PROPERTIES_READ, names::OPERATIONS_MAINTENANCE],
     },
     Preset {
-        code: "HOST_ACCOUNTANT",
-        audience: PresetAudience::Host,
+        code: "OWNER_ACCOUNTANT",
+        audience: PresetAudience::Owner,
         permissions: &[
             names::BILLING_READ,
             names::BILLING_REQUEST_REFUNDS,
@@ -137,8 +146,11 @@ pub const PRESETS: &[Preset] = &[
             names::PROPERTIES_READ,
             names::PROPERTIES_CONFIGURE,
             names::PROPERTIES_MODERATE,
+            names::OFFERS_MODERATE,
+            names::REPORTS_READ,
+            names::REPORTS_DECIDE,
             names::REVIEWS_MODERATE,
-            names::HOSTS_REVIEW_APPLICATIONS,
+            names::OWNERS_REVIEW_APPLICATIONS,
             names::AUDIT_READ,
         ],
     },
@@ -147,11 +159,13 @@ pub const PRESETS: &[Preset] = &[
         audience: PresetAudience::Platform,
         permissions: &[
             names::PROPERTIES_READ,
+            names::OFFERS_READ,
             names::RESERVATIONS_READ,
             names::RESERVATIONS_WRITE,
             names::RESERVATIONS_GUEST_DETAILS,
             names::MESSAGES_WRITE,
             names::CASES_WRITE,
+            names::REPORTS_READ,
             names::REVIEWS_MODERATE,
         ],
     },
@@ -214,7 +228,7 @@ mod tests {
 
     #[test]
     fn unknown_presets_and_permissions_are_reported() {
-        assert!(preset("HOST_OWNER").is_some());
+        assert!(preset("PRIMARY").is_some());
         assert!(preset("UNKNOWN").is_none());
         let values = [names::PROPERTIES_READ.to_string(), names::BILLING_SETTLEMENTS.to_string()];
         let rejected = validate_delegable(&values);

@@ -28,7 +28,7 @@ pub struct CreateInvitation {
 #[serde(rename_all = "camelCase")]
 pub struct InvitationView {
     pub id: String,
-    pub host_id: String,
+    pub owner_id: String,
     pub email: String,
     pub permissions: Vec<String>,
     pub status: String,
@@ -40,8 +40,8 @@ pub struct InvitationView {
 #[serde(rename_all = "camelCase")]
 pub struct MyInvitationView {
     pub id: String,
-    pub host_id: String,
-    pub host_name: String,
+    pub owner_id: String,
+    pub owner_name: String,
     pub permissions: Vec<String>,
     pub expires_at: DateTime<Utc>,
 }
@@ -81,11 +81,11 @@ fn clean_permissions(values: &[String]) -> Result<Vec<String>> {
     Ok(permissions)
 }
 
-async fn active_host(pool: &PgPool, actor: &Actor, host_id: &str) -> Result<()> {
+async fn active_owner(pool: &PgPool, actor: &Actor, owner_id: &str) -> Result<()> {
     let exists: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM hosts WHERE id = $1 AND city_id = $2 AND status = 'ACTIVE')",
+        "SELECT EXISTS (SELECT 1 FROM owners WHERE id = $1 AND city_id = $2 AND status = 'ACTIVE')",
     )
-    .bind(host_id)
+    .bind(owner_id)
     .bind(actor.city.code())
     .fetch_one(pool)
     .await?;
@@ -99,15 +99,15 @@ async fn active_host(pool: &PgPool, actor: &Actor, host_id: &str) -> Result<()> 
 pub async fn create_invitation(
     pool: &PgPool,
     actor: &Actor,
-    host_id: &str,
+    owner_id: &str,
     input: CreateInvitation,
 ) -> Result<InvitationView> {
-    ensure_manager(actor, host_id)?;
-    active_host(pool, actor, host_id).await?;
+    ensure_manager(actor, owner_id)?;
+    active_owner(pool, actor, owner_id).await?;
     let email = clean_email(&input.email)?;
     let permissions = clean_permissions(&input.permissions)?;
     for permission in &permissions {
-        actor.require_scoped(permission, Some(host_id), None)?;
+        actor.require_scoped(permission, Some(owner_id), None)?;
     }
     let mut tx = pool.begin().await?;
     sqlx::query("SELECT pg_advisory_xact_lock(hashtext('identity_user_contact'))")
@@ -124,9 +124,9 @@ pub async fn create_invitation(
         return Err(Error::conflict(super::messages::INVITEE_CITY_MISMATCH));
     }
     let existing_member: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM host_members m JOIN identity_users u ON u.id = m.user_id WHERE m.host_id = $1 AND m.status = 'ACTIVE' AND lower(u.email) = $2)",
+        "SELECT EXISTS (SELECT 1 FROM owner_members m JOIN identity_users u ON u.id = m.user_id WHERE m.owner_id = $1 AND m.status = 'ACTIVE' AND lower(u.email) = $2)",
     )
-    .bind(host_id)
+    .bind(owner_id)
     .bind(&email)
     .fetch_one(&mut *tx)
     .await?;
@@ -135,10 +135,10 @@ pub async fn create_invitation(
     }
     let id = new_id("invite");
     let row = sqlx::query_as::<_, (DateTime<Utc>, DateTime<Utc>)>(
-        "INSERT INTO identity_invitations (id, host_id, email, permissions, invited_by, expires_at) VALUES ($1, $2, $3, $4, $5, now() + make_interval(days => $6::int)) ON CONFLICT (host_id, lower(email)) WHERE status = 'PENDING' DO NOTHING RETURNING expires_at, created_at",
+        "INSERT INTO identity_invitations (id, owner_id, email, permissions, invited_by, expires_at) VALUES ($1, $2, $3, $4, $5, now() + make_interval(days => $6::int)) ON CONFLICT (owner_id, lower(email)) WHERE status = 'PENDING' DO NOTHING RETURNING expires_at, created_at",
     )
     .bind(&id)
-    .bind(host_id)
+    .bind(owner_id)
     .bind(&email)
     .bind(&permissions)
     .bind(actor.user_id().as_str())
@@ -151,14 +151,14 @@ pub async fn create_invitation(
         resource_type: "identity_invitation",
         resource_id: &id,
         reason: None,
-        change: json!({ "hostId": host_id, "email": email, "permissions": permissions }),
+        change: json!({ "ownerId": owner_id, "email": email, "permissions": permissions }),
     })
     .await?;
-    outbox::enqueue(&mut tx, actor.city, "identity_invitation", &id, "identity.invitation.created", json!({ "hostId": host_id, "email": email })).await?;
+    outbox::enqueue(&mut tx, actor.city, "identity_invitation", &id, "identity.invitation.created", json!({ "ownerId": owner_id, "email": email })).await?;
     tx.commit().await?;
     Ok(InvitationView {
         id,
-        host_id: host_id.to_owned(),
+        owner_id: owner_id.to_owned(),
         email,
         permissions,
         status: "PENDING".into(),
@@ -170,22 +170,22 @@ pub async fn create_invitation(
 pub async fn list_invitations(
     pool: &PgPool,
     actor: &Actor,
-    host_id: &str,
+    owner_id: &str,
     request: PageRequest,
 ) -> Result<Page<InvitationView>> {
-    ensure_manager(actor, host_id)?;
-    active_host(pool, actor, host_id).await?;
+    ensure_manager(actor, owner_id)?;
+    active_owner(pool, actor, owner_id).await?;
     let request = request.validated()?;
     let total = sqlx::query_scalar::<_, i64>(
-        "SELECT COUNT(*) FROM identity_invitations WHERE host_id = $1 AND status = 'PENDING' AND expires_at > now()",
+        "SELECT COUNT(*) FROM identity_invitations WHERE owner_id = $1 AND status = 'PENDING' AND expires_at > now()",
     )
-    .bind(host_id)
+    .bind(owner_id)
     .fetch_one(pool)
     .await?;
     let rows = sqlx::query_as::<_, (String, String, Vec<String>, String, DateTime<Utc>, DateTime<Utc>)>(
-        "SELECT id, email, permissions, status, expires_at, created_at FROM identity_invitations WHERE host_id = $1 AND status = 'PENDING' AND expires_at > now() ORDER BY created_at DESC, id LIMIT $2 OFFSET $3",
+        "SELECT id, email, permissions, status, expires_at, created_at FROM identity_invitations WHERE owner_id = $1 AND status = 'PENDING' AND expires_at > now() ORDER BY created_at DESC, id LIMIT $2 OFFSET $3",
     )
-    .bind(host_id)
+    .bind(owner_id)
     .bind(request.limit())
     .bind(request.offset())
     .fetch_all(pool)
@@ -194,7 +194,7 @@ pub async fn list_invitations(
         .into_iter()
         .map(|(id, email, permissions, status, expires_at, created_at)| InvitationView {
             id,
-            host_id: host_id.to_owned(),
+            owner_id: owner_id.to_owned(),
             email,
             permissions,
             status,
@@ -205,15 +205,15 @@ pub async fn list_invitations(
     Ok(Page::new(items, total, request))
 }
 
-pub async fn revoke_invitation(pool: &PgPool, actor: &Actor, host_id: &str, invitation_id: &str) -> Result<()> {
-    ensure_manager(actor, host_id)?;
-    active_host(pool, actor, host_id).await?;
+pub async fn revoke_invitation(pool: &PgPool, actor: &Actor, owner_id: &str, invitation_id: &str) -> Result<()> {
+    ensure_manager(actor, owner_id)?;
+    active_owner(pool, actor, owner_id).await?;
     let mut tx = pool.begin().await?;
     let revoked = sqlx::query(
-        "UPDATE identity_invitations SET status = 'REVOKED', resolved_at = now() WHERE id = $1 AND host_id = $2 AND status = 'PENDING'",
+        "UPDATE identity_invitations SET status = 'REVOKED', resolved_at = now() WHERE id = $1 AND owner_id = $2 AND status = 'PENDING'",
     )
     .bind(invitation_id)
-    .bind(host_id)
+    .bind(owner_id)
     .execute(&mut *tx)
     .await?;
     if revoked.rows_affected() == 0 {
@@ -224,10 +224,10 @@ pub async fn revoke_invitation(pool: &PgPool, actor: &Actor, host_id: &str, invi
         resource_type: "identity_invitation",
         resource_id: invitation_id,
         reason: None,
-        change: json!({ "hostId": host_id }),
+        change: json!({ "ownerId": owner_id }),
     })
     .await?;
-    outbox::enqueue(&mut tx, actor.city, "identity_invitation", invitation_id, "identity.invitation.revoked", json!({ "hostId": host_id })).await?;
+    outbox::enqueue(&mut tx, actor.city, "identity_invitation", invitation_id, "identity.invitation.revoked", json!({ "ownerId": owner_id })).await?;
     tx.commit().await?;
     Ok(())
 }

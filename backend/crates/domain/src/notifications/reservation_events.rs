@@ -16,15 +16,15 @@ fn to_guest(kind: &'static str, data: &Value, event: &str) -> Option<Notice> {
     (!guest.is_empty()).then(|| reservation(Notice::user(kind, guest), data, event))
 }
 
-fn to_host(kind: &'static str, data: &Value, event: &str) -> Option<Notice> {
-    let host = text(data, "ownerUserId");
-    (!host.is_empty()).then(|| reservation(Notice::user(kind, host), data, event))
+fn to_owner(kind: &'static str, data: &Value, event: &str) -> Option<Notice> {
+    let owner = text(data, "ownerUserId");
+    (!owner.is_empty()).then(|| reservation(Notice::user(kind, owner), data, event))
 }
 
 fn message(data: &Value, event: &str) -> Option<Notice> {
     let from_guest = text(data, "senderRole").eq_ignore_ascii_case("GUEST");
     let notice = if from_guest {
-        to_host(events::MESSAGE_HOST, data, event)
+        to_owner(events::MESSAGE_OWNER, data, event)
     } else {
         to_guest(events::MESSAGE_GUEST, data, event)
     };
@@ -40,18 +40,18 @@ fn special_request(data: &Value, event: &str) -> Option<Notice> {
 
 pub fn notices(event: &str, data: &Value) -> Vec<Notice> {
     let found = match event {
-        "reservation.held" => vec![to_host(events::RESERVATION_HELD_HOST, data, event)],
+        "reservation.held" => vec![to_owner(events::RESERVATION_HELD_OWNER, data, event)],
         "reservation.request_accepted" => vec![to_guest(events::RESERVATION_ACCEPTED_GUEST, data, event)],
         "reservation.cancelled" => vec![
             to_guest(events::RESERVATION_CANCELLED_GUEST, data, event),
-            to_host(events::RESERVATION_CANCELLED_HOST, data, event),
+            to_owner(events::RESERVATION_CANCELLED_OWNER, data, event),
         ],
         "reservation.damage_claimed" => vec![to_guest(events::DAMAGE_CLAIMED_GUEST, data, event)],
         "reservation.amendment_proposed" => vec![to_guest(events::AMENDMENT_PROPOSED_GUEST, data, event)],
-        "reservation.amendment_declined" => vec![to_host(events::AMENDMENT_DECLINED_HOST, data, event)],
-        "reservation.amendment_accepted" => vec![to_host(events::AMENDMENT_ACCEPTED_HOST, data, event)],
+        "reservation.amendment_declined" => vec![to_owner(events::AMENDMENT_DECLINED_OWNER, data, event)],
+        "reservation.amendment_accepted" => vec![to_owner(events::AMENDMENT_ACCEPTED_OWNER, data, event)],
         "reservation.message_sent" => vec![message(data, event)],
-        "reservation.review_submitted" => vec![to_host(events::REVIEW_SUBMITTED_HOST, data, event)],
+        "reservation.review_submitted" => vec![to_owner(events::REVIEW_SUBMITTED_OWNER, data, event)],
         "reservation.review_replied" => vec![to_guest(events::REVIEW_REPLIED_GUEST, data, event)],
         "reservation.special_request_decided" => vec![special_request(data, event)],
         _ => Vec::new(),
@@ -72,10 +72,10 @@ mod tests {
     }
 
     #[test]
-    fn held_notifies_the_host_only() {
+    fn held_notifies_the_owner_only() {
         let found = notices("reservation.held", &data());
         assert_eq!(found.len(), 1);
-        assert_eq!(found[0].event, events::RESERVATION_HELD_HOST);
+        assert_eq!(found[0].event, events::RESERVATION_HELD_OWNER);
         assert_eq!(found[0].dedupe_key.as_deref(), Some("reservation.held:r1:a1"));
         assert_eq!(found[0].params["propertyNameFr"], "Maison");
     }
@@ -90,14 +90,14 @@ mod tests {
     }
 
     #[test]
-    fn guest_message_goes_to_the_host_with_a_preview() {
+    fn guest_message_goes_to_the_owner_with_a_preview() {
         let mut payload = data();
         payload["senderRole"] = json!("guest");
         payload["body"] = json!("Is parking available?");
         let found = notices("reservation.message_sent", &payload);
-        assert_eq!(found[0].event, events::MESSAGE_HOST);
+        assert_eq!(found[0].event, events::MESSAGE_OWNER);
         assert_eq!(found[0].params["preview"], "Is parking available?");
-        payload["senderRole"] = json!("HOST");
+        payload["senderRole"] = json!("OWNER");
         assert_eq!(notices("reservation.message_sent", &payload)[0].event, events::MESSAGE_GUEST);
     }
 

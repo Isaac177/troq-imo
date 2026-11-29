@@ -2,9 +2,9 @@ use kernel::error::ErrorCode;
 
 pub const PROPERTY_NOT_FOUND: ErrorCode = ErrorCode::new("PROPERTY_NOT_FOUND");
 pub const PROPERTY_STATUS_UNKNOWN: ErrorCode = ErrorCode::new("PROPERTY_STATUS_UNKNOWN");
-pub const HOST_NOT_FOUND: ErrorCode = ErrorCode::new("HOST_NOT_FOUND");
-pub const HOST_NOT_ACTIVE: ErrorCode = ErrorCode::new("HOST_NOT_ACTIVE");
-pub const HOST_NOT_MEMBER: ErrorCode = ErrorCode::new("HOST_NOT_MEMBER");
+pub const OWNER_NOT_FOUND: ErrorCode = ErrorCode::new("OWNER_NOT_FOUND");
+pub const OWNER_NOT_ACTIVE: ErrorCode = ErrorCode::new("OWNER_NOT_ACTIVE");
+pub const OWNER_NOT_MEMBER: ErrorCode = ErrorCode::new("OWNER_NOT_MEMBER");
 pub const REQUEST_IN_PROGRESS: ErrorCode = ErrorCode::new("REQUEST_IN_PROGRESS");
 
 pub const FIELD_REQUIRED: ErrorCode = ErrorCode::new("FIELD_REQUIRED");

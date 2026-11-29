@@ -2,7 +2,7 @@ use kernel::error::Result;
 use kernel::{City, Error};
 use sqlx::PgPool;
 
-use super::messages::HOST_NOT_FOUND;
+use super::messages::OWNER_NOT_FOUND;
 
 const DEFAULT_COMMISSION_BPS: &str = "DEFAULT_COMMISSION_BPS";
 const MIN_CREDIT_CDF: &str = "MIN_CREDIT_CDF";
@@ -34,13 +34,13 @@ pub async fn low_credit_cdf(pool: &PgPool, city: City) -> Result<i32> {
     value(pool, city, LOW_CREDIT_CDF, LOW_CREDIT_FALLBACK).await
 }
 
-pub async fn host_city(pool: &PgPool, host_id: &str) -> Result<City> {
-    let code: Option<String> = sqlx::query_scalar("SELECT city_id FROM hosts WHERE id = $1")
-        .bind(host_id)
+pub async fn owner_city(pool: &PgPool, owner_id: &str) -> Result<City> {
+    let code: Option<String> = sqlx::query_scalar("SELECT city_id FROM owners WHERE id = $1")
+        .bind(owner_id)
         .fetch_optional(pool)
         .await?;
     match code {
         Some(code) => City::from_code(&code),
-        None => Err(Error::not_found(HOST_NOT_FOUND)),
+        None => Err(Error::not_found(OWNER_NOT_FOUND)),
     }
 }

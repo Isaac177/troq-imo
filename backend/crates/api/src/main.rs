@@ -6,6 +6,7 @@ mod cors;
 mod directory;
 mod health;
 mod logging;
+mod product;
 mod registry;
 mod quote_checks;
 mod request_id;
@@ -15,11 +16,13 @@ use std::sync::Arc;
 
 use kernel::config::Config;
 use kernel::kernel::Kernel;
+use kernel::product::Product;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     if std::env::args().nth(1).as_deref() == Some("openapi") {
-        println!("{}", serde_json::to_string_pretty(&spec::document()?)?);
+        let product = Product::from_env()?;
+        println!("{}", serde_json::to_string_pretty(&spec::document(&product)?)?);
         return Ok(());
     }
 

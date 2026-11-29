@@ -10,8 +10,8 @@ use sqlx::PgPool;
 use super::scope::PropertyRef;
 
 pub const GOMA_PROPERTY: &str = "seed-prop-goma-lakeside";
-pub const GOMA_HOST: &str = "seed-host-goma-lake";
-pub const STAFF_USER: &str = "seed-user-goma-host";
+pub const GOMA_OWNER: &str = "seed-owner-goma-lake";
+pub const STAFF_USER: &str = "seed-user-goma-owner";
 
 pub async fn test_pool() -> PgPool {
     let url = std::env::var("MUNGINI_TEST_DATABASE_URL")
@@ -32,7 +32,7 @@ pub fn fresh_night() -> NaiveDate {
 pub fn goma_property() -> PropertyRef {
     PropertyRef {
         id: GOMA_PROPERTY.to_string(),
-        host_id: GOMA_HOST.to_string(),
+        owner_id: GOMA_OWNER.to_string(),
         city: City::GOMA,
         timezone: "Africa/Lubumbashi".to_string(),
     }

@@ -5,7 +5,7 @@ import type {
   CatalogCategory,
   CatalogCategoryInput,
   CatalogCity,
-  CatalogHost,
+  CatalogOwner,
   CatalogMedia,
   CatalogMediaInput,
   CatalogMediaUpdate,
@@ -65,7 +65,7 @@ export const listTemplates = async (client: SessionClient, query: TemplateListQu
       query: {
         page: query.page,
         pageSize: query.pageSize,
-        ...(query.hostId && query.hostId !== 'ALL' ? { hostId: query.hostId } : {}),
+        ...(query.ownerId && query.ownerId !== 'ALL' ? { ownerId: query.ownerId } : {}),
         ...(query.status ? { status: query.status } : {}),
         ...(query.categoryCode ? { categoryCode: query.categoryCode } : {}),
         ...(query.search.trim() ? { search: query.search.trim() } : {}),
@@ -149,8 +149,8 @@ export const removeTemplateMedia = async (client: SessionClient, templateId: str
   return { data: response.data.data, error: null };
 };
 
-export const listCatalogHosts = async (client: SessionClient): Promise<RequestResult<CatalogHost[]>> => {
-  const response = await client.api.GET('/api/admin/hosts', { params: { query: { page: 1, pageSize: 100 } } });
+export const listCatalogOwners = async (client: SessionClient): Promise<RequestResult<CatalogOwner[]>> => {
+  const response = await client.api.GET('/api/admin/owners', { params: { query: { page: 1, pageSize: 100 } } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data.items, error: null };
 };

@@ -1,5 +1,5 @@
 use chrono::{DateTime, Utc};
-use kernel::ids::HostId;
+use kernel::ids::OwnerId;
 use kernel::storage::Visibility;
 use kernel::{Error, Kernel, Page, PageRequest, Result};
 use sqlx::PgPool;
@@ -12,7 +12,7 @@ use super::kind::DocumentKind;
 pub enum DocumentScope<'a> {
     Admin,
     Guest(&'a str),
-    Host(&'a [HostId]),
+    Owner(&'a [OwnerId]),
 }
 
 impl DocumentScope<'_> {
@@ -23,9 +23,9 @@ impl DocumentScope<'_> {
         }
     }
 
-    fn hosts(&self) -> Option<Vec<String>> {
+    fn owners(&self) -> Option<Vec<String>> {
         match self {
-            Self::Host(ids) => Some(ids.iter().map(|id| id.as_str().to_string()).collect()),
+            Self::Owner(ids) => Some(ids.iter().map(|id| id.as_str().to_string()).collect()),
             _ => None,
         }
     }
@@ -45,10 +45,10 @@ pub async fn list(
         return Err(Error::bad_request(DOCUMENT_KIND_INVALID));
     }
     let rows = sqlx::query_as::<_, Row>(
-        "SELECT id, kind, locale, entity_type, entity_id, document_number, file_name, sha256, page_count, bytes, created_at FROM messaging_document WHERE ($1::text IS NULL OR guest_user_id = $1) AND ($2::text[] IS NULL OR host_id = ANY($2)) AND ($3::text IS NULL OR kind = $3) AND ($4::text IS NULL OR entity_id = $4) ORDER BY created_at DESC, id LIMIT $5 OFFSET $6",
+        "SELECT id, kind, locale, entity_type, entity_id, document_number, file_name, sha256, page_count, bytes, created_at FROM messaging_document WHERE ($1::text IS NULL OR guest_user_id = $1) AND ($2::text[] IS NULL OR owner_id = ANY($2)) AND ($3::text IS NULL OR kind = $3) AND ($4::text IS NULL OR entity_id = $4) ORDER BY created_at DESC, id LIMIT $5 OFFSET $6",
     )
     .bind(scope.guest())
-    .bind(scope.hosts())
+    .bind(scope.owners())
     .bind(kind)
     .bind(entity_id)
     .bind(page.limit())
@@ -56,8 +56,8 @@ pub async fn list(
     .fetch_all(pool)
     .await?;
     let total = sqlx::query_scalar::<_, i64>(
-        "SELECT COUNT(*) FROM messaging_document WHERE ($1::text IS NULL OR guest_user_id = $1) AND ($2::text[] IS NULL OR host_id = ANY($2)) AND ($3::text IS NULL OR kind = $3) AND ($4::text IS NULL OR entity_id = $4)",
-    ).bind(scope.guest()).bind(scope.hosts()).bind(kind).bind(entity_id).fetch_one(pool).await?;
+        "SELECT COUNT(*) FROM messaging_document WHERE ($1::text IS NULL OR guest_user_id = $1) AND ($2::text[] IS NULL OR owner_id = ANY($2)) AND ($3::text IS NULL OR kind = $3) AND ($4::text IS NULL OR entity_id = $4)",
+    ).bind(scope.guest()).bind(scope.owners()).bind(kind).bind(entity_id).fetch_one(pool).await?;
     let items = rows
         .into_iter()
         .map(|row| DocumentView {
@@ -79,11 +79,11 @@ pub async fn list(
 
 pub async fn fetch(kernel: &Kernel, scope: &DocumentScope<'_>, id: &str, actor_id: &str) -> Result<(String, Vec<u8>)> {
     let row = sqlx::query_as::<_, (String, String)>(
-        "SELECT storage_key, file_name FROM messaging_document WHERE id = $1 AND ($2::text IS NULL OR guest_user_id = $2) AND ($3::text[] IS NULL OR host_id = ANY($3))",
+        "SELECT storage_key, file_name FROM messaging_document WHERE id = $1 AND ($2::text IS NULL OR guest_user_id = $2) AND ($3::text[] IS NULL OR owner_id = ANY($3))",
     )
     .bind(id)
     .bind(scope.guest())
-    .bind(scope.hosts())
+    .bind(scope.owners())
     .fetch_optional(kernel.db.pool())
     .await?;
     let Some((storage_key, file_name)) = row else {

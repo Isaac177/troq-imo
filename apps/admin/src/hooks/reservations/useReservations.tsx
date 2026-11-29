@@ -86,7 +86,7 @@ export const useReservations = () => {
       }
       const csv = buildReservationsCsv(collected, {
         headers: {
-          reference: tr('reference'), property: tr('property'), host: tr('host'), guest: tr('guest'),
+          reference: tr('reference'), property: tr('property'), owner: tr('owner'), guest: tr('guest'),
           checkIn: tr('checkIn'), checkOut: tr('checkOut'), state: tr('status'), total: tr('amount'), commission: tr('commission'),
         },
         locale: i18n.language,

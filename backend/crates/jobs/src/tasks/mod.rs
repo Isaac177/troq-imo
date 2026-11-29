@@ -18,33 +18,44 @@ const GUEST_RETENTION_BATCH: usize = 100;
 const SEARCH_EVENT_PURGE_BATCH: usize = 1000;
 const REGISTRATION_OTP_PURGE_BATCH: usize = 1000;
 const INVITATION_EXPIRY_BATCH: usize = 100;
+const OFFER_EXPIRY_INTERVAL: Duration = Duration::from_secs(3600);
+const OFFER_EXPIRY_BATCH: usize = 100;
+const OFFER_REMINDER_BATCH: usize = 100;
 
 pub fn spawn(tasks: &mut JoinSet<()>, kernel: &Kernel, stop: &Stop) {
-    tasks.spawn(every(
-        "hold_expiry",
-        SWEEP_INTERVAL,
-        HOLD_EXPIRY_BATCH,
-        kernel.clone(),
-        stop.clone(),
-        |kernel| async move { adapters::expire_due_holds(&kernel, HOLD_EXPIRY_BATCH as i64).await },
-    ));
-    match kernel.config.guest_retention_days {
-        Some(days) => {
-            tracing::info!(days, "guest retention enabled");
-            tasks.spawn(every(
-                "guest_retention",
-                SWEEP_INTERVAL,
-                GUEST_RETENTION_BATCH,
-                kernel.clone(),
-                stop.clone(),
-                |kernel| async move {
-                    adapters::anonymize_expired_guests(&kernel, GUEST_RETENTION_BATCH as i64).await
-                },
-            ));
+    if kernel.config.product.nightly() {
+        tasks.spawn(every(
+            "hold_expiry",
+            SWEEP_INTERVAL,
+            HOLD_EXPIRY_BATCH,
+            kernel.clone(),
+            stop.clone(),
+            |kernel| async move { adapters::expire_due_holds(&kernel, HOLD_EXPIRY_BATCH as i64).await },
+        ));
+    } else {
+        tracing::info!("rent_nightly is not enabled: hold expiry is not started");
+    }
+    if kernel.config.product.nightly() {
+        match kernel.config.guest_retention_days {
+            Some(days) => {
+                tracing::info!(days, "guest retention enabled");
+                tasks.spawn(every(
+                    "guest_retention",
+                    SWEEP_INTERVAL,
+                    GUEST_RETENTION_BATCH,
+                    kernel.clone(),
+                    stop.clone(),
+                    |kernel| async move {
+                        adapters::anonymize_expired_guests(&kernel, GUEST_RETENTION_BATCH as i64).await
+                    },
+                ));
+            }
+            None => tracing::warn!(
+                "GUEST_RETENTION_DAYS is not set: guest data is kept, nothing is anonymized"
+            ),
         }
-        None => tracing::warn!(
-            "GUEST_RETENTION_DAYS is not set: guest data is kept, nothing is anonymized"
-        ),
+    } else {
+        tracing::info!("rent_nightly is not enabled: guest retention is not started");
     }
     tasks.spawn(every(
         "search_event_purge",
@@ -78,6 +89,26 @@ pub fn spawn(tasks: &mut JoinSet<()>, kernel: &Kernel, stop: &Stop) {
             domain::identity::expire_invitations(
                 kernel.db.pool(), INVITATION_EXPIRY_BATCH as i64,
             ).await.map(|count| count as usize)
+        },
+    ));
+    tasks.spawn(every(
+        "offer_expiry",
+        OFFER_EXPIRY_INTERVAL,
+        OFFER_EXPIRY_BATCH,
+        kernel.clone(),
+        stop.clone(),
+        |kernel| async move {
+            adapters::expire_offers(&kernel, OFFER_EXPIRY_BATCH as i64).await
+        },
+    ));
+    tasks.spawn(every(
+        "offer_expiry_reminder",
+        OFFER_EXPIRY_INTERVAL,
+        OFFER_REMINDER_BATCH,
+        kernel.clone(),
+        stop.clone(),
+        |kernel| async move {
+            adapters::remind_expiring_offers(&kernel, OFFER_REMINDER_BATCH as i64).await
         },
     ));
     let config = Arc::new(NotificationsConfig::from_env());

@@ -15,7 +15,7 @@ export const Invitations = () => {
       {!view.loading && view.data?.items.map((invitation) => (
         <div key={invitation.id} className="flex flex-col gap-3 border-t border-border py-4 first:mt-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 space-y-1">
-            <h3 className="break-words text-body font-semibold">{invitation.hostName}</h3>
+            <h3 className="break-words text-body font-semibold">{invitation.ownerName}</h3>
             <p className="text-label text-muted-foreground">{view.labels.expires}: {view.formatDate(invitation.expiresAt)}</p>
             <p className="text-label text-muted-foreground">{view.labels.permissions}: {invitation.permissions.map(view.permission).join(', ')}</p>
           </div>

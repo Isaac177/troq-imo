@@ -65,11 +65,11 @@ Slice F0, written 25/11/2026. Decision D11 followed at its default: the TROQ sta
 
 | Item | Legacy location | Mungini location | Status |
 |---|---|---|---|
-| Stays layout shell | `components/layouts/StaysLayout.tsx`, `styles/stays-shell.css` shell rules | `apps/host` and `apps/admin` shells | open, P0-6 and lead step |
+| Stays layout shell | `components/layouts/StaysLayout.tsx`, `styles/stays-shell.css` shell rules | `apps/owner` and `apps/admin` shells | open, P0-6 and lead step |
 | Sidebar, active nav marker, top bar | `styles/business-sidebar.css`, `components/admin/nav` | app shells and module registry | open, P0-6 and lead step |
 | Breadcrumb | `components/stays/StayBreadcrumb.tsx` | `packages/ui-web/src/shell/Breadcrumb.tsx` | open: shared presentation available; route-derived items and integration await real routes |
-| Page header stack | `components/common/PageHeader.tsx`, `ShellPageHeader.tsx` | `packages/ui-web/src/shell/ShellHeader.tsx` in host and admin | open: top bar shared; route title and page actions await real routes |
-| Theme toggle | `components/ui/ThemeToggle.tsx` | `packages/ui-web/src/theme/ThemeToggle.tsx`, host and admin home headers | done, rendered verification pending |
+| Page header stack | `components/common/PageHeader.tsx`, `ShellPageHeader.tsx` | `packages/ui-web/src/shell/ShellHeader.tsx` in owner and admin | open: top bar shared; route title and page actions await real routes |
+| Theme toggle | `components/ui/ThemeToggle.tsx` | `packages/ui-web/src/theme/ThemeToggle.tsx`, owner and admin home headers | done, rendered verification pending |
 | Inline confirm panel | `components/stays/confirm/StayConfirmPanel.tsx` | screens that use it (ConfirmDialog covers the modal form) | open, F3 |
 | Collapsible money breakdown | `components/stays/money/StayMoneyBreakdown.tsx` | feature component, not a section 4 primitive | open, F3 |
 

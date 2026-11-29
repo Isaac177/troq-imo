@@ -8,18 +8,18 @@ pub fn is_guest_party(case: &CaseView, user_id: &str) -> bool {
     case.parties.get("guestUserId").and_then(|value| value.as_str()) == Some(user_id)
 }
 
-fn host_allows(actor: &Actor, permission: &str, case: &CaseView) -> bool {
+fn owner_allows(actor: &Actor, permission: &str, case: &CaseView) -> bool {
     has_permission(actor, permission)
         && actor.access.is_member_of(&case.operator_id)
         && actor.require_scoped(permission, Some(case.operator_id.as_str()), None).is_ok()
 }
 
 pub fn can_view(actor: &Actor, case: &CaseView) -> bool {
-    is_guest_party(case, actor.user_id().as_str()) || host_allows(actor, RESERVATIONS_READ, case)
+    is_guest_party(case, actor.user_id().as_str()) || owner_allows(actor, RESERVATIONS_READ, case)
 }
 
 pub fn can_manage(actor: &Actor, case: &CaseView) -> bool {
-    is_guest_party(case, actor.user_id().as_str()) || host_allows(actor, CASES_WRITE, case)
+    is_guest_party(case, actor.user_id().as_str()) || owner_allows(actor, CASES_WRITE, case)
 }
 
 #[cfg(test)]
@@ -31,7 +31,7 @@ mod tests {
     fn case(guest: &str) -> CaseView {
         CaseView {
             id: "case-1".into(),
-            operator_id: "host-1".into(),
+            operator_id: "owner-1".into(),
             reservation_id: None,
             case_type: "GENERAL".into(),
             reason: "r".into(),

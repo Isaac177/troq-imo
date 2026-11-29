@@ -1,0 +1,178 @@
+use kernel::audit::{self, AuditEntry};
+use kernel::auth::Actor;
+use kernel::error::{Error, Result};
+use kernel::kernel::Kernel;
+use kernel::outbox;
+use kernel::paging::{Page, PageRequest};
+use kernel::permissions::names::OFFERS_MODERATE;
+use serde_json::json;
+
+use super::admin_view::{
+    AdminKindSummary, AdminOfferDetail, AdminOfferItem, AdminOffersSummary, AdminStatusCount,
+};
+use super::events;
+use super::media_service;
+use super::messages::{OFFER_INVALID_STATUS, OFFER_LIVE_EXISTS, OFFER_NOT_FOUND};
+use super::owner_view::OfferOwnerView;
+use super::query_admin;
+use super::query_public;
+use super::readiness;
+use super::service_scope::{ensure_version, locked_admin_offer};
+use super::types::{
+    AdminOfferQuery, OfferActionView, OfferDecisionInput, PENDING, CHANGES_REQUESTED, DRAFT, EXPIRED, LIVE,
+    PAUSED, REJECTED, REMOVED,
+};
+use super::validators::{self, Decision};
+
+pub async fn queue(
+    kernel: &Kernel,
+    actor: &Actor,
+    query: AdminOfferQuery,
+    page: PageRequest,
+) -> Result<Page<AdminOfferItem>> {
+    actor.require_platform(OFFERS_MODERATE)?;
+    validators::optional_status(query.status.as_deref()).map(|_| ())?;
+    validators::optional_kind(query.offer_kind.as_deref()).map(|_| ())?;
+    let (rows, total) = query_admin::list(kernel.db.pool(), actor.city, &query, page).await?;
+    Ok(Page::new(rows.into_iter().map(AdminOfferItem::from).collect(), total, page))
+}
+
+pub async fn detail(kernel: &Kernel, actor: &Actor, offer_id: &str) -> Result<AdminOfferDetail> {
+    let offer = super::service_scope::admin_offer(kernel.db.pool(), actor, offer_id, OFFERS_MODERATE).await?;
+    let owner = query_admin::owner(kernel.db.pool(), &offer.owner_id)
+        .await?
+        .ok_or_else(|| Error::not_found(OFFER_NOT_FOUND))?;
+    let photo_rows = query_public::photos(kernel.db.pool(), offer_id).await?;
+    let mut photos = Vec::with_capacity(photo_rows.len());
+    for photo in photo_rows {
+        if let Some(url) = media_service::presign(&kernel.storage, Some(&photo.storage_key)).await {
+            photos.push(super::public_view::OfferPhotoView {
+                id: photo.id,
+                position: photo.position,
+                is_cover: photo.is_cover,
+                alt_en: photo.alt_en,
+                alt_fr: photo.alt_fr,
+                url,
+            });
+        }
+    }
+    let mut offer_view: OfferOwnerView = offer.into_view();
+    offer_view.cover_photo_url = photos.iter().find(|photo| photo.is_cover).map(|photo| photo.url.clone());
+    Ok(AdminOfferDetail { offer: offer_view, owner, photos })
+}
+
+fn kind_summary(kind: &str) -> AdminKindSummary {
+    AdminKindSummary {
+        offer_kind: kind.to_string(),
+        total: 0,
+        live: 0,
+        pending: 0,
+        draft: 0,
+        paused: 0,
+        expired: 0,
+        removed: 0,
+        rejected: 0,
+        changes_requested: 0,
+    }
+}
+
+pub async fn summary(kernel: &Kernel, actor: &Actor) -> Result<AdminOffersSummary> {
+    actor.require_platform(OFFERS_MODERATE)?;
+    let (rows, reports_open) = query_admin::summary(kernel.db.pool(), actor.city).await?;
+    let mut by_kind: Vec<AdminKindSummary> = Vec::new();
+    let mut by_status: Vec<AdminStatusCount> = Vec::new();
+    for (kind, status, count) in rows {
+        let index = match by_kind.iter().position(|entry| entry.offer_kind == kind) {
+            Some(index) => index,
+            None => {
+                by_kind.push(kind_summary(&kind));
+                by_kind.len() - 1
+            }
+        };
+        let entry = &mut by_kind[index];
+        entry.total += count;
+        match status.as_str() {
+            LIVE => entry.live += count,
+            PENDING => entry.pending += count,
+            DRAFT => entry.draft += count,
+            PAUSED => entry.paused += count,
+            EXPIRED => entry.expired += count,
+            REMOVED => entry.removed += count,
+            REJECTED => entry.rejected += count,
+            CHANGES_REQUESTED => entry.changes_requested += count,
+            _ => {}
+        }
+        match by_status.iter().position(|entry| entry.status == status) {
+            Some(index) => by_status[index].total += count,
+            None => by_status.push(AdminStatusCount { status, total: count }),
+        }
+    }
+    by_status.sort_by(|left, right| left.status.cmp(&right.status));
+    Ok(AdminOffersSummary { by_kind, by_status, reports_open })
+}
+
+pub async fn decide(
+    kernel: &Kernel,
+    actor: &Actor,
+    offer_id: &str,
+    input: OfferDecisionInput,
+) -> Result<OfferActionView> {
+    actor.ensure_writable()?;
+    let decision = validators::decision(&input.decision)?;
+    let reason = validators::reason_code(decision, input.reason_code.as_deref())?;
+    let guidance = validators::guidance(input.guidance)?;
+    let pool = kernel.db.pool();
+    let mut tx = pool.begin().await?;
+    let offer = locked_admin_offer(&mut tx, actor, offer_id).await?;
+    ensure_version(offer.version, input.expected_version)?;
+    if offer.status != PENDING {
+        return Err(Error::conflict(OFFER_INVALID_STATUS).with_params(json!({ "status": offer.status, "allowed": [PENDING] })));
+    }
+    if decision == Decision::Approve {
+        readiness::ensure_offer_ready(&mut tx, &offer, actor.city).await?;
+        if super::query_owner::other_live(&mut tx, &offer.property_id, &offer.offer_kind, offer_id).await? {
+            return Err(Error::conflict(OFFER_LIVE_EXISTS));
+        }
+        let updated = sqlx::query(
+            "UPDATE offers SET status = $2, published_at = now(), expires_at = now() + interval '30 days', reminder_sent_at = NULL, moderation_reason_code = NULL, moderation_guidance = NULL, version = version + 1, updated_at = now() WHERE id = $1",
+        )
+        .bind(offer_id)
+        .bind(decision.status())
+        .execute(&mut *tx)
+        .await;
+        if let Err(error) = updated {
+            if super::sql::unique_violation(&error, super::sql::OFFER_LIVE_INDEX) {
+                return Err(Error::conflict(OFFER_LIVE_EXISTS));
+            }
+            return Err(error.into());
+        }
+    } else {
+        sqlx::query(
+            "UPDATE offers SET status = $2, moderation_reason_code = $3, moderation_guidance = $4, version = version + 1, updated_at = now() WHERE id = $1",
+        )
+        .bind(offer_id)
+        .bind(decision.status())
+        .bind(reason)
+        .bind(guidance.as_deref())
+        .execute(&mut *tx)
+        .await?;
+    }
+    audit::record(&mut tx, &actor.audit(), AuditEntry {
+        action: "offer.decide",
+        resource_type: "offer",
+        resource_id: offer_id,
+        reason,
+        change: json!({ "from": offer.status, "to": decision.status(), "guidance": guidance }),
+    })
+    .await?;
+    let owner_user = events::owner_user(&mut tx, &offer.owner_id).await?;
+    let base = events::offer_data(offer_id, &offer.owner_id, owner_user, &offer.title_en, &offer.title_fr);
+    outbox::enqueue(&mut tx, actor.city, "offer", offer_id, decision.event(),
+        events::decision_data(base, reason, guidance.as_deref())).await?;
+    tx.commit().await?;
+    Ok(OfferActionView {
+        id: offer_id.to_string(),
+        status: decision.status().to_string(),
+        version: offer.version + 1,
+    })
+}

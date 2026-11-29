@@ -3,8 +3,8 @@ use kernel::{City, Result};
 use serde_json::{json, Value};
 use sqlx::{Postgres, Row, Transaction};
 
-const OWNER_SQL: &str = r#"(SELECT m.user_id FROM host_members m
-    WHERE m.host_id = r."operatorId" AND m.is_owner AND m.status = 'ACTIVE' LIMIT 1)"#;
+const OWNER_SQL: &str = r#"(SELECT m.user_id FROM owner_members m
+    WHERE m.owner_id = r."operatorId" AND m.is_primary AND m.status = 'ACTIVE' LIMIT 1)"#;
 
 fn insert_missing(data: &mut Value, key: &str, value: Value) {
     if let Some(object) = data.as_object_mut() {
@@ -48,13 +48,13 @@ async fn enrich_reservation(tx: &mut Transaction<'_, Postgres>, reservation_id: 
 }
 
 async fn enrich_case(tx: &mut Transaction<'_, Postgres>, data: &mut Value) -> Result<()> {
-    let Some(host_id) = data.get("operatorId").and_then(Value::as_str).map(str::to_string) else {
+    let Some(owner_id) = data.get("operatorId").and_then(Value::as_str).map(str::to_string) else {
         return Ok(());
     };
     let owner: Option<String> = sqlx::query_scalar(
-        r#"SELECT user_id FROM host_members WHERE host_id = $1 AND is_owner AND status = 'ACTIVE' LIMIT 1"#,
+        r#"SELECT user_id FROM owner_members WHERE owner_id = $1 AND is_primary AND status = 'ACTIVE' LIMIT 1"#,
     )
-    .bind(host_id)
+    .bind(owner_id)
     .fetch_optional(&mut **tx)
     .await?;
     insert_missing(data, "ownerUserId", json!(owner));

@@ -13,7 +13,7 @@ export default function ReservationDetails({ id, onClose }: Props) {
         <div className="space-y-5">
           <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
             <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd>{view.french ? view.detail.propertyNameFr || view.detail.propertyNameEn : view.detail.propertyNameEn || view.detail.propertyNameFr}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.host}</dt><dd>{view.detail.operatorName}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd>{view.detail.operatorName}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd>{view.state(view.detail.state)}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.amount}</dt><dd className="tabular-nums">{view.money(view.detail.totalAmount)}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.commission}</dt><dd className="tabular-nums">{view.money(view.detail.commissionAmount)}</dd></div>

@@ -36,8 +36,31 @@
         "vite": "^6.4.4",
       },
     },
-    "apps/host": {
-      "name": "@mungini/host",
+    "apps/mobile": {
+      "name": "@mungini/mobile",
+      "version": "0.1.0",
+      "dependencies": {
+        "@mungini/api": "workspace:*",
+        "@mungini/i18n": "workspace:*",
+        "@mungini/session": "workspace:*",
+        "@mungini/ui-native": "workspace:*",
+        "@mungini/utils": "workspace:*",
+        "expo": "~57.0.33",
+        "expo-secure-store": "~57.0.4",
+        "expo-status-bar": "~57.0.1",
+        "react": "19.2.3",
+        "react-native": "0.86.3",
+        "react-native-safe-area-context": "~5.7.0",
+      },
+      "devDependencies": {
+        "@babel/core": "^7.29.7",
+        "@types/react": "~19.2.18",
+        "babel-preset-expo": "~57.0.16",
+        "typescript": "~5.9.3",
+      },
+    },
+    "apps/owner": {
+      "name": "@mungini/owner",
       "version": "0.1.0",
       "dependencies": {
         "@mungini/api": "workspace:*",
@@ -60,29 +83,6 @@
         "@vitejs/plugin-react": "^4.7.0",
         "typescript": "~5.9.3",
         "vite": "^6.4.4",
-      },
-    },
-    "apps/mobile": {
-      "name": "@mungini/mobile",
-      "version": "0.1.0",
-      "dependencies": {
-        "@mungini/api": "workspace:*",
-        "@mungini/i18n": "workspace:*",
-        "@mungini/session": "workspace:*",
-        "@mungini/ui-native": "workspace:*",
-        "@mungini/utils": "workspace:*",
-        "expo": "~57.0.33",
-        "expo-secure-store": "~57.0.4",
-        "expo-status-bar": "~57.0.1",
-        "react": "19.2.3",
-        "react-native": "0.86.3",
-        "react-native-safe-area-context": "~5.7.0",
-      },
-      "devDependencies": {
-        "@babel/core": "^7.29.7",
-        "@types/react": "~19.2.18",
-        "babel-preset-expo": "~57.0.16",
-        "typescript": "~5.9.3",
       },
     },
     "apps/web": {
@@ -745,11 +745,11 @@
 
     "@mungini/hooks": ["@mungini/hooks@workspace:packages/hooks"],
 
-    "@mungini/host": ["@mungini/host@workspace:apps/host"],
-
     "@mungini/i18n": ["@mungini/i18n@workspace:packages/i18n"],
 
     "@mungini/mobile": ["@mungini/mobile@workspace:apps/mobile"],
+
+    "@mungini/owner": ["@mungini/owner@workspace:apps/owner"],
 
     "@mungini/session": ["@mungini/session@workspace:packages/session"],
 

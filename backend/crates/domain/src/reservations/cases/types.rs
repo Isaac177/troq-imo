@@ -9,7 +9,7 @@ use utoipa::{IntoParams, ToSchema};
 pub struct OpenCaseInput {
     pub case_type: String,
     pub reservation_id: Option<String>,
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
     pub reason: String,
     pub claim_amount: Option<String>,
 }
@@ -18,7 +18,7 @@ pub struct OpenCaseInput {
 #[serde(rename_all = "camelCase", default)]
 #[into_params(parameter_in = Query)]
 pub struct CaseListQuery {
-    pub host_id: String,
+    pub owner_id: String,
     pub state: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,

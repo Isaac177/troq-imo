@@ -10,7 +10,7 @@ use super::types::{AvailabilityQuery, AvailabilityView, NightAvailability};
 use crate::inventory::messages::{AVAILABILITY_RANGE_INVALID, DATE_RANGE_TOO_LONG, UNIT_TYPE_NOT_FOUND};
 use crate::inventory::nights::remaining_by_night;
 use crate::inventory::restrictions::{violations, StayRequest};
-use crate::inventory::scope::{host_property, unit_type_belongs};
+use crate::inventory::scope::{owner_property, unit_type_belongs};
 
 const MAX_SEARCH_NIGHTS: i64 = 365;
 
@@ -29,7 +29,7 @@ pub async fn get_availability(
     if (input.check_out - input.check_in).num_days() > MAX_SEARCH_NIGHTS {
         return Err(Error::bad_request(DATE_RANGE_TOO_LONG).with_params(json!({ "maxNights": MAX_SEARCH_NIGHTS })));
     }
-    let property = host_property(pool, actor, &input.property_id, PROPERTIES_READ).await?;
+    let property = owner_property(pool, actor, &input.property_id, PROPERTIES_READ).await?;
     if !unit_type_belongs(pool, &property.id, &input.unit_type_id).await? {
         return Err(Error::not_found(UNIT_TYPE_NOT_FOUND));
     }

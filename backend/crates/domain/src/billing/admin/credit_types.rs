@@ -8,7 +8,7 @@ use crate::billing::credits::types::LedgerRecord;
 
 #[derive(Debug, Default)]
 pub struct AccountFilter {
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
     pub status: Option<String>,
     pub search: Option<String>,
 }
@@ -45,8 +45,8 @@ pub struct AccountRecord {
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AccountRow {
-    pub host_id: String,
-    pub host_name: String,
+    pub owner_id: String,
+    pub owner_name: String,
     pub rate_bps: i32,
     pub balance: String,
     pub enabled: bool,
@@ -57,8 +57,8 @@ pub struct AccountRow {
 impl From<AccountRecord> for AccountRow {
     fn from(record: AccountRecord) -> Self {
         Self {
-            host_id: record.operator_id,
-            host_name: record.operator_name,
+            owner_id: record.operator_id,
+            owner_name: record.operator_name,
             rate_bps: record.rate_bps,
             balance: wire(record.balance_minor),
             enabled: record.enabled,
@@ -83,7 +83,7 @@ pub struct CreditSummary {
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CreditDetail {
-    pub host_id: String,
+    pub owner_id: String,
     pub rate_bps: i32,
     pub balance: String,
     pub enabled: bool,
@@ -94,7 +94,7 @@ pub struct CreditDetail {
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct BalanceView {
-    pub host_id: String,
+    pub owner_id: String,
     pub balance: String,
 }
 

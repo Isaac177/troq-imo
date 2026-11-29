@@ -10,11 +10,11 @@ use super::types::{AvailabilityQuery, AvailabilityView};
 use crate::inventory::http::Params;
 
 #[utoipa::path(
-    get, path = "/api/host/availability", operation_id = "inventory_availability_get",
+    get, path = "/api/owner/availability", operation_id = "inventory_availability_get",
     params(AvailabilityQuery),
     responses((status = 200, body = Envelope<AvailabilityView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_get<S>(
+pub async fn owner_get<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,

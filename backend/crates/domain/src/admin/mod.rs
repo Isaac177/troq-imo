@@ -16,7 +16,7 @@ mod reservation_queries;
 mod reservation_types;
 mod dashboard;
 mod dashboard_handler;
-mod dashboard_hosts;
+mod dashboard_owners;
 mod dashboard_queries;
 mod dashboard_types;
 mod guest_bookings;
@@ -44,11 +44,11 @@ where S: KernelState + Clone + Send + Sync + 'static {
     Router::new()
 }
 
-pub fn host_routes<S>() -> Router<S>
+pub fn owner_routes<S>() -> Router<S>
 where S: KernelState + Clone + Send + Sync + 'static {
     Router::new()
         .route("/analytics/summary", get(report_handler::summary::<S>))
-        .route("/dashboard", get(dashboard_handler::host_summary::<S>))
+        .route("/dashboard", get(dashboard_handler::owner_summary::<S>))
 }
 
 pub fn admin_routes<S>() -> Router<S>
@@ -59,7 +59,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/guests/:userId/bookings", get(handlers::guest_bookings::<S>))
         .route("/dashboard", get(dashboard_handler::summary::<S>))
         .route("/reports/summary", get(platform_report::summary::<S>))
-        .route("/dashboard/hosts", get(dashboard_handler::hosts::<S>))
+        .route("/dashboard/owners", get(dashboard_handler::owners::<S>))
         .route("/reservations", get(reservation_handlers::list::<S>))
         .route("/reservations/summary", get(reservation_handlers::summary::<S>))
         .route("/reservations/export", get(reservation_handlers::export::<S>))
@@ -67,7 +67,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[derive(OpenApi)]
-#[openapi(paths(platform_report::summary, handlers::guest_bookings, guest_handlers::list, guest_handlers::detail, dashboard_handler::summary, dashboard_handler::hosts, dashboard_handler::host_summary, reservation_handlers::list, reservation_handlers::summary, reservation_handlers::export, reservation_detail_handler::get, report_handler::summary), components(schemas(GuestBooking, GuestItem, CityFigures, DashboardDay, DashboardFigures, DashboardSummary, dashboard_hosts::HostFigures, ReservationRow, ReservationSummary, report_types::AnalyticsSummary)))]
+#[openapi(paths(platform_report::summary, handlers::guest_bookings, guest_handlers::list, guest_handlers::detail, dashboard_handler::summary, dashboard_handler::owners, dashboard_handler::owner_summary, reservation_handlers::list, reservation_handlers::summary, reservation_handlers::export, reservation_detail_handler::get, report_handler::summary), components(schemas(GuestBooking, GuestItem, CityFigures, DashboardDay, DashboardFigures, DashboardSummary, dashboard_owners::OwnerFigures, ReservationRow, ReservationSummary, report_types::AnalyticsSummary)))]
 struct Doc;
 
 pub fn openapi() -> utoipa::openapi::OpenApi {

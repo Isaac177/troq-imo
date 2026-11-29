@@ -1,6 +1,6 @@
 export const adminReservations = {
   all: 'All statuses', status: 'Status', details: 'Reservation details', loading: 'Loading reservation', error: 'Unable to load reservation',
-  host: 'Host', property: 'Property', guest: 'Guest', amount: 'Total', commission: 'Commission', net: 'Host amount',
+  owner: 'Owner', property: 'Property', guest: 'Guest', amount: 'Total', commission: 'Commission', net: 'Owner amount',
   stays: 'Stays', guests: 'Guests', cases: 'Cases', amendments: 'Amendments', timeline: 'Timeline', empty: 'None',
   previous: 'Previous', next: 'Next', page: 'Page', children: 'Children', adults: 'Adults', quantity: 'Quantity',
   pendingPayment: 'Pending payment', requested: 'Requested', confirmed: 'Confirmed', declined: 'Declined', cancelled: 'Cancelled',
@@ -12,7 +12,7 @@ export const adminReservations = {
   exportAction: 'Export', exported: '{count} reservations exported.', exportError: 'Could not export reservations.',
   caseTypes: {
     GUEST_COMPLAINT: 'Guest complaint',
-    OPERATOR_COMPLAINT: 'Host complaint',
+    OPERATOR_COMPLAINT: 'Owner complaint',
     DAMAGE_CLAIM: 'Damage claim',
     REFUND_DISPUTE: 'Refund dispute',
     NO_SHOW_DISPUTE: 'No-show dispute',
@@ -41,7 +41,7 @@ export const adminReservations = {
     'reservation.no_show': 'Marked no show',
     'reservation.withdrawn': 'Request withdrawn',
     'reservation.cancelled': 'Cancelled by guest',
-    'reservation.cancelled_by_operator': 'Cancelled by host',
+    'reservation.cancelled_by_operator': 'Cancelled by owner',
     'reservation.cancelled_by_platform': 'Cancelled by platform',
     'reservation.special_request_decided': 'Special request decided',
     'reservation.amendment_proposed': 'Date change proposed',

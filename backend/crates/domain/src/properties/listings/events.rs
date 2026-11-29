@@ -17,12 +17,12 @@ pub async fn payload(
             .fetch_optional(conn)
             .await?
     };
-    let (host_id, name_en, name_fr) = row.unwrap_or_default();
-    let owner = owner_user(tx, &host_id).await?;
+    let (owner_id, name_en, name_fr) = row.unwrap_or_default();
+    let owner = owner_user(tx, &owner_id).await?;
     let mut value = json!({
         "propertyId": property_id,
         "revisionId": revision_id,
-        "hostId": host_id,
+        "ownerId": owner_id,
         "ownerUserId": owner,
         "propertyName": { "en": name_en, "fr": name_fr },
     });

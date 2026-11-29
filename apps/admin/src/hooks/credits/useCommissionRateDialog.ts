@@ -8,7 +8,7 @@ const RATE_REASONS = ['CONTRACT_AGREED', 'RENEGOTIATED', 'LAUNCH_OFFER', 'PLATFO
 
 const isValidRate = (value: string) => /^\d{1,3}(\.\d{1,2})?$/.test(value.trim()) && Number(value) >= 0 && Number(value) <= 100;
 
-export const useCommissionRateDialog = (hostId: string | null, currentBps: number, open: boolean, onClose: () => void, onSaved: () => void) => {
+export const useCommissionRateDialog = (ownerId: string | null, currentBps: number, open: boolean, onClose: () => void, onSaved: () => void) => {
   const { t, i18n } = useTranslation('adminCredits');
   const translate = t as unknown as (key: string) => string;
   const errorMessage = useCreditErrorMessage();
@@ -25,18 +25,18 @@ export const useCommissionRateDialog = (hostId: string | null, currentBps: numbe
     setNote('');
     setBusy(false);
     setFormError(null);
-  }, [open, hostId]);
+  }, [open, ownerId]);
 
   const percent = (bps: number) => new Intl.NumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
   const valid = isValidRate(rate);
   const unchanged = valid && Math.round(Number(rate) * 100) === currentBps;
-  const canSubmit = Boolean(hostId) && valid && !unchanged && reasonCode !== '' && !busy;
+  const canSubmit = Boolean(ownerId) && valid && !unchanged && reasonCode !== '' && !busy;
 
   const submit = async () => {
-    if (!hostId || !canSubmit) return;
+    if (!ownerId || !canSubmit) return;
     setBusy(true);
     setFormError(null);
-    const result = await setCommissionRate(client, hostId, { rate: rate.trim(), reasonCode, note: note.trim() || null });
+    const result = await setCommissionRate(client, ownerId, { rate: rate.trim(), reasonCode, note: note.trim() || null });
     setBusy(false);
     if (result.error || !result.data) {
       setFormError(errorMessage(result.error));

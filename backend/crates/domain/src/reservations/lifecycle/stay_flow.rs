@@ -96,7 +96,7 @@ pub async fn transition(
         .await?
         .ok_or_else(|| Error::not_found(RESERVATION_NOT_FOUND))?;
     actor
-        .ensure_host_scope(OPERATIONS_CHECKIN, &row.operator_id, &row.property_id)
+        .ensure_owner_scope(OPERATIONS_CHECKIN, &row.operator_id, &row.property_id)
         .map_err(super::access::hide_membership)?;
     let (expected, next) = action.states();
     if row.state != expected {

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useDebouncedValue } from '@mungini/ui-web';
-import { adminApi, type AdminApplicationView, type ApplicationView, type HostReferenceView } from '@/services/admin/admin.api';
+import { adminApi, type AdminApplicationView, type ApplicationView, type OwnerReferenceView } from '@/services/admin/admin.api';
 
 const PAGE_SIZE = 20;
 
@@ -20,7 +20,7 @@ export const useApplications = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<ApplicationView | null>(null);
-  const [reference, setReference] = useState<HostReferenceView | null>(null);
+  const [reference, setReference] = useState<OwnerReferenceView | null>(null);
   const [decision, setDecision] = useState('');
   const [reason, setReason] = useState('');
   const [docReason, setDocReason] = useState('');

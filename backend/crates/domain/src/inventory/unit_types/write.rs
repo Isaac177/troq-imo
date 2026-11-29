@@ -7,7 +7,7 @@ use serde_json::json;
 use sqlx::PgPool;
 
 use super::idempotency::{claim, clean, remember, replay, replay_or_busy, CREATE_SCOPE, UPDATE_SCOPE};
-use super::queries::{category_selectable, load, quantity_is_locked, template_host};
+use super::queries::{category_selectable, load, quantity_is_locked, template_owner};
 use super::types::{CreateUnitTypeInput, UnitTypeView, UpdateUnitTypeInput};
 use super::validation::{validate_inventory_model, validate_unit_type, UnitTypeFields};
 use crate::inventory::messages::{
@@ -25,12 +25,12 @@ async fn ensure_category(pool: &PgPool, code: &str, current: Option<&str>) -> Re
     }
 }
 
-async fn ensure_template(pool: &PgPool, template_id: Option<&str>, host_id: &str) -> Result<()> {
+async fn ensure_template(pool: &PgPool, template_id: Option<&str>, owner_id: &str) -> Result<()> {
     let Some(template_id) = template_id else {
         return Ok(());
     };
-    match template_host(pool, template_id).await? {
-        Some(owner) if owner == host_id => Ok(()),
+    match template_owner(pool, template_id).await? {
+        Some(owner) if owner == owner_id => Ok(()),
         _ => Err(Error::bad_request(UNIT_TYPE_TEMPLATE_UNKNOWN)),
     }
 }
@@ -49,7 +49,7 @@ pub async fn create(
     }
     validate_inventory_model(&input.inventory_model)?;
     ensure_category(pool, input.category_code.trim(), None).await?;
-    ensure_template(pool, input.template_id.as_deref(), &property.host_id).await?;
+    ensure_template(pool, input.template_id.as_deref(), &property.owner_id).await?;
     validate_unit_type(&UnitTypeFields {
         name_en: &input.name_en,
         name_fr: &input.name_fr,

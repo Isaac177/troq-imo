@@ -25,7 +25,7 @@ const MAX_MIME_TYPE_LENGTH: usize = 32;
 const MAX_CLIENT_KEY_LENGTH: usize = 100;
 
 #[derive(Debug, Clone, Copy)]
-pub struct Owner<'a> {
+pub struct MediaTarget<'a> {
     pub kind: MediaKind,
     pub id: &'a str,
     pub city: City,
@@ -43,7 +43,7 @@ fn client_key(value: &str) -> Result<String> {
     Ok(trimmed.to_string())
 }
 
-pub async fn list(pool: &PgPool, owner: Owner<'_>) -> Result<Vec<PropertyMediaView>> {
+pub async fn list(pool: &PgPool, owner: MediaTarget<'_>) -> Result<Vec<PropertyMediaView>> {
     queries::list(pool, owner.kind, owner.id).await
 }
 
@@ -55,7 +55,7 @@ pub async fn add(
     pool: &PgPool,
     storage: &Storage,
     actor: &Actor,
-    owner: Owner<'_>,
+    owner: MediaTarget<'_>,
     input: AddMediaInput,
 ) -> Result<PropertyMediaView> {
     actor.ensure_writable()?;
@@ -96,7 +96,7 @@ pub async fn add(
 async fn insert_and_audit(
     pool: &PgPool,
     actor: &Actor,
-    owner: Owner<'_>,
+    owner: MediaTarget<'_>,
     media_id: &str,
     client_key: &str,
     file_name: &str,
@@ -154,7 +154,7 @@ fn audit_action(kind: MediaKind, event: &str) -> &'static str {
 pub async fn update(
     pool: &PgPool,
     actor: &Actor,
-    owner: Owner<'_>,
+    owner: MediaTarget<'_>,
     media: &PropertyMediaView,
     input: UpdateMediaInput,
 ) -> Result<PropertyMediaView> {
@@ -196,7 +196,7 @@ pub async fn remove(
     pool: &PgPool,
     storage: &Storage,
     actor: &Actor,
-    owner: Owner<'_>,
+    owner: MediaTarget<'_>,
     media: &PropertyMediaView,
     input: RemoveMediaInput,
 ) -> Result<PropertyMediaRemoved> {

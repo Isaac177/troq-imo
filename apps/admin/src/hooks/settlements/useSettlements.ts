@@ -4,7 +4,7 @@ import { useSettlementActions } from '@/hooks/settlements/useSettlementActions';
 import { useSettlementCopy } from '@/hooks/settlements/useSettlementCopy';
 import { useSettlementCreate } from '@/hooks/settlements/useSettlementCreate';
 import { useSettlementDetail } from '@/hooks/settlements/useSettlementDetail';
-import { useSettlementHosts } from '@/hooks/settlements/useSettlementHosts';
+import { useSettlementOwners } from '@/hooks/settlements/useSettlementOwners';
 import { useSettlementList } from '@/hooks/settlements/useSettlementList';
 import { useSettlementTimezone } from '@/hooks/settlements/useSettlementTimezone';
 import { SETTLEMENT_STATES, type Settlement } from '@/types/settlements/settlements';
@@ -12,12 +12,12 @@ import { SETTLEMENT_STATES, type Settlement } from '@/types/settlements/settleme
 export const useSettlements = () => {
   const { translate, language } = useSettlementCopy();
   const timezone = useSettlementTimezone();
-  const hosts = useSettlementHosts();
+  const owners = useSettlementOwners();
   const [state, setState] = useState('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const list = useSettlementList({ hostId: hosts.hostId, state, translate });
-  const detail = useSettlementDetail({ hostId: hosts.hostId, settlementId: selectedId, timezone, language, translate });
+  const list = useSettlementList({ ownerId: owners.ownerId, state, translate });
+  const detail = useSettlementDetail({ ownerId: owners.ownerId, settlementId: selectedId, timezone, language, translate });
 
   const refreshAll = () => {
     list.refresh();
@@ -25,7 +25,7 @@ export const useSettlements = () => {
   };
 
   const actions = useSettlementActions({
-    hostId: hosts.hostId,
+    ownerId: owners.ownerId,
     detail: detail.detail,
     payout: detail.payout.account
       ? { methodLabel: detail.payout.methodLabel, accountName: detail.payout.accountName, maskedNumber: detail.payout.maskedNumber }
@@ -35,19 +35,19 @@ export const useSettlements = () => {
   });
 
   const create = useSettlementCreate({
-    hostOptions: hosts.options,
-    currentHostId: hosts.hostId,
+    ownerOptions: owners.options,
+    currentOwnerId: owners.ownerId,
     translate,
-    onCreated: (batchId, hostId) => {
-      hosts.setHostId(hostId);
+    onCreated: (batchId, ownerId) => {
+      owners.setOwnerId(ownerId);
       setSelectedId(batchId);
     },
     onDone: () => list.refresh(),
   });
 
-  const changeHost = (value: string) => {
+  const changeOwner = (value: string) => {
     setSelectedId(null);
-    hosts.setHostId(value);
+    owners.setOwnerId(value);
   };
 
   const openRow = (row: Settlement) => setSelectedId(row.id);
@@ -57,12 +57,12 @@ export const useSettlements = () => {
   };
 
   return {
-    hostId: hosts.hostId,
-    hostOptions: hosts.options,
-    hostName: hosts.hostName,
-    hostLoading: hosts.loading,
-    hostsEmpty: hosts.empty,
-    changeHost,
+    ownerId: owners.ownerId,
+    ownerOptions: owners.options,
+    ownerName: owners.ownerName,
+    ownerLoading: owners.loading,
+    ownersEmpty: owners.empty,
+    changeOwner,
     state,
     setState,
     rows: list.rows,
@@ -73,8 +73,8 @@ export const useSettlements = () => {
     total: list.total,
     loading: list.loading,
     error: list.error,
-    forbidden: hosts.forbidden || list.forbidden,
-    tableKey: `${hosts.hostId}:${state}:${list.page}:${list.total}`,
+    forbidden: owners.forbidden || list.forbidden,
+    tableKey: `${owners.ownerId}:${state}:${list.page}:${list.total}`,
     selectedId,
     openRow,
     rowId: (row: Settlement) => row.id,
@@ -91,8 +91,8 @@ export const useSettlements = () => {
     labels: {
       title: translate('title'),
       subtitle: translate('subtitle'),
-      host: translate('host'),
-      hostPlaceholder: translate('hostPlaceholder'),
+      owner: translate('owner'),
+      ownerPlaceholder: translate('ownerPlaceholder'),
       state: translate('state'),
       newBatch: translate('newBatch'),
       empty: translate('empty'),
@@ -100,8 +100,8 @@ export const useSettlements = () => {
       error: translate('error'),
       forbidden: translate('forbidden'),
       forbiddenHint: translate('forbiddenHint'),
-      noHost: translate('noHost'),
-      noHostHint: translate('noHostHint'),
+      noOwner: translate('noOwner'),
+      noOwnerHint: translate('noOwnerHint'),
     },
   };
 };

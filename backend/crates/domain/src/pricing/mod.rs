@@ -30,11 +30,11 @@ where
     http::guest_routes::<S>()
 }
 
-pub fn host_routes<S>() -> Router<S>
+pub fn owner_routes<S>() -> Router<S>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
-    http::host_routes::<S>()
+    http::owner_routes::<S>()
 }
 
 pub fn admin_routes<S>() -> Router<S>

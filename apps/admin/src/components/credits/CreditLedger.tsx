@@ -1,10 +1,10 @@
 import { EmptyState, PagedTable } from '@mungini/ui-web';
 import { useCreditLedger } from '@/hooks/credits/useCreditLedger';
 
-type Props = { hostId: string | null; reloadToken: number; timezone: string };
+type Props = { ownerId: string | null; reloadToken: number; timezone: string };
 
-export default function CreditLedger({ hostId, reloadToken, timezone }: Props) {
-  const view = useCreditLedger(hostId, reloadToken, timezone);
+export default function CreditLedger({ ownerId, reloadToken, timezone }: Props) {
+  const view = useCreditLedger(ownerId, reloadToken, timezone);
   return (
     <div className="border-t border-border pt-3">
       <p className="text-label text-muted-foreground">{view.labels.title}</p>

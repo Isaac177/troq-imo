@@ -13,6 +13,14 @@ pub async fn purge_search_events(kernel: &Kernel, batch: i64) -> Result<usize> {
     domain::guests::purge_search_events(kernel, batch).await
 }
 
+pub async fn expire_offers(kernel: &Kernel, batch: i64) -> Result<usize> {
+    domain::announcements::expire_offers(kernel, batch).await
+}
+
+pub async fn remind_expiring_offers(kernel: &Kernel, batch: i64) -> Result<usize> {
+    domain::announcements::remind_expiring(kernel, batch).await
+}
+
 pub async fn deliver_notifications(
     kernel: &Kernel,
     config: &NotificationsConfig,

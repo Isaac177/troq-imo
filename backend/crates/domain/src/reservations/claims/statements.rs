@@ -11,7 +11,7 @@ use crate::reservations::codes::{CLAIM_NOT_FOUND, STATEMENT_BODY_INVALID, STATEM
 const MAX_CHARS: usize = 2000;
 
 pub fn clean(input: &StatementInput) -> Result<String> {
-    if input.party != "HOST" && input.party != "GUEST" {
+    if input.party != "OWNER" && input.party != "GUEST" {
         return Err(Error::bad_request(STATEMENT_PARTY_INVALID));
     }
     let body = input.body.trim().to_string();
@@ -73,8 +73,8 @@ mod tests {
     fn statements_need_a_known_party_and_a_bounded_body() {
         let input = |party: &str, body: &str| StatementInput { party: party.into(), body: body.into() };
         assert!(clean(&input("OTHER", "x")).is_err());
-        assert!(clean(&input("HOST", "  ")).is_err());
+        assert!(clean(&input("OWNER", "  ")).is_err());
         assert!(clean(&input("GUEST", &"x".repeat(MAX_CHARS + 1))).is_err());
-        assert_eq!(clean(&input("HOST", " text ")).unwrap(), "text");
+        assert_eq!(clean(&input("OWNER", " text ")).unwrap(), "text");
     }
 }

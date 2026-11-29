@@ -8,7 +8,7 @@ use kernel::storage::Storage;
 use serde_json::json;
 use sqlx::PgPool;
 
-use super::access::{ensure_host_city, ensure_member, template_for};
+use super::access::{ensure_owner_city, ensure_member, template_for};
 use super::queries;
 use super::types::{TemplateInput, TemplateListQuery, TemplateView};
 use super::validation::{status, validate};
@@ -41,7 +41,7 @@ pub async fn list(
     page: PageRequest,
     as_admin: bool,
 ) -> Result<Page<TemplateView>> {
-    ensure_member(actor, query.host_id.as_deref().unwrap_or(""), PROPERTIES_READ, as_admin)?;
+    ensure_member(actor, query.owner_id.as_deref().unwrap_or(""), PROPERTIES_READ, as_admin)?;
     let mut result = queries::list(pool, actor.city, query, page).await?;
     attach_covers(pool, storage, &mut result.items).await?;
     Ok(result)
@@ -55,19 +55,19 @@ pub async fn create(
     as_admin: bool,
 ) -> Result<TemplateView> {
     actor.ensure_writable()?;
-    ensure_member(actor, &input.host_id, PROPERTIES_CONFIGURE, as_admin)?;
+    ensure_member(actor, &input.owner_id, PROPERTIES_CONFIGURE, as_admin)?;
     let amount = validate(&input)?;
     ensure_selectable(pool, input.category_code.trim(), None).await?;
     let id = new_id("template");
     let mut tx = pool.begin().await?;
-    ensure_host_city(&mut tx, &input.host_id, actor.city).await?;
+    ensure_owner_city(&mut tx, &input.owner_id, actor.city).await?;
     queries::insert(&mut tx, &id, actor.city, &input, amount).await?;
     audit::record(&mut tx, &actor.audit(), AuditEntry {
         action: "accommodation_template.create",
         resource_type: "accommodation_template",
         resource_id: &id,
         reason: None,
-        change: json!({ "hostId": input.host_id }),
+        change: json!({ "ownerId": input.owner_id }),
     })
     .await?;
     tx.commit().await?;
@@ -84,7 +84,7 @@ pub async fn update(
 ) -> Result<TemplateView> {
     actor.ensure_writable()?;
     let current = template_for(pool, actor, template_id, PROPERTIES_CONFIGURE, as_admin).await?;
-    if current.operator_id != input.host_id.trim() {
+    if current.operator_id != input.owner_id.trim() {
         return Err(Error::not_found(TEMPLATE_NOT_FOUND));
     }
     let amount = validate(&input)?;

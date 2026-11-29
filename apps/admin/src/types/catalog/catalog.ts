@@ -33,7 +33,7 @@ export type CatalogCategoryInput = components['schemas']['CategoryInput'];
 export type CatalogSavedItem = components['schemas']['SavedCatalogItem'];
 export type CatalogTemplate = Omit<components['schemas']['TemplateView'], 'accessibility'> & { accessibility: string[] };
 export type CatalogTemplateInput = components['schemas']['TemplateInput'];
-export type CatalogHost = components['schemas']['AdminHostView'];
+export type CatalogOwner = components['schemas']['AdminOwnerView'];
 export type CatalogCity = components['schemas']['CityView'];
 export type CatalogMedia = components['schemas']['PropertyMediaView'] & { url: string | null };
 
@@ -73,7 +73,7 @@ export type CategoryListQuery = {
 };
 
 export type TemplateListQuery = {
-  hostId: string;
+  ownerId: string;
   search: string;
   status: string;
   categoryCode: string;

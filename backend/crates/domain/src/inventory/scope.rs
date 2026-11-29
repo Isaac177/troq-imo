@@ -10,7 +10,7 @@ use super::messages::PROPERTY_NOT_FOUND;
 #[derive(Debug, Clone)]
 pub struct PropertyRef {
     pub id: String,
-    pub host_id: String,
+    pub owner_id: String,
     pub city: City,
     pub timezone: String,
 }
@@ -22,12 +22,12 @@ pub async fn load(pool: &PgPool, property_id: &str) -> Result<PropertyRef> {
     .bind(property_id)
     .fetch_optional(pool)
     .await?;
-    let (id, host_id, city, timezone) =
+    let (id, owner_id, city, timezone) =
         row.ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))?;
-    Ok(PropertyRef { id, host_id, city: City::from_code(&city)?, timezone })
+    Ok(PropertyRef { id, owner_id, city: City::from_code(&city)?, timezone })
 }
 
-pub async fn host_property(
+pub async fn owner_property(
     pool: &PgPool,
     actor: &Actor,
     property_id: &str,
@@ -35,7 +35,7 @@ pub async fn host_property(
 ) -> Result<PropertyRef> {
     let property = load(pool, property_id).await?;
     actor.ensure_city(property.city)?;
-    actor.ensure_host_scope(permission, &property.host_id, &property.id)?;
+    actor.ensure_owner_scope(permission, &property.owner_id, &property.id)?;
     Ok(property)
 }
 
@@ -56,7 +56,7 @@ pub async fn actor_property(
     if as_admin {
         admin_property(pool, actor, property_id).await
     } else {
-        host_property(pool, actor, property_id, permission).await
+        owner_property(pool, actor, property_id, permission).await
     }
 }
 

@@ -14,7 +14,7 @@ use crate::billing::validators::{
     PROMOTIONAL_REASON,
 };
 
-pub async fn topup(pool: &PgPool, actor: &Actor, host_id: &str, input: TopupInput) -> Result<BalanceView> {
+pub async fn topup(pool: &PgPool, actor: &Actor, owner_id: &str, input: TopupInput) -> Result<BalanceView> {
     scope::require_staff(actor)?;
     ensure_topup_reason(&input.reason_code)?;
     let amount_minor = parse_amount_minor(&input.amount)?;
@@ -25,13 +25,13 @@ pub async fn topup(pool: &PgPool, actor: &Actor, host_id: &str, input: TopupInpu
     if input.reason_code != PROMOTIONAL_REASON && payment_ref.is_none() {
         return Err(Error::bad_request(PAYMENT_REF_REQUIRED));
     }
-    scope::ensure_host(pool, host_id, actor.city).await?;
+    scope::ensure_owner(pool, owner_id, actor.city).await?;
     let mut tx = pool.begin().await?;
     let balance = ledger::apply(
         &mut tx,
         NewEntry {
             city: actor.city,
-            host_id,
+            owner_id,
             entry_type: EntryType::Topup,
             amount_minor,
             reservation_id: None,
@@ -48,17 +48,17 @@ pub async fn topup(pool: &PgPool, actor: &Actor, host_id: &str, input: TopupInpu
         AuditEntry {
             action: "credit.topup",
             resource_type: "operator",
-            resource_id: host_id,
+            resource_id: owner_id,
             reason: Some(input.reason_code.as_str()),
             change: json!({ "amountMinor": amount_minor, "balanceAfterMinor": balance, "paymentRef": payment_ref }),
         },
     )
     .await?;
     tx.commit().await?;
-    Ok(BalanceView { host_id: host_id.to_string(), balance: wire(balance) })
+    Ok(BalanceView { owner_id: owner_id.to_string(), balance: wire(balance) })
 }
 
-pub async fn adjust(pool: &PgPool, actor: &Actor, host_id: &str, input: AdjustInput) -> Result<BalanceView> {
+pub async fn adjust(pool: &PgPool, actor: &Actor, owner_id: &str, input: AdjustInput) -> Result<BalanceView> {
     scope::require_staff(actor)?;
     ensure_adjust_reason(&input.reason_code)?;
     let magnitude = parse_amount_minor(&input.amount)?;
@@ -69,13 +69,13 @@ pub async fn adjust(pool: &PgPool, actor: &Actor, host_id: &str, input: AdjustIn
     };
     let note = clean(&input.note);
     check_note(note)?;
-    scope::ensure_host(pool, host_id, actor.city).await?;
+    scope::ensure_owner(pool, owner_id, actor.city).await?;
     let mut tx = pool.begin().await?;
     let balance = ledger::apply(
         &mut tx,
         NewEntry {
             city: actor.city,
-            host_id,
+            owner_id,
             entry_type: EntryType::Adjustment,
             amount_minor,
             reservation_id: None,
@@ -92,12 +92,12 @@ pub async fn adjust(pool: &PgPool, actor: &Actor, host_id: &str, input: AdjustIn
         AuditEntry {
             action: "credit.adjust",
             resource_type: "operator",
-            resource_id: host_id,
+            resource_id: owner_id,
             reason: Some(input.reason_code.as_str()),
             change: json!({ "amountMinor": amount_minor, "direction": input.direction, "balanceAfterMinor": balance }),
         },
     )
     .await?;
     tx.commit().await?;
-    Ok(BalanceView { host_id: host_id.to_string(), balance: wire(balance) })
+    Ok(BalanceView { owner_id: owner_id.to_string(), balance: wire(balance) })
 }

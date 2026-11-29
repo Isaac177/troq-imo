@@ -13,8 +13,8 @@ use super::rules::{
 };
 use super::types::{CaseView, CloseCaseInput, OpenCaseInput};
 use crate::reservations::codes::{
-    CASE_HOST_MISMATCH, CASE_HOST_REQUIRED, CASE_NOT_FOUND, CASE_RESERVATION_REQUIRED, CASE_VERSION_CONFLICT,
-    CLAIM_AMOUNT_REQUIRED, DAMAGE_CLAIM_NEEDS_CHECKOUT, HOST_NOT_FOUND, RESERVATION_NOT_FOUND,
+    CASE_OWNER_MISMATCH, CASE_OWNER_REQUIRED, CASE_NOT_FOUND, CASE_RESERVATION_REQUIRED, CASE_VERSION_CONFLICT,
+    CLAIM_AMOUNT_REQUIRED, DAMAGE_CLAIM_NEEDS_CHECKOUT, OWNER_NOT_FOUND, RESERVATION_NOT_FOUND,
 };
 use crate::reservations::events::{self, types::{CASE_CLOSED, CASE_OPENED, DAMAGE_CLAIMED}};
 use crate::reservations::links::settings;
@@ -34,7 +34,7 @@ pub async fn open_case(kernel: &Kernel, actor: &Actor, input: OpenCaseInput) -> 
     };
     let by_guest = reservation.as_ref().is_some_and(|row| row.guest_user_id == user);
 
-    let host_id = if by_guest {
+    let owner_id = if by_guest {
         ensure_openable(&input.case_type, true)?;
         reservation
             .as_ref()
@@ -43,17 +43,17 @@ pub async fn open_case(kernel: &Kernel, actor: &Actor, input: OpenCaseInput) -> 
     } else {
         ensure_openable(&input.case_type, false)?;
         actor.require(CASES_WRITE)?;
-        let host = match (&reservation, input.host_id.as_deref()) {
-            (Some(row), Some(requested)) if row.operator_id != requested => return Err(Error::bad_request(CASE_HOST_MISMATCH)),
+        let owner = match (&reservation, input.owner_id.as_deref()) {
+            (Some(row), Some(requested)) if row.operator_id != requested => return Err(Error::bad_request(CASE_OWNER_MISMATCH)),
             (Some(row), _) => row.operator_id.clone(),
             (None, Some(requested)) => requested.to_string(),
-            (None, None) => return Err(Error::bad_request(CASE_HOST_REQUIRED)),
+            (None, None) => return Err(Error::bad_request(CASE_OWNER_REQUIRED)),
         };
-        if !actor.access.is_member_of(&host) {
-            return Err(Error::not_found(HOST_NOT_FOUND));
+        if !actor.access.is_member_of(&owner) {
+            return Err(Error::not_found(OWNER_NOT_FOUND));
         }
-        actor.require_scoped(CASES_WRITE, Some(host.as_str()), None)?;
-        host
+        actor.require_scoped(CASES_WRITE, Some(owner.as_str()), None)?;
+        owner
     };
 
     let claim_amount = if input.case_type == "DAMAGE_CLAIM" {
@@ -83,7 +83,7 @@ pub async fn open_case(kernel: &Kernel, actor: &Actor, input: OpenCaseInput) -> 
         &NewCase {
             id: &case_id,
             city,
-            operator_id: &host_id,
+            operator_id: &owner_id,
             reservation_id: input.reservation_id.as_deref(),
             case_type: &input.case_type,
             reason: &reason,
@@ -100,7 +100,7 @@ pub async fn open_case(kernel: &Kernel, actor: &Actor, input: OpenCaseInput) -> 
             resource_type: "case",
             resource_id: &case_id,
             reason: Some(&reason),
-            change: json!({ "caseType": input.case_type, "operatorId": host_id }),
+            change: json!({ "caseType": input.case_type, "operatorId": owner_id }),
         },
     )
     .await?;
@@ -110,7 +110,7 @@ pub async fn open_case(kernel: &Kernel, actor: &Actor, input: OpenCaseInput) -> 
         "case",
         &case_id,
         CASE_OPENED,
-        json!({ "caseId": case_id, "operatorId": host_id, "caseType": input.case_type }),
+        json!({ "caseId": case_id, "operatorId": owner_id, "caseType": input.case_type }),
     )
     .await?;
     if let (Some(amount), Some(reservation_id)) = (claim_amount.as_deref(), input.reservation_id.as_deref()) {

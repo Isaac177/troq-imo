@@ -13,9 +13,9 @@ export const adminReports = {
   reviews: 'Published reviews',
   rating: 'Average rating',
   unavailable: 'No ratings',
-  hostsTitle: 'Host breakdown',
-  hostsSubtitle: 'Bookings, revenue and commission per host for the selected date range.',
-  host: 'Host',
+  ownersTitle: 'Owner breakdown',
+  ownersSubtitle: 'Bookings, revenue and commission per owner for the selected date range.',
+  owner: 'Owner',
   bookings: 'Bookings',
   cancellations: 'Cancellations',
   grossRevenue: 'Gross revenue (CDF)',
@@ -23,7 +23,7 @@ export const adminReports = {
   nightsSold: 'Nights sold',
   pendingRequests: 'Pending requests',
   openCases: 'Open cases',
-  hostsEmpty: 'No host activity in this date range.',
-  hostsError: 'Could not load the host breakdown.',
+  ownersEmpty: 'No owner activity in this date range.',
+  ownersError: 'Could not load the owner breakdown.',
 };
 export type AdminReports = typeof adminReports;

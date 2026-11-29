@@ -4,7 +4,7 @@ use sqlx::postgres::PgPoolOptions;
 use sqlx::PgPool;
 
 pub const PROPERTY: &str = "seed-prop-goma-lakeside";
-pub const HOST: &str = "seed-host-goma-lake";
+pub const OWNER: &str = "seed-owner-goma-lake";
 
 pub async fn test_pool() -> PgPool {
     let url = std::env::var("MUNGINI_TEST_DATABASE_URL")
@@ -39,7 +39,7 @@ pub async fn insert_reservation(pool: &PgPool, id: &str, state: &str, mode: &str
         .bind(id)
         .bind(reference)
         .bind(PROPERTY)
-        .bind(HOST)
+        .bind(OWNER)
         .bind(state)
         .bind(mode)
         .execute(pool)

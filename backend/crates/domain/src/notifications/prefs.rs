@@ -120,7 +120,7 @@ mod tests {
 
     #[test]
     fn event_rule_beats_category_beats_wildcard() {
-        let def = catalog::find(catalog::MESSAGE_HOST).unwrap();
+        let def = catalog::find(catalog::MESSAGE_OWNER).unwrap();
         let rows = vec![
             ("u1".to_string(), "*".to_string(), all_off()),
             ("u1".to_string(), "category:stays".to_string(), Channels { in_app: true, push: false, email: false }),
@@ -132,7 +132,7 @@ mod tests {
 
     #[test]
     fn urgent_events_always_keep_in_app_and_email() {
-        let def = catalog::find(catalog::PROPERTY_SUSPENDED_HOST).unwrap();
+        let def = catalog::find(catalog::PROPERTY_SUSPENDED_OWNER).unwrap();
         let rows = vec![("u1".to_string(), "*".to_string(), all_off())];
         let channels = resolve(&rows, &["u1".to_string()], def)["u1"];
         assert!(channels.in_app && channels.email && !channels.push);
@@ -142,7 +142,7 @@ mod tests {
     fn only_known_keys_are_accepted() {
         assert!(valid_key("*"));
         assert!(valid_key("category:stays"));
-        assert!(valid_key("stay.message.host"));
+        assert!(valid_key("stay.message.owner"));
         assert!(!valid_key("category:orders"));
         assert!(!valid_key("order.created.merchant"));
     }

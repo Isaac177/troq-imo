@@ -16,7 +16,7 @@ use crate::inventory::messages::{
     ASSIGNMENT_NOT_FOUND, ASSIGNMENT_RESERVATION_CHANGED, ASSIGNMENT_SAME_UNIT, ASSIGNMENT_STATE_INVALID,
     ITEM_NOT_FOUND, UNIT_INCOMPATIBLE, UNIT_TURNOVER_BUFFER, UNIT_UNAVAILABLE,
 };
-use crate::inventory::scope::{host_property, lock_property, PropertyRef};
+use crate::inventory::scope::{owner_property, lock_property, PropertyRef};
 
 fn assignable(state: &str) -> bool {
     state == "CONFIRMED" || state == "CHECKED_IN"
@@ -31,7 +31,7 @@ async fn item_with_scope(
     let item = queries::item_context(pool, item_id)
         .await?
         .ok_or_else(|| Error::not_found(ITEM_NOT_FOUND))?;
-    let property = host_property(pool, actor, &item.property_id, permission).await?;
+    let property = owner_property(pool, actor, &item.property_id, permission).await?;
     Ok((item, property))
 }
 

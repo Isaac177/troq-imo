@@ -4,7 +4,7 @@ use super::reservation_types::ReservationFilter;
 
 pub struct Filters<'a> {
     pub state: Option<&'a str>,
-    pub host: Option<&'a str>,
+    pub owner: Option<&'a str>,
     pub property: Option<&'a str>,
     pub search: Option<String>,
 }
@@ -22,7 +22,7 @@ pub fn validated(filter: &ReservationFilter) -> Result<Filters<'_>> {
     }
     let search = non_empty(filter.search.as_deref())
         .map(|value| format!("%{}%", value.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_")));
-    Ok(Filters { state, host: non_empty(filter.host_id.as_deref()), property: non_empty(filter.property_id.as_deref()), search })
+    Ok(Filters { state, owner: non_empty(filter.owner_id.as_deref()), property: non_empty(filter.property_id.as_deref()), search })
 }
 
 #[cfg(test)]

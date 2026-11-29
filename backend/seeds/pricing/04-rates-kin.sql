@@ -21,5 +21,5 @@ ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO stay_promotion_funding (city_id, "promotionId", "fundedBy", "updatedByUserId")
 VALUES
-    ('KIN', 'seed-promo-kin-apartment-long', 'PLATFORM', 'seed-user-kin-host')
+    ('KIN', 'seed-promo-kin-apartment-long', 'PLATFORM', 'seed-user-kin-owner')
 ON CONFLICT ("promotionId") DO NOTHING;

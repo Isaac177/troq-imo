@@ -15,7 +15,7 @@ pub struct PropertyRow {
     pub description: String,
     pub timezone: String,
     pub verification_status: String,
-    pub host_name: String,
+    pub owner_name: String,
 }
 
 #[derive(Debug, Clone, FromRow)]
@@ -61,7 +61,7 @@ pub struct UnitImageRow {
 
 pub async fn published_count(pool: &PgPool, city: City) -> Result<i64> {
     let sql = format!(
-        r#"SELECT COUNT(*) FROM stay_properties p JOIN hosts h ON h.id = p."operatorId"
+        r#"SELECT COUNT(*) FROM stay_properties p JOIN owners h ON h.id = p."operatorId"
            WHERE p.city_id = $1 AND {}"#,
         listed("p", "h")
     );
@@ -70,7 +70,7 @@ pub async fn published_count(pool: &PgPool, city: City) -> Result<i64> {
 
 pub async fn property_is_listed(pool: &PgPool, city: City, property_id: &str) -> Result<bool> {
     let sql = format!(
-        r#"SELECT EXISTS (SELECT 1 FROM stay_properties p JOIN hosts h ON h.id = p."operatorId"
+        r#"SELECT EXISTS (SELECT 1 FROM stay_properties p JOIN owners h ON h.id = p."operatorId"
            WHERE p.id = $1 AND p.city_id = $2 AND {})"#,
         listed("p", "h")
     );
@@ -85,8 +85,8 @@ pub async fn published_property(
 ) -> Result<Option<PropertyRow>> {
     let sql = format!(
         r#"SELECT p.id, {name} AS name, {description} AS description, p.timezone,
-                  p."verificationStatus" AS verification_status, h.display_name AS host_name
-           FROM stay_properties p JOIN hosts h ON h.id = p."operatorId"
+                  p."verificationStatus" AS verification_status, h.display_name AS owner_name
+           FROM stay_properties p JOIN owners h ON h.id = p."operatorId"
            WHERE p.id = $1 AND p.city_id = $2 AND {listed}"#,
         name = property_name("p", "$3"),
         description = property_description("p", "$3"),
@@ -158,7 +158,7 @@ pub async fn public_media(pool: &PgPool, city: City, media_id: &str, locale: &st
         r#"SELECT m.id, {alt}, m."isCover" AS is_cover, m."mimeType" AS mime_type, m."storageKey" AS storage_key
            FROM stay_property_media m
            JOIN stay_properties p ON p.id = m."propertyId"
-           JOIN hosts h ON h.id = p."operatorId"
+           JOIN owners h ON h.id = p."operatorId"
            WHERE m.id = $1 AND m.status = 'READY' AND m."storageKey" IS NOT NULL
              AND p.city_id = $2 AND {listed}"#,
         alt = media_alt("m", "$3"),
@@ -184,7 +184,7 @@ pub async fn public_template_media(
            WHERE m.id = $1 AND m.status = 'READY' AND m."storageKey" IS NOT NULL AND EXISTS (
                SELECT 1 FROM stay_unit_types u
                JOIN stay_properties p ON p.id = u."propertyId"
-               JOIN hosts h ON h.id = p."operatorId"
+               JOIN owners h ON h.id = p."operatorId"
                WHERE u."templateId" = m."templateId" AND u.status = 'ACTIVE' AND p.city_id = $2 AND {listed})"#,
         alt = template_media_alt("m", "$3"),
         listed = listed("p", "h")

@@ -96,7 +96,7 @@ pub struct CatalogView {
 
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct HostReferenceView {
+pub struct OwnerReferenceView {
     pub kinds: Vec<String>,
     pub document_kinds: Vec<String>,
     pub approve_reasons: Vec<String>,

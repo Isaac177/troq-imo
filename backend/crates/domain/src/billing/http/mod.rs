@@ -1,23 +1,23 @@
 mod admin_credits;
 mod admin_rates;
 mod extract;
-mod host;
+mod owner;
 
-use axum::routing::{get, post, put};
+use axum::routing::{get, post};
 use axum::Router;
 use kernel::KernelState;
 use utoipa::OpenApi;
 
-pub fn host_routes<S>() -> Router<S>
+pub fn owner_routes<S>() -> Router<S>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
-        .route("/credits", get(host::summary::<S>))
-        .route("/credits/ledger", get(host::ledger::<S>))
+        .route("/credits", get(owner::summary::<S>))
+        .route("/credits/ledger", get(owner::ledger::<S>))
         .route("/commission-settlements", get(crate::billing::settlements::settlements::<S>))
         .route("/commission-settlements/:settlement_id", get(crate::billing::settlements::settlement::<S>))
-        .route("/hosts/:host_id/payout-account", get(crate::billing::payouts::host_get::<S>).put(crate::billing::payouts::host_set::<S>))
+        .route("/owners/:owner_id/payout-account", get(crate::billing::payouts::owner_get::<S>).put(crate::billing::payouts::owner_set::<S>))
 }
 
 pub fn admin_routes<S>() -> Router<S>
@@ -26,17 +26,17 @@ where
 {
     Router::new()
         .route(
-            "/commission/hosts/:host_id/rate",
+            "/commission/owners/:owner_id/rate",
             get(admin_rates::current::<S>).post(admin_rates::set::<S>),
         )
-        .route("/commission/hosts/:host_id/rate/history", get(admin_rates::history::<S>))
+        .route("/commission/owners/:owner_id/rate/history", get(admin_rates::history::<S>))
         .route("/credits/accounts", get(admin_credits::list::<S>))
         .route("/credits/summary", get(admin_credits::summary::<S>))
-        .route("/credits/hosts/:host_id", get(admin_credits::detail::<S>))
-        .route("/credits/hosts/:host_id/ledger", get(admin_credits::ledger_page::<S>))
-        .route("/credits/hosts/:host_id/topup", post(admin_credits::topup::<S>))
-        .route("/credits/hosts/:host_id/adjust", post(admin_credits::adjust::<S>))
-        .route("/hosts/:host_id/payout-account", get(crate::billing::payouts::admin_get::<S>))
+        .route("/credits/owners/:owner_id", get(admin_credits::detail::<S>))
+        .route("/credits/owners/:owner_id/ledger", get(admin_credits::ledger_page::<S>))
+        .route("/credits/owners/:owner_id/topup", post(admin_credits::topup::<S>))
+        .route("/credits/owners/:owner_id/adjust", post(admin_credits::adjust::<S>))
+        .route("/owners/:owner_id/payout-account", get(crate::billing::payouts::admin_get::<S>))
         .route("/commission-settlements", get(crate::billing::settlements::admin_settlements::<S>).post(crate::billing::settlement_writes::create_handler::<S>))
         .route("/commission-settlements/:batch_id", get(crate::billing::settlements::admin_settlement::<S>))
         .route("/commission-settlements/:batch_id/approve", post(crate::billing::settlement_writes::approve_handler::<S>))
@@ -46,12 +46,12 @@ where
 
 #[derive(OpenApi)]
 #[openapi(paths(
-    host::summary,
-    host::ledger,
+    owner::summary,
+    owner::ledger,
     crate::billing::settlements::settlements,
     crate::billing::settlements::settlement,
-    crate::billing::payouts::host_get,
-    crate::billing::payouts::host_set,
+    crate::billing::payouts::owner_get,
+    crate::billing::payouts::owner_set,
     crate::billing::payouts::admin_get,
     crate::billing::settlement_writes::create_handler,
     crate::billing::settlements::admin_settlements,

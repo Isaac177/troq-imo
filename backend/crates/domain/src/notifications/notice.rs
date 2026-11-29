@@ -14,6 +14,7 @@ pub struct Notice {
     pub entity: Option<(String, String)>,
     pub actor_id: Option<String>,
     pub dedupe_key: Option<String>,
+    pub platform_permissions: Option<&'static [&'static str]>,
 }
 
 impl Notice {
@@ -25,8 +26,22 @@ impl Notice {
         Self::new(event, Target::PlatformTeam)
     }
 
+    pub fn platform_team_for(event: &'static str, permissions: &'static [&'static str]) -> Self {
+        let mut notice = Self::new(event, Target::PlatformTeam);
+        notice.platform_permissions = Some(permissions);
+        notice
+    }
+
     fn new(event: &'static str, target: Target) -> Self {
-        Self { event, target, params: Map::new(), entity: None, actor_id: None, dedupe_key: None }
+        Self {
+            event,
+            target,
+            params: Map::new(),
+            entity: None,
+            actor_id: None,
+            dedupe_key: None,
+            platform_permissions: None,
+        }
     }
 
     pub fn param(mut self, key: &str, value: impl Into<Value>) -> Self {
@@ -57,7 +72,7 @@ mod tests {
 
     #[test]
     fn builder_collects_params_entity_and_dedupe() {
-        let notice = Notice::user("stay.message.host", "u1")
+        let notice = Notice::user("stay.message.owner", "u1")
             .param("preview", "hi")
             .entity("reservation", "r1")
             .dedupe("k")

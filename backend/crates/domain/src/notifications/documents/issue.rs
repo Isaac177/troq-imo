@@ -55,14 +55,14 @@ pub async fn issue(
     let Some(built) = build(engine, root, brand, kind, snapshot, locale).await.map_err(internal)? else {
         return Ok(None);
     };
-    let host_id = text(snapshot, "hostId").or_else(|| text(snapshot, "operatorId"));
+    let owner_id = text(snapshot, "ownerId").or_else(|| text(snapshot, "operatorId"));
     let request = StoreRequest {
         city,
         kind,
         locale: locale.code(),
         entity_id: &entity_id,
         guest_user_id: text(snapshot, "guestUserId"),
-        host_id,
+        owner_id,
         created_by: "notifications",
         source_delivery_id: delivery_id,
     };

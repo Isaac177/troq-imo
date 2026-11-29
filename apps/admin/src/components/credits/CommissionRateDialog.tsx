@@ -1,10 +1,10 @@
 import { Button, Dialog, Input, Select, Textarea } from '@mungini/ui-web';
 import { useCommissionRateDialog } from '@/hooks/credits/useCommissionRateDialog';
 
-type Props = { hostId: string | null; currentBps: number; open: boolean; onOpenChange: (open: boolean) => void; onSaved: () => void };
+type Props = { ownerId: string | null; currentBps: number; open: boolean; onOpenChange: (open: boolean) => void; onSaved: () => void };
 
-export default function CommissionRateDialog({ hostId, currentBps, open, onOpenChange, onSaved }: Props) {
-  const view = useCommissionRateDialog(hostId, currentBps, open, () => onOpenChange(false), onSaved);
+export default function CommissionRateDialog({ ownerId, currentBps, open, onOpenChange, onSaved }: Props) {
+  const view = useCommissionRateDialog(ownerId, currentBps, open, () => onOpenChange(false), onSaved);
   return (
     <Dialog
       open={open}

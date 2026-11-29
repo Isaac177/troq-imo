@@ -11,7 +11,7 @@ use crate::properties::revisions::content::ListingContent;
 use crate::properties::scope::{admin_property, property_for};
 use kernel::permissions::names::PROPERTIES_WRITE;
 
-pub async fn host_lifecycle(pool: &PgPool, actor: &Actor, property_id: &str, input: LifecycleInput) -> Result<PropertyView> {
+pub async fn owner_lifecycle(pool: &PgPool, actor: &Actor, property_id: &str, input: LifecycleInput) -> Result<PropertyView> {
     property_for(pool, actor, property_id, PROPERTIES_WRITE).await?;
     lifecycle::apply(pool, actor, property_id, input, false).await
 }

@@ -8,7 +8,7 @@ import type { CommissionRateRow } from '@/types/credits/credits';
 
 const PAGE_SIZE = 10;
 
-export const useCommissionRateHistory = (hostId: string | null, reloadToken: number, timezone: string) => {
+export const useCommissionRateHistory = (ownerId: string | null, reloadToken: number, timezone: string) => {
   const { t, i18n } = useTranslation('adminCredits');
   const translate = t as unknown as (key: string) => string;
   const { client } = useSession();
@@ -23,14 +23,14 @@ export const useCommissionRateHistory = (hostId: string | null, reloadToken: num
     setTotal(0);
     setPage(1);
     setError(null);
-  }, [hostId]);
+  }, [ownerId]);
 
   useEffect(() => {
-    if (!hostId) return;
+    if (!ownerId) return;
     let active = true;
     setLoading(true);
     setError(null);
-    void getCommissionRateHistory(client, hostId, page, PAGE_SIZE).then((result) => {
+    void getCommissionRateHistory(client, ownerId, page, PAGE_SIZE).then((result) => {
       if (!active) return;
       setLoading(false);
       if (result.error || !result.data) {
@@ -45,7 +45,7 @@ export const useCommissionRateHistory = (hostId: string | null, reloadToken: num
     return () => {
       active = false;
     };
-  }, [client, hostId, page, reloadToken, translate]);
+  }, [client, ownerId, page, reloadToken, translate]);
 
   const percent = (bps: number) => new Intl.NumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
   const reasonLabel = (value: string) => {

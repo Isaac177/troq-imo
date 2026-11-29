@@ -3,7 +3,7 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { addDays, formatCdf } from '@mungini/utils';
 import type { TableColumn } from '@mungini/ui-web';
-import { adminApi, type HostFigures } from '@/services/admin/admin.api';
+import { adminApi, type OwnerFigures } from '@/services/admin/admin.api';
 import type { components } from '@mungini/api';
 
 const PAGE_SIZE = 20;
@@ -16,7 +16,7 @@ export const useAdminDashboard = () => {
   const api = useMemo(() => adminApi(client), [client]);
   const [range, setRange] = useState<{ start: string | null; end: string | null }>({ start: addDays(today(), -29), end: today() });
   const [totals, setTotals] = useState<components['schemas']['DashboardSummary'] | null>(null);
-  const [hosts, setHosts] = useState<HostFigures[]>([]);
+  const [owners, setOwners] = useState<OwnerFigures[]>([]);
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -27,29 +27,29 @@ export const useAdminDashboard = () => {
     let active = true;
     setLoading(true);
     setError(null);
-    void Promise.all([api.dashboard(range.start, range.end), api.hostFigures(range.start, range.end, page, PAGE_SIZE)]).then(([summary, hostPage]) => {
+    void Promise.all([api.dashboard(range.start, range.end), api.ownerFigures(range.start, range.end, page, PAGE_SIZE)]).then(([summary, ownerPage]) => {
       if (!active) return;
       setLoading(false);
-      if (summary.error || hostPage.error) {
+      if (summary.error || ownerPage.error) {
         setError(t('error'));
         return;
       }
       setTotals(summary.data);
-      setHosts(hostPage.data?.items ?? []);
-      setTotal(hostPage.data?.total ?? 0);
+      setOwners(ownerPage.data?.items ?? []);
+      setTotal(ownerPage.data?.total ?? 0);
     });
     return () => {
       active = false;
     };
   }, [api, range.start, range.end, page, city, t]);
 
-  const columns: TableColumn<HostFigures>[] = [
+  const columns: TableColumn<OwnerFigures>[] = [
     {
-      key: 'host',
-      header: t('hostName'),
+      key: 'owner',
+      header: t('ownerName'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.hostName}</p>
+          <p className="truncate font-medium text-foreground">{row.ownerName}</p>
           <p className="truncate text-label text-muted-foreground">{row.city}</p>
         </div>
       ),
@@ -80,7 +80,7 @@ export const useAdminDashboard = () => {
     range,
     setRange,
     totals,
-    hosts,
+    owners,
     page,
     setPage,
     total,
@@ -97,9 +97,9 @@ export const useAdminDashboard = () => {
       pending: t('pendingRequests'),
       openCases: t('openCases'),
       credit: t('creditBalance'),
-      hosts: t('dashboardHosts'),
+      owners: t('dashboardOwners'),
       error: t('error'),
-      status: (status: string) => translate(`hostStatuses.${status}`),
+      status: (status: string) => translate(`ownerStatuses.${status}`),
     },
     values: {
       revenue: formatCdf(totals?.totals.revenue, i18n.language, 0),

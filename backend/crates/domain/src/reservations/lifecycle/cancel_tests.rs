@@ -7,7 +7,7 @@ use sqlx::PgPool;
 
 use super::cancel_guest::cancel_stay_in;
 use super::types::CancelStayInput;
-use crate::reservations::test_support::{fresh_night, test_pool, HOST, PROPERTY};
+use crate::reservations::test_support::{fresh_night, test_pool, OWNER, PROPERTY};
 
 const POOL: &str = "seed-pool-goma-room";
 const GUEST: &str = "seed-guest-goma-1";
@@ -60,7 +60,7 @@ async fn confirmed_stay(pool: &PgPool, night: NaiveDate, deadline: &str, penalty
     .bind(&reservation)
     .bind(&reference)
     .bind(PROPERTY)
-    .bind(HOST)
+    .bind(OWNER)
     .bind(GUEST)
     .bind(&contract)
     .execute(pool)

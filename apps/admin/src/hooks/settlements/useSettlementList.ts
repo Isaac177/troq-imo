@@ -7,9 +7,9 @@ import type { Settlement } from '@/types/settlements/settlements';
 
 const PAGE_SIZE = 20;
 
-type Args = { hostId: string; state: string; translate: SettlementTranslate };
+type Args = { ownerId: string; state: string; translate: SettlementTranslate };
 
-export const useSettlementList = ({ hostId, state, translate }: Args) => {
+export const useSettlementList = ({ ownerId, state, translate }: Args) => {
   const { client, city } = useSession();
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<Settlement[]>([]);
@@ -21,12 +21,12 @@ export const useSettlementList = ({ hostId, state, translate }: Args) => {
 
   useEffect(() => {
     setPage(1);
-  }, [hostId, state, city]);
+  }, [ownerId, state, city]);
 
   useEffect(() => {
     setError(null);
     setForbidden(false);
-    if (!hostId) {
+    if (!ownerId) {
       setRows([]);
       setTotal(0);
       setLoading(false);
@@ -34,7 +34,7 @@ export const useSettlementList = ({ hostId, state, translate }: Args) => {
     }
     let active = true;
     setLoading(true);
-    void listSettlements(client, hostId, state, page, PAGE_SIZE).then((result) => {
+    void listSettlements(client, ownerId, state, page, PAGE_SIZE).then((result) => {
       if (!active) return;
       setLoading(false);
       if (result.error || !result.data) {
@@ -56,7 +56,7 @@ export const useSettlementList = ({ hostId, state, translate }: Args) => {
     return () => {
       active = false;
     };
-  }, [client, hostId, page, state, city, refreshToken, translate]);
+  }, [client, ownerId, page, state, city, refreshToken, translate]);
 
   useEffect(() => {
     if (!loading && !error && rows.length === 0 && page > 1) setPage((value) => value - 1);

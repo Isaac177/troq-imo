@@ -21,7 +21,7 @@ pub async fn reply_review(
     let review = queries::find(pool, actor.city, review_id)
         .await?
         .ok_or_else(|| Error::not_found(REVIEW_NOT_FOUND))?;
-    actor.ensure_host_scope(REVIEWS_WRITE, &review.operator_id, &review.property_id)?;
+    actor.ensure_owner_scope(REVIEWS_WRITE, &review.operator_id, &review.property_id)?;
     if review.status != APPROVED {
         return Err(Error::conflict(REVIEW_NOT_APPROVED));
     }

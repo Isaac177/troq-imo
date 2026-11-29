@@ -13,7 +13,7 @@ use super::defaults::{update, InventoryDefaultsInput, InventoryDefaultsResult};
 use super::feed_tokens::{
     create, feed_by_token, list, revoke, CreateFeedTokenInput, FeedTokenCreated, FeedTokenRevoked, FeedTokenView,
 };
-use super::service::{admin_calendar, host_calendar, host_feed};
+use super::service::{admin_calendar, owner_calendar, owner_feed};
 use super::types::{CalendarFeedQuery, CalendarQuery, InventoryCalendarView};
 use crate::inventory::http::{JsonBody, Params};
 use crate::inventory::messages::FEED_NOT_FOUND;
@@ -33,11 +33,11 @@ pub struct FeedTokenListQuery {
 }
 
 #[utoipa::path(
-    get, path = "/api/host/calendar", operation_id = "inventory_calendar_get",
+    get, path = "/api/owner/calendar", operation_id = "inventory_calendar_get",
     params(CalendarQuery),
     responses((status = 200, body = Envelope<InventoryCalendarView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_get<S>(
+pub async fn owner_get<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -46,7 +46,7 @@ pub async fn host_get<S>(
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
-    let view = host_calendar(state.kernel().db.pool(), &state.kernel().storage, &actor, query).await?;
+    let view = owner_calendar(state.kernel().db.pool(), &state.kernel().storage, &actor, query).await?;
     Ok(Json(Envelope::ok(view, request_id)))
 }
 
@@ -69,11 +69,11 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/host/calendar/inventory-default", operation_id = "inventory_defaults_update",
+    post, path = "/api/owner/calendar/inventory-default", operation_id = "inventory_defaults_update",
     request_body = InventoryDefaultsInput,
     responses((status = 200, body = Envelope<InventoryDefaultsResult>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn host_defaults<S>(
+pub async fn owner_defaults<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -105,11 +105,11 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/host/calendar/feed.ics", operation_id = "inventory_calendar_feed",
+    get, path = "/api/owner/calendar/feed.ics", operation_id = "inventory_calendar_feed",
     params(CalendarFeedQuery),
     responses((status = 200, content_type = "text/calendar", body = String), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_feed_ics<S>(
+pub async fn owner_feed_ics<S>(
     State(state): State<S>,
     actor: Actor,
     Params(query): Params<CalendarFeedQuery>,
@@ -117,15 +117,15 @@ pub async fn host_feed_ics<S>(
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
-    Ok(calendar_response(host_feed(state.kernel().db.pool(), &actor, &query.property_id).await?))
+    Ok(calendar_response(owner_feed(state.kernel().db.pool(), &actor, &query.property_id).await?))
 }
 
 #[utoipa::path(
-    get, path = "/api/host/calendar/feed-tokens", operation_id = "inventory_feed_tokens_list",
+    get, path = "/api/owner/calendar/feed-tokens", operation_id = "inventory_feed_tokens_list",
     params(FeedTokenListQuery),
     responses((status = 200, body = Envelope<Page<FeedTokenView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_tokens<S>(
+pub async fn owner_tokens<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -140,11 +140,11 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/host/calendar/feed-tokens", operation_id = "inventory_feed_tokens_create",
+    post, path = "/api/owner/calendar/feed-tokens", operation_id = "inventory_feed_tokens_create",
     request_body = CreateFeedTokenInput,
     responses((status = 200, body = Envelope<FeedTokenCreated>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_token_create<S>(
+pub async fn owner_token_create<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -158,11 +158,11 @@ where
 }
 
 #[utoipa::path(
-    delete, path = "/api/host/calendar/feed-tokens/{tokenId}", operation_id = "inventory_feed_tokens_revoke",
+    delete, path = "/api/owner/calendar/feed-tokens/{tokenId}", operation_id = "inventory_feed_tokens_revoke",
     params(("tokenId" = String, Path)),
     responses((status = 200, body = Envelope<FeedTokenRevoked>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_token_revoke<S>(
+pub async fn owner_token_revoke<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,

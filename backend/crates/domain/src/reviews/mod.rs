@@ -5,8 +5,8 @@ mod covers;
 mod events;
 mod extract;
 mod guest_handlers;
-mod host_handlers;
-mod host_list;
+mod owner_handlers;
+mod owner_list;
 mod list_queries;
 mod moderation;
 mod property_reviews;
@@ -48,13 +48,13 @@ where
     Router::new().route("/reservations/:reservationId/review", post(guest_handlers::submit::<S>))
 }
 
-pub fn host_routes<S>() -> Router<S>
+pub fn owner_routes<S>() -> Router<S>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
-        .route("/reviews/:reviewId/reply", post(host_handlers::reply::<S>))
-        .route("/properties/:propertyId/reviews", get(host_handlers::list::<S>))
+        .route("/reviews/:reviewId/reply", post(owner_handlers::reply::<S>))
+        .route("/properties/:propertyId/reviews", get(owner_handlers::list::<S>))
 }
 
 pub fn admin_routes<S>() -> Router<S>
@@ -72,13 +72,13 @@ where
     paths(
         public_handlers::list,
         guest_handlers::submit,
-        host_handlers::reply,
-        host_handlers::list,
+        owner_handlers::reply,
+        owner_handlers::list,
         admin_handlers::list,
         admin_handlers::queue,
         admin_handlers::decide
     ),
-    components(schemas(ReviewView, host_list::HostReviewView, AdminReviewItem, SubmitReviewInput, ReplyReviewInput, DecideReviewInput))
+    components(schemas(ReviewView, owner_list::OwnerReviewView, AdminReviewItem, SubmitReviewInput, ReplyReviewInput, DecideReviewInput))
 )]
 struct Doc;
 

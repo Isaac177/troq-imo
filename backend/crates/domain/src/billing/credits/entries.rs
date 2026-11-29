@@ -6,7 +6,7 @@ use crate::billing::validators::ensure_entry_type;
 
 pub async fn ledger_page(
     pool: &PgPool,
-    host_id: &str,
+    owner_id: &str,
     entry_type: Option<&str>,
     page: PageRequest,
 ) -> Result<(Vec<LedgerRecord>, i64)> {
@@ -17,7 +17,7 @@ pub async fn ledger_page(
         r#"SELECT COUNT(*) FROM stay_credit_entries e
            WHERE e."operatorId" = $1 AND ($2::text IS NULL OR e."entryType" = $2)"#,
     )
-    .bind(host_id)
+    .bind(owner_id)
     .bind(entry_type)
     .fetch_one(pool)
     .await?;
@@ -32,7 +32,7 @@ pub async fn ledger_page(
             WHERE e."operatorId" = $1 AND ($2::text IS NULL OR e."entryType" = $2)
             ORDER BY e."createdAt" DESC, e.id DESC LIMIT $3 OFFSET $4"#,
     )
-    .bind(host_id)
+    .bind(owner_id)
     .bind(entry_type)
     .bind(page.limit())
     .bind(page.offset())

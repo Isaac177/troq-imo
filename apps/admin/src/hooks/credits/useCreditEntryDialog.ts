@@ -12,7 +12,7 @@ const MAX_AMOUNT = 100_000_000;
 
 const isValidAmount = (value: string) => /^\d{1,9}(\.\d{1,2})?$/.test(value.trim()) && Number(value) > 0 && Number(value) <= MAX_AMOUNT;
 
-export const useCreditEntryDialog = (hostId: string | null, mode: CreditEntryMode, open: boolean, onClose: () => void, onSaved: () => void) => {
+export const useCreditEntryDialog = (ownerId: string | null, mode: CreditEntryMode, open: boolean, onClose: () => void, onSaved: () => void) => {
   const { t } = useTranslation('adminCredits');
   const translate = t as unknown as (key: string) => string;
   const errorMessage = useCreditErrorMessage();
@@ -33,21 +33,21 @@ export const useCreditEntryDialog = (hostId: string | null, mode: CreditEntryMod
     setNote('');
     setBusy(false);
     setFormError(null);
-  }, [open, mode, hostId]);
+  }, [open, mode, ownerId]);
 
   const tr = (key: string) => translate(`${mode}.${key}`);
   const reasons = mode === 'topup' ? TOPUP_REASONS : ADJUST_REASONS;
   const showReference = mode === 'topup';
   const needsReference = mode === 'topup' && reasonCode !== '' && reasonCode !== 'PROMOTIONAL_CREDIT';
-  const canSubmit = Boolean(hostId) && isValidAmount(amount) && reasonCode !== '' && (!needsReference || paymentRef.trim() !== '') && !busy;
+  const canSubmit = Boolean(ownerId) && isValidAmount(amount) && reasonCode !== '' && (!needsReference || paymentRef.trim() !== '') && !busy;
 
   const submit = async () => {
-    if (!hostId || !canSubmit) return;
+    if (!ownerId || !canSubmit) return;
     setBusy(true);
     setFormError(null);
     const result = mode === 'topup'
-      ? await topUpCredit(client, hostId, { amount: amount.trim(), reasonCode, paymentRef: paymentRef.trim() || null, note: note.trim() || null })
-      : await adjustCredit(client, hostId, { amount: amount.trim(), direction, reasonCode, note: note.trim() || null });
+      ? await topUpCredit(client, ownerId, { amount: amount.trim(), reasonCode, paymentRef: paymentRef.trim() || null, note: note.trim() || null })
+      : await adjustCredit(client, ownerId, { amount: amount.trim(), direction, reasonCode, note: note.trim() || null });
     setBusy(false);
     if (result.error || !result.data) {
       setFormError(errorMessage(result.error));

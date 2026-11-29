@@ -21,7 +21,7 @@ pub async fn decide(kernel: &Kernel, actor: &Actor, case_id: &str, input: Decide
     .bind(actor.city.code())
     .fetch_optional(pool)
     .await?;
-    let (state, claim, host_id) = case.ok_or_else(|| Error::not_found(CLAIM_NOT_FOUND))?;
+    let (state, claim, owner_id) = case.ok_or_else(|| Error::not_found(CLAIM_NOT_FOUND))?;
     if state != "OPEN" && state != "AWAITING_RESPONSE" {
         return Err(Error::conflict(CLAIM_ALREADY_DECIDED));
     }
@@ -75,7 +75,7 @@ pub async fn decide(kernel: &Kernel, actor: &Actor, case_id: &str, input: Decide
         "case",
         case_id,
         CLAIM_DECIDED,
-        json!({ "caseId": case_id, "operatorId": host_id, "decision": input.decision, "approvedAmount": approved_text }),
+        json!({ "caseId": case_id, "operatorId": owner_id, "decision": input.decision, "approvedAmount": approved_text }),
     )
     .await?;
     tx.commit().await?;

@@ -6,9 +6,9 @@ mod clear_override;
 
 pub use directory::IdentityDirectory;
 
-pub use manage_overrides::{set_host_override, HostOverride, SetHostOverride};
+pub use manage_overrides::{set_owner_override, OwnerOverride, SetOwnerOverride};
 pub use overrides::OverrideEffect;
-pub use clear_override::clear_host_override;
+pub use clear_override::clear_owner_override;
 
 mod contacts;
 pub use contacts::IdentityContacts;
@@ -43,7 +43,7 @@ mod property_grants;
 pub use property_grants::{list_property_grants, set_property_grants, PropertyGrantView, SetPropertyGrants};
 
 mod agreements;
-pub use agreements::{accept as accept_agreement, admin_list as list_agreements, create as create_agreement, current_for_host as current_agreement, ensure_accepted as ensure_agreement_accepted, publish as publish_agreement, retire as retire_agreement, AgreementInput, AgreementView, HostAgreementView};
+pub use agreements::{accept as accept_agreement, admin_list as list_agreements, create as create_agreement, current_for_owner as current_agreement, ensure_accepted as ensure_agreement_accepted, publish as publish_agreement, retire as retire_agreement, AgreementInput, AgreementView, OwnerAgreementView};
 
 mod transfers;
 pub use transfers::{accept as accept_transfer, cancel as cancel_transfer, create as create_transfer, list as list_transfers, CreateTransfer, TransferView};
@@ -57,7 +57,7 @@ mod session_view;
 pub use session_view::{SessionView, SessionUser};
 
 pub mod api_types;
-mod handlers_host;
+mod handlers_owner;
 mod handlers_invitations;
 mod handlers_public;
 mod handlers_session;
@@ -65,4 +65,4 @@ mod handlers_contact;
 mod handlers_admin_identity;
 mod routes;
 
-pub use routes::{admin_routes, guest_routes, host_routes, openapi, public_routes};
+pub use routes::{admin_routes, guest_routes, owner_routes, openapi, public_routes};

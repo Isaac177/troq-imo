@@ -2,41 +2,41 @@
 
 Source on main (`tzone-rs` at `780396f`): `stay-service/src/{availability,assignments,blocks,restrictions,calendar,sync}`, `race_tests.rs`, `db_tests.rs`, `rate_admin/unit_types*.rs` and `unit_type_validation.rs` (moved here by lead decision), `admin_calendar`, gateway `routes/stays/{blocks,calendar,feed_links,inventory,rate_admin,admin_unit_types}.rs`, `routes/admin/stay_calendar.rs`, migrations 00002, 00012 to 00015, 00029 to 00031, 00033 to 00035, 00041, seeds `goma.sql`, `kin.sql`, `goma_operations_scenarios.sql`. Target: `backend/crates/domain/src/inventory`. Rust is read-checked only, never compiled or run by the agent. Status: done, dropped by decision D#, open.
 
-Defaults followed: D1 own identity (kernel `Actor`), D2 own hosts (host scope through `Actor::ensure_host_scope`, the host id is the legacy `"operatorId"` column), D4 one database with `city_id`.
+Defaults followed: D1 own identity (kernel `Actor`), D2 own owners (owner scope through `Actor::ensure_owner_scope`, the owner id is the legacy `"operatorId"` column), D4 one database with `city_id`.
 
 ## Endpoints, subjects and permissions
 
-Host routes sit under `/api/host`, admin under `/api/admin`, public under `/api/public`. The gateway mounted the merchant routes under `/stays` and the admin routes under `/stays` as well. Legacy permission to Mungini name: `STAY_VIEW_PROPERTIES` to `properties.read`, `STAY_MANAGE_AVAILABILITY` to `inventory.write`, `STAY_MANAGE_INTEGRATIONS` to `inventory.integrations`, `STAY_MANAGE_CONFIGURATION` to `properties.configure`, `STAY_VIEW_RESERVATIONS` to `reservations.read`, `STAY_MANAGE_RESERVATIONS` to `reservations.write`, `STAY_VIEW_GUEST_DETAILS` to `reservations.guest_details`, platform moderator call (`auth.stay.platform_moderator`) to `Actor::require_platform(properties.moderate)`.
+Owner routes sit under `/api/owner`, admin under `/api/admin`, public under `/api/public`. The gateway mounted the merchant routes under `/stays` and the admin routes under `/stays` as well. Legacy permission to Mungini name: `STAY_VIEW_PROPERTIES` to `properties.read`, `STAY_MANAGE_AVAILABILITY` to `inventory.write`, `STAY_MANAGE_INTEGRATIONS` to `inventory.integrations`, `STAY_MANAGE_CONFIGURATION` to `properties.configure`, `STAY_VIEW_RESERVATIONS` to `reservations.read`, `STAY_MANAGE_RESERVATIONS` to `reservations.write`, `STAY_VIEW_GUEST_DETAILS` to `reservations.guest_details`, platform moderator call (`auth.stay.platform_moderator`) to `Actor::require_platform(properties.moderate)`.
 
 | Legacy (route, NATS subject, permission) | Mungini | Status |
 |---|---|---|
-| `GET /availability`, `stay.availability.get`, view properties | `GET /api/host/availability`, `availability/handler.rs` | done |
-| `GET /properties/{id}/blocks`, `stay.block.list` | `GET /api/host/properties/:property_id/blocks`, `blocks/handler.rs` | done |
-| `POST /blocks`, `stay.block.create`, manage availability | `POST /api/host/blocks` | done |
-| `GET /blocks/{id}`, `stay.block.get` | `GET /api/host/blocks/:block_id` | done |
-| `DELETE /blocks/{id}`, `stay.block.remove` | `DELETE /api/host/blocks/:block_id` (body `expectedVersion`) | done |
+| `GET /availability`, `stay.availability.get`, view properties | `GET /api/owner/availability`, `availability/handler.rs` | done |
+| `GET /properties/{id}/blocks`, `stay.block.list` | `GET /api/owner/properties/:property_id/blocks`, `blocks/handler.rs` | done |
+| `POST /blocks`, `stay.block.create`, manage availability | `POST /api/owner/blocks` | done |
+| `GET /blocks/{id}`, `stay.block.get` | `GET /api/owner/blocks/:block_id` | done |
+| `DELETE /blocks/{id}`, `stay.block.remove` | `DELETE /api/owner/blocks/:block_id` (body `expectedVersion`) | done |
 | admin `GET /stays/blocks`, `stay.admin.block.list` | `GET /api/admin/blocks?propertyId=` | done |
 | admin `POST /stays/blocks`, `stay.admin.block.create` | `POST /api/admin/blocks` | done |
 | admin `POST /stays/blocks/{id}/remove`, `stay.admin.block.remove` | `POST /api/admin/blocks/:block_id/remove` | done |
-| `GET /properties/{id}/restrictions`, `stay.restriction.list` | `GET /api/host/properties/:property_id/restrictions` | done |
-| `POST /restrictions/bulk`, `stay.restriction.bulk` | `POST /api/host/restrictions/bulk` | done |
+| `GET /properties/{id}/restrictions`, `stay.restriction.list` | `GET /api/owner/properties/:property_id/restrictions` | done |
+| `POST /restrictions/bulk`, `stay.restriction.bulk` | `POST /api/owner/restrictions/bulk` | done |
 | admin `POST /stays/restrictions/bulk`, `stay.admin.restriction.bulk` | `POST /api/admin/restrictions/bulk` | done |
-| `POST /unit-assignments`, `stay.unit.assign`, manage reservations | `POST /api/host/unit-assignments` | done |
-| `POST /unit-assignments/{id}/move`, `stay.unit.move` | `POST /api/host/unit-assignments/:assignment_id/move` | done |
-| `GET /reservation-items/{id}/unit-assignments`, `stay.unit.assignments`, view reservations | `GET /api/host/reservation-items/:item_id/unit-assignments` | done |
-| `GET /reservation-items/{id}/unit-options`, `stay.unit.options` | `GET /api/host/reservation-items/:item_id/unit-options` | done |
-| `GET /calendar`, `stay.calendar.get` | `GET /api/host/calendar` | done |
+| `POST /unit-assignments`, `stay.unit.assign`, manage reservations | `POST /api/owner/unit-assignments` | done |
+| `POST /unit-assignments/{id}/move`, `stay.unit.move` | `POST /api/owner/unit-assignments/:assignment_id/move` | done |
+| `GET /reservation-items/{id}/unit-assignments`, `stay.unit.assignments`, view reservations | `GET /api/owner/reservation-items/:item_id/unit-assignments` | done |
+| `GET /reservation-items/{id}/unit-options`, `stay.unit.options` | `GET /api/owner/reservation-items/:item_id/unit-options` | done |
+| `GET /calendar`, `stay.calendar.get` | `GET /api/owner/calendar` | done |
 | admin `GET /stays/calendar`, `stay.admin.calendar.get` | `GET /api/admin/calendar` | done |
-| `POST /calendar/inventory-default`, `stay.calendar.inventory_defaults.update` | `POST /api/host/calendar/inventory-default` | done |
+| `POST /calendar/inventory-default`, `stay.calendar.inventory_defaults.update` | `POST /api/owner/calendar/inventory-default` | done |
 | admin `POST /stays/inventory-defaults`, `stay.admin.inventory_defaults.update` | `POST /api/admin/inventory-defaults` | done |
-| `GET /calendar/feed.ics`, `stay.calendar.feed` | `GET /api/host/calendar/feed.ics` (text/calendar) | done |
-| `GET/POST /calendar/feed-tokens`, `stay.calendar.feed_token.list/create` | `GET/POST /api/host/calendar/feed-tokens` | done |
-| `DELETE /calendar/feed-tokens/{id}`, `stay.calendar.feed_token.revoke` | `DELETE /api/host/calendar/feed-tokens/:token_id` | done |
+| `GET /calendar/feed.ics`, `stay.calendar.feed` | `GET /api/owner/calendar/feed.ics` (text/calendar) | done |
+| `GET/POST /calendar/feed-tokens`, `stay.calendar.feed_token.list/create` | `GET/POST /api/owner/calendar/feed-tokens` | done |
+| `DELETE /calendar/feed-tokens/{id}`, `stay.calendar.feed_token.revoke` | `DELETE /api/owner/calendar/feed-tokens/:token_id` | done |
 | public `GET /stays/calendar/feeds/{city}/{token}`, `stay.calendar.feed_by_token` | `GET /api/public/calendar/feeds/:city/:token`; the path in newly created tokens is `/api/public/calendar/feeds/{CITY}/{tokenId}.{secret}.ics`; unknown city, malformed or revoked token is `404 FEED_NOT_FOUND` | done (old subscription URLs change at cutover, see C3) |
-| `GET/POST .../properties/{id}/unit-types`, `stay.unit_types.list`, `stay.unit_type.create` (host) | `GET/POST /api/host/properties/:property_id/unit-types`, `unit_types/handler.rs` | done |
-| `PATCH/DELETE .../unit-types/{id}`, `stay.unit_type.update`, `.archive` (host) | `PATCH/DELETE /api/host/properties/:property_id/unit-types/:unit_type_id` (archive takes query `expectedVersion`, default 0) | done |
+| `GET/POST .../properties/{id}/unit-types`, `stay.unit_types.list`, `stay.unit_type.create` (owner) | `GET/POST /api/owner/properties/:property_id/unit-types`, `unit_types/handler.rs` | done |
+| `PATCH/DELETE .../unit-types/{id}`, `stay.unit_type.update`, `.archive` (owner) | `PATCH/DELETE /api/owner/properties/:property_id/unit-types/:unit_type_id` (archive takes query `expectedVersion`, default 0) | done |
 | admin unit type routes and `stay.admin.unit_types.*`, `stay.admin.unit_type.*` | the same four routes under `/api/admin/properties/...` | done |
-| `stay.operator.sync`, JetStream `STAY_SYNC`, `sync/{apply,consumer,types}.rs` (operator status copied from auth into `stay_operators`) | none: hosts are written by the `hosts` module directly | dropped by decision D2 |
+| `stay.operator.sync`, JetStream `STAY_SYNC`, `sync/{apply,consumer,types}.rs` (operator status copied from auth into `stay_operators`) | none: owners are written by the `owners` module directly | dropped by decision D2 |
 | `sync/types.rs` tests (status and kind mapping, payload parse) | none, the mapping no longer exists | dropped by decision D2 |
 | NATS `subscriptions.rs` in every folder and `admin_calendar/subscriptions.rs` | axum routes in `routes.rs` | dropped by decision (no NATS) |
 | gateway `ensure_writable` (view-only city mode) | kernel `Actor` extractor rejects writes in view-only mode with `CITY_VIEW_ONLY` | done |
@@ -71,7 +71,7 @@ Host routes sit under `/api/host`, admin under `/api/admin`, public under `/api/
 | `accommodation_categories::ensure_selectable` and `accommodation_templates::operator_of` used by create and update | read-only SQL in `unit_types/queries.rs` on `stay_accommodation_categories` and `stay_accommodation_templates` (B2 tables), error codes `UNIT_TYPE_CATEGORY_UNKNOWN`, `UNIT_TYPE_TEMPLATE_UNKNOWN` | done |
 | `rate_admin::keys` idempotency for unit types (`unit_type.create`, `unit_type.update`) | `unit_types/idempotency.rs` over kernel idempotency, stored full view, same replay and busy behaviour | done |
 | pool provisioning inside unit type create and resize | public `inventory::pools::{create_pool, resize_pool, retire_units}` | done |
-| `media::access::{property_for, property_for_actor}`, `membership::operator_ids_for`, `operator_scope` | `scope.rs` (`host_property`, `admin_property`, `actor_property`, `lock_property`); reads `stay_properties` (`id`, `"operatorId"`, `city_id`, `timezone`) | done |
+| `media::access::{property_for, property_for_actor}`, `membership::operator_ids_for`, `operator_scope` | `scope.rs` (`owner_property`, `admin_property`, `actor_property`, `lock_property`); reads `stay_properties` (`id`, `"operatorId"`, `city_id`, `timezone`) | done |
 | `audit::record` and `outbox::enqueue` per write | kernel `audit::record(&actor.audit())`, `outbox::enqueue(city, ...)` with the legacy action and event names | done |
 | free-form `ServiceError` messages | `messages.rs` typed codes with params, translated by clients | done |
 | `calendar/types.rs` pagination test, `blocks`, `restrictions` validation tests, `ics` tests | next to the code | done |
@@ -123,7 +123,7 @@ Translatable content: under owner decision D13, unit types retain the legacy `na
 
 ## Public surface (for dependents)
 
-`inventory::nights::{take_night, insert_allocation, take_range, release, ReleaseState, ReleasedInventory, remaining_by_night, open_nights, room_available}`, `inventory::assignments::{insert_assignment, release_for_item, release_for_reservation, lock_item_context, lock_unit, turnover_blocked}`, `inventory::restrictions::{enforce, enforce_amendment, violations, violations_batch, StayRequest, Violation, overlapping, apply_bulk_edit}` and `restrictions::check::enforce`, `inventory::pools::{create_pool, resize_pool, retire_units}`, `inventory::unit_types::{validate_unit_type, validate_inventory_model, UnitTypeFields, UnitTypeView}`, `inventory::calendar::feed_text`, `inventory::scope::{PropertyRef, load, lock_property}`, routes `public_routes`, `guest_routes` (empty), `host_routes`, `admin_routes`, `openapi`.
+`inventory::nights::{take_night, insert_allocation, take_range, release, ReleaseState, ReleasedInventory, remaining_by_night, open_nights, room_available}`, `inventory::assignments::{insert_assignment, release_for_item, release_for_reservation, lock_item_context, lock_unit, turnover_blocked}`, `inventory::restrictions::{enforce, enforce_amendment, violations, violations_batch, StayRequest, Violation, overlapping, apply_bulk_edit}` and `restrictions::check::enforce`, `inventory::pools::{create_pool, resize_pool, retire_units}`, `inventory::unit_types::{validate_unit_type, validate_inventory_model, UnitTypeFields, UnitTypeView}`, `inventory::calendar::feed_text`, `inventory::scope::{PropertyRef, load, lock_property}`, routes `public_routes`, `guest_routes` (empty), `owner_routes`, `admin_routes`, `openapi`.
 
 ## Open
 

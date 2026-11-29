@@ -196,7 +196,7 @@ pub struct MyReservationsQuery {
 #[serde(rename_all = "camelCase", default)]
 #[into_params(parameter_in = Query)]
 pub struct OperatorReservationQuery {
-    pub host_id: String,
+    pub owner_id: String,
     pub property_id: Option<String>,
     pub state: Option<String>,
     pub search: Option<String>,
@@ -211,7 +211,7 @@ pub struct OperatorReservationQuery {
 #[serde(rename_all = "camelCase", default)]
 #[into_params(parameter_in = Query)]
 pub struct OperatorSummaryQuery {
-    pub host_id: String,
+    pub owner_id: String,
     pub property_id: Option<String>,
     pub search: Option<String>,
     pub check_in_from: Option<NaiveDate>,
@@ -273,7 +273,7 @@ pub struct OperatorReservationView {
 #[derive(Debug, Deserialize, Default, IntoParams)]
 #[serde(rename_all = "camelCase", default)]
 #[into_params(parameter_in = Query)]
-pub struct HostLocaleQuery {
+pub struct OwnerLocaleQuery {
     pub locale: Option<String>,
 }
 

@@ -7,7 +7,7 @@ export const TASK_ACTIONS = ['START', 'COMPLETE', 'CANCEL'] as const;
 
 export type TaskAction = (typeof TASK_ACTIONS)[number];
 export type AdminTask = components['schemas']['AdminTaskItem'];
-export type AdminHost = components['schemas']['AdminHostView'];
+export type AdminOwner = components['schemas']['AdminOwnerView'];
 export type AdminProperty = components['schemas']['AdminPropertyItem'];
 export type CreateTaskBody = components['schemas']['CreateTaskInput'];
 export type RequestResult<T> = { data: T | null; error: string | null };
@@ -17,7 +17,7 @@ export type TaskQuery = {
   state: string;
   taskType: string;
   priority: string;
-  hostId: string;
+  ownerId: string;
   propertyId: string;
   assignee: string;
   search: string;

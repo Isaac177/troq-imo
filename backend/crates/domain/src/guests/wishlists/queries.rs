@@ -11,7 +11,7 @@ fn wishlist_select() -> String {
         r#"SELECT w.id, w.name, w.visibility, w."createdAt" AS created_at,
     (SELECT COUNT(*) FROM stay_wishlist_items i
        JOIN stay_properties p ON p.id = i."propertyId"
-       JOIN hosts h ON h.id = p."operatorId"
+       JOIN owners h ON h.id = p."operatorId"
       WHERE i."wishlistId" = w.id AND {listed}) AS item_count
     FROM stay_wishlists w"#,
         listed = listed("p", "h")

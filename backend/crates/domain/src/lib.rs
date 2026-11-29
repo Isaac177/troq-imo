@@ -1,6 +1,7 @@
 
 pub mod identity;
-pub mod hosts;
+pub mod owners;
+pub mod announcements;
 pub mod properties;
 pub mod guests;
 pub mod reviews;

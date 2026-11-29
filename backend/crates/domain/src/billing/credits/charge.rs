@@ -54,7 +54,7 @@ pub async fn take_commission(tx: &mut Transaction<'_, Postgres>, reservation_id:
         tx,
         NewEntry {
             city: City::from_code(&row.city_id)?,
-            host_id: &row.operator_id,
+            owner_id: &row.operator_id,
             entry_type: EntryType::Commission,
             amount_minor: -row.commission_minor,
             reservation_id: Some(reservation_id),
@@ -86,7 +86,7 @@ async fn release_row(
             tx,
             NewEntry {
                 city: City::from_code(&row.city_id)?,
-                host_id: &row.operator_id,
+                owner_id: &row.operator_id,
                 entry_type: EntryType::Refund,
                 amount_minor: refund,
                 reservation_id: Some(reservation_id),
@@ -138,7 +138,7 @@ pub async fn sync_amended_commission(tx: &mut Transaction<'_, Postgres>, reserva
         tx,
         NewEntry {
             city: City::from_code(&row.city_id)?,
-            host_id: &row.operator_id,
+            owner_id: &row.operator_id,
             entry_type: EntryType::Adjustment,
             amount_minor: -delta,
             reservation_id: None,

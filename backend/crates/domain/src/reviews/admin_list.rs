@@ -65,7 +65,7 @@ const SELECT_SQL: &str = r#"SELECT v.id, v."propertyId" AS property_id, p."nameE
 
 const FROM_SQL: &str = r#" FROM stay_reviews v
     JOIN stay_properties p ON p.id = v."propertyId"
-    JOIN hosts h ON h.id = v."operatorId"
+    JOIN owners h ON h.id = v."operatorId"
     JOIN stay_reservations r ON r.id = v."reservationId"
     WHERE v.city_id = "#;
 

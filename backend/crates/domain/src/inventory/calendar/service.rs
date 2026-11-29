@@ -7,9 +7,9 @@ use sqlx::PgPool;
 use super::types::{validate_range, CalendarQuery, InventoryCalendarView};
 use super::view::{build_view, feed_text};
 use crate::inventory::query::paging;
-use crate::inventory::scope::{admin_property, host_property};
+use crate::inventory::scope::{admin_property, owner_property};
 
-pub async fn host_calendar(
+pub async fn owner_calendar(
     pool: &PgPool,
     storage: &Storage,
     actor: &Actor,
@@ -17,9 +17,9 @@ pub async fn host_calendar(
 ) -> Result<InventoryCalendarView> {
     actor.require(RESERVATIONS_READ)?;
     validate_range(query.from, query.to)?;
-    let property = host_property(pool, actor, &query.property_id, RESERVATIONS_READ).await?;
+    let property = owner_property(pool, actor, &query.property_id, RESERVATIONS_READ).await?;
     let guest_names = actor.require(RESERVATIONS_GUEST_DETAILS).is_ok()
-        && host_property(pool, actor, &query.property_id, RESERVATIONS_GUEST_DETAILS)
+        && owner_property(pool, actor, &query.property_id, RESERVATIONS_GUEST_DETAILS)
             .await
             .is_ok();
     let page = paging(query.page, query.page_size)?;
@@ -39,8 +39,8 @@ pub async fn admin_calendar(
     build_view(pool, storage, &property, query.from, query.to, page, true).await
 }
 
-pub async fn host_feed(pool: &PgPool, actor: &Actor, property_id: &str) -> Result<String> {
+pub async fn owner_feed(pool: &PgPool, actor: &Actor, property_id: &str) -> Result<String> {
     actor.require(RESERVATIONS_READ)?;
-    let property = host_property(pool, actor, property_id, RESERVATIONS_READ).await?;
+    let property = owner_property(pool, actor, property_id, RESERVATIONS_READ).await?;
     feed_text(pool, &property.id).await
 }

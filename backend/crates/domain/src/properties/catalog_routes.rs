@@ -16,33 +16,33 @@ where
     Router::new().route("/accommodation-categories", get(categories::public_catalog::<S>))
 }
 
-pub fn host<S>() -> Router<S>
+pub fn owner<S>() -> Router<S>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
-        .route("/properties/:property_id/media", get(media::host_list::<S>).post(media::host_add::<S>))
+        .route("/properties/:property_id/media", get(media::owner_list::<S>).post(media::owner_add::<S>))
         .route(
             "/properties/:property_id/media/:media_id",
-            patch(media::host_update::<S>).delete(media::host_remove::<S>),
+            patch(media::owner_update::<S>).delete(media::owner_remove::<S>),
         )
-        .route("/media/:media_id/content", get(media::host_content::<S>))
+        .route("/media/:media_id/content", get(media::owner_content::<S>))
         .route(
             "/accommodation-templates",
-            get(templates::host_list::<S>).post(templates::host_create::<S>),
+            get(templates::owner_list::<S>).post(templates::owner_create::<S>),
         )
-        .route("/accommodation-templates/:template_id", patch(templates::host_update::<S>))
+        .route("/accommodation-templates/:template_id", patch(templates::owner_update::<S>))
         .route(
             "/accommodation-templates/:template_id/media",
-            get(template_media::host_list::<S>).post(template_media::host_add::<S>),
+            get(template_media::owner_list::<S>).post(template_media::owner_add::<S>),
         )
         .route(
             "/accommodation-templates/:template_id/media/:media_id",
-            patch(template_media::host_update::<S>).delete(template_media::host_remove::<S>),
+            patch(template_media::owner_update::<S>).delete(template_media::owner_remove::<S>),
         )
         .route(
             "/accommodation-templates/:template_id/media/:media_id/content",
-            get(template_media::host_content::<S>),
+            get(template_media::owner_content::<S>),
         )
 }
 

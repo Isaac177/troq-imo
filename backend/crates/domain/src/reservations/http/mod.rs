@@ -3,8 +3,8 @@ mod admin_ops;
 pub mod extract;
 mod guest;
 mod guest_cases;
-mod host;
-mod host_cases;
+mod owner;
+mod owner_cases;
 
 use axum::extract::DefaultBodyLimit;
 use axum::routing::{get, post};
@@ -38,33 +38,33 @@ pub fn guest_routes<S: AppState>() -> Router<S> {
         )
 }
 
-pub fn host_routes<S: AppState>() -> Router<S> {
+pub fn owner_routes<S: AppState>() -> Router<S> {
     Router::new()
-        .route("/message-conversations", get(host::message_conversations::<S>))
-        .route("/reservations", get(host::list::<S>))
-        .route("/reservations/summary", get(host::reservation_summary_handler::<S>))
-        .route("/reservations/export", get(host::export::<S>))
-        .route("/reservations/:reservation_id", get(host::get::<S>))
-        .route("/reservations/:reservation_id/decision", post(host::decide::<S>))
-        .route("/reservations/:reservation_id/special-request", post(host::special_request::<S>))
-        .route("/reservations/:reservation_id/check-in", post(host::check_in::<S>))
-        .route("/reservations/:reservation_id/check-out", post(host::check_out::<S>))
-        .route("/reservations/:reservation_id/no-show", post(host::no_show::<S>))
-        .route("/reservations/:reservation_id/cancel", post(host::cancel::<S>))
-        .route("/reservations/:reservation_id/amendments", post(host::amend::<S>))
-        .route("/reservations/:reservation_id/messages", get(host::messages_list::<S>).post(host::messages_send::<S>))
-        .route("/reservations/:reservation_id/messages/read", post(host::messages_mark_read::<S>))
-        .route("/cases", get(host_cases::list::<S>).post(host_cases::open::<S>))
-        .route("/cases/evidence/:evidence_id", get(host_cases::evidence_get::<S>))
-        .route("/cases/:case_id", get(host_cases::get::<S>))
-        .route("/cases/:case_id/close", post(host_cases::close::<S>))
+        .route("/message-conversations", get(owner::message_conversations::<S>))
+        .route("/reservations", get(owner::list::<S>))
+        .route("/reservations/summary", get(owner::reservation_summary_handler::<S>))
+        .route("/reservations/export", get(owner::export::<S>))
+        .route("/reservations/:reservation_id", get(owner::get::<S>))
+        .route("/reservations/:reservation_id/decision", post(owner::decide::<S>))
+        .route("/reservations/:reservation_id/special-request", post(owner::special_request::<S>))
+        .route("/reservations/:reservation_id/check-in", post(owner::check_in::<S>))
+        .route("/reservations/:reservation_id/check-out", post(owner::check_out::<S>))
+        .route("/reservations/:reservation_id/no-show", post(owner::no_show::<S>))
+        .route("/reservations/:reservation_id/cancel", post(owner::cancel::<S>))
+        .route("/reservations/:reservation_id/amendments", post(owner::amend::<S>))
+        .route("/reservations/:reservation_id/messages", get(owner::messages_list::<S>).post(owner::messages_send::<S>))
+        .route("/reservations/:reservation_id/messages/read", post(owner::messages_mark_read::<S>))
+        .route("/cases", get(owner_cases::list::<S>).post(owner_cases::open::<S>))
+        .route("/cases/evidence/:evidence_id", get(owner_cases::evidence_get::<S>))
+        .route("/cases/:case_id", get(owner_cases::get::<S>))
+        .route("/cases/:case_id/close", post(owner_cases::close::<S>))
         .route(
             "/cases/:case_id/evidence",
-            get(host_cases::evidence_list::<S>).post(host_cases::evidence_add::<S>).layer(DefaultBodyLimit::max(EVIDENCE_BODY_LIMIT)),
+            get(owner_cases::evidence_list::<S>).post(owner_cases::evidence_add::<S>).layer(DefaultBodyLimit::max(EVIDENCE_BODY_LIMIT)),
         )
-        .route("/tasks", get(host_cases::tasks_list::<S>).post(host_cases::tasks_create::<S>))
-        .route("/tasks/:task_id", get(host_cases::tasks_get::<S>))
-        .route("/tasks/:task_id/transition", post(host_cases::tasks_transition::<S>))
+        .route("/tasks", get(owner_cases::tasks_list::<S>).post(owner_cases::tasks_create::<S>))
+        .route("/tasks/:task_id", get(owner_cases::tasks_get::<S>))
+        .route("/tasks/:task_id/transition", post(owner_cases::tasks_transition::<S>))
 }
 
 pub fn admin_routes<S: AppState>() -> Router<S> {
@@ -95,11 +95,11 @@ pub fn admin_routes<S: AppState>() -> Router<S> {
     guest::propose, guest::accept, guest::decline, guest::messages_list, guest::messages_send,
     guest_cases::open, guest_cases::mine, guest_cases::get, guest_cases::close, guest_cases::evidence_list,
     guest_cases::evidence_add, guest_cases::evidence_get,
-    host::list, host::reservation_summary_handler, host::export, host::get, host::decide, host::special_request, host::check_in, host::check_out,
-    host::no_show, host::cancel, host::amend, host::messages_list, host::messages_send, host::messages_mark_read, host::message_conversations,
-    host_cases::list, host_cases::open, host_cases::get, host_cases::close, host_cases::evidence_list,
-    host_cases::evidence_add, host_cases::evidence_get, host_cases::tasks_list, host_cases::tasks_create,
-    host_cases::tasks_get, host_cases::tasks_transition,
+    owner::list, owner::reservation_summary_handler, owner::export, owner::get, owner::decide, owner::special_request, owner::check_in, owner::check_out,
+    owner::no_show, owner::cancel, owner::amend, owner::messages_list, owner::messages_send, owner::messages_mark_read, owner::message_conversations,
+    owner_cases::list, owner_cases::open, owner_cases::get, owner_cases::close, owner_cases::evidence_list,
+    owner_cases::evidence_add, owner_cases::evidence_get, owner_cases::tasks_list, owner_cases::tasks_create,
+    owner_cases::tasks_get, owner_cases::tasks_transition,
     admin::cases_list, admin::cases_open, admin::cases_assignees, admin::cases_get, admin::cases_close, admin::cases_assign,
     admin::cases_escalate, admin::cases_evidence, admin::cancel_preview, admin::reservation_cancel,
     admin_ops::tasks_list, admin_ops::tasks_create, admin_ops::tasks_get, admin_ops::tasks_transition,

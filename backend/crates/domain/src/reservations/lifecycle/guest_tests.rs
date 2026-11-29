@@ -10,7 +10,7 @@ use super::mine_counts::counts;
 use super::special_request::apply_special_request;
 use super::types::SpecialRequestDecisionInput;
 use crate::reservations::amendments::list as amendment_list;
-use crate::reservations::test_support::{spread, test_pool, HOST, PROPERTY};
+use crate::reservations::test_support::{spread, test_pool, OWNER, PROPERTY};
 
 const UNIT_TYPE: &str = "seed-unit-type-goma-villa";
 const RATE_PLAN: &str = "seed-rate-goma-villa-instant";
@@ -31,7 +31,7 @@ fn page() -> PageRequest {
 
 fn staff() -> AuditActor {
     AuditActor {
-        user_id: UserId::new("seed-user-goma-host"),
+        user_id: UserId::new("seed-user-goma-owner"),
         city: City::GOMA,
         permissions: vec!["reservations.write".into()],
         request_id: new_event_id(),
@@ -50,7 +50,7 @@ async fn stay(pool: &PgPool, guest: &str, state: &str, dates: (NaiveDate, NaiveD
     .bind(&reservation)
     .bind(format!("GST-{}", &new_id("g")[2..10].to_uppercase()))
     .bind(PROPERTY)
-    .bind(HOST)
+    .bind(OWNER)
     .bind(guest)
     .bind(state)
     .bind(special)

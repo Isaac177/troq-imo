@@ -7,7 +7,7 @@ use utoipa::{IntoParams, ToSchema};
 #[into_params(parameter_in = Query)]
 pub struct ReservationFilter {
     pub state: Option<String>,
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
     pub property_id: Option<String>,
     pub check_in_from: Option<NaiveDate>,
     pub check_in_to: Option<NaiveDate>,

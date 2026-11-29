@@ -72,7 +72,7 @@ const ORDER_BY: &str = r#" ORDER BY
 
 pub struct ListFilter<'a> {
     pub city: City,
-    pub host_id: &'a str,
+    pub owner_id: &'a str,
     pub property_id: Option<&'a str>,
     pub state: Option<&'a str>,
     pub search: Option<&'a str>,
@@ -111,12 +111,12 @@ pub async fn list(pool: &PgPool, filter: &ListFilter<'_>, page: PageRequest) -> 
            LEFT JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
            WHERE r."operatorId" = "#,
     );
-    count.push_bind(filter.host_id.to_string());
+    count.push_bind(filter.owner_id.to_string());
     push_filters(&mut count, filter);
     let total: i64 = count.build_query_scalar().fetch_one(pool).await?;
 
     let mut items = QueryBuilder::<Postgres>::new(format!(r#"{ROW_BASE} WHERE r."operatorId" = "#));
-    items.push_bind(filter.host_id.to_string());
+    items.push_bind(filter.owner_id.to_string());
     push_filters(&mut items, filter);
     items
         .push(ORDER_BY)
@@ -145,7 +145,7 @@ pub async fn counts(pool: &PgPool, filter: &ListFilter<'_>) -> Result<OperatorRe
            LEFT JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
            WHERE r."operatorId" = "#,
     );
-    query.push_bind(filter.host_id.to_string());
+    query.push_bind(filter.owner_id.to_string());
     push_filters(&mut query, filter);
     Ok(query.build_query_as::<OperatorReservationCounts>().fetch_one(pool).await?)
 }

@@ -64,9 +64,9 @@ pub async fn upcoming_stay_count(conn: &mut PgConnection, property_id: &str, tim
         .await?)
 }
 
-pub async fn host_status(conn: &mut PgConnection, host_id: &str) -> Result<Option<String>> {
-    Ok(sqlx::query_scalar("SELECT status FROM hosts WHERE id = $1")
-        .bind(host_id)
+pub async fn owner_status(conn: &mut PgConnection, owner_id: &str) -> Result<Option<String>> {
+    Ok(sqlx::query_scalar("SELECT status FROM owners WHERE id = $1")
+        .bind(owner_id)
         .fetch_optional(&mut *conn)
         .await?)
 }

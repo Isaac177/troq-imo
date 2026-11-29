@@ -1,12 +1,12 @@
 export const adminProperties = {
   title: 'Hébergements',
   subtitle: 'Annonces de la ville, avec actions de modération.',
-  search: 'Rechercher un hébergement, un hôte ou une adresse',
+  search: 'Rechercher un hébergement, un propriétaire ou une adresse',
   status: 'Statut de l’hébergement',
   allStatuses: 'Tous les statuts',
   property: 'Hébergement',
-  host: 'Hôte',
-  hostStatus: 'Statut de l’hôte',
+  owner: 'Propriétaire',
+  ownerStatus: 'Statut du propriétaire',
   city: 'Ville',
   openRevisions: 'Révisions ouvertes',
   publishedRevision: 'Révision publiée',
@@ -51,7 +51,7 @@ export const adminProperties = {
   reasons: {
     SAFETY_CONCERN: 'Problème de sécurité',
     POLICY_VIOLATION: 'Violation des règles',
-    OPERATOR_REQUEST: 'Demande de l’hôte',
+    OPERATOR_REQUEST: 'Demande du propriétaire',
     OTHER: 'Autre',
   },
   errors: {

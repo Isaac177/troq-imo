@@ -11,7 +11,7 @@ async fn stale_proposals_close_without_replacing_a_current_proposal() {
     let reservation = new_id("test-amendment-res");
     sqlx::query(
         r#"INSERT INTO stay_reservations (id, reference, city_id, "propertyId", "operatorId", "guestUserId", state, "bookingMode", "totalAmount", "contractSnapshot")
-           VALUES ($1, $2, 'GOMA', $3, 'seed-host-goma-lake', 'seed-test', 'CONFIRMED', 'INSTANT', 100, '{}')"#,
+           VALUES ($1, $2, 'GOMA', $3, 'seed-owner-goma-lake', 'seed-test', 'CONFIRMED', 'INSTANT', 100, '{}')"#,
     )
     .bind(&reservation)
     .bind(format!("T-{}", &new_id("t")[2..22]))

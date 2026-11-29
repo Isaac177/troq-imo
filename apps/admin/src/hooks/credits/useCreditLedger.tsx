@@ -9,7 +9,7 @@ import type { CreditLedgerRow } from '@/types/credits/credits';
 const PAGE_SIZE = 10;
 const ENTRY_TYPES = ['TOPUP', 'COMMISSION', 'REFUND', 'ADJUSTMENT'];
 
-export const useCreditLedger = (hostId: string | null, reloadToken: number, timezone: string) => {
+export const useCreditLedger = (ownerId: string | null, reloadToken: number, timezone: string) => {
   const { t, i18n } = useTranslation('adminCredits');
   const translate = t as unknown as (key: string) => string;
   const { client } = useSession();
@@ -24,14 +24,14 @@ export const useCreditLedger = (hostId: string | null, reloadToken: number, time
     setTotal(0);
     setPage(1);
     setError(null);
-  }, [hostId]);
+  }, [ownerId]);
 
   useEffect(() => {
-    if (!hostId) return;
+    if (!ownerId) return;
     let active = true;
     setLoading(true);
     setError(null);
-    void getCreditLedger(client, hostId, page, PAGE_SIZE).then((result) => {
+    void getCreditLedger(client, ownerId, page, PAGE_SIZE).then((result) => {
       if (!active) return;
       setLoading(false);
       if (result.error || !result.data) {
@@ -46,7 +46,7 @@ export const useCreditLedger = (hostId: string | null, reloadToken: number, time
     return () => {
       active = false;
     };
-  }, [client, hostId, page, reloadToken, translate]);
+  }, [client, ownerId, page, reloadToken, translate]);
 
   const typeLabel = (value: string) => (ENTRY_TYPES.includes(value) ? translate(`entryTypes.${value}`) : value);
   const money = (value: string) => {

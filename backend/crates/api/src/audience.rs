@@ -2,18 +2,18 @@
 pub enum Audience {
     Public,
     Guest,
-    Host,
+    Owner,
     Admin,
 }
 
 impl Audience {
-    pub const ALL: [Audience; 4] = [Self::Public, Self::Guest, Self::Host, Self::Admin];
+    pub const ALL: [Audience; 4] = [Self::Public, Self::Guest, Self::Owner, Self::Admin];
 
     pub fn prefix(self) -> &'static str {
         match self {
             Self::Public => "/api/public",
             Self::Guest => "/api/guest",
-            Self::Host => "/api/host",
+            Self::Owner => "/api/owner",
             Self::Admin => "/api/admin",
         }
     }
@@ -36,9 +36,9 @@ mod tests {
 
     #[test]
     fn maps_paths_to_their_audience() {
-        assert_eq!(Audience::of_path("/api/host/reservations"), Some(Audience::Host));
+        assert_eq!(Audience::of_path("/api/owner/reservations"), Some(Audience::Owner));
         assert_eq!(Audience::of_path("/api/public"), Some(Audience::Public));
-        assert_eq!(Audience::of_path("/api/hostile/x"), None);
+        assert_eq!(Audience::of_path("/api/operator/x"), None);
         assert_eq!(Audience::of_path("/health"), None);
     }
 

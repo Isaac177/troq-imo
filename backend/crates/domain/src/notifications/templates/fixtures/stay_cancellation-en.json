@@ -2,7 +2,7 @@
   "reservationId": "11111111-2222-4333-8444-555555555555",
   "reference": "STY-2026-000042",
   "state": "CANCELLED",
-  "hostId": "seed-host-goma-lake",
+  "ownerId": "seed-owner-goma-lake",
   "propertyId": "seed-property-goma-lake",
   "city": "GOMA",
   "currency": "CDF",
@@ -11,7 +11,7 @@
   "checkOut": "2026-11-05",
   "propertyName": {
     "en": "Kivu View Guesthouse",
-    "fr": "Maison d'hôtes Vue Kivu"
+    "fr": "Maison de propriétaires Vue Kivu"
   },
   "propertyAddress": "12 avenue de la Paix, Goma",
   "guest": {

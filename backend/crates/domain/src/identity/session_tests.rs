@@ -3,6 +3,7 @@ use std::time::Duration;
 use kernel::auth::{CurrentUser, Role, TokenVerifier};
 use kernel::config::{Config, OtpChannel};
 use kernel::ids::UserId;
+use kernel::product::Product;
 use kernel::storage::StorageConfig;
 use kernel::City;
 use sqlx::PgPool;
@@ -16,6 +17,7 @@ fn config() -> Config {
         production: false,
         api_port: 0,
         jobs_enabled: false,
+        product: Product::parse("sale,rent_long").unwrap(),
         database_url: String::new(),
         redis_url: String::new(),
         cors_allowed_origins: vec![],
@@ -38,7 +40,7 @@ fn config() -> Config {
 fn user() -> CurrentUser {
     CurrentUser {
         user_id: UserId::new("seed-session-user"),
-        role: Role::Host,
+        role: Role::Owner,
         issued_at: chrono::Utc::now().timestamp(),
         auth_city: Some("GOMA".into()),
         city_access_mode: None,
@@ -47,14 +49,14 @@ fn user() -> CurrentUser {
 
 #[sqlx::test(migrator = "MIGRATOR")]
 async fn rotates_refresh_and_logout_revokes_the_whole_session(pool: PgPool) {
-    sqlx::query("INSERT INTO identity_users (id, home_city_id, status, role) VALUES ('seed-session-user', 'GOMA', 'ACTIVE', 'host')")
+    sqlx::query("INSERT INTO identity_users (id, home_city_id, status, role) VALUES ('seed-session-user', 'GOMA', 'ACTIVE', 'owner')")
         .execute(&pool).await.unwrap();
     let config = config();
     let current_user = user();
     let original = issue_session(&pool, &config, &current_user).await.unwrap();
     let claims = TokenVerifier::new(&config.jwt_secret).verify(&original.access_token).unwrap();
     assert_eq!(claims.sub, "seed-session-user");
-    assert_eq!(claims.role, Role::Host);
+    assert_eq!(claims.role, Role::Owner);
     let rotated = refresh_session(&pool, &config, &original.refresh_token).await.unwrap();
     assert_ne!(original.refresh_token, rotated.refresh_token);
     assert!(refresh_session(&pool, &config, &original.refresh_token).await.is_ok());
@@ -64,7 +66,7 @@ async fn rotates_refresh_and_logout_revokes_the_whole_session(pool: PgPool) {
 
 #[sqlx::test(migrator = "MIGRATOR")]
 async fn refuses_suspended_unassigned_and_role_mismatched_accounts(pool: PgPool) {
-    sqlx::query("INSERT INTO identity_users (id, home_city_id, status, role) VALUES ('seed-session-user', 'GOMA', 'SUSPENDED', 'host')")
+    sqlx::query("INSERT INTO identity_users (id, home_city_id, status, role) VALUES ('seed-session-user', 'GOMA', 'SUSPENDED', 'owner')")
         .execute(&pool).await.unwrap();
     assert!(issue_session(&pool, &config(), &user()).await.is_err());
     sqlx::query("UPDATE identity_users SET status = 'ACTIVE', role = NULL WHERE id = 'seed-session-user'")
@@ -77,17 +79,17 @@ async fn refuses_suspended_unassigned_and_role_mismatched_accounts(pool: PgPool)
 
 #[sqlx::test(migrator = "MIGRATOR")]
 async fn password_login_locks_out_and_creates_a_session_after_expiry(pool: PgPool) {
-    sqlx::query("INSERT INTO identity_users (id, home_city_id, status, role, email, password_hash) VALUES ($1, 'GOMA', 'ACTIVE', 'host', $2, $3)")
-        .bind("seed-password-user").bind("host@example.com")
+    sqlx::query("INSERT INTO identity_users (id, home_city_id, status, role, email, password_hash) VALUES ($1, 'GOMA', 'ACTIVE', 'owner', $2, $3)")
+        .bind("seed-password-user").bind("owner@example.com")
         .bind("$2y$10$.y3oDCulL5iVh6uD0XadVu.aGlLc7SIN9JuV9FSHVqmm2fB1qg13y")
         .execute(&pool).await.unwrap();
     for _ in 0..5 {
-        assert_eq!(super::password_login(&pool, &config(), "HOST@example.com", "wrong").await.unwrap_err().code().as_str(), "INVALID_CREDENTIALS");
+        assert_eq!(super::password_login(&pool, &config(), "OWNER@example.com", "wrong").await.unwrap_err().code().as_str(), "INVALID_CREDENTIALS");
     }
-    assert_eq!(super::password_login(&pool, &config(), "host@example.com", "MunginiDemo2026!").await.unwrap_err().code().as_str(), "ACCOUNT_BLOCKED");
+    assert_eq!(super::password_login(&pool, &config(), "owner@example.com", "MunginiDemo2026!").await.unwrap_err().code().as_str(), "ACCOUNT_BLOCKED");
     sqlx::query("UPDATE identity_login_attempts SET attempted_at = now() - interval '16 minutes' WHERE user_id = $1")
         .bind("seed-password-user").execute(&pool).await.unwrap();
-    let pair = super::password_login(&pool, &config(), "host@example.com", "MunginiDemo2026!").await.unwrap();
+    let pair = super::password_login(&pool, &config(), "owner@example.com", "MunginiDemo2026!").await.unwrap();
     assert_eq!(TokenVerifier::new(&config().jwt_secret).verify(&pair.access_token).unwrap().sub, "seed-password-user");
     let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM identity_refresh_sessions WHERE user_id = $1")
         .bind("seed-password-user").fetch_one(&pool).await.unwrap();
@@ -96,7 +98,7 @@ async fn password_login_locks_out_and_creates_a_session_after_expiry(pool: PgPoo
 
 #[sqlx::test(migrator = "MIGRATOR")]
 async fn password_login_rejects_ambiguous_identifiers(pool: PgPool) {
-    sqlx::query("INSERT INTO identity_users (id, home_city_id, status, role, email, password_hash) VALUES ($1, 'GOMA', 'ACTIVE', 'host', $2, $3), ($4, 'KIN', 'ACTIVE', 'host', $2, $3)")
+    sqlx::query("INSERT INTO identity_users (id, home_city_id, status, role, email, password_hash) VALUES ($1, 'GOMA', 'ACTIVE', 'owner', $2, $3), ($4, 'KIN', 'ACTIVE', 'owner', $2, $3)")
         .bind("seed-password-a").bind("same@example.com")
         .bind("$2y$10$.y3oDCulL5iVh6uD0XadVu.aGlLc7SIN9JuV9FSHVqmm2fB1qg13y")
         .bind("seed-password-b").execute(&pool).await.unwrap();

@@ -49,7 +49,7 @@ export default function CreditsView() {
           />
         </FadeIn>
       </Section>
-      <CreditDetailDrawer hostId={view.selected} hostName={view.selectedName} onClose={view.closeDrawer} onChanged={view.onChanged} />
+      <CreditDetailDrawer ownerId={view.selected} ownerName={view.selectedName} onClose={view.closeDrawer} onChanged={view.onChanged} />
     </div>
   );
 }

@@ -28,14 +28,14 @@ pub async fn deliver(kernel: &Kernel, config: &NotificationsConfig, delivery: &D
     let id = delivery.payload.get("invitationId").and_then(|value| value.as_str())
         .filter(|value| !value.is_empty()).ok_or_else(|| Error::internal("invitation delivery missing invitation id"))?;
     let row: Option<(String, String)> = sqlx::query_as(
-        "SELECT i.email, h.display_name FROM identity_invitations i JOIN hosts h ON h.id = i.host_id WHERE i.id = $1 AND h.city_id = $2 AND h.status = 'ACTIVE' AND i.status = 'PENDING' AND i.expires_at > now()",
+        "SELECT i.email, h.display_name FROM identity_invitations i JOIN owners h ON h.id = i.owner_id WHERE i.id = $1 AND h.city_id = $2 AND h.status = 'ACTIVE' AND i.status = 'PENDING' AND i.expires_at > now()",
     ).bind(id).bind(&delivery.city).fetch_optional(kernel.db.pool()).await?;
-    let Some((email_address, host)) = row else { return Ok("no active invitation"); };
+    let Some((email_address, owner)) = row else { return Ok("no active invitation"); };
     if config.shipmail_api_key.is_empty() { return Err(Error::internal("invitation email provider is not configured")); }
-    let template = &super::copy::HOST_INVITATION;
+    let template = &super::copy::OWNER_INVITATION;
     let city = kernel::City::from_code(&delivery.city)?;
-    let body_en = template.body_en.replace("{host}", &host).replace("{city}", city.name());
-    let body_fr = template.body_fr.replace("{host}", &host).replace("{city}", city.name());
+    let body_en = template.body_en.replace("{owner}", &owner).replace("{city}", city.name());
+    let body_fr = template.body_fr.replace("{owner}", &owner).replace("{city}", city.name());
     let url = format!("{}/account", config.guest_base_url.trim_end_matches('/'));
     let mail = NotificationMail {
         brand: &config.product_name,

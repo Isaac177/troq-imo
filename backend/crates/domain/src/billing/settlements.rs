@@ -18,7 +18,7 @@ use super::scope;
 #[serde(rename_all = "camelCase", default)]
 #[into_params(parameter_in = Query)]
 pub struct SettlementQuery {
-    pub host_id: String,
+    pub owner_id: String,
     pub state: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,
@@ -65,20 +65,20 @@ pub(crate) const SETTLEMENT_COLUMNS: &str = r#"id, reference, "periodFrom" AS pe
     "reservationCount" AS reservation_count, "commissionTotal"::text AS commission_total, state,
     "paymentRef" AS payment_ref, "reasonCode" AS reason_code, version, "createdAt" AS created_at, "updatedAt" AS updated_at"#;
 
-async fn authorize(pool: &PgPool, actor: &Actor, host_id: &str) -> Result<()> {
-    if host_id.trim().is_empty() {
-        return Err(Error::bad_request(super::messages::HOST_REQUIRED));
+async fn authorize(pool: &PgPool, actor: &Actor, owner_id: &str) -> Result<()> {
+    if owner_id.trim().is_empty() {
+        return Err(Error::bad_request(super::messages::OWNER_REQUIRED));
     }
-    if !actor.access.is_member_of(host_id) {
-        return Err(Error::not_found(super::messages::HOST_NOT_FOUND));
+    if !actor.access.is_member_of(owner_id) {
+        return Err(Error::not_found(super::messages::OWNER_NOT_FOUND));
     }
-    actor.require_scoped(BILLING_READ, Some(host_id), None)?;
-    scope::ensure_host(pool, host_id, actor.city).await
+    actor.require_scoped(BILLING_READ, Some(owner_id), None)?;
+    scope::ensure_owner(pool, owner_id, actor.city).await
 }
 
-async fn list(pool: &PgPool, city: kernel::City, host_id: &str, state: Option<&str>, page: PageRequest) -> Result<Page<SettlementView>> {
+async fn list(pool: &PgPool, city: kernel::City, owner_id: &str, state: Option<&str>, page: PageRequest) -> Result<Page<SettlementView>> {
     let total: i64 = sqlx::query_scalar(r#"SELECT COUNT(*) FROM stay_commission_batches WHERE "operatorId" = $1 AND city_id = $2 AND ($3::text IS NULL OR state = $3)"#)
-        .bind(host_id)
+        .bind(owner_id)
         .bind(city.code())
         .bind(state)
         .fetch_one(pool)
@@ -87,7 +87,7 @@ async fn list(pool: &PgPool, city: kernel::City, host_id: &str, state: Option<&s
         WHERE "operatorId" = $1 AND city_id = $2 AND ($3::text IS NULL OR state = $3)
         ORDER BY "periodTo" DESC, "createdAt" DESC, id LIMIT $4 OFFSET $5"#);
     let items = sqlx::query_as::<_, SettlementView>(&sql)
-        .bind(host_id)
+        .bind(owner_id)
         .bind(city.code())
         .bind(state)
         .bind(page.limit())
@@ -97,12 +97,12 @@ async fn list(pool: &PgPool, city: kernel::City, host_id: &str, state: Option<&s
     Ok(Page::new(items, total, page))
 }
 
-pub(crate) async fn detail(pool: &PgPool, city: kernel::City, host_id: &str, batch_id: &str) -> Result<SettlementDetailView> {
+pub(crate) async fn detail(pool: &PgPool, city: kernel::City, owner_id: &str, batch_id: &str) -> Result<SettlementDetailView> {
     let sql = format!(r#"SELECT {SETTLEMENT_COLUMNS} FROM stay_commission_batches
         WHERE id = $1 AND "operatorId" = $2 AND city_id = $3"#);
     let settlement = sqlx::query_as::<_, SettlementView>(&sql)
         .bind(batch_id)
-        .bind(host_id)
+        .bind(owner_id)
         .bind(city.code())
         .fetch_optional(pool)
         .await?
@@ -123,19 +123,19 @@ pub(crate) async fn detail(pool: &PgPool, city: kernel::City, host_id: &str, bat
 
 pub async fn list_settlements(kernel: &Kernel, actor: &Actor, query: SettlementQuery) -> Result<Page<SettlementView>> {
     actor.require(BILLING_READ)?;
-    authorize(kernel.db.pool(), actor, &query.host_id).await?;
+    authorize(kernel.db.pool(), actor, &query.owner_id).await?;
     let page = PageRequest { page: query.page.unwrap_or(1), page_size: query.page_size.unwrap_or(20) }.validated()?;
-    list(kernel.db.pool(), actor.city, query.host_id.trim(), query.state.as_deref(), page).await
+    list(kernel.db.pool(), actor.city, query.owner_id.trim(), query.state.as_deref(), page).await
 }
 
-pub async fn get_settlement(kernel: &Kernel, actor: &Actor, batch_id: &str, host_id: &str) -> Result<SettlementDetailView> {
+pub async fn get_settlement(kernel: &Kernel, actor: &Actor, batch_id: &str, owner_id: &str) -> Result<SettlementDetailView> {
     actor.require(BILLING_READ)?;
-    authorize(kernel.db.pool(), actor, host_id).await?;
-    detail(kernel.db.pool(), actor.city, host_id.trim(), batch_id).await
+    authorize(kernel.db.pool(), actor, owner_id).await?;
+    detail(kernel.db.pool(), actor.city, owner_id.trim(), batch_id).await
 }
 
 #[utoipa::path(
-    get, path = "/api/host/commission-settlements", operation_id = "host_commission_settlements_list",
+    get, path = "/api/owner/commission-settlements", operation_id = "owner_commission_settlements_list",
     params(SettlementQuery),
     responses((status = 200, body = Envelope<Page<SettlementView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
@@ -146,37 +146,37 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[utoipa::path(
-    get, path = "/api/host/commission-settlements/{settlementId}", operation_id = "host_commission_settlements_get",
-    params(("settlementId" = String, Path), ("hostId" = String, Query)),
+    get, path = "/api/owner/commission-settlements/{settlementId}", operation_id = "owner_commission_settlements_get",
+    params(("settlementId" = String, Path), ("ownerId" = String, Query)),
     responses((status = 200, body = Envelope<SettlementDetailView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn settlement<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(settlement_id): Path<String>, query: std::result::Result<Query<HostQuery>, QueryRejection>) -> Result<Json<Envelope<SettlementDetailView>>>
+pub async fn settlement<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(settlement_id): Path<String>, query: std::result::Result<Query<OwnerQuery>, QueryRejection>) -> Result<Json<Envelope<SettlementDetailView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let Query(query) = query.map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))?;
-    Ok(Json(Envelope::ok(get_settlement(state.kernel(), &actor, &settlement_id, &query.host_id).await?, id)))
+    Ok(Json(Envelope::ok(get_settlement(state.kernel(), &actor, &settlement_id, &query.owner_id).await?, id)))
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
 #[serde(rename_all = "camelCase")]
 #[into_params(parameter_in = Query)]
-pub struct HostQuery {
-    pub host_id: String,
+pub struct OwnerQuery {
+    pub owner_id: String,
 }
 
 pub async fn admin_list(kernel: &Kernel, actor: &Actor, query: SettlementQuery) -> Result<Page<SettlementView>> {
     actor.require_platform(BILLING_SETTLEMENTS)?;
-    if query.host_id.trim().is_empty() {
-        return Err(Error::bad_request(super::messages::HOST_REQUIRED));
+    if query.owner_id.trim().is_empty() {
+        return Err(Error::bad_request(super::messages::OWNER_REQUIRED));
     }
-    scope::ensure_host(kernel.db.pool(), query.host_id.trim(), actor.city).await?;
+    scope::ensure_owner(kernel.db.pool(), query.owner_id.trim(), actor.city).await?;
     let page = PageRequest { page: query.page.unwrap_or(1), page_size: query.page_size.unwrap_or(20) }.validated()?;
-    list(kernel.db.pool(), actor.city, query.host_id.trim(), query.state.as_deref(), page).await
+    list(kernel.db.pool(), actor.city, query.owner_id.trim(), query.state.as_deref(), page).await
 }
 
-pub async fn admin_get(kernel: &Kernel, actor: &Actor, batch_id: &str, host_id: &str) -> Result<SettlementDetailView> {
+pub async fn admin_get(kernel: &Kernel, actor: &Actor, batch_id: &str, owner_id: &str) -> Result<SettlementDetailView> {
     actor.require_platform(BILLING_SETTLEMENTS)?;
-    scope::ensure_host(kernel.db.pool(), host_id, actor.city).await?;
-    detail(kernel.db.pool(), actor.city, host_id, batch_id).await
+    scope::ensure_owner(kernel.db.pool(), owner_id, actor.city).await?;
+    detail(kernel.db.pool(), actor.city, owner_id, batch_id).await
 }
 
 #[utoipa::path(
@@ -192,11 +192,11 @@ where S: KernelState + Clone + Send + Sync + 'static {
 
 #[utoipa::path(
     get, path = "/api/admin/commission-settlements/{settlementId}", operation_id = "admin_commission_settlements_get",
-    params(("settlementId" = String, Path), ("hostId" = String, Query)),
+    params(("settlementId" = String, Path), ("ownerId" = String, Query)),
     responses((status = 200, body = Envelope<SettlementDetailView>), (status = 403, body = ErrorBody))
 )]
-pub async fn admin_settlement<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(settlement_id): Path<String>, query: std::result::Result<Query<HostQuery>, QueryRejection>) -> Result<Json<Envelope<SettlementDetailView>>>
+pub async fn admin_settlement<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, Path(settlement_id): Path<String>, query: std::result::Result<Query<OwnerQuery>, QueryRejection>) -> Result<Json<Envelope<SettlementDetailView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let Query(query) = query.map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))?;
-    Ok(Json(Envelope::ok(admin_get(state.kernel(), &actor, &settlement_id, &query.host_id).await?, id)))
+    Ok(Json(Envelope::ok(admin_get(state.kernel(), &actor, &settlement_id, &query.owner_id).await?, id)))
 }

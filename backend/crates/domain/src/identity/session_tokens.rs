@@ -71,7 +71,7 @@ pub(super) fn hash(token: &str) -> Vec<u8> {
 pub(super) fn role(value: Option<String>) -> Result<Role> {
     match value.as_deref() {
         Some("guest") => Ok(Role::Guest),
-        Some("host") => Ok(Role::Host),
+        Some("owner") => Ok(Role::Owner),
         Some("staff") => Ok(Role::Staff),
         _ => Err(Error::unauthorized(codes::AUTH_REQUIRED)),
     }
@@ -84,7 +84,7 @@ mod tests {
 
     #[test]
     fn access_and_refresh_tokens_use_distinct_keys_and_types() {
-        let tokens = sign("seed-user", "GOMA", Role::Host, "access-secret", "refresh-secret").unwrap();
+        let tokens = sign("seed-user", "GOMA", Role::Owner, "access-secret", "refresh-secret").unwrap();
         assert!(TokenVerifier::new("access-secret").verify(&tokens.pair.access_token).is_ok());
         assert!(TokenVerifier::new("access-secret").verify(&tokens.pair.refresh_token).is_err());
         assert_eq!(verify_refresh(&tokens.pair.refresh_token, "refresh-secret").unwrap().0, "seed-user");
@@ -96,6 +96,6 @@ mod tests {
     fn only_explicit_known_account_roles_are_accepted() {
         assert!(role(None).is_err());
         assert!(role(Some("admin".into())).is_err());
-        assert_eq!(role(Some("host".into())).unwrap(), Role::Host);
+        assert_eq!(role(Some("owner".into())).unwrap(), Role::Owner);
     }
 }

@@ -42,7 +42,7 @@ macro_rules! string_id {
 }
 
 string_id!(UserId);
-string_id!(HostId);
+string_id!(OwnerId);
 string_id!(PropertyId);
 
 #[cfg(test)]
@@ -58,8 +58,8 @@ mod tests {
 
     #[test]
     fn typed_ids_serialise_as_plain_strings() {
-        let id = HostId::new("seed-host-1");
-        assert_eq!(serde_json::to_string(&id).unwrap(), "\"seed-host-1\"");
-        assert_eq!(id.as_str(), "seed-host-1");
+        let id = OwnerId::new("seed-owner-1");
+        assert_eq!(serde_json::to_string(&id).unwrap(), "\"seed-owner-1\"");
+        assert_eq!(id.as_str(), "seed-owner-1");
     }
 }

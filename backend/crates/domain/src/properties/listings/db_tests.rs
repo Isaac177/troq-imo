@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use kernel::auth::{Actor, CityAccess, CurrentUser, Role};
 use kernel::city::City;
-use kernel::ids::{new_id, HostId, UserId};
+use kernel::ids::{new_id, OwnerId, UserId};
 use kernel::permissions::names::{PROPERTIES_MODERATE, PROPERTIES_WRITE};
 use kernel::permissions::{Access, Grant};
 use sqlx::postgres::PgPoolOptions;
@@ -12,8 +12,8 @@ use super::types::{ListingDecisionInput, LifecycleInput, ModerationInput};
 use super::{lifecycle, review};
 use crate::properties::property::queries::find;
 
-const HOST_USER: &str = "seed-user-goma-host";
-const HOST: &str = "seed-host-goma-lake";
+const OWNER_USER: &str = "seed-user-goma-owner";
+const OWNER: &str = "seed-owner-goma-lake";
 const LAKESIDE: &str = "seed-prop-goma-lakeside";
 const SUBMITTED_REVISION: &str = "seed-revision-goma-submitted";
 
@@ -40,7 +40,7 @@ fn actor(user: &str, role: Role, grants: Vec<Grant>) -> Actor {
         city: City::GOMA,
         request_id: new_id("req"),
         city_access: CityAccess::Full,
-        access: Access { grants, host_ids: vec![HostId::new(HOST)], auth_city: None },
+        access: Access { grants, owner_ids: vec![OwnerId::new(OWNER)], auth_city: None },
     }
 }
 
@@ -48,8 +48,8 @@ fn moderator() -> Actor {
     actor("seed-user-goma-admin", Role::Staff, vec![Grant::platform(PROPERTIES_MODERATE)])
 }
 
-fn host() -> Actor {
-    actor(HOST_USER, Role::Host, vec![Grant::host(PROPERTIES_WRITE, HOST)])
+fn owner() -> Actor {
+    actor(OWNER_USER, Role::Owner, vec![Grant::owner(PROPERTIES_WRITE, OWNER)])
 }
 
 #[tokio::test]
@@ -108,7 +108,7 @@ async fn archiving_is_refused_while_a_stay_is_upcoming() {
     let property = find(&pool, LAKESIDE).await.unwrap().unwrap();
     let result = lifecycle::apply(
         &pool,
-        &host(),
+        &owner(),
         LAKESIDE,
         LifecycleInput { action: "ARCHIVE".into(), expected_version: property.version },
         false,
@@ -124,7 +124,7 @@ async fn unknown_lifecycle_actions_are_rejected() {
     let property = find(&pool, LAKESIDE).await.unwrap().unwrap();
     let result = lifecycle::apply(
         &pool,
-        &host(),
+        &owner(),
         LAKESIDE,
         LifecycleInput { action: "EXPLODE".into(), expected_version: property.version },
         false,

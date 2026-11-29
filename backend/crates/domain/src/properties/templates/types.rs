@@ -10,7 +10,7 @@ fn one() -> i32 {
 #[serde(rename_all = "camelCase")]
 #[into_params(parameter_in = Query)]
 pub struct TemplateListQuery {
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
     pub search: Option<String>,
     pub status: Option<String>,
     pub category_code: Option<String>,
@@ -21,7 +21,7 @@ pub struct TemplateListQuery {
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TemplateInput {
-    pub host_id: String,
+    pub owner_id: String,
     pub category_code: String,
     pub inventory_model: String,
     pub name_en: String,
@@ -50,7 +50,7 @@ pub struct TemplateInput {
 #[serde(rename_all = "camelCase")]
 pub struct TemplateView {
     pub id: String,
-    #[serde(rename = "hostId")]
+    #[serde(rename = "ownerId")]
     pub operator_id: String,
     pub city_id: String,
     pub category_code: String,

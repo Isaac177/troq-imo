@@ -13,7 +13,7 @@ pub use feed_tokens::{
     create as create_feed_token, feed_by_token, list as list_feed_tokens, revoke as revoke_feed_token,
     CreateFeedTokenInput, FeedTokenCreated, FeedTokenRevoked, FeedTokenView,
 };
-pub use service::{admin_calendar, host_calendar, host_feed};
+pub use service::{admin_calendar, owner_calendar, owner_feed};
 pub use types::{
     CalendarBlock, CalendarDay, CalendarFeedQuery, CalendarQuery, CalendarReservation, CalendarUnit,
     InventoryCalendarView, MAX_RANGE_DAYS,

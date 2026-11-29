@@ -25,7 +25,7 @@ pub async fn send(conn: &mut PgConnection, ctx: &EventContext<'_>, notice: Notic
         tracing::warn!(event = notice.event, "notifications.unknown_event");
         return Ok(0);
     };
-    let mut user_ids = recipients::resolve(conn, &notice.target).await?;
+    let mut user_ids = recipients::resolve(conn, &notice.target, notice.platform_permissions).await?;
     if let Some(actor) = notice.actor_id.as_deref() {
         user_ids.retain(|id| id != actor);
     }

@@ -62,7 +62,7 @@ export const useAdminProperties = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{name(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.hostName} · {row.neighborhood}</p>
+          <p className="truncate text-label text-muted-foreground">{row.ownerName} · {row.neighborhood}</p>
           <p className="text-label text-muted-foreground sm:hidden">{statusLabel(row.status)}</p>
         </div>
       ),

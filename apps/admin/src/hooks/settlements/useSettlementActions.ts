@@ -7,9 +7,9 @@ import { FAIL_REASON_CODES, type FailReasonCode, type SettlementAction, type Set
 
 type PayoutSummary = { methodLabel: string; accountName: string; maskedNumber: string } | null;
 
-type Args = { hostId: string; detail: SettlementDetail | null; payout: PayoutSummary; translate: SettlementTranslate; onDone: () => void };
+type Args = { ownerId: string; detail: SettlementDetail | null; payout: PayoutSummary; translate: SettlementTranslate; onDone: () => void };
 
-export const useSettlementActions = ({ hostId, detail, payout, translate, onDone }: Args) => {
+export const useSettlementActions = ({ ownerId, detail, payout, translate, onDone }: Args) => {
   const { client } = useSession();
   const [action, setAction] = useState<SettlementAction | null>(null);
   const [paymentRef, setPaymentRef] = useState('');
@@ -35,14 +35,14 @@ export const useSettlementActions = ({ hostId, detail, payout, translate, onDone
   };
 
   const submit = async () => {
-    if (!detail || !hostId || !action) return;
+    if (!detail || !ownerId || !action) return;
     setBusy(true);
     setError(null);
     const result = action === 'approve'
-      ? await approveSettlement(client, hostId, detail.id, detail.version)
+      ? await approveSettlement(client, ownerId, detail.id, detail.version)
       : action === 'pay'
-        ? await paySettlement(client, hostId, detail.id, detail.version, paymentRef.trim())
-        : await failSettlement(client, hostId, detail.id, detail.version, reasonCode);
+        ? await paySettlement(client, ownerId, detail.id, detail.version, paymentRef.trim())
+        : await failSettlement(client, ownerId, detail.id, detail.version, reasonCode);
     setBusy(false);
     if (result.error || !result.data) {
       setError(settlementMessage(translate, result.error));

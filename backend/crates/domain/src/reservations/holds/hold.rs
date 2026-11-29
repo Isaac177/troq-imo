@@ -53,7 +53,7 @@ pub async fn create_hold(kernel: &Kernel, actor: &Actor, input: HoldRequest) -> 
             reference: &reference,
             city,
             property_id: &quote.property_id,
-            operator_id: &context.host_id,
+            operator_id: &context.owner_id,
             guest_user_id: session,
             quote_id: &quote.id,
             total: &quote.total_amount,

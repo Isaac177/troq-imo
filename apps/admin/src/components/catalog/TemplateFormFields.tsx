@@ -7,16 +7,16 @@ export default function TemplateFormFields({ view }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.host}
+        {view.labels.owner}
         <Select
-          options={view.hostOptions}
-          value={view.hostId}
-          onValueChange={view.setHostId}
-          placeholder={view.labels.hostPlaceholder}
-          ariaLabel={view.labels.host}
-          disabled={view.hostLocked}
+          options={view.ownerOptions}
+          value={view.ownerId}
+          onValueChange={view.setOwnerId}
+          placeholder={view.labels.ownerPlaceholder}
+          ariaLabel={view.labels.owner}
+          disabled={view.ownerLocked}
         />
-        {view.hostOptions.length === 0 ? <span className="text-micro text-muted-foreground">{view.labels.hostEmpty}</span> : null}
+        {view.ownerOptions.length === 0 ? <span className="text-micro text-muted-foreground">{view.labels.ownerEmpty}</span> : null}
       </label>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -11,15 +11,15 @@ type Props = { catalog: AdminCatalogView };
 export default function TemplateCatalogSection({ catalog }: Props) {
   const view = useCatalogTemplates({
     timezone: catalog.timezone,
-    hostNameOf: catalog.hostNameOf,
+    ownerNameOf: catalog.ownerNameOf,
     categoryNameOf: catalog.categoryNameOf,
-    hostFilterOptions: catalog.hostFilterOptions,
+    ownerFilterOptions: catalog.ownerFilterOptions,
     categoryFilterOptions: catalog.categoryFilterOptions,
   });
   const editor = useAdminTemplateEditor({
-    hostChoices: catalog.hostChoices,
+    ownerChoices: catalog.ownerChoices,
     categories: catalog.categories,
-    hostNameOf: catalog.hostNameOf,
+    ownerNameOf: catalog.ownerNameOf,
     french: catalog.french,
     onSaved: view.afterSave,
   });
@@ -52,7 +52,7 @@ export default function TemplateCatalogSection({ catalog }: Props) {
             ) : null}
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <Select options={view.hostFilterOptions} value={view.hostId} onValueChange={view.setHost} ariaLabel={view.labels.host} />
+            <Select options={view.ownerFilterOptions} value={view.ownerId} onValueChange={view.setOwner} ariaLabel={view.labels.owner} />
             <Select options={view.categoryFilterOptions} value={view.categoryCode} onValueChange={view.setCategory} ariaLabel={view.labels.category} />
             <Select options={view.statusOptions} value={view.status} onValueChange={view.setStatus} ariaLabel={view.labels.status} />
           </div>

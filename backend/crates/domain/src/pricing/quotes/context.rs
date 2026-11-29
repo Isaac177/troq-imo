@@ -5,10 +5,10 @@ use crate::pricing::messages::*;
 
 #[derive(Debug, FromRow)]
 pub struct QuoteContext {
-    pub host_id: String,
+    pub owner_id: String,
     pub timezone: String,
     pub property_status: String,
-    pub host_status: String,
+    pub owner_status: String,
     pub unit_type_id: String,
     pub unit_status: String,
     pub max_adults: i32,
@@ -37,7 +37,7 @@ pub async fn load_context(
     rate_plan_id: &str,
 ) -> Result<Option<QuoteContext>> {
     let context = sqlx::query_as::<_, QuoteContext>(
-        r#"SELECT o.id AS host_id, p.timezone, p.status AS property_status, o.status AS host_status,
+        r#"SELECT o.id AS owner_id, p.timezone, p.status AS property_status, o.status AS owner_status,
                   u.id AS unit_type_id, u.status AS unit_status, u."maxAdults" AS max_adults,
                   u."maxChildren" AS max_children,
                   r.id AS rate_plan_id, r."unitTypeId" AS rate_unit_type_id, r.status AS rate_status,
@@ -47,7 +47,7 @@ pub async fn load_context(
                   r."childNightlyAmount"::text AS child_nightly_amount
            FROM stay_rate_plans r
            JOIN stay_properties p ON p.id = r."propertyId"
-           JOIN hosts o ON o.id = p."operatorId"
+           JOIN owners o ON o.id = p."operatorId"
            JOIN stay_unit_types u ON u.id = r."unitTypeId"
            WHERE r.id = $1 AND p.id = $2 AND p.city_id = $3"#,
     )
@@ -79,8 +79,8 @@ pub fn ensure_bookable(
     if context.property_status != "PUBLISHED" {
         return Err(Error::conflict(PROPERTY_NOT_PUBLISHED));
     }
-    if context.host_status != "ACTIVE" {
-        return Err(Error::conflict(HOST_NOT_ACTIVE));
+    if context.owner_status != "ACTIVE" {
+        return Err(Error::conflict(OWNER_NOT_ACTIVE));
     }
     if context.unit_status != "ACTIVE" {
         return Err(Error::conflict(UNIT_TYPE_NOT_ACTIVE));
@@ -111,10 +111,10 @@ mod tests {
 
     fn context() -> QuoteContext {
         QuoteContext {
-            host_id: "h".into(),
+            owner_id: "h".into(),
             timezone: "Africa/Kinshasa".into(),
             property_status: "PUBLISHED".into(),
-            host_status: "ACTIVE".into(),
+            owner_status: "ACTIVE".into(),
             unit_type_id: "u".into(),
             unit_status: "ACTIVE".into(),
             max_adults: 2,

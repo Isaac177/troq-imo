@@ -26,7 +26,7 @@ pub struct AdminTaskQuery {
     pub state: Option<String>,
     pub task_type: Option<String>,
     pub priority: Option<String>,
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
     pub property_id: Option<String>,
     pub assignee: Option<String>,
     pub search: Option<String>,
@@ -64,7 +64,7 @@ const SELECT_SQL: &str = r#"SELECT t.id, t."propertyId" AS property_id, p."nameE
 
 const FROM_SQL: &str = r#" FROM stay_operations_tasks t
        JOIN stay_properties p ON p.id = t."propertyId"
-       JOIN hosts o ON o.id = p."operatorId"
+       JOIN owners o ON o.id = p."operatorId"
        LEFT JOIN stay_physical_units u ON u.id = t."physicalUnitId"
        LEFT JOIN stay_reservation_items i ON i.id = t."reservationItemId"
        LEFT JOIN stay_reservations r ON r.id = i."reservationId"
@@ -106,8 +106,8 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, query: &Ad
     if let Some(priority) = query.priority.as_deref() {
         builder.push(" AND t.priority = ").push_bind(priority.to_string());
     }
-    if let Some(host_id) = query.host_id.as_deref().filter(|value| !value.trim().is_empty()) {
-        builder.push(r#" AND p."operatorId" = "#).push_bind(host_id.to_string());
+    if let Some(owner_id) = query.owner_id.as_deref().filter(|value| !value.trim().is_empty()) {
+        builder.push(r#" AND p."operatorId" = "#).push_bind(owner_id.to_string());
     }
     if let Some(property_id) = query.property_id.as_deref().filter(|value| !value.trim().is_empty()) {
         builder.push(r#" AND t."propertyId" = "#).push_bind(property_id.to_string());
@@ -154,7 +154,7 @@ pub async fn create_task(kernel: &Kernel, actor: &Actor, input: CreateTaskInput)
     let checklist = checklist(input.checklist)?;
     let pool = kernel.db.pool();
     let city = actor.city;
-    if queries::property_host(pool, city, &input.property_id).await?.is_none() {
+    if queries::property_owner(pool, city, &input.property_id).await?.is_none() {
         return Err(Error::not_found(PROPERTY_NOT_FOUND));
     }
     let task_id = new_id("task");

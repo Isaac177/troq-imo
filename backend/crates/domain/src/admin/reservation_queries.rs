@@ -4,7 +4,7 @@ use super::reservation_filters::Filters;
 use super::reservation_types::ReservationFilter;
 
 pub const FROM: &str = r#" FROM stay_reservations r
-    JOIN hosts h ON h.id = r."operatorId" AND h.city_id = r.city_id
+    JOIN owners h ON h.id = r."operatorId" AND h.city_id = r.city_id
     JOIN stay_properties p ON p.id = r."propertyId" AND p.city_id = r.city_id WHERE TRUE"#;
 
 pub fn filters<'a>(
@@ -20,8 +20,8 @@ pub fn filters<'a>(
             builder.push(" AND r.state = ").push_bind(state);
         }
     }
-    if let Some(host) = parsed.host {
-        builder.push(r#" AND r."operatorId" = "#).push_bind(host);
+    if let Some(owner) = parsed.owner {
+        builder.push(r#" AND r."operatorId" = "#).push_bind(owner);
     }
     if let Some(property) = parsed.property {
         builder.push(r#" AND r."propertyId" = "#).push_bind(property);

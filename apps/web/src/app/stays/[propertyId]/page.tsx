@@ -31,7 +31,7 @@ export default async function StayPage({ params, searchParams }: StayProps) {
         <h1 className="text-[22px] font-semibold md:text-[28px]">{stay.name}</h1>
         <p className="text-body text-muted-foreground">
           {stay.city}
-          {stay.hostName ? ` · ${stay.hostName}` : ''}
+          {stay.ownerName ? ` · ${stay.ownerName}` : ''}
         </p>
       </header>
 

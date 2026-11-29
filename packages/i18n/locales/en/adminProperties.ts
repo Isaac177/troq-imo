@@ -1,12 +1,12 @@
 export const adminProperties = {
   title: 'Properties',
   subtitle: 'Listings across the city, with moderation actions.',
-  search: 'Search property, host or address',
+  search: 'Search property, owner or address',
   status: 'Property status',
   allStatuses: 'All statuses',
   property: 'Property',
-  host: 'Host',
-  hostStatus: 'Host status',
+  owner: 'Owner',
+  ownerStatus: 'Owner status',
   city: 'City',
   openRevisions: 'Open revisions',
   publishedRevision: 'Published revision',
@@ -51,7 +51,7 @@ export const adminProperties = {
   reasons: {
     SAFETY_CONCERN: 'Safety concern',
     POLICY_VIOLATION: 'Policy violation',
-    OPERATOR_REQUEST: 'Host request',
+    OPERATOR_REQUEST: 'Owner request',
     OTHER: 'Other',
   },
   errors: {

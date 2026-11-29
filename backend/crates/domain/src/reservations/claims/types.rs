@@ -7,7 +7,7 @@ use utoipa::{IntoParams, ToSchema};
 #[into_params(parameter_in = Query)]
 pub struct ClaimFilter {
     pub status: Option<String>,
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
     pub search: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,

@@ -1,10 +1,10 @@
 import { EmptyState, PagedTable } from '@mungini/ui-web';
 import { useCommissionRateHistory } from '@/hooks/credits/useCommissionRateHistory';
 
-type Props = { hostId: string | null; reloadToken: number; timezone: string };
+type Props = { ownerId: string | null; reloadToken: number; timezone: string };
 
-export default function CommissionRateHistory({ hostId, reloadToken, timezone }: Props) {
-  const view = useCommissionRateHistory(hostId, reloadToken, timezone);
+export default function CommissionRateHistory({ ownerId, reloadToken, timezone }: Props) {
+  const view = useCommissionRateHistory(ownerId, reloadToken, timezone);
   return (
     <div className="border-t border-border pt-3">
       <p className="text-label text-muted-foreground">{view.labels.title}</p>

@@ -30,15 +30,15 @@ Mungini/
     seeds/               seed-* demo data per city
   apps/
     web/                 guest site, Next.js (D7)
-    host/                property operators, Vite, mobile first
+    owner/                property operators, Vite, mobile first
     admin/               platform staff, Vite
-    mobile/              Expo app, guest and host areas
+    mobile/              Expo app, guest and owner areas
   packages/
     api/                 generated client and types
     types/               hand-written shared types that are not API shapes
     i18n/                en and fr locales
     state/  storage/  theme/  utils/  hooks/
-    ui-web/              DOM components for web, host, admin
+    ui-web/              DOM components for web, owner, admin
     ui-native/           React Native components for mobile
   infra/
     docker-compose.dev.yml  docker-compose.yml  Dockerfile
@@ -50,7 +50,7 @@ Mungini/
 
 | Crate | Holds |
 |---|---|
-| `kernel` | Postgres pool, `City`, ids, `Money` (CDF), pagination (`page`, `pageSize`, total), error type, idempotency keys, audit records, outbox writer, timezone, file storage client (S3 API: MinIO in dev, Cloudflare R2 in production), auth extractors (current user, host membership, permission checks), config |
+| `kernel` | Postgres pool, `City`, ids, `Money` (CDF), pagination (`page`, `pageSize`, total), error type, idempotency keys, audit records, outbox writer, timezone, file storage client (S3 API: MinIO in dev, Cloudflare R2 in production), auth extractors (current user, owner membership, permission checks), config |
 | `domain` | The modules below. Each has `types`, `queries`, `service`, and a thin `handler` layer, every file at most 300 lines |
 | `api` | Router assembly, middleware, OpenAPI generation, `main.rs` |
 | `jobs` | Outbox publisher, hold expiry, retention, scheduled work, event consumers |
@@ -64,7 +64,7 @@ Source column names are the folders in `tzone-rs/stay-service/src` unless a serv
 | Mungini module | Responsibility | Ported from |
 |---|---|---|
 | `identity` | Users, sessions, OTP login, permission catalog, presets, grants, agreements, ownership transfers (D1) | `auth-service` Stay tables and `scoped_grants`, `permissions.rs`, `membership.rs` |
-| `hosts` | Hosts (operators), members, documents, status history, onboarding, host detail (D2) | `operators`, `operator_scope.rs`, `operator_detail`, `auth-service` Stay operator code |
+| `owners` | Owners (operators), members, documents, status history, onboarding, owner detail (D2) | `operators`, `operator_scope.rs`, `operator_detail`, `auth-service` Stay operator code |
 | `properties` | Properties, revisions, media, amenities, accommodation categories and templates, template media, listing lifecycle | `properties`, `media`, `amenities`, `accommodation_categories`, `accommodation_templates`, `template_media`, `listings` |
 | `inventory` | Unit types, physical units, pools, nightly inventory, assignments, availability, blocks, restrictions, calendar and feed links, external sync | `availability`, `assignments`, `blocks`, `restrictions`, `calendar`, `sync` |
 | `pricing` | Rate plans and rules, promotions and funding, platform settings, quotes | `rate_admin`, `admin_rate_tools`, `quotes`, `platform_settings` |
@@ -98,7 +98,7 @@ Cross-cutting files in `stay-service` (`audit.rs`, `outbox.rs`, `outbox_enrich.r
 
 ### Transport and contract
 
-- Plain HTTP with axum 0.7. Routes are grouped by audience: `/api/public`, `/api/guest`, `/api/host`, `/api/admin`.
+- Plain HTTP with axum 0.7. Routes are grouped by audience: `/api/public`, `/api/guest`, `/api/owner`, `/api/admin`.
 - OpenAPI generated from the handlers. `packages/api` is generated from it and committed.
 - Auth: the `identity` module issues tokens, the kernel extractor verifies them. Keep the `AUTH_OTP_CHANNEL` switch (email until WhatsApp is paid) and the WhatsApp code.
 - No NATS in the first version. If an external consumer ever needs events, add a publisher in `jobs` that reads the same outbox.
@@ -118,9 +118,9 @@ Cross-cutting files in `stay-service` (`audit.rs`, `outbox.rs`, `outbox_enrich.r
 | App | Audience | Toolchain | Source of the port |
 |---|---|---|---|
 | `apps/web` | Guests: discovery, detail, booking, trips, favorites, profile | Next.js, React 19 (D7) | `troqzone-web` Stay code |
-| `apps/host` | Hosts and their staff, designed at 375px first | Vite, React 19 | `troqzone-business` Stay code |
+| `apps/owner` | Owners and their staff, designed at 375px first | Vite, React 19 | `troqzone-business` Stay code |
 | `apps/admin` | Platform staff | Vite, React 19 | `troqzone-admin` Stay code |
-| `apps/mobile` | Guests and hosts | Expo, React Native | `troqzone-app` merchant Stay area and mobile Stay screens |
+| `apps/mobile` | Guests and owners | Expo, React Native | `troqzone-app` merchant Stay area and mobile Stay screens |
 
 Keep each app on its current toolchain. Do not move the Vite apps to `Bun.serve` or Next.js.
 
@@ -134,7 +134,7 @@ Platform-agnostic, used by every client:
 
 Per platform:
 
-- `ui-web`: components for web, host and admin.
+- `ui-web`: components for web, owner and admin.
 - `ui-native`: components for mobile. No attempt to share components across DOM and React Native.
 
 ### React versions

@@ -115,12 +115,12 @@ mod tests {
     #[test]
     fn action_url_prefixes_the_language_and_trims_the_base() {
         let mut config = NotificationsConfig::from_env();
-        config.host_base_url = "https://host.example/".into();
+        config.owner_base_url = "https://owner.example/".into();
         assert_eq!(
-            action_url(&config, "host", "/reservations?reservation=r1", "en-GB").as_deref(),
-            Some("https://host.example/en/reservations?reservation=r1")
+            action_url(&config, "owner", "/reservations?reservation=r1", "en-GB").as_deref(),
+            Some("https://owner.example/en/reservations?reservation=r1")
         );
-        assert_eq!(action_url(&config, "host", "/x", "sw").as_deref(), Some("https://host.example/fr/x"));
-        assert!(action_url(&config, "host", "", "en").is_none());
+        assert_eq!(action_url(&config, "owner", "/x", "sw").as_deref(), Some("https://owner.example/fr/x"));
+        assert!(action_url(&config, "owner", "", "en").is_none());
     }
 }

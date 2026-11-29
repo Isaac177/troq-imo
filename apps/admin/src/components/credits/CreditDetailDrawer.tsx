@@ -6,17 +6,17 @@ import CommissionRateDialog from '@/components/credits/CommissionRateDialog';
 import CommissionRateHistory from '@/components/credits/CommissionRateHistory';
 import { useCreditDetail } from '@/hooks/credits/useCreditDetail';
 
-type Props = { hostId: string | null; hostName: string; onClose: () => void; onChanged: () => void };
+type Props = { ownerId: string | null; ownerName: string; onClose: () => void; onChanged: () => void };
 
-export default function CreditDetailDrawer({ hostId, hostName, onClose, onChanged }: Props) {
-  const view = useCreditDetail(hostId, onChanged);
+export default function CreditDetailDrawer({ ownerId, ownerName, onClose, onChanged }: Props) {
+  const view = useCreditDetail(ownerId, onChanged);
   const item = view.detail;
   return (
     <>
       <Drawer
-        open={hostId !== null}
+        open={ownerId !== null}
         onOpenChange={(open) => (open ? undefined : onClose())}
-        title={hostName || view.labels.title}
+        title={ownerName || view.labels.title}
         description={view.labels.title}
         footer={<Button variant="outline" onClick={onClose}>{view.labels.close}</Button>}
       >
@@ -55,15 +55,15 @@ export default function CreditDetailDrawer({ hostId, hostName, onClose, onChange
               <Button size="sm" variant="outline" icon={<Percent />} collapseLabel onClick={view.openRate}>{view.labels.setRate}</Button>
             </div>
 
-            <CommissionRateHistory key={`rate-${hostId ?? 'none'}`} hostId={hostId} reloadToken={view.reloadToken} timezone={view.timezone} />
-            <CreditLedger key={`ledger-${hostId ?? 'none'}`} hostId={hostId} reloadToken={view.reloadToken} timezone={view.timezone} />
+            <CommissionRateHistory key={`rate-${ownerId ?? 'none'}`} ownerId={ownerId} reloadToken={view.reloadToken} timezone={view.timezone} />
+            <CreditLedger key={`ledger-${ownerId ?? 'none'}`} ownerId={ownerId} reloadToken={view.reloadToken} timezone={view.timezone} />
           </div>
         ) : null}
       </Drawer>
 
-      <CreditEntryDialog hostId={hostId} mode="topup" open={view.dialog === 'topup'} onOpenChange={(open) => (open ? undefined : view.closeDialog())} onSaved={view.markSaved} />
-      <CreditEntryDialog hostId={hostId} mode="adjust" open={view.dialog === 'adjust'} onOpenChange={(open) => (open ? undefined : view.closeDialog())} onSaved={view.markSaved} />
-      <CommissionRateDialog hostId={hostId} currentBps={view.currentBps} open={view.dialog === 'rate'} onOpenChange={(open) => (open ? undefined : view.closeDialog())} onSaved={view.markSaved} />
+      <CreditEntryDialog ownerId={ownerId} mode="topup" open={view.dialog === 'topup'} onOpenChange={(open) => (open ? undefined : view.closeDialog())} onSaved={view.markSaved} />
+      <CreditEntryDialog ownerId={ownerId} mode="adjust" open={view.dialog === 'adjust'} onOpenChange={(open) => (open ? undefined : view.closeDialog())} onSaved={view.markSaved} />
+      <CommissionRateDialog ownerId={ownerId} currentBps={view.currentBps} open={view.dialog === 'rate'} onOpenChange={(open) => (open ? undefined : view.closeDialog())} onSaved={view.markSaved} />
     </>
   );
 }

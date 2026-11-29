@@ -1,8 +1,8 @@
 import type { AdminAgreementsLocale } from '../en/adminAgreements';
 
 export const adminAgreements = {
-  title: 'Contrat hôte',
-  subtitle: 'Toutes les versions du contrat accepté par les hôtes, avec leur état de publication.',
+  title: 'Contrat du propriétaire',
+  subtitle: 'Toutes les versions du contrat accepté par les propriétaires, avec leur état de publication.',
   status: 'État',
   allStatuses: 'Tous les états',
   version: 'Version',
@@ -12,7 +12,7 @@ export const adminAgreements = {
   updatedAt: 'Mise à jour le',
   newDraft: 'Nouveau brouillon',
   createTitle: 'Nouveau brouillon de contrat',
-  createBody: 'L’enregistrement crée un brouillon dans les deux langues. Rien ne change pour les hôtes avant la publication.',
+  createBody: 'L’enregistrement crée un brouillon dans les deux langues. Rien ne change pour les propriétaires avant la publication.',
   fieldTitleEn: 'Titre en anglais',
   fieldTitleFr: 'Titre en français',
   fieldBodyEn: 'Texte en anglais',
@@ -26,9 +26,9 @@ export const adminAgreements = {
   publish: 'Publier',
   retire: 'Retirer',
   publishTitle: 'Publier cette version ?',
-  publishBody: 'Les hôtes devront accepter cette version. La version publiée aujourd’hui est retirée.',
+  publishBody: 'Les propriétaires devront accepter cette version. La version publiée aujourd’hui est retirée.',
   retireTitle: 'Retirer cette version ?',
-  retireBody: 'Les hôtes ne verront plus cette version comme le contrat en vigueur. Cette action est définitive.',
+  retireBody: 'Les propriétaires ne verront plus cette version comme le contrat en vigueur. Cette action est définitive.',
   previewTitle: 'Version du contrat',
   versionLabel: 'Version {{version}}',
   bodyEn: 'Anglais',
@@ -41,8 +41,8 @@ export const adminAgreements = {
   error: 'Les versions du contrat n’ont pas pu être chargées.',
   empty: 'Aucune version ne correspond à cet état.',
   emptyHint: 'Enregistrez un brouillon pour commencer la prochaine version.',
-  forbidden: 'Aucun accès aux contrats hôtes',
-  forbiddenHint: 'Votre compte nécessite la permission hosts.review_applications.',
+  forbidden: 'Aucun accès aux contrats propriétaires',
+  forbiddenHint: 'Votre compte nécessite la permission owners.review_applications.',
   statuses: {
     DRAFT: 'Brouillon',
     PUBLISHED: 'Publiée',

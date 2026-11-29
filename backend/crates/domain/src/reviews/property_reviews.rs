@@ -23,8 +23,8 @@ async fn can_see_all(
     if actor.require_scoped(REVIEWS_MODERATE, None, None).is_ok() {
         return Ok(true);
     }
-    Ok(match queries::property_host(kernel.db.pool(), city, property_id).await? {
-        Some(host_id) => actor.allows(REVIEWS_WRITE, &host_id, property_id),
+    Ok(match queries::property_owner(kernel.db.pool(), city, property_id).await? {
+        Some(owner_id) => actor.allows(REVIEWS_WRITE, &owner_id, property_id),
         None => false,
     })
 }

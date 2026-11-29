@@ -35,6 +35,6 @@ ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO stay_promotion_funding (city_id, "promotionId", "fundedBy", "updatedByUserId")
 VALUES
-    ('GOMA', 'seed-promo-goma-villa-week', 'PLATFORM', 'seed-user-goma-host'),
-    ('GOMA', 'seed-promo-goma-room-paused', 'OPERATOR', 'seed-user-goma-host')
+    ('GOMA', 'seed-promo-goma-villa-week', 'PLATFORM', 'seed-user-goma-owner'),
+    ('GOMA', 'seed-promo-goma-room-paused', 'OPERATOR', 'seed-user-goma-owner')
 ON CONFLICT ("promotionId") DO NOTHING;

@@ -1,7 +1,7 @@
 import type { AdminReservations } from '../en/adminReservations';
 export const adminReservations = {
   all: 'Tous les statuts', status: 'Statut', details: 'Détails de la réservation', loading: 'Chargement de la réservation', error: 'Impossible de charger la réservation',
-  host: 'Hôte', property: 'Hébergement', guest: 'Voyageur', amount: 'Total', commission: 'Commission', net: 'Montant de l’hôte',
+  owner: 'Propriétaire', property: 'Hébergement', guest: 'Voyageur', amount: 'Total', commission: 'Commission', net: 'Montant du propriétaire',
   stays: 'Séjours', guests: 'Voyageurs', cases: 'Dossiers', amendments: 'Modifications', timeline: 'Historique', empty: 'Aucun',
   previous: 'Précédent', next: 'Suivant', page: 'Page', children: 'Enfants', adults: 'Adultes', quantity: 'Quantité',
   pendingPayment: 'En attente de paiement', requested: 'Demandée', confirmed: 'Confirmée', declined: 'Refusée', cancelled: 'Annulée',
@@ -13,7 +13,7 @@ export const adminReservations = {
   exportAction: 'Exporter', exported: '{count} réservations exportées.', exportError: 'Impossible d’exporter les réservations.',
   caseTypes: {
     GUEST_COMPLAINT: 'Réclamation client',
-    OPERATOR_COMPLAINT: 'Réclamation hôte',
+    OPERATOR_COMPLAINT: 'Réclamation du propriétaire',
     DAMAGE_CLAIM: 'Dégât',
     REFUND_DISPUTE: 'Litige de remboursement',
     NO_SHOW_DISPUTE: 'Litige de non-présentation',
@@ -42,7 +42,7 @@ export const adminReservations = {
     'reservation.no_show': 'Non-présentation enregistrée',
     'reservation.withdrawn': 'Demande retirée',
     'reservation.cancelled': 'Annulée par le client',
-    'reservation.cancelled_by_operator': 'Annulée par l’hôte',
+    'reservation.cancelled_by_operator': 'Annulée par le propriétaire',
     'reservation.cancelled_by_platform': 'Annulée par la plateforme',
     'reservation.special_request_decided': 'Demande particulière traitée',
     'reservation.amendment_proposed': 'Changement de dates proposé',

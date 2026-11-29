@@ -8,7 +8,7 @@ use crate::reservations::codes::RESERVATION_NOT_FOUND;
 pub fn ensure_manage(actor: &Actor, row: &DecisionRow) -> Result<()> {
     actor.require(RESERVATIONS_WRITE)?;
     actor
-        .ensure_host_scope(RESERVATIONS_WRITE, &row.operator_id, &row.property_id)
+        .ensure_owner_scope(RESERVATIONS_WRITE, &row.operator_id, &row.property_id)
         .map_err(hide_membership)
 }
 

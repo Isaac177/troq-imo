@@ -18,8 +18,8 @@ const COLUMNS: &str = r#"t.id, t."operatorId" AS operator_id, t.city_id, t."cate
 
 fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, query: &TemplateListQuery, search: Option<&str>) {
     builder.push(" AND t.city_id = ").push_bind(city.code().to_string());
-    if let Some(host_id) = query.host_id.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
-        builder.push(r#" AND t."operatorId" = "#).push_bind(host_id.to_string());
+    if let Some(owner_id) = query.owner_id.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
+        builder.push(r#" AND t."operatorId" = "#).push_bind(owner_id.to_string());
     }
     if let Some(status) = query.status.as_deref().filter(|value| ["ACTIVE", "ARCHIVED"].contains(value)) {
         builder.push(" AND t.status = ").push_bind(status.to_string());
@@ -76,7 +76,7 @@ pub async fn insert(
     )
     .bind(id)
     .bind(city.code())
-    .bind(input.host_id.trim())
+    .bind(input.owner_id.trim())
     .bind(input.category_code.trim())
     .bind(&input.inventory_model)
     .bind(input.name_en.trim())

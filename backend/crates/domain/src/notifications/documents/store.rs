@@ -12,7 +12,7 @@ pub struct StoreRequest<'a> {
     pub locale: &'a str,
     pub entity_id: &'a str,
     pub guest_user_id: Option<&'a str>,
-    pub host_id: Option<&'a str>,
+    pub owner_id: Option<&'a str>,
     pub created_by: &'a str,
     pub source_delivery_id: &'a str,
 }
@@ -55,7 +55,7 @@ pub async fn find(conn: &mut PgConnection, kind: DocumentKind, entity_id: &str) 
 pub async fn record(conn: &mut PgConnection, generated: &Generated, storage_key: &str, request: &StoreRequest<'_>) -> Result<String> {
     let id = new_id("doc");
     sqlx::query(
-        "INSERT INTO messaging_document (id, city_id, kind, locale, entity_type, entity_id, storage_key, file_name, sha256, page_count, bytes, guest_user_id, host_id, created_by, source_delivery_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)",
+        "INSERT INTO messaging_document (id, city_id, kind, locale, entity_type, entity_id, storage_key, file_name, sha256, page_count, bytes, guest_user_id, owner_id, created_by, source_delivery_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)",
     )
     .bind(&id)
     .bind(request.city.code())
@@ -69,7 +69,7 @@ pub async fn record(conn: &mut PgConnection, generated: &Generated, storage_key:
     .bind(generated.page_count as i32)
     .bind(generated.bytes.len() as i32)
     .bind(request.guest_user_id)
-    .bind(request.host_id)
+    .bind(request.owner_id)
     .bind(request.created_by)
     .bind(request.source_delivery_id)
     .execute(&mut *conn)

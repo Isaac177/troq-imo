@@ -2,6 +2,14 @@ pub const PROPERTIES_READ: &str = "properties.read";
 pub const PROPERTIES_WRITE: &str = "properties.write";
 pub const PROPERTIES_CONFIGURE: &str = "properties.configure";
 pub const PROPERTIES_MODERATE: &str = "properties.moderate";
+pub const OFFERS_READ: &str = "offers.read";
+pub const OFFERS_WRITE: &str = "offers.write";
+pub const OFFERS_PUBLISH: &str = "offers.publish";
+pub const OFFERS_MODERATE: &str = "offers.moderate";
+pub const REPORTS_READ: &str = "reports.read";
+pub const REPORTS_DECIDE: &str = "reports.decide";
+pub const OWNERS_READ: &str = "owners.read";
+pub const OWNERS_WRITE: &str = "owners.write";
 pub const INVENTORY_WRITE: &str = "inventory.write";
 pub const INVENTORY_INTEGRATIONS: &str = "inventory.integrations";
 pub const PRICING_WRITE: &str = "pricing.write";
@@ -24,9 +32,9 @@ pub const BILLING_SETTLEMENTS: &str = "billing.settlements";
 pub const BILLING_APPROVE_PAYOUTS: &str = "billing.approve_payouts";
 pub const ANALYTICS_READ: &str = "analytics.read";
 pub const ANALYTICS_EXPORT: &str = "analytics.export";
-pub const HOSTS_TEAM: &str = "hosts.team";
-pub const HOSTS_SETTINGS: &str = "hosts.settings";
-pub const HOSTS_REVIEW_APPLICATIONS: &str = "hosts.review_applications";
+pub const OWNERS_TEAM: &str = "owners.team";
+pub const OWNERS_SETTINGS: &str = "owners.settings";
+pub const OWNERS_REVIEW_APPLICATIONS: &str = "owners.review_applications";
 pub const AUDIT_READ: &str = "audit.read";
 
 pub const ALL: &[&str] = &[
@@ -34,6 +42,14 @@ pub const ALL: &[&str] = &[
     PROPERTIES_WRITE,
     PROPERTIES_CONFIGURE,
     PROPERTIES_MODERATE,
+    OFFERS_READ,
+    OFFERS_WRITE,
+    OFFERS_PUBLISH,
+    OFFERS_MODERATE,
+    REPORTS_READ,
+    REPORTS_DECIDE,
+    OWNERS_READ,
+    OWNERS_WRITE,
     INVENTORY_WRITE,
     INVENTORY_INTEGRATIONS,
     PRICING_WRITE,
@@ -56,9 +72,9 @@ pub const ALL: &[&str] = &[
     BILLING_APPROVE_PAYOUTS,
     ANALYTICS_READ,
     ANALYTICS_EXPORT,
-    HOSTS_TEAM,
-    HOSTS_SETTINGS,
-    HOSTS_REVIEW_APPLICATIONS,
+    OWNERS_TEAM,
+    OWNERS_SETTINGS,
+    OWNERS_REVIEW_APPLICATIONS,
     AUDIT_READ,
 ];
 
@@ -89,9 +105,9 @@ pub const LEGACY: &[(&str, &str)] = &[
     ("STAY_APPROVE_PAYOUTS", BILLING_APPROVE_PAYOUTS),
     ("STAY_VIEW_ANALYTICS", ANALYTICS_READ),
     ("STAY_EXPORT_DATA", ANALYTICS_EXPORT),
-    ("STAY_MANAGE_TEAM", HOSTS_TEAM),
-    ("STAY_MANAGE_BUSINESS_SETTINGS", HOSTS_SETTINGS),
-    ("STAY_REVIEW_APPLICATIONS", HOSTS_REVIEW_APPLICATIONS),
+    ("STAY_MANAGE_TEAM", OWNERS_TEAM),
+    ("STAY_MANAGE_BUSINESS_SETTINGS", OWNERS_SETTINGS),
+    ("STAY_REVIEW_APPLICATIONS", OWNERS_REVIEW_APPLICATIONS),
     ("STAY_VIEW_AUDIT", AUDIT_READ),
 ];
 
@@ -131,11 +147,11 @@ mod tests {
 
     #[test]
     fn every_legacy_permission_maps_to_a_known_name_once() {
-        assert_eq!(LEGACY.len(), ALL.len());
         for (_, current) in LEGACY {
             assert!(is_known(current));
         }
         assert_eq!(from_legacy("STAY_VIEW_PROPERTIES"), Some(PROPERTIES_READ));
         assert_eq!(from_legacy("STAY_UNKNOWN"), None);
+        assert!(ALL.len() > LEGACY.len());
     }
 }

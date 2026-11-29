@@ -6,7 +6,7 @@ const BOM = '\uFEFF';
 export type ReservationCsvHeaders = {
   reference: string;
   property: string;
-  host: string;
+  owner: string;
   guest: string;
   checkIn: string;
   checkOut: string;
@@ -40,7 +40,7 @@ export const buildReservationsCsv = (rows: ReservationRow[], options: Reservatio
   const header = line([
     headers.reference,
     headers.property,
-    headers.host,
+    headers.owner,
     headers.guest,
     headers.checkIn,
     headers.checkOut,

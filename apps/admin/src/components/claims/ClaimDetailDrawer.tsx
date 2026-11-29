@@ -17,7 +17,7 @@ export default function ClaimDetailDrawer({ caseId, onClose, onChanged }: Props)
           <div className="flex flex-col gap-4">
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd>{view.propertyName}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.host}</dt><dd>{item.operatorName}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd>{item.operatorName}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.guest}</dt><dd>{item.guestName ?? '—'}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.reference}</dt><dd>{item.reservationReference ?? '—'}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.claimAmount}</dt><dd className="tabular-nums">{view.money(item.claimAmount)}</dd></div>

@@ -16,7 +16,7 @@ const CORE_SQL: &str = r#"SELECT c.id AS case_id, c.version, c.state AS case_sta
         r."totalAmount"::text AS stay_total, COALESCE(c."claimAmount", 0)::text AS claim_amount,
         c."createdAt" AS opened_at, c."deadlineAt" AS deadline_at
    FROM stay_cases c
-   JOIN hosts o ON o.id = c."operatorId"
+   JOIN owners o ON o.id = c."operatorId"
    LEFT JOIN stay_reservations r ON r.id = c."reservationId"
    LEFT JOIN stay_properties p ON p.id = r."propertyId"
    WHERE c.id = $1 AND c.city_id = $2 AND c."caseType" = 'DAMAGE_CLAIM'"#;

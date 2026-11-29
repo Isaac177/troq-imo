@@ -2,10 +2,10 @@ import { AmountInput, Button, Dialog, Input, Select, Textarea } from '@mungini/u
 import type { CreditEntryMode } from '@/types/credits/credits';
 import { useCreditEntryDialog } from '@/hooks/credits/useCreditEntryDialog';
 
-type Props = { hostId: string | null; mode: CreditEntryMode; open: boolean; onOpenChange: (open: boolean) => void; onSaved: () => void };
+type Props = { ownerId: string | null; mode: CreditEntryMode; open: boolean; onOpenChange: (open: boolean) => void; onSaved: () => void };
 
-export default function CreditEntryDialog({ hostId, mode, open, onOpenChange, onSaved }: Props) {
-  const view = useCreditEntryDialog(hostId, mode, open, () => onOpenChange(false), onSaved);
+export default function CreditEntryDialog({ ownerId, mode, open, onOpenChange, onSaved }: Props) {
+  const view = useCreditEntryDialog(ownerId, mode, open, () => onOpenChange(false), onSaved);
   return (
     <Dialog
       open={open}

@@ -1,7 +1,7 @@
 import { useTranslation } from '@mungini/i18n';
 
 const KNOWN_ERRORS = [
-  'HOST_NOT_FOUND',
+  'OWNER_NOT_FOUND',
   'AMOUNT_INVALID',
   'TOPUP_REASON_UNKNOWN',
   'ADJUST_REASON_UNKNOWN',

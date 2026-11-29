@@ -10,7 +10,7 @@ pub const ACCESS_TOKEN_TYPE: &str = "access";
 #[serde(rename_all = "snake_case")]
 pub enum Role {
     Guest,
-    Host,
+    Owner,
     Staff,
 }
 
@@ -66,7 +66,7 @@ mod tests {
         let now = chrono::Utc::now().timestamp();
         Claims {
             sub: "user-1".into(),
-            role: Role::Host,
+            role: Role::Owner,
             token_type: token_type.into(),
             auth_city: Some("GOMA".into()),
             city_access_mode: None,
@@ -84,7 +84,7 @@ mod tests {
         let token = sign(&claims("access", 600), "s");
         let verified = TokenVerifier::new("s").verify(&token).unwrap();
         assert_eq!(verified.sub, "user-1");
-        assert_eq!(verified.role, Role::Host);
+        assert_eq!(verified.role, Role::Owner);
     }
 
     #[test]

@@ -1,24 +1,28 @@
 fn guest(entity_type: &str, id: &str) -> String {
     match entity_type {
         "reservation" | "stay" => format!("/trips?reservation={id}"),
+        "offer" => format!("/offers/{id}"),
         _ => "/notifications".to_string(),
     }
 }
 
-fn host(entity_type: &str, id: &str) -> String {
+fn owner(entity_type: &str, id: &str) -> String {
     match entity_type {
         "reservation" => format!("/reservations?reservation={id}"),
         "property" => format!("/properties/{id}"),
+        "offer" => format!("/ads/{id}"),
         "case" => format!("/cases?case={id}"),
         "task" => format!("/tasks?task={id}"),
-        "host" => "/team".to_string(),
+        "owner" => "/team".to_string(),
         _ => "/".to_string(),
     }
 }
 
-fn admin(entity_type: &str) -> String {
+fn admin(entity_type: &str, _id: &str) -> String {
     match entity_type {
         "property" | "revision" | "case" => "/audit".to_string(),
+        "offer" => "/offers-review".to_string(),
+        "offer_report" => "/offer-reports".to_string(),
         _ => "/notifications".to_string(),
     }
 }
@@ -27,8 +31,8 @@ pub fn deep_link(audience: &str, entity_type: Option<&str>, entity_id: Option<&s
     let entity_type = entity_type.unwrap_or_default();
     let id = entity_id.unwrap_or_default();
     match audience {
-        "admin" => admin(entity_type),
-        "host" => host(entity_type, id),
+        "admin" => admin(entity_type, id),
+        "owner" => owner(entity_type, id),
         _ => guest(entity_type, id),
     }
 }
@@ -43,14 +47,30 @@ mod tests {
     }
 
     #[test]
-    fn host_links_by_entity() {
-        assert_eq!(deep_link("host", Some("property"), Some("p1")), "/properties/p1");
-        assert_eq!(deep_link("host", Some("case"), Some("c1")), "/cases?case=c1");
-        assert_eq!(deep_link("host", None, None), "/");
+    fn guest_offer_links_to_the_offer_page() {
+        assert_eq!(deep_link("guest", Some("offer"), Some("o1")), "/offers/o1");
+    }
+
+    #[test]
+    fn owner_links_by_entity() {
+        assert_eq!(deep_link("owner", Some("property"), Some("p1")), "/properties/p1");
+        assert_eq!(deep_link("owner", Some("offer"), Some("o1")), "/ads/o1");
+        assert_eq!(deep_link("owner", Some("case"), Some("c1")), "/cases?case=c1");
+        assert_eq!(deep_link("owner", None, None), "/");
     }
 
     #[test]
     fn admin_property_events_go_to_the_audit_view() {
         assert_eq!(deep_link("admin", Some("revision"), Some("p1")), "/audit");
+    }
+
+    #[test]
+    fn admin_offer_events_go_to_the_review_queue() {
+        assert_eq!(deep_link("admin", Some("offer"), Some("o1")), "/offers-review");
+    }
+
+    #[test]
+    fn admin_offer_reports_go_to_the_report_queue() {
+        assert_eq!(deep_link("admin", Some("offer_report"), Some("r1")), "/offer-reports");
     }
 }

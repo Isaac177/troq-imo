@@ -20,9 +20,9 @@ const fail = <T>(error: unknown): RequestResult<T> => ({ data: null, error: apiE
 
 export const listCities = (client: SessionClient) => client.api.GET('/api/public/cities');
 
-export const getCreditSummary = async (client: SessionClient, hostId?: string): Promise<RequestResult<CreditSummary>> => {
+export const getCreditSummary = async (client: SessionClient, ownerId?: string): Promise<RequestResult<CreditSummary>> => {
   const response = await client.api.GET('/api/admin/credits/summary', {
-    params: { query: hostId ? { hostId } : {} },
+    params: { query: ownerId ? { ownerId } : {} },
   });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
@@ -43,48 +43,48 @@ export const listCreditAccounts = async (client: SessionClient, query: CreditAcc
   return { data: response.data.data, error: null };
 };
 
-export const getCreditDetail = async (client: SessionClient, hostId: string): Promise<RequestResult<CreditDetail>> => {
-  const response = await client.api.GET('/api/admin/credits/hosts/{hostId}', { params: { path: { hostId } } });
+export const getCreditDetail = async (client: SessionClient, ownerId: string): Promise<RequestResult<CreditDetail>> => {
+  const response = await client.api.GET('/api/admin/credits/owners/{ownerId}', { params: { path: { ownerId } } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };
 
-export const getCreditLedger = async (client: SessionClient, hostId: string, page: number, pageSize: number): Promise<RequestResult<CreditLedgerPage>> => {
-  const response = await client.api.GET('/api/admin/credits/hosts/{hostId}/ledger', {
-    params: { path: { hostId }, query: { page, pageSize } },
+export const getCreditLedger = async (client: SessionClient, ownerId: string, page: number, pageSize: number): Promise<RequestResult<CreditLedgerPage>> => {
+  const response = await client.api.GET('/api/admin/credits/owners/{ownerId}/ledger', {
+    params: { path: { ownerId }, query: { page, pageSize } },
   });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };
 
-export const topUpCredit = async (client: SessionClient, hostId: string, input: TopupInput): Promise<RequestResult<CreditBalance>> => {
-  const response = await client.api.POST('/api/admin/credits/hosts/{hostId}/topup', { params: { path: { hostId } }, body: input });
+export const topUpCredit = async (client: SessionClient, ownerId: string, input: TopupInput): Promise<RequestResult<CreditBalance>> => {
+  const response = await client.api.POST('/api/admin/credits/owners/{ownerId}/topup', { params: { path: { ownerId } }, body: input });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };
 
-export const adjustCredit = async (client: SessionClient, hostId: string, input: AdjustInput): Promise<RequestResult<CreditBalance>> => {
-  const response = await client.api.POST('/api/admin/credits/hosts/{hostId}/adjust', { params: { path: { hostId } }, body: input });
+export const adjustCredit = async (client: SessionClient, ownerId: string, input: AdjustInput): Promise<RequestResult<CreditBalance>> => {
+  const response = await client.api.POST('/api/admin/credits/owners/{ownerId}/adjust', { params: { path: { ownerId } }, body: input });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };
 
-export const getCommissionRate = async (client: SessionClient, hostId: string): Promise<RequestResult<CommissionRate>> => {
-  const response = await client.api.GET('/api/admin/commission/hosts/{hostId}/rate', { params: { path: { hostId } } });
+export const getCommissionRate = async (client: SessionClient, ownerId: string): Promise<RequestResult<CommissionRate>> => {
+  const response = await client.api.GET('/api/admin/commission/owners/{ownerId}/rate', { params: { path: { ownerId } } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };
 
-export const getCommissionRateHistory = async (client: SessionClient, hostId: string, page: number, pageSize: number): Promise<RequestResult<CommissionRatePage>> => {
-  const response = await client.api.GET('/api/admin/commission/hosts/{hostId}/rate/history', {
-    params: { path: { hostId }, query: { page, pageSize } },
+export const getCommissionRateHistory = async (client: SessionClient, ownerId: string, page: number, pageSize: number): Promise<RequestResult<CommissionRatePage>> => {
+  const response = await client.api.GET('/api/admin/commission/owners/{ownerId}/rate/history', {
+    params: { path: { ownerId }, query: { page, pageSize } },
   });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };
 
-export const setCommissionRate = async (client: SessionClient, hostId: string, input: RateInput): Promise<RequestResult<{ hostId: string; id: string; rateBps: number }>> => {
-  const response = await client.api.POST('/api/admin/commission/hosts/{hostId}/rate', { params: { path: { hostId } }, body: input });
+export const setCommissionRate = async (client: SessionClient, ownerId: string, input: RateInput): Promise<RequestResult<{ ownerId: string; id: string; rateBps: number }>> => {
+  const response = await client.api.POST('/api/admin/commission/owners/{ownerId}/rate', { params: { path: { ownerId } }, body: input });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };

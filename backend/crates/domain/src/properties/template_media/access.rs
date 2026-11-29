@@ -5,7 +5,7 @@ use kernel::permissions::names::{PROPERTIES_CONFIGURE, PROPERTIES_READ};
 use sqlx::PgPool;
 
 use crate::properties::media::kind::MediaKind;
-use crate::properties::media::service::{self, Owner};
+use crate::properties::media::service::{self, MediaTarget};
 use crate::properties::media::types::PropertyMediaView;
 use crate::properties::messages::MEDIA_NOT_FOUND;
 use crate::properties::templates::access::template_for;
@@ -16,8 +16,8 @@ pub struct Scoped {
 }
 
 impl Scoped {
-    pub fn owner(&self) -> Owner<'_> {
-        Owner { kind: MediaKind::Template, id: &self.owner_id, city: self.city }
+    pub fn target(&self) -> MediaTarget<'_> {
+        MediaTarget { kind: MediaKind::Template, id: &self.owner_id, city: self.city }
     }
 }
 

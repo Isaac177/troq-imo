@@ -8,6 +8,7 @@ use super::validation::ImageType;
 pub enum ImageFolder {
     Property,
     Template,
+    Offer,
 }
 
 impl ImageFolder {
@@ -15,6 +16,7 @@ impl ImageFolder {
         match self {
             Self::Property => "stays/properties",
             Self::Template => "stays/templates",
+            Self::Offer => "offers",
         }
     }
 }
@@ -57,5 +59,6 @@ mod tests {
         assert!(first.ends_with(".png"));
         assert_ne!(first, image_key(City::KIN, ImageFolder::Property, "media-1", ImageType::Png).unwrap());
         assert!(image_key(City::GOMA, ImageFolder::Template, "media-1", ImageType::Jpeg).unwrap().starts_with("goma/stays/templates/"));
+        assert!(image_key(City::KIN, ImageFolder::Offer, "media-1", ImageType::Png).unwrap().starts_with("kin/offers/"));
     }
 }

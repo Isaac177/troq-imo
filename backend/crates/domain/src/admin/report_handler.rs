@@ -9,7 +9,7 @@ use super::report;
 use super::report_types::{AnalyticsQuery, AnalyticsSummary};
 
 #[utoipa::path(
-    get, path = "/api/host/analytics/summary", operation_id = "host_analytics_summary",
+    get, path = "/api/owner/analytics/summary", operation_id = "owner_analytics_summary",
     params(AnalyticsQuery),
     responses((status = 200, body = Envelope<AnalyticsSummary>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]

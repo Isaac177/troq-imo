@@ -25,26 +25,26 @@ export default function SettlementsView() {
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
             <div className="w-full sm:w-[220px]">
               <Select
-                options={view.hostOptions}
-                value={view.hostId}
-                onValueChange={view.changeHost}
-                ariaLabel={view.labels.host}
-                placeholder={view.labels.hostPlaceholder}
+                options={view.ownerOptions}
+                value={view.ownerId}
+                onValueChange={view.changeOwner}
+                ariaLabel={view.labels.owner}
+                placeholder={view.labels.ownerPlaceholder}
               />
             </div>
             <div className="w-full sm:w-[160px]">
               <Select options={view.stateOptions} value={view.state} onValueChange={view.setState} ariaLabel={view.labels.state} />
             </div>
-            <Button icon={<Plus />} collapseLabel disabled={view.hostLoading || view.hostsEmpty} onClick={view.create.openDialog}>
+            <Button icon={<Plus />} collapseLabel disabled={view.ownerLoading || view.ownersEmpty} onClick={view.create.openDialog}>
               {view.labels.newBatch}
             </Button>
           </div>
         }
       >
         {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
-        {view.hostLoading ? <Skeleton shape="block" /> : null}
-        {!view.hostLoading && view.hostsEmpty ? <EmptyState title={view.labels.noHost} description={view.labels.noHostHint} /> : null}
-        {!view.hostLoading && !view.hostsEmpty ? (
+        {view.ownerLoading ? <Skeleton shape="block" /> : null}
+        {!view.ownerLoading && view.ownersEmpty ? <EmptyState title={view.labels.noOwner} description={view.labels.noOwnerHint} /> : null}
+        {!view.ownerLoading && !view.ownersEmpty ? (
           <FadeIn swapKey={view.tableKey}>
             <PagedTable
               rows={view.rows}

@@ -1,7 +1,7 @@
 use futures::future::BoxFuture;
 use kernel::auth::AccessDirectory;
 use kernel::error::{codes, Error, Result};
-use kernel::ids::{HostId, UserId};
+use kernel::ids::{OwnerId, UserId};
 use kernel::permissions::{Access, Grant, GrantRow};
 use sqlx::PgPool;
 
@@ -29,21 +29,21 @@ impl AccessDirectory for IdentityDirectory {
             .await?;
             let auth_city = home_city.ok_or_else(|| Error::unauthorized(codes::AUTH_REQUIRED))?;
             let memberships = sqlx::query_as::<_, (String, bool)>(
-                "SELECT m.host_id, m.is_owner FROM host_members m JOIN hosts h ON h.id = m.host_id WHERE m.user_id = $1 AND m.status = 'ACTIVE' AND h.status = 'ACTIVE' ORDER BY m.host_id",
+                "SELECT m.owner_id, m.is_primary FROM owner_members m JOIN owners h ON h.id = m.owner_id WHERE m.user_id = $1 AND m.status = 'ACTIVE' AND h.status = 'ACTIVE' ORDER BY m.owner_id",
             )
             .bind(user_id.as_str())
             .fetch_all(&self.pool)
             .await?;
-            let host_ids: Vec<HostId> = memberships.iter().map(|(host_id, _)| HostId::new(host_id)).collect();
+            let owner_ids: Vec<OwnerId> = memberships.iter().map(|(owner_id, _)| OwnerId::new(owner_id)).collect();
             let rows = sqlx::query_as::<_, (String, String, Option<String>)>(
                 "SELECT g.permission, g.scope_type, g.scope_id FROM identity_grants g WHERE g.user_id = $1 AND (g.expires_at IS NULL OR g.expires_at > now()) AND (
                     g.scope_type = 'PLATFORM'
-                    OR (g.scope_type = 'HOST' AND EXISTS (SELECT 1 FROM host_members m JOIN hosts h ON h.id = m.host_id WHERE m.user_id = g.user_id AND m.host_id = g.host_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE'))
+                    OR (g.scope_type = 'OWNER' AND EXISTS (SELECT 1 FROM owner_members m JOIN owners h ON h.id = m.owner_id WHERE m.user_id = g.user_id AND m.owner_id = g.owner_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE'))
                     OR (g.scope_type = 'PROPERTY' AND EXISTS (
-                        SELECT 1 FROM host_members m
-                        JOIN hosts h ON h.id = m.host_id
-                        JOIN stay_properties p ON p.id = g.scope_id AND p.\"operatorId\" = g.host_id AND p.city_id = $2
-                        WHERE m.user_id = g.user_id AND m.host_id = g.host_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE'))
+                        SELECT 1 FROM owner_members m
+                        JOIN owners h ON h.id = m.owner_id
+                        JOIN stay_properties p ON p.id = g.scope_id AND p.\"operatorId\" = g.owner_id AND p.city_id = $2
+                        WHERE m.user_id = g.user_id AND m.owner_id = g.owner_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE'))
                 ) ORDER BY g.id",
             )
             .bind(user_id.as_str())
@@ -59,10 +59,10 @@ impl AccessDirectory for IdentityDirectory {
                     Grant::from_row(GrantRow { permission, scope_type, scope_id })
                 })
                 .collect();
-            for (host_id, is_owner) in &memberships {
-                if *is_owner {
+            for (owner_id, is_primary) in &memberships {
+                if *is_primary {
                     for permission in super::presets::DELEGABLE {
-                        let grant = Grant::host(permission, host_id);
+                        let grant = Grant::owner(permission, owner_id);
                         if !grants.contains(&grant) {
                             grants.push(grant);
                         }
@@ -70,7 +70,7 @@ impl AccessDirectory for IdentityDirectory {
                 }
             }
             let rows = sqlx::query_as::<_, (String, String, Option<String>, String)>(
-                "SELECT o.permission, o.scope_type, o.scope_id, o.effect FROM identity_member_overrides o WHERE o.user_id = $1 AND o.scope_type <> 'PROPERTY' AND (o.scope_type = 'PLATFORM' OR EXISTS (SELECT 1 FROM host_members m JOIN hosts h ON h.id = m.host_id WHERE m.user_id = o.user_id AND m.host_id = o.host_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE')) ORDER BY o.created_at, o.id",
+                "SELECT o.permission, o.scope_type, o.scope_id, o.effect FROM identity_member_overrides o WHERE o.user_id = $1 AND o.scope_type <> 'PROPERTY' AND (o.scope_type = 'PLATFORM' OR EXISTS (SELECT 1 FROM owner_members m JOIN owners h ON h.id = m.owner_id WHERE m.user_id = o.user_id AND m.owner_id = o.owner_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE')) ORDER BY o.created_at, o.id",
             )
             .bind(user_id.as_str())
             .fetch_all(&self.pool)
@@ -88,7 +88,7 @@ impl AccessDirectory for IdentityDirectory {
                 Some(PermissionOverride { grant, effect })
             }).collect();
             apply_overrides(&mut grants, &overrides);
-            Ok(Access { grants, host_ids, auth_city: Some(auth_city) })
+            Ok(Access { grants, owner_ids, auth_city: Some(auth_city) })
         })
     }
 

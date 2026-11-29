@@ -16,9 +16,9 @@ pub struct StayWindow {
 pub trait QuoteChecks: Send + Sync {
     async fn enforce_restrictions(&self, city: City, property_id: &str, window: &StayWindow) -> Result<()>;
 
-    async fn commission(&self, city: City, host_id: &str, total: Money) -> Result<CommissionQuote>;
+    async fn commission(&self, city: City, owner_id: &str, total: Money) -> Result<CommissionQuote>;
 
-    async fn ensure_can_book(&self, city: City, host_id: &str, commission: Money) -> Result<()>;
+    async fn ensure_can_book(&self, city: City, owner_id: &str, commission: Money) -> Result<()>;
 
     async fn cover_url(&self, city: City, unit_type_id: &str) -> Result<Option<String>>;
 }

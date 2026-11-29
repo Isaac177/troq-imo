@@ -18,7 +18,7 @@ use axum::Router;
 use kernel::KernelState;
 
 pub use messages::*;
-pub use scope::ensure_host as ensure_host_in_city;
+pub use scope::ensure_owner as ensure_owner_in_city;
 
 pub fn public_routes<S>() -> Router<S>
 where
@@ -34,11 +34,11 @@ where
     Router::new()
 }
 
-pub fn host_routes<S>() -> Router<S>
+pub fn owner_routes<S>() -> Router<S>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
-    http::host_routes::<S>()
+    http::owner_routes::<S>()
 }
 
 pub fn admin_routes<S>() -> Router<S>

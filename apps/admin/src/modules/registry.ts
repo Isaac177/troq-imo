@@ -2,7 +2,7 @@ import { BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, Layo
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
-import HostsView from '@/views/hosts/HostsView';
+import OwnersView from '@/views/owners/OwnersView';
 import GuestsView from '@/views/guests/GuestsView';
 import ReservationsView from '@/views/reservations/ReservationsView';
 import CalendarView from '@/views/calendar/CalendarView';
@@ -42,21 +42,21 @@ export const moduleRegistry: ModuleDefinition[] = [
     section: 'sectionOperations',
     route: '/applications',
     icon: ClipboardList,
-    permission: 'hosts.review_applications',
+    permission: 'owners.review_applications',
   },
   {
-    id: 'hosts',
-    component: HostsView,
-    labelKey: 'navHosts',
+    id: 'owners',
+    component: OwnersView,
+    labelKey: 'navOwners',
     section: 'sectionOperations',
-    route: '/hosts',
+    route: '/owners',
     icon: Building2,
-    permission: 'hosts.review_applications',
+    permission: 'owners.review_applications',
   },
   {
     id: 'agreements', component: AgreementsView, labelKey: 'navAgreements',
     section: 'sectionOperations', route: '/agreements', icon: ScrollText,
-    permission: 'hosts.review_applications',
+    permission: 'owners.review_applications',
   },
   {
     id: 'guests',

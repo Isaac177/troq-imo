@@ -14,7 +14,7 @@ pub async fn core(pool: &PgPool, city: &str, id: &str) -> Result<Option<Core>> {
         r."paymentRef" AS payment_ref, r."approvalDeadlineAt" AS approval_deadline_at, r."cancelledAt" AS cancelled_at,
         r."cancellationReason" AS cancellation_reason, r."cancellationChargeAmount"::text AS cancellation_charge_amount,
         r."specialRequest" AS special_request, r."createdAt" AS created_at, r."updatedAt" AS updated_at, r."contractSnapshot" AS contract
-        FROM stay_reservations r JOIN hosts h ON h.id = r."operatorId" AND h.city_id = r.city_id
+        FROM stay_reservations r JOIN owners h ON h.id = r."operatorId" AND h.city_id = r.city_id
         JOIN stay_properties p ON p.id = r."propertyId" AND p.city_id = r.city_id
         WHERE r.id = $1 AND r.city_id = $2"#).bind(id).bind(city).fetch_optional(pool).await?)
 }

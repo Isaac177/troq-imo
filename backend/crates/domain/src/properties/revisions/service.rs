@@ -54,6 +54,7 @@ pub async fn create(pool: &PgPool, actor: &Actor, property_id: &str, input: Crea
         .bind(property_id).fetch_one(&mut *tx).await?;
     if exists { return Err(Error::conflict(REVISION_ALREADY_OPEN)); }
     let content = match content { Some(value) => value, None => ListingContent::from_property(&property)? };
+    crate::properties::property_types::service::ensure_declared_on(&mut *tx, &content.property_fields()).await?;
     let snapshot = serde_json::to_value(content).map_err(|error| Error::internal(error.to_string()))?;
     let number: i32 = sqlx::query_scalar(r#"SELECT COALESCE(MAX("revisionNumber"), 0) + 1 FROM stay_property_revisions WHERE "propertyId" = $1"#)
         .bind(property_id).fetch_one(&mut *tx).await?;
@@ -70,10 +71,11 @@ pub async fn update(pool: &PgPool, actor: &Actor, property_id: &str, revision_id
     scope::property_for(pool, actor, property_id, PROPERTIES_WRITE).await?;
     let content = input.content.validated()?;
     amenities::ensure_known(pool, &content.amenities).await?;
-    let snapshot = serde_json::to_value(content).map_err(|error| Error::internal(error.to_string()))?;
     let mut tx = pool.begin().await?;
     let revision = queries::lock(&mut tx, property_id, revision_id).await?.ok_or_else(|| Error::not_found(REVISION_NOT_FOUND))?;
     ensure_state(&revision, &["DRAFT", "CHANGES_REQUESTED"], input.expected_version)?;
+    crate::properties::property_types::service::ensure_declared_on(&mut *tx, &content.property_fields()).await?;
+    let snapshot = serde_json::to_value(content).map_err(|error| Error::internal(error.to_string()))?;
     sqlx::query(r#"UPDATE stay_property_revisions SET snapshot = $2, version = version + 1, "updatedAt" = now() WHERE id = $1"#)
         .bind(revision_id).bind(snapshot).execute(&mut *tx).await?;
     record(&mut tx, actor, property_id, revision_id, "update", revision.summary.revision_number).await?;
@@ -118,7 +120,7 @@ pub async fn submit(pool: &PgPool, actor: &Actor, property_id: &str, revision_id
         .bind(revision_id).bind(actor.user_id().as_str()).execute(&mut *tx).await?;
     let owner = crate::properties::events::owner_user(&mut tx, &property.operator_id).await?;
     outbox::enqueue(&mut tx, actor.city, "property", property_id, "property.revision.submitted", json!({
-        "propertyId": property_id, "hostId": property.operator_id, "ownerUserId": owner,
+        "propertyId": property_id, "ownerId": property.operator_id, "ownerUserId": owner,
         "propertyName": { "en": content.name_en, "fr": content.name_fr },
         "revisionId": revision_id, "revisionNumber": revision.summary.revision_number,
     })).await?;

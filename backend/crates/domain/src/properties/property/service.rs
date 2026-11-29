@@ -14,7 +14,7 @@ use super::queries::{self, ListScope};
 use super::types::{CreatePropertyInput, PropertyListQuery, PropertyView, PROPERTY_STATUSES};
 use super::validation::{validate_create, ValidatedProperty};
 use crate::properties::messages::{
-    HOST_NOT_ACTIVE, HOST_NOT_FOUND, HOST_NOT_MEMBER, PROPERTY_NOT_FOUND, PROPERTY_STATUS_UNKNOWN,
+    OWNER_NOT_ACTIVE, OWNER_NOT_FOUND, OWNER_NOT_MEMBER, PROPERTY_NOT_FOUND, PROPERTY_STATUS_UNKNOWN,
     REQUEST_IN_PROGRESS,
 };
 
@@ -27,10 +27,10 @@ pub async fn list(pool: &PgPool, actor: &Actor, query: &PropertyListQuery, page:
             return Err(Error::bad_request(PROPERTY_STATUS_UNKNOWN));
         }
     }
-    let (full_hosts, property_ids) = actor.scoped_access(PROPERTIES_READ);
+    let (full_owners, property_ids) = actor.scoped_access(PROPERTIES_READ);
     let scope = ListScope {
-        member_hosts: actor.host_ids().iter().map(|id| id.as_str().to_string()).collect(),
-        full_hosts: full_hosts.iter().map(|id| id.as_str().to_string()).collect(),
+        member_owners: actor.owner_ids().iter().map(|id| id.as_str().to_string()).collect(),
+        full_owners: full_owners.iter().map(|id| id.as_str().to_string()).collect(),
         property_ids,
     };
     queries::list(pool, actor.city, query, &scope, page).await
@@ -44,10 +44,10 @@ pub async fn create(pool: &PgPool, actor: &Actor, input: CreatePropertyInput) ->
     actor.ensure_writable()?;
     actor.require(PROPERTIES_WRITE)?;
     let validated = validate_create(input)?;
-    if !actor.access.is_member_of(&validated.host_id) {
-        return Err(Error::forbidden(HOST_NOT_MEMBER));
+    if !actor.access.is_member_of(&validated.owner_id) {
+        return Err(Error::forbidden(OWNER_NOT_MEMBER));
     }
-    actor.require_scoped(PROPERTIES_WRITE, Some(validated.host_id.as_str()), None)?;
+    actor.require_scoped(PROPERTIES_WRITE, Some(validated.owner_id.as_str()), None)?;
     create_validated(pool, actor, actor.city, validated).await
 }
 
@@ -57,16 +57,16 @@ pub(crate) async fn create_validated(
     city: City,
     validated: ValidatedProperty,
 ) -> Result<PropertyView> {
-    match queries::host_status(pool, &validated.host_id, city).await?.as_deref() {
+    match queries::owner_status(pool, &validated.owner_id, city).await?.as_deref() {
         Some("ACTIVE") => {}
-        Some(status) => return Err(Error::conflict(HOST_NOT_ACTIVE).with_params(json!({ "status": status }))),
-        None => return Err(Error::not_found(HOST_NOT_FOUND)),
+        Some(status) => return Err(Error::conflict(OWNER_NOT_ACTIVE).with_params(json!({ "status": status }))),
+        None => return Err(Error::not_found(OWNER_NOT_FOUND)),
     }
     let key = validated.idempotency_key.as_deref();
     if let Some(key) = key {
         if let Some(existing) = idempotency::resource_for(pool, city, IDEMPOTENCY_SCOPE, key).await? {
             let property = crate::properties::scope::property_for(pool, actor, &existing, PROPERTIES_WRITE).await?;
-            if property.operator_id != validated.host_id {
+            if property.operator_id != validated.owner_id {
                 return Err(Error::conflict(REQUEST_IN_PROGRESS));
             }
             return Ok(property);
@@ -74,6 +74,7 @@ pub(crate) async fn create_validated(
     }
     let property_id = new_id("prop");
     let mut tx = pool.begin().await?;
+    crate::properties::property_types::service::ensure_declared_on(&mut *tx, &validated.fields).await?;
     if let Some(key) = key {
         if !idempotency::claim(&mut tx, city, IDEMPOTENCY_SCOPE, key, &property_id).await? {
             return Err(Error::conflict(REQUEST_IN_PROGRESS));
@@ -85,13 +86,13 @@ pub(crate) async fn create_validated(
         resource_type: "property",
         resource_id: &property_id,
         reason: None,
-        change: json!({ "hostId": validated.host_id, "city": city.code() }),
+        change: json!({ "ownerId": validated.owner_id, "city": city.code() }),
     })
     .await?;
-    let owner = crate::properties::events::owner_user(&mut tx, &validated.host_id).await?;
+    let owner = crate::properties::events::owner_user(&mut tx, &validated.owner_id).await?;
     outbox::enqueue(&mut tx, city, "property", &property_id, "property.created", json!({
         "propertyId": property_id,
-        "hostId": validated.host_id,
+        "ownerId": validated.owner_id,
         "ownerUserId": owner,
         "propertyName": { "en": validated.name_en, "fr": validated.name_fr },
         "city": city.code(),

@@ -6,13 +6,13 @@ use super::ledger::{self, EntryType, NewEntry};
 
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("../../migrations");
 
-const HOST: &str = "seed-host-bill-test";
+const OWNER: &str = "seed-owner-bill-test";
 
 async fn prepare(pool: &PgPool) {
     sqlx::query(
-        "INSERT INTO hosts (id, city_id, display_name, kind, status) VALUES ($1, 'GOMA', 'Credit Test Host', 'BUSINESS', 'ACTIVE')",
+        "INSERT INTO owners (id, city_id, display_name, kind, status) VALUES ($1, 'GOMA', 'Credit Test Owner', 'BUSINESS', 'ACTIVE')",
     )
-    .bind(HOST)
+    .bind(OWNER)
     .execute(pool)
     .await
     .unwrap();
@@ -22,7 +22,7 @@ async fn balance(tx: &mut Transaction<'_, Postgres>) -> i64 {
     sqlx::query_scalar(
         r#"SELECT COALESCE((SELECT (balance * 100)::bigint FROM stay_credit_accounts WHERE "operatorId" = $1), 0)"#,
     )
-    .bind(HOST)
+    .bind(OWNER)
     .fetch_one(&mut **tx)
     .await
     .unwrap()
@@ -33,7 +33,7 @@ async fn fund(tx: &mut Transaction<'_, Postgres>, minor: i64) {
         tx,
         NewEntry {
             city: City::GOMA,
-            host_id: HOST,
+            owner_id: OWNER,
             entry_type: EntryType::Topup,
             amount_minor: minor,
             reservation_id: None,
@@ -57,7 +57,7 @@ async fn reservation(tx: &mut Transaction<'_, Postgres>, suffix: &str, commissio
     )
     .bind(&id)
     .bind(format!("CRD-{suffix}"))
-    .bind(HOST)
+    .bind(OWNER)
     .bind(commission)
     .bind(penalty)
     .execute(&mut **tx)

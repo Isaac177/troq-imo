@@ -1,6 +1,6 @@
 mod api_admin;
 mod api_guest;
-mod api_host;
+mod api_owner;
 mod api_queries;
 mod api_shared;
 mod catalog;
@@ -22,6 +22,7 @@ mod inbox_write;
 mod invitation;
 mod links;
 mod notice;
+mod offer_events;
 mod prefs;
 mod property_events;
 mod recipients;
@@ -63,11 +64,11 @@ where
     api_guest::routes::<S>()
 }
 
-pub fn host_routes<S>() -> Router<S>
+pub fn owner_routes<S>() -> Router<S>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
-    api_host::routes::<S>()
+    api_owner::routes::<S>()
 }
 
 pub fn admin_routes<S>() -> Router<S>
@@ -90,16 +91,16 @@ where
         api_guest::remove_token,
         api_guest::documents,
         api_guest::document_download,
-        api_host::list,
-        api_host::unread_count,
-        api_host::mark_read,
-        api_host::mark_all_read,
-        api_host::preferences,
-        api_host::set_preference,
-        api_host::register_token,
-        api_host::remove_token,
-        api_host::documents,
-        api_host::document_download,
+        api_owner::list,
+        api_owner::unread_count,
+        api_owner::mark_read,
+        api_owner::mark_all_read,
+        api_owner::preferences,
+        api_owner::set_preference,
+        api_owner::register_token,
+        api_owner::remove_token,
+        api_owner::documents,
+        api_owner::document_download,
         api_admin::list,
         api_admin::unread_count,
         api_admin::mark_read,

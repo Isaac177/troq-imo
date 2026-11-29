@@ -113,7 +113,7 @@ pub async fn find(pool: &PgPool, city: City, review_id: &str) -> Result<Option<R
         .await?)
 }
 
-pub async fn property_host(pool: &PgPool, city: City, property_id: &str) -> Result<Option<String>> {
+pub async fn property_owner(pool: &PgPool, city: City, property_id: &str) -> Result<Option<String>> {
     Ok(sqlx::query_scalar::<_, String>(
         r#"SELECT "operatorId" FROM stay_properties WHERE id = $1 AND city_id = $2"#,
     )

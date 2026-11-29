@@ -8,7 +8,7 @@ use super::types::{ClaimFilter, ClaimRow, ClaimSummary};
 use crate::reservations::support::{escape_like, paging};
 
 const FROM_SQL: &str = r#" FROM stay_cases c
-   JOIN hosts o ON o.id = c."operatorId"
+   JOIN owners o ON o.id = c."operatorId"
    LEFT JOIN stay_reservations r ON r.id = c."reservationId"
    LEFT JOIN stay_properties p ON p.id = r."propertyId"
    LEFT JOIN stay_claim_decisions d ON d."caseId" = c.id
@@ -44,8 +44,8 @@ fn push<'a>(builder: &mut QueryBuilder<'a, Postgres>, city: City, filter: &'a Cl
             None => {}
         }
     }
-    if let Some(host_id) = filter.host_id.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
-        builder.push(r#" AND c."operatorId" = "#).push_bind(host_id);
+    if let Some(owner_id) = filter.owner_id.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
+        builder.push(r#" AND c."operatorId" = "#).push_bind(owner_id);
     }
     if let Some(search) = filter.search.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
         let pattern = format!("%{}%", escape_like(search));

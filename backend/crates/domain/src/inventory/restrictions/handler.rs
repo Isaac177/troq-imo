@@ -12,10 +12,10 @@ use super::types::{BulkRestrictionInput, BulkRestrictionResult, RestrictionListQ
 use super::bulk::apply_bulk_edit;
 use crate::inventory::http::{JsonBody, Params};
 use crate::inventory::query::paging;
-use crate::inventory::scope::{admin_property, host_property};
+use crate::inventory::scope::{admin_property, owner_property};
 
 #[utoipa::path(
-    get, path = "/api/host/properties/{propertyId}/restrictions", operation_id = "inventory_restrictions_list",
+    get, path = "/api/owner/properties/{propertyId}/restrictions", operation_id = "inventory_restrictions_list",
     params(("propertyId" = String, Path), RestrictionListQuery),
     responses(
         (status = 200, body = Envelope<Page<RestrictionView>>),
@@ -23,7 +23,7 @@ use crate::inventory::scope::{admin_property, host_property};
         (status = 404, body = ErrorBody)
     )
 )]
-pub async fn host_list<S>(
+pub async fn owner_list<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -34,13 +34,13 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let pool = state.kernel().db.pool();
-    let property = host_property(pool, &actor, &property_id, PROPERTIES_READ).await?;
+    let property = owner_property(pool, &actor, &property_id, PROPERTIES_READ).await?;
     let page = paging(query.page, query.page_size)?;
     Ok(Json(Envelope::ok(list_page(pool, &property.id, page).await?, request_id)))
 }
 
 #[utoipa::path(
-    post, path = "/api/host/restrictions/bulk", operation_id = "inventory_restrictions_bulk",
+    post, path = "/api/owner/restrictions/bulk", operation_id = "inventory_restrictions_bulk",
     request_body = BulkRestrictionInput,
     responses(
         (status = 200, body = Envelope<BulkRestrictionResult>),
@@ -50,7 +50,7 @@ where
         (status = 409, body = ErrorBody)
     )
 )]
-pub async fn host_bulk<S>(
+pub async fn owner_bulk<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -60,7 +60,7 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let pool = state.kernel().db.pool();
-    let property = host_property(pool, &actor, &input.property_id, INVENTORY_WRITE).await?;
+    let property = owner_property(pool, &actor, &input.property_id, INVENTORY_WRITE).await?;
     let result = apply_bulk_edit(pool, &property, &actor.audit(), input).await?;
     Ok(Json(Envelope::ok(result, request_id)))
 }

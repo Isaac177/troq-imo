@@ -8,7 +8,7 @@ export const useInvitations = () => {
   const { client, status, city, reload } = useSession();
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(i18n.language, 'guest') as unknown as (key: string) => string;
-  const host = i18n.getFixedT(i18n.language, 'host') as unknown as (key: string) => string;
+  const owner = i18n.getFixedT(i18n.language, 'owner') as unknown as (key: string) => string;
   const [page, setPage] = useState(1);
   const [data, setData] = useState<InvitationPage | null>(null);
   const [loading, setLoading] = useState(true);
@@ -58,7 +58,7 @@ export const useInvitations = () => {
     next: () => setPage((value) => value + 1),
     retry: () => setRefresh((value) => value + 1),
     formatDate,
-    permission: (value: string) => i18n.exists(`permissionLabels.${value}`, { ns: 'host' }) ? host(`permissionLabels.${value}`) : t('invitationOtherPermission'),
+    permission: (value: string) => i18n.exists(`permissionLabels.${value}`, { ns: 'owner' }) ? owner(`permissionLabels.${value}`) : t('invitationOtherPermission'),
     labels: {
       title: t('invitationsTitle'), empty: t('invitationsEmpty'), loading: t('invitationsLoading'),
       expires: t('invitationExpires'), permissions: t('invitationPermissions'), accept: t('invitationAccept'),

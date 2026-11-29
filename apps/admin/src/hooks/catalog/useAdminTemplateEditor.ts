@@ -9,21 +9,21 @@ import { INVENTORY_MODELS, TEMPLATE_STATUSES, type CatalogCategory, type Catalog
 const whole = (value: string) => Math.max(0, Math.round(Number(value) || 0));
 
 type Options = {
-  hostChoices: SelectOption[];
+  ownerChoices: SelectOption[];
   categories: CatalogCategory[];
-  hostNameOf: (hostId: string) => string;
+  ownerNameOf: (ownerId: string) => string;
   french: boolean;
   onSaved: () => void;
 };
 
-export const useAdminTemplateEditor = ({ hostChoices, categories, hostNameOf, french, onSaved }: Options) => {
+export const useAdminTemplateEditor = ({ ownerChoices, categories, ownerNameOf, french, onSaved }: Options) => {
   const { t } = useTranslation('adminCatalog');
   const translate = t as unknown as (key: string) => string;
   const message = useCatalogError();
   const { client } = useSession();
   const [open, setOpen] = useState(false);
   const [target, setTarget] = useState<CatalogTemplate | null>(null);
-  const [hostId, setHostId] = useState('');
+  const [ownerId, setOwnerId] = useState('');
   const [nameEn, setNameEn] = useState('');
   const [nameFr, setNameFr] = useState('');
   const [descriptionEn, setDescriptionEn] = useState('');
@@ -45,7 +45,7 @@ export const useAdminTemplateEditor = ({ hostChoices, categories, hostNameOf, fr
 
   const openCreate = () => {
     setTarget(null);
-    setHostId('');
+    setOwnerId('');
     setNameEn('');
     setNameFr('');
     setDescriptionEn('');
@@ -66,7 +66,7 @@ export const useAdminTemplateEditor = ({ hostChoices, categories, hostNameOf, fr
 
   const openEdit = (template: CatalogTemplate) => {
     setTarget(template);
-    setHostId(template.hostId);
+    setOwnerId(template.ownerId);
     setNameEn(template.nameEn);
     setNameFr(template.nameFr);
     setDescriptionEn(template.descriptionEn);
@@ -94,7 +94,7 @@ export const useAdminTemplateEditor = ({ hostChoices, categories, hostNameOf, fr
   const amountValid = Number.isFinite(amountValue) && amountValue >= 1 && amountValue <= 999999999;
   const namesValid = nameEn.trim().length > 0 && nameFr.trim().length > 0 && nameEn.trim().length <= 200 && nameFr.trim().length <= 200;
   const capacityValid = Number(maxAdults) >= 1 && Number(maxChildren) >= 0 && Number(bedrooms) >= 0 && Number(beds) >= 0 && Number(bathrooms) >= 0;
-  const canSubmit = Boolean(hostId && categoryCode && namesValid && amountValid && capacityValid && !busy);
+  const canSubmit = Boolean(ownerId && categoryCode && namesValid && amountValid && capacityValid && !busy);
 
   const submit = async () => {
     if (!canSubmit) {
@@ -104,7 +104,7 @@ export const useAdminTemplateEditor = ({ hostChoices, categories, hostNameOf, fr
     setBusy(true);
     setFormError(null);
     const input: CatalogTemplateInput = {
-      hostId,
+      ownerId,
       categoryCode,
       inventoryModel,
       nameEn: nameEn.trim(),
@@ -133,9 +133,9 @@ export const useAdminTemplateEditor = ({ hostChoices, categories, hostNameOf, fr
     onSaved();
   };
 
-  const hostOptions = target && !hostChoices.some((option) => option.value === target.hostId)
-    ? [...hostChoices, { value: target.hostId, label: hostNameOf(target.hostId) }]
-    : hostChoices;
+  const ownerOptions = target && !ownerChoices.some((option) => option.value === target.ownerId)
+    ? [...ownerChoices, { value: target.ownerId, label: ownerNameOf(target.ownerId) }]
+    : ownerChoices;
   const categoryOptions: SelectOption[] = categories
     .filter((category) => category.active || category.code === target?.categoryCode)
     .map((category) => ({ value: category.code, label: (french ? category.nameFr : category.nameEn) || category.nameEn || category.nameFr }));
@@ -146,10 +146,10 @@ export const useAdminTemplateEditor = ({ hostChoices, categories, hostNameOf, fr
     openCreate,
     openEdit,
     closeDialog,
-    hostId,
-    setHostId,
-    hostOptions,
-    hostLocked: target !== null,
+    ownerId,
+    setOwnerId,
+    ownerOptions,
+    ownerLocked: target !== null,
     nameEn,
     setNameEn,
     nameFr,
@@ -187,9 +187,9 @@ export const useAdminTemplateEditor = ({ hostChoices, categories, hostNameOf, fr
       createTitle: translate('templates.createTitle'),
       editTitle: translate('templates.editTitle'),
       formHint: translate('templates.formHint'),
-      host: translate('templates.host'),
-      hostPlaceholder: translate('templates.hostPlaceholder'),
-      hostEmpty: translate('templates.hostEmpty'),
+      owner: translate('templates.owner'),
+      ownerPlaceholder: translate('templates.ownerPlaceholder'),
+      ownerEmpty: translate('templates.ownerEmpty'),
       nameEn: translate('templates.nameEn'),
       nameFr: translate('templates.nameFr'),
       descriptionEn: translate('templates.descriptionEn'),

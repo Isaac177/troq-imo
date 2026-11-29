@@ -23,12 +23,12 @@ use crate::properties::scope::{admin_property, ensure_moderator};
 
 pub async fn detail(pool: &PgPool, actor: &Actor, property_id: &str) -> Result<AdminPropertyDetail> {
     let property = admin_property(pool, actor, property_id).await?;
-    let (host_name, host_status): (String, String) =
-        sqlx::query_as("SELECT display_name, status FROM hosts WHERE id = $1")
+    let (owner_name, owner_status): (String, String) =
+        sqlx::query_as("SELECT display_name, status FROM owners WHERE id = $1")
             .bind(&property.operator_id)
             .fetch_one(pool)
             .await?;
-    Ok(AdminPropertyDetail { property, host_name, host_status })
+    Ok(AdminPropertyDetail { property, owner_name, owner_status })
 }
 
 pub async fn revisions(pool: &PgPool, actor: &Actor, property_id: &str, page: PageRequest) -> Result<Page<RevisionSummary>> {
@@ -55,6 +55,7 @@ pub async fn update(pool: &PgPool, actor: &Actor, property_id: &str, input: Admi
     actor.ensure_city(City::from_code(&property.city)?)?;
     ensure_version(property.version, input.expected_version)?;
     ensure_not_archived(&property)?;
+    crate::properties::property_types::service::ensure_declared_on(&mut *tx, &content.property_fields()).await?;
     apply_content(&mut tx, &property.id, &content, None).await?;
     audit::record(&mut tx, &actor.audit(), AuditEntry {
         action: "property.admin_update",

@@ -7,9 +7,9 @@ use kernel::error::{codes, Error, ErrorBody, Result};
 use kernel::KernelState;
 
 use super::dashboard;
-use super::dashboard_hosts;
-use super::dashboard_types::{DashboardHostQuery, DashboardQuery, DashboardFigures, DashboardSummary};
-use super::dashboard_hosts::HostFigures;
+use super::dashboard_owners;
+use super::dashboard_types::{DashboardOwnerQuery, DashboardQuery, DashboardFigures, DashboardSummary};
+use super::dashboard_owners::OwnerFigures;
 use kernel::paging::PageRequest;
 use kernel::Page;
 
@@ -39,16 +39,16 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/admin/dashboard/hosts", operation_id = "admin_dashboard_hosts",
-    params(DashboardHostQuery),
-    responses((status = 200, body = Envelope<Page<HostFigures>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
+    get, path = "/api/admin/dashboard/owners", operation_id = "admin_dashboard_owners",
+    params(DashboardOwnerQuery),
+    responses((status = 200, body = Envelope<Page<OwnerFigures>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
 )]
-pub async fn hosts<S>(
+pub async fn owners<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
-    query: std::result::Result<Query<DashboardHostQuery>, QueryRejection>,
-) -> Result<Json<Envelope<Page<HostFigures>>>>
+    query: std::result::Result<Query<DashboardOwnerQuery>, QueryRejection>,
+) -> Result<Json<Envelope<Page<OwnerFigures>>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let Query(query) = query.map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))?;
     let today = chrono::Utc::now().date_naive();
@@ -58,29 +58,29 @@ where S: KernelState + Clone + Send + Sync + 'static {
         return Err(Error::bad_request(codes::MALFORMED_REQUEST));
     }
     let page = PageRequest { page: query.page.unwrap_or(1), page_size: query.page_size.unwrap_or(20) };
-    let host_id = query.host_id.as_deref().map(str::trim).filter(|value| !value.is_empty());
-    let result = dashboard_hosts::list_page(state.kernel(), &actor, from, to, host_id, page).await?;
+    let owner_id = query.owner_id.as_deref().map(str::trim).filter(|value| !value.is_empty());
+    let result = dashboard_owners::list_page(state.kernel(), &actor, from, to, owner_id, page).await?;
     Ok(Json(Envelope::ok(result, request_id)))
 }
 
 #[utoipa::path(
-    get, path = "/api/host/dashboard", operation_id = "host_dashboard_summary",
-    params(("hostId" = String, Query), ("from" = Option<String>, Query), ("to" = Option<String>, Query)),
+    get, path = "/api/owner/dashboard", operation_id = "owner_dashboard_summary",
+    params(("ownerId" = String, Query), ("from" = Option<String>, Query), ("to" = Option<String>, Query)),
     responses((status = 200, body = Envelope<DashboardFigures>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_summary<S>(
+pub async fn owner_summary<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
-    query: std::result::Result<Query<HostDashboardQuery>, QueryRejection>,
+    query: std::result::Result<Query<OwnerDashboardQuery>, QueryRejection>,
 ) -> Result<Json<Envelope<DashboardFigures>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let Query(query) = query.map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))?;
-    let result = dashboard::host_summary(
+    let result = dashboard::owner_summary(
         state.kernel(),
         &actor,
-        &query.host_id,
-        DashboardQuery { from: query.from, to: query.to, host_id: None },
+        &query.owner_id,
+        DashboardQuery { from: query.from, to: query.to, owner_id: None },
     )
     .await?;
     Ok(Json(Envelope::ok(result, request_id)))
@@ -89,8 +89,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
 #[derive(Debug, serde::Deserialize, utoipa::IntoParams)]
 #[serde(rename_all = "camelCase")]
 #[into_params(parameter_in = Query)]
-pub struct HostDashboardQuery {
-    pub host_id: String,
+pub struct OwnerDashboardQuery {
+    pub owner_id: String,
     pub from: Option<chrono::NaiveDate>,
     pub to: Option<chrono::NaiveDate>,
 }

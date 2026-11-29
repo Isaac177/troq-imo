@@ -9,13 +9,13 @@ use crate::pricing::messages::PROPERTY_NOT_FOUND;
 #[derive(Debug, Clone, FromRow)]
 pub struct PropertyScope {
     pub id: String,
-    pub host_id: String,
+    pub owner_id: String,
     pub city_id: String,
 }
 
 pub async fn find(pool: &PgPool, property_id: &str) -> Result<Option<PropertyScope>> {
     let row = sqlx::query_as::<_, PropertyScope>(
-        r#"SELECT id, "operatorId" AS host_id, city_id
+        r#"SELECT id, "operatorId" AS owner_id, city_id
            FROM stay_properties WHERE id = $1"#,
     )
     .bind(property_id)
@@ -24,14 +24,14 @@ pub async fn find(pool: &PgPool, property_id: &str) -> Result<Option<PropertySco
     Ok(row)
 }
 
-pub async fn for_host(
+pub async fn for_owner(
     pool: &PgPool,
     actor: &Actor,
     property_id: &str,
     permission: &str,
 ) -> Result<PropertyScope> {
     let property = existing(pool, actor, property_id).await?;
-    actor.ensure_host_scope(permission, &property.host_id, &property.id)?;
+    actor.ensure_owner_scope(permission, &property.owner_id, &property.id)?;
     Ok(property)
 }
 
@@ -50,7 +50,7 @@ pub async fn resolve(
     if as_admin {
         for_admin(pool, actor, property_id).await
     } else {
-        for_host(pool, actor, property_id, permission).await
+        for_owner(pool, actor, property_id, permission).await
     }
 }
 

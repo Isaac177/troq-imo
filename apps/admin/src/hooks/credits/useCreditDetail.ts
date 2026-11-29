@@ -8,7 +8,7 @@ import { useCityTimezone } from '@/hooks/credits/useCityTimezone';
 
 export type CreditDialog = 'topup' | 'adjust' | 'rate' | null;
 
-export const useCreditDetail = (hostId: string | null, onChanged: () => void) => {
+export const useCreditDetail = (ownerId: string | null, onChanged: () => void) => {
   const { t, i18n } = useTranslation('adminCredits');
   const translate = t as unknown as (key: string) => string;
   const { client, city } = useSession();
@@ -28,14 +28,14 @@ export const useCreditDetail = (hostId: string | null, onChanged: () => void) =>
     setForbidden(false);
     setNotice(null);
     setDialog(null);
-  }, [hostId]);
+  }, [ownerId]);
 
   useEffect(() => {
-    if (!hostId) return;
+    if (!ownerId) return;
     let active = true;
     setError(null);
     setForbidden(false);
-    void Promise.all([getCreditDetail(client, hostId), getCommissionRate(client, hostId)]).then(([detailResult, rateResult]) => {
+    void Promise.all([getCreditDetail(client, ownerId), getCommissionRate(client, ownerId)]).then(([detailResult, rateResult]) => {
       if (!active) return;
       if (detailResult.error || !detailResult.data) {
         const denied = detailResult.error === 'PERMISSION_MISSING';
@@ -50,7 +50,7 @@ export const useCreditDetail = (hostId: string | null, onChanged: () => void) =>
     return () => {
       active = false;
     };
-  }, [client, city, hostId, refreshToken, translate]);
+  }, [client, city, ownerId, refreshToken, translate]);
 
   const status: CreditStatus = !detail ? 'ENABLED' : !detail.enabled ? 'DISABLED' : detail.low ? 'LOW' : 'ENABLED';
   const money = (value: string | number | null | undefined) => (value === null || value === undefined ? '—' : formatCdf(value, i18n.language));

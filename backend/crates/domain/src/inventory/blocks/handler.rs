@@ -20,7 +20,7 @@ fn required_property(query: &BlockListQuery) -> Result<&str> {
 }
 
 #[utoipa::path(
-    post, path = "/api/host/blocks", operation_id = "inventory_blocks_create",
+    post, path = "/api/owner/blocks", operation_id = "inventory_blocks_create",
     request_body = CreateBlockInput,
     responses(
         (status = 200, body = Envelope<BlockView>),
@@ -30,7 +30,7 @@ fn required_property(query: &BlockListQuery) -> Result<&str> {
         (status = 409, body = ErrorBody)
     )
 )]
-pub async fn host_create<S>(
+pub async fn owner_create<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -44,11 +44,11 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/host/properties/{propertyId}/blocks", operation_id = "inventory_blocks_list",
+    get, path = "/api/owner/properties/{propertyId}/blocks", operation_id = "inventory_blocks_list",
     params(("propertyId" = String, Path), BlockListQuery),
     responses((status = 200, body = Envelope<Page<BlockView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_list<S>(
+pub async fn owner_list<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -64,11 +64,11 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/host/blocks/{blockId}", operation_id = "inventory_blocks_get",
+    get, path = "/api/owner/blocks/{blockId}", operation_id = "inventory_blocks_get",
     params(("blockId" = String, Path)),
     responses((status = 200, body = Envelope<BlockView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn host_get<S>(
+pub async fn owner_get<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,
@@ -82,11 +82,11 @@ where
 }
 
 #[utoipa::path(
-    delete, path = "/api/host/blocks/{blockId}", operation_id = "inventory_blocks_remove",
+    delete, path = "/api/owner/blocks/{blockId}", operation_id = "inventory_blocks_remove",
     params(("blockId" = String, Path)), request_body = RemoveBlockInput,
     responses((status = 200, body = Envelope<BlockView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn host_remove<S>(
+pub async fn owner_remove<S>(
     State(state): State<S>,
     actor: Actor,
     RequestId(request_id): RequestId,

@@ -5,12 +5,12 @@ use kernel::City;
 use sqlx::PgPool;
 
 use super::expiry::sweep;
-use crate::reservations::test_support::{fresh_night, test_pool, HOST, PROPERTY};
+use crate::reservations::test_support::{fresh_night, test_pool, OWNER, PROPERTY};
 use crate::reservations::lifecycle::decision::apply_decision;
 use crate::reservations::lifecycle::decision_queries::find_for_decision;
 
 const ROOM_POOL: &str = "seed-pool-goma-room";
-const STAFF: &str = "seed-user-goma-host";
+const STAFF: &str = "seed-user-goma-owner";
 
 fn actor() -> AuditActor {
     AuditActor {
@@ -41,7 +41,7 @@ async fn expired_request_fixture(pool: &PgPool, night: NaiveDate) -> String {
     .bind(&reservation)
     .bind(&reference)
     .bind(PROPERTY)
-    .bind(HOST)
+    .bind(OWNER)
     .execute(pool)
     .await
     .unwrap();

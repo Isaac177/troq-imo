@@ -18,5 +18,5 @@ export type SessionContextValue = {
   reload: () => Promise<void>;
   setCity: (city: string) => Promise<void>;
   city: string;
-  can: (permission: string, hostId?: string | null, propertyId?: string | null) => boolean;
+  can: (permission: string, ownerId?: string | null, propertyId?: string | null) => boolean;
 };

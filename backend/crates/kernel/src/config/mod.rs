@@ -6,6 +6,7 @@ use std::str::FromStr;
 use anyhow::{anyhow, Result};
 
 use crate::city::City;
+use crate::product::Product;
 use crate::storage::StorageConfig;
 
 pub use env::{optional, optional_positive, parsed_or, required};
@@ -33,6 +34,7 @@ pub struct Config {
     pub production: bool,
     pub api_port: u16,
     pub jobs_enabled: bool,
+    pub product: Product,
     pub database_url: String,
     pub redis_url: String,
     pub cors_allowed_origins: Vec<String>,
@@ -62,6 +64,7 @@ impl Config {
             production,
             api_port: parsed_or("API_PORT", 8080)?,
             jobs_enabled: parsed_or("JOBS_ENABLED", false)?,
+            product: Product::from_env()?,
             database_url: required("DATABASE_URL")?,
             redis_url: required("REDIS_URL")?,
             cors_allowed_origins: optional("CORS_ALLOWED_ORIGINS")

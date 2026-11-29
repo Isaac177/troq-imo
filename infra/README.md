@@ -21,7 +21,7 @@ The API does not apply migrations or load seeds at startup. `JOBS_ENABLED` defau
 
 Production configuration:
 
-- `infra/.env` is the production environment file and is ignored by Git. Create it from `infra/.env.prod.example` if needed and fill in the real database, Redis, Cloudflare R2 and JWT values on the production host. Blank values are not usable production credentials.
+- `infra/.env` is the production environment file and is ignored by Git. Create it from `infra/.env.prod.example` if needed and fill in the real database, Redis, Cloudflare R2 and JWT values on the production owner. Blank values are not usable production credentials.
 - Production Postgres and Redis are external to the production compose file. Production object storage is Cloudflare R2.
 - The owner handles production builds and deployments. `backend/Cargo.lock` must be committed once Cargo generates it. Compose needs BuildKit (Docker 23 or later).
 

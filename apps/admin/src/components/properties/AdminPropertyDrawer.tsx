@@ -18,7 +18,7 @@ export default function AdminPropertyDrawer({ propertyId, onClose, onChanged }: 
           <div className="flex flex-col gap-4">
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd>{view.statusLabel(item.status)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.host}</dt><dd>{item.hostName} · {item.hostStatus}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd>{item.ownerName} · {item.ownerStatus}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd>{item.city}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.neighborhood}</dt><dd>{item.neighborhood}</dd></div>
               <div className="sm:col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd>{item.addressLine}</dd></div>

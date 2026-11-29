@@ -103,7 +103,7 @@ export const useAdminPropertyDetail = (propertyId: string | null, onChanged: () 
     statusLabel, amenities,
     reasonOptions: ['SAFETY_CONCERN', 'POLICY_VIOLATION', 'OPERATOR_REQUEST', 'OTHER'].map((value) => ({ value, label: translate(`reasons.${value}`) })),
     labels: {
-      property: translate('property'), host: translate('host'), hostStatus: translate('hostStatus'), city: translate('city'),
+      property: translate('property'), owner: translate('owner'), ownerStatus: translate('ownerStatus'), city: translate('city'),
       openRevisions: translate('openRevisions'), publishedRevision: translate('publishedRevision'), units: translate('units'),
       unitTypes: translate('unitTypes'), photos: translate('photos'), pendingRequests: translate('pendingRequests'), openReservations: translate('openReservations'),
       guestContact: translate('guestContact'), neighborhood: translate('neighborhood'), address: translate('address'), descriptionEn: translate('descriptionEn'),

@@ -4,26 +4,26 @@ use kernel::KernelState;
 use utoipa::OpenApi;
 
 use super::api_types::{
-    CatalogView, CityView, HostReferenceView, IssueOtpInput, LoginRequest, MessageResponse,
+    CatalogView, CityView, OwnerReferenceView, IssueOtpInput, LoginRequest, MessageResponse,
     OtpChannelResponse, PermissionView, PresetView, ProofResponse, RefreshRequest, RegisterRequest,
     TokenResponse, VerifyOtpInput,
 };
-use super::handlers_host as host;
+use super::handlers_owner as owner;
 use super::handlers_invitations as invitations;
 use super::handlers_public as public;
 use super::handlers_session as session;
 use super::handlers_contact as contact;
 use super::handlers_admin_identity as admin;
 use super::contact_change::{ContactChangeInput, ContactOtpInput, PasswordChangeInput};
-use super::agreements::{AgreementInput, AgreementView, HostAgreementView};
+use super::agreements::{AgreementInput, AgreementView, OwnerAgreementView};
 use super::transfers::{CreateTransfer, TransferView};
 use super::invitations::{CreateInvitation, InvitationView, MyInvitationView};
-use super::manage_overrides::{HostOverride, SetHostOverride};
+use super::manage_overrides::{OwnerOverride, SetOwnerOverride};
 use super::overrides::OverrideEffect;
-use super::session_view::{PermissionGrantView, SessionHost, SessionUser, SessionView};
+use super::session_view::{PermissionGrantView, SessionOwner, SessionUser, SessionView};
 use super::team::{MemberOverride, MemberView, SetMemberPermissions};
 use super::property_grants::{PropertyGrantView, SetPropertyGrants};
-use crate::hosts::{HostContact, HostMembership, UpdateHostContact};
+use crate::owners::{OwnerContact, OwnerMembership, UpdateOwnerContact};
 
 pub fn public_routes<S>() -> Router<S>
 where S: KernelState + Clone + Send + Sync + 'static {
@@ -38,7 +38,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/languages", get(public::languages::<S>))
         .route("/city-context", get(public::city_context::<S>))
         .route("/permission-catalog", get(public::permission_catalog::<S>))
-        .route("/host-reference", get(public::host_reference::<S>))
+        .route("/owner-reference", get(public::owner_reference::<S>))
 }
 
 pub fn guest_routes<S>() -> Router<S>
@@ -54,25 +54,25 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/invitations/:invitation_id/accept", post(invitations::accept::<S>))
 }
 
-pub fn host_routes<S>() -> Router<S>
+pub fn owner_routes<S>() -> Router<S>
 where S: KernelState + Clone + Send + Sync + 'static {
     Router::new()
-        .route("/hosts", get(host::my_hosts::<S>))
-        .route("/hosts/:host_id/contact", get(host::get_contact::<S>).patch(host::update_contact::<S>))
-        .route("/hosts/:host_id/members", get(host::list_host_members::<S>))
-        .route("/hosts/:host_id/members/:user_id", delete(host::remove::<S>))
-        .route("/hosts/:host_id/members/:user_id/permissions", put(host::set_permissions::<S>))
-        .route("/hosts/:host_id/property-grants", get(host::list_property_access::<S>))
-        .route("/hosts/:host_id/members/:user_id/property-grants", put(host::set_property_access::<S>))
-        .route("/hosts/:host_id/agreement", get(host::get_agreement::<S>))
-        .route("/hosts/:host_id/agreement/:version_id/accept", post(host::accept_agreement::<S>))
-        .route("/hosts/:host_id/transfers", get(host::list_transfers::<S>).post(host::create_transfer::<S>))
-        .route("/hosts/:host_id/transfers/:transfer_id/accept", post(host::accept_transfer::<S>))
-        .route("/hosts/:host_id/transfers/:transfer_id/cancel", post(host::cancel_transfer::<S>))
-        .route("/hosts/:host_id/members/:user_id/overrides", put(host::set_override::<S>))
-        .route("/hosts/:host_id/members/:user_id/overrides/:override_id", delete(host::clear_override::<S>))
-        .route("/hosts/:host_id/invitations", get(invitations::list::<S>).post(invitations::create::<S>))
-        .route("/hosts/:host_id/invitations/:invitation_id", delete(invitations::revoke::<S>))
+        .route("/owners", get(owner::my_owners::<S>))
+        .route("/owners/:owner_id/contact", get(owner::get_contact::<S>).patch(owner::update_contact::<S>))
+        .route("/owners/:owner_id/members", get(owner::list_owner_members::<S>))
+        .route("/owners/:owner_id/members/:user_id", delete(owner::remove::<S>))
+        .route("/owners/:owner_id/members/:user_id/permissions", put(owner::set_permissions::<S>))
+        .route("/owners/:owner_id/property-grants", get(owner::list_property_access::<S>))
+        .route("/owners/:owner_id/members/:user_id/property-grants", put(owner::set_property_access::<S>))
+        .route("/owners/:owner_id/agreement", get(owner::get_agreement::<S>))
+        .route("/owners/:owner_id/agreement/:version_id/accept", post(owner::accept_agreement::<S>))
+        .route("/owners/:owner_id/transfers", get(owner::list_transfers::<S>).post(owner::create_transfer::<S>))
+        .route("/owners/:owner_id/transfers/:transfer_id/accept", post(owner::accept_transfer::<S>))
+        .route("/owners/:owner_id/transfers/:transfer_id/cancel", post(owner::cancel_transfer::<S>))
+        .route("/owners/:owner_id/members/:user_id/overrides", put(owner::set_override::<S>))
+        .route("/owners/:owner_id/members/:user_id/overrides/:override_id", delete(owner::clear_override::<S>))
+        .route("/owners/:owner_id/invitations", get(invitations::list::<S>).post(invitations::create::<S>))
+        .route("/owners/:owner_id/invitations/:invitation_id", delete(invitations::revoke::<S>))
 }
 
 pub fn admin_routes<S>() -> Router<S>
@@ -87,23 +87,23 @@ where S: KernelState + Clone + Send + Sync + 'static {
 #[openapi(
     paths(
         public::otp_channel, public::issue_otp, public::verify_otp, public::register, public::login,
-        public::refresh, public::cities, public::languages, public::city_context, public::permission_catalog, public::host_reference,
+        public::refresh, public::cities, public::languages, public::city_context, public::permission_catalog, public::owner_reference,
         session::session, session::logout, session::update_me,
         contact::contact_otp, contact::update_contact, contact::change_password,
         invitations::mine, invitations::accept, invitations::create, invitations::list, invitations::revoke,
-        host::my_hosts, host::get_contact, host::update_contact, host::list_host_members, host::set_permissions,
-        host::remove, host::set_override, host::clear_override, host::list_property_access, host::set_property_access,
-        host::get_agreement, host::accept_agreement, host::list_transfers, host::create_transfer, host::accept_transfer, host::cancel_transfer,
+        owner::my_owners, owner::get_contact, owner::update_contact, owner::list_owner_members, owner::set_permissions,
+        owner::remove, owner::set_override, owner::clear_override, owner::list_property_access, owner::set_property_access,
+        owner::get_agreement, owner::accept_agreement, owner::list_transfers, owner::create_transfer, owner::accept_transfer, owner::cancel_transfer,
         admin::list, admin::create, admin::publish, admin::retire
     ),
     components(schemas(
         TokenResponse, ProofResponse, OtpChannelResponse, IssueOtpInput, VerifyOtpInput, RegisterRequest,
-        LoginRequest, RefreshRequest, CityView, PermissionView, PresetView, CatalogView, HostReferenceView,
-        MessageResponse, SessionView, SessionUser, PermissionGrantView, SessionHost, HostMembership,
-        HostContact, UpdateHostContact, MemberView, MemberOverride, SetMemberPermissions, HostOverride,
-        SetHostOverride, OverrideEffect, CreateInvitation, InvitationView, MyInvitationView,
+        LoginRequest, RefreshRequest, CityView, PermissionView, PresetView, CatalogView, OwnerReferenceView,
+        MessageResponse, SessionView, SessionUser, PermissionGrantView, SessionOwner, OwnerMembership,
+        OwnerContact, UpdateOwnerContact, MemberView, MemberOverride, SetMemberPermissions, OwnerOverride,
+        SetOwnerOverride, OverrideEffect, CreateInvitation, InvitationView, MyInvitationView,
         session::ProfileInput, ContactOtpInput, ContactChangeInput, PasswordChangeInput,
-        PropertyGrantView, SetPropertyGrants, AgreementView, HostAgreementView, AgreementInput, TransferView, CreateTransfer
+        PropertyGrantView, SetPropertyGrants, AgreementView, OwnerAgreementView, AgreementInput, TransferView, CreateTransfer
     ))
 )]
 struct Doc;

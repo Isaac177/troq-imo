@@ -19,7 +19,7 @@ export const useCatalogParams = () => {
     setParams(next, { replace: true });
   };
 
-  const setTab = (value: string) => update({ tab: value, status: null, category: null, host: null, page: null });
+  const setTab = (value: string) => update({ tab: value, status: null, category: null, owner: null, page: null });
 
   return { params, update, tab, setTab };
 };

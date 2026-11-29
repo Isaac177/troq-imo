@@ -32,16 +32,16 @@ export default function DashboardView() {
           <StatCard label={view.labels.credit} value={view.values.credit} icon={<Wallet />} />
         </div>
       )}
-      <Section title={view.labels.hosts}>
+      <Section title={view.labels.owners}>
         <PagedTable
-          rows={view.hosts}
+          rows={view.owners}
           columns={view.columns}
-          getRowId={(row) => row.hostId}
+          getRowId={(row) => row.ownerId}
           page={view.page}
           pageSize={view.pageSize}
           total={view.total}
           onPageChange={view.setPage}
-          ariaLabel={view.labels.hosts}
+          ariaLabel={view.labels.owners}
           loading={view.loading}
         />
       </Section>

@@ -1,0 +1,222 @@
+use chrono::{DateTime, Utc};
+use serde::Serialize;
+use utoipa::ToSchema;
+
+use super::owner_view::OfferOwnerView;
+use super::public_view::OfferPhotoView;
+use super::types::cdf;
+
+#[derive(Debug, sqlx::FromRow)]
+pub struct AdminOfferRow {
+    pub id: String,
+    pub city_id: String,
+    pub owner_id: String,
+    pub property_id: String,
+    pub offer_kind: String,
+    pub status: String,
+    pub title_en: String,
+    pub title_fr: String,
+    pub price_cdf: i64,
+    pub price_period: String,
+    pub property_name_en: String,
+    pub property_name_fr: String,
+    pub property_type: Option<String>,
+    pub neighborhood: String,
+    pub owner_name: String,
+    pub owner_status: String,
+    pub photo_count: i64,
+    pub open_reports: i64,
+    pub moderation_reason_code: Option<String>,
+    pub version: i32,
+    pub published_at: Option<DateTime<Utc>>,
+    pub expires_at: Option<DateTime<Utc>>,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdminOfferItem {
+    pub id: String,
+    pub city: String,
+    pub owner_id: String,
+    pub property_id: String,
+    pub offer_kind: String,
+    pub status: String,
+    pub title_en: String,
+    pub title_fr: String,
+    pub price: String,
+    pub price_period: String,
+    pub property_name_en: String,
+    pub property_name_fr: String,
+    pub property_type: Option<String>,
+    pub neighborhood: String,
+    pub owner_name: String,
+    pub owner_status: String,
+    pub photo_count: i64,
+    pub open_reports: i64,
+    pub moderation_reason_code: Option<String>,
+    pub version: i32,
+    pub published_at: Option<DateTime<Utc>>,
+    pub expires_at: Option<DateTime<Utc>>,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
+impl From<AdminOfferRow> for AdminOfferItem {
+    fn from(row: AdminOfferRow) -> Self {
+        Self {
+            id: row.id,
+            city: row.city_id,
+            owner_id: row.owner_id,
+            property_id: row.property_id,
+            offer_kind: row.offer_kind,
+            status: row.status,
+            title_en: row.title_en,
+            title_fr: row.title_fr,
+            price: cdf(row.price_cdf),
+            price_period: row.price_period,
+            property_name_en: row.property_name_en,
+            property_name_fr: row.property_name_fr,
+            property_type: row.property_type,
+            neighborhood: row.neighborhood,
+            owner_name: row.owner_name,
+            owner_status: row.owner_status,
+            photo_count: row.photo_count,
+            open_reports: row.open_reports,
+            moderation_reason_code: row.moderation_reason_code,
+            version: row.version,
+            published_at: row.published_at,
+            expires_at: row.expires_at,
+            created_at: row.created_at,
+            updated_at: row.updated_at,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdminOfferOwnerView {
+    pub id: String,
+    pub display_name: String,
+    pub status: String,
+    pub city: String,
+    pub primary_user_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdminOfferDetail {
+    #[serde(flatten)]
+    pub offer: OfferOwnerView,
+    pub owner: AdminOfferOwnerView,
+    pub photos: Vec<OfferPhotoView>,
+}
+
+#[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdminStatusCount {
+    pub status: String,
+    pub total: i64,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdminKindSummary {
+    pub offer_kind: String,
+    pub total: i64,
+    pub live: i64,
+    pub pending: i64,
+    pub draft: i64,
+    pub paused: i64,
+    pub expired: i64,
+    pub removed: i64,
+    pub rejected: i64,
+    pub changes_requested: i64,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdminOffersSummary {
+    pub by_kind: Vec<AdminKindSummary>,
+    pub by_status: Vec<AdminStatusCount>,
+    pub reports_open: i64,
+}
+
+#[derive(Debug, sqlx::FromRow)]
+pub struct AdminReportRow {
+    pub id: String,
+    pub offer_id: String,
+    pub offer_title_en: String,
+    pub offer_title_fr: String,
+    pub offer_status: String,
+    pub owner_id: String,
+    pub owner_name: String,
+    pub reporter_user_id: String,
+    pub reporter_name: String,
+    pub reason_code: String,
+    pub note: String,
+    pub status: String,
+    pub resolution_note: String,
+    pub resolved_by: Option<String>,
+    pub resolved_at: Option<DateTime<Utc>>,
+    pub created_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OfferReportCreated {
+    pub id: String,
+    pub status: String,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OfferReportDecision {
+    pub id: String,
+    pub status: String,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdminReportItem {
+    pub id: String,
+    pub offer_id: String,
+    pub offer_title_en: String,
+    pub offer_title_fr: String,
+    pub offer_status: String,
+    pub owner_id: String,
+    pub owner_name: String,
+    pub reporter_user_id: String,
+    pub reporter_name: String,
+    pub reason_code: String,
+    pub note: String,
+    pub status: String,
+    pub resolution_note: String,
+    pub resolved_by: Option<String>,
+    pub resolved_at: Option<DateTime<Utc>>,
+    pub created_at: DateTime<Utc>,
+}
+
+impl From<AdminReportRow> for AdminReportItem {
+    fn from(row: AdminReportRow) -> Self {
+        Self {
+            id: row.id,
+            offer_id: row.offer_id,
+            offer_title_en: row.offer_title_en,
+            offer_title_fr: row.offer_title_fr,
+            offer_status: row.offer_status,
+            owner_id: row.owner_id,
+            owner_name: row.owner_name,
+            reporter_user_id: row.reporter_user_id,
+            reporter_name: row.reporter_name,
+            reason_code: row.reason_code,
+            note: row.note,
+            status: row.status,
+            resolution_note: row.resolution_note,
+            resolved_by: row.resolved_by,
+            resolved_at: row.resolved_at,
+            created_at: row.created_at,
+        }
+    }
+}

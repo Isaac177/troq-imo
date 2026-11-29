@@ -13,7 +13,7 @@ async fn moderation_writes_require_platform_permission_before_database_access() 
     let actor = Actor {
         user: CurrentUser {
             user_id: UserId::new("seed-user"),
-            role: Role::Host,
+            role: Role::Owner,
             issued_at: 0,
             auth_city: Some("GOMA".into()),
             city_access_mode: None,
@@ -21,7 +21,7 @@ async fn moderation_writes_require_platform_permission_before_database_access() 
         city: City::GOMA,
         request_id: "seed-request".into(),
         city_access: CityAccess::Full,
-        access: Access { grants: vec![], host_ids: vec![], auth_city: Some("GOMA".into()) },
+        access: Access { grants: vec![], owner_ids: vec![], auth_city: Some("GOMA".into()) },
     };
     let decision = ListingDecisionInput { decision: "APPROVE".into(), reason_codes: vec![], guidance: None, expected_version: 1 };
     let suspend = ModerationInput { expected_version: 1, reason_code: Some("SAFETY_CONCERN".into()) };

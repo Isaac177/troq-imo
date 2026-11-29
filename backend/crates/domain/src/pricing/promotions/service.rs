@@ -24,7 +24,7 @@ pub async fn list_promotions(
     paging: PageRequest,
 ) -> Result<Page<PromotionView>> {
     let paging = paging.validated()?;
-    let property = scope::for_host(pool, actor, property_id, PROPERTIES_READ).await?;
+    let property = scope::for_owner(pool, actor, property_id, PROPERTIES_READ).await?;
     let (items, total) =
         queries::list(pool, actor.city, &property.id, paging.limit(), paging.offset()).await?;
     Ok(Page::new(items, total, paging))
@@ -36,7 +36,7 @@ pub async fn create_promotion(
     property_id: &str,
     input: CreatePromotionInput,
 ) -> Result<PromotionView> {
-    let property = scope::for_host(pool, actor, property_id, PRICING_CAMPAIGNS).await?;
+    let property = scope::for_owner(pool, actor, property_id, PRICING_CAMPAIGNS).await?;
     let city = actor.city;
     let key = input.idempotency_key.as_deref();
     if let Some(view) = keys::replay::<PromotionView>(pool, city, PROMOTION_CREATE, key).await? {

@@ -16,9 +16,11 @@ const BASE_COLUMNS: &str = r#"p.id, p."operatorId" AS operator_id, p.city_id AS 
     p."houseRulesEn" AS house_rules_en, p."houseRulesFr" AS house_rules_fr,
     p."petsPolicy" AS pets_policy, p."smokingPolicy" AS smoking_policy,
     p."guestContactPhone" AS guest_contact_phone, p."guestContactEmail" AS guest_contact_email,
-    COALESCE(NULLIF(p."guestContactPhone", ''), (SELECT h.guest_contact_phone FROM hosts h WHERE h.id = p."operatorId"), '') AS effective_guest_contact_phone,
-    COALESCE(NULLIF(p."guestContactEmail", ''), (SELECT h.guest_contact_email FROM hosts h WHERE h.id = p."operatorId"), '') AS effective_guest_contact_email,
+    COALESCE(NULLIF(p."guestContactPhone", ''), (SELECT h.guest_contact_phone FROM owners h WHERE h.id = p."operatorId"), '') AS effective_guest_contact_phone,
+    COALESCE(NULLIF(p."guestContactEmail", ''), (SELECT h.guest_contact_email FROM owners h WHERE h.id = p."operatorId"), '') AS effective_guest_contact_email,
     p.amenities, p."verificationStatus" AS verification_status, p.version,
+    p.property_type, p.area_sqm::float8 AS area_sqm, p.plot_area_sqm::float8 AS plot_area_sqm,
+    p.bedrooms, p.bathrooms, p.rooms, p.document_type,
     p."createdAt" AS created_at, p."updatedAt" AS updated_at"#;
 
 pub fn columns() -> String {
@@ -26,8 +28,8 @@ pub fn columns() -> String {
 }
 
 pub struct ListScope {
-    pub member_hosts: Vec<String>,
-    pub full_hosts: Vec<String>,
+    pub member_owners: Vec<String>,
+    pub full_owners: Vec<String>,
     pub property_ids: Vec<String>,
 }
 
@@ -73,17 +75,17 @@ fn push_filters(
     builder.push(" AND p.city_id = ").push_bind(city.code().to_string());
     builder
         .push(r#" AND p."operatorId" = ANY("#)
-        .push_bind(scope.member_hosts.clone())
+        .push_bind(scope.member_owners.clone())
         .push(r#") AND (p."operatorId" = ANY("#)
-        .push_bind(scope.full_hosts.clone())
+        .push_bind(scope.full_owners.clone())
         .push(") OR p.id = ANY(")
         .push_bind(scope.property_ids.clone())
         .push("))");
     if let Some(status) = query.status.as_deref() {
         builder.push(" AND p.status = ").push_bind(status.to_string());
     }
-    if let Some(host_id) = query.host_id.as_deref() {
-        builder.push(r#" AND p."operatorId" = "#).push_bind(host_id.to_string());
+    if let Some(owner_id) = query.owner_id.as_deref() {
+        builder.push(r#" AND p."operatorId" = "#).push_bind(owner_id.to_string());
     }
     if let Some(search) = search {
         builder
@@ -95,9 +97,9 @@ fn push_filters(
     }
 }
 
-pub async fn host_status(pool: &PgPool, host_id: &str, city: City) -> Result<Option<String>> {
-    Ok(sqlx::query_scalar("SELECT status FROM hosts WHERE id = $1 AND city_id = $2")
-        .bind(host_id)
+pub async fn owner_status(pool: &PgPool, owner_id: &str, city: City) -> Result<Option<String>> {
+    Ok(sqlx::query_scalar("SELECT status FROM owners WHERE id = $1 AND city_id = $2")
+        .bind(owner_id)
         .bind(city.code())
         .fetch_optional(pool)
         .await?)
@@ -116,12 +118,14 @@ pub async fn insert(
     sqlx::query(
         r#"INSERT INTO stay_properties
            (id, city_id, "operatorId", timezone, status, "nameEn", "nameFr", "descriptionEn", "descriptionFr",
-            "addressLine", latitude, longitude)
-           VALUES ($1, $2, $3, $4, 'DRAFT', $5, $6, $7, $8, $9, $10::float8::numeric, $11::float8::numeric)"#,
+            "addressLine", latitude, longitude, property_type, area_sqm, plot_area_sqm, bedrooms, bathrooms,
+            rooms, document_type)
+           VALUES ($1, $2, $3, $4, 'DRAFT', $5, $6, $7, $8, $9, $10::float8::numeric, $11::float8::numeric,
+            $12, $13::float8::numeric, $14::float8::numeric, $15, $16, $17, $18)"#,
     )
     .bind(property_id)
     .bind(city.code())
-    .bind(&input.host_id)
+    .bind(&input.owner_id)
     .bind(&input.timezone)
     .bind(&input.name_en)
     .bind(&input.name_fr)
@@ -130,6 +134,13 @@ pub async fn insert(
     .bind(&input.address_line)
     .bind(latitude)
     .bind(longitude)
+    .bind(&input.fields.property_type)
+    .bind(input.fields.area_sqm)
+    .bind(input.fields.plot_area_sqm)
+    .bind(input.fields.bedrooms)
+    .bind(input.fields.bathrooms)
+    .bind(input.fields.rooms)
+    .bind(&input.fields.document_type)
     .execute(&mut **tx)
     .await?;
     Ok(())

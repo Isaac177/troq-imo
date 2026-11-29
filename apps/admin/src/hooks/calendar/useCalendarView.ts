@@ -56,7 +56,7 @@ export const useCalendarView = () => {
   }, [client, city, propertyId, range.start, range.end, validRange, page]);
 
   const french = i18n.language.startsWith('fr');
-  const options = (properties?.items ?? []).map((item) => ({ value: item.id, label: (french ? item.nameFr || item.nameEn : item.nameEn || item.nameFr) + ` · ${item.hostName}` }));
+  const options = (properties?.items ?? []).map((item) => ({ value: item.id, label: (french ? item.nameFr || item.nameEn : item.nameEn || item.nameFr) + ` · ${item.ownerName}` }));
   const propertyPages = Math.max(1, Math.ceil((properties?.total ?? 0) / 20));
   const unitPages = Math.max(1, Math.ceil((calendar?.totalUnits ?? 0) / 10));
   return {

@@ -69,11 +69,11 @@ export const useAdminCredits = () => {
 
   const columns: TableColumn<CreditAccount>[] = [
     {
-      key: 'host',
-      header: translate('host'),
+      key: 'owner',
+      header: translate('owner'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.hostName}</p>
+          <p className="truncate font-medium text-foreground">{row.ownerName}</p>
           <div className="mt-0.5 sm:hidden">
             <StatusDot tone={toneOf(stateOf(row))} label={stateLabel(stateOf(row))} />
           </div>
@@ -107,15 +107,15 @@ export const useAdminCredits = () => {
     },
   ];
 
-  const selectedName = rows.find((row) => row.hostId === selected)?.hostName ?? '';
+  const selectedName = rows.find((row) => row.ownerId === selected)?.ownerName ?? '';
 
   return {
     search, status, setStatus, page, setPage, pageSize: PAGE_SIZE, rows, total, loading, error, forbidden,
     changeSearch: (event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value),
-    columns, selected, selectedName, rowId: (row: CreditAccount) => row.hostId,
+    columns, selected, selectedName, rowId: (row: CreditAccount) => row.ownerId,
     tableKey: `${status}:${term}:${page}`,
     summaryLoading: loading && !summary,
-    openRow: (row: CreditAccount) => setSelected(row.hostId),
+    openRow: (row: CreditAccount) => setSelected(row.ownerId),
     closeDrawer: () => setSelected(null),
     onChanged: () => setRefreshToken((value) => value + 1),
     statusOptions: [

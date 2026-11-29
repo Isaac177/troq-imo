@@ -21,7 +21,7 @@ pub async fn list_items(
     let from = format!(
         r#"FROM stay_wishlist_items i
            JOIN stay_properties p ON p.id = i."propertyId"
-           JOIN hosts h ON h.id = p."operatorId"
+           JOIN owners h ON h.id = p."operatorId"
            WHERE {filter} AND {listed}"#
     );
     let total = sqlx::query_scalar::<_, i64>(&format!("SELECT COUNT(*) {from}"))

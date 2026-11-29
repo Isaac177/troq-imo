@@ -2,7 +2,7 @@ use crate::audit::AuditActor;
 use crate::city::City;
 use crate::error::codes::CITY_VIEW_ONLY;
 use crate::error::{Error, Result};
-use crate::ids::{HostId, UserId};
+use crate::ids::{OwnerId, UserId};
 use crate::permissions::Access;
 
 use super::claims::Role;
@@ -53,8 +53,8 @@ impl Actor {
         self.user.role
     }
 
-    pub fn host_ids(&self) -> &[HostId] {
-        &self.access.host_ids
+    pub fn owner_ids(&self) -> &[OwnerId] {
+        &self.access.owner_ids
     }
 
     pub fn require(&self, permission: &str) -> Result<()> {
@@ -64,34 +64,34 @@ impl Actor {
     pub fn require_scoped(
         &self,
         permission: &str,
-        host_id: Option<&str>,
+        owner_id: Option<&str>,
         property_id: Option<&str>,
     ) -> Result<()> {
-        self.access.require_scoped(permission, host_id, property_id)
+        self.access.require_scoped(permission, owner_id, property_id)
     }
 
     pub fn require_scoped_any(
         &self,
         permissions: &[&str],
-        host_id: Option<&str>,
+        owner_id: Option<&str>,
         property_id: Option<&str>,
     ) -> Result<()> {
-        self.access.require_scoped_any(permissions, host_id, property_id)
+        self.access.require_scoped_any(permissions, owner_id, property_id)
     }
 
     pub fn require_platform(&self, permission: &str) -> Result<()> {
         self.access.require_platform(permission)
     }
 
-    pub fn ensure_host_scope(&self, permission: &str, host_id: &str, property_id: &str) -> Result<()> {
-        self.access.ensure_host_scope(permission, host_id, property_id)
+    pub fn ensure_owner_scope(&self, permission: &str, owner_id: &str, property_id: &str) -> Result<()> {
+        self.access.ensure_owner_scope(permission, owner_id, property_id)
     }
 
-    pub fn allows(&self, permission: &str, host_id: &str, property_id: &str) -> bool {
-        self.access.allows(permission, host_id, property_id)
+    pub fn allows(&self, permission: &str, owner_id: &str, property_id: &str) -> bool {
+        self.access.allows(permission, owner_id, property_id)
     }
 
-    pub fn scoped_access(&self, permission: &str) -> (Vec<HostId>, Vec<String>) {
+    pub fn scoped_access(&self, permission: &str) -> (Vec<OwnerId>, Vec<String>) {
         self.access.scoped_access(permission)
     }
 

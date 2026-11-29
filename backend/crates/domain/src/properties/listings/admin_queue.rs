@@ -13,23 +13,30 @@ pub const DEFAULT_QUEUE_STATUS: &str = "SUBMITTED";
 
 const CHANGED_FIELDS_SQL: &str = r#"
     ((r.snapshot->>'nameEn' IS DISTINCT FROM p."nameEn")::int
-   + (r.snapshot->>'nameFr' IS DISTINCT FROM p."nameFr")::int
-   + (r.snapshot->>'descriptionEn' IS DISTINCT FROM p."descriptionEn")::int
-   + (r.snapshot->>'descriptionFr' IS DISTINCT FROM p."descriptionFr")::int
-   + (r.snapshot->>'neighborhood' IS DISTINCT FROM p.neighborhood)::int
-   + (r.snapshot->>'addressLine' IS DISTINCT FROM p."addressLine")::int
-   + ((r.snapshot->>'latitude')::numeric IS DISTINCT FROM p.latitude)::int
-   + ((r.snapshot->>'longitude')::numeric IS DISTINCT FROM p.longitude)::int
-   + (r.snapshot->>'checkInFrom' IS DISTINCT FROM p."checkInFrom")::int
-   + (r.snapshot->>'checkInUntil' IS DISTINCT FROM p."checkInUntil")::int
-   + (r.snapshot->>'checkOutBy' IS DISTINCT FROM p."checkOutBy")::int
-   + (r.snapshot->>'houseRulesEn' IS DISTINCT FROM p."houseRulesEn")::int
-   + (r.snapshot->>'houseRulesFr' IS DISTINCT FROM p."houseRulesFr")::int
-   + (r.snapshot->>'petsPolicy' IS DISTINCT FROM p."petsPolicy")::int
-   + (r.snapshot->>'smokingPolicy' IS DISTINCT FROM p."smokingPolicy")::int
-   + (COALESCE(r.snapshot->>'guestContactPhone', '') IS DISTINCT FROM p."guestContactPhone")::int
-   + (COALESCE(r.snapshot->>'guestContactEmail', '') IS DISTINCT FROM p."guestContactEmail")::int
-   + (r.snapshot->'amenities' IS DISTINCT FROM p.amenities)::int)::bigint"#;
+    + (r.snapshot->>'nameFr' IS DISTINCT FROM p."nameFr")::int
+    + (r.snapshot->>'descriptionEn' IS DISTINCT FROM p."descriptionEn")::int
+    + (r.snapshot->>'descriptionFr' IS DISTINCT FROM p."descriptionFr")::int
+    + (r.snapshot->>'neighborhood' IS DISTINCT FROM p.neighborhood)::int
+    + (r.snapshot->>'addressLine' IS DISTINCT FROM p."addressLine")::int
+    + ((r.snapshot->>'latitude')::numeric IS DISTINCT FROM p.latitude)::int
+    + ((r.snapshot->>'longitude')::numeric IS DISTINCT FROM p.longitude)::int
+    + (r.snapshot->>'checkInFrom' IS DISTINCT FROM p."checkInFrom")::int
+    + (r.snapshot->>'checkInUntil' IS DISTINCT FROM p."checkInUntil")::int
+    + (r.snapshot->>'checkOutBy' IS DISTINCT FROM p."checkOutBy")::int
+    + (r.snapshot->>'houseRulesEn' IS DISTINCT FROM p."houseRulesEn")::int
+    + (r.snapshot->>'houseRulesFr' IS DISTINCT FROM p."houseRulesFr")::int
+    + (r.snapshot->>'petsPolicy' IS DISTINCT FROM p."petsPolicy")::int
+    + (r.snapshot->>'smokingPolicy' IS DISTINCT FROM p."smokingPolicy")::int
+    + (COALESCE(r.snapshot->>'guestContactPhone', '') IS DISTINCT FROM p."guestContactPhone")::int
+    + (COALESCE(r.snapshot->>'guestContactEmail', '') IS DISTINCT FROM p."guestContactEmail")::int
+    + (r.snapshot->>'propertyType' IS DISTINCT FROM p.property_type)::int
+    + ((r.snapshot->>'areaSqm')::numeric IS DISTINCT FROM p.area_sqm)::int
+    + ((r.snapshot->>'plotAreaSqm')::numeric IS DISTINCT FROM p.plot_area_sqm)::int
+    + ((r.snapshot->>'bedrooms')::int IS DISTINCT FROM p.bedrooms)::int
+    + ((r.snapshot->>'bathrooms')::int IS DISTINCT FROM p.bathrooms)::int
+    + ((r.snapshot->>'rooms')::int IS DISTINCT FROM p.rooms)::int
+    + (r.snapshot->>'documentType' IS DISTINCT FROM p.document_type)::int
+    + (r.snapshot->'amenities' IS DISTINCT FROM p.amenities)::int)::bigint"#;
 
 pub fn queue_status(value: Option<String>) -> Result<String> {
     let status = value.unwrap_or_else(|| DEFAULT_QUEUE_STATUS.to_string());
@@ -51,14 +58,14 @@ pub async fn queue(pool: &PgPool, city: City, status: &str, page: PageRequest) -
     .await?;
     let sql = format!(
         r#"SELECT r.id AS revision_id, r."propertyId" AS property_id, p."nameEn" AS property_name_en,
-             p."operatorId" AS host_id, h.display_name AS host_name, p.city_id AS city, p.neighborhood,
+             p."operatorId" AS owner_id, h.display_name AS owner_name, p.city_id AS city, p.neighborhood,
              r."revisionNumber" AS revision_number, r."reviewStatus" AS review_status,
              r."submittedAt" AS submitted_at, (p."publishedRevision" = 0) AS is_first_submission,
              {CHANGED_FIELDS_SQL} AS changed_fields,
              {facts}
            FROM stay_property_revisions r
            JOIN stay_properties p ON p.id = r."propertyId"
-           JOIN hosts h ON h.id = p."operatorId"
+           JOIN owners h ON h.id = p."operatorId"
            WHERE r."reviewStatus" = $1 AND p.city_id = $2
            ORDER BY r."submittedAt" ASC NULLS LAST, r.id
            LIMIT $3 OFFSET $4"#,

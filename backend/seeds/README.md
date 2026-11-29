@@ -1,6 +1,6 @@
 # Demo seeds
 
-`00-order.txt` lists the Mungini seed files in dependency order. The current list includes the available identity, property, inventory, pricing, reservation, review, guest, notification and billing examples; it is not a complete Stay demo dataset. The parity ledger in `docs/parity/B12-migrations.md` tracks the remaining source data.
+`00-order.txt` lists the Mungini seed files in dependency order. The current list includes the available identity, property, offer catalog, inventory, pricing, reservation, review, guest, notification and billing examples; it is not a complete Stay demo dataset. The offer catalog system rows (launch offer kinds, property types and city enablement) live in migrations 00039 and 00040; the offer-catalog seed folder adds demo rows only. The parity ledger in `docs/parity/B12-migrations.md` tracks the remaining source data.
 
 These records are for development databases only. Apply the Mungini migrations first, then load the listed files in order when the owner requests a local seed run. Seed identifiers start with `seed-`, and inserts leave existing rows with matching identifiers unchanged. Do not load these records into shared, staging or production databases.
 

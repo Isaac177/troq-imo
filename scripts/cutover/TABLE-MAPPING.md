@@ -44,9 +44,9 @@ Foreign keys require this order within a city:
 
 | Legacy table | Mungini table | Notes |
 |---|---|---|
-| `stay_operators` | `hosts` | `operatorId` becomes `hostId` in every copied child row. Host city comes from the source database. |
-| `stay_operator_documents` | `host_application_documents` | Mungini has application documents only. Confirm whether legacy operator documents belong to an application before copying; do not invent an application. |
-| `stay_operator_status_history` | `host_status_history` | Keep the original action, reason and timestamp. |
+| `stay_operators` | `owners` | `operatorId` becomes `ownerId` in every copied child row. Owner city comes from the source database. |
+| `stay_operator_documents` | `owner_application_documents` | Mungini has application documents only. Confirm whether legacy operator documents belong to an application before copying; do not invent an application. |
+| `stay_operator_status_history` | `owner_status_history` | Keep the original action, reason and timestamp. |
 | `stay_audit_records` | `kernel_audit_records` | Actor and resource ids stay as text. |
 | `stay_idempotency_keys` | `kernel_idempotency_keys` | Copy only keys that must survive cutover; expired keys can be left behind. |
 | `stay_inbox` | `kernel_inbox` | In-process outbox delivery deduplication. |
@@ -57,11 +57,11 @@ Foreign keys require this order within a city:
 | Legacy table | Mungini target | Notes |
 |---|---|---|
 | User accounts referenced by Stay | `identity_users` | Copy the account id, email, phone, preferred language, status and city. Password hashes must be verified compatible before copy. |
-| `stay_operators` | `hosts` | As above. |
-| `stay_operator_members` | `host_members` | Map business owner to `is_owner`, keep membership status and removed timestamp. |
+| `stay_operators` | `owners` | As above. |
+| `stay_operator_members` | `owner_members` | Map the business owner to `is_primary`, keep membership status and removed timestamp. |
 | `stay_grant_presets`, `stay_grant_preset_permissions` | code presets in `identity/presets.rs` | Mungini presets are code, not tables. Map by preset code; review any preset that does not exist in Mungini. |
-| `stay_property_assignments` | none yet | Property-scoped grants are held closed by identity until ownership verification. Do not copy them as host grants. |
-| `stay_ownership_transfers` | none yet | Open in B1. Do not copy as host ownership. |
+| `stay_property_assignments` | none yet | Property-scoped grants are held closed by identity until ownership verification. Do not copy them as owner grants. |
+| `stay_ownership_transfers` | none yet | Open in B1. Do not copy as owner ownership. |
 | `stay_agreement_versions`, `stay_agreement_acceptances` | none yet | Open in B1. Do not fabricate acceptance. |
 | `stay_operator_sync_outbox` | none | NATS sync is replaced by the in-process outbox. |
 
@@ -107,8 +107,8 @@ Repeat for each parent and child table. A clean report proves only that the supp
 
 ## Open questions for the owner
 
-1. Are property-scoped assignments copied as `identity_grants` with `PROPERTY` scope once identity opens that scope, or are they rebuilt from `host_members`?
+1. Are property-scoped assignments copied as `identity_grants` with `PROPERTY` scope once identity opens that scope, or are they rebuilt from `owner_members`?
 2. Are ownership transfers and agreements copied as history or dropped with a note?
 3. Is external channel sync required, which decides whether `stay_integration_mappings` is copied?
-4. Are legacy operator documents copied into an application record, or kept as a separate host document table?
+4. Are legacy operator documents copied into an application record, or kept as a separate owner document table?
 5. Which historic notifications and documents must be visible to users after cutover?

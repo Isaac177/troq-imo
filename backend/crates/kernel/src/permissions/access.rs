@@ -1,13 +1,13 @@
 use crate::error::codes::NOT_FOUND;
 use crate::error::{Error, Result};
-use crate::ids::HostId;
+use crate::ids::OwnerId;
 
 use super::grants::{Grant, Scope};
 
 #[derive(Debug, Clone, Default)]
 pub struct Access {
     pub grants: Vec<Grant>,
-    pub host_ids: Vec<HostId>,
+    pub owner_ids: Vec<OwnerId>,
     pub auth_city: Option<String>,
 }
 
@@ -23,21 +23,21 @@ impl Access {
     pub fn require_scoped(
         &self,
         permission: &str,
-        host_id: Option<&str>,
+        owner_id: Option<&str>,
         property_id: Option<&str>,
     ) -> Result<()> {
-        self.require_scoped_any(&[permission], host_id, property_id)
+        self.require_scoped_any(&[permission], owner_id, property_id)
             .map_err(|_| Error::permission_missing(permission))
     }
 
     pub fn require_scoped_any(
         &self,
         permissions: &[&str],
-        host_id: Option<&str>,
+        owner_id: Option<&str>,
         property_id: Option<&str>,
     ) -> Result<()> {
         let allowed = self.grants.iter().any(|grant| {
-            permissions.contains(&grant.permission.as_str()) && grant.covers(host_id, property_id)
+            permissions.contains(&grant.permission.as_str()) && grant.covers(owner_id, property_id)
         });
         if allowed {
             Ok(())
@@ -58,35 +58,35 @@ impl Access {
         }
     }
 
-    pub fn is_member_of(&self, host_id: &str) -> bool {
-        self.host_ids.iter().any(|id| id.as_str() == host_id)
+    pub fn is_member_of(&self, owner_id: &str) -> bool {
+        self.owner_ids.iter().any(|id| id.as_str() == owner_id)
     }
 
-    pub fn ensure_host_scope(
+    pub fn ensure_owner_scope(
         &self,
         permission: &str,
-        host_id: &str,
+        owner_id: &str,
         property_id: &str,
     ) -> Result<()> {
-        if !self.is_member_of(host_id) {
+        if !self.is_member_of(owner_id) {
             return Err(Error::not_found(NOT_FOUND));
         }
-        self.require_scoped(permission, Some(host_id), Some(property_id))
+        self.require_scoped(permission, Some(owner_id), Some(property_id))
     }
 
-    pub fn allows(&self, permission: &str, host_id: &str, property_id: &str) -> bool {
-        self.ensure_host_scope(permission, host_id, property_id).is_ok()
+    pub fn allows(&self, permission: &str, owner_id: &str, property_id: &str) -> bool {
+        self.ensure_owner_scope(permission, owner_id, property_id).is_ok()
     }
 
-    pub fn scoped_access(&self, permission: &str) -> (Vec<HostId>, Vec<String>) {
+    pub fn scoped_access(&self, permission: &str) -> (Vec<OwnerId>, Vec<String>) {
         let matching = || self.grants.iter().filter(|grant| grant.permission == permission);
         let platform = matching().any(|grant| grant.scope == Scope::Platform);
         let full = self
-            .host_ids
+            .owner_ids
             .iter()
-            .filter(|host| {
+            .filter(|owner| {
                 platform
-                    || matching().any(|grant| matches!(&grant.scope, Scope::Host(scope) if scope == *host))
+                    || matching().any(|grant| matches!(&grant.scope, Scope::Owner(scope) if scope == *owner))
             })
             .cloned()
             .collect();
@@ -105,49 +105,49 @@ mod tests {
     use super::*;
     use crate::permissions::names::{PROPERTIES_READ, PROPERTIES_WRITE};
 
-    fn access(grants: Vec<Grant>, hosts: &[&str]) -> Access {
+    fn access(grants: Vec<Grant>, owners: &[&str]) -> Access {
         Access {
             grants,
-            host_ids: hosts.iter().map(|id| HostId::new(*id)).collect(),
+            owner_ids: owners.iter().map(|id| OwnerId::new(*id)).collect(),
             auth_city: None,
         }
     }
 
     #[test]
     fn require_accepts_any_scope_and_rejects_missing_permission() {
-        let access = access(vec![Grant::host(PROPERTIES_READ, "h1")], &["h1"]);
+        let access = access(vec![Grant::owner(PROPERTIES_READ, "h1")], &["h1"]);
         assert!(access.require(PROPERTIES_READ).is_ok());
         assert_eq!(access.require(PROPERTIES_WRITE).unwrap_err().code().as_str(), "PERMISSION_MISSING");
     }
 
     #[test]
-    fn non_member_host_is_not_found_before_permissions_are_checked() {
+    fn non_member_owner_is_not_found_before_permissions_are_checked() {
         let access = access(vec![Grant::platform(PROPERTIES_READ)], &["h1"]);
-        let error = access.ensure_host_scope(PROPERTIES_READ, "h2", "p1").unwrap_err();
+        let error = access.ensure_owner_scope(PROPERTIES_READ, "h2", "p1").unwrap_err();
         assert_eq!(error.code().as_str(), "NOT_FOUND");
-        assert!(access.ensure_host_scope(PROPERTIES_READ, "h1", "p1").is_ok());
+        assert!(access.ensure_owner_scope(PROPERTIES_READ, "h1", "p1").is_ok());
     }
 
     #[test]
-    fn scoped_access_splits_full_hosts_and_single_properties() {
+    fn scoped_access_splits_full_owners_and_single_properties() {
         let access = access(
-            vec![Grant::host(PROPERTIES_READ, "h1"), Grant::property(PROPERTIES_READ, "p9")],
+            vec![Grant::owner(PROPERTIES_READ, "h1"), Grant::property(PROPERTIES_READ, "p9")],
             &["h1", "h2"],
         );
-        let (hosts, properties) = access.scoped_access(PROPERTIES_READ);
-        assert_eq!(hosts, vec![HostId::new("h1")]);
+        let (owners, properties) = access.scoped_access(PROPERTIES_READ);
+        assert_eq!(owners, vec![OwnerId::new("h1")]);
         assert_eq!(properties, vec!["p9".to_string()]);
     }
 
     #[test]
-    fn platform_grant_gives_full_access_to_every_member_host() {
+    fn platform_grant_gives_full_access_to_every_member_owner() {
         let access = access(vec![Grant::platform(PROPERTIES_READ)], &["h1", "h2"]);
         assert_eq!(access.scoped_access(PROPERTIES_READ).0.len(), 2);
     }
 
     #[test]
-    fn require_platform_ignores_host_scoped_grants() {
-        let access = access(vec![Grant::host(PROPERTIES_READ, "h1")], &["h1"]);
+    fn require_platform_ignores_owner_scoped_grants() {
+        let access = access(vec![Grant::owner(PROPERTIES_READ, "h1")], &["h1"]);
         assert!(access.require_platform(PROPERTIES_READ).is_err());
     }
 

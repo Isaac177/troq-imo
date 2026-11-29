@@ -58,7 +58,7 @@ pub async fn list(
     }.validated()?;
     let pool = kernel.db.pool();
     let total: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM stay_reservations r JOIN hosts h ON h.id = r.\"operatorId\" AND h.city_id = r.city_id JOIN stay_properties p ON p.id = r.\"propertyId\" AND p.city_id = r.city_id WHERE r.city_id = $1 AND r.\"guestUserId\" = $2",
+        "SELECT COUNT(*) FROM stay_reservations r JOIN owners h ON h.id = r.\"operatorId\" AND h.city_id = r.city_id JOIN stay_properties p ON p.id = r.\"propertyId\" AND p.city_id = r.city_id WHERE r.city_id = $1 AND r.\"guestUserId\" = $2",
     ).bind(city.code()).bind(user_id).fetch_one(pool).await?;
     let items = sqlx::query_as::<_, GuestBooking>(r#"
         SELECT r.id, r.reference, r.state, r.city_id AS city, h.display_name AS operator_name,
@@ -67,7 +67,7 @@ pub async fn list(
                (dates.check_out - dates.check_in)::int AS nights,
                r."totalAmount"::text AS total_amount, r."createdAt" AS created_at
         FROM stay_reservations r
-        JOIN hosts h ON h.id = r."operatorId" AND h.city_id = r.city_id
+        JOIN owners h ON h.id = r."operatorId" AND h.city_id = r.city_id
         JOIN stay_properties p ON p.id = r."propertyId" AND p.city_id = r.city_id
         LEFT JOIN LATERAL (
             SELECT MIN(i."checkIn") AS check_in, MAX(i."checkOut") AS check_out

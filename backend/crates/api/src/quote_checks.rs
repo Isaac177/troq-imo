@@ -27,17 +27,17 @@ impl QuoteChecks for DomainQuoteChecks {
         restrictions::enforce_for_city(self.kernel.db.pool(), city, property_id, &request).await
     }
 
-    async fn commission(&self, city: City, host_id: &str, total: Money) -> Result<CommissionQuote> {
+    async fn commission(&self, city: City, owner_id: &str, total: Money) -> Result<CommissionQuote> {
         let pool = self.kernel.db.pool();
-        billing::ensure_host_in_city(pool, host_id, city).await?;
-        let result = commission::rate::snapshot_for(pool, city, host_id, total).await?;
+        billing::ensure_owner_in_city(pool, owner_id, city).await?;
+        let result = commission::rate::snapshot_for(pool, city, owner_id, total).await?;
         Ok(CommissionQuote { rate_bps: result.rate_bps, amount: result.amount, net: result.net })
     }
 
-    async fn ensure_can_book(&self, city: City, host_id: &str, commission: Money) -> Result<()> {
+    async fn ensure_can_book(&self, city: City, owner_id: &str, commission: Money) -> Result<()> {
         let pool = self.kernel.db.pool();
-        billing::ensure_host_in_city(pool, host_id, city).await?;
-        credits::gate::ensure_can_book(pool, host_id, commission.minor()).await
+        billing::ensure_owner_in_city(pool, owner_id, city).await?;
+        credits::gate::ensure_can_book(pool, owner_id, commission.minor()).await
     }
 
     async fn cover_url(&self, city: City, unit_type_id: &str) -> Result<Option<String>> {

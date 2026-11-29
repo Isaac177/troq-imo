@@ -28,7 +28,7 @@ export const useClaimDetail = (caseId: string | null, onChanged: () => void) => 
   const [payoutState, setPayoutState] = useState('PENDING');
   const [payoutRef, setPayoutRef] = useState('');
   const [statementOpen, setStatementOpen] = useState(false);
-  const [party, setParty] = useState('HOST');
+  const [party, setParty] = useState('OWNER');
   const [statementBody, setStatementBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -109,7 +109,7 @@ export const useClaimDetail = (caseId: string | null, onChanged: () => void) => 
     setFormError(null);
     setPayoutOpen(true);
   };  const openStatement = () => {
-    setParty('HOST');
+    setParty('OWNER');
     setStatementBody('');
     setFormError(null);
     setStatementOpen(true);
@@ -170,9 +170,9 @@ export const useClaimDetail = (caseId: string | null, onChanged: () => void) => 
     decisionOptions: ['APPROVED', 'PARTIAL', 'REJECTED'].map((value) => ({ value, label: translate(`decisions.${value}`) })),
     reasonOptions: (REASONS[decision] ?? []).map((value) => ({ value, label: translate(`reasonCodes.${value}`) })),
     payoutOptions: ['PENDING', 'PAID', 'FAILED'].map((value) => ({ value, label: translate(`payoutStates.${value}`) })),
-    partyOptions: ['HOST', 'GUEST'].map((value) => ({ value, label: translate(`parties.${value}`) })),
+    partyOptions: ['OWNER', 'GUEST'].map((value) => ({ value, label: translate(`parties.${value}`) })),
     labels: {
-      property: translate('property'), host: translate('host'), guest: translate('guest'), reference: translate('reference'),
+      property: translate('property'), owner: translate('owner'), guest: translate('guest'), reference: translate('reference'),
       claimAmount: translate('claimAmount'), approvedAmount: translate('approvedAmount'), decision: translate('decision'), payout: translate('payout'),
       deadline: translate('deadline'), stayTotal: translate('stayTotal'), checkIn: translate('checkIn'), checkOut: translate('checkOut'),
       openedAt: translate('openedAt'), reason: translate('reason'), evidence: translate('evidence'), noEvidence: translate('noEvidence'),

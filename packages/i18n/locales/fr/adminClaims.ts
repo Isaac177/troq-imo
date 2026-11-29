@@ -11,7 +11,7 @@ export const adminClaims = {
   paid: 'Payé',
   payoutPending: 'Paiement en attente',
   property: 'Hébergement',
-  host: 'Hôte',
+  owner: 'Propriétaire',
   guest: 'Client',
   reference: 'Réservation',
   claimAmount: 'Montant réclamé',
@@ -75,7 +75,7 @@ export const adminClaims = {
     NOT_DUE: 'Pas encore dû',
   },
   parties: {
-    HOST: 'Hôte',
+    OWNER: 'Propriétaire',
     GUEST: 'Client',
   },
   errors: {
@@ -92,7 +92,7 @@ export const adminClaims = {
     PAYOUT_REF_TOO_LONG: 'La référence de paiement est trop longue.',
     PAYOUT_NOT_DUE: 'Le délai de contestation est encore ouvert.',
     PAYOUT_ALREADY_PAID: 'Cette réclamation est déjà payée.',
-    STATEMENT_PARTY_INVALID: 'Choisissez l’hôte ou le client.',
+    STATEMENT_PARTY_INVALID: 'Choisissez le propriétaire ou le client.',
     STATEMENT_BODY_INVALID: 'Rédigez d’abord une déclaration.',
     FORBIDDEN: 'Vous n’avez pas la permission pour cette action.',
   },

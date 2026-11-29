@@ -16,7 +16,7 @@ use super::types::{DocumentView, MarkedCount, NotificationView, PreferenceList, 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Audience {
     Guest,
-    Host,
+    Owner,
     Admin,
 }
 
@@ -24,7 +24,7 @@ impl Audience {
     fn as_str(self) -> &'static str {
         match self {
             Self::Guest => "guest",
-            Self::Host => "host",
+            Self::Owner => "owner",
             Self::Admin => "admin",
         }
     }
@@ -69,12 +69,12 @@ pub async fn remove_token(kernel: &Kernel, actor: &Actor, input: PushTokenRemova
     Ok(MarkedCount { updated: 1 })
 }
 
-fn host_scope(actor: &Actor) -> Result<Vec<kernel::ids::HostId>> {
-    let (hosts, _) = actor.access.scoped_access(names::RESERVATIONS_READ);
-    if hosts.is_empty() {
+fn owner_scope(actor: &Actor) -> Result<Vec<kernel::ids::OwnerId>> {
+    let (owners, _) = actor.access.scoped_access(names::RESERVATIONS_READ);
+    if owners.is_empty() {
         return Err(Error::permission_missing(names::RESERVATIONS_READ));
     }
-    Ok(hosts)
+    Ok(owners)
 }
 
 pub async fn documents(kernel: &Kernel, actor: &Actor, audience: Audience, query: DocumentsQuery) -> Result<Page<DocumentView>> {
@@ -83,9 +83,9 @@ pub async fn documents(kernel: &Kernel, actor: &Actor, audience: Audience, query
     let pool = kernel.db.pool();
     match audience {
         Audience::Guest => documents::list(pool, &DocumentScope::Guest(actor.user_id().as_str()), kind, entity, page).await,
-        Audience::Host => {
-            let hosts = host_scope(actor)?;
-            documents::list(pool, &DocumentScope::Host(&hosts), kind, entity, page).await
+        Audience::Owner => {
+            let owners = owner_scope(actor)?;
+            documents::list(pool, &DocumentScope::Owner(&owners), kind, entity, page).await
         }
         Audience::Admin => {
             actor.require_platform(names::AUDIT_READ)?;
@@ -110,9 +110,9 @@ pub async fn download(kernel: &Kernel, actor: &Actor, audience: Audience, id: &s
     let user = actor.user_id().as_str();
     let (name, bytes) = match audience {
         Audience::Guest => documents::fetch(kernel, &DocumentScope::Guest(user), id, user).await?,
-        Audience::Host => {
-            let hosts = host_scope(actor)?;
-            documents::fetch(kernel, &DocumentScope::Host(&hosts), id, user).await?
+        Audience::Owner => {
+            let owners = owner_scope(actor)?;
+            documents::fetch(kernel, &DocumentScope::Owner(&owners), id, user).await?
         }
         Audience::Admin => {
             actor.require_platform(names::AUDIT_READ)?;

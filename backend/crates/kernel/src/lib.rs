@@ -13,6 +13,7 @@ pub mod money;
 pub mod outbox;
 pub mod paging;
 pub mod permissions;
+pub mod product;
 pub mod storage;
 pub mod timezone;
 
@@ -21,3 +22,4 @@ pub use error::{Error, ErrorCode, Result};
 pub use kernel::{Kernel, KernelState};
 pub use money::Money;
 pub use paging::{Page, PageRequest};
+pub use product::{OfferKind, Product};

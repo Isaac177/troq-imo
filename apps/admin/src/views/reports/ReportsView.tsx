@@ -30,19 +30,19 @@ export default function ReportsView() {
           </Section>
         </>
       ) : null}
-      <Section title={view.labels.hostsTitle} description={view.labels.hostsSubtitle}>
+      <Section title={view.labels.ownersTitle} description={view.labels.ownersSubtitle}>
         <PagedTable
-          rows={view.hostRows}
-          columns={view.hostColumns}
-          getRowId={(row) => row.hostId}
-          page={view.hostPage}
-          pageSize={view.hostPageSize}
-          total={view.hostTotal}
-          onPageChange={view.setHostPage}
-          ariaLabel={view.labels.hostsTitle}
-          loading={view.hostsLoading}
-          error={view.hostsError ? view.labels.hostsError : null}
-          emptyState={<EmptyState title={view.labels.hostsEmpty} />}
+          rows={view.ownerRows}
+          columns={view.ownerColumns}
+          getRowId={(row) => row.ownerId}
+          page={view.ownerPage}
+          pageSize={view.ownerPageSize}
+          total={view.ownerTotal}
+          onPageChange={view.setOwnerPage}
+          ariaLabel={view.labels.ownersTitle}
+          loading={view.ownersLoading}
+          error={view.ownersError ? view.labels.ownersError : null}
+          emptyState={<EmptyState title={view.labels.ownersEmpty} />}
         />
       </Section>
     </div>

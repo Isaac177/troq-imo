@@ -5,7 +5,7 @@ use kernel::error::{codes, Error, Result};
 use kernel::ids::new_id;
 use kernel::outbox;
 use kernel::paging::{Page, PageRequest};
-use kernel::permissions::names::{HOSTS_REVIEW_APPLICATIONS, HOSTS_TEAM};
+use kernel::permissions::names::{OWNERS_REVIEW_APPLICATIONS, OWNERS_TEAM};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use sqlx::PgPool;
@@ -13,7 +13,7 @@ use utoipa::ToSchema;
 
 use super::messages::{AGREEMENT_REQUIRED, AGREEMENT_STATE_INVALID};
 
-pub const AGREEMENT_CODE: &str = "HOST_AGREEMENT";
+pub const AGREEMENT_CODE: &str = "OWNER_AGREEMENT";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -32,7 +32,7 @@ pub struct AgreementView {
 
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct HostAgreementView {
+pub struct OwnerAgreementView {
     pub current: Option<AgreementView>,
     pub accepted: bool,
     pub accepted_at: Option<DateTime<Utc>>,
@@ -61,20 +61,20 @@ fn validate(input: AgreementInput) -> Result<(String, String, String, String)> {
     Ok((clean(&input.title_en)?, clean(&input.title_fr)?, clean(&input.body_en)?, clean(&input.body_fr)?))
 }
 
-async fn host_in_city(pool: &PgPool, actor: &Actor, host_id: &str) -> Result<bool> {
-    Ok(sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM hosts WHERE id = $1 AND city_id = $2 AND status = 'ACTIVE')")
-        .bind(host_id)
+async fn owner_in_city(pool: &PgPool, actor: &Actor, owner_id: &str) -> Result<bool> {
+    Ok(sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM owners WHERE id = $1 AND city_id = $2 AND status = 'ACTIVE')")
+        .bind(owner_id)
         .bind(actor.city.code())
         .fetch_one(pool)
         .await?)
 }
 
-pub async fn current_for_host(pool: &PgPool, actor: &Actor, host_id: &str) -> Result<HostAgreementView> {
-    if !actor.access.is_member_of(host_id) {
+pub async fn current_for_owner(pool: &PgPool, actor: &Actor, owner_id: &str) -> Result<OwnerAgreementView> {
+    if !actor.access.is_member_of(owner_id) {
         return Err(Error::not_found(codes::NOT_FOUND));
     }
-    actor.require_scoped(HOSTS_TEAM, Some(host_id), None)?;
-    if !host_in_city(pool, actor, host_id).await? {
+    actor.require_scoped(OWNERS_TEAM, Some(owner_id), None)?;
+    if !owner_in_city(pool, actor, owner_id).await? {
         return Err(Error::not_found(codes::NOT_FOUND));
     }
     let sql = format!("SELECT {COLUMNS} FROM identity_agreement_versions WHERE agreement_code = $1 AND status = 'PUBLISHED'");
@@ -84,23 +84,23 @@ pub async fn current_for_host(pool: &PgPool, actor: &Actor, host_id: &str) -> Re
         .await?;
     let accepted_at = match &current {
         Some(version) => sqlx::query_scalar::<_, DateTime<Utc>>(
-            "SELECT accepted_at FROM identity_agreement_acceptances WHERE host_id = $1 AND version_id = $2",
+            "SELECT accepted_at FROM identity_agreement_acceptances WHERE owner_id = $1 AND version_id = $2",
         )
-        .bind(host_id)
+        .bind(owner_id)
         .bind(&version.id)
         .fetch_optional(pool)
         .await?,
         None => None,
     };
-    Ok(HostAgreementView { accepted: accepted_at.is_some(), accepted_at, current })
+    Ok(OwnerAgreementView { accepted: accepted_at.is_some(), accepted_at, current })
 }
 
-pub async fn accept(pool: &PgPool, actor: &Actor, host_id: &str, version_id: &str) -> Result<HostAgreementView> {
-    if !actor.access.is_member_of(host_id) {
+pub async fn accept(pool: &PgPool, actor: &Actor, owner_id: &str, version_id: &str) -> Result<OwnerAgreementView> {
+    if !actor.access.is_member_of(owner_id) {
         return Err(Error::not_found(codes::NOT_FOUND));
     }
-    actor.require_scoped(HOSTS_TEAM, Some(host_id), None)?;
-    if !host_in_city(pool, actor, host_id).await? {
+    actor.require_scoped(OWNERS_TEAM, Some(owner_id), None)?;
+    if !owner_in_city(pool, actor, owner_id).await? {
         return Err(Error::not_found(codes::NOT_FOUND));
     }
     let published: bool = sqlx::query_scalar(
@@ -115,29 +115,29 @@ pub async fn accept(pool: &PgPool, actor: &Actor, host_id: &str, version_id: &st
     }
     let mut tx = pool.begin().await?;
     sqlx::query(
-        "INSERT INTO identity_agreement_acceptances (id, host_id, version_id, accepted_by_user_id) VALUES ($1, $2, $3, $4) ON CONFLICT (host_id, version_id) DO NOTHING",
+        "INSERT INTO identity_agreement_acceptances (id, owner_id, version_id, accepted_by_user_id) VALUES ($1, $2, $3, $4) ON CONFLICT (owner_id, version_id) DO NOTHING",
     )
     .bind(new_id("agreement"))
-    .bind(host_id)
+    .bind(owner_id)
     .bind(version_id)
     .bind(actor.user_id().as_str())
     .execute(&mut *tx)
     .await?;
     audit::record(&mut tx, &actor.audit(), AuditEntry {
         action: "agreement.accepted",
-        resource_type: "host",
-        resource_id: host_id,
+        resource_type: "owner",
+        resource_id: owner_id,
         reason: None,
         change: json!({ "versionId": version_id }),
     })
     .await?;
-    outbox::enqueue(&mut tx, actor.city, "host", host_id, "agreement.accepted", json!({ "hostId": host_id, "versionId": version_id })).await?;
+    outbox::enqueue(&mut tx, actor.city, "owner", owner_id, "agreement.accepted", json!({ "ownerId": owner_id, "versionId": version_id })).await?;
     tx.commit().await?;
-    current_for_host(pool, actor, host_id).await
+    current_for_owner(pool, actor, owner_id).await
 }
 
 pub async fn admin_list(pool: &PgPool, actor: &Actor, status: Option<&str>, page: PageRequest) -> Result<Page<AgreementView>> {
-    actor.require_platform(HOSTS_REVIEW_APPLICATIONS)?;
+    actor.require_platform(OWNERS_REVIEW_APPLICATIONS)?;
     let page = page.validated()?;
     let status = status.map(str::trim).filter(|value| !value.is_empty());
     let total = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM identity_agreement_versions WHERE ($1::text IS NULL OR status = $1)")
@@ -155,7 +155,7 @@ pub async fn admin_list(pool: &PgPool, actor: &Actor, status: Option<&str>, page
 }
 
 pub async fn create(pool: &PgPool, actor: &Actor, input: AgreementInput) -> Result<AgreementView> {
-    actor.require_platform(HOSTS_REVIEW_APPLICATIONS)?;
+    actor.require_platform(OWNERS_REVIEW_APPLICATIONS)?;
     let (title_en, title_fr, body_en, body_fr) = validate(input)?;
     let next: i32 = sqlx::query_scalar("SELECT COALESCE(MAX(version), 0) + 1 FROM identity_agreement_versions WHERE agreement_code = $1")
         .bind(AGREEMENT_CODE)
@@ -178,7 +178,7 @@ pub async fn create(pool: &PgPool, actor: &Actor, input: AgreementInput) -> Resu
 }
 
 pub async fn publish(pool: &PgPool, actor: &Actor, id: &str) -> Result<AgreementView> {
-    actor.require_platform(HOSTS_REVIEW_APPLICATIONS)?;
+    actor.require_platform(OWNERS_REVIEW_APPLICATIONS)?;
     let mut tx = pool.begin().await?;
     let status: Option<String> = sqlx::query_scalar("SELECT status FROM identity_agreement_versions WHERE id = $1 FOR UPDATE")
         .bind(id)
@@ -210,7 +210,7 @@ pub async fn publish(pool: &PgPool, actor: &Actor, id: &str) -> Result<Agreement
 }
 
 pub async fn retire(pool: &PgPool, actor: &Actor, id: &str) -> Result<AgreementView> {
-    actor.require_platform(HOSTS_REVIEW_APPLICATIONS)?;
+    actor.require_platform(OWNERS_REVIEW_APPLICATIONS)?;
     let updated = sqlx::query("UPDATE identity_agreement_versions SET status = 'RETIRED', updated_at = now() WHERE id = $1 AND status = 'PUBLISHED'")
         .bind(id)
         .execute(pool)
@@ -221,7 +221,7 @@ pub async fn retire(pool: &PgPool, actor: &Actor, id: &str) -> Result<AgreementV
     find(pool, id).await
 }
 
-pub async fn ensure_accepted(conn: &mut sqlx::PgConnection, host_id: &str) -> Result<()> {
+pub async fn ensure_accepted(conn: &mut sqlx::PgConnection, owner_id: &str) -> Result<()> {
     let current: Option<String> = sqlx::query_scalar(
         "SELECT id FROM identity_agreement_versions WHERE agreement_code = $1 AND status = 'PUBLISHED'",
     )
@@ -232,16 +232,16 @@ pub async fn ensure_accepted(conn: &mut sqlx::PgConnection, host_id: &str) -> Re
         return Ok(());
     };
     let accepted: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM identity_agreement_acceptances WHERE host_id = $1 AND version_id = $2)",
+        "SELECT EXISTS (SELECT 1 FROM identity_agreement_acceptances WHERE owner_id = $1 AND version_id = $2)",
     )
-    .bind(host_id)
+    .bind(owner_id)
     .bind(&version_id)
     .fetch_one(&mut *conn)
     .await?;
     if accepted {
         Ok(())
     } else {
-        Err(Error::conflict(AGREEMENT_REQUIRED).with_params(json!({ "hostId": host_id, "versionId": version_id })))
+        Err(Error::conflict(AGREEMENT_REQUIRED).with_params(json!({ "ownerId": owner_id, "versionId": version_id })))
     }
 }
 

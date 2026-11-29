@@ -25,7 +25,7 @@ impl EntryType {
 
 pub struct NewEntry<'a> {
     pub city: City,
-    pub host_id: &'a str,
+    pub owner_id: &'a str,
     pub entry_type: EntryType,
     pub amount_minor: i64,
     pub reservation_id: Option<&'a str>,
@@ -61,14 +61,14 @@ pub async fn entry_exists(
 
 pub async fn apply(tx: &mut Transaction<'_, Postgres>, entry: NewEntry<'_>) -> Result<i64> {
     sqlx::query(r#"INSERT INTO stay_credit_accounts ("operatorId", city_id) VALUES ($1, $2) ON CONFLICT DO NOTHING"#)
-        .bind(entry.host_id)
+        .bind(entry.owner_id)
         .bind(entry.city.code())
         .execute(&mut **tx)
         .await?;
     let current: i64 = sqlx::query_scalar(
         r#"SELECT (balance * 100)::bigint FROM stay_credit_accounts WHERE "operatorId" = $1 FOR UPDATE"#,
     )
-    .bind(entry.host_id)
+    .bind(entry.owner_id)
     .fetch_one(&mut **tx)
     .await?;
     let next = next_balance(current, entry.entry_type, entry.amount_minor)?;
@@ -76,7 +76,7 @@ pub async fn apply(tx: &mut Transaction<'_, Postgres>, entry: NewEntry<'_>) -> R
         r#"UPDATE stay_credit_accounts SET balance = $2::bigint::numeric / 100, version = version + 1, "updatedAt" = now()
            WHERE "operatorId" = $1"#,
     )
-    .bind(entry.host_id)
+    .bind(entry.owner_id)
     .bind(next)
     .execute(&mut **tx)
     .await?;
@@ -87,7 +87,7 @@ pub async fn apply(tx: &mut Transaction<'_, Postgres>, entry: NewEntry<'_>) -> R
     )
     .bind(new_id("credit"))
     .bind(entry.city.code())
-    .bind(entry.host_id)
+    .bind(entry.owner_id)
     .bind(entry.entry_type.code())
     .bind(entry.amount_minor)
     .bind(next)

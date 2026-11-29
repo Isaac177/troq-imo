@@ -9,7 +9,7 @@ pub const PROPERTY_STATUSES: [&str; 6] = ["DRAFT", "APPROVED", "PUBLISHED", "PAU
 #[into_params(parameter_in = Query)]
 pub struct PropertyListQuery {
     pub status: Option<String>,
-    pub host_id: Option<String>,
+    pub owner_id: Option<String>,
     pub search: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,
@@ -18,7 +18,7 @@ pub struct PropertyListQuery {
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CreatePropertyInput {
-    pub host_id: String,
+    pub owner_id: String,
     pub timezone: String,
     pub name_en: String,
     pub name_fr: String,
@@ -30,6 +30,13 @@ pub struct CreatePropertyInput {
     pub address_line: String,
     pub latitude: Option<f64>,
     pub longitude: Option<f64>,
+    pub property_type: Option<String>,
+    pub area_sqm: Option<f64>,
+    pub plot_area_sqm: Option<f64>,
+    pub bedrooms: Option<i16>,
+    pub bathrooms: Option<i16>,
+    pub rooms: Option<i16>,
+    pub document_type: Option<String>,
     pub idempotency_key: Option<String>,
 }
 
@@ -37,7 +44,7 @@ pub struct CreatePropertyInput {
 #[serde(rename_all = "camelCase")]
 pub struct PropertyView {
     pub id: String,
-    #[serde(rename = "hostId")]
+    #[serde(rename = "ownerId")]
     pub operator_id: String,
     pub city: String,
     pub timezone: String,
@@ -63,6 +70,13 @@ pub struct PropertyView {
     pub effective_guest_contact_phone: String,
     pub effective_guest_contact_email: String,
     pub amenities: serde_json::Value,
+    pub property_type: Option<String>,
+    pub area_sqm: Option<f64>,
+    pub plot_area_sqm: Option<f64>,
+    pub bedrooms: Option<i16>,
+    pub bathrooms: Option<i16>,
+    pub rooms: Option<i16>,
+    pub document_type: Option<String>,
     pub verification_status: String,
     pub version: i32,
     pub created_at: DateTime<Utc>,

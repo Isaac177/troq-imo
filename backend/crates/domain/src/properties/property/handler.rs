@@ -11,7 +11,7 @@ use super::types::{CreatePropertyInput, PropertyListQuery, PropertyView};
 use crate::properties::http::{paging, JsonBody, Params};
 
 #[utoipa::path(
-    get, path = "/api/host/properties", operation_id = "host_properties_list",
+    get, path = "/api/owner/properties", operation_id = "owner_properties_list",
     params(PropertyListQuery),
     responses((status = 200, body = Envelope<Page<PropertyView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
 )]
@@ -26,7 +26,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[utoipa::path(
-    get, path = "/api/host/properties/{propertyId}", operation_id = "host_properties_get",
+    get, path = "/api/owner/properties/{propertyId}", operation_id = "owner_properties_get",
     params(("propertyId" = String, Path)),
     responses((status = 200, body = Envelope<PropertyView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
@@ -40,7 +40,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[utoipa::path(
-    post, path = "/api/host/properties", operation_id = "host_properties_create",
+    post, path = "/api/owner/properties", operation_id = "owner_properties_create",
     request_body = CreatePropertyInput,
     responses((status = 200, body = Envelope<PropertyView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]

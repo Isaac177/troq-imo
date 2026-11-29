@@ -222,14 +222,14 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[utoipa::path(
-    get, path = "/api/public/host-reference", operation_id = "host_reference",
-    responses((status = 200, body = Envelope<super::api_types::HostReferenceView>))
+    get, path = "/api/public/owner-reference", operation_id = "owner_reference",
+    responses((status = 200, body = Envelope<super::api_types::OwnerReferenceView>))
 )]
-pub async fn host_reference<S>(State(_state): State<S>, RequestId(id): RequestId) -> Result<Json<Envelope<super::api_types::HostReferenceView>>>
+pub async fn owner_reference<S>(State(_state): State<S>, RequestId(id): RequestId) -> Result<Json<Envelope<super::api_types::OwnerReferenceView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
-    use crate::hosts::onboarding::types as reference;
+    use crate::owners::onboarding::types as reference;
     let strings = |values: &[&str]| values.iter().map(|value| (*value).to_string()).collect();
-    Ok(Json(Envelope::ok(super::api_types::HostReferenceView {
+    Ok(Json(Envelope::ok(super::api_types::OwnerReferenceView {
         kinds: strings(reference::APPLICATION_KINDS),
         document_kinds: strings(reference::DOCUMENT_KINDS),
         approve_reasons: strings(reference::APPROVE_REASONS),

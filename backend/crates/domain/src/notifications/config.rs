@@ -13,7 +13,7 @@ pub struct NotificationsConfig {
     pub google_application_credentials: String,
     pub firebase_service_account_path: String,
     pub guest_base_url: String,
-    pub host_base_url: String,
+    pub owner_base_url: String,
     pub admin_base_url: String,
     pub chrome_path: Option<String>,
     pub recycle_after: u32,
@@ -47,7 +47,7 @@ impl NotificationsConfig {
             google_application_credentials: text("GOOGLE_APPLICATION_CREDENTIALS", ""),
             firebase_service_account_path: text("FIREBASE_SERVICE_ACCOUNT_PATH", ""),
             guest_base_url: text("GUEST_BASE_URL", "http://localhost:3000"),
-            host_base_url: text("HOST_BASE_URL", "http://localhost:5174"),
+            owner_base_url: text("OWNER_BASE_URL", "http://localhost:5174"),
             admin_base_url: text("ADMIN_BASE_URL", "http://localhost:5175"),
             chrome_path: if chrome.is_empty() { None } else { Some(chrome) },
             recycle_after: number("DOCUMENT_RECYCLE_AFTER", 200),
@@ -59,7 +59,7 @@ impl NotificationsConfig {
     pub fn base_url(&self, audience: &str) -> &str {
         match audience {
             "admin" => &self.admin_base_url,
-            "host" => &self.host_base_url,
+            "owner" => &self.owner_base_url,
             _ => &self.guest_base_url,
         }
     }
@@ -80,7 +80,7 @@ mod tests {
     fn base_url_follows_the_audience() {
         let config = NotificationsConfig::from_env();
         assert_eq!(config.base_url("admin"), config.admin_base_url);
-        assert_eq!(config.base_url("host"), config.host_base_url);
+        assert_eq!(config.base_url("owner"), config.owner_base_url);
         assert_eq!(config.base_url("guest"), config.guest_base_url);
     }
 

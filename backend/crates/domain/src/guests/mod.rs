@@ -65,7 +65,7 @@ pub fn guest_routes<S: Shared>() -> Router<S> {
         .route("/saved-searches/:saved_search_id", delete(saved::remove::<S>))
 }
 
-pub fn host_routes<S: Shared>() -> Router<S> {
+pub fn owner_routes<S: Shared>() -> Router<S> {
     Router::new()
 }
 

@@ -8,7 +8,7 @@ use super::operator_queries::{self, ListFilter};
 use super::operator_view::build;
 use super::state::ensure_known;
 use super::types::{OperatorReservationQuery, OperatorReservationView, OperatorSummaryQuery, OperatorReservationCounts};
-use crate::reservations::codes::{HOST_NOT_FOUND, HOST_REQUIRED, RESERVATION_NOT_FOUND};
+use crate::reservations::codes::{OWNER_NOT_FOUND, OWNER_REQUIRED, RESERVATION_NOT_FOUND};
 use crate::reservations::links::properties::{covers_for_unit_types, unit_type_summary};
 use crate::reservations::support::paging;
 
@@ -25,22 +25,22 @@ async fn list_scoped(kernel: &Kernel, actor: &Actor, query: OperatorReservationQ
     if query.check_in_from.zip(query.check_in_to).is_some_and(|(from, to)| from > to) {
         return Err(Error::bad_request(MALFORMED_REQUEST));
     }
-    if query.host_id.trim().is_empty() {
-        return Err(Error::bad_request(HOST_REQUIRED));
+    if query.owner_id.trim().is_empty() {
+        return Err(Error::bad_request(OWNER_REQUIRED));
     }
     if let Some(state) = query.state.as_deref() {
         ensure_known(state)?;
     }
-    if !actor.access.is_member_of(&query.host_id) {
-        return Err(Error::not_found(HOST_NOT_FOUND));
+    if !actor.access.is_member_of(&query.owner_id) {
+        return Err(Error::not_found(OWNER_NOT_FOUND));
     }
-    actor.require_scoped(permission, Some(query.host_id.as_str()), query.property_id.as_deref())?;
+    actor.require_scoped(permission, Some(query.owner_id.as_str()), query.property_id.as_deref())?;
     let page = paging(query.page, query.page_size)?;
     let search = query.search.as_deref().map(str::trim).filter(|value| !value.is_empty());
     let pool = kernel.db.pool();
     let filter = ListFilter {
         city: actor.city,
-        host_id: &query.host_id,
+        owner_id: &query.owner_id,
         property_id: query.property_id.as_deref(),
         state: query.state.as_deref(),
         search,
@@ -59,16 +59,16 @@ pub async fn summary(kernel: &Kernel, actor: &Actor, query: OperatorSummaryQuery
     if query.check_in_from.zip(query.check_in_to).is_some_and(|(from, to)| from > to) {
         return Err(Error::bad_request(MALFORMED_REQUEST));
     }
-    if query.host_id.trim().is_empty() {
-        return Err(Error::bad_request(HOST_REQUIRED));
+    if query.owner_id.trim().is_empty() {
+        return Err(Error::bad_request(OWNER_REQUIRED));
     }
-    if !actor.access.is_member_of(&query.host_id) {
-        return Err(Error::not_found(HOST_NOT_FOUND));
+    if !actor.access.is_member_of(&query.owner_id) {
+        return Err(Error::not_found(OWNER_NOT_FOUND));
     }
-    actor.require_scoped(RESERVATIONS_READ, Some(query.host_id.as_str()), query.property_id.as_deref())?;
+    actor.require_scoped(RESERVATIONS_READ, Some(query.owner_id.as_str()), query.property_id.as_deref())?;
     let filter = ListFilter {
         city: actor.city,
-        host_id: &query.host_id,
+        owner_id: &query.owner_id,
         property_id: query.property_id.as_deref(),
         state: None,
         search: query.search.as_deref().map(str::trim).filter(|value| !value.is_empty()),
@@ -84,7 +84,7 @@ pub async fn get_operator_reservation(kernel: &Kernel, actor: &Actor, reservatio
         .await?
         .ok_or_else(|| Error::not_found(RESERVATION_NOT_FOUND))?;
     actor
-        .ensure_host_scope(RESERVATIONS_READ, &row.operator_id, &row.property_id)
+        .ensure_owner_scope(RESERVATIONS_READ, &row.operator_id, &row.property_id)
         .map_err(hide_membership)?;
     let mut item = build(actor, row, locale == Some("fr"))?;
     let summary = unit_type_summary(kernel, &item.unit_type_id).await?;

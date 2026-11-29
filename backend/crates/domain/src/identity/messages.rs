@@ -11,5 +11,5 @@ pub const PASSWORD_INVALID: ErrorCode = ErrorCode::new("IDENTITY_PASSWORD_INVALI
 pub const AGREEMENT_STATE_INVALID: ErrorCode = ErrorCode::new("AGREEMENT_STATE_INVALID");
 pub const AGREEMENT_REQUIRED: ErrorCode = ErrorCode::new("AGREEMENT_REQUIRED");
 pub const TRANSFER_STATE_INVALID: ErrorCode = ErrorCode::new("TRANSFER_STATE_INVALID");
-pub const OWNER_PROTECTED: ErrorCode = ErrorCode::new("HOST_OWNER_PROTECTED");
+pub const OWNER_PROTECTED: ErrorCode = ErrorCode::new("PRIMARY_PROTECTED");
 pub const INVITEE_CITY_MISMATCH: ErrorCode = ErrorCode::new("INVITEE_CITY_MISMATCH");

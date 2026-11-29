@@ -1,41 +1,106 @@
 use axum::Router;
 use kernel::kernel::Kernel;
+use kernel::product::Product;
 use utoipa::openapi::OpenApi;
 
-macro_rules! register {
-    ($($module:ident),* $(,)?) => {
-        pub fn public() -> Router<Kernel> {
-            Router::new()$(.merge(domain::$module::public_routes::<Kernel>()))*
-        }
-
-        pub fn guest() -> Router<Kernel> {
-            Router::new()$(.merge(domain::$module::guest_routes::<Kernel>()))*
-        }
-
-        pub fn host() -> Router<Kernel> {
-            Router::new()$(.merge(domain::$module::host_routes::<Kernel>()))*
-        }
-
-        pub fn admin() -> Router<Kernel> {
-            Router::new()$(.merge(domain::$module::admin_routes::<Kernel>()))*
-        }
-
-        pub fn documents() -> Vec<OpenApi> {
-            vec![$(domain::$module::openapi()),*]
-        }
-    };
+pub fn public(product: &Product) -> Router<Kernel> {
+    let router = Router::new()
+        .merge(domain::identity::public_routes::<Kernel>())
+        .merge(domain::owners::public_routes::<Kernel>())
+        .merge(domain::announcements::public_routes::<Kernel>())
+        .merge(domain::properties::public_routes::<Kernel>())
+        .merge(domain::notifications::public_routes::<Kernel>());
+    if product.nightly() {
+        router
+            .merge(domain::guests::public_routes::<Kernel>())
+            .merge(domain::reviews::public_routes::<Kernel>())
+            .merge(domain::billing::public_routes::<Kernel>())
+            .merge(domain::admin::public_routes::<Kernel>())
+    } else {
+        router
+    }
 }
 
-register! {
-    guests,
-    reviews,
-    notifications,
-    pricing,
-    billing,
-    inventory,
-    reservations,
-    properties,
-    admin,
-    identity,
-    hosts,
+pub fn guest(product: &Product) -> Router<Kernel> {
+    let router = Router::new()
+        .merge(domain::identity::guest_routes::<Kernel>())
+        .merge(domain::owners::guest_routes::<Kernel>())
+        .merge(domain::announcements::guest_routes::<Kernel>())
+        .merge(domain::notifications::guest_routes::<Kernel>());
+    if product.nightly() {
+        router
+            .merge(domain::guests::guest_routes::<Kernel>())
+            .merge(domain::reviews::guest_routes::<Kernel>())
+            .merge(domain::pricing::guest_routes::<Kernel>())
+            .merge(domain::reservations::guest_routes::<Kernel>())
+            .merge(domain::inventory::guest_routes::<Kernel>())
+            .merge(domain::billing::guest_routes::<Kernel>())
+            .merge(domain::admin::guest_routes::<Kernel>())
+    } else {
+        router
+    }
+}
+
+pub fn owner(product: &Product) -> Router<Kernel> {
+    let router = Router::new()
+        .merge(domain::identity::owner_routes::<Kernel>())
+        .merge(domain::owners::owner_routes::<Kernel>())
+        .merge(domain::announcements::owner_routes::<Kernel>())
+        .merge(domain::properties::owner_routes::<Kernel>())
+        .merge(domain::notifications::owner_routes::<Kernel>());
+    if product.nightly() {
+        router
+            .merge(domain::guests::owner_routes::<Kernel>())
+            .merge(domain::reviews::owner_routes::<Kernel>())
+            .merge(domain::pricing::owner_routes::<Kernel>())
+            .merge(domain::reservations::owner_routes::<Kernel>())
+            .merge(domain::inventory::owner_routes::<Kernel>())
+            .merge(domain::billing::owner_routes::<Kernel>())
+            .merge(domain::admin::owner_routes::<Kernel>())
+    } else {
+        router
+    }
+}
+
+pub fn admin(product: &Product) -> Router<Kernel> {
+    let router = Router::new()
+        .merge(domain::identity::admin_routes::<Kernel>())
+        .merge(domain::owners::admin_routes::<Kernel>())
+        .merge(domain::announcements::admin_routes::<Kernel>())
+        .merge(domain::properties::admin_routes::<Kernel>())
+        .merge(domain::notifications::admin_routes::<Kernel>());
+    if product.nightly() {
+        router
+            .merge(domain::guests::admin_routes::<Kernel>())
+            .merge(domain::reviews::admin_routes::<Kernel>())
+            .merge(domain::pricing::admin_routes::<Kernel>())
+            .merge(domain::reservations::admin_routes::<Kernel>())
+            .merge(domain::inventory::admin_routes::<Kernel>())
+            .merge(domain::billing::admin_routes::<Kernel>())
+            .merge(domain::admin::admin_routes::<Kernel>())
+    } else {
+        router
+    }
+}
+
+pub fn documents(product: &Product) -> Vec<OpenApi> {
+    let mut documents = vec![
+        domain::notifications::openapi(),
+        domain::announcements::openapi(),
+        domain::properties::openapi(),
+        domain::identity::openapi(),
+        domain::owners::openapi(),
+    ];
+    if product.nightly() {
+        documents.extend([
+            domain::guests::openapi(),
+            domain::reviews::openapi(),
+            domain::pricing::openapi(),
+            domain::inventory::openapi(),
+            domain::reservations::openapi(),
+            domain::billing::openapi(),
+            domain::admin::openapi(),
+        ]);
+    }
+    documents
 }

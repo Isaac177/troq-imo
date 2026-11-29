@@ -66,7 +66,7 @@ export const useListingQueue = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{row.propertyNameEn}</p>
-          <p className="truncate text-label text-muted-foreground">{row.hostName} · {translate('revision')} {row.revisionNumber}</p>
+          <p className="truncate text-label text-muted-foreground">{row.ownerName} · {translate('revision')} {row.revisionNumber}</p>
           <p className="text-label text-muted-foreground sm:hidden">{translate(`statuses.${row.reviewStatus}`)}</p>
         </div>
       ),

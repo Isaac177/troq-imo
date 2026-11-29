@@ -19,8 +19,8 @@ export default function TaskCreateDialog({ create }: { create: AdminTasksView['c
       <div className="flex flex-col gap-3">
         {create.error ? <p role="alert" className="text-label text-destructive">{create.error}</p> : null}
         <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {create.labels.host}
-          <Select options={create.hostOptions} value={create.hostId} onValueChange={create.setHostId} ariaLabel={create.labels.host} />
+          {create.labels.owner}
+          <Select options={create.ownerOptions} value={create.ownerId} onValueChange={create.setOwnerId} ariaLabel={create.labels.owner} />
         </label>
         <label className="flex flex-col gap-1 text-label text-muted-foreground">
           {create.labels.property}

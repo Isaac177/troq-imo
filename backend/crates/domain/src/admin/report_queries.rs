@@ -17,7 +17,7 @@ pub async fn reservations(pool: &PgPool, city: City, query: &AnalyticsQuery) -> 
             SELECT 1 FROM stay_reservation_items i WHERE i."reservationId" = r.id
               AND ($4::date IS NULL OR i."checkIn" >= $4) AND ($5::date IS NULL OR i."checkIn" <= $5)
           ))"#)
-        .bind(query.host_id.trim()).bind(city.code()).bind(query.property_id.as_deref().map(str::trim))
+        .bind(query.owner_id.trim()).bind(city.code()).bind(query.property_id.as_deref().map(str::trim))
         .bind(query.from).bind(query.to).fetch_one(pool).await?)
 }
 
@@ -30,6 +30,6 @@ pub async fn reviews(pool: &PgPool, city: City, query: &AnalyticsQuery) -> Resul
             SELECT 1 FROM stay_reservation_items i WHERE i."reservationId" = v."reservationId"
               AND ($4::date IS NULL OR i."checkIn" >= $4) AND ($5::date IS NULL OR i."checkIn" <= $5)
           ))"#)
-        .bind(query.host_id.trim()).bind(city.code()).bind(query.property_id.as_deref().map(str::trim))
+        .bind(query.owner_id.trim()).bind(city.code()).bind(query.property_id.as_deref().map(str::trim))
         .bind(query.from).bind(query.to).fetch_one(pool).await?)
 }

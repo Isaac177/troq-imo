@@ -2,20 +2,20 @@ import type { AdminCreditsLocale } from '../en/adminCredits';
 
 export const adminCredits = {
   title: 'Crédits et commission',
-  subtitle: 'Soldes prépayés, taux de commission et mouvements de crédit des hôtes de cette ville.',
-  search: 'Rechercher un hôte',
+  subtitle: 'Soldes prépayés, taux de commission et mouvements de crédit des propriétaires de cette ville.',
+  search: 'Rechercher un propriétaire',
   status: 'Statut du compte',
   allStatuses: 'Tous les statuts',
-  host: 'Hôte',
+  owner: 'Propriétaire',
   balance: 'Solde',
   commissionRate: 'Taux de commission',
   state: 'Statut',
   lastTopUp: 'Dernier rechargement',
-  empty: 'Aucun hôte ne correspond à ces filtres.',
+  empty: 'Aucun propriétaire ne correspond à ces filtres.',
   error: 'Les crédits n’ont pas pu être chargés.',
   forbidden: 'Vous n’avez pas la permission de gérer les crédits.',
   summary: {
-    accounts: 'Comptes hôtes',
+    accounts: 'Comptes propriétaires',
     totalBalance: 'Solde total',
     low: 'Crédit faible',
     disabled: 'Désactivés',
@@ -68,7 +68,7 @@ export const adminCredits = {
   },
   topup: {
     title: 'Recharger le crédit',
-    description: 'Ajoutez du crédit prépayé à cet hôte en CDF. Le mouvement est enregistré et audité.',
+    description: 'Ajoutez du crédit prépayé à ce propriétaire en CDF. Le mouvement est enregistré et audité.',
     amount: 'Montant',
     amountHint: 'Montant positif en CDF, jusqu’à 100 000 000.',
     reason: 'Motif',
@@ -82,7 +82,7 @@ export const adminCredits = {
   },
   adjust: {
     title: 'Ajuster le crédit',
-    description: 'Créditez ou débitez le solde de cet hôte en CDF avec un motif audité.',
+    description: 'Créditez ou débitez le solde de ce propriétaire en CDF avec un motif audité.',
     direction: 'Sens',
     amount: 'Montant',
     amountHint: 'Montant positif en CDF, jusqu’à 100 000 000.',
@@ -126,7 +126,7 @@ export const adminCredits = {
   },
   errors: {
     generic: 'L’action n’a pas pu être effectuée.',
-    HOST_NOT_FOUND: 'Cet hôte n’existe plus.',
+    OWNER_NOT_FOUND: 'Ce propriétaire n’existe plus.',
     AMOUNT_INVALID: 'Saisissez un montant positif jusqu’à 100 000 000 CDF.',
     TOPUP_REASON_UNKNOWN: 'Choisissez un motif de rechargement valide.',
     ADJUST_REASON_UNKNOWN: 'Choisissez un motif d’ajustement valide.',

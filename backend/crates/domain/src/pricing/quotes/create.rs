@@ -100,8 +100,8 @@ pub async fn create_quote(
         amount: money(applied.amount_minor),
     });
     let total = money(priced.total_minor);
-    let commission = checks.commission(city, &context.host_id, total).await?;
-    checks.ensure_can_book(city, &context.host_id, commission.amount).await?;
+    let commission = checks.commission(city, &context.owner_id, total).await?;
+    checks.ensure_can_book(city, &context.owner_id, commission.amount).await?;
     let breakdown = json!({
         "unitTypeId": context.unit_type_id,
         "ratePlanId": context.rate_plan_id,
