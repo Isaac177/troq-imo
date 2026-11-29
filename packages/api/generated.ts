@@ -111,6 +111,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/agent-consumption/owners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_agent_consumption_owners"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-consumption/owners/{ownerId}/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_agent_consumption_ledger"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-consumption/owners/{ownerId}/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_agent_consumption_tasks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-consumption/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_agent_consumption_summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-credit-adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_agent_credit_adjust"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/agent-credit-packs": {
         parameters: {
             query?: never;
@@ -120,6 +200,22 @@ export interface paths {
         };
         get: operations["admin_agent_credit_packs_list"];
         put?: never;
+        post: operations["admin_agent_credit_packs_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-credit-packs/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["admin_agent_credit_packs_order"];
         post?: never;
         delete?: never;
         options?: never;
@@ -169,6 +265,54 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["admin_agent_credit_purchases_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-owner-terms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_agent_owner_terms_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-owner-terms/{ownerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["admin_agent_owner_terms_set"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/agent-pricing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_agent_pricing_get"];
+        put: operations["admin_agent_pricing_set"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2759,6 +2903,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["owner_template_media_content"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/credit-ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_agent_credit_ledger"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5573,6 +5733,21 @@ export interface components {
             content: components["schemas"]["ListingContent"];
             expectedVersion: number;
         };
+        AgentAdjustmentInput: {
+            amountCdf?: number | null;
+            credits?: number | null;
+            direction: string;
+            ownerId: string;
+            reason: string;
+        };
+        AgentAdjustmentView: {
+            amountCdf: number;
+            balanceCdf: number;
+            cdfPerCredit: number;
+            credits: number;
+            ledgerId: string;
+            ownerId: string;
+        };
         AgentAdminPackView: {
             active: boolean;
             credits: number;
@@ -5594,6 +5769,49 @@ export interface components {
             ownerId: string;
             propertyIds: string[];
             request: string;
+        };
+        AgentConsumptionDayView: {
+            cdfCharged: number;
+            credits: number;
+            day: string;
+            tasks: number;
+            tokens: number;
+        };
+        AgentConsumptionOwnerView: {
+            assistantEnabled: boolean;
+            balanceCdf: number;
+            cdfPerCredit: number;
+            cdfSpentMonth: number;
+            creditsBought: number;
+            creditsSpentMonth: number;
+            lastActivityAt?: string | null;
+            ownerId: string;
+            ownerName: string;
+            tasksMonth: number;
+            tokensMonth: number;
+        };
+        AgentConsumptionSummaryView: {
+            cdfCharged: number;
+            creditsConsumed: number;
+            creditsGranted: number;
+            creditsRemoved: number;
+            creditsSold: number;
+            days: components["schemas"]["AgentConsumptionDayView"][];
+            failedTasks: number;
+            tasks: number;
+            tokens: number;
+        };
+        AgentConsumptionTaskView: {
+            costCdf: number;
+            createdAt: string;
+            credits: number;
+            errorCode?: string | null;
+            id: string;
+            inputTokens: number;
+            model?: string | null;
+            outputTokens: number;
+            status: string;
+            stepCount: number;
         };
         AgentCreateTaskInput: {
             allowSubmit?: boolean;
@@ -5640,13 +5858,60 @@ export interface components {
         AgentForgottenView: {
             id: string;
         };
+        AgentLedgerRowView: {
+            amountCdf: number;
+            createdAt: string;
+            credits?: number | null;
+            id: string;
+            note?: string | null;
+            reason: string;
+            taskId?: string | null;
+        };
         AgentLinkView: {
             recordId: string;
             recordType: string;
             route: string;
         };
+        AgentOwnerTermsInput: {
+            assistantEnabled: boolean;
+            cdfPerCredit?: number | null;
+            reason?: string | null;
+        };
+        AgentOwnerTermsResult: {
+            assistantEnabled: boolean;
+            effectiveCdfPerCredit: number;
+            ownPriceCdf?: number | null;
+            ownerId: string;
+        };
+        AgentOwnerTermsView: {
+            assistantEnabled: boolean;
+            balanceCdf: number;
+            ownPriceCdf?: number | null;
+            ownerId: string;
+            ownerName: string;
+        };
+        AgentPackCreateInput: {
+            active?: boolean | null;
+            credits: number;
+        };
+        AgentPackOrderInput: {
+            credits: number[];
+        };
         AgentPackUpdateInput: {
-            active: boolean;
+            active?: boolean | null;
+            credits?: number | null;
+        };
+        AgentPricingInput: {
+            cdfPerCredit: number;
+            reason?: string | null;
+            tokensPerCredit: number;
+        };
+        AgentPricingView: {
+            cdfPerCredit: number;
+            cdfSource: string;
+            tokensPerCredit: number;
+            tokensSource: string;
+            updatedAt?: string | null;
         };
         AgentPurchaseDecisionInput: {
             decision: string;
@@ -6533,11 +6798,38 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_AgentAdjustmentView: {
+            data: {
+                amountCdf: number;
+                balanceCdf: number;
+                cdfPerCredit: number;
+                credits: number;
+                ledgerId: string;
+                ownerId: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_AgentAdminPackView: {
             data: {
                 active: boolean;
                 credits: number;
                 sortOrder: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentConsumptionSummaryView: {
+            data: {
+                cdfCharged: number;
+                creditsConsumed: number;
+                creditsGranted: number;
+                creditsRemoved: number;
+                creditsSold: number;
+                days: components["schemas"]["AgentConsumptionDayView"][];
+                failedTasks: number;
+                tasks: number;
+                tokens: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -6564,6 +6856,27 @@ export interface components {
         Envelope_AgentForgottenView: {
             data: {
                 id: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentOwnerTermsResult: {
+            data: {
+                assistantEnabled: boolean;
+                effectiveCdfPerCredit: number;
+                ownPriceCdf?: number | null;
+                ownerId: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentPricingView: {
+            data: {
+                cdfPerCredit: number;
+                cdfSource: string;
+                tokensPerCredit: number;
+                tokensSource: string;
+                updatedAt?: string | null;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -7743,6 +8056,83 @@ export interface components {
                     taskType: string;
                     unitCode?: string | null;
                     version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AgentConsumptionOwnerView: {
+            data: {
+                items: {
+                    assistantEnabled: boolean;
+                    balanceCdf: number;
+                    cdfPerCredit: number;
+                    cdfSpentMonth: number;
+                    creditsBought: number;
+                    creditsSpentMonth: number;
+                    lastActivityAt?: string | null;
+                    ownerId: string;
+                    ownerName: string;
+                    tasksMonth: number;
+                    tokensMonth: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AgentConsumptionTaskView: {
+            data: {
+                items: {
+                    costCdf: number;
+                    createdAt: string;
+                    credits: number;
+                    errorCode?: string | null;
+                    id: string;
+                    inputTokens: number;
+                    model?: string | null;
+                    outputTokens: number;
+                    status: string;
+                    stepCount: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AgentLedgerRowView: {
+            data: {
+                items: {
+                    amountCdf: number;
+                    createdAt: string;
+                    credits?: number | null;
+                    id: string;
+                    note?: string | null;
+                    reason: string;
+                    taskId?: string | null;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AgentOwnerTermsView: {
+            data: {
+                items: {
+                    assistantEnabled: boolean;
+                    balanceCdf: number;
+                    ownPriceCdf?: number | null;
+                    ownerId: string;
+                    ownerName: string;
                 }[];
                 page: number;
                 pageSize: number;
@@ -12130,6 +12520,209 @@ export interface operations {
             };
         };
     };
+    admin_agent_consumption_owners: {
+        parameters: {
+            query?: {
+                q?: string;
+                sort?: string;
+                descending?: boolean;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AgentConsumptionOwnerView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_consumption_ledger: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AgentLedgerRowView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_consumption_tasks: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AgentConsumptionTaskView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_consumption_summary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentConsumptionSummaryView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_credit_adjust: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentAdjustmentInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentAdjustmentView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     admin_agent_credit_packs_list: {
         parameters: {
             query?: never;
@@ -12148,6 +12741,100 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_credit_packs_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentPackCreateInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentAdminPackView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_credit_packs_order: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentPackOrderInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_AgentAdminPackView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12197,6 +12884,14 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12294,6 +12989,160 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_owner_terms_list: {
+        parameters: {
+            query?: {
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AgentOwnerTermsView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_owner_terms_set: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentOwnerTermsInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentOwnerTermsResult"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_pricing_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentPricingView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_agent_pricing_set: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentPricingInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentPricingView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19602,6 +20451,53 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_PropertyMediaContent"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_credit_ledger: {
+        parameters: {
+            query: {
+                ownerId: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AgentLedgerRowView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
             403: {

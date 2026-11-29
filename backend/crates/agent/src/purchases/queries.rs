@@ -15,10 +15,6 @@ pub async fn all_packs(pool: &PgPool) -> Result<Vec<AgentAdminPackView>> {
     Ok(sqlx::query_as("SELECT credits, active, sort_order FROM agent_credit_packs ORDER BY sort_order, credits").fetch_all(pool).await?)
 }
 
-pub async fn set_pack(pool: &PgPool, credits: i32, active: bool) -> Result<Option<AgentAdminPackView>> {
-    Ok(sqlx::query_as("UPDATE agent_credit_packs SET active = $2, updated_at = now() WHERE credits = $1 RETURNING credits, active, sort_order").bind(credits).bind(active).fetch_optional(pool).await?)
-}
-
 pub async fn pending_count(pool: &PgPool, owner_id: &str) -> Result<i64> {
     Ok(sqlx::query_scalar("SELECT COUNT(*) FROM agent_credit_purchases WHERE owner_id = $1 AND status = 'PENDING'").bind(owner_id).fetch_one(pool).await?)
 }
@@ -36,8 +32,8 @@ pub async fn owner_of(pool: &PgPool, id: &str) -> Result<Option<(String, String)
     Ok(sqlx::query_as("SELECT owner_id, city_id FROM agent_credit_purchases WHERE id = $1").bind(id).fetch_optional(pool).await?)
 }
 
-pub async fn lock(conn: &mut PgConnection, id: &str) -> Result<Option<(String, String, String, i64, i32)>> {
-    Ok(sqlx::query_as("SELECT owner_id, city_id, status, amount_cdf, version FROM agent_credit_purchases WHERE id = $1 FOR UPDATE").bind(id).fetch_optional(conn).await?)
+pub async fn lock(conn: &mut PgConnection, id: &str) -> Result<Option<(String, String, String, i64, i32, i32)>> {
+    Ok(sqlx::query_as("SELECT owner_id, city_id, status, amount_cdf, version, credits FROM agent_credit_purchases WHERE id = $1 FOR UPDATE").bind(id).fetch_optional(conn).await?)
 }
 
 fn filters(builder: &mut QueryBuilder<'_, Postgres>, owner_id: Option<&str>, status: Option<&str>, search: Option<&str>) {

@@ -52,6 +52,8 @@ pub const PLAN_PAYMENT_APPROVED_OWNER: &str = "plan.payment_approved.owner";
 pub const PLAN_PAYMENT_REJECTED_OWNER: &str = "plan.payment_rejected.owner";
 pub const PLAN_SUBSCRIPTION_EXPIRED_OWNER: &str = "plan.subscription_expired.owner";
 pub const PLAN_SUBSCRIPTION_EXPIRING_OWNER: &str = "plan.subscription_expiring.owner";
+pub const PLAN_CREDITS_COMPLETED_OWNER: &str = "plan.credit_purchase_completed.owner";
+pub const PLAN_CREDITS_FAILED_OWNER: &str = "plan.credit_purchase_failed.owner";
 
 pub const RESERVATION_HELD_OWNER: &str = "stay.reservation_held.owner";
 pub const RESERVATION_ACCEPTED_GUEST: &str = "stay.reservation_accepted.guest";
@@ -115,6 +117,8 @@ pub static EVENTS: &[EventDef] = &[
     plan_def(PLAN_PAYMENT_REJECTED_OWNER, "owner", "HIGH", "ALERT", true),
     plan_def(PLAN_SUBSCRIPTION_EXPIRING_OWNER, "owner", "NORMAL", "REMINDER", false),
     plan_def(PLAN_SUBSCRIPTION_EXPIRED_OWNER, "owner", "NORMAL", "ALERT", true),
+    plan_def(PLAN_CREDITS_COMPLETED_OWNER, "owner", "HIGH", "INFO", true),
+    plan_def(PLAN_CREDITS_FAILED_OWNER, "owner", "HIGH", "ALERT", true),
 ];
 
 pub fn find(key: &str) -> Option<&'static EventDef> {
@@ -131,7 +135,7 @@ mod tests {
             assert!(event.key.starts_with("stay.") || event.key.starts_with("offer.") || event.key.starts_with("plan."));
             assert!(EVENTS.iter().skip(index + 1).all(|other| other.key != event.key));
         }
-        assert_eq!(EVENTS.len(), 37);
+        assert_eq!(EVENTS.len(), 39);
     }
 
     #[test]

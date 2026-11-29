@@ -1,7 +1,7 @@
 import type { SessionClient } from '@mungini/session';
 import { apiErrorCode } from '@mungini/session';
 import type { AssistantResult } from '@/types/assistant/assistant';
-import type { CreditOffers, CreditPurchase, CreditPurchaseInput } from '@/types/assistant/credits';
+import type { CreditLedgerRow, CreditOffers, CreditPurchase, CreditPurchaseInput } from '@/types/assistant/credits';
 
 const fail = <T>(error: unknown): AssistantResult<T> => ({ data: null, error: apiErrorCode(error) });
 
@@ -27,4 +27,10 @@ export const cancelCreditPurchase = async (client: SessionClient, purchaseId: st
   const response = await client.api.POST('/api/owner/agent/credit-purchases/{purchaseId}/cancel', { params: { path: { purchaseId } } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
+};
+
+export const listCreditLedger = async (client: SessionClient, ownerId: string, page: number, pageSize: number): Promise<AssistantResult<{ items: CreditLedgerRow[]; total: number }>> => {
+  const response = await client.api.GET('/api/owner/agent/credit-ledger', { params: { query: { ownerId, page, pageSize } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: { items: response.data.data.items, total: response.data.data.total }, error: null };
 };

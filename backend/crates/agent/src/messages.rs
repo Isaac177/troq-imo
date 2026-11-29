@@ -27,6 +27,16 @@ pub const AGENT_DECISION_INVALID: ErrorCode = ErrorCode::new("AGENT_DECISION_INV
 pub const AGENT_DECISION_REASON_REQUIRED: ErrorCode = ErrorCode::new("AGENT_DECISION_REASON_REQUIRED");
 pub const AGENT_TASK_BUSY: ErrorCode = ErrorCode::new("AGENT_TASK_BUSY");
 pub const AGENT_BATCH_INVALID: ErrorCode = ErrorCode::new("AGENT_BATCH_INVALID");
+pub const AGENT_PRICE_INVALID: ErrorCode = ErrorCode::new("AGENT_PRICE_INVALID");
+pub const AGENT_TOKENS_INVALID: ErrorCode = ErrorCode::new("AGENT_TOKENS_INVALID");
+pub const AGENT_OWNER_NOT_FOUND: ErrorCode = ErrorCode::new("AGENT_OWNER_NOT_FOUND");
+pub const AGENT_ADJUST_INVALID: ErrorCode = ErrorCode::new("AGENT_ADJUST_INVALID");
+pub const AGENT_ADJUST_AMOUNT_INVALID: ErrorCode = ErrorCode::new("AGENT_ADJUST_AMOUNT_INVALID");
+pub const AGENT_ADJUST_REASON_REQUIRED: ErrorCode = ErrorCode::new("AGENT_ADJUST_REASON_REQUIRED");
+pub const AGENT_ADJUST_EXCEEDS_BALANCE: ErrorCode = ErrorCode::new("AGENT_ADJUST_EXCEEDS_BALANCE");
+pub const AGENT_PACK_EXISTS: ErrorCode = ErrorCode::new("AGENT_PACK_EXISTS");
+pub const AGENT_PACK_INVALID: ErrorCode = ErrorCode::new("AGENT_PACK_INVALID");
+pub const AGENT_SORT_INVALID: ErrorCode = ErrorCode::new("AGENT_SORT_INVALID");
 
 pub const PROVIDER_UNAVAILABLE: &str = "AGENT_PROVIDER_UNAVAILABLE";
 pub const OUTPUT_INVALID: &str = "AGENT_OUTPUT_INVALID";

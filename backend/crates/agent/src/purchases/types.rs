@@ -48,7 +48,8 @@ pub struct AgentAdminPackView {
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AgentPackUpdateInput {
-    pub active: bool,
+    pub active: Option<bool>,
+    pub credits: Option<i32>,
 }
 
 #[derive(Debug, Deserialize, ToSchema)]

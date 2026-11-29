@@ -22,9 +22,3 @@ export const listAssistantPacks = async (client: SessionClient): Promise<Assista
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };
-
-export const setAssistantPack = async (client: SessionClient, credits: number, active: boolean): Promise<AssistantCreditsResult<AssistantPack>> => {
-  const response = await client.api.PATCH('/api/admin/agent-credit-packs/{credits}', { params: { path: { credits } }, body: { active } });
-  if (response.error || !response.data) return fail(response.error);
-  return { data: response.data.data, error: null };
-};

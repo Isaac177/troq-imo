@@ -8,7 +8,7 @@ use kernel::paging::Page;
 
 use crate::http::{paging, JsonBody, Params};
 use super::service_admin;
-use super::types::{AgentAdminPackView, AgentPackUpdateInput, AgentPurchaseAdminQuery, AgentPurchaseDecisionInput, AgentPurchaseDecisionView, AgentPurchaseView};
+use super::types::{AgentAdminPackView, AgentPurchaseAdminQuery, AgentPurchaseDecisionInput, AgentPurchaseDecisionView, AgentPurchaseView};
 
 #[utoipa::path(
     get, path = "/api/admin/agent-credit-packs", operation_id = "admin_agent_credit_packs_list",
@@ -17,18 +17,6 @@ use super::types::{AgentAdminPackView, AgentPackUpdateInput, AgentPurchaseAdminQ
 pub async fn packs<S>(State(state): State<S>, actor: Actor, RequestId(request_id): RequestId) -> Result<Json<Envelope<Vec<AgentAdminPackView>>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     Ok(Json(Envelope::ok(service_admin::packs(state.kernel(), &actor).await?, request_id)))
-}
-
-#[utoipa::path(
-    patch, path = "/api/admin/agent-credit-packs/{credits}", operation_id = "admin_agent_credit_packs_update",
-    params(("credits" = i32, Path)), request_body = AgentPackUpdateInput,
-    responses((status = 200, body = Envelope<AgentAdminPackView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
-)]
-pub async fn set_pack<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId, Path(credits): Path<i32>, JsonBody(input): JsonBody<AgentPackUpdateInput>,
-) -> Result<Json<Envelope<AgentAdminPackView>>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(service_admin::set_pack(state.kernel(), &actor, credits, input).await?, request_id)))
 }
 
 #[utoipa::path(

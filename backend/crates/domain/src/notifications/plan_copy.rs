@@ -36,4 +36,18 @@ pub static PLAN_TEMPLATES: &[Template] = &[
         title_fr: "Forfait expiré",
         body_fr: "Votre forfait {planNameFr} est terminé. Vous êtes revenu au forfait gratuit.",
     },
+    Template {
+        key: "plan.credit_purchase_completed.owner",
+        title_en: "Assistant credits added",
+        body_en: "{creditsText} credits were added to your balance after your {amountText} payment.",
+        title_fr: "Crédits assistant ajoutés",
+        body_fr: "{creditsText} crédits ont été ajoutés à votre solde après votre paiement de {amountText}.",
+    },
+    Template {
+        key: "plan.credit_purchase_failed.owner",
+        title_en: "Credit purchase not confirmed",
+        body_en: "Your payment for {creditsText} assistant credits was not confirmed. Open the app to see the reason.",
+        title_fr: "Achat de crédits non confirmé",
+        body_fr: "Votre paiement pour {creditsText} crédits assistant n'a pas été confirmé. Ouvrez l'application pour voir la raison.",
+    },
 ];

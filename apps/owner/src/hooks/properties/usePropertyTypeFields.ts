@@ -10,12 +10,14 @@ type Values = Record<Field, string>;
 
 const fields: Field[] = ['area', 'plotArea', 'bedrooms', 'bathrooms', 'rooms'];
 const empty: Values = { area: '', plotArea: '', bedrooms: '', bathrooms: '', rooms: '' };
+const documentCodes = ['TITLE_DEED', 'LEASE', 'TAX_CERTIFICATE'];
 const asText = (value: number | null | undefined) => value == null ? '' : String(value);
 const asNumber = (value: string) => value.trim() ? Number(value) : null;
 
 export const usePropertyTypeFields = (requireType = true) => {
   const { client } = useSession();
   const { t, i18n } = useTranslation('ownerPosts');
+  const { t: create } = useTranslation('ownerPropertyCreate');
   const [catalog, setCatalog] = useState<ProductSummary['propertyTypes']>([]);
   const [catalogError, setCatalogError] = useState(false);
   const [propertyType, setPropertyType] = useState('');
@@ -67,19 +69,23 @@ export const usePropertyTypeFields = (requireType = true) => {
   };
 
   return {
-    propertyType, chooseType, reset, body, ready, catalogError, missingDocument, incompatible, clearIncompatible,
+    propertyType, chooseType, reset, documentType, chooseDocument: (value: string) => setDocumentType(value || null),
+    showDocument: Boolean(selected?.fields.includes('documentType')), documentRequired: Boolean(selected?.requiredFields.includes('documentType')),
+    documentOptions: documentCodes.map((code) => ({ value: code, label: create(`documents.${code}` as never) })),
+    propertyTypeRequired: Boolean(!propertyType && requireType),
+    body, ready, catalogError, missingDocument, incompatible, clearIncompatible,
     errorFor: (code: string | null) => {
       const key = `errors.${code ?? ''}`;
       const message = t(key as never);
       return message === key ? '' : message;
     },
-    options: catalog.map((item) => ({ value: item.code, label: i18n.language.startsWith('fr') ? item.nameFr || item.nameEn : item.nameEn || item.nameFr, disabled: item.requiredFields.includes('documentType') && !(item.code === propertyType && documentType) })),
+    options: catalog.map((item) => ({ value: item.code, label: i18n.language.startsWith('fr') ? item.nameFr || item.nameEn : item.nameEn || item.nameFr })),
     fields: fields.filter((field) => selected?.fields.includes(field)).map((field) => ({
       key: field, label: t(field), value: values[field], invalid: Boolean(values[field].trim() && !validField(field)), required: selected?.requiredFields.includes(field) ?? false,
       inputMode: field === 'area' || field === 'plotArea' ? 'decimal' as const : 'numeric' as const,
       onChange: (value: string) => setValues((current) => ({ ...current, [field]: value })),
     })),
-    labels: { propertyType: t('propertyType'), selectType: t('selectPropertyType'), catalogError: t('propertyTypesUnavailable'), documentRequired: t('documentTypeRequired'), incompatible: t('propertyTypeIncompatible'), clearIncompatible: t('clearIncompatiblePropertyFields'), invalidNumber: t('invalidPropertyNumber'), nameEn: t('propertyNameEn'), nameFr: t('propertyNameFr') },
+    labels: { documentType: create('documentType'), selectDocument: create('selectDocument'), propertyType: t('propertyType'), selectType: t('selectPropertyType'), catalogError: t('propertyTypesUnavailable'), documentRequired: t('documentTypeRequired'), incompatible: t('propertyTypeIncompatible'), clearIncompatible: t('clearIncompatiblePropertyFields'), invalidNumber: t('invalidPropertyNumber'), nameEn: t('propertyNameEn'), nameFr: t('propertyNameFr') },
   };
 };
 

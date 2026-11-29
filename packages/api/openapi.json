@@ -1248,6 +1248,74 @@
         ],
         "type": "object"
       },
+      "AgentAdjustmentInput": {
+        "properties": {
+          "amountCdf": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "credits": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "direction": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ownerId",
+          "direction",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "AgentAdjustmentView": {
+        "properties": {
+          "amountCdf": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "balanceCdf": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cdfPerCredit": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "credits": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "ledgerId": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ledgerId",
+          "ownerId",
+          "credits",
+          "amountCdf",
+          "cdfPerCredit",
+          "balanceCdf"
+        ],
+        "type": "object"
+      },
       "AgentAdminPackView": {
         "properties": {
           "active": {
@@ -1337,6 +1405,210 @@
           "ownerId",
           "request",
           "propertyIds"
+        ],
+        "type": "object"
+      },
+      "AgentConsumptionDayView": {
+        "properties": {
+          "cdfCharged": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "credits": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "day": {
+            "format": "date",
+            "type": "string"
+          },
+          "tasks": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "tokens": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day",
+          "credits",
+          "cdfCharged",
+          "tokens",
+          "tasks"
+        ],
+        "type": "object"
+      },
+      "AgentConsumptionOwnerView": {
+        "properties": {
+          "assistantEnabled": {
+            "type": "boolean"
+          },
+          "balanceCdf": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cdfPerCredit": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cdfSpentMonth": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "creditsBought": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "creditsSpentMonth": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "lastActivityAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "ownerName": {
+            "type": "string"
+          },
+          "tasksMonth": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "tokensMonth": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ownerId",
+          "ownerName",
+          "cdfPerCredit",
+          "assistantEnabled",
+          "balanceCdf",
+          "creditsBought",
+          "creditsSpentMonth",
+          "cdfSpentMonth",
+          "tasksMonth",
+          "tokensMonth"
+        ],
+        "type": "object"
+      },
+      "AgentConsumptionSummaryView": {
+        "properties": {
+          "cdfCharged": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "creditsConsumed": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "creditsGranted": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "creditsRemoved": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "creditsSold": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/AgentConsumptionDayView"
+            },
+            "type": "array"
+          },
+          "failedTasks": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "tasks": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "tokens": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "creditsSold",
+          "creditsGranted",
+          "creditsRemoved",
+          "creditsConsumed",
+          "cdfCharged",
+          "tokens",
+          "tasks",
+          "failedTasks",
+          "days"
+        ],
+        "type": "object"
+      },
+      "AgentConsumptionTaskView": {
+        "properties": {
+          "costCdf": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "credits": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "errorCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "inputTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outputTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stepCount": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "credits",
+          "costCdf",
+          "inputTokens",
+          "outputTokens",
+          "stepCount",
+          "createdAt"
         ],
         "type": "object"
       },
@@ -1537,6 +1809,50 @@
         ],
         "type": "object"
       },
+      "AgentLedgerRowView": {
+        "properties": {
+          "amountCdf": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "credits": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "reason",
+          "amountCdf",
+          "createdAt"
+        ],
+        "type": "object"
+      },
       "AgentLinkView": {
         "properties": {
           "recordId": {
@@ -1556,14 +1872,191 @@
         ],
         "type": "object"
       },
-      "AgentPackUpdateInput": {
+      "AgentOwnerTermsInput": {
         "properties": {
-          "active": {
+          "assistantEnabled": {
             "type": "boolean"
+          },
+          "cdfPerCredit": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
-          "active"
+          "assistantEnabled"
+        ],
+        "type": "object"
+      },
+      "AgentOwnerTermsResult": {
+        "properties": {
+          "assistantEnabled": {
+            "type": "boolean"
+          },
+          "effectiveCdfPerCredit": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "ownPriceCdf": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ownerId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ownerId",
+          "effectiveCdfPerCredit",
+          "assistantEnabled"
+        ],
+        "type": "object"
+      },
+      "AgentOwnerTermsView": {
+        "properties": {
+          "assistantEnabled": {
+            "type": "boolean"
+          },
+          "balanceCdf": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "ownPriceCdf": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "ownerName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ownerId",
+          "ownerName",
+          "assistantEnabled",
+          "balanceCdf"
+        ],
+        "type": "object"
+      },
+      "AgentPackCreateInput": {
+        "properties": {
+          "active": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "credits": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "credits"
+        ],
+        "type": "object"
+      },
+      "AgentPackOrderInput": {
+        "properties": {
+          "credits": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "credits"
+        ],
+        "type": "object"
+      },
+      "AgentPackUpdateInput": {
+        "properties": {
+          "active": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "credits": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AgentPricingInput": {
+        "properties": {
+          "cdfPerCredit": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tokensPerCredit": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cdfPerCredit",
+          "tokensPerCredit"
+        ],
+        "type": "object"
+      },
+      "AgentPricingView": {
+        "properties": {
+          "cdfPerCredit": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cdfSource": {
+            "type": "string"
+          },
+          "tokensPerCredit": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "tokensSource": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "cdfPerCredit",
+          "tokensPerCredit",
+          "cdfSource",
+          "tokensSource"
         ],
         "type": "object"
       },
@@ -5620,6 +6113,57 @@
         ],
         "type": "object"
       },
+      "Envelope_AgentAdjustmentView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "amountCdf": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "balanceCdf": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "cdfPerCredit": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "credits": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "ledgerId": {
+                "type": "string"
+              },
+              "ownerId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ledgerId",
+              "ownerId",
+              "credits",
+              "amountCdf",
+              "cdfPerCredit",
+              "balanceCdf"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_AgentAdminPackView": {
         "properties": {
           "data": {
@@ -5640,6 +6184,76 @@
               "credits",
               "active",
               "sortOrder"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_AgentConsumptionSummaryView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "cdfCharged": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "creditsConsumed": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "creditsGranted": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "creditsRemoved": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "creditsSold": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "days": {
+                "items": {
+                  "$ref": "#/components/schemas/AgentConsumptionDayView"
+                },
+                "type": "array"
+              },
+              "failedTasks": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "tasks": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "tokens": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "creditsSold",
+              "creditsGranted",
+              "creditsRemoved",
+              "creditsConsumed",
+              "cdfCharged",
+              "tokens",
+              "tasks",
+              "failedTasks",
+              "days"
             ],
             "type": "object"
           },
@@ -5748,6 +6362,97 @@
             },
             "required": [
               "id"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_AgentOwnerTermsResult": {
+        "properties": {
+          "data": {
+            "properties": {
+              "assistantEnabled": {
+                "type": "boolean"
+              },
+              "effectiveCdfPerCredit": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "ownPriceCdf": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ownerId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ownerId",
+              "effectiveCdfPerCredit",
+              "assistantEnabled"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_AgentPricingView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "cdfPerCredit": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "cdfSource": {
+                "type": "string"
+              },
+              "tokensPerCredit": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "tokensSource": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "cdfPerCredit",
+              "tokensPerCredit",
+              "cdfSource",
+              "tokensSource"
             ],
             "type": "object"
           },
@@ -11058,6 +11763,375 @@
                     "checklist",
                     "version",
                     "createdAt"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_Page_AgentConsumptionOwnerView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "assistantEnabled": {
+                      "type": "boolean"
+                    },
+                    "balanceCdf": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "cdfPerCredit": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "cdfSpentMonth": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "creditsBought": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "creditsSpentMonth": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "lastActivityAt": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ownerId": {
+                      "type": "string"
+                    },
+                    "ownerName": {
+                      "type": "string"
+                    },
+                    "tasksMonth": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "tokensMonth": {
+                      "format": "int64",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "ownerId",
+                    "ownerName",
+                    "cdfPerCredit",
+                    "assistantEnabled",
+                    "balanceCdf",
+                    "creditsBought",
+                    "creditsSpentMonth",
+                    "cdfSpentMonth",
+                    "tasksMonth",
+                    "tokensMonth"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_Page_AgentConsumptionTaskView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "costCdf": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "credits": {
+                      "format": "int32",
+                      "type": "integer"
+                    },
+                    "errorCode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "inputTokens": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "model": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "outputTokens": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "stepCount": {
+                      "format": "int32",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status",
+                    "credits",
+                    "costCdf",
+                    "inputTokens",
+                    "outputTokens",
+                    "stepCount",
+                    "createdAt"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_Page_AgentLedgerRowView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "amountCdf": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "credits": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "taskId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "reason",
+                    "amountCdf",
+                    "createdAt"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_Page_AgentOwnerTermsView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "assistantEnabled": {
+                      "type": "boolean"
+                    },
+                    "balanceCdf": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "ownPriceCdf": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "ownerId": {
+                      "type": "string"
+                    },
+                    "ownerName": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ownerId",
+                    "ownerName",
+                    "assistantEnabled",
+                    "balanceCdf"
                   ],
                   "type": "object"
                 },
@@ -29886,6 +30960,357 @@
         ]
       }
     },
+    "/api/admin/agent-consumption/owners": {
+      "get": {
+        "operationId": "admin_agent_consumption_owners",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "descending",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_AgentConsumptionOwnerView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_consumption"
+        ]
+      }
+    },
+    "/api/admin/agent-consumption/owners/{ownerId}/ledger": {
+      "get": {
+        "operationId": "admin_agent_consumption_ledger",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_AgentLedgerRowView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_consumption"
+        ]
+      }
+    },
+    "/api/admin/agent-consumption/owners/{ownerId}/tasks": {
+      "get": {
+        "operationId": "admin_agent_consumption_tasks",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_AgentConsumptionTaskView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_consumption"
+        ]
+      }
+    },
+    "/api/admin/agent-consumption/summary": {
+      "get": {
+        "operationId": "admin_agent_consumption_summary",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentConsumptionSummaryView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_consumption"
+        ]
+      }
+    },
+    "/api/admin/agent-credit-adjustments": {
+      "post": {
+        "operationId": "admin_agent_credit_adjust",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentAdjustmentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentAdjustmentView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_pricing"
+        ]
+      }
+    },
     "/api/admin/agent-credit-packs": {
       "get": {
         "operationId": "admin_agent_credit_packs_list",
@@ -29918,6 +31343,134 @@
         ],
         "tags": [
           "purchases::handler_admin"
+        ]
+      },
+      "post": {
+        "operationId": "admin_agent_credit_packs_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentPackCreateInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentAdminPackView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_packs"
+        ]
+      }
+    },
+    "/api/admin/agent-credit-packs/order": {
+      "put": {
+        "operationId": "admin_agent_credit_packs_order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentPackOrderInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_AgentAdminPackView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_packs"
         ]
       }
     },
@@ -29985,6 +31538,16 @@
               }
             },
             "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
           }
         },
         "security": [
@@ -29993,7 +31556,7 @@
           }
         ],
         "tags": [
-          "purchases::handler_admin"
+          "credit_admin::handler_packs"
         ]
       }
     },
@@ -30162,6 +31725,244 @@
         ],
         "tags": [
           "purchases::handler_admin"
+        ]
+      }
+    },
+    "/api/admin/agent-owner-terms": {
+      "get": {
+        "operationId": "admin_agent_owner_terms_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_AgentOwnerTermsView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_pricing"
+        ]
+      }
+    },
+    "/api/admin/agent-owner-terms/{ownerId}": {
+      "put": {
+        "operationId": "admin_agent_owner_terms_set",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentOwnerTermsInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentOwnerTermsResult"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_pricing"
+        ]
+      }
+    },
+    "/api/admin/agent-pricing": {
+      "get": {
+        "operationId": "admin_agent_pricing_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentPricingView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_pricing"
+        ]
+      },
+      "put": {
+        "operationId": "admin_agent_pricing_set",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentPricingInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentPricingView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_pricing"
         ]
       }
     },
@@ -42914,6 +44715,91 @@
         ],
         "tags": [
           "template_media"
+        ]
+      }
+    },
+    "/api/owner/agent/credit-ledger": {
+      "get": {
+        "operationId": "owner_agent_credit_ledger",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_AgentLedgerRowView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "credit_admin::handler_owner"
         ]
       }
     },

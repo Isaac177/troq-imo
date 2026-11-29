@@ -4,7 +4,6 @@ use kernel::error::{Error, Result as KernelResult};
 use kernel::ids::new_id;
 use sqlx::PgPool;
 
-use crate::config::AgentConfig;
 use crate::messages::{AGENT_BUDGET_REACHED, AGENT_DISABLED, BUDGET, OUTPUT_INVALID};
 use crate::provider::Completion;
 use crate::types::TaskRow;
@@ -21,13 +20,13 @@ pub fn credits_for(tokens: i64, tokens_per_credit: i64) -> i64 {
 }
 
 pub async fn terms(pool: &PgPool, owner_id: &str) -> KernelResult<Terms> {
-    let config = AgentConfig::from_env();
+    let platform = crate::pricing::platform(pool).await?;
     let row: Option<(Option<i32>, bool)> = sqlx::query_as("SELECT cdf_per_credit, assistant_enabled FROM agent_owner_terms WHERE owner_id = $1").bind(owner_id).fetch_optional(pool).await?;
     let (own_price, enabled) = row.unwrap_or((None, true));
     if !enabled {
         return Err(Error::conflict(AGENT_DISABLED));
     }
-    Ok(Terms { tokens_per_credit: config.tokens_per_credit, cdf_per_credit: own_price.map_or(config.cdf_per_credit, |price| i64::from(price)) })
+    Ok(Terms { tokens_per_credit: platform.tokens_per_credit, cdf_per_credit: own_price.map_or(platform.cdf_per_credit, |price| i64::from(price)) })
 }
 
 pub async fn balance(pool: &PgPool, city: &str, owner_id: &str) -> KernelResult<i64> {
@@ -87,12 +86,13 @@ async fn settle(pool: &PgPool, task: &TaskRow, terms: Terms, reserve_id: &str, c
     let cost = credits * terms.cdf_per_credit;
     let mut tx = pool.begin().await.map_err(|_| OUTPUT_INVALID)?;
     sqlx::query("DELETE FROM agent_credit_ledger WHERE id = $1").bind(reserve_id).execute(&mut *tx).await.map_err(|_| OUTPUT_INVALID)?;
-    sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, task_id) VALUES ($1, $2, $3, 'CHARGE', $4, $5)")
+    sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, task_id, credits) VALUES ($1, $2, $3, 'CHARGE', $4, $5, $6)")
         .bind(new_id("agent-led"))
         .bind(&task.city_id)
         .bind(&task.owner_id)
         .bind(-cost)
         .bind(&task.id)
+        .bind(credits as i32)
         .execute(&mut *tx)
         .await
         .map_err(|_| OUTPUT_INVALID)?;

@@ -41,6 +41,7 @@ VALUES
     ('seed-grant-admin-reports-decide', 'seed-user-platform-admin', 'reports.decide', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-plans-manage', 'seed-user-platform-admin', 'plans.manage', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-plans-approve', 'seed-user-platform-admin', 'plans.approve', 'PLATFORM', NULL, NULL, NULL),
+    ('seed-grant-admin-agent-consumption', 'seed-user-platform-admin', 'agent.consumption.read', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-kin-owners-review', 'seed-user-platform-kin', 'owners.review_applications', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-kin-properties-read', 'seed-user-platform-kin', 'properties.read', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-kin-reservations-read', 'seed-user-platform-kin', 'reservations.read', 'PLATFORM', NULL, NULL, NULL),
@@ -48,7 +49,8 @@ VALUES
     ('seed-grant-kin-reports-read', 'seed-user-platform-kin', 'reports.read', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-kin-reports-decide', 'seed-user-platform-kin', 'reports.decide', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-kin-plans-manage', 'seed-user-platform-kin', 'plans.manage', 'PLATFORM', NULL, NULL, NULL),
-    ('seed-grant-kin-plans-approve', 'seed-user-platform-kin', 'plans.approve', 'PLATFORM', NULL, NULL, NULL)
+    ('seed-grant-kin-plans-approve', 'seed-user-platform-kin', 'plans.approve', 'PLATFORM', NULL, NULL, NULL),
+    ('seed-grant-kin-agent-consumption', 'seed-user-platform-kin', 'agent.consumption.read', 'PLATFORM', NULL, NULL, NULL)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO identity_invitations (id, owner_id, email, permissions, invited_by, status, expires_at, accepted_by, resolved_at, created_at)

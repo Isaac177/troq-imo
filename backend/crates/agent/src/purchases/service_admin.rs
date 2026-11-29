@@ -8,6 +8,7 @@ use kernel::permissions::names::{PLANS_APPROVE, PLANS_MANAGE};
 use serde_json::json;
 
 use crate::messages::*;
+use super::notify;
 use super::queries;
 use super::types::*;
 use super::validators::{self, Decision};
@@ -26,7 +27,7 @@ pub async fn decide(kernel: &Kernel, actor: &Actor, purchase_id: &str, input: Ag
     let (decision, reason) = validators::decision(&input.decision, input.reason.as_deref())?;
     let payment_ref = validators::payment_ref(input.payment_ref.as_deref());
     let mut tx = kernel.db.pool().begin().await?;
-    let (owner_id, city, status, amount, version) = queries::lock(&mut tx, purchase_id).await?.ok_or_else(|| Error::not_found(AGENT_PURCHASE_NOT_FOUND))?;
+    let (owner_id, city, status, amount, version, credits) = queries::lock(&mut tx, purchase_id).await?.ok_or_else(|| Error::not_found(AGENT_PURCHASE_NOT_FOUND))?;
     if city != actor.city.code() {
         return Err(Error::not_found(AGENT_PURCHASE_NOT_FOUND));
     }
@@ -39,7 +40,7 @@ pub async fn decide(kernel: &Kernel, actor: &Actor, purchase_id: &str, input: Ag
     let next = if decision == Decision::Complete { COMPLETED } else { FAILED };
     let ledger_id = if decision == Decision::Complete { Some(new_id("agent-led")) } else { None };
     if let Some(id) = ledger_id.as_deref() {
-        sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf) VALUES ($1, $2, $3, 'TOPUP', $4)").bind(id).bind(&city).bind(&owner_id).bind(amount).execute(&mut *tx).await?;
+        sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, credits, created_by) VALUES ($1, $2, $3, 'TOPUP', $4, $5, $6)").bind(id).bind(&city).bind(&owner_id).bind(amount).bind(credits).bind(actor.user_id().as_str()).execute(&mut *tx).await?;
     }
     sqlx::query(
         "UPDATE agent_credit_purchases SET status = $2, payment_ref = COALESCE($3, payment_ref), reason = $4, ledger_id = $5, decided_by = $6, decided_at = now(), version = version + 1, updated_at = now() WHERE id = $1",
@@ -60,6 +61,7 @@ pub async fn decide(kernel: &Kernel, actor: &Actor, purchase_id: &str, input: Ag
         change: json!({ "from": PENDING, "to": next, "ownerId": owner_id, "amountCdf": amount, "ledgerId": ledger_id }),
     })
     .await?;
+    notify::decision(&mut tx, actor.city, notify::Decided { purchase_id, owner_id: &owner_id, credits, amount_cdf: amount, reason: reason.as_deref(), completed: decision == Decision::Complete }).await?;
     tx.commit().await?;
     Ok(AgentPurchaseDecisionView { id: purchase_id.to_string(), status: next.to_string(), version: version + 1, ledger_id })
 }
@@ -67,10 +69,4 @@ pub async fn decide(kernel: &Kernel, actor: &Actor, purchase_id: &str, input: Ag
 pub async fn packs(kernel: &Kernel, actor: &Actor) -> Result<Vec<AgentAdminPackView>> {
     actor.require_platform(PLANS_MANAGE)?;
     queries::all_packs(kernel.db.pool()).await
-}
-
-pub async fn set_pack(kernel: &Kernel, actor: &Actor, credits: i32, input: AgentPackUpdateInput) -> Result<AgentAdminPackView> {
-    actor.ensure_writable()?;
-    actor.require_platform(PLANS_MANAGE)?;
-    queries::set_pack(kernel.db.pool(), credits, input.active).await?.ok_or_else(|| Error::not_found(AGENT_PACK_NOT_FOUND))
 }

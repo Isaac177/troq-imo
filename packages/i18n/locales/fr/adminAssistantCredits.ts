@@ -28,11 +28,6 @@ export const adminAssistantCredits: AdminAssistantCreditsLocale = {
   error: "Une erreur s'est produite. Réessayez.",
   providers: { MPESA: 'M-Pesa', ORANGE: 'Orange Money', AIRTEL: 'Airtel Money' },
   statuses: { PENDING: 'En attente de paiement', COMPLETED: 'Crédits ajoutés', FAILED: 'Échoué', CANCELLED: 'Annulé' },
-  packsTitle: 'Packs de crédits',
-  packsSubtitle: "Désactivez un pack pour le masquer aux entreprises. Les prix suivent le prix par crédit de chaque entreprise.",
-  packActive: 'Actif',
-  packInactive: 'Inactif',
-  packLabel: 'crédits',
   errors: {
     AGENT_PURCHASE_NOT_FOUND: 'Cet achat est introuvable.',
     AGENT_PURCHASE_STATE_INVALID: 'Cet achat a déjà été décidé.',

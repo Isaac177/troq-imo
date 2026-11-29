@@ -1,4 +1,4 @@
-import { Coins, Banknote, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
+import { Activity, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -23,6 +23,8 @@ import PostReportsView from '@/views/postReports/PostReportsView';
 import PlansView from '@/views/plans/PlansView';
 import PlanPaymentsView from '@/views/planPayments/PlanPaymentsView';
 import AssistantCreditsView from '@/views/assistantCredits/AssistantCreditsView';
+import AssistantPricingView from '@/views/assistantPricing/AssistantPricingView';
+import AssistantConsumptionView from '@/views/assistantConsumption/AssistantConsumptionView';
 import type { ModuleDefinition } from '@/types/modules/module';
 
 export const moduleRegistry: ModuleDefinition[] = [
@@ -64,6 +66,16 @@ export const moduleRegistry: ModuleDefinition[] = [
     id: 'assistantCredits', component: AssistantCreditsView, labelKey: 'navAssistantCredits',
     section: 'sectionOperations', route: '/assistant-credits', icon: Coins,
     permission: 'plans.approve',
+  },
+  {
+    id: 'assistantPricing', component: AssistantPricingView, labelKey: 'navAssistantPricing',
+    section: 'sectionOperations', route: '/assistant-pricing', icon: Tag,
+    permission: 'plans.manage',
+  },
+  {
+    id: 'assistantConsumption', component: AssistantConsumptionView, labelKey: 'navAssistantConsumption',
+    section: 'sectionOperations', route: '/assistant-consumption', icon: Activity,
+    permission: 'agent.consumption.read',
   },
   {
     id: 'applications',

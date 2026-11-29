@@ -4,10 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
-import { usePropertyTypeFields } from '@/hooks/properties/usePropertyTypeFields';
 import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { ownerApi, type PropertyView } from '@/services/owner/owner.api';
-import { createProperty, listCities, propertyLifecycle } from '@/services/properties/properties.api';
+import { propertyLifecycle } from '@/services/properties/properties.api';
 import { propertyStatusView } from '@/utils/status/propertyStatus';
 
 const PAGE_SIZE = 10;
@@ -15,11 +14,10 @@ const PAGE_SIZE = 10;
 export const useProperties = () => {
   const { t, i18n } = useTranslation('owner');
   const translate = t as unknown as (key: string) => string;
-  const { session, client, city } = useSession();
+  const { session, client } = useSession();
   const api = useMemo(() => ownerApi(client), [client]);
   const owners = session?.owners ?? [];
   const [ownerId, setOwnerId] = useState(owners[0]?.ownerId ?? '');
-  const typeFields = usePropertyTypeFields();
   const [search, setSearch] = useState('');
   const term = useDebouncedValue(search, 250);
   const [page, setPage] = useState(1);
@@ -29,15 +27,6 @@ export const useProperties = () => {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [selected, setSelected] = useState<PropertyView | null>(null);
-  const [createOpen, setCreateOpen] = useState(false);
-  const [nameEn, setNameEn] = useState('');
-  const [nameFr, setNameFr] = useState('');
-  const [addressLine, setAddressLine] = useState('');
-  const [descriptionEn, setDescriptionEn] = useState('');
-  const [descriptionFr, setDescriptionFr] = useState('');
-  const [timezone, setTimezone] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [formError, setFormError] = useState<string | null>(null);
   const [action, setAction] = useState<'PUBLISH' | 'PAUSE' | 'ARCHIVE' | null>(null);
   const [lifecycleBusy, setLifecycleBusy] = useState(false);
   const [lifecycleError, setLifecycleError] = useState<string | null>(null);
@@ -50,17 +39,6 @@ export const useProperties = () => {
   useEffect(() => {
     setPage(1);
   }, [ownerId, term]);
-
-  useEffect(() => {
-    let active = true;
-    void listCities(client).then(({ data }) => {
-      const match = data?.data.find((item) => item.code === city);
-      if (active) setTimezone(match?.timezone ?? '');
-    }).catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, [client, city]);
 
   useEffect(() => {
     if (!ownerId) return;
@@ -86,33 +64,6 @@ export const useProperties = () => {
     const result = await api.properties(ownerId, page, PAGE_SIZE, term);
     setItems(result.data?.items ?? []);
     setTotal(result.data?.total ?? 0);
-  };
-
-  const openCreate = () => {
-    typeFields.reset();
-    setNameEn('');
-    setNameFr('');
-    setAddressLine('');
-    setDescriptionEn('');
-    setDescriptionFr('');
-    setFormError(null);
-    setCreateOpen(true);
-  };
-
-  const submitCreate = async () => {
-    if (!ownerId || !timezone) return;
-    setBusy(true);
-    setFormError(null);
-    const result = await createProperty(client, { ownerId, nameEn, nameFr, timezone, addressLine, descriptionEn, descriptionFr, ...typeFields.body });
-    setBusy(false);
-    if (result.error || !result.data) {
-      setFormError(typeFields.errorFor(result.error) || translate('error'));
-      return;
-    }
-    setCreateOpen(false);
-    setNotice(translate('savedProperty'));
-    await refresh();
-    setSelected(result.data);
   };
 
   const openLifecycle = (next: 'PUBLISH' | 'PAUSE' | 'ARCHIVE') => {
@@ -171,10 +122,7 @@ export const useProperties = () => {
 
   return {
     owners, ownerId, setOwnerId, search, setSearch, page, setPage, pageSize: PAGE_SIZE, items, total, loading, error, notice, columns,
-    typeFields,
-    selected, setSelected, createOpen, setCreateOpen, openCreate, nameEn, setNameEn, nameFr, setNameFr, addressLine, setAddressLine,
-    refresh,
-    descriptionEn, setDescriptionEn, descriptionFr, setDescriptionFr, timezone, busy, formError, submitCreate,
+    selected, setSelected, refresh,
     action, setAction, openLifecycle, submitLifecycle, lifecycleBusy, lifecycleError, blockers,
     blockerLabels: blockers.map((code) => {
       const key = `blockerLabels.${code}`;
@@ -186,13 +134,10 @@ export const useProperties = () => {
       const primary = i18n.language === 'fr' ? property.nameFr : property.nameEn;
       return primary || property.nameEn || property.nameFr;
     },
-    createReady: Boolean(nameEn.trim() && nameFr.trim() && addressLine.trim() && timezone && typeFields.ready),
     labels: {
       title: translate('propertiesTitle'), subtitle: translate('propertiesSubtitle'), empty: translate('propertiesEmpty'), search: translate('propertiesTitle'),
       newProperty: translate('newProperty'), createProperty: translate('createProperty'), propertyDetails: translate('propertyDetails'),
-      nameEn: typeFields.labels.nameEn, nameFr: typeFields.labels.nameFr, address: translate('propertyAddress'),
-      descriptionEn: translate('descriptionEn'), descriptionFr: translate('descriptionFr'), timezone: translate('timezone'), create: translate('create'),
-      units: translate('units'), unitTypes: translate('unitTypes'), photos: translate('photos'), openReservations: translate('openReservations'),
+      address: translate('propertyAddress'), units: translate('units'), unitTypes: translate('unitTypes'), photos: translate('photos'), openReservations: translate('openReservations'),
       pendingRequests: translate('pendingRequestCount'), publishedRevision: translate('publishedRevision'), guestContact: translate('guestContact'),
       status: translate('propertyStatus'), city: translate('propertyCity'), publish: translate('publish'), pause: translate('pause'), archive: translate('archive'),
       close: translate('close'), confirmPublishTitle: translate('confirmPublishTitle'), confirmPublishBody: translate('confirmPublishBody'),

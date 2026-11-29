@@ -12,7 +12,8 @@ pub async fn task_tokens(pool: &PgPool, task_id: &str) -> Result<i64> {
 pub async fn usage(pool: &PgPool, config: &AgentConfig, city: &str, owner_id: &str) -> Result<AgentUsageView> {
     let terms = credits::terms(pool, owner_id).await;
     let enabled = terms.is_ok();
-    let terms = terms.unwrap_or(credits::Terms { tokens_per_credit: config.tokens_per_credit, cdf_per_credit: config.cdf_per_credit });
+    let platform = crate::pricing::platform(pool).await?;
+    let terms = terms.unwrap_or(credits::Terms { tokens_per_credit: platform.tokens_per_credit, cdf_per_credit: platform.cdf_per_credit });
     let balance = credits::balance(pool, city, owner_id).await?;
     Ok(AgentUsageView {
         balance_cdf: balance,

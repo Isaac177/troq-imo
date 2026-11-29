@@ -19,6 +19,18 @@ fn owner_notice(key: &'static str, data: &Value, entity: (&str, &str), dedupe: S
     (!owner.is_empty()).then(|| named(Notice::user(key, owner), data).entity(entity.0, entity.1).dedupe(dedupe))
 }
 
+fn credit_notice(key: &'static str, data: &Value) -> Option<Notice> {
+    let owner = text(data, "ownerUserId");
+    let purchase_id = text(data, "purchaseId");
+    (!owner.is_empty()).then(|| {
+        Notice::user(key, owner)
+            .param("creditsText", text(data, "creditsText"))
+            .param("amountText", text(data, "amountText"))
+            .entity("agent_credit_purchase", purchase_id)
+            .dedupe(format!("{key}:{purchase_id}"))
+    })
+}
+
 pub fn plan_notices(event: &str, data: &Value) -> Vec<Notice> {
     let payment_id = text(data, "paymentId");
     let found = match event {
@@ -51,6 +63,8 @@ pub fn plan_notices(event: &str, data: &Value) -> Vec<Notice> {
             ("plan_subscription", text(data, "subscriptionId")),
             format!("plan.subscription_expired:{}", text(data, "subscriptionId")),
         ),
+        "plan.credit_purchase_completed" => credit_notice(events::PLAN_CREDITS_COMPLETED_OWNER, data),
+        "plan.credit_purchase_failed" => credit_notice(events::PLAN_CREDITS_FAILED_OWNER, data),
         _ => None,
     };
     found.into_iter().collect()
@@ -88,6 +102,16 @@ mod tests {
         let found = plan_notices("plan.subscription_expiring", &data());
         assert_eq!(found[0].event, events::PLAN_SUBSCRIPTION_EXPIRING_OWNER);
         assert_eq!(found[0].entity, Some(("plan_subscription".into(), "sub1".into())));
+    }
+
+    #[test]
+    fn credit_purchase_decisions_reach_the_primary_user() {
+        let mut credit = data();
+        credit["purchaseId"] = json!("buy1");
+        assert_eq!(plan_notices("plan.credit_purchase_completed", &credit)[0].event, events::PLAN_CREDITS_COMPLETED_OWNER);
+        assert_eq!(plan_notices("plan.credit_purchase_failed", &credit)[0].entity, Some(("agent_credit_purchase".into(), "buy1".into())));
+        credit["ownerUserId"] = Value::Null;
+        assert!(plan_notices("plan.credit_purchase_failed", &credit).is_empty());
     }
 
     #[test]

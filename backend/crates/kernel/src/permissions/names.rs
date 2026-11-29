@@ -40,6 +40,7 @@ pub const OWNERS_TEAM: &str = "owners.team";
 pub const OWNERS_SETTINGS: &str = "owners.settings";
 pub const OWNERS_REVIEW_APPLICATIONS: &str = "owners.review_applications";
 pub const AUDIT_READ: &str = "audit.read";
+pub const AGENT_CONSUMPTION_READ: &str = "agent.consumption.read";
 
 pub const ALL: &[&str] = &[
     PROPERTIES_READ,
@@ -56,6 +57,7 @@ pub const ALL: &[&str] = &[
     PLANS_PURCHASE,
     PLANS_MANAGE,
     PLANS_APPROVE,
+    AGENT_CONSUMPTION_READ,
     OWNERS_READ,
     OWNERS_WRITE,
     INVENTORY_WRITE,

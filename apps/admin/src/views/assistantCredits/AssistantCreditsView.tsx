@@ -1,16 +1,12 @@
 import { EmptyState, PagedTable, Section, Select } from '@mungini/ui-web';
-import CreditPacksPanel from '@/components/assistantCredits/CreditPacksPanel';
 import CreditPurchaseDialog from '@/components/assistantCredits/CreditPurchaseDialog';
-import { useCreditPacks } from '@/hooks/assistantCredits/useCreditPacks';
 import { useCreditPurchases } from '@/hooks/assistantCredits/useCreditPurchases';
 
 export default function AssistantCreditsView() {
   const view = useCreditPurchases();
-  const packs = useCreditPacks();
   const t = view.t;
   return (
     <div className="flex flex-col gap-4 md:gap-6">
-      <CreditPacksPanel view={packs} />
       <Section
         title={t('title')}
         description={t('subtitle')}

@@ -4,9 +4,11 @@ import CreditCalculator from '@/components/assistant/credits/CreditCalculator';
 import CreditCheckout from '@/components/assistant/credits/CreditCheckout';
 import CreditPackGrid from '@/components/assistant/credits/CreditPackGrid';
 import { useAssistantCredits } from '@/hooks/assistant/useAssistantCredits';
+import { useCreditLedger } from '@/hooks/assistant/useCreditLedger';
 
 export default function CreditsView() {
   const view = useAssistantCredits();
+  const ledger = useCreditLedger(view.ownerId, view.reload);
   const t = view.t;
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 md:gap-6">
@@ -38,6 +40,21 @@ export default function CreditsView() {
           ariaLabel={t('historyTitle')}
           loading={view.loading}
           emptyState={<EmptyState title={t('empty')} />}
+        />
+      </Section>
+      <Section title={ledger.t('ledgerTitle')}>
+        {ledger.error ? <p role="alert" className={cn('text-label', textTones.problem)}>{ledger.error}</p> : null}
+        <PagedTable
+          rows={ledger.rows}
+          columns={ledger.columns}
+          getRowId={(row) => row.id}
+          page={ledger.page}
+          pageSize={ledger.pageSize}
+          total={ledger.total}
+          onPageChange={ledger.setPage}
+          ariaLabel={ledger.t('ledgerTitle')}
+          loading={ledger.loading}
+          emptyState={<EmptyState title={ledger.t('ledgerEmpty')} />}
         />
       </Section>
     </div>

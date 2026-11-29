@@ -81,3 +81,4 @@ agent/04-evidence.sql
 agent/05-rich-reply-and-forgotten.sql
 agent/06-credits.sql
 agent/07-credit-purchases.sql
+agent/08-credit-admin.sql

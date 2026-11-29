@@ -46,11 +46,14 @@ export const useBatchUpload = ({ upload, invalidSize, invalidType, unreadable, o
   const start = async () => {
     setRunning(true);
     let uploaded = false;
+    let failed = items.some((candidate) => candidate.status === 'error' && !(candidate.file.size <= MAX_BYTES && TYPES.includes(candidate.file.type)));
     for (const item of items.filter((candidate) => candidate.status === 'pending' || (candidate.status === 'error' && candidate.file.size <= MAX_BYTES && TYPES.includes(candidate.file.type)))) {
       if (await sendOne(item)) uploaded = true;
+      else failed = true;
     }
     setRunning(false);
     if (uploaded) await onUploaded();
+    return !failed;
   };
 
   return {

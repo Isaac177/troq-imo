@@ -7,7 +7,7 @@ export const ownerPosts = {
   propertyType: 'Property type',
   selectPropertyType: 'Choose a property type',
   propertyTypesUnavailable: 'Property types could not be loaded.',
-  documentTypeRequired: 'This property type requires a document type. Contact support to complete it.',
+  documentTypeRequired: 'This property type requires a document type. Choose one.',
   editProperty: 'Edit property',
   propertyEditTitle: 'Edit property details',
   propertyEditUnderReview: 'A revision is already waiting for review. You can edit again once it is decided or withdrawn.',

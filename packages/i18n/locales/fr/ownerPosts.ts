@@ -9,7 +9,7 @@ export const ownerPosts: OwnerPostsLocale = {
   propertyType: 'Type de propriété',
   selectPropertyType: 'Choisir un type de propriété',
   propertyTypesUnavailable: 'Les types de propriété ne peuvent pas être chargés.',
-  documentTypeRequired: 'Ce type de propriété exige un type de document. Contactez le support pour le compléter.',
+  documentTypeRequired: 'Ce type de propriété exige un type de document. Choisissez-en un.',
   editProperty: 'Modifier la propriété',
   propertyEditTitle: 'Modifier les informations de la propriété',
   propertyEditUnderReview: 'Une révision attend déjà une revue. Vous pourrez modifier à nouveau une fois qu’elle sera décidée ou retirée.',

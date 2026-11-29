@@ -1,43 +1,43 @@
-import { cn } from '@mungini/ui-web';
-import { textTones } from '@mungini/theme/tones';
-import { Button, Input, Textarea } from '@mungini/ui-web';
+import { Button, Select } from '@mungini/ui-web';
+import PropertyCreateDescriptions from '@/components/properties/PropertyCreateDescriptions';
+import PropertyCreateField from '@/components/properties/PropertyCreateField';
+import PropertyCreateIdentity from '@/components/properties/PropertyCreateIdentity';
+import PropertyCreatePhotos from '@/components/properties/PropertyCreatePhotos';
 import PropertyTypeFields from '@/components/properties/PropertyTypeFields';
-import type { PropertiesView } from '@/hooks/properties/useProperties';
+import type { PropertyCreateView } from '@/hooks/properties/usePropertyCreate';
 
-type Props = { view: PropertiesView; onCancel: () => void };
+type Props = { view: PropertyCreateView };
 
-export default function PropertyCreateForm({ view, onCancel }: Props) {
+export default function PropertyCreateForm({ view }: Props) {
   return (
-    <div className="flex flex-col gap-3">
-      {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.nameEn}
-        <Input value={view.nameEn} onChange={(event) => view.setNameEn(event.target.value)} aria-label={view.labels.nameEn} />
-      </label>
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.nameFr}
-        <Input value={view.nameFr} onChange={(event) => view.setNameFr(event.target.value)} aria-label={view.labels.nameFr} />
-      </label>
-      <PropertyTypeFields view={view.typeFields} />
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.address}
-        <Input value={view.addressLine} onChange={(event) => view.setAddressLine(event.target.value)} aria-label={view.labels.address} />
-      </label>
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.descriptionEn}
-        <Textarea rows={3} value={view.descriptionEn} onChange={(event) => view.setDescriptionEn(event.target.value)} aria-label={view.labels.descriptionEn} />
-      </label>
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.descriptionFr}
-        <Textarea rows={3} value={view.descriptionFr} onChange={(event) => view.setDescriptionFr(event.target.value)} aria-label={view.labels.descriptionFr} />
-      </label>
-      <div className="flex flex-col gap-1 text-label text-muted-foreground">
-        <span>{view.labels.timezone}</span>
-        <p className={cn(textTones.place, 'text-body')}>{view.timezone || '—'}</p>
+    <div className="flex flex-col gap-6">
+      <p className="text-label text-muted-foreground">{view.labels.requiredNote}</p>
+      {view.formError ? <p role="alert" className="text-body text-destructive">{view.formError}</p> : null}
+      {view.owners.length > 1 ? (
+        <PropertyCreateField label={view.labels.owner} className="sm:max-w-sm">
+          <Select options={view.owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName }))} value={view.ownerId} onValueChange={view.setOwnerId} ariaLabel={view.labels.owner} />
+        </PropertyCreateField>
+      ) : null}
+      <div className="flex flex-col gap-3">
+        <h2 className="text-body font-semibold">{view.labels.sectionType}</h2>
+        <PropertyTypeFields view={view.typeFields} attempted={view.attempted} typeMessage={view.labels.typeRequired} />
       </div>
+      <div className="flex flex-col gap-3 border-t border-border pt-6">
+        <h2 className="text-body font-semibold">{view.labels.sectionIdentity}</h2>
+        <PropertyCreateIdentity view={view} />
+      </div>
+      <div className="flex flex-col gap-3 border-t border-border pt-6">
+        <h2 className="text-body font-semibold">{view.labels.sectionDescriptions}</h2>
+        <PropertyCreateDescriptions view={view} />
+      </div>
+      <div className="flex flex-col gap-3 border-t border-border pt-6">
+        <h2 className="text-body font-semibold">{view.labels.sectionPhotos}</h2>
+        <PropertyCreatePhotos view={view} />
+      </div>
+      {view.photosPartial ? <p role="alert" className="text-body text-destructive">{view.labels.createdPartial}</p> : null}
       <div className="flex justify-end gap-2">
-        <Button variant="outline" disabled={view.busy} onClick={onCancel}>{view.labels.close}</Button>
-        <Button variant="primary" loading={view.busy} disabled={!view.createReady} onClick={() => void view.submitCreate()}>{view.labels.create}</Button>
+        {view.createdId ? <Button variant="outline" disabled={view.photos.running} onClick={view.continueToProperty}>{view.labels.openProperty}</Button> : <Button variant="outline" disabled={view.busy} onClick={view.cancel}>{view.labels.cancel}</Button>}
+        <Button variant="primary" loading={view.busy} onClick={() => void view.submit()}>{view.createdId ? view.labels.retryPhotos : view.labels.create}</Button>
       </div>
     </div>
   );

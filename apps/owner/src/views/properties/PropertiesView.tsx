@@ -32,7 +32,7 @@ export default function PropertiesView() {
                 leadingIcon={<Search />}
               />
             </div>
-            <Button variant="primary" size="sm" icon={<Plus />} collapseLabel aria-label={view.labels.newProperty} title={view.labels.newProperty} disabled={!view.timezone} onClick={view.openCreatePage}>{view.labels.newProperty}</Button>
+            <Button variant="primary" size="sm" icon={<Plus />} collapseLabel aria-label={view.labels.newProperty} title={view.labels.newProperty} onClick={view.openCreatePage}>{view.labels.newProperty}</Button>
           </div>
         }
       >

@@ -141,7 +141,7 @@ export const useAssistantCredits = () => {
   ];
 
   return {
-    labels, t, usage, owners, ownerId, setOwnerId, converter, provider, setProvider, phone, setPhone, busy, error, notice, submit,
+    labels, t, usage, reload, owners, ownerId, setOwnerId, converter, provider, setProvider, phone, setPhone, busy, error, notice, submit,
     rows, total, page, setPage, pageSize: PAGE_SIZE, loading, columns,
     ownerOptions: owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName })),
     providerOptions: PROVIDERS.map((value) => ({ value, label: labels.provider(value) })),

@@ -26,11 +26,6 @@ export const adminAssistantCredits = {
   error: 'Something went wrong. Try again.',
   providers: { MPESA: 'M-Pesa', ORANGE: 'Orange Money', AIRTEL: 'Airtel Money' },
   statuses: { PENDING: 'Waiting for payment', COMPLETED: 'Credits added', FAILED: 'Failed', CANCELLED: 'Cancelled' },
-  packsTitle: 'Credit packs',
-  packsSubtitle: 'Turn a pack off to hide it from businesses. Prices follow each business price per credit.',
-  packActive: 'On',
-  packInactive: 'Off',
-  packLabel: 'credits',
   errors: {
     AGENT_PURCHASE_NOT_FOUND: 'This purchase could not be found.',
     AGENT_PURCHASE_STATE_INVALID: 'This purchase was already decided.',

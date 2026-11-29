@@ -60,6 +60,8 @@ export const admin = {
   navPostReports: 'Post reports',
   navPlans: 'Plans',
   navAssistantCredits: 'Assistant credits',
+  navAssistantPricing: 'Assistant pricing',
+  navAssistantConsumption: 'Assistant consumption',
   navPlanPayments: 'Plan payments',
   navNotifications: 'Notifications',
   sectionPlatform: 'Platform',
