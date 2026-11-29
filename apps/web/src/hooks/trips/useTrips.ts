@@ -95,6 +95,7 @@ export const useTrips = () => {
       setPage(1);
       setTab(value === 'all' ? '' : value);
     },
+    setPage,
     previous: () => setPage((value) => Math.max(1, value - 1)),
     next: () => setPage((value) => value + 1),
     retry: () => setRefresh((value) => value + 1),

@@ -87,10 +87,7 @@ export default function CalendarView() {
                   page={view.page}
                   pages={view.unitPages}
                   label={view.mode === 'month' ? view.labels.units : undefined}
-                  previousLabel={view.labels.previous}
-                  nextLabel={view.labels.next}
-                  onPrevious={view.previousPage}
-                  onNext={view.nextPage}
+                  onPageChange={view.setPage}
                 />
               ) : null}
             </div>

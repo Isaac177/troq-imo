@@ -9,7 +9,7 @@ import { useCityTimezone } from '@/hooks/cases/useCityTimezone';
 import { listCases } from '@/services/cases/cases.api';
 import { CASE_STATES, CASE_STATE_TONES, type CaseState, type OwnerCase } from '@/types/cases/cases';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const NAMESPACE = 'ownerCases';
 const KNOWN_LIST_ERRORS = ['FORBIDDEN', 'OWNER_NOT_FOUND', 'OWNER_REQUIRED'];
 

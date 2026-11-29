@@ -8,7 +8,7 @@ import { listCities, listReviews, replyToReview } from '@/services/reviews/revie
 import type { PropertyOption } from '@/types/rates/rates';
 import type { Review } from '@/types/reviews/reviews';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const KNOWN_ERRORS = ['REVIEW_NOT_APPROVED', 'REVIEW_NOT_FOUND', 'REVIEW_TEXT_REQUIRED', 'REVIEW_TEXT_TOO_LONG', 'FORBIDDEN'];
 
 export const useOwnerReviews = () => {

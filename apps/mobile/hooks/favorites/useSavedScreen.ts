@@ -192,6 +192,9 @@ export const useSavedScreen = () => {
 
   const listPagination: SavedPaginationModel = {
     page: listPage,
+    pageCount: Math.max(1, Math.ceil((lists?.total ?? 0) / favoritesPageSize)),
+    disabled: loadingLists,
+    onPageChange: changeListPage,
     pageLabel: t('invitationPage'),
     previousLabel: t('invitationPrevious'),
     nextLabel: t('invitationNext'),
@@ -203,6 +206,9 @@ export const useSavedScreen = () => {
 
   const itemPagination: SavedPaginationModel = {
     page: itemPage,
+    pageCount: Math.max(1, Math.ceil((items?.total ?? 0) / favoritesPageSize)),
+    disabled: loadingItems,
+    onPageChange: changeItemPage,
     pageLabel: t('invitationPage'),
     previousLabel: t('invitationPrevious'),
     nextLabel: t('invitationNext'),

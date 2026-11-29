@@ -4,7 +4,7 @@ import AppButton from '@/components/common/AppButton';
 import ChipRow from '@/components/common/ChipRow';
 import TextInputField from '@/components/common/TextInputField';
 import SavedItemRow from '@/components/favorites/SavedItemRow';
-import SavedPagination from '@/components/favorites/SavedPagination';
+import AppPagination from '@/components/common/AppPagination';
 import AppHeader from '@/components/navigation/AppHeader';
 import { useSavedScreen } from '@/hooks/favorites/useSavedScreen';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
@@ -83,7 +83,7 @@ export default function SavedScreen() {
             ) : (
               <Text style={[styles.listName, { color: colors.foreground }]}>{view.selectedName}</Text>
             )}
-            {view.showListPagination ? <SavedPagination pagination={view.listPagination} /> : null}
+            {view.showListPagination ? <AppPagination pagination={view.listPagination} /> : null}
             {view.itemsFailed ? (
               <View style={styles.state}>
                 <Text style={[styles.message, { color: colors.foreground }]}>{view.labels.error}</Text>
@@ -105,7 +105,7 @@ export default function SavedScreen() {
                 ))}
               </View>
             )}
-            {view.showItemPagination ? <SavedPagination pagination={view.itemPagination} /> : null}
+            {view.showItemPagination ? <AppPagination pagination={view.itemPagination} /> : null}
           </>
         )}
       </ScrollView>

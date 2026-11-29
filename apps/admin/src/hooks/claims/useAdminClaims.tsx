@@ -6,7 +6,7 @@ import { formatCdf, formatDateTime } from '@mungini/utils';
 import { getClaimSummary, listCities, listClaims } from '@/services/claims/claims.api';
 import type { ClaimRow, ClaimSummary } from '@/types/claims/claims';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 export const useAdminClaims = () => {
   const { t, i18n } = useTranslation('adminClaims');

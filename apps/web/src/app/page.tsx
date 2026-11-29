@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { createServerI18n } from '@mungini/i18n/server';
 import { formatCdf } from '@mungini/utils';
 import SearchBar from '@/components/stays/SearchBar';
+import DiscoveryPagination from '@/components/pagination/DiscoveryPagination';
 import { listStays, servedCities } from '@/services/guest/discovery.server';
 
 type HomeProps = {
@@ -66,23 +67,7 @@ export default async function Page({ searchParams }: HomeProps) {
         </section>
       )}
 
-      {pageCount > 1 ? (
-        <nav className="flex items-center justify-center gap-2 text-body" aria-label={t('homeTitle')}>
-          {page > 1 ? (
-            <Link className="underline-offset-4 hover:underline" href={`/?${new URLSearchParams({ city, ...(search ? { search } : {}), page: String(page - 1) }).toString()}`}>
-              {i18n.getFixedT(language, 'common')('previous')}
-            </Link>
-          ) : null}
-          <span className="tabular-nums text-muted-foreground">
-            {page} / {pageCount}
-          </span>
-          {page < pageCount ? (
-            <Link className="underline-offset-4 hover:underline" href={`/?${new URLSearchParams({ city, ...(search ? { search } : {}), page: String(page + 1) }).toString()}`}>
-              {i18n.getFixedT(language, 'common')('next')}
-            </Link>
-          ) : null}
-        </nav>
-      ) : null}
+      {pageCount > 1 ? <DiscoveryPagination city={city} search={search} page={page} pageSize={pageSize} total={total} /> : null}
     </main>
   );
 }

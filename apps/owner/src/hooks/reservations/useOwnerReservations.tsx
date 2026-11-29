@@ -10,7 +10,7 @@ import { useReservationStatusCounts } from '@/hooks/reservations/useReservationS
 import { useReservationSummaryCards } from '@/hooks/reservations/useReservationSummaryCards';
 import type { OwnerReservation, PropertyOption } from '@/types/reservations/reservations';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 export const useOwnerReservations = () => {
   const { t, i18n } = useTranslation('ownerReservations');

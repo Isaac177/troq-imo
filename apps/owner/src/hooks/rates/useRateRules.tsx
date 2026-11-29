@@ -6,7 +6,7 @@ import { formatCdf, formatIsoDay } from '@mungini/utils';
 import { createRule, listRules, removeRule } from '@/services/rates/rates.api';
 import type { RatePlan, RateRule } from '@/types/rates/rates';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const WEEKDAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const KNOWN_ERRORS = ['FORBIDDEN', 'CHOICE_INVALID', 'PERCENT_OUT_OF_RANGE', 'BASE_RATE_NOT_POSITIVE', 'BASE_RATE_OVERLAP', 'BASE_RATE_CONFLICT', 'PERIOD_INVALID', 'WEEKDAYS_INVALID', 'PRIORITY_OUT_OF_RANGE', 'RATE_RULE_NOT_FOUND', 'RATE_PLAN_CHANGED'];
 

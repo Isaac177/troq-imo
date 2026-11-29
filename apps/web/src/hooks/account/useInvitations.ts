@@ -54,6 +54,7 @@ export const useInvitations = () => {
 
   return {
     data, loading, error, accepting, accepted, page, accept,
+    setPage,
     previous: () => setPage((value) => Math.max(1, value - 1)),
     next: () => setPage((value) => value + 1),
     retry: () => setRefresh((value) => value + 1),

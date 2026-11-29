@@ -7,7 +7,7 @@ import { listCities } from '@/services/credits/credits.api';
 import type { Post } from '@/types/posts/posts';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const STATUSES = ['DRAFT', 'PENDING', 'LIVE', 'PAUSED', 'EXPIRED', 'REJECTED', 'CHANGES_REQUESTED', 'REMOVED'];
 const KINDS = ['sale', 'rent_long', 'rent_nightly'];
 const TONES = { LIVE: 'success', PENDING: 'warning', PAUSED: 'muted', DRAFT: 'muted', EXPIRED: 'muted', REMOVED: 'muted', REJECTED: 'danger', CHANGES_REQUESTED: 'warning' } as const;

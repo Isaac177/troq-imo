@@ -6,7 +6,7 @@ import { formatDateTime } from '@mungini/utils';
 import { decideReview, listCities, listReviews } from '@/services/reviews/reviews.api';
 import type { AdminReview } from '@/types/reviews/reviews';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const KNOWN_ERRORS = ['REVIEW_NOT_FOUND', 'REVIEW_MODERATION_STATUS_INVALID', 'REVIEW_HIDE_REASON_REQUIRED', 'FORBIDDEN'];
 
 export const useAdminReviews = () => {

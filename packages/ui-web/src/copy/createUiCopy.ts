@@ -17,6 +17,9 @@ export const createUiCopy = (translate: (key: string) => string, locale: string)
   pagination: {
     count: (total) => translate('count').replace('{total}', String(total)),
     page: (page, pages) => translate('page').replace('{page}', String(page)).replace('{pages}', String(pages)),
+    jumpToPage: translate('jumpToPage'),
+    goToPage: translate('goToPage'),
+    ofPages: (pages) => translate('ofPages').replace('{pages}', String(pages)),
     previous: translate('previous'),
     next: translate('next'),
   },

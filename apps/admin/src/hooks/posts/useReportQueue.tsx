@@ -6,7 +6,7 @@ import { decideReport, listCities, listReports } from '@/services/posts/posts.ap
 import type { ReportItem } from '@/types/posts/posts';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const STATUSES = ['OPEN', 'REVIEWED', 'DISMISSED'];
 const REASONS = ['SPAM', 'FRAUD', 'WRONG_CATEGORY', 'SOLD', 'OFFENSIVE', 'OTHER'];
 const OUTCOMES = ['REVIEWED', 'DISMISSED'];
@@ -96,12 +96,14 @@ export const useReportQueue = () => {
       key: 'photo',
       header: labels.t('photos'),
       headerHidden: true,
+      hideBelow: 'sm',
       width: 72,
       cell: (row) => <Thumbnail src={row.offerCoverUrl} alt={labels.title({ titleEn: row.offerTitleEn, titleFr: row.offerTitleFr })} />,
     },
     {
       key: 'post',
       header: labels.t('postTitle'),
+      className: 'max-w-0',
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title({ titleEn: row.offerTitleEn, titleFr: row.offerTitleFr })}</p>

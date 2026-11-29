@@ -6,7 +6,7 @@ import { formatCdf, formatDateTime } from '@mungini/utils';
 import { listCities, listCases } from '@/services/cases/cases.api';
 import type { AdminCase } from '@/types/cases/cases';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 export const useAdminCases = () => {
   const { t, i18n } = useTranslation('adminCases');

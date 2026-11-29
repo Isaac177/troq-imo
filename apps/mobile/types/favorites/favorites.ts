@@ -15,13 +15,4 @@ export type SavedItemRowModel = {
   onRemove: () => void;
 };
 
-export type SavedPaginationModel = {
-  page: number;
-  pageLabel: string;
-  previousLabel: string;
-  nextLabel: string;
-  canPrevious: boolean;
-  canNext: boolean;
-  onPrevious: () => void;
-  onNext: () => void;
-};
+export type SavedPaginationModel = import('@/types/pagination/pagination').PaginationModel;

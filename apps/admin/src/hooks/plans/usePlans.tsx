@@ -1,3 +1,4 @@
+import { Pencil } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
@@ -6,7 +7,7 @@ import { listPlans } from '@/services/plans/plans.api';
 import type { Plan } from '@/types/plans/plans';
 import { usePlanLabels } from '@/hooks/plans/usePlanLabels';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const STATUSES = ['ACTIVE', 'ARCHIVED'];
 
 export type PlansView = ReturnType<typeof usePlans>;
@@ -70,7 +71,7 @@ export const usePlans = () => {
       header: '',
       headerHidden: true,
       align: 'right',
-      cell: (row) => <Button size="sm" variant="outline" onClick={() => setEditing(row)}>{labels.t('editPlan')}</Button>,
+      cell: (row) => <Button size="sm" variant="outline" icon={<Pencil />} collapseLabel aria-label={labels.t('editPlan')} title={labels.t('editPlan')} onClick={() => setEditing(row)}>{labels.t('editPlan')}</Button>,
     },
   ];
 

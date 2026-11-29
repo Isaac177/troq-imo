@@ -6,7 +6,7 @@ import { formatCdf, formatIsoDay } from '@mungini/utils';
 import { createPromotion, listPlans, listPromotions, updatePromotion } from '@/services/rates/rates.api';
 import type { Promotion, RatePlan } from '@/types/rates/rates';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const KNOWN_ERRORS = ['FORBIDDEN', 'PERCENT_OUT_OF_RANGE', 'MIN_NIGHTS_OUT_OF_RANGE', 'REDEMPTION_LIMIT_OUT_OF_RANGE', 'PERIOD_INVALID', 'PROMOTION_LIMIT_BELOW_REDEEMED', 'PROMOTION_NOT_FOUND', 'RATE_PLAN_CHANGED'];
 
 export const usePromotions = (propertyId: string, unitName: (id: string) => string, canWrite: boolean) => {

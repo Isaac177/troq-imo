@@ -4,7 +4,7 @@ import AppButton from '@/components/common/AppButton';
 import ChipRow from '@/components/common/ChipRow';
 import AppHeader from '@/components/navigation/AppHeader';
 import TripRow from '@/components/trips/TripRow';
-import TripsPagination from '@/components/trips/TripsPagination';
+import AppPagination from '@/components/common/AppPagination';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
 import { useTripsScreen } from '@/hooks/trips/useTripsScreen';
 import { styles } from './TripsScreen.styles';
@@ -74,7 +74,7 @@ export default function TripsScreen() {
             ))}
           </View>
         )}
-        {view.showPagination ? <TripsPagination pagination={view.pagination} /> : null}
+        {view.showPagination ? <AppPagination pagination={view.pagination} /> : null}
       </ScrollView>
     </SafeAreaView>
   );

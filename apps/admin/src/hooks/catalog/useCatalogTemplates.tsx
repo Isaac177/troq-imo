@@ -9,7 +9,7 @@ import { useCatalogError } from './useCatalogError';
 import { pageNumber, useCatalogParams } from './useCatalogParams';
 import { TEMPLATE_STATUSES, type CatalogTemplate } from '@/types/catalog/catalog';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 type Options = {
   timezone: string;

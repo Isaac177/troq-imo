@@ -8,7 +8,7 @@ import TaskActionsCell from '@/components/tasks/TaskActionsCell';
 import { createTask, listAdminOwners, listAdminProperties, listCities, listTasks, transitionTask } from '@/services/tasks/tasks.api';
 import { TASK_PRIORITIES, TASK_STATES, TASK_TYPES, type AdminOwner, type AdminProperty, type AdminTask, type TaskAction } from '@/types/tasks/tasks';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const KNOWN_ERRORS = ['FORBIDDEN', 'PERMISSION_MISSING', 'PROPERTY_NOT_FOUND', 'TASK_PROPERTY_REQUIRED', 'TASK_NOT_FOUND', 'TASK_VERSION_CONFLICT', 'TASK_TRANSITION_INVALID', 'PLATFORM_CANNOT_TAKE_TASK', 'TASK_TYPE_UNKNOWN', 'TASK_PRIORITY_UNKNOWN', 'TASK_ACTION_UNKNOWN', 'TASK_TYPE_FORBIDDEN', 'CHECKLIST_TOO_LONG', 'CHECKLIST_ITEM_TOO_LONG'];
 
 const stateTones: Record<string, StatusTone> = { OPEN: 'warning', IN_PROGRESS: 'info', DONE: 'success', CANCELLED: 'muted' };

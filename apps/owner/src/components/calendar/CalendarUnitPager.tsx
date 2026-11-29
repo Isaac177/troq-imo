@@ -1,22 +1,17 @@
-import { Button } from '@mungini/ui-web';
+import { Pagination } from '@mungini/ui-web';
 
 type Props = {
   page: number;
   pages: number;
   label?: string;
-  previousLabel: string;
-  nextLabel: string;
-  onPrevious: () => void;
-  onNext: () => void;
+  onPageChange: (page: number) => void;
 };
 
-export default function CalendarUnitPager({ page, pages, label, previousLabel, nextLabel, onPrevious, onNext }: Props) {
+export default function CalendarUnitPager({ page, pages, label, onPageChange }: Props) {
   return (
-    <div className="flex flex-wrap items-center gap-2 text-label text-muted-foreground">
-      {label ? <span>{label}</span> : null}
-      <Button variant="ghost" size="sm" disabled={page <= 1} onClick={onPrevious}>{previousLabel}</Button>
-      <span className="tabular-nums">{page} / {pages}</span>
-      <Button variant="ghost" size="sm" disabled={page >= pages} onClick={onNext}>{nextLabel}</Button>
+    <div>
+      {label ? <span className="text-label text-muted-foreground">{label}</span> : null}
+      <Pagination page={page} pageSize={1} total={pages} onPageChange={onPageChange} showTotal={false} />
     </div>
   );
 }

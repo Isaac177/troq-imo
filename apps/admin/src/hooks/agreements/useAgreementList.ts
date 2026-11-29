@@ -5,7 +5,7 @@ import type { AgreementTranslate } from '@/hooks/agreements/useAgreementCopy';
 import { listAgreements, listCities } from '@/services/agreements/agreements.api';
 import type { AgreementView } from '@/types/agreements/agreements';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const DENIED_ERRORS = ['PERMISSION_MISSING', 'FORBIDDEN'];
 
 export const useAgreementList = (translate: AgreementTranslate) => {

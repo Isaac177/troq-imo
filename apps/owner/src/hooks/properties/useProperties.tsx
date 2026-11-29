@@ -7,7 +7,7 @@ import { ownerApi, type PropertyView } from '@/services/owner/owner.api';
 import { createProperty, listCities, propertyLifecycle } from '@/services/properties/properties.api';
 import { propertyStatusView } from '@/utils/status/propertyStatus';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 export const useProperties = () => {
   const { t, i18n } = useTranslation('owner');

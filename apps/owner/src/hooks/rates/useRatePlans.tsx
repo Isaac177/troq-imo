@@ -8,7 +8,7 @@ import { ownerApi } from '@/services/owner/owner.api';
 import { createPlan, listPlans, listPolicies, listUnitTypes, updatePlan } from '@/services/rates/rates.api';
 import type { Policy, PropertyOption, RatePlan, UnitType } from '@/types/rates/rates';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const KNOWN_ERRORS = ['FORBIDDEN', 'CHOICE_INVALID', 'PERCENT_OUT_OF_RANGE', 'BASE_RATE_NOT_POSITIVE', 'BASE_RATE_OVERLAP', 'NO_BASE_RATE', 'RATE_PLAN_CHANGED', 'RATE_PLAN_NOT_FOUND', 'PERIOD_INVALID'];
 
 export const useRatePlans = () => {

@@ -22,13 +22,4 @@ export type TripRowModel = {
   coverLabel: string;
 };
 
-export type TripsPaginationModel = {
-  page: number;
-  pageLabel: string;
-  previousLabel: string;
-  nextLabel: string;
-  canPrevious: boolean;
-  canNext: boolean;
-  onPrevious: () => void;
-  onNext: () => void;
-};
+export type TripsPaginationModel = import('@/types/pagination/pagination').PaginationModel;

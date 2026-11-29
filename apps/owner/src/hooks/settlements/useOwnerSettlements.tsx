@@ -8,7 +8,7 @@ import { useCityTimezone } from '@/hooks/cases/useCityTimezone';
 import { listSettlements } from '@/services/settlements/settlements.api';
 import { SETTLEMENT_STATES, SETTLEMENT_STATE_TONES, type Settlement, type SettlementState } from '@/types/settlements/settlements';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const NAMESPACE = 'ownerSettlements';
 const KNOWN_ERRORS = ['FORBIDDEN', 'OWNER_REQUIRED', 'OWNER_NOT_FOUND'];
 

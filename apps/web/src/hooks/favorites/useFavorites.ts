@@ -63,7 +63,7 @@ export const useFavorites = () => {
     catch { setError(true); } finally { setBusy(false); }
   }, [client, selected, busy]);
 
-  return { status, city, cities, changeCity: (value: string) => { void setCity(value).catch(() => setError(true)); }, lists, items, selected, loading, loadingItems, error, busy, name, setName, create, remove, listPage, itemPage,
+  return { status, city, cities, changeCity: (value: string) => { void setCity(value).catch(() => setError(true)); }, lists, items, selected, loading, loadingItems, error, busy, name, setName, create, remove, listPage, itemPage, setListPage, setItemPage,
     select: (id: string) => { setSelected(id); setItemPage(1); },
     previousList: () => setListPage((v) => Math.max(1, v - 1)), nextList: () => setListPage((v) => v + 1),
     previousItem: () => setItemPage((v) => Math.max(1, v - 1)), nextItem: () => setItemPage((v) => v + 1),

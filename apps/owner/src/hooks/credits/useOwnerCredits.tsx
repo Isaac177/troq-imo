@@ -6,7 +6,7 @@ import { formatCdf, formatDateTime } from '@mungini/utils';
 import { getCreditLedger, getCreditSummary, listCities } from '@/services/credits/credits.api';
 import type { CreditLedgerRow, CreditSummary } from '@/types/credits/credits';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const TYPES = ['TOPUP', 'COMMISSION', 'REFUND', 'ADJUSTMENT'];
 
 export const useOwnerCredits = () => {

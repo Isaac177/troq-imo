@@ -6,7 +6,7 @@ import { getPostsSummary, listCities, listPosts } from '@/services/posts/posts.a
 import type { PostItem, PostSummary } from '@/types/posts/posts';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const STATUSES = ['PENDING', 'LIVE', 'PAUSED', 'CHANGES_REQUESTED', 'REJECTED', 'EXPIRED', 'DRAFT', 'REMOVED'];
 const KINDS = ['sale', 'rent_long', 'rent_nightly'];
 const TONES = { LIVE: 'success', PENDING: 'warning', PAUSED: 'muted', DRAFT: 'muted', EXPIRED: 'muted', REMOVED: 'muted', REJECTED: 'danger', CHANGES_REQUESTED: 'warning' } as const;
@@ -83,21 +83,24 @@ export const usePostQueue = () => {
       key: 'photo',
       header: labels.t('photos'),
       headerHidden: true,
+      hideBelow: 'sm',
       width: 72,
       cell: (row) => <Thumbnail src={row.coverPhotoUrl} alt={labels.title(row) || labels.propertyName(row)} />,
     },
     {
       key: 'title',
       header: labels.t('postTitle'),
+      className: 'max-w-0',
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
           <p className="truncate text-label text-muted-foreground">{row.ownerName} - {labels.kind(row.offerKind)}</p>
+          <p className="text-label tabular-nums sm:hidden">{formatCdf(row.price, labels.language, 0)}{row.pricePeriod === 'MONTH' ? ` ${labels.t('perMonth')}` : ''}</p>
           <div className="text-label sm:hidden"><StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /></div>
         </div>
       ),
     },
-    { key: 'price', header: labels.t('price'), align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatCdf(row.price, labels.language, 0)}{row.pricePeriod === 'MONTH' ? ` ${labels.t('perMonth')}` : ''}</span> },
+    { key: 'price', header: labels.t('price'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatCdf(row.price, labels.language, 0)}{row.pricePeriod === 'MONTH' ? ` ${labels.t('perMonth')}` : ''}</span> },
     { key: 'status', header: labels.t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /> },
     { key: 'reports', header: labels.t('reports'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums">{row.openReports}</span> },
     { key: 'updated', header: labels.t('updated'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.updatedAt, timezone)}</span> },

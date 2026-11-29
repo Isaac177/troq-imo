@@ -8,7 +8,7 @@ import { amenityColumns, groupColumns } from './catalogColumns';
 import { useCatalogEditor } from './useCatalogEditor';
 import { CATALOG_STATUSES, type AdminAmenity, type AdminAmenityGroup, type CatalogFilters, type CatalogTab } from '@/types/amenities/amenities';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const OPTIONS_PAGE_SIZE = 100;
 
 const isFailureCode = (code: string | null) => code === 'FORBIDDEN' || code === 'PERMISSION_MISSING';

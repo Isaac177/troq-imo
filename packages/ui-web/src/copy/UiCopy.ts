@@ -15,6 +15,9 @@ export type UiCopy = {
   pagination: {
     count: (total: number) => string;
     page: (page: number, pages: number) => string;
+    jumpToPage: string;
+    goToPage: string;
+    ofPages: (pages: number) => string;
     previous: string;
     next: string;
   };

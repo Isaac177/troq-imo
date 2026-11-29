@@ -9,7 +9,7 @@ export default function AppShell() {
   const shell = useAppShell();
 
   return (
-    <div className="min-h-dvh bg-muted">
+    <div className="h-dvh overflow-hidden bg-muted">
       <aside
         className={cn(
           'fixed inset-y-0 left-0 z-30 w-[240px] bg-muted transition-transform duration-200 ease-in-out lg:translate-x-0',
@@ -29,8 +29,8 @@ export default function AppShell() {
 
       {shell.menuOpen ? <button type="button" className="fixed inset-0 z-20 bg-scrim/40 transition-opacity duration-200 ease-in-out lg:hidden" aria-label={shell.common('closeMenu')} onClick={shell.closeMenu} /> : null}
 
-      <div className="lg:pl-[240px]">
-        <header className="sticky top-0 z-10 flex h-[52px] items-center gap-2 bg-muted px-3 md:px-5">
+      <div className="flex h-full min-h-0 flex-col lg:pl-[240px]">
+        <header className="relative z-10 flex h-[52px] shrink-0 items-center gap-2 bg-muted px-3 md:px-5">
           <Button variant="ghost" size="icon" onClick={shell.toggleMenu} aria-label={shell.common('openMenu')} title={shell.common('openMenu')} className="lg:hidden">
             <Menu aria-hidden="true" />
           </Button>
@@ -52,8 +52,10 @@ export default function AppShell() {
           <ThemeToggle lightLabel={shell.common('switchToLight')} darkLabel={shell.common('switchToDark')} />
           <AccountMenu name={shell.name} email={shell.email} common={shell.common} logout={shell.logout} language={shell.language} changeLanguage={shell.changeLanguage} />
         </header>
-        <main className="mx-2 mb-2 min-h-[calc(100dvh-60px)] rounded-2xl bg-background px-3 py-4 md:mx-3 md:mb-3 md:px-8 md:py-6">
-          <Outlet />
+        <main key={shell.activePath} className="mx-2 mb-2 min-h-0 flex-1 overflow-hidden rounded-2xl bg-background md:mx-3 md:mb-3">
+          <div className="h-full overflow-y-auto overscroll-contain px-3 py-4 md:px-8 md:py-6">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

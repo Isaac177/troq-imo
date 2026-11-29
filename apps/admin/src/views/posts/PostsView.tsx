@@ -9,7 +9,7 @@ export default function PostsView() {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <Section title={t('title')} description={t('subtitle')}>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           <StatCard label={t('pendingCount')} value={view.pending} icon={<Clock />} />
           <StatCard label={t('liveCount')} value={view.live} icon={<Megaphone />} />
           <StatCard label={t('openReports')} value={view.openReports} icon={<Flag />} />

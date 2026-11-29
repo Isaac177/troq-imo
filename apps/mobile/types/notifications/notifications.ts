@@ -19,13 +19,4 @@ export type NotificationRowModel = {
   onPress: () => void;
 };
 
-export type NotificationsPaginationModel = {
-  page: number;
-  pageLabel: string;
-  previousLabel: string;
-  nextLabel: string;
-  canPrevious: boolean;
-  canNext: boolean;
-  onPrevious: () => void;
-  onNext: () => void;
-};
+export type NotificationsPaginationModel = import('@/types/pagination/pagination').PaginationModel;

@@ -9,7 +9,7 @@ import NotificationSummaryCell from '@/components/notifications/NotificationSumm
 import { getUnreadCount, listCities, listNotifications, markAllNotificationsRead, markNotificationRead } from '@/services/notifications/notifications.api';
 import type { AdminNotification, NotificationFilter } from '@/types/notifications/notifications';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const KNOWN_ERRORS = ['NOTIFICATION_NOT_FOUND', 'LOCALE_INVALID', 'FORBIDDEN'];
 
 const isInternalLink = (link: string | null | undefined): link is string => Boolean(link && link.startsWith('/') && !link.startsWith('//'));

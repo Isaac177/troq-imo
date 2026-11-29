@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Button, Select, StatusDot, UnderlineTabs } from '@mungini/ui-web';
+import { Button, Pagination, Select, StatusDot, UnderlineTabs } from '@mungini/ui-web';
 import { useTrips } from '@/hooks/trips/useTrips';
 
 export const TripsView = () => {
@@ -50,7 +50,7 @@ export const TripsView = () => {
             );
           })}
         </section>}
-        {view.data && view.data.total > view.data.pageSize && <div className="flex items-center justify-between gap-2"><Button size="sm" variant="outline" disabled={view.page <= 1 || view.loading} onClick={view.previous}>{view.labels.previous}</Button><span className="text-label">{view.labels.page} {view.page}</span><Button size="sm" variant="outline" disabled={view.page * view.data.pageSize >= view.data.total || view.loading} onClick={view.next}>{view.labels.next}</Button></div>}
+        {view.data && view.data.total > view.data.pageSize ? <Pagination page={view.page} pageSize={view.data.pageSize} total={view.data.total} onPageChange={view.setPage} disabled={view.loading} /> : null}
       </>}
     </main>
   );

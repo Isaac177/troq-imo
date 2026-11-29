@@ -7,7 +7,7 @@ import { useTeamDirectory } from './useTeamDirectory';
 import { useTeamPropertyAccess } from './useTeamPropertyAccess';
 import { useTeamTransfers } from './useTeamTransfers';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const PROPERTY_PERMISSIONS = [
   'properties.read',
   'properties.write',

@@ -4,7 +4,7 @@ import AppButton from '@/components/common/AppButton';
 import ChipRow from '@/components/common/ChipRow';
 import AppHeader from '@/components/navigation/AppHeader';
 import NotificationRow from '@/components/notifications/NotificationRow';
-import NotificationsPagination from '@/components/notifications/NotificationsPagination';
+import AppPagination from '@/components/common/AppPagination';
 import { useNotificationsScreen } from '@/hooks/notifications/useNotificationsScreen';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
 import { styles } from './NotificationsScreen.styles';
@@ -63,7 +63,7 @@ export default function NotificationsScreen() {
             ))}
           </View>
         ) : null}
-        {view.showPagination ? <NotificationsPagination pagination={view.pagination} /> : null}
+        {view.showPagination ? <AppPagination pagination={view.pagination} /> : null}
       </ScrollView>
     </SafeAreaView>
   );

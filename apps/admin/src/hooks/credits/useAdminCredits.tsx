@@ -7,7 +7,7 @@ import { getCreditSummary, listCreditAccounts } from '@/services/credits/credits
 import type { CreditAccount, CreditStatus, CreditSummary } from '@/types/credits/credits';
 import { useCityTimezone } from '@/hooks/credits/useCityTimezone';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 const stateOf = (row: CreditAccount): CreditStatus => (!row.enabled ? 'DISABLED' : row.low ? 'LOW' : 'ENABLED');
 

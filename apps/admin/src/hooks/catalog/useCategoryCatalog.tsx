@@ -9,7 +9,7 @@ import { useCatalogError } from './useCatalogError';
 import { pageNumber, useCatalogParams } from './useCatalogParams';
 import { CATEGORY_STATUSES, type CatalogCategory } from '@/types/catalog/catalog';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 export const useCategoryCatalog = (timezone: string, onCatalogChanged: () => void) => {
   const { t, i18n } = useTranslation('adminCatalog');

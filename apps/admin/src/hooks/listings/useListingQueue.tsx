@@ -7,7 +7,7 @@ import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { listCities, listQueue } from '@/services/listings/listings.api';
 import type { QueueItem } from '@/types/listings/listings';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 export const useListingQueue = () => {
   const { t } = useTranslation('adminListings');
@@ -72,6 +72,7 @@ export const useListingQueue = () => {
     {
       key: 'property',
       header: translate('property'),
+      className: 'max-w-0',
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{row.propertyNameEn}</p>

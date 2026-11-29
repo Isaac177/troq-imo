@@ -6,7 +6,7 @@ import type { TableColumn } from '@mungini/ui-web';
 import { adminApi, type OwnerFigures } from '@/services/admin/admin.api';
 import type { components } from '@mungini/api';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const today = () => new Date().toISOString().slice(0, 10);
 
 export const useAdminDashboard = () => {

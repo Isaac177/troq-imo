@@ -149,6 +149,9 @@ export const useTripsScreen = () => {
     showPagination: Boolean(data && data.total > data.pageSize),
     pagination: {
       page,
+      pageCount: Math.max(1, Math.ceil((data?.total ?? 0) / (data?.pageSize || 1))),
+      disabled: loading,
+      onPageChange: setPage,
       pageLabel: t('page'),
       previousLabel: t('previous'),
       nextLabel: t('next'),

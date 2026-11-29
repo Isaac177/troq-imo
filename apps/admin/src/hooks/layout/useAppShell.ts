@@ -31,7 +31,7 @@ export const useAppShell = () => {
   }, [location.pathname]);
 
   const modules = moduleRegistry.filter((module) => (module.requires !== 'stays' || stays) && (!module.permission || can(module.permission)));
-  const name = [session?.user.firstName, session?.user.lastName].filter(Boolean).join(' ') || session?.user.email || '';
+  const name = [session?.user.firstName, session?.user.lastName].filter(Boolean).join(' ') || '';
 
   return {
     modules,
@@ -48,6 +48,7 @@ export const useAppShell = () => {
       void logout();
     },
     name,
+    email: session?.user.email || '',
     admin,
     common,
     language: i18n.language,

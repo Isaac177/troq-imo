@@ -1,4 +1,4 @@
-import { Button, Drawer } from '@mungini/ui-web';
+import { Button, Drawer, Pagination } from '@mungini/ui-web';
 import { useReservationDetails } from '@/hooks/reservations/useReservationDetails';
 
 type Props = { id: string | null; onClose: () => void };
@@ -94,11 +94,7 @@ export default function ReservationDetails({ id, onClose }: Props) {
           </section>
 
           {view.pageCount > 1 ? (
-            <div className="flex items-center justify-between gap-2">
-              <Button variant="ghost" size="sm" disabled={view.page <= 1 || view.loading} onClick={() => view.setPage(view.page - 1)}>{view.labels.previous}</Button>
-              <span className="text-label">{view.labels.page} {view.page} / {view.pageCount}</span>
-              <Button variant="ghost" size="sm" disabled={view.page >= view.pageCount || view.loading} onClick={() => view.setPage(view.page + 1)}>{view.labels.next}</Button>
-            </div>
+            <Pagination page={view.page} pageSize={1} total={view.pageCount} onPageChange={view.setPage} disabled={view.loading} showTotal={false} />
           ) : null}
         </div>
       ) : null}

@@ -7,7 +7,7 @@ import { listCities } from '@/services/posts/posts.api';
 import type { PlanPayment } from '@/types/plans/plans';
 import { usePlanLabels } from '@/hooks/plans/usePlanLabels';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const STATUSES = ['PENDING', 'APPROVED', 'REJECTED', 'CANCELLED'];
 const DECISIONS = ['APPROVE', 'REJECT'];
 const REASONS = ['PAYMENT_NOT_RECEIVED', 'AMOUNT_MISMATCH', 'REFERENCE_INVALID', 'DUPLICATE_REQUEST', 'OTHER'];

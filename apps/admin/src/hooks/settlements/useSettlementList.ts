@@ -5,7 +5,7 @@ import type { SettlementTranslate } from '@/hooks/settlements/useSettlementCopy'
 import { listSettlements } from '@/services/settlements/settlements.api';
 import type { Settlement } from '@/types/settlements/settlements';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 type Args = { ownerId: string; state: string; translate: SettlementTranslate };
 

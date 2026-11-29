@@ -11,7 +11,7 @@ import { ownerApi } from '@/services/owner/owner.api';
 import { listCities, listTasks, transitionTask } from '@/services/tasks/tasks.api';
 import type { OwnerTask, TaskAction, TaskActionItem, TaskPropertyOption, TaskState, TaskType } from '@/types/tasks/tasks';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 const STATES: TaskState[] = ['OPEN', 'IN_PROGRESS', 'DONE', 'CANCELLED'];
 const TYPES: TaskType[] = ['CHECK_IN', 'CHECK_OUT', 'HOUSEKEEPING', 'SERVICE_REQUEST', 'MAINTENANCE'];
 const OPERATIONS_PERMISSIONS = ['operations.checkin', 'operations.housekeeping', 'operations.maintenance'];

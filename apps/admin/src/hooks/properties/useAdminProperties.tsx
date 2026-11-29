@@ -6,7 +6,7 @@ import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { listProperties } from '@/services/properties/properties.api';
 import type { AdminProperty } from '@/types/properties/properties';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 export const useAdminProperties = () => {
   const { t, i18n } = useTranslation('adminProperties');
@@ -68,6 +68,7 @@ export const useAdminProperties = () => {
     {
       key: 'property',
       header: translate('property'),
+      className: 'max-w-0',
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{name(row)}</p>

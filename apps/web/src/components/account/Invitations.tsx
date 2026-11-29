@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@mungini/ui-web';
+import { Button, Pagination } from '@mungini/ui-web';
 import { useInvitations } from '@/hooks/account/useInvitations';
 
 export const Invitations = () => {
@@ -22,11 +22,7 @@ export const Invitations = () => {
           <Button size="sm" loading={view.accepting === invitation.id} disabled={view.accepting !== null} onClick={() => void view.accept(invitation.id)}>{view.labels.accept}</Button>
         </div>
       ))}
-      {view.data && view.data.total > view.data.pageSize && <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
-        <Button size="sm" variant="outline" disabled={view.page <= 1 || view.loading} onClick={view.previous}>{view.labels.previous}</Button>
-        <span className="text-label">{view.labels.page} {view.page}</span>
-        <Button size="sm" variant="outline" disabled={view.page * view.data.pageSize >= view.data.total || view.loading} onClick={view.next}>{view.labels.next}</Button>
-      </div>}
+      {view.data && view.data.total > view.data.pageSize ? <Pagination page={view.page} pageSize={view.data.pageSize} total={view.data.total} onPageChange={view.setPage} disabled={view.loading} /> : null}
     </section>
   );
 };

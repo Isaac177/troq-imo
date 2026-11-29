@@ -4,7 +4,7 @@ import { useSession } from '@mungini/session';
 import { useDebouncedValue } from '@mungini/ui-web';
 import { adminApi, type AdminOwnerView, type OwnerReferenceView } from '@/services/admin/admin.api';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 export const useOwners = () => {
   const { t } = useTranslation('admin');

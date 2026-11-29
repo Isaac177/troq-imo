@@ -208,6 +208,9 @@ export const useNotificationsScreen = () => {
     showPagination: Boolean(data && data.total > data.pageSize),
     pagination: {
       page,
+      pageCount: Math.max(1, Math.ceil((data?.total ?? 0) / (data?.pageSize || 1))),
+      disabled: loading,
+      onPageChange: changePage,
       pageLabel: tCommon('page'),
       previousLabel: tCommon('previous'),
       nextLabel: tCommon('next'),

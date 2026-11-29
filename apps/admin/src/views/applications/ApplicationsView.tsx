@@ -1,44 +1,12 @@
 import { Search } from 'lucide-react';
-import { Button, Dialog, EmptyState, Input, PagedTable, Section, Select, StatusDot, type TableColumn } from '@mungini/ui-web';
+import { Button, Dialog, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
 import { useApplications } from '@/hooks/applications/useApplications';
-import type { AdminApplicationView } from '@/services/admin/admin.api';
-
-const tones: Record<string, 'neutral' | 'info' | 'success' | 'danger' | 'muted'> = {
-  DRAFT: 'neutral',
-  PENDING_REVIEW: 'info',
-  APPROVED: 'success',
-  REJECTED: 'danger',
-  WITHDRAWN: 'muted',
-};
+import { useApplicationColumns } from '@/hooks/applications/useApplicationColumns';
 
 export default function ApplicationsView() {
   const view = useApplications();
 
-  const columns: TableColumn<AdminApplicationView>[] = [
-    {
-      key: 'applicant',
-      header: view.labels.application,
-      cell: (row) => (
-        <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.displayName}</p>
-          <p className="truncate text-label text-muted-foreground">{row.applicantName || row.applicantEmail || row.applicantUserId}</p>
-        </div>
-      ),
-    },
-    {
-      key: 'status',
-      header: view.labels.status,
-      cell: (row) => <StatusDot tone={tones[row.status] ?? 'muted'} label={view.labels.statusLabel(row.status)} />,
-      align: 'right',
-    },
-    {
-      key: 'submitted',
-      header: view.labels.submitted,
-      cell: (row) => (row.submittedAt ? row.submittedAt.slice(0, 10) : ''),
-      align: 'right',
-      hideBelow: 'sm',
-    },
-  ];
+  const columns = useApplicationColumns(view);
 
   return (
     <>
