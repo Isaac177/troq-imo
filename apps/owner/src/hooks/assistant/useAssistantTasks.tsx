@@ -4,11 +4,13 @@ import { StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
 import { useAssistantLabels } from '@/hooks/assistant/useAssistantLabels';
+import { IMAGE_TYPES, MAX_IMAGE_BYTES, readBase64 } from '@/utils/media/readBase64';
 import { createAssistantTask, getAssistantStatus, listAssistantTasks } from '@/services/assistant/assistant.api';
 import { listCities } from '@/services/properties/properties.api';
 import type { AssistantTask } from '@/types/assistant/assistant';
 
 const PAGE_SIZE = 10;
+const MAX_ATTACHMENTS = 6;
 const STATUSES = ['QUEUED', 'WORKING', 'NEEDS_INFORMATION', 'READY_FOR_REVIEW', 'COMPLETED', 'FAILED', 'CANCELLED'];
 const TONES = { COMPLETED: 'success', READY_FOR_REVIEW: 'success', NEEDS_INFORMATION: 'warning', WORKING: 'warning', QUEUED: 'muted', CANCELLED: 'muted', FAILED: 'danger' } as const;
 
@@ -31,6 +33,7 @@ export const useAssistantTasks = () => {
   const [request, setRequest] = useState('');
   const [allowSubmit, setAllowSubmit] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
   const propertyId = params.get('property') ?? undefined;
   const offerId = params.get('post') ?? undefined;
 
@@ -82,7 +85,15 @@ export const useAssistantTasks = () => {
     if (!ownerId || !request.trim()) return;
     setBusy(true);
     setError(null);
-    const result = await createAssistantTask(client, { ownerId, request: request.trim(), propertyId, offerId, locale: labels.language, allowSubmit });
+    let attachments: { fileName: string; mimeType: string; contentBase64: string }[];
+    try {
+      attachments = await Promise.all(files.map(async (file) => ({ fileName: file.name, mimeType: file.type, contentBase64: await readBase64(file) })));
+    } catch {
+      setBusy(false);
+      setError(labels.error('AGENT_ATTACHMENT_INVALID'));
+      return;
+    }
+    const result = await createAssistantTask(client, { ownerId, request: request.trim(), propertyId, offerId, locale: labels.language, allowSubmit, attachments });
     setBusy(false);
     if (result.error || !result.data) {
       setError(labels.error(result.error));
@@ -108,6 +119,13 @@ export const useAssistantTasks = () => {
 
   return {
     labels, owners, ownerId, setOwnerId, status, setStatus, page, setPage, pageSize: PAGE_SIZE, items, total, loading, error, configured, columns,
+    files, maxAttachments: MAX_ATTACHMENTS,
+    addFiles: (picked: File[]) => {
+      const valid = picked.filter((file) => IMAGE_TYPES.includes(file.type) && file.size <= MAX_IMAGE_BYTES);
+      if (valid.length < picked.length) setError(labels.error('AGENT_ATTACHMENT_INVALID'));
+      setFiles((current) => [...current, ...valid].slice(0, MAX_ATTACHMENTS));
+    },
+    removeFile: (index: number) => setFiles((current) => current.filter((_, position) => position !== index)),
     request, setRequest, allowSubmit, setAllowSubmit, busy, submit,
     hasContext: Boolean(propertyId || offerId),
     contextLabel: propertyId ? t('contextProperty') : offerId ? t('contextPost') : '',

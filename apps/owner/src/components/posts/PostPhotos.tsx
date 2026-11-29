@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowUp, ImagePlus, Star, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Images, ImagePlus, Star, Trash2 } from 'lucide-react';
 import { Button, ConfirmDialog, Dialog, Skeleton } from '@mungini/ui-web';
 import BatchUploadPanel from '@/components/media/BatchUploadPanel';
+import PostPropertyPhotos from '@/components/posts/PostPropertyPhotos';
 import { usePostPhotos } from '@/hooks/posts/usePostPhotos';
 import type { Post } from '@/types/posts/posts';
 
@@ -14,7 +15,12 @@ export default function PostPhotos({ post, onChanged }: Props) {
     <div className="border-t border-border pt-3">
       <div className="flex items-center justify-between gap-2">
         <p className="text-body font-semibold text-foreground">{t('photos')}</p>
-        {view.editable ? <Button size="sm" variant="outline" icon={<ImagePlus />} collapseLabel aria-label={t('addPhoto')} title={t('addPhoto')} onClick={view.openUpload}>{t('addPhoto')}</Button> : null}
+        {view.editable ? (
+          <div className="flex gap-2">
+            <Button size="sm" variant="outline" icon={<Images />} collapseLabel aria-label={t('usePropertyPhotos')} title={t('usePropertyPhotos')} onClick={() => view.setReuseOpen(true)}>{t('usePropertyPhotos')}</Button>
+            <Button size="sm" variant="outline" icon={<ImagePlus />} collapseLabel aria-label={t('addPhoto')} title={t('addPhoto')} onClick={view.openUpload}>{t('addPhoto')}</Button>
+          </div>
+        ) : null}
       </div>
       {view.error ? <p role="alert" className="mt-2 text-label text-destructive">{view.error}</p> : null}
       {view.notice ? <p role="status" className="mt-2 text-label text-muted-foreground">{view.notice}</p> : null}
@@ -55,6 +61,8 @@ export default function PostPhotos({ post, onChanged }: Props) {
           }}
         />
       </Dialog>
+
+      <PostPropertyPhotos post={post} open={view.reuseOpen} onOpenChange={view.setReuseOpen} onAttached={view.afterAttach} />
 
       <ConfirmDialog
         open={view.removeTarget !== null}

@@ -1225,10 +1225,35 @@
         ],
         "type": "object"
       },
+      "AgentAttachmentInput": {
+        "properties": {
+          "contentBase64": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fileName",
+          "mimeType",
+          "contentBase64"
+        ],
+        "type": "object"
+      },
       "AgentCreateTaskInput": {
         "properties": {
           "allowSubmit": {
             "type": "boolean"
+          },
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/AgentAttachmentInput"
+            },
+            "type": "array"
           },
           "idempotencyKey": {
             "type": [
@@ -1385,9 +1410,21 @@
       },
       "AgentTaskDetailView": {
         "properties": {
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/AttachmentView"
+            },
+            "type": "array"
+          },
           "links": {
             "items": {
               "$ref": "#/components/schemas/AgentLinkView"
+            },
+            "type": "array"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/ObservationView"
             },
             "type": "array"
           },
@@ -1408,7 +1445,9 @@
           }
         },
         "required": [
+          "attachments",
           "links",
+          "observations",
           "questions",
           "steps",
           "task"
@@ -2070,6 +2109,33 @@
         },
         "required": [
           "propertyMediaIds"
+        ],
+        "type": "object"
+      },
+      "AttachmentView": {
+        "properties": {
+          "attachedId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "attachedType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "fileName"
         ],
         "type": "object"
       },
@@ -20907,6 +20973,32 @@
           "body",
           "priority",
           "read",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "ObservationView": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "observation": {},
+          "recordId": {
+            "type": "string"
+          },
+          "recordType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "recordType",
+          "recordId",
+          "observation",
           "createdAt"
         ],
         "type": "object"

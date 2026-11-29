@@ -74,7 +74,15 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentCreateTaskInput)
     }
     let locale = if input.locale.as_deref() == Some("fr") { "fr" } else { "en" };
     let task_id = new_id("agent-task");
-    let mut tx = pool.begin().await?;
+    let stored = crate::attachments::store_all(&kernel.storage, actor.city, &input.attachments).await?;
+    let mut tx = match pool.begin().await {
+        Ok(tx) => tx,
+        Err(error) => {
+            crate::attachments::discard(&kernel.storage, &stored).await;
+            return Err(error.into());
+        }
+    };
+    let created = async {
     sqlx::query(
         "INSERT INTO agent_tasks (id, city_id, owner_id, user_id, user_role, status, request, locale, allow_submit, property_id, offer_id, idempotency_key)
          VALUES ($1, $2, $3, $4, $5, 'QUEUED', $6, $7, $8, $9, $10, $11)",
@@ -100,7 +108,15 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentCreateTaskInput)
         change: json!({ "ownerId": input.owner_id, "propertyId": input.property_id, "offerId": input.offer_id }),
     })
     .await?;
+    crate::attachments::insert_all(&mut tx, &task_id, &stored).await?;
     tx.commit().await?;
+    Ok::<(), Error>(())
+    }
+    .await;
+    if let Err(error) = created {
+        crate::attachments::discard(&kernel.storage, &stored).await;
+        return Err(error);
+    }
     let row = queries::find(pool, &task_id).await?;
     Ok(own_task(actor, row)?.into_view())
 }
@@ -122,7 +138,9 @@ pub async fn detail(kernel: &Kernel, actor: &Actor, task_id: &str) -> Result<Age
     let steps = queries::steps(pool, task_id).await?;
     let questions = queries::questions(pool, task_id).await?;
     let links = crate::links::from_steps(&steps);
-    Ok(AgentTaskDetailView { task: row.into_view(), steps, questions, links })
+    let observations = queries::observations(pool, task_id).await?;
+    let attachments = queries::attachment_views(pool, task_id).await?;
+    Ok(AgentTaskDetailView { task: row.into_view(), steps, questions, links, observations, attachments })
 }
 
 pub async fn answer(kernel: &Kernel, actor: &Actor, task_id: &str, input: AgentAnswerInput) -> Result<AgentTaskDetailView> {

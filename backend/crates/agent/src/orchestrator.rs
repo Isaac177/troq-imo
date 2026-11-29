@@ -96,7 +96,7 @@ async fn drive(kernel: &Kernel, client: &reqwest::Client, config: &AgentConfig, 
             let actor = rebuild_actor(kernel, task).await?;
             let arguments: Value = serde_json::from_str(&call.arguments).unwrap_or(Value::Null);
             position += 1;
-            let ctx = ToolContext { kernel, actor: &actor, task };
+            let ctx = ToolContext { kernel, actor: &actor, task, client };
             let result = if arguments.is_object() { tools::dispatch(&ctx, &call.name, &arguments).await } else { Err("AGENT_TOOL_ARGUMENTS_INVALID".to_string()) };
             let (content, ending) = match result {
                 Ok(outcome) => {

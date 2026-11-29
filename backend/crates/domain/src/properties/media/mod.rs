@@ -4,6 +4,7 @@ pub mod handler;
 pub mod kind;
 mod queries;
 mod rejection;
+mod sources;
 pub mod service;
 mod storage;
 pub mod types;
@@ -14,3 +15,4 @@ pub use validation::{check_image, clean_alt_text, ImageRejection, ImageType, ALT
 
 pub use cover::cover_for_unit_type;
 pub use queries::key_in_use;
+pub use sources::{property_photo_sources, PhotoSource};

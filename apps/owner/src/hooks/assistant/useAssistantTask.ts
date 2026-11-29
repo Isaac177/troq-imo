@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
+import { parseObservation } from '@/utils/assistant/observation';
 import { useAssistantLabels } from '@/hooks/assistant/useAssistantLabels';
 import { answerAssistantTask, cancelAssistantTask, getAssistantTask, retryAssistantTask } from '@/services/assistant/assistant.api';
 import { listCities } from '@/services/properties/properties.api';
@@ -104,6 +105,23 @@ export const useAssistantTask = () => {
     canRetry: status === 'FAILED',
     openQuestions: detail?.questions.filter((question) => question.status === 'OPEN') ?? [],
     errorLabel: detail?.task.errorCode ? labels.error(detail.task.errorCode) : '',
+    observations: (detail?.observations ?? []).map((item) => {
+      const parsed = parseObservation(item.observation);
+      const key = (prefix: string, code: string) => {
+        const path = `${prefix}.${code}`;
+        const label = t(path);
+        return label === path ? code : label;
+      };
+      return {
+        id: item.id,
+        room: key('rooms', parsed.room),
+        condition: key('conditions', parsed.condition),
+        description: labels.language === 'fr' ? parsed.descriptionFr || parsed.descriptionEn : parsed.descriptionEn || parsed.descriptionFr,
+        features: parsed.features,
+        issues: parsed.issues,
+        confidence: parsed.confidence === null ? '' : `${Math.round(parsed.confidence * 100)}%`,
+      };
+    }),
     stepLabel: (tool: string) => labels.tool(tool),
     linkLabel: (recordType: string) => (recordType === 'property' ? t('openProperty') : t('openPost')),
     time: (value: string) => formatDateTime(value, timezone),

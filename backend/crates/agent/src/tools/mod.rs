@@ -1,5 +1,7 @@
+mod attach;
 mod context;
 mod definitions;
+mod photos;
 mod read;
 mod write;
 
@@ -15,6 +17,7 @@ pub struct ToolContext<'a> {
     pub kernel: &'a Kernel,
     pub actor: &'a Actor,
     pub task: &'a TaskRow,
+    pub client: &'a reqwest::Client,
 }
 
 pub enum Ending {
@@ -46,6 +49,8 @@ pub async fn dispatch(ctx: &ToolContext<'_>, name: &str, arguments: &Value) -> R
         "get_property_posts" => read::get_property_posts(ctx, arguments).await,
         "get_property_type_catalog" => read::property_type_catalog(ctx).await,
         "get_post_readiness" => read::post_readiness(ctx, arguments).await,
+        "analyze_photos" => photos::analyze(ctx, arguments).await,
+        "attach_photos" => attach::attach_photos(ctx, arguments).await,
         "create_property_draft" => write::create_property(ctx, arguments).await,
         "create_post_draft" => write::create_post(ctx, arguments).await,
         "update_post_draft" => write::update_post(ctx, arguments).await,

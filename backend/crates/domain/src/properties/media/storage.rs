@@ -9,6 +9,7 @@ pub enum ImageFolder {
     Property,
     Template,
     Offer,
+    Agent,
 }
 
 impl ImageFolder {
@@ -17,6 +18,7 @@ impl ImageFolder {
             Self::Property => "stays/properties",
             Self::Template => "stays/templates",
             Self::Offer => "offers",
+            Self::Agent => "agent/attachments",
         }
     }
 }

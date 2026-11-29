@@ -13,13 +13,15 @@ pub async fn complete(
     tools: &[Value],
 ) -> Result<Completion, &'static str> {
     let Some(key) = config.api_key.as_deref() else { return Err(PROVIDER_UNAVAILABLE) };
-    let body = json!({
+    let mut body = json!({
         "model": config.model,
         "messages": messages,
-        "tools": tools,
-        "tool_choice": "auto",
         "temperature": 0.2,
     });
+    if !tools.is_empty() {
+        body["tools"] = json!(tools);
+        body["tool_choice"] = json!("auto");
+    }
     let response = client
         .post(format!("{}/chat/completions", config.base_url.trim_end_matches('/')))
         .bearer_auth(key)

@@ -1,7 +1,5 @@
 import { useState } from 'react';
-
-const MAX_BYTES = 5 * 1024 * 1024;
-const TYPES = ['image/jpeg', 'image/png'];
+import { IMAGE_TYPES as TYPES, MAX_IMAGE_BYTES as MAX_BYTES, readBase64 } from '@/utils/media/readBase64';
 
 export type UploadPayload = { fileName: string; mimeType: string; contentBase64: string; altEn: string; altFr: string };
 export type UploadItem = { key: string; file: File; status: 'pending' | 'uploading' | 'done' | 'error'; error: string | null; altEn: string; altFr: string };
@@ -14,16 +12,6 @@ type Options = {
   onUploaded: () => Promise<void> | void;
   maxFiles: number;
 };
-
-const readBase64 = (file: File) => new Promise<string>((resolve, reject) => {
-  const reader = new FileReader();
-  reader.onload = () => {
-    const value = typeof reader.result === 'string' ? reader.result : '';
-    resolve(value.includes(',') ? value.slice(value.indexOf(',') + 1) : value);
-  };
-  reader.onerror = () => reject(new Error('read'));
-  reader.readAsDataURL(file);
-});
 
 export const useBatchUpload = ({ upload, invalidSize, invalidType, unreadable, onUploaded, maxFiles }: Options) => {
   const [items, setItems] = useState<UploadItem[]>([]);

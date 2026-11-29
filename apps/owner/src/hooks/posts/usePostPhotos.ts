@@ -17,6 +17,7 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [reuseOpen, setReuseOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [removeTarget, setRemoveTarget] = useState<PostPhoto | null>(null);
   const editable = ['DRAFT', 'CHANGES_REQUESTED', 'PAUSED'].includes(post.status);
@@ -57,6 +58,11 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
     },
   });
 
+  const afterAttach = async () => {
+    await load();
+    await afterChange(labels.translate('photosAttached'));
+  };
+
   const openUpload = () => {
     batch.reset();
     setOpen(true);
@@ -96,7 +102,7 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
   };
 
   return {
-    photos, loading, error, notice, editable, open, setOpen, openUpload, batch, reload: load,
+    photos, loading, error, notice, editable, open, setOpen, openUpload, batch, reuseOpen, setReuseOpen, afterAttach, reload: load,
     busy, setCover, move, removeTarget, setRemoveTarget, confirmRemove,
     altFor: (photo: PostPhoto) => (labels.language === 'fr' ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || photo.fileName,
     t: labels.translate,

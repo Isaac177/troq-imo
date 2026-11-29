@@ -3583,6 +3583,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/media/from-property": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_media_attach"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/owners/{ownerId}/offers/{offerId}/media/{mediaId}": {
         parameters: {
             query?: never;
@@ -5798,6 +5814,11 @@ export interface components {
             questionId: string;
             answer: string;
         };
+        AgentAttachmentInput: {
+            fileName: string;
+            mimeType: string;
+            contentBase64: string;
+        };
         AgentCreateTaskInput: {
             ownerId: string;
             request: string;
@@ -5806,6 +5827,7 @@ export interface components {
             locale?: string | null;
             allowSubmit?: boolean;
             idempotencyKey?: string | null;
+            attachments?: components["schemas"]["AgentAttachmentInput"][];
         };
         AgentLinkView: {
             recordType: string;
@@ -5838,6 +5860,8 @@ export interface components {
             steps: components["schemas"]["AgentStepView"][];
             questions: components["schemas"]["AgentQuestionView"][];
             links: components["schemas"]["AgentLinkView"][];
+            observations: components["schemas"]["ObservationView"][];
+            attachments: components["schemas"]["AttachmentView"][];
         };
         AgentTaskView: {
             id: string;
@@ -5882,6 +5906,9 @@ export interface components {
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
+        };
+        AttachPropertyMediaInput: {
+            propertyMediaIds: string[];
         };
         CreateOfferReportInput: {
             note?: string;
@@ -6775,6 +6802,24 @@ export interface components {
                 status: string;
                 url?: string | null;
             };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_OfferMediaView: {
+            data: {
+                altEn: string;
+                altFr: string;
+                createdAt: string;
+                fileName: string;
+                id: string;
+                isCover: boolean;
+                mimeType: string;
+                offerId: string;
+                position: number;
+                sizeBytes: number;
+                status: string;
+                url?: string | null;
+            }[];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
@@ -9667,6 +9712,19 @@ export interface components {
         };
         OfferMediaRemoved: {
             mediaId: string;
+        };
+        AttachmentView: {
+            id: string;
+            fileName: string;
+            attachedType?: string | null;
+            attachedId?: string | null;
+        };
+        ObservationView: {
+            createdAt: string;
+            id: string;
+            observation: unknown;
+            recordId: string;
+            recordType: string;
         };
         OfferMediaView: {
             altEn: string;
@@ -21455,6 +21513,64 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_media_attach: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttachPropertyMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_OfferMediaView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

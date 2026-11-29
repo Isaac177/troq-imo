@@ -14,6 +14,7 @@ mod handler_public;
 mod jobs;
 mod media_attach;
 mod media_service;
+mod media_sources;
 mod media_view;
 mod messages;
 mod owner_view;
@@ -43,11 +44,13 @@ use kernel::KernelState;
 use utoipa::OpenApi;
 
 pub use jobs::{expire_offers, remind_expiring};
+pub use media_service::add as add_offer_media;
+pub use media_sources::offer_photo_sources;
 pub use owner_view::OfferOwnerView;
 pub use readiness_check::{offer_readiness, OfferReadiness};
 pub use service::{create as create_offer, owner_detail as offer_detail, owner_list as offer_list, update as update_offer};
 pub use service_lifecycle::submit as submit_offer;
-pub use types::{CreateOfferInput, OfferActionInput, OwnerOfferQuery, UpdateOfferInput};
+pub use types::{AddOfferMediaInput, CreateOfferInput, OfferActionInput, OwnerOfferQuery, UpdateOfferInput};
 
 pub fn public_routes<S>() -> Router<S>
 where

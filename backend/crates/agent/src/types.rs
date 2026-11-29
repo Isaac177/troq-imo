@@ -13,6 +13,7 @@ pub const CANCELLED: &str = "CANCELLED";
 pub const STATUSES: [&str; 7] = [QUEUED, WORKING, NEEDS_INFORMATION, READY_FOR_REVIEW, COMPLETED, FAILED, CANCELLED];
 pub const REQUEST_LIMIT: usize = 4000;
 pub const ANSWER_LIMIT: usize = 2000;
+pub const ATTACHMENT_LIMIT: usize = 6;
 
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -24,7 +25,17 @@ pub struct AgentCreateTaskInput {
     pub locale: Option<String>,
     #[serde(default)]
     pub allow_submit: bool,
+    #[serde(default)]
+    pub attachments: Vec<AgentAttachmentInput>,
     pub idempotency_key: Option<String>,
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentAttachmentInput {
+    pub file_name: String,
+    pub mime_type: String,
+    pub content_base64: String,
 }
 
 #[derive(Debug, Deserialize, ToSchema)]
@@ -140,6 +151,35 @@ pub struct AgentQuestionView {
     pub answered_at: Option<DateTime<Utc>>,
 }
 
+#[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AttachmentView {
+    pub id: String,
+    pub file_name: String,
+    pub attached_type: Option<String>,
+    pub attached_id: Option<String>,
+}
+
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct AttachmentRow {
+    pub id: String,
+    pub file_name: String,
+    pub mime_type: String,
+    pub storage_key: String,
+    pub attached_type: Option<String>,
+    pub attached_id: Option<String>,
+}
+
+#[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ObservationView {
+    pub id: String,
+    pub record_type: String,
+    pub record_id: String,
+    pub observation: serde_json::Value,
+    pub created_at: DateTime<Utc>,
+}
+
 #[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AgentLinkView {
@@ -155,4 +195,6 @@ pub struct AgentTaskDetailView {
     pub steps: Vec<AgentStepView>,
     pub questions: Vec<AgentQuestionView>,
     pub links: Vec<AgentLinkView>,
+    pub observations: Vec<ObservationView>,
+    pub attachments: Vec<AttachmentView>,
 }

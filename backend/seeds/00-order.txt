@@ -72,5 +72,8 @@ announcements/13-media-goma.sql
 announcements/14-media-kin.sql
 announcements/15-threads-more.sql
 announcements/16-reveals-reports-more.sql
+announcements/17-offer-media-reuse.sql
 plans/01-plans.sql
 agent/01-tasks.sql
+agent/02-observations.sql
+agent/03-attachments.sql

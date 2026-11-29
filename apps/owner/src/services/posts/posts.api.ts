@@ -81,3 +81,12 @@ export const removePostPhoto = async (client: SessionClient, ownerId: string, of
   if (response.error) return fail(response.error);
   return { data: null, error: null };
 };
+
+export const attachPropertyPhotos = async (client: SessionClient, ownerId: string, offerId: string, propertyMediaIds: string[]): Promise<RequestResult<PostPhoto[]>> => {
+  const response = await client.api.POST('/api/owner/owners/{ownerId}/offers/{offerId}/media/from-property', {
+    params: { path: { ownerId, offerId } },
+    body: { propertyMediaIds },
+  });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};

@@ -194,3 +194,65 @@ pub async fn end_status(pool: &PgPool, task_id: &str) -> Result<&'static str> {
         .await?;
     Ok(if drafted && !submitted { READY_FOR_REVIEW } else { COMPLETED })
 }
+
+pub async fn save_observation(pool: &PgPool, task_id: &str, record_type: &str, record_id: &str, observation: &Value, model: &str) -> Result<()> {
+    sqlx::query(
+        "INSERT INTO agent_observations (id, task_id, record_type, record_id, observation, model)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (task_id, record_type, record_id) DO UPDATE SET observation = EXCLUDED.observation, model = EXCLUDED.model, created_at = now()",
+    )
+    .bind(kernel::ids::new_id("agent-obs"))
+    .bind(task_id)
+    .bind(record_type)
+    .bind(record_id)
+    .bind(observation)
+    .bind(model)
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+pub async fn observations(pool: &PgPool, task_id: &str) -> Result<Vec<ObservationView>> {
+    Ok(sqlx::query_as::<_, ObservationView>(
+        "SELECT id, record_type, record_id, observation, created_at FROM agent_observations WHERE task_id = $1 ORDER BY created_at, id",
+    )
+    .bind(task_id)
+    .fetch_all(pool)
+    .await?)
+}
+
+pub async fn attachment_views(pool: &PgPool, task_id: &str) -> Result<Vec<AttachmentView>> {
+    Ok(sqlx::query_as::<_, AttachmentView>(
+        "SELECT id, file_name, attached_type, attached_id FROM agent_attachments WHERE task_id = $1 ORDER BY position",
+    )
+    .bind(task_id)
+    .fetch_all(pool)
+    .await?)
+}
+
+pub async fn attachment_rows(pool: &PgPool, task_id: &str) -> Result<Vec<AttachmentRow>> {
+    Ok(sqlx::query_as::<_, AttachmentRow>(
+        "SELECT id, file_name, mime_type, storage_key, attached_type, attached_id FROM agent_attachments WHERE task_id = $1 ORDER BY position",
+    )
+    .bind(task_id)
+    .fetch_all(pool)
+    .await?)
+}
+
+pub async fn mark_attached(pool: &PgPool, attachment_id: &str, record_type: &str, record_id: &str) -> Result<()> {
+    sqlx::query("UPDATE agent_attachments SET attached_type = $2, attached_id = $3 WHERE id = $1")
+        .bind(attachment_id)
+        .bind(record_type)
+        .bind(record_id)
+        .execute(pool)
+        .await?;
+    Ok(())
+}
+
+pub async fn observation_for(pool: &PgPool, task_id: &str, record_id: &str) -> Result<Option<Value>> {
+    Ok(sqlx::query_scalar("SELECT observation FROM agent_observations WHERE task_id = $1 AND record_id = $2")
+        .bind(task_id)
+        .bind(record_id)
+        .fetch_optional(pool)
+        .await?)
+}

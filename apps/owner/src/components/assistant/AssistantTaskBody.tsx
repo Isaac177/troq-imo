@@ -19,6 +19,16 @@ export default function AssistantTaskBody({ view }: Props) {
         <p className="text-label text-muted-foreground">{t('request')}</p>
         <p className="whitespace-pre-line text-body text-foreground">{detail.task.request}</p>
       </div>
+      {detail.attachments.length > 0 ? (
+        <div className="flex flex-col gap-1">
+          <p className="text-label text-muted-foreground">{t('attachments')}</p>
+          <ul className="flex flex-col">
+            {detail.attachments.map((item) => (
+              <li key={item.id} className="text-body text-foreground">{item.fileName}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {detail.task.summary ? (
         <div className="flex flex-col gap-1">
           <p className="text-label text-muted-foreground">{t('summary')}</p>
@@ -41,6 +51,22 @@ export default function AssistantTaskBody({ view }: Props) {
           ))}
         </div>
       </div>
+      {view.observations.length > 0 ? (
+        <div className="flex flex-col gap-2">
+          <p className="text-body font-semibold text-foreground">{t('observations')}</p>
+          <p className="text-label text-muted-foreground">{t('observationsNote')}</p>
+          <ul className="flex flex-col divide-y divide-border">
+            {view.observations.map((item) => (
+              <li key={item.id} className="flex flex-col gap-1 py-2">
+                <p className="text-body font-medium text-foreground">{item.room} - {item.condition}{item.confidence ? ` - ${t('confidence')} ${item.confidence}` : ''}</p>
+                {item.description ? <p className="text-body text-foreground">{item.description}</p> : null}
+                {item.features.length > 0 ? <p className="text-label text-muted-foreground">{t('features')}: {item.features.join(', ')}</p> : null}
+                {item.issues.length > 0 ? <p className="text-label text-muted-foreground">{t('issues')}: {item.issues.join(', ')}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <div className="flex flex-wrap gap-2">
         {view.canCancel ? <Button variant="outline" size="sm" loading={view.busy} onClick={() => void view.cancel()}>{t('cancel')}</Button> : null}
         {view.canRetry ? <Button variant="primary" size="sm" loading={view.busy} onClick={() => void view.retry()}>{t('retry')}</Button> : null}

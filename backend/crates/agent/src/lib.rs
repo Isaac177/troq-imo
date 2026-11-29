@@ -1,3 +1,4 @@
+mod attachments;
 mod config;
 mod handler;
 mod http;
@@ -11,6 +12,7 @@ mod service;
 mod tools;
 mod types;
 
+use axum::extract::DefaultBodyLimit;
 use axum::routing::{get, post};
 use axum::Router;
 use kernel::kernel::Kernel;
@@ -19,6 +21,8 @@ use utoipa::OpenApi;
 
 pub use config::AgentConfig;
 pub use messages::*;
+
+const CREATE_BODY_LIMIT: usize = 40 * 1024 * 1024;
 
 #[derive(OpenApi)]
 #[openapi(paths(handler::status, handler::list, handler::create, handler::get, handler::answer, handler::cancel, handler::retry))]
@@ -34,7 +38,7 @@ where
 {
     Router::new()
         .route("/agent/status", get(handler::status::<S>))
-        .route("/agent/tasks", get(handler::list::<S>).post(handler::create::<S>))
+        .route("/agent/tasks", get(handler::list::<S>).post(handler::create::<S>).layer(DefaultBodyLimit::max(CREATE_BODY_LIMIT)))
         .route("/agent/tasks/:task_id", get(handler::get::<S>))
         .route("/agent/tasks/:task_id/answers", post(handler::answer::<S>))
         .route("/agent/tasks/:task_id/cancel", post(handler::cancel::<S>))
