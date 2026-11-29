@@ -96,9 +96,9 @@ mod tests {
 
     #[test]
     fn decision_payload_keeps_reason_and_guidance() {
-        let data = decision_data(offer_data("o1", "h1", None, "Villa", "Villa FR"), Some("DUPLICATE"), Some("See the other ad."));
+        let data = decision_data(offer_data("o1", "h1", None, "Villa", "Villa FR"), Some("DUPLICATE"), Some("See the other post."));
         assert_eq!(data["reasonCode"], "DUPLICATE");
-        assert_eq!(data["guidance"], "See the other ad.");
+        assert_eq!(data["guidance"], "See the other post.");
         assert!(data["ownerUserId"].is_null());
     }
 }

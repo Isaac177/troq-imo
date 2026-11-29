@@ -11,7 +11,7 @@ export const getOwnerContact = async (client: SessionClient, ownerId: string): P
   return { data: response.data.data, error: null };
 };
 
-export const updateOwnerContact = async (client: SessionClient, ownerId: string, input: { guestContactEmail: string; guestContactPhone: string }): Promise<RequestResult<Contact>> => {
+export const updateOwnerContact = async (client: SessionClient, ownerId: string, input: { guestContactEmail: string; guestContactPhone: string; whatsappNumber: string | null }): Promise<RequestResult<Contact>> => {
   const response = await client.api.PATCH('/api/owner/owners/{ownerId}/contact', { params: { path: { ownerId } }, body: input });
   if (response.error || !response.data) return { data: null, error: apiErrorCode(response.error) };
   return { data: response.data.data, error: null };

@@ -2,6 +2,7 @@
 pub mod identity;
 pub mod owners;
 pub mod announcements;
+pub mod plans;
 pub mod properties;
 pub mod guests;
 pub mod reviews;

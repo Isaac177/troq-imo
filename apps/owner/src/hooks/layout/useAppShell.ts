@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
+import { useProduct } from '@/hooks/layout/useProduct';
 import { moduleRegistry } from '@/modules/registry';
 
 export const useAppShell = () => {
@@ -11,6 +12,7 @@ export const useAppShell = () => {
   const { session, city, setCity, logout, client, can } = useSession();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { stays } = useProduct();
   const [cities, setCities] = useState<{ value: string; label: string }[]>([]);
 
   useEffect(() => {
@@ -29,6 +31,7 @@ export const useAppShell = () => {
   }, [location.pathname]);
 
   const modules = moduleRegistry.filter((module) => {
+    if (module.requires === 'stays' && !stays) return false;
     if (module.permissions?.length) return module.permissions.some((permission) => can(permission));
     return !module.permission || can(module.permission);
   });

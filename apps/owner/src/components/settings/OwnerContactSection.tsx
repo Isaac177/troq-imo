@@ -21,6 +21,11 @@ export const OwnerContactSection = () => {
           {view.labels.phone}
           <PhoneField id="owner-contact-phone" value={view.phone} onChange={view.setPhone} disabled={view.disabled} />
         </label>
+        <div className="flex flex-col gap-1 text-label text-muted-foreground">
+          <label htmlFor="owner-contact-whatsapp">{view.labels.whatsapp}</label>
+          <PhoneField id="owner-contact-whatsapp" value={view.whatsapp} onChange={view.setWhatsapp} disabled={view.disabled} />
+          <p>{view.labels.whatsappHint}</p>
+        </div>
         <div className="flex justify-end"><Button variant="primary" disabled={view.disabled} loading={view.saving} onClick={() => void view.save()}>{view.labels.save}</Button></div>
       </div>
     </Section>

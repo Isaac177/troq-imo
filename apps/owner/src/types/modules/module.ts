@@ -20,4 +20,5 @@ export type ModuleDefinition = {
   icon: LucideIcon;
   permission?: Permission;
   permissions?: Permission[];
+  requires?: 'stays';
 };

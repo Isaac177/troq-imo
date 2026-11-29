@@ -11,6 +11,7 @@ export const useOwnerContact = () => {
   const [ownerId, setOwnerId] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
   const [loadedOwnerId, setLoadedOwnerId] = useState('');
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -37,6 +38,7 @@ export const useOwnerContact = () => {
       }
       setPhone(result.data.guestContactPhone);
       setEmail(result.data.guestContactEmail);
+      setWhatsapp(result.data.whatsappNumber ?? '');
       setLoadedOwnerId(ownerId);
     }).catch(() => {
       if (active) { setLoading(false); setError(translate('contactLoadError')); }
@@ -50,10 +52,11 @@ export const useOwnerContact = () => {
     setError('');
     setNotice('');
     try {
-      const result = await updateOwnerContact(client, ownerId, { guestContactPhone: phone, guestContactEmail: email });
+      const result = await updateOwnerContact(client, ownerId, { guestContactPhone: phone, guestContactEmail: email, whatsappNumber: whatsapp.trim() || null });
       if (result.error || !result.data) { setError(translate('contactSaveError')); return; }
       setPhone(result.data.guestContactPhone);
       setEmail(result.data.guestContactEmail);
+      setWhatsapp(result.data.whatsappNumber ?? '');
       setNotice(translate('contactSaved'));
     } catch {
       setError(translate('contactSaveError'));
@@ -65,11 +68,11 @@ export const useOwnerContact = () => {
   return {
     available: owners.length > 0,
     owners: owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName })),
-    ownerId, setOwnerId, phone, setPhone, email, setEmail, loading, saving, error, notice, save,
+    ownerId, setOwnerId, phone, setPhone, email, setEmail, whatsapp, setWhatsapp, loading, saving, error, notice, save,
     disabled: loading || saving || loadedOwnerId !== ownerId || !can('properties.write', ownerId),
     labels: {
       title: translate('contactTitle'), hint: translate('contactHint'), owner: translate('contactOwner'),
-      email: translate('contactEmail'), phone: translate('contactPhone'), save: translate('save'), loading: translate('loading'),
+      email: translate('contactEmail'), phone: translate('contactPhone'), whatsapp: translate('contactWhatsapp'), whatsappHint: translate('contactWhatsappHint'), save: translate('save'), loading: translate('loading'),
     },
   };
 };

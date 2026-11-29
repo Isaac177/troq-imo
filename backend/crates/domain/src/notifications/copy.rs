@@ -180,35 +180,35 @@ pub static TEMPLATES: &[Template] = &[
     ),
     tpl(
         "offer.submitted.admin",
-        "New ad to review",
+        "New post to review",
         "{offerTitle} was submitted for review.",
         "Nouvelle annonce à valider",
         "{offerTitleFr} a été soumise pour validation.",
     ),
     tpl(
         "offer.approved.owner",
-        "Ad approved",
-        "Your ad {offerTitle} is live.",
+        "Post approved",
+        "Your post {offerTitle} is live.",
         "Annonce approuvée",
         "Votre annonce {offerTitleFr} est en ligne.",
     ),
     tpl(
         "offer.rejected.owner",
-        "Ad rejected",
-        "Your ad {offerTitle} was rejected. Open the app to see the reason.",
+        "Post rejected",
+        "Your post {offerTitle} was rejected. Open the app to see the reason.",
         "Annonce refusée",
         "Votre annonce {offerTitleFr} a été refusée. Ouvrez l'application pour voir la raison.",
     ),
     tpl(
         "offer.changes_requested.owner",
         "Changes requested",
-        "Your ad {offerTitle} needs changes before it can go live.",
+        "Your post {offerTitle} needs changes before it can go live.",
         "Modifications demandées",
         "Votre annonce {offerTitleFr} doit être modifiée avant publication.",
     ),
     tpl(
         "offer.message.owner",
-        "New message about your ad",
+        "New message about your post",
         "{offerTitle}: {preview}",
         "Nouveau message sur votre annonce",
         "{offerTitleFr} : {preview}",
@@ -222,21 +222,21 @@ pub static TEMPLATES: &[Template] = &[
     ),
     tpl(
         "offer.expiring.owner",
-        "Your ad expires soon",
-        "Your ad {offerTitle} expires in a few days. Renew it to keep receiving contacts.",
+        "Your post expires soon",
+        "Your post {offerTitle} expires in a few days. Renew it to keep receiving contacts.",
         "Votre annonce expire bientôt",
         "Votre annonce {offerTitleFr} expire dans quelques jours. Renouvelez-la pour continuer à recevoir des contacts.",
     ),
     tpl(
         "offer.expired.owner",
-        "Your ad has expired",
-        "Your ad {offerTitle} has expired. Renew it to publish it again.",
+        "Your post has expired",
+        "Your post {offerTitle} has expired. Renew it to publish it again.",
         "Votre annonce a expiré",
         "Votre annonce {offerTitleFr} a expiré. Renouvelez-la pour la publier à nouveau.",
     ),
     tpl(
         "offer.report.admin",
-        "Ad reported",
+        "Post reported",
         "{offerTitle} was reported. Review the report.",
         "Annonce signalée",
         "{offerTitleFr} a été signalée. Examinez le signalement.",
@@ -244,7 +244,7 @@ pub static TEMPLATES: &[Template] = &[
 ];
 
 pub fn find(key: &str) -> Option<&'static Template> {
-    TEMPLATES.iter().find(|template| template.key == key)
+    TEMPLATES.iter().chain(super::plan_copy::PLAN_TEMPLATES).find(|template| template.key == key)
 }
 
 #[cfg(test)]
@@ -259,12 +259,12 @@ mod tests {
             assert!(!template.title_en.is_empty() && !template.title_fr.is_empty());
             assert!(!template.body_en.is_empty() && !template.body_fr.is_empty());
         }
-        assert_eq!(TEMPLATES.len(), EVENTS.len());
+        assert_eq!(TEMPLATES.len() + super::super::plan_copy::PLAN_TEMPLATES.len(), EVENTS.len());
     }
 
     #[test]
     fn placeholders_match_between_languages() {
-        for template in TEMPLATES {
+        for template in TEMPLATES.iter().chain(super::super::plan_copy::PLAN_TEMPLATES) {
             let en = placeholders(template.body_en);
             let fr = placeholders(template.body_fr).into_iter().map(|name| name.trim_end_matches("Fr").to_string()).collect::<Vec<_>>();
             for name in &en {

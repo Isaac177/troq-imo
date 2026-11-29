@@ -10,7 +10,8 @@ fn owner(entity_type: &str, id: &str) -> String {
     match entity_type {
         "reservation" => format!("/reservations?reservation={id}"),
         "property" => format!("/properties/{id}"),
-        "offer" => format!("/ads/{id}"),
+        "offer" => format!("/posts/{id}"),
+        "plan_payment" | "plan_subscription" => "/plan".to_string(),
         "case" => format!("/cases?case={id}"),
         "task" => format!("/tasks?task={id}"),
         "owner" => "/team".to_string(),
@@ -23,6 +24,7 @@ fn admin(entity_type: &str, _id: &str) -> String {
         "property" | "revision" | "case" => "/audit".to_string(),
         "offer" => "/offers-review".to_string(),
         "offer_report" => "/offer-reports".to_string(),
+        "plan_payment" => "/plan-payments".to_string(),
         _ => "/notifications".to_string(),
     }
 }
@@ -54,7 +56,7 @@ mod tests {
     #[test]
     fn owner_links_by_entity() {
         assert_eq!(deep_link("owner", Some("property"), Some("p1")), "/properties/p1");
-        assert_eq!(deep_link("owner", Some("offer"), Some("o1")), "/ads/o1");
+        assert_eq!(deep_link("owner", Some("offer"), Some("o1")), "/posts/o1");
         assert_eq!(deep_link("owner", Some("case"), Some("c1")), "/cases?case=c1");
         assert_eq!(deep_link("owner", None, None), "/");
     }

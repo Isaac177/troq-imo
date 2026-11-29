@@ -1,4 +1,4 @@
-import { BarChart3, BadgePercent, Bell, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, ReceiptText, Settings, Star, Users, Wallet } from 'lucide-react';
+import { BarChart3, BadgePercent, Bell, Megaphone, Layers, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, ReceiptText, Settings, Star, Users, Wallet } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import PropertiesView from '@/views/properties/PropertiesView';
@@ -14,6 +14,8 @@ import NotificationsView from '@/views/notifications/NotificationsView';
 import SettingsView from '@/views/settings/SettingsView';
 import TasksView from '@/views/tasks/TasksView';
 import TemplatesView from '@/views/templates/TemplatesView';
+import PostsView from '@/views/posts/PostsView';
+import PlanView from '@/views/plans/PlanView';
 import CasesView from '@/views/cases/CasesView';
 import SettlementsView from '@/views/settlements/SettlementsView';
 import type { ModuleDefinition } from '@/types/modules/module';
@@ -28,7 +30,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'analytics.read',
   },
   {
-    id: 'reports', component: ReportsView, labelKey: 'navReports',
+    id: 'reports', requires: 'stays', component: ReportsView, labelKey: 'navReports',
     section: 'sectionWorkspace', route: '/reports', icon: BarChart3, permission: 'analytics.read',
   },
   {
@@ -40,7 +42,23 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.read',
   },
   {
-    id: 'reservations', component: ReservationsView,
+    id: 'posts', component: PostsView,
+    labelKey: 'navPosts',
+    section: 'sectionWorkspace',
+    route: '/posts',
+    icon: Megaphone,
+    permission: 'offers.read',
+  },
+  {
+    id: 'plan', component: PlanView,
+    labelKey: 'navPlan',
+    section: 'sectionWorkspace',
+    route: '/plan',
+    icon: Layers,
+    permission: 'plans.read',
+  },
+  {
+    id: 'reservations', requires: 'stays', component: ReservationsView,
     labelKey: 'navReservations',
     section: 'sectionWorkspace',
     route: '/reservations',
@@ -48,7 +66,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'reservations.read',
   },
   {
-    id: 'tasks', component: TasksView,
+    id: 'tasks', requires: 'stays', component: TasksView,
     labelKey: 'navTasks',
     section: 'sectionWorkspace',
     route: '/tasks',
@@ -56,7 +74,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permissions: ['operations.checkin', 'operations.housekeeping', 'operations.maintenance'],
   },
   {
-    id: 'cases', component: CasesView,
+    id: 'cases', requires: 'stays', component: CasesView,
     labelKey: 'navCases',
     section: 'sectionWorkspace',
     route: '/cases',
@@ -64,7 +82,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'reservations.read',
   },
   {
-    id: 'templates', component: TemplatesView,
+    id: 'templates', requires: 'stays', component: TemplatesView,
     labelKey: 'navTemplates',
     section: 'sectionWorkspace',
     route: '/accommodation-types',
@@ -72,7 +90,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.read',
   },
   {
-    id: 'messages', component: MessagesView,
+    id: 'messages', requires: 'stays', component: MessagesView,
     labelKey: 'navMessages',
     section: 'sectionWorkspace',
     route: '/messages',
@@ -80,7 +98,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'messages.write',
   },
   {
-    id: 'calendar', component: CalendarView,
+    id: 'calendar', requires: 'stays', component: CalendarView,
     labelKey: 'navCalendar',
     section: 'sectionWorkspace',
     route: '/calendar',
@@ -88,7 +106,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'reservations.read',
   },
   {
-    id: 'credits', component: CreditsView,
+    id: 'credits', requires: 'stays', component: CreditsView,
     labelKey: 'navCredits',
     section: 'sectionWorkspace',
     route: '/credits',
@@ -96,7 +114,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'billing.read',
   },
   {
-    id: 'settlements', component: SettlementsView,
+    id: 'settlements', requires: 'stays', component: SettlementsView,
     labelKey: 'navSettlements',
     section: 'sectionWorkspace',
     route: '/settlements',
@@ -104,7 +122,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'billing.read',
   },
   {
-    id: 'rates', component: RatesView,
+    id: 'rates', requires: 'stays', component: RatesView,
     labelKey: 'navRates',
     section: 'sectionWorkspace',
     route: '/rates',
@@ -112,7 +130,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.read',
   },
   {
-    id: 'reviews', component: ReviewsView,
+    id: 'reviews', requires: 'stays', component: ReviewsView,
     labelKey: 'navReviews',
     section: 'sectionWorkspace',
     route: '/reviews',

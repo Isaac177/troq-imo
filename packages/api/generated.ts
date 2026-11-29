@@ -1215,6 +1215,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/plan-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_plan_payments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/plan-payments/{paymentId}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_plan_payments_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_plans_list"];
+        put?: never;
+        post: operations["admin_plans_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/plans/{planId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admin_plans_update"];
+        trace?: never;
+    };
     "/api/admin/properties": {
         parameters: {
             query?: never;
@@ -3583,6 +3647,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/owners/{ownerId}/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_plan_quota"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/plan-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_plan_payments_list"];
+        put?: never;
+        post: operations["owner_plan_payments_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/plan-payments/{paymentId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_plan_payments_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_plans_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/owners/{ownerId}/property-grants": {
         parameters: {
             query?: never;
@@ -5618,6 +5746,15 @@ export interface components {
             periodFrom: string;
             periodTo: string;
         };
+        CreateSubscriptionPlanInput: {
+            activeOfferLimit: number;
+            code: string;
+            nameEn: string;
+            nameFr: string;
+            periodDays: number;
+            position?: number | null;
+            priceCdf: number;
+        };
         CreateTaskInput: {
             checklist?: string[];
             physicalUnitId?: string | null;
@@ -5710,6 +5847,11 @@ export interface components {
             decision: string;
             expectedVersion: number;
             reasonCode: string;
+        };
+        DecidePlanPaymentInput: {
+            decision: string;
+            expectedVersion: number;
+            reasonCode?: string | null;
         };
         DecideReportInput: {
             note?: string | null;
@@ -7561,6 +7703,32 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_PlanPaymentView: {
+            data: {
+                items: {
+                    amountCdf: number;
+                    createdAt: string;
+                    decidedAt?: string | null;
+                    id: string;
+                    note?: string | null;
+                    ownerId: string;
+                    ownerName: string;
+                    paymentRef?: string | null;
+                    planCode: string;
+                    planId: string;
+                    planNameEn: string;
+                    planNameFr: string;
+                    reasonCode?: string | null;
+                    status: string;
+                    version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_PlanView: {
             data: {
                 items: {
@@ -7931,6 +8099,29 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_SubscriptionPlanView: {
+            data: {
+                items: {
+                    activeOfferLimit: number;
+                    code: string;
+                    createdAt: string;
+                    id: string;
+                    isFree: boolean;
+                    nameEn: string;
+                    nameFr: string;
+                    periodDays?: number | null;
+                    position: number;
+                    priceCdf: number;
+                    status: string;
+                    version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_TaskView: {
             data: {
                 items: {
@@ -8067,6 +8258,49 @@ export interface components {
             data: {
                 caseId: string;
                 payoutState: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_PlanPaymentDecisionView: {
+            data: {
+                id: string;
+                status: string;
+                subscriptionId?: string | null;
+                version: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_PlanPaymentView: {
+            data: {
+                amountCdf: number;
+                createdAt: string;
+                decidedAt?: string | null;
+                id: string;
+                note?: string | null;
+                ownerId: string;
+                ownerName: string;
+                paymentRef?: string | null;
+                planCode: string;
+                planId: string;
+                planNameEn: string;
+                planNameFr: string;
+                reasonCode?: string | null;
+                status: string;
+                version: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_PlanQuotaView: {
+            data: {
+                limit: number;
+                pendingPayment?: null | components["schemas"]["PlanPaymentView"];
+                plan: components["schemas"]["SubscriptionPlanView"];
+                remaining: number;
+                subscriptionEndsAt?: string | null;
+                used: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -8530,6 +8764,24 @@ export interface components {
                 createdAt: string;
                 id: string;
                 party: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_SubscriptionPlanView: {
+            data: {
+                activeOfferLimit: number;
+                code: string;
+                createdAt: string;
+                id: string;
+                isFree: boolean;
+                nameEn: string;
+                nameFr: string;
+                periodDays?: number | null;
+                position: number;
+                priceCdf: number;
+                status: string;
+                version: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -9582,6 +9834,45 @@ export interface components {
             domain: string;
             name: string;
         };
+        PlanPaymentActionInput: {
+            expectedVersion: number;
+        };
+        PlanPaymentDecisionView: {
+            id: string;
+            status: string;
+            subscriptionId?: string | null;
+            version: number;
+        };
+        PlanPaymentRequestInput: {
+            note?: string | null;
+            paymentRef: string;
+            planId: string;
+        };
+        PlanPaymentView: {
+            amountCdf: number;
+            createdAt: string;
+            decidedAt?: string | null;
+            id: string;
+            note?: string | null;
+            ownerId: string;
+            ownerName: string;
+            paymentRef?: string | null;
+            planCode: string;
+            planId: string;
+            planNameEn: string;
+            planNameFr: string;
+            reasonCode?: string | null;
+            status: string;
+            version: number;
+        };
+        PlanQuotaView: {
+            limit: number;
+            pendingPayment?: null | components["schemas"]["PlanPaymentView"];
+            plan: components["schemas"]["SubscriptionPlanView"];
+            remaining: number;
+            subscriptionEndsAt?: string | null;
+            used: number;
+        };
         PlanView: {
             bookingMode: string;
             cancellationPolicyVersionId: string;
@@ -10291,6 +10582,20 @@ export interface components {
             comment?: string | null;
             rating: number;
         };
+        SubscriptionPlanView: {
+            activeOfferLimit: number;
+            code: string;
+            createdAt: string;
+            id: string;
+            isFree: boolean;
+            nameEn: string;
+            nameFr: string;
+            periodDays?: number | null;
+            position: number;
+            priceCdf: number;
+            status: string;
+            version: number;
+        };
         TaskView: {
             assigneeUserId?: string | null;
             checklist: string[];
@@ -10463,6 +10768,16 @@ export interface components {
         UpdateSettingInput: {
             reasonCode: string;
             value: number;
+        };
+        UpdateSubscriptionPlanInput: {
+            activeOfferLimit?: number | null;
+            expectedVersion: number;
+            nameEn?: string | null;
+            nameFr?: string | null;
+            periodDays?: number | null;
+            position?: number | null;
+            priceCdf?: number | null;
+            status?: string | null;
         };
         UpdateUnitTypeInput: {
             accessibility?: string[];
@@ -13939,6 +14254,246 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_plan_payments_list: {
+        parameters: {
+            query?: {
+                status?: string;
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_PlanPaymentView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_plan_payments_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecidePlanPaymentInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlanPaymentDecisionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_plans_list: {
+        parameters: {
+            query?: {
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_SubscriptionPlanView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_plans_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSubscriptionPlanInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SubscriptionPlanView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_plans_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                planId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSubscriptionPlanInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SubscriptionPlanView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20993,6 +21548,257 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_plan_quota: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlanQuotaView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_plan_payments_list: {
+        parameters: {
+            query?: {
+                status?: string;
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_PlanPaymentView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_plan_payments_request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanPaymentRequestInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlanPaymentView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_plan_payments_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                paymentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanPaymentActionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlanPaymentView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_plans_list: {
+        parameters: {
+            query?: {
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_SubscriptionPlanView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

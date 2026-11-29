@@ -23,6 +23,8 @@ mod invitation;
 mod links;
 mod notice;
 mod offer_events;
+mod plan_copy;
+mod plan_events;
 mod prefs;
 mod property_events;
 mod recipients;

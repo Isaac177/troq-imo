@@ -17,6 +17,7 @@ Launch scope: owner app and admin app first. Guest web and mobile follow. Existi
 | property | property | The real-world asset. Gets a type: apartment, house, plot, room and others from the API. |
 | listing | offer | What is advertised on a property. Has a kind. |
 | guest | buyer or guest | The person browsing and contacting. Keep "guest" for nightly stays. |
+| ad, announcement | post | What an owner publishes on a property. "Ad" is reserved for paid advertising, which is a separate future feature. The owner app route is `/posts`, the English UI word is "Post", and the French UI word stays "Annonce". The backend keeps the neutral name `offer`. |
 
 ## 3. Content model
 
@@ -44,7 +45,7 @@ Categories are two levels: offer kind first, property type second. The existing 
 ## 5. Posting plans and quota
 
 - Free plan: one active ad per owner.
-- Paid plans: more active ads, priced by number of posts. Shape (Q2): default is tiered packs (for example 5, 10, 25 active ads) with a monthly CDF price, editable by admin.
+- Paid plans: more active posts, priced by number of posts. Shape (Q2): default is tiered packs (for example 5, 10, 25 active posts) with a monthly CDF price, editable by admin.
 - Data: a plans table (name, active ad limit, price in CDF, period), an owner subscription or credit balance, and a ledger.
 - Enforcement: the publish service checks the quota on the server. The UI only displays it.
 - Payment (Q3, D5): default is a manual top-up approved by admin until a provider is chosen. The existing `billing` credits ledger carries balance and history. Commission stays parked.
@@ -145,7 +146,7 @@ The defaults above are followed. These shape decisions are recorded so every sli
 | Offer photos | An offer has its own media rows. A property can carry a sale offer and a long rental offer with different photos. |
 | WhatsApp | The number lives on the owner profile (`owners.whatsapp_number`). It is never selected into a public payload. A signed in buyer calls `POST /api/guest/offers/{offerId}/contact`, the service writes an `offer_contact_reveals` row and returns the number. |
 | Quota | The publish service counts live and pending offers for the owner in SQL and compares it with the active plan limit. The client never decides. |
-| Plans | `posting_plans` holds admin editable CDF prices and active ad limits. Owner purchases are manual top-up requests approved by admin. Balance and movement history reuse `stay_credit_accounts` and `stay_credit_entries`; commission stays parked. |
+| Plans | `posting_plans` holds admin editable CDF prices and active post limits. Owner purchases are manual top-up requests approved by admin. Balance and movement history reuse `stay_credit_accounts` and `stay_credit_entries`; commission stays parked. |
 | Verification | Ownership documents reuse the onboarding document flow and show as an optional badge at launch. |
 
 ## 13b. Announcements data model

@@ -21,6 +21,14 @@ pub async fn remind_expiring_offers(kernel: &Kernel, batch: i64) -> Result<usize
     domain::announcements::remind_expiring(kernel, batch).await
 }
 
+pub async fn expire_plan_subscriptions(kernel: &Kernel, batch: i64) -> Result<usize> {
+    domain::plans::expire_subscriptions(kernel, batch).await
+}
+
+pub async fn remind_plan_subscriptions(kernel: &Kernel, batch: i64) -> Result<usize> {
+    domain::plans::remind_expiring_subscriptions(kernel, batch).await
+}
+
 pub async fn deliver_notifications(
     kernel: &Kernel,
     config: &NotificationsConfig,

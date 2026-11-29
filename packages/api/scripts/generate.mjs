@@ -27,7 +27,7 @@ const ensureCurrent = async (modified) => {
 const run = async () => {
   const modified = (await stat(binary)).mtimeMs;
   await ensureCurrent(modified);
-  const process = Bun.spawn([binary, 'openapi'], { stdout: 'pipe', stderr: 'pipe' });
+  const process = Bun.spawn([binary, 'openapi'], { stdout: 'pipe', stderr: 'pipe', env: { ...Bun.env, OFFER_KINDS: 'sale,rent_long,rent_nightly' } });
   const [output, errors, status] = await Promise.all([
     new Response(process.stdout).text(),
     new Response(process.stderr).text(),

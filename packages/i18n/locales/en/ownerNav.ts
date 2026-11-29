@@ -15,5 +15,7 @@ export const ownerNav = {
   navTeam: 'Team',
   navOnboarding: 'Become an owner',
   navSettings: 'Settings',
+  navPosts: 'Posts',
+  navPlan: 'Plan and quota',
   navMessages: 'Messages',
 };

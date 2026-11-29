@@ -8,6 +8,10 @@ pub const OFFERS_PUBLISH: &str = "offers.publish";
 pub const OFFERS_MODERATE: &str = "offers.moderate";
 pub const REPORTS_READ: &str = "reports.read";
 pub const REPORTS_DECIDE: &str = "reports.decide";
+pub const PLANS_READ: &str = "plans.read";
+pub const PLANS_PURCHASE: &str = "plans.purchase";
+pub const PLANS_MANAGE: &str = "plans.manage";
+pub const PLANS_APPROVE: &str = "plans.approve";
 pub const OWNERS_READ: &str = "owners.read";
 pub const OWNERS_WRITE: &str = "owners.write";
 pub const INVENTORY_WRITE: &str = "inventory.write";
@@ -48,6 +52,10 @@ pub const ALL: &[&str] = &[
     OFFERS_MODERATE,
     REPORTS_READ,
     REPORTS_DECIDE,
+    PLANS_READ,
+    PLANS_PURCHASE,
+    PLANS_MANAGE,
+    PLANS_APPROVE,
     OWNERS_READ,
     OWNERS_WRITE,
     INVENTORY_WRITE,

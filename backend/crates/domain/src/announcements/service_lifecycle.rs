@@ -36,6 +36,7 @@ pub async fn submit(
         return Err(invalid_status(&offer.status, &[DRAFT, CHANGES_REQUESTED]));
     }
     readiness::ensure_offer_ready(&mut tx, &offer, actor.city).await?;
+    crate::plans::ensure_can_activate(&mut tx, owner_id).await?;
     sqlx::query(
         "UPDATE offers SET status = $2, moderation_reason_code = NULL, moderation_guidance = NULL, version = version + 1, updated_at = now() WHERE id = $1",
     )
@@ -174,6 +175,7 @@ pub async fn renew(
     if offer.status != EXPIRED {
         return Err(invalid_status(&offer.status, &[EXPIRED]));
     }
+    crate::plans::ensure_can_activate(&mut tx, owner_id).await?;
     sqlx::query(
         "UPDATE offers SET status = $2, expires_at = NULL, reminder_sent_at = NULL, moderation_reason_code = NULL, moderation_guidance = NULL, version = version + 1, updated_at = now() WHERE id = $1",
     )

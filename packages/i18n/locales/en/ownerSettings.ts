@@ -22,6 +22,8 @@ export const ownerSettings = {
   contactOwner: 'Owner',
   contactEmail: 'Guest contact email',
   contactPhone: 'Guest contact phone',
+  contactWhatsapp: 'WhatsApp number',
+  contactWhatsappHint: 'Shown to signed-in buyers only when they ask to contact you about a post.',
   contactSaved: 'Guest contact updated.',
   contactLoadError: 'Guest contact could not be loaded.',
   contactSaveError: 'Guest contact could not be saved. Check the email and phone and try again.',

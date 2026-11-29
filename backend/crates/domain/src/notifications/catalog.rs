@@ -18,6 +18,16 @@ const fn def(
     EventDef { key, category: "stays", audience, priority, db_type, default_email }
 }
 
+const fn plan_def(
+    key: &'static str,
+    audience: &'static str,
+    priority: &'static str,
+    db_type: &'static str,
+    default_email: bool,
+) -> EventDef {
+    EventDef { key, category: "plans", audience, priority, db_type, default_email }
+}
+
 const fn offer_def(
     key: &'static str,
     audience: &'static str,
@@ -37,6 +47,11 @@ pub const OFFER_MESSAGE_BUYER: &str = "offer.message.buyer";
 pub const OFFER_EXPIRING_OWNER: &str = "offer.expiring.owner";
 pub const OFFER_EXPIRED_OWNER: &str = "offer.expired.owner";
 pub const OFFER_REPORT_ADMIN: &str = "offer.report.admin";
+pub const PLAN_PAYMENT_REQUESTED_ADMIN: &str = "plan.payment_requested.admin";
+pub const PLAN_PAYMENT_APPROVED_OWNER: &str = "plan.payment_approved.owner";
+pub const PLAN_PAYMENT_REJECTED_OWNER: &str = "plan.payment_rejected.owner";
+pub const PLAN_SUBSCRIPTION_EXPIRED_OWNER: &str = "plan.subscription_expired.owner";
+pub const PLAN_SUBSCRIPTION_EXPIRING_OWNER: &str = "plan.subscription_expiring.owner";
 
 pub const RESERVATION_HELD_OWNER: &str = "stay.reservation_held.owner";
 pub const RESERVATION_ACCEPTED_GUEST: &str = "stay.reservation_accepted.guest";
@@ -95,6 +110,11 @@ pub static EVENTS: &[EventDef] = &[
     offer_def(OFFER_EXPIRING_OWNER, "owner", "NORMAL", "REMINDER", false),
     offer_def(OFFER_EXPIRED_OWNER, "owner", "NORMAL", "ALERT", true),
     offer_def(OFFER_REPORT_ADMIN, "admin", "HIGH", "ALERT", false),
+    plan_def(PLAN_PAYMENT_REQUESTED_ADMIN, "admin", "NORMAL", "REMINDER", false),
+    plan_def(PLAN_PAYMENT_APPROVED_OWNER, "owner", "HIGH", "INFO", true),
+    plan_def(PLAN_PAYMENT_REJECTED_OWNER, "owner", "HIGH", "ALERT", true),
+    plan_def(PLAN_SUBSCRIPTION_EXPIRING_OWNER, "owner", "NORMAL", "REMINDER", false),
+    plan_def(PLAN_SUBSCRIPTION_EXPIRED_OWNER, "owner", "NORMAL", "ALERT", true),
 ];
 
 pub fn find(key: &str) -> Option<&'static EventDef> {
@@ -108,10 +128,10 @@ mod tests {
     #[test]
     fn keys_are_unique_and_scoped() {
         for (index, event) in EVENTS.iter().enumerate() {
-            assert!(event.key.starts_with("stay.") || event.key.starts_with("offer."));
+            assert!(event.key.starts_with("stay.") || event.key.starts_with("offer.") || event.key.starts_with("plan."));
             assert!(EVENTS.iter().skip(index + 1).all(|other| other.key != event.key));
         }
-        assert_eq!(EVENTS.len(), 32);
+        assert_eq!(EVENTS.len(), 37);
     }
 
     #[test]

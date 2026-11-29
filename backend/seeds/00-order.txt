@@ -62,3 +62,4 @@ announcements/04-offers-kin.sql
 announcements/05-media.sql
 announcements/06-threads.sql
 announcements/07-reveals-reports.sql
+plans/01-plans.sql

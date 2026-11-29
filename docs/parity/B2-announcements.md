@@ -60,13 +60,13 @@ Status: review pending. All rows closed unless marked deferred. The review fixes
 | Event key | Audience | Copy EN and FR | Deep link | Row |
 |---|---|---|---|---|
 | `offer.submitted.admin` | admin | added | `/offers-review` | closed |
-| `offer.approved.owner` | owner | added | `/ads/{id}` | closed |
-| `offer.rejected.owner` | owner | added | `/ads/{id}` | closed |
-| `offer.changes_requested.owner` | owner | added | `/ads/{id}` | closed |
-| `offer.message.owner` | owner | added | `/ads/{id}` | closed |
+| `offer.approved.owner` | owner | added | `/posts/{id}` | closed |
+| `offer.rejected.owner` | owner | added | `/posts/{id}` | closed |
+| `offer.changes_requested.owner` | owner | added | `/posts/{id}` | closed |
+| `offer.message.owner` | owner | added | `/posts/{id}` | closed |
 | `offer.message.buyer` | guest | added | `/offers/{id}` | closed |
-| `offer.expiring.owner` | owner | added | `/ads/{id}` | closed |
-| `offer.expired.owner` | owner | added | `/ads/{id}` | closed |
+| `offer.expiring.owner` | owner | added | `/posts/{id}` | closed |
+| `offer.expired.owner` | owner | added | `/posts/{id}` | closed |
 | `offer.report.admin` | admin | added | `/offer-reports` | closed |
 
 Category is `offers`. The handler accepts the `offer.` family. Stay templates are untouched. Admin recipients are resolved by permission: `offers.moderate` for submissions, `reports.read` or `offers.moderate` for reports. Renewal and a PAUSED edit reuse `offer.submitted`, and a report notice carries the `offer_report` entity and report id.
@@ -156,7 +156,7 @@ Owner contact reads accept `properties.read`, `properties.write`, `owners.read` 
 | Notification delivery | Existing outbox subscriber handles the `offer.` family; no new subscriber. | closed |
 | Stay templates | Untouched. | closed |
 | Seeded photo objects | The seed rows point at storage keys that no object backs, so covers presign to missing objects in a fresh environment until a media upload or seed fixture supplies them. | deferred, environment fixture |
-| Client routes for notification links | `/ads/{id}`, `/offers-review`, `/offers/{id}` and `/offer-reports` do not exist in the owner, admin or guest apps yet; the API emits the intended links and the app slices add the routes. | deferred to F1 and F2 |
+| Client routes for notification links | `/posts/{id}`, `/offers-review`, `/offers/{id}` and `/offer-reports` do not exist in the owner, admin or guest apps yet; the API emits the intended links and the app slices add the routes. | deferred to F1 and F2 |
 | Job activation | The expiry and reminder tasks only run when the jobs process is started with `JOBS_ENABLED=true`; without it a seeded expired offer is not flipped by the worker. | deferred, runtime configuration |
 | B3 plan assignments | The seed owner labels free and paid are demo wording only; 00041 and the seeds assign no plan, so the free-owner count is not enforced until B3 adds assignments and corrects the seed counts. | deferred to B3 |
 

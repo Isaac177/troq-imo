@@ -22,6 +22,8 @@ export const ownerSettings = {
   contactOwner: 'Propriétaire',
   contactEmail: 'E-mail de contact client',
   contactPhone: 'Téléphone de contact client',
+  contactWhatsapp: 'Numéro WhatsApp',
+  contactWhatsappHint: 'Affiché uniquement aux acheteurs connectés qui demandent à vous contacter pour une annonce.',
   contactSaved: 'Contact client mis à jour.',
   contactLoadError: 'Le contact client n’a pas pu être chargé.',
   contactSaveError: 'Le contact client n’a pas pu être enregistré. Vérifiez l’e-mail et le téléphone, puis réessayez.',
