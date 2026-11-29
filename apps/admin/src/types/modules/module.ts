@@ -11,6 +11,7 @@ export type ModuleDefinition = {
   route: string;
   icon: LucideIcon;
   permission?: Permission;
+  requires?: 'stays';
 };
 
 export type AdminRoute = {

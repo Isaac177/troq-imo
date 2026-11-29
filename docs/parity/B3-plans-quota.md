@@ -27,3 +27,4 @@ Status: backend implemented 29/11/2026, leftovers closed except those marked ope
 | Concurrent submit race test | not written; the owner row lock is the guard | open |
 | Dev database reset and seed reload | owner step | open |
 | OpenAPI schema names prefixed (`SubscriptionPlanView`, `PlanQuotaView`, `PlanPaymentView`, ...) because `PlanView` and `CreatePlanInput` already belong to pricing rate plans; the first client generation merged them and broke the rates code | `plans/types.rs` | closed, client must be regenerated |
+| Demo plan data | 7 plans (free, starter, pro, pro yearly, agency, business, one archived), 15 payments in every status across both cities, 4 pending, 6 subscriptions (active, expiring in 3 days with the reminder due, expired owner now over quota on the free plan) | `seeds/plans/01-plans.sql` | closed |

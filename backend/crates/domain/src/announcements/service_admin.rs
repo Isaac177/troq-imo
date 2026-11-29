@@ -34,7 +34,17 @@ pub async fn queue(
     validators::optional_status(query.status.as_deref()).map(|_| ())?;
     validators::optional_kind(query.offer_kind.as_deref()).map(|_| ())?;
     let (rows, total) = query_admin::list(kernel.db.pool(), actor.city, &query, page).await?;
-    Ok(Page::new(rows.into_iter().map(AdminOfferItem::from).collect(), total, page))
+    let ids: Vec<String> = rows.iter().map(|row| row.id.clone()).collect();
+    let mut covers = media_service::cover_urls(kernel, actor.city, &ids).await;
+    let items = rows
+        .into_iter()
+        .map(|row| {
+            let mut item = AdminOfferItem::from(row);
+            item.cover_photo_url = covers.remove(&item.id);
+            item
+        })
+        .collect();
+    Ok(Page::new(items, total, page))
 }
 
 pub async fn detail(kernel: &Kernel, actor: &Actor, offer_id: &str) -> Result<AdminOfferDetail> {

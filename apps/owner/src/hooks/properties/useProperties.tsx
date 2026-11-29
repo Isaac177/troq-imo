@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { ownerApi, type PropertyView } from '@/services/owner/owner.api';
 import { createProperty, listCities, propertyLifecycle } from '@/services/properties/properties.api';
 import { propertyStatusView } from '@/utils/status/propertyStatus';
@@ -135,7 +136,15 @@ export const useProperties = () => {
   };
 
   const statusLabel = (status: string) => propertyStatusView(status, translate);
+  const thumb = usePropertyThumbs(items);
   const columns: TableColumn<PropertyView>[] = [
+    {
+      key: 'photo',
+      header: translate('photos'),
+      headerHidden: true,
+      width: 72,
+      cell: (row) => <Thumbnail src={thumb(row)} alt={row.nameEn} />,
+    },
     {
       key: 'name',
       header: translate('propertyName'),

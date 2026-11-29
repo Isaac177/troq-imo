@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDay } from '@mungini/utils';
 import { getAd, listPosts } from '@/services/posts/posts.api';
@@ -20,8 +20,8 @@ export const usePosts = () => {
   const { session, client, city } = useSession();
   const owners = session?.owners ?? [];
   const [ownerId, setOwnerId] = useState(owners[0]?.ownerId ?? '');
-  const [status, setStatus] = useState('');
-  const [offerKind, setOfferKind] = useState('');
+  const [status, setStatus] = useState('all');
+  const [offerKind, setOfferKind] = useState('all');
   const [search, setSearch] = useState('');
   const q = useDebouncedValue(search, 250);
   const [page, setPage] = useState(1);
@@ -60,7 +60,7 @@ export const usePosts = () => {
     let active = true;
     setLoading(true);
     setError(null);
-    void listPosts(client, ownerId, { page, pageSize: PAGE_SIZE, status, offerKind, q }).then((result) => {
+    void listPosts(client, ownerId, { page, pageSize: PAGE_SIZE, status: status === 'all' ? '' : status, offerKind: offerKind === 'all' ? '' : offerKind, q }).then((result) => {
       if (!active) return;
       setLoading(false);
       if (result.error || !result.data) {
@@ -92,6 +92,13 @@ export const usePosts = () => {
   }, [client, ownerId, selectedId]);
 
   const columns: TableColumn<Post>[] = [
+    {
+      key: 'photo',
+      header: t('photos'),
+      headerHidden: true,
+      width: 72,
+      cell: (row) => <Thumbnail src={row.coverPhotoUrl} alt={labels.title(row) || labels.propertyName(row)} />,
+    },
     {
       key: 'title',
       header: t('postTitle'),
@@ -126,8 +133,8 @@ export const usePosts = () => {
     setOfferKind,
     search,
     setSearch,
-    statusOptions: [{ value: '', label: t('allStatuses') }, ...STATUSES.map((value) => ({ value, label: labels.status(value) }))],
-    kindOptions: [{ value: '', label: t('allKinds') }, ...KINDS.map((value) => ({ value, label: labels.kind(value) }))],
+    statusOptions: [{ value: 'all', label: t('allStatuses') }, ...STATUSES.map((value) => ({ value, label: labels.status(value) }))],
+    kindOptions: [{ value: 'all', label: t('allKinds') }, ...KINDS.map((value) => ({ value, label: labels.kind(value) }))],
     items,
     total,
     page,

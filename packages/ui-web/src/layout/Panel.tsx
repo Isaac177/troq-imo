@@ -10,8 +10,8 @@ type PanelProps = {
 };
 
 export const Panel = ({ header, children, collapsed = false, className, bodyClassName }: PanelProps) => (
-  <section className={cn('flex flex-col rounded-card border border-border bg-muted/40', className)}>
-    <div className="flex shrink-0 items-start gap-2 px-3 py-3 md:px-5">
+  <section className={cn('flex flex-col', className)}>
+    <div className="flex shrink-0 items-start gap-2 rounded-card bg-muted/40 px-3 py-3 md:px-5">
       <div className="min-w-0 flex-1">{header}</div>
     </div>
     <div
@@ -20,7 +20,7 @@ export const Panel = ({ header, children, collapsed = false, className, bodyClas
         collapsed ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100',
       )}
     >
-      <div className={cn('-mx-px -mb-px min-h-0 overflow-hidden rounded-card border border-border bg-card', collapsed && 'border-transparent', bodyClassName)}>{children}</div>
+      <div className={cn('min-h-0 overflow-hidden', bodyClassName)}>{children}</div>
     </div>
   </section>
 );

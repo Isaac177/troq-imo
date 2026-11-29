@@ -17,7 +17,7 @@ export default function App() {
           <Route path="/login" element={<LoginView />} />
           <Route element={<RequireSession />}>
             <Route element={<AppShell />}>
-              {moduleRegistry.map((module) => <Route key={module.id} path={module.route} element={<ModuleRoute module={module} />} />)}
+              {moduleRegistry.map((module) => <Route key={module.id} path={module.route === '/' ? '/' : `${module.route}/*`} element={<ModuleRoute module={module} />} />)}
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

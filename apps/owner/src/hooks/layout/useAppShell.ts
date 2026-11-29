@@ -35,7 +35,7 @@ export const useAppShell = () => {
     if (module.permissions?.length) return module.permissions.some((permission) => can(permission));
     return !module.permission || can(module.permission);
   });
-  const name = [session?.user.firstName, session?.user.lastName].filter(Boolean).join(' ') || session?.user.email || session?.user.phone || '';
+  const name = [session?.user.firstName, session?.user.lastName].filter(Boolean).join(' ') || ''; 
 
   return {
     modules,
@@ -52,6 +52,7 @@ export const useAppShell = () => {
       void logout();
     },
     name,
+    email: session?.user.email || '',
     owner,
     common,
     language: i18n.language,

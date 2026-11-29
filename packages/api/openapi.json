@@ -533,6 +533,12 @@
           "city": {
             "type": "string"
           },
+          "coverPhotoUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "createdAt": {
             "format": "date-time",
             "type": "string"
@@ -895,6 +901,12 @@
           },
           "note": {
             "type": "string"
+          },
+          "offerCoverUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "offerId": {
             "type": "string"
@@ -8746,6 +8758,12 @@
                     "city": {
                       "type": "string"
                     },
+                    "coverPhotoUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "createdAt": {
                       "format": "date-time",
                       "type": "string"
@@ -9188,6 +9206,12 @@
                     },
                     "note": {
                       "type": "string"
+                    },
+                    "offerCoverUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "offerId": {
                       "type": "string"

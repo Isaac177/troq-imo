@@ -65,7 +65,7 @@ export const PagedTable = <Row,>({
     <div className={cn('flex min-w-0 flex-col', className)}>
       <div className={cn('min-w-0 overflow-x-auto transition-opacity duration-200 ease-in-out', loading && !firstLoad && 'opacity-60')} aria-busy={loading}>
         <table aria-label={ariaLabel} className="w-full border-collapse text-body">
-          <thead className="border-b border-border bg-muted/40">
+          <thead className="border-b border-border">
             <tr>
               <th scope="col" className={cn('h-9 text-body font-medium text-muted-foreground', numberColumnClasses, stickyHeadClasses, 'left-0')}>
                 #

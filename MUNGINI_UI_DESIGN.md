@@ -7,11 +7,11 @@ Sources, read in full for this document:
 - `/Users/jogues/Documents/troqbound/DESIGN.md`: structure, primitives, page archetypes, motion, i18n and data rules.
 - `/Users/jogues/Documents/TROQ/DESIGN.md`: the TROQ business app design language, whose stays pages are the reference implementation and are what Mungini ports first.
 
-The two documents agree on behaviour and disagree on look. Behaviour rules below are settled. The look is decision D11 in the migration plan, with a default.
+Mungini has its own visual identity. The rules below supersede the earlier TROQ stays and Troqbound visual defaults.
 
 ## 1. Principles
 
-1. Phone first. Hosts run their business from a phone, so every host screen is designed at 375px before desktop. The guest site and app are phone first too.
+1. Phone first. Owners run their business from a phone, so every owner screen is designed at 375px before desktop. The guest site and app are phone first too.
 2. Neutral first, one brand colour. Surfaces are neutral. The brand colour appears only on the primary action, the active nav item, selected segments, focus rings and progress.
 3. Add, never replace. Redesigning a screen keeps every existing capability, and new ideas are added around them. This is also what the parity gate checks.
 4. One product. Permissions gate whether a module, route or action renders. Components never branch on role inside.
@@ -22,18 +22,18 @@ The two documents agree on behaviour and disagree on look. Behaviour rules below
 
 ## 2. Look and feel (decision D11)
 
-Default: keep the TROQ stays language for the ported screens, because the Stay screens already follow it and parity is the goal. Everything is expressed as semantic tokens in one theme file per client family, so a Mungini brand change is a one file edit and never a raw hex in a component.
+Mungini uses deep indigo as its brand colour, Plus Jakarta Sans from locally bundled font files, and neutral surfaces. Green is reserved for semantic success states. Use the shared semantic tokens rather than hardcoded colours or remote font URLs.
 
-| Aspect | TROQ stays language (default) | Troqbound language (alternative) |
-|---|---|---|
-| Accent | brand green, hsl 160 84% 22% light, hsl 160 75% 28% dark fills | lime `#c8ff70` with dark text on it |
-| Typeface | Onest with a system stack | Plus Jakarta Sans |
-| Surfaces | flat, panels with a tinted header strip and a curved body panel | flat cards with hairline borders |
-| Status | 8px dot plus plain label | tone pill |
-| Radii | cards 14px | cards and tables 12px, controls 8px, chips 6px |
-| Control height | 36px or less | `h-9`, 13px text |
-
-Whichever the owner picks, these hold:
+| Aspect | Mungini direction |
+|---|---|
+| Primary | Deep indigo, with coordinated hover, focus, selected and identity tones in the shared theme |
+| Typeface | Plus Jakarta Sans, supplied by the local files in `packages/theme/src/fonts` |
+| Surfaces | A continuous shell background around a borderless rounded content surface |
+| Section headers | Soft neutral rounded headers with the title, description and actions |
+| Tables | Borderless outer surface, transparent column headers, and subtle row dividers |
+| Status | Dot plus plain label; status colours retain their meaning |
+| Radii | Cards and section headers 14px, controls 8px, chips 6px |
+| Control height | 36px or less on phone |
 
 - Dark mode through the `html.dark` class with the same token names. Never write `dark:` colour overrides in components.
 - Token names: `background`, `card`, `popover`, `foreground`, `muted`, `muted-foreground`, `border`, `input`, `primary`, `primary-foreground`, `accent`, `destructive`, `ring`, plus status tones.
@@ -53,10 +53,10 @@ Whichever the owner picks, these hold:
 ## 3. Layout, panels, tables
 
 - Page padding 16px on phone, 32px from `md`. Page roots do not add their own padding on phone. Vertical rhythm 16px between blocks on phone, 24px from `md`. Panel padding 12px on phone, 20px from `md`. Editors cap at `max-w-5xl` and centre.
-- Shell: fixed 240px sidebar from `lg`, an overlay sidebar on phone, top bar 52px (48px on phone), content scrolls under the bar. The active nav item scrolls into view on navigation.
+- Shell: a continuous neutral background for the 240px desktop sidebar and top bar, with no dividing borders. Use an overlay sidebar on phone. The page sits on a distinct, borderless rounded content surface. The account avatar opens a menu with identity, profile and sign-out actions.
 - Standard page header stack, top to bottom: page header in the top bar, breadcrumb, page actions row (the primary action is last and is the only filled brand button), tabs with counts, toolbar (search, filter, layout toggle), content.
-- Panel: one container for forms, tables and lists. An outer rounded border with a tinted header strip (title, one line description, actions) and a separate body panel pulled over the edge so the line under the header curves at both ends. Groups inside a body are separated by dividers or spacing, never by another card.
-- Tables sit inside the panel body. Header row is tinted, normal case, no uppercase tags. The first column is always `#`, right aligned and continuing across pages (`(page - 1) * pageSize + index + 1`). The title cell shows the name at weight 500 with a muted second line. Rows are divider separated, hover tinted, and a clickable row opens the record and ends with a chevron icon.
+- Panel: a softly tinted rounded header contains the title, description and actions. The body flows below it without an outer border or separate boxed surface. Separate groups with spacing or dividers, never another card.
+- Tables sit directly in the panel body without an outer border. Column headers share the table body background, use normal case, and have no uppercase tags. Sticky numbering, selection and data cells match the row surface in normal, hover and selected states. The first column is always `#`, right aligned and continuing across pages (`(page - 1) * pageSize + index + 1`). The title cell shows the name at weight 500 with a muted second line. Rows are divider separated, hover tinted, and a clickable row opens the record and ends with a chevron icon.
 - Phone tables keep `#`, the title and the main figure and hide secondary columns with `hidden sm:table-cell`. The page never scrolls sideways.
 - Pagination is a footer row inside the body: total on the left, icon-only previous and next with the page indicator on the right. Pagination, sort, search, filters and counts run on the server. Loading dims the table instead of replacing it. Empty and error states render centred inside the body.
 - Toolbar: search with a leading icon and 36px of left padding, a search button that is icon-only below `sm`, status tabs on the right (32px tall, the row scrolls inside itself on phone), a clear button only while a filter is active.
@@ -97,7 +97,7 @@ Each archetype names a Mungini example to build first, so later pages copy it.
 
 ### 5.1 Settings page
 
-Used for host profile, property settings, team, billing, notifications. An 820px column of sections, each a divided panel with rows: label and hint on the left, control on the right. Selects and switches autosave and toast. Multi-field blocks use an explicit Save. Locked features render locked in place with a badge, they do not disappear. A settings hub is a grid of grouped icon tiles, and a new settings page adds a tile and a route.
+Used for owner profile, property settings, team, billing, notifications. An 820px column of sections, each a divided panel with rows: label and hint on the left, control on the right. Selects and switches autosave and toast. Multi-field blocks use an explicit Save. Locked features render locked in place with a badge, they do not disappear. A settings hub is a grid of grouped icon tiles, and a new settings page adds a tile and a route.
 
 ### 5.2 List page with grid
 
@@ -185,6 +185,8 @@ In-app preview for documents (vouchers, cancellation notices, claim evidence) wi
 - [ ] Server-side pagination, sort and counts, `#` column
 - [ ] Dates dd/mm/yyyy, timestamps with time zone, phone through `PhoneField`
 - [ ] Every string in English and French, nothing hardcoded
+- [ ] Rounded borderless content surface and section headers; no boxed tables or contrasting table header background
+- [ ] Sticky cells match the rest of each row in normal, hover and selected states
 - [ ] No comments, no eyebrow labels, no accent bars, no arrow glyphs, no nested cards
 - [ ] One hook per page, one component per file, types in `types/`
 - [ ] Checked at 375px in English and French, and in dark mode

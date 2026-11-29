@@ -25,6 +25,9 @@ export const common = {
   from: 'Du',
   to: 'Au',
   perPage: 'par page',
+  accountMenu: 'Menu du compte',
+  profile: 'Profil',
+  signOut: 'Se déconnecter',
   signedInAs: 'Connect\u00e9 en tant que',
 };
 

@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
+import { useProduct } from '@/hooks/layout/useProduct';
 import { moduleRegistry } from '@/modules/registry';
 
 export const useAppShell = () => {
   const { i18n } = useTranslation();
   const { session, city, setCity, logout, client, can } = useSession();
   const location = useLocation();
+  const { stays } = useProduct();
   const [menuOpen, setMenuOpen] = useState(false);
   const [cities, setCities] = useState<{ value: string; label: string }[]>([]);
   const admin = i18n.getFixedT(i18n.language, 'admin') as unknown as (key: string) => string;
@@ -28,7 +30,7 @@ export const useAppShell = () => {
     setMenuOpen(false);
   }, [location.pathname]);
 
-  const modules = moduleRegistry.filter((module) => !module.permission || can(module.permission));
+  const modules = moduleRegistry.filter((module) => (module.requires !== 'stays' || stays) && (!module.permission || can(module.permission)));
   const name = [session?.user.firstName, session?.user.lastName].filter(Boolean).join(' ') || session?.user.email || '';
 
   return {

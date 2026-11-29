@@ -22,7 +22,19 @@ pub async fn list(
     validators::optional_report_status(query.status.as_deref()).map(|_| ())?;
     validators::optional_report_reason(query.reason_code.as_deref()).map(|_| ())?;
     let (rows, total) = query_report::list(kernel.db.pool(), actor.city, &query, page).await?;
-    Ok(Page::new(rows.into_iter().map(AdminReportItem::from).collect(), total, page))
+    let mut ids: Vec<String> = rows.iter().map(|row| row.offer_id.clone()).collect();
+    ids.sort();
+    ids.dedup();
+    let covers = super::media_service::cover_urls(kernel, actor.city, &ids).await;
+    let items = rows
+        .into_iter()
+        .map(|row| {
+            let mut item = AdminReportItem::from(row);
+            item.offer_cover_url = covers.get(&item.offer_id).cloned();
+            item
+        })
+        .collect();
+    Ok(Page::new(items, total, page))
 }
 
 pub async fn decide(

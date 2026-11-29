@@ -59,7 +59,7 @@ Status: review pending. All rows closed unless marked deferred. The review fixes
 
 | Event key | Audience | Copy EN and FR | Deep link | Row |
 |---|---|---|---|---|
-| `offer.submitted.admin` | admin | added | `/offers-review` | closed |
+| `offer.submitted.admin` | admin | added | `/posts` | closed |
 | `offer.approved.owner` | owner | added | `/posts/{id}` | closed |
 | `offer.rejected.owner` | owner | added | `/posts/{id}` | closed |
 | `offer.changes_requested.owner` | owner | added | `/posts/{id}` | closed |
@@ -67,7 +67,7 @@ Status: review pending. All rows closed unless marked deferred. The review fixes
 | `offer.message.buyer` | guest | added | `/offers/{id}` | closed |
 | `offer.expiring.owner` | owner | added | `/posts/{id}` | closed |
 | `offer.expired.owner` | owner | added | `/posts/{id}` | closed |
-| `offer.report.admin` | admin | added | `/offer-reports` | closed |
+| `offer.report.admin` | admin | added | `/post-reports` | closed |
 
 Category is `offers`. The handler accepts the `offer.` family. Stay templates are untouched. Admin recipients are resolved by permission: `offers.moderate` for submissions, `reports.read` or `offers.moderate` for reports. Renewal and a PAUSED edit reuse `offer.submitted`, and a report notice carries the `offer_report` entity and report id.
 
@@ -137,7 +137,7 @@ Owner contact reads accept `properties.read`, `properties.write`, `owners.read` 
 | Public visibility and the product switch | Public search joins `offer_kinds` and `city_offer_kinds` and requires the kind active and enabled for the city | closed |
 | Public filter catalog | `propertyType` must be an active `property_types` code, otherwise 400 `OFFER_PROPERTY_TYPE_UNKNOWN`; `documentType` stays bounded free text, 400 `OFFER_INVALID_FIELD` above 40 characters | closed |
 | Admin notification recipients | Platform notices resolve by the event permission, not by holding any platform grant | closed |
-| Admin report link | Report notices carry the `offer_report` entity and link to `/offer-reports` | closed |
+| Admin report link | Report notices carry the `offer_report` entity and link to `/post-reports` | closed |
 | Database integrity | 00042 adds area, plot area and document type indexes, trigram search indexes, composite offer and thread and report foreign keys, and the LIVE expiry check | closed |
 
 ## Decisions and deferrals
@@ -155,8 +155,8 @@ Owner contact reads accept `properties.read`, `properties.write`, `owners.read` 
 | Offer version on media writes | `offer_media` has no version column, so media writes take the offer `expectedVersion` and bump the offer version. | closed |
 | Notification delivery | Existing outbox subscriber handles the `offer.` family; no new subscriber. | closed |
 | Stay templates | Untouched. | closed |
-| Seeded photo objects | The seed rows point at storage keys that no object backs, so covers presign to missing objects in a fresh environment until a media upload or seed fixture supplies them. | deferred, environment fixture |
-| Client routes for notification links | `/posts/{id}`, `/offers-review`, `/offers/{id}` and `/offer-reports` do not exist in the owner, admin or guest apps yet; the API emits the intended links and the app slices add the routes. | deferred to F1 and F2 |
+| Seeded photo objects | `backend/seeds/media/` holds 20 real photos and `media-manifest.txt` maps 102 storage keys to them. `sh backend/seeds/load-media.sh` uploads them to the private bucket after the seed files are loaded. Demo set: 43 posts across both cities in every status (9 and 11 live), 45 properties, 102 photos, 19 conversations with 36 messages, 23 contact reveals, 10 reports in every status. | closed |
+| Client routes for notification links | Owner `/posts/{id}` and `/plan`, admin `/posts`, `/post-reports` and `/plan-payments` resolve in the owner and admin apps (a sub path opens the module page). The guest `/offers/{id}` page does not exist until the guest web slice. | partly closed, guest web open |
 | Job activation | The expiry and reminder tasks only run when the jobs process is started with `JOBS_ENABLED=true`; without it a seeded expired offer is not flipped by the worker. | deferred, runtime configuration |
 | B3 plan assignments | The seed owner labels free and paid are demo wording only; 00041 and the seeds assign no plan, so the free-owner count is not enforced until B3 adds assignments and corrects the seed counts. | deferred to B3 |
 

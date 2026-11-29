@@ -1,5 +1,5 @@
 :root {
-  --font-sans-stack: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans-stack: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --background: 0 0% 100%;
   --foreground: 215 25% 27%;
@@ -7,34 +7,34 @@
   --card-foreground: 215 25% 27%;
   --popover: 0 0% 100%;
   --popover-foreground: 215 25% 27%;
-  --primary: 160 84% 22%;
-  --primary-hover: 160 84% 18%;
+  --primary: 244 55% 46%;
+  --primary-hover: 244 55% 39%;
   --primary-foreground: 0 0% 100%;
   --secondary: 217 14% 96%;
   --secondary-foreground: 215 25% 27%;
   --muted: 217 14% 96%;
   --muted-foreground: 215 14% 42%;
-  --accent: 160 30% 94%;
+  --accent: 244 45% 94%;
   --accent-foreground: 215 25% 27%;
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
   --border: 220 13% 91%;
   --input: 220 13% 88%;
-  --ring: 160 84% 22%;
+  --ring: 244 55% 46%;
   --scrim: 215 25% 10%;
 
   --success: 142 76% 36%;
   --warning: 38 92% 50%;
   --info: 199 89% 48%;
 
-  --tone-identity: 160 84% 22%;
+  --tone-identity: 244 55% 46%;
   --tone-place: 200 98% 39%;
   --tone-count: 262 83% 58%;
   --tone-people: 175 84% 32%;
   --tone-attention: 32 95% 44%;
   --tone-problem: 0 72% 51%;
 
-  --chart-1: 160 84% 30%;
+  --chart-1: 244 55% 50%;
   --chart-2: 217 91% 50%;
   --chart-3: 38 92% 45%;
   --chart-4: 0 84% 55%;
@@ -58,34 +58,34 @@ html.dark {
   --card-foreground: 0 0% 98%;
   --popover: 0 0% 8%;
   --popover-foreground: 0 0% 98%;
-  --primary: 160 75% 28%;
-  --primary-hover: 160 75% 34%;
+  --primary: 244 55% 48%;
+  --primary-hover: 244 55% 56%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 15%;
   --secondary-foreground: 0 0% 98%;
   --muted: 0 0% 15%;
   --muted-foreground: 0 0% 68%;
-  --accent: 160 30% 16%;
+  --accent: 244 28% 20%;
   --accent-foreground: 0 0% 98%;
   --destructive: 0 90% 60%;
   --destructive-foreground: 0 0% 100%;
   --border: 0 0% 20%;
   --input: 0 0% 26%;
-  --ring: 160 60% 45%;
+  --ring: 244 75% 72%;
   --scrim: 0 0% 0%;
 
   --success: 142 76% 46%;
   --warning: 43 96% 56%;
   --info: 199 89% 60%;
 
-  --tone-identity: 160 60% 62%;
+  --tone-identity: 244 75% 76%;
   --tone-place: 199 89% 60%;
   --tone-count: 255 92% 76%;
   --tone-people: 172 66% 50%;
   --tone-attention: 43 96% 56%;
   --tone-problem: 0 90% 60%;
 
-  --chart-1: 160 70% 45%;
+  --chart-1: 244 65% 68%;
   --chart-2: 217 91% 65%;
   --chart-3: 38 92% 58%;
   --chart-4: 0 90% 65%;

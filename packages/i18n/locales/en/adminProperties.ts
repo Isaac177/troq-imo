@@ -13,6 +13,7 @@ export const adminProperties = {
   units: 'Rooms',
   unitTypes: 'Unit types',
   photos: 'Photos',
+  noPhotos: 'No photo yet.',
   pendingRequests: 'Pending requests',
   openReservations: 'Open reservations',
   guestContact: 'Guest contact',

@@ -1,5 +1,6 @@
 export const adminListings = {
   title: 'Revues d’annonces',
+  photos: 'Photos',
   subtitle: 'Contenu des hébergements envoyé par les propriétaires, avant publication.',
   status: 'Statut de la revue',
   allStatuses: 'Tous les statuts',

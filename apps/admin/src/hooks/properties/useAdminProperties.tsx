@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { listProperties } from '@/services/properties/properties.api';
 import type { AdminProperty } from '@/types/properties/properties';
 
@@ -23,6 +24,7 @@ export const useAdminProperties = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const [refreshToken, setRefreshToken] = useState(0);
   const french = i18n.language.startsWith('fr');
+  const thumb = usePropertyThumbs(rows);
 
   useEffect(() => {
     setPage(1);
@@ -56,6 +58,13 @@ export const useAdminProperties = () => {
     return label === key ? value : label;
   };
   const columns: TableColumn<AdminProperty>[] = [
+    {
+      key: 'photo',
+      header: translate('photos'),
+      headerHidden: true,
+      width: 64,
+      cell: (row) => <Thumbnail src={thumb(row)} alt={name(row)} />,
+    },
     {
       key: 'property',
       header: translate('property'),

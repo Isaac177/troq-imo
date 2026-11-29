@@ -1,5 +1,6 @@
 export const adminListings = {
   title: 'Listing reviews',
+  photos: 'Photos',
   subtitle: 'Property content submitted by owners, before it goes live.',
   status: 'Review status',
   allStatuses: 'All statuses',

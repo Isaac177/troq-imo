@@ -5097,6 +5097,7 @@ export interface components {
         };
         AdminOfferItem: {
             city: string;
+            coverPhotoUrl?: string | null;
             createdAt: string;
             expiresAt?: string | null;
             id: string;
@@ -5177,6 +5178,7 @@ export interface components {
             createdAt: string;
             id: string;
             note: string;
+            offerCoverUrl?: string | null;
             offerId: string;
             offerStatus: string;
             offerTitleEn: string;
@@ -6919,6 +6921,7 @@ export interface components {
             data: {
                 items: {
                     city: string;
+                    coverPhotoUrl?: string | null;
                     createdAt: string;
                     expiresAt?: string | null;
                     id: string;
@@ -7014,6 +7017,7 @@ export interface components {
                     createdAt: string;
                     id: string;
                     note: string;
+                    offerCoverUrl?: string | null;
                     offerId: string;
                     offerStatus: string;
                     offerTitleEn: string;

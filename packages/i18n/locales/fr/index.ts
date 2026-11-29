@@ -18,6 +18,8 @@ export { adminReservations } from './adminReservations';
 export { adminReviews } from './adminReviews';
 export { adminCases } from './adminCases';
 export { adminListings } from './adminListings';
+export { adminPosts } from './adminPosts';
+export { adminPlans } from './adminPlans';
 export { adminClaims } from './adminClaims';
 export { adminProperties } from './adminProperties';
 export { adminNotifications } from './adminNotifications';

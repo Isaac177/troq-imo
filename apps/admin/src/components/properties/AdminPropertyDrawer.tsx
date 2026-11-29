@@ -1,5 +1,6 @@
 import { ShieldAlert, Undo2 } from 'lucide-react';
 import { Button, Dialog, Drawer, Select, Skeleton } from '@mungini/ui-web';
+import AdminPropertyPhotos from '@/components/properties/AdminPropertyPhotos';
 import { useAdminPropertyDetail } from '@/hooks/properties/useAdminPropertyDetail';
 
 type Props = { propertyId: string | null; onClose: () => void; onChanged: () => void };
@@ -28,6 +29,8 @@ export default function AdminPropertyDrawer({ propertyId, onClose, onChanged }: 
               <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums">{item.pendingRequests}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className="tabular-nums">{item.openReservations}</dd></div>
             </dl>
+
+            {propertyId ? <AdminPropertyPhotos propertyId={propertyId} /> : null}
 
             <div className="border-t border-border pt-3">
               <p className="text-label text-muted-foreground">{view.labels.descriptionEn}</p>

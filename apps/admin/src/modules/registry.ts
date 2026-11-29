@@ -1,4 +1,4 @@
-import { BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
+import { Banknote, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -18,11 +18,15 @@ import AmenitiesView from '@/views/amenities/AmenitiesView';
 import CatalogView from '@/views/catalog/CatalogView';
 import AgreementsView from '@/views/agreements/AgreementsView';
 import SettlementsView from '@/views/settlements/SettlementsView';
+import PostsView from '@/views/posts/PostsView';
+import PostReportsView from '@/views/postReports/PostReportsView';
+import PlansView from '@/views/plans/PlansView';
+import PlanPaymentsView from '@/views/planPayments/PlanPaymentsView';
 import type { ModuleDefinition } from '@/types/modules/module';
 
 export const moduleRegistry: ModuleDefinition[] = [
   {
-    id: 'dashboard',
+    id: 'dashboard', requires: 'stays',
     component: DashboardView,
     labelKey: 'navDashboard',
     section: 'sectionPlatform',
@@ -31,9 +35,29 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.moderate',
   },
   {
-    id: 'reports', component: ReportsView, labelKey: 'navReports',
+    id: 'reports', requires: 'stays', component: ReportsView, labelKey: 'navReports',
     section: 'sectionPlatform', route: '/reports', icon: BarChart3,
     permission: 'properties.moderate',
+  },
+  {
+    id: 'posts', component: PostsView, labelKey: 'navPosts',
+    section: 'sectionOperations', route: '/posts', icon: Megaphone,
+    permission: 'offers.moderate',
+  },
+  {
+    id: 'postReports', component: PostReportsView, labelKey: 'navPostReports',
+    section: 'sectionOperations', route: '/post-reports', icon: Flag,
+    permission: 'reports.read',
+  },
+  {
+    id: 'plans', component: PlansView, labelKey: 'navPlans',
+    section: 'sectionOperations', route: '/plans', icon: Layers,
+    permission: 'plans.manage',
+  },
+  {
+    id: 'planPayments', component: PlanPaymentsView, labelKey: 'navPlanPayments',
+    section: 'sectionOperations', route: '/plan-payments', icon: Banknote,
+    permission: 'plans.approve',
   },
   {
     id: 'applications',
@@ -59,7 +83,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'owners.review_applications',
   },
   {
-    id: 'guests',
+    id: 'guests', requires: 'stays',
     component: GuestsView,
     labelKey: 'navGuests',
     section: 'sectionOperations',
@@ -68,27 +92,27 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.moderate',
   },
   {
-    id: 'calendar', component: CalendarView, labelKey: 'navCalendar',
+    id: 'calendar', requires: 'stays', component: CalendarView, labelKey: 'navCalendar',
     section: 'sectionOperations', route: '/calendar', icon: CalendarDays,
     permission: 'properties.moderate',
   },
   {
-    id: 'reservations', component: ReservationsView, labelKey: 'navReservations',
+    id: 'reservations', requires: 'stays', component: ReservationsView, labelKey: 'navReservations',
     section: 'sectionOperations', route: '/reservations', icon: CalendarDays,
     permission: 'properties.moderate',
   },
   {
-    id: 'tasks', component: TasksView, labelKey: 'navTasks',
+    id: 'tasks', requires: 'stays', component: TasksView, labelKey: 'navTasks',
     section: 'sectionOperations', route: '/tasks', icon: ListChecks,
     permission: 'properties.moderate',
   },
   {
-    id: 'credits', component: CreditsView, labelKey: 'navCredits',
+    id: 'credits', requires: 'stays', component: CreditsView, labelKey: 'navCredits',
     section: 'sectionOperations', route: '/credits', icon: Wallet,
     permission: 'properties.moderate',
   },
   {
-    id: 'settlements', component: SettlementsView, labelKey: 'navSettlements',
+    id: 'settlements', requires: 'stays', component: SettlementsView, labelKey: 'navSettlements',
     section: 'sectionOperations', route: '/settlements', icon: ReceiptText,
     permission: 'billing.settlements',
   },
@@ -103,12 +127,12 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.moderate',
   },
   {
-    id: 'reviews', component: ReviewsView, labelKey: 'navReviews',
+    id: 'reviews', requires: 'stays', component: ReviewsView, labelKey: 'navReviews',
     section: 'sectionOperations', route: '/reviews', icon: Star,
     permission: 'reviews.moderate',
   },
   {
-    id: 'cases', component: CasesView, labelKey: 'navCases',
+    id: 'cases', requires: 'stays', component: CasesView, labelKey: 'navCases',
     section: 'sectionOperations', route: '/cases', icon: FolderOpen,
     permission: 'properties.moderate',
   },
@@ -118,7 +142,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.moderate',
   },
   {
-    id: 'claims', component: ClaimsView, labelKey: 'navClaims',
+    id: 'claims', requires: 'stays', component: ClaimsView, labelKey: 'navClaims',
     section: 'sectionOperations', route: '/claims', icon: ShieldAlert,
     permission: 'properties.moderate',
   },

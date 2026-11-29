@@ -21,6 +21,7 @@ properties/04-categories.sql
 properties/05-property-media.sql
 properties/06-templates.sql
 properties/07-template-media.sql
+properties/08-real-photos.sql
 inventory/01-unit-types.sql
 inventory/02-pools-units.sql
 inventory/03-nights-allocations.sql
@@ -62,4 +63,13 @@ announcements/04-offers-kin.sql
 announcements/05-media.sql
 announcements/06-threads.sql
 announcements/07-reveals-reports.sql
+announcements/08-buyers-more.sql
+announcements/09-properties-more.sql
+announcements/10-offers-more-goma.sql
+announcements/11-offers-more-kin.sql
+announcements/12-property-photos.sql
+announcements/13-media-goma.sql
+announcements/14-media-kin.sql
+announcements/15-threads-more.sql
+announcements/16-reveals-reports-more.sql
 plans/01-plans.sql

@@ -25,6 +25,9 @@ export const common = {
   from: 'From',
   to: 'To',
   perPage: 'per page',
+  accountMenu: 'Account menu',
+  profile: 'Profile',
+  signOut: 'Sign out',
   signedInAs: 'Signed in as',
 };
 

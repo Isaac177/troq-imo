@@ -7,3 +7,7 @@ These records are for development databases only. Apply the Mungini migrations f
 Adding a feature includes updating the ordered list and its parity ledger, with realistic examples covering the feature's states and both supported cities where applicable. A seed file must follow its schema and data dependencies; do not rely on alphabetical discovery.
 
 The OTP examples in `identity/07-registration-otp.sql` use the default development-only `OTP_SIGNING_KEY` from `infra/.env.example` and the code `123456`. If the local signing key differs, the seeded pending example cannot be verified. OTP records are not messages and no delivery is performed by the seed.
+
+## Demo photos
+
+`media/` holds the photos used by the announcement seeds and `media-manifest.txt` maps each storage key to its photo. After loading the seed files, run `sh backend/seeds/load-media.sh` with MinIO running to upload them to the private bucket. The script reads `infra/.env.dev` and sends each object with a signed request.

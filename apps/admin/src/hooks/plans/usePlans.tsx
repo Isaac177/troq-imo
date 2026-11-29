@@ -1,0 +1,105 @@
+import { useEffect, useState } from 'react';
+import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
+import { useSession } from '@mungini/session';
+import { formatCdf } from '@mungini/utils';
+import { listPlans } from '@/services/plans/plans.api';
+import type { Plan } from '@/types/plans/plans';
+import { usePlanLabels } from '@/hooks/plans/usePlanLabels';
+
+const PAGE_SIZE = 20;
+const STATUSES = ['ACTIVE', 'ARCHIVED'];
+
+export type PlansView = ReturnType<typeof usePlans>;
+
+export const usePlans = () => {
+  const labels = usePlanLabels();
+  const { client, city } = useSession();
+  const [status, setStatus] = useState('all');
+  const [page, setPage] = useState(1);
+  const [rows, setRows] = useState<Plan[]>([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [editing, setEditing] = useState<Plan | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    setPage(1);
+  }, [status]);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError(null);
+    void listPlans(client, status === 'all' ? '' : status, page, PAGE_SIZE).then((result) => {
+      if (!active) return;
+      setLoading(false);
+      if (result.error || !result.data) {
+        setError(labels.error(result.error));
+        setRows([]);
+        setTotal(0);
+        return;
+      }
+      setRows(result.data.items);
+      setTotal(result.data.total);
+    });
+    return () => {
+      active = false;
+    };
+  }, [client, city, status, page, reload]);
+
+  const columns: TableColumn<Plan>[] = [
+    {
+      key: 'name',
+      header: labels.t('name'),
+      cell: (row) => (
+        <div className="min-w-0">
+          <p className="truncate font-medium text-foreground">{labels.planName(row)}{row.isFree ? ` (${labels.t('free')})` : ''}</p>
+          <p className="truncate text-label text-muted-foreground">{row.code}</p>
+        </div>
+      ),
+    },
+    { key: 'limit', header: labels.t('limit'), align: 'right', cell: (row) => <span className="tabular-nums">{row.activeOfferLimit}</span> },
+    { key: 'price', header: labels.t('price'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatCdf(row.priceCdf, labels.language, 0)}</span> },
+    { key: 'period', header: labels.t('period'), align: 'right', hideBelow: 'md', cell: (row) => <span className="tabular-nums">{row.periodDays ? `${row.periodDays} ${labels.t('days')}` : '-'}</span> },
+    { key: 'status', header: labels.t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={row.status === 'ACTIVE' ? 'success' : 'muted'} label={labels.planStatus(row.status)} /> },
+    {
+      key: 'edit',
+      header: '',
+      headerHidden: true,
+      align: 'right',
+      cell: (row) => <Button size="sm" variant="outline" onClick={() => setEditing(row)}>{labels.t('editPlan')}</Button>,
+    },
+  ];
+
+  return {
+    labels,
+    status,
+    setStatus,
+    statusOptions: [{ value: 'all', label: labels.t('allStatuses') }, ...STATUSES.map((value) => ({ value, label: labels.planStatus(value) }))],
+    rows,
+    total,
+    page,
+    setPage,
+    pageSize: PAGE_SIZE,
+    loading,
+    error,
+    notice,
+    columns,
+    editing,
+    creating,
+    startCreate: () => setCreating(true),
+    closeForm: () => {
+      setEditing(null);
+      setCreating(false);
+    },
+    onSaved: () => {
+      setEditing(null);
+      setCreating(false);
+      setNotice(labels.t('saved'));
+      setReload((value) => value + 1);
+    },
+  };
+};

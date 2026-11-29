@@ -22,7 +22,7 @@ import type { ModuleDefinition } from '@/types/modules/module';
 
 export const moduleRegistry: ModuleDefinition[] = [
   {
-    id: 'dashboard', component: DashboardView,
+    id: 'dashboard', requires: 'stays', component: DashboardView,
     labelKey: 'navDashboard',
     section: 'sectionWorkspace',
     route: '/',

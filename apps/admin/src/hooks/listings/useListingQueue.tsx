@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import type { TableColumn } from '@mungini/ui-web';
+import { Thumbnail, type TableColumn } from '@mungini/ui-web';
 import { formatDateTime } from '@mungini/utils';
+import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { listCities, listQueue } from '@/services/listings/listings.api';
 import type { QueueItem } from '@/types/listings/listings';
 
@@ -59,7 +60,15 @@ export const useListingQueue = () => {
     };
   }, [client, city, status, page, refreshToken, translate]);
 
+  const thumb = usePropertyThumbs(rows);
   const columns: TableColumn<QueueItem>[] = [
+    {
+      key: 'photo',
+      header: translate('photos'),
+      headerHidden: true,
+      width: 72,
+      cell: (row) => <Thumbnail src={thumb(row)} alt={row.propertyNameEn} />,
+    },
     {
       key: 'property',
       header: translate('property'),
