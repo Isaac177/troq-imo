@@ -1,6 +1,7 @@
 import { Eye, Pencil, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button, StatusDot } from '@mungini/ui-web';
+import EvidenceList from '@/components/assistant/EvidenceList';
 import PostActions from '@/components/posts/PostActions';
 import PostPhotos from '@/components/posts/PostPhotos';
 import PostThreads from '@/components/posts/PostThreads';
@@ -37,6 +38,7 @@ export default function PostDetailBody({ post, record }: Props) {
         </div>
       ) : null}
       <PostActions view={view} />
+      <EvidenceList recordType="offer" recordId={post.id} onChanged={record.refresh} />
       <PostPhotos post={post} onChanged={record.refresh} />
       <PostThreads post={post} />
     </div>

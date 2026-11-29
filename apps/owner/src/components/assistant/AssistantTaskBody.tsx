@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Button, Textarea } from '@mungini/ui-web';
+import EvidenceList from '@/components/assistant/EvidenceList';
 import type { useAssistantTask } from '@/hooks/assistant/useAssistantTask';
 
 type Props = { view: ReturnType<typeof useAssistantTask> };
@@ -67,6 +68,7 @@ export default function AssistantTaskBody({ view }: Props) {
           </ul>
         </div>
       ) : null}
+      {detail.evidence.length > 0 ? <EvidenceList recordType="offer" recordId={detail.task.id} preloaded={detail.evidence} onChanged={view.refresh} /> : null}
       <div className="flex flex-wrap gap-2">
         {view.canCancel ? <Button variant="outline" size="sm" loading={view.busy} onClick={() => void view.cancel()}>{t('cancel')}</Button> : null}
         {view.canRetry ? <Button variant="primary" size="sm" loading={view.busy} onClick={() => void view.retry()}>{t('retry')}</Button> : null}

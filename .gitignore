@@ -14,3 +14,4 @@ backups/
 !.env.prod.example
 *.tsbuildinfo
 next-env.d.ts
+evals/agent/results/

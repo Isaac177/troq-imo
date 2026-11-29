@@ -24,6 +24,24 @@ fn post_fields() -> Value {
         "bathrooms": { "type": "integer" },
         "rooms": { "type": "integer" },
         "documentType": { "type": "string" },
+        "evidence": evidence_schema(),
+    })
+}
+
+fn evidence_schema() -> Value {
+    json!({
+        "type": "object",
+        "description": "One entry per fact field you set (price, documentType, addressLine, areaSqm, plotAreaSqm, bedrooms, bathrooms, rooms, propertyType), keyed by the field name. source is owner_request or owner_answer when the owner stated it, photo when a photo shows it (not allowed for price, documentType, addressLine, areaSqm, plotAreaSqm), or existing_record when it comes from a record you read. A number from the owner must appear in the owner's words. photo needs mediaIds from analyze_photos.",
+        "additionalProperties": {
+            "type": "object",
+            "properties": {
+                "source": { "type": "string", "enum": ["owner_request", "owner_answer", "photo", "existing_record"] },
+                "detail": { "type": "string" },
+                "mediaIds": { "type": "array", "items": { "type": "string" } },
+                "confidence": { "type": "number" },
+            },
+            "required": ["source"],
+        },
     })
 }
 
@@ -63,6 +81,7 @@ pub fn definitions() -> Vec<Value> {
                 "areaSqm": { "type": "number" }, "plotAreaSqm": { "type": "number" },
                 "bedrooms": { "type": "integer" }, "bathrooms": { "type": "integer" }, "rooms": { "type": "integer" },
                 "documentType": { "type": "string" },
+                "evidence": evidence_schema(),
             }),
             &["nameEn"],
         ),

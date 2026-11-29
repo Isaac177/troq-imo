@@ -104,9 +104,10 @@ async fn drive(kernel: &Kernel, client: &reqwest::Client, config: &AgentConfig, 
                     queries::record_step(pool, &task.id, position, &call.name, &arguments, Some(&outcome.output), None, record).await.map_err(|_| OUTPUT_INVALID)?;
                     (outcome.output, outcome.ending)
                 }
-                Err(code) => {
-                    queries::record_step(pool, &task.id, position, &call.name, &arguments, None, Some(code.as_str()), None).await.map_err(|_| OUTPUT_INVALID)?;
-                    (json!({ "error": code }), None)
+                Err(failure) => {
+                    let (code, detail) = failure.split_once(':').map_or((failure.as_str(), ""), |(code, detail)| (code, detail));
+                    queries::record_step(pool, &task.id, position, &call.name, &arguments, None, Some(code), None).await.map_err(|_| OUTPUT_INVALID)?;
+                    (json!({ "error": code, "detail": detail }), None)
                 }
             };
             let reply = json!({ "role": "tool", "tool_call_id": call.id, "content": content.to_string() });

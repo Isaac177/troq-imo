@@ -1,0 +1,10 @@
+INSERT INTO agent_evidence (id, task_id, owner_id, record_type, record_id, field_path, value, source, detail, media_ids, confidence, needs_confirmation, status, replacement, confirmed_by, confirmed_at, created_at)
+VALUES
+    ('seed-agent-evd-1', 'seed-agent-task-completed', 'seed-owner-goma-lake', 'offer', 'seed-offer-goma-house-himbi', 'price', '800000', 'owner_request', 'The owner asked for 800,000 CDF per month.', '[]', NULL, false, 'PROPOSED', NULL, NULL, NULL, now() - interval '3 days'),
+    ('seed-agent-evd-2', 'seed-agent-task-completed', 'seed-owner-goma-lake', 'offer', 'seed-offer-goma-house-himbi', 'bedrooms', '3', 'photo', 'Three bedroom doors are visible in the hallway photo.', '["seed-omedia-goma-house-himbi-1"]', 0.6, true, 'PROPOSED', NULL, NULL, NULL, now() - interval '3 days'),
+    ('seed-agent-evd-3', 'seed-agent-task-completed', 'seed-owner-goma-lake', 'offer', 'seed-offer-goma-house-himbi', 'rooms', '6', 'photo', 'Living room, kitchen, bathroom and bedrooms are visible.', '["seed-omedia-goma-house-himbi-1"]', 0.5, true, 'CONFIRMED', NULL, 'seed-user-goma-owner', now() - interval '2 days', now() - interval '3 days'),
+    ('seed-agent-evd-4', 'seed-agent-task-completed', 'seed-owner-goma-lake', 'offer', 'seed-offer-goma-house-himbi', 'areaSqm', '120', 'existing_record', 'Area read from the property record.', '[]', NULL, false, 'PROPOSED', NULL, NULL, NULL, now() - interval '3 days')
+,
+    ('seed-agent-evd-5', 'seed-agent-task-completed', 'seed-owner-goma-lake', 'offer', 'seed-offer-goma-house-himbi', 'documentType', 'TITLE_DEED', 'owner_request', 'The owner mentioned a title deed.', '[]', NULL, false, 'REJECTED', NULL, 'seed-user-goma-owner', now() - interval '2 days', now() - interval '3 days'),
+    ('seed-agent-evd-6', 'seed-agent-task-completed', 'seed-owner-goma-lake', 'offer', 'seed-offer-goma-house-himbi', 'plotAreaSqm', '450', 'owner_request', 'The owner gave 450 square metres.', '[]', NULL, false, 'REPLACED', '500', 'seed-user-goma-owner', now() - interval '2 days', now() - interval '3 days')
+ON CONFLICT (id) DO NOTHING;

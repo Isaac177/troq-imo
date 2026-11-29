@@ -1292,6 +1292,88 @@
         ],
         "type": "object"
       },
+      "AgentEvidenceAckView": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "type": "object"
+      },
+      "AgentEvidenceView": {
+        "properties": {
+          "confidence": {
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "fieldPath": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "mediaIds": {},
+          "needsConfirmation": {
+            "type": "boolean"
+          },
+          "recordId": {
+            "type": "string"
+          },
+          "recordType": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "detail",
+          "fieldPath",
+          "id",
+          "mediaIds",
+          "needsConfirmation",
+          "recordId",
+          "recordType",
+          "source",
+          "status",
+          "taskId",
+          "value"
+        ],
+        "type": "object"
+      },
       "AgentLinkView": {
         "properties": {
           "recordId": {
@@ -1352,6 +1434,17 @@
           "prompt",
           "status"
         ],
+        "type": "object"
+      },
+      "AgentRejectInput": {
+        "properties": {
+          "replacement": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
         "type": "object"
       },
       "AgentStatusView": {
@@ -1416,6 +1509,12 @@
             },
             "type": "array"
           },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/AgentEvidenceView"
+            },
+            "type": "array"
+          },
           "links": {
             "items": {
               "$ref": "#/components/schemas/AgentLinkView"
@@ -1446,6 +1545,7 @@
         },
         "required": [
           "attachments",
+          "evidence",
           "links",
           "observations",
           "questions",
@@ -5128,6 +5228,25 @@
         ],
         "type": "object"
       },
+      "Envelope_AgentEvidenceAckView": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentEvidenceAckView"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data",
+          "metadata",
+          "success"
+        ],
+        "type": "object"
+      },
       "Envelope_AgentStatusView": {
         "properties": {
           "data": {
@@ -6670,6 +6789,25 @@
           "success",
           "data",
           "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_EvidenceAckView": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/EvidenceAckView"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data",
+          "metadata",
+          "success"
         ],
         "type": "object"
       },
@@ -18624,6 +18762,28 @@
         ],
         "type": "object"
       },
+      "Envelope_Vec_AgentEvidenceView": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/AgentEvidenceView"
+            },
+            "type": "array"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data",
+          "metadata",
+          "success"
+        ],
+        "type": "object"
+      },
       "Envelope_Vec_AssignmentView": {
         "properties": {
           "data": {
@@ -19351,6 +19511,21 @@
         "required": [
           "reason",
           "expectedVersion"
+        ],
+        "type": "object"
+      },
+      "EvidenceAckView": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
         ],
         "type": "object"
       },
@@ -41165,6 +41340,209 @@
         ],
         "tags": [
           "template_media"
+        ]
+      }
+    },
+    "/api/owner/agent/evidence": {
+      "get": {
+        "operationId": "owner_agent_evidence_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "recordType",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "recordId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_AgentEvidenceView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/owner/agent/evidence/{evidenceId}/confirm": {
+      "post": {
+        "operationId": "owner_agent_evidence_confirm",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "evidenceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentEvidenceAckView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/owner/agent/evidence/{evidenceId}/reject": {
+      "post": {
+        "operationId": "owner_agent_evidence_reject",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "evidenceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentRejectInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentEvidenceAckView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
         ]
       }
     },

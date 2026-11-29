@@ -256,3 +256,106 @@ pub async fn observation_for(pool: &PgPool, task_id: &str, record_id: &str) -> R
         .fetch_optional(pool)
         .await?)
 }
+
+const EVIDENCE_COLUMNS: &str = "id, task_id, record_type, record_id, field_path, value, source, detail, media_ids, confidence, needs_confirmation, status, replacement, created_at";
+
+pub async fn owner_text(pool: &PgPool, task: &TaskRow) -> Result<String> {
+    let answers: Vec<String> = sqlx::query_scalar("SELECT answer FROM agent_questions WHERE task_id = $1 AND status = 'ANSWERED' AND answer IS NOT NULL ORDER BY created_at")
+        .bind(&task.id)
+        .fetch_all(pool)
+        .await?;
+    Ok(std::iter::once(task.request.clone()).chain(answers).collect::<Vec<_>>().join("\n"))
+}
+
+pub async fn known_media(pool: &PgPool, task_id: &str) -> Result<Vec<String>> {
+    Ok(sqlx::query_scalar("SELECT record_id FROM agent_observations WHERE task_id = $1").bind(task_id).fetch_all(pool).await?)
+}
+
+pub async fn save_evidence(pool: &PgPool, task: &TaskRow, record_type: &str, record_id: &str, items: &[CheckedEvidence]) -> Result<()> {
+    for item in items {
+        sqlx::query(
+            "INSERT INTO agent_evidence (id, task_id, owner_id, record_type, record_id, field_path, value, source, detail, media_ids, confidence, needs_confirmation)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+             ON CONFLICT (task_id, record_type, record_id, field_path) DO UPDATE SET
+               value = EXCLUDED.value, source = EXCLUDED.source, detail = EXCLUDED.detail, media_ids = EXCLUDED.media_ids,
+               confidence = EXCLUDED.confidence, needs_confirmation = EXCLUDED.needs_confirmation, status = 'PROPOSED', confirmed_by = NULL, confirmed_at = NULL",
+        )
+        .bind(kernel::ids::new_id("agent-evd"))
+        .bind(&task.id)
+        .bind(&task.owner_id)
+        .bind(record_type)
+        .bind(record_id)
+        .bind(&item.field)
+        .bind(&item.value)
+        .bind(&item.source)
+        .bind(&item.detail)
+        .bind(serde_json::json!(item.media_ids))
+        .bind(item.confidence.map(|value| value as f32))
+        .bind(item.needs_confirmation)
+        .execute(pool)
+        .await?;
+    }
+    Ok(())
+}
+
+pub async fn evidence_for_task(pool: &PgPool, task_id: &str) -> Result<Vec<AgentEvidenceView>> {
+    let sql = format!("SELECT {EVIDENCE_COLUMNS} FROM agent_evidence WHERE task_id = $1 ORDER BY created_at, field_path");
+    Ok(sqlx::query_as::<_, AgentEvidenceView>(&sql).bind(task_id).fetch_all(pool).await?)
+}
+
+pub async fn evidence_for_record(pool: &PgPool, city: &str, user_id: &str, record_type: &str, record_id: &str) -> Result<Vec<AgentEvidenceView>> {
+    let sql = format!(
+        "SELECT e.id, e.task_id, e.record_type, e.record_id, e.field_path, e.value, e.source, e.detail, e.media_ids, e.confidence, e.needs_confirmation, e.status, e.replacement, e.created_at
+         FROM agent_evidence e JOIN agent_tasks t ON t.id = e.task_id
+         WHERE t.city_id = $1 AND t.user_id = $2 AND e.record_type = $3 AND e.record_id = $4 ORDER BY e.created_at, e.field_path"
+    );
+    Ok(sqlx::query_as::<_, AgentEvidenceView>(&sql).bind(city).bind(user_id).bind(record_type).bind(record_id).fetch_all(pool).await?)
+}
+
+pub async fn unconfirmed_count(pool: &PgPool, record_type: &str, record_id: &str) -> Result<i64> {
+    Ok(sqlx::query_scalar("SELECT COUNT(*) FROM agent_evidence WHERE record_type = $1 AND record_id = $2 AND ((needs_confirmation AND status = 'PROPOSED') OR status = 'REJECTED')")
+        .bind(record_type)
+        .bind(record_id)
+        .fetch_one(pool)
+        .await?)
+}
+
+pub async fn confirm_evidence(pool: &PgPool, city: &str, user_id: &str, evidence_id: &str) -> Result<bool> {
+    let result = sqlx::query(
+        "UPDATE agent_evidence e SET status = 'CONFIRMED', confirmed_by = $3, confirmed_at = now()
+         FROM agent_tasks t WHERE e.id = $4 AND t.id = e.task_id AND t.city_id = $1 AND t.user_id = $2 AND e.status = 'PROPOSED'",
+    )
+    .bind(city)
+    .bind(user_id)
+    .bind(user_id)
+    .bind(evidence_id)
+    .execute(pool)
+    .await?;
+    Ok(result.rows_affected() == 1)
+}
+
+pub async fn evidence_row(pool: &PgPool, city: &str, user_id: &str, evidence_id: &str) -> Result<Option<EvidenceRow>> {
+    Ok(sqlx::query_as::<_, EvidenceRow>(
+        "SELECT e.owner_id, e.record_type, e.record_id, e.field_path, e.status
+         FROM agent_evidence e JOIN agent_tasks t ON t.id = e.task_id
+         WHERE e.id = $3 AND t.city_id = $1 AND t.user_id = $2",
+    )
+    .bind(city)
+    .bind(user_id)
+    .bind(evidence_id)
+    .fetch_optional(pool)
+    .await?)
+}
+
+pub async fn resolve_evidence(pool: &PgPool, user_id: &str, evidence_id: &str, status: &str, replacement: Option<&str>) -> Result<bool> {
+    let result = sqlx::query(
+        "UPDATE agent_evidence SET status = $2, replacement = $3, confirmed_by = $4, confirmed_at = now() WHERE id = $1 AND status = 'PROPOSED'",
+    )
+    .bind(evidence_id)
+    .bind(status)
+    .bind(replacement)
+    .bind(user_id)
+    .execute(pool)
+    .await?;
+    Ok(result.rows_affected() == 1)
+}

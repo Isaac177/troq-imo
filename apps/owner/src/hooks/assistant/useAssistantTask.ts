@@ -90,7 +90,7 @@ export const useAssistantTask = () => {
 
   const status = detail?.task.status ?? '';
   return {
-    labels, detail, loading, error, busy, running, status,
+    labels, detail, loading, error, busy, running, status, refresh,
     statusLabel: labels.status(status),
     answers,
     setAnswer: (questionId: string, value: string) => setAnswers((current) => ({ ...current, [questionId]: value })),

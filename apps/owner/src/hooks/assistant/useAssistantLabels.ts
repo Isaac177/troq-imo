@@ -14,6 +14,8 @@ export const useAssistantLabels = () => {
     language: i18n.language.startsWith('fr') ? 'fr' : 'en',
     status: (code: string) => lookup('statuses', code),
     tool: (code: string) => lookup('tools', code),
+    field: (code: string) => lookup('fields', code),
+    source: (code: string) => lookup('sources', code),
     error: (code: string | null) => {
       const key = `errors.${code ?? ''}`;
       const text = translate(key);

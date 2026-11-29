@@ -1,6 +1,6 @@
 import type { SessionClient } from '@mungini/session';
 import { apiErrorCode } from '@mungini/session';
-import type { AssistantDetail, AssistantRequest, AssistantResult, AssistantTask } from '@/types/assistant/assistant';
+import type { AssistantDetail, AssistantEvidence, AssistantRequest, AssistantResult, AssistantTask } from '@/types/assistant/assistant';
 
 const fail = <T>(error: unknown): AssistantResult<T> => ({ data: null, error: apiErrorCode(error) });
 
@@ -41,6 +41,27 @@ export const cancelAssistantTask = async (client: SessionClient, taskId: string)
 
 export const retryAssistantTask = async (client: SessionClient, taskId: string): Promise<AssistantResult<AssistantDetail>> => {
   const response = await client.api.POST('/api/owner/agent/tasks/{taskId}/retry', { params: { path: { taskId } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
+export const listRecordEvidence = async (client: SessionClient, recordType: 'property' | 'offer', recordId: string): Promise<AssistantResult<AssistantEvidence[]>> => {
+  const response = await client.api.GET('/api/owner/agent/evidence', { params: { query: { recordType, recordId } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
+export const confirmEvidence = async (client: SessionClient, evidenceId: string): Promise<AssistantResult<{ id: string; status: string }>> => {
+  const response = await client.api.POST('/api/owner/agent/evidence/{evidenceId}/confirm', { params: { path: { evidenceId } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
+export const rejectEvidence = async (client: SessionClient, evidenceId: string, replacement: string): Promise<AssistantResult<{ id: string; status: string }>> => {
+  const response = await client.api.POST('/api/owner/agent/evidence/{evidenceId}/reject', {
+    params: { path: { evidenceId } },
+    body: { replacement: replacement.trim() || null },
+  });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };

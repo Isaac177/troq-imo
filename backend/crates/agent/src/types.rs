@@ -172,6 +172,55 @@ pub struct AttachmentRow {
 
 #[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
+pub struct AgentEvidenceView {
+    pub id: String,
+    pub task_id: String,
+    pub record_type: String,
+    pub record_id: String,
+    pub field_path: String,
+    pub value: String,
+    pub source: String,
+    pub detail: String,
+    pub media_ids: serde_json::Value,
+    pub confidence: Option<f32>,
+    pub needs_confirmation: bool,
+    pub status: String,
+    pub replacement: Option<String>,
+    pub created_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentRejectInput {
+    pub replacement: Option<String>,
+}
+
+#[derive(Debug, sqlx::FromRow)]
+pub struct EvidenceRow {
+    pub owner_id: String,
+    pub record_type: String,
+    pub record_id: String,
+    pub field_path: String,
+    pub status: String,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentEvidenceAckView {
+    pub id: String,
+    pub status: String,
+}
+
+#[derive(Debug, Deserialize, IntoParams)]
+#[serde(rename_all = "camelCase")]
+#[into_params(parameter_in = Query)]
+pub struct EvidenceQuery {
+    pub record_type: String,
+    pub record_id: String,
+}
+
+#[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct ObservationView {
     pub id: String,
     pub record_type: String,
@@ -197,4 +246,5 @@ pub struct AgentTaskDetailView {
     pub links: Vec<AgentLinkView>,
     pub observations: Vec<ObservationView>,
     pub attachments: Vec<AttachmentView>,
+    pub evidence: Vec<AgentEvidenceView>,
 }

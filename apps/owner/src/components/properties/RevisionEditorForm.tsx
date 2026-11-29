@@ -18,7 +18,7 @@ export default function RevisionEditorForm({ view }: Props) {
         </div>
       ) : null}
 
-      <PropertyTypeFields view={view.typeFields} />
+      <PropertyTypeFields view={view.typeFields} badges={view.badges} />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-label text-muted-foreground">
           {view.labels.nameEn}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
+import { useFieldEvidence } from '@/hooks/assistant/useFieldEvidence';
 import { useProduct } from '@/hooks/layout/useProduct';
 import { usePropertyTypeFields } from '@/hooks/properties/usePropertyTypeFields';
 import { listAmenities, submitRevision, updateRevision } from '@/services/properties/properties.api';
@@ -14,6 +15,7 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
   const { client } = useSession();
   const typeFields = usePropertyTypeFields(false);
   const { stays } = useProduct();
+  const badges = useFieldEvidence('property', propertyId);
   const [nameEn, setNameEn] = useState('');
   const [nameFr, setNameFr] = useState('');
   const [descriptionEn, setDescriptionEn] = useState('');
@@ -138,7 +140,7 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
   const toggleAmenity = (code: string) => setAmenities((current) => (current.includes(code) ? current.filter((value) => value !== code) : [...current, code]));
 
   return {
-    typeFields, stays,
+    typeFields, stays, badges,
     nameEn, setNameEn, nameFr, setNameFr, descriptionEn, setDescriptionEn, descriptionFr, setDescriptionFr, neighborhood, setNeighborhood,
     addressLine, setAddressLine, latitude, setLatitude, longitude, setLongitude, checkInFrom, setCheckInFrom, checkInUntil, setCheckInUntil,
     checkOutBy, setCheckOutBy, houseRulesEn, setHouseRulesEn, houseRulesFr, setHouseRulesFr, petsPolicy, setPetsPolicy, smokingPolicy, setSmokingPolicy,

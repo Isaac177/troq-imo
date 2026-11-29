@@ -77,3 +77,4 @@ plans/01-plans.sql
 agent/01-tasks.sql
 agent/02-observations.sql
 agent/03-attachments.sql
+agent/04-evidence.sql

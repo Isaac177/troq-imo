@@ -1,6 +1,8 @@
 use serde_json::{json, Value};
 
 use super::context::{offer_scope, owner_id, property_scope};
+use crate::evidence::{self, CheckedEvidence, EvidenceError};
+use crate::queries;
 use super::{text, ToolContext, ToolOutcome};
 
 fn failure(error: kernel::Error) -> String {
@@ -11,8 +13,24 @@ fn invalid() -> String {
     "AGENT_TOOL_ARGUMENTS_INVALID".to_string()
 }
 
+async fn checked_evidence(ctx: &ToolContext<'_>, arguments: &Value) -> Result<Vec<CheckedEvidence>, String> {
+    let pool = ctx.kernel.db.pool();
+    let owner_text = queries::owner_text(pool, ctx.task).await.map_err(failure)?;
+    let known = queries::known_media(pool, &ctx.task.id).await.map_err(failure)?;
+    let claims = arguments.get("evidence").cloned().unwrap_or(Value::Null);
+    evidence::check(arguments, &claims, &owner_text, &known).map_err(|error| match &error {
+        EvidenceError::Required(fields) => format!("{}:{}", error.code(), fields.join(",")),
+        EvidenceError::Invalid(field) | EvidenceError::SourceNotAllowed(field) | EvidenceError::Ungrounded(field) => format!("{}:{}", error.code(), field),
+    })
+}
+
+async fn save_evidence(ctx: &ToolContext<'_>, record_type: &str, record_id: &str, items: &[CheckedEvidence]) -> Result<(), String> {
+    queries::save_evidence(ctx.kernel.db.pool(), ctx.task, record_type, record_id, items).await.map_err(failure)
+}
+
 fn with_defaults(arguments: &Value, extra: Value) -> Result<Value, String> {
     let mut merged = arguments.as_object().cloned().ok_or_else(invalid)?;
+    merged.remove("evidence");
     for (key, value) in extra.as_object().cloned().unwrap_or_default() {
         merged.insert(key, value);
     }
@@ -28,16 +46,20 @@ pub async fn create_property(ctx: &ToolContext<'_>, arguments: &Value) -> Result
         "nameFr": text(arguments, "nameFr").unwrap_or_else(|| name.clone()),
         "idempotencyKey": format!("{}-property-{}", ctx.task.id, name),
     }))?;
+    let items = checked_evidence(ctx, arguments).await?;
     let input: domain::properties::CreatePropertyInput = serde_json::from_value(body).map_err(|_| invalid())?;
     let property = domain::properties::property_service::create(ctx.kernel.db.pool(), ctx.actor, input).await.map_err(failure)?;
+    save_evidence(ctx, "property", &property.id, &items).await?;
     Ok(ToolOutcome::record(json!({ "propertyId": property.id, "status": property.status }), "property", &property.id))
 }
 
 pub async fn create_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
     let property_id = property_scope(ctx, arguments).ok_or_else(invalid)?;
     let body = with_defaults(arguments, json!({ "propertyId": property_id }))?;
+    let items = checked_evidence(ctx, arguments).await?;
     let input: domain::announcements::CreateOfferInput = serde_json::from_value(body).map_err(|_| invalid())?;
     let offer = domain::announcements::create_offer(ctx.kernel, ctx.actor, owner_id(ctx), input).await.map_err(failure)?;
+    save_evidence(ctx, "offer", &offer.id, &items).await?;
     Ok(ToolOutcome::record(json!({ "offerId": offer.id, "status": offer.status, "version": offer.version }), "offer", &offer.id))
 }
 
@@ -45,8 +67,10 @@ pub async fn update_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<Too
     let offer_id = offer_scope(ctx, arguments).ok_or_else(invalid)?;
     let current = domain::announcements::offer_detail(ctx.kernel, ctx.actor, owner_id(ctx), &offer_id).await.map_err(failure)?;
     let body = with_defaults(arguments, json!({ "expectedVersion": current.version }))?;
+    let items = checked_evidence(ctx, arguments).await?;
     let input: domain::announcements::UpdateOfferInput = serde_json::from_value(body).map_err(|_| invalid())?;
     let offer = domain::announcements::update_offer(ctx.kernel, ctx.actor, owner_id(ctx), &offer_id, input).await.map_err(failure)?;
+    save_evidence(ctx, "offer", &offer.id, &items).await?;
     Ok(ToolOutcome::record(json!({ "offerId": offer.id, "status": offer.status, "version": offer.version }), "offer", &offer.id))
 }
 
@@ -55,6 +79,9 @@ pub async fn submit_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<Too
         return Err("AGENT_SUBMIT_NOT_ALLOWED".to_string());
     }
     let offer_id = offer_scope(ctx, arguments).ok_or_else(invalid)?;
+    if queries::unconfirmed_count(ctx.kernel.db.pool(), "offer", &offer_id).await.map_err(failure)? > 0 {
+        return Err("AGENT_CONFIRMATION_REQUIRED".to_string());
+    }
     let current = domain::announcements::offer_detail(ctx.kernel, ctx.actor, owner_id(ctx), &offer_id).await.map_err(failure)?;
     let input = domain::announcements::OfferActionInput { expected_version: current.version };
     let result = domain::announcements::submit_offer(ctx.kernel, ctx.actor, owner_id(ctx), &offer_id, input).await.map_err(failure)?;

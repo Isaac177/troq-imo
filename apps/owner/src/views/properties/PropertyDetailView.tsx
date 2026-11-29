@@ -1,6 +1,7 @@
 import { Archive, ArrowLeft, CheckCircle2, History, Image, PauseCircle, Pencil, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button, ConfirmDialog, Section, Skeleton } from '@mungini/ui-web';
+import EvidenceList from '@/components/assistant/EvidenceList';
 import PropertyPosts from '@/components/properties/PropertyPosts';
 import PropertyRevisions from '@/components/properties/PropertyRevisions';
 import PropertyUnits from '@/components/properties/PropertyUnits';
@@ -35,6 +36,7 @@ export default function PropertyDetailView() {
             {view.canArchive ? <Button size="sm" variant="outline" icon={<Archive />} onClick={() => view.openLifecycle('ARCHIVE')}>{view.labels.archive}</Button> : null}
           </div>
         </Section>
+        <EvidenceList recordType="property" recordId={view.propertyId} />
         <PropertyPosts ownerId={view.item.ownerId} propertyId={view.propertyId} />
         {view.stays ? <PropertyUnits propertyId={view.propertyId} onChanged={() => void view.refresh()} /> : null}
         <PropertyRevisions propertyId={view.propertyId} onChanged={() => void view.refresh()} />

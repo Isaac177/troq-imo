@@ -1,4 +1,6 @@
 import { AmountInput, Input, Textarea } from '@mungini/ui-web';
+import FieldEvidence from '@/components/assistant/FieldEvidence';
+import type { FieldBadgeFor } from '@/hooks/assistant/useFieldEvidence';
 import type { PostFieldsView } from '@/hooks/posts/usePostFields';
 
 type Props = {
@@ -6,9 +8,10 @@ type Props = {
   visible: (field: string) => boolean;
   labels: Record<string, string>;
   disabled?: boolean;
+  badges?: FieldBadgeFor;
 };
 
-export default function PostFields({ fields, visible, labels, disabled }: Props) {
+export default function PostFields({ fields, visible, labels, disabled, badges }: Props) {
   const { values, set } = fields;
   return (
     <div className="flex flex-col gap-3">
@@ -23,42 +26,49 @@ export default function PostFields({ fields, visible, labels, disabled }: Props)
       <div className="flex flex-col gap-1 text-label text-muted-foreground">
         {labels.priceField}
         <AmountInput value={values.price} onValueChange={set('price')} disabled={disabled} ariaLabel={labels.priceField} />
+        <FieldEvidence badges={badges} field="price" value={values.price} />
       </div>
       <div className="grid grid-cols-2 gap-3">
         {visible('area') ? (
           <label className="flex flex-col gap-1 text-label text-muted-foreground">
             {labels.area}
             <Input inputMode="decimal" value={values.area} onChange={(event) => set('area')(event.target.value)} disabled={disabled} aria-label={labels.area} />
+            <FieldEvidence badges={badges} field="area" value={values.area} />
           </label>
         ) : null}
         {visible('plotArea') ? (
           <label className="flex flex-col gap-1 text-label text-muted-foreground">
             {labels.plotArea}
             <Input inputMode="decimal" value={values.plotArea} onChange={(event) => set('plotArea')(event.target.value)} disabled={disabled} aria-label={labels.plotArea} />
+            <FieldEvidence badges={badges} field="plotArea" value={values.plotArea} />
           </label>
         ) : null}
         {visible('bedrooms') ? (
           <label className="flex flex-col gap-1 text-label text-muted-foreground">
             {labels.bedrooms}
             <Input inputMode="numeric" value={values.bedrooms} onChange={(event) => set('bedrooms')(event.target.value)} disabled={disabled} aria-label={labels.bedrooms} />
+            <FieldEvidence badges={badges} field="bedrooms" value={values.bedrooms} />
           </label>
         ) : null}
         {visible('bathrooms') ? (
           <label className="flex flex-col gap-1 text-label text-muted-foreground">
             {labels.bathrooms}
             <Input inputMode="numeric" value={values.bathrooms} onChange={(event) => set('bathrooms')(event.target.value)} disabled={disabled} aria-label={labels.bathrooms} />
+            <FieldEvidence badges={badges} field="bathrooms" value={values.bathrooms} />
           </label>
         ) : null}
         {visible('rooms') ? (
           <label className="flex flex-col gap-1 text-label text-muted-foreground">
             {labels.rooms}
             <Input inputMode="numeric" value={values.rooms} onChange={(event) => set('rooms')(event.target.value)} disabled={disabled} aria-label={labels.rooms} />
+            <FieldEvidence badges={badges} field="rooms" value={values.rooms} />
           </label>
         ) : null}
         {visible('documentType') ? (
           <label className="flex flex-col gap-1 text-label text-muted-foreground">
             {labels.documentType}
             <Input value={values.documentType} onChange={(event) => set('documentType')(event.target.value)} disabled={disabled} maxLength={40} aria-label={labels.documentType} />
+            <FieldEvidence badges={badges} field="documentType" value={values.documentType} />
           </label>
         ) : null}
       </div>

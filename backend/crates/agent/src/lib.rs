@@ -1,5 +1,8 @@
 mod attachments;
 mod config;
+mod evidence;
+#[cfg(test)]
+mod evidence_cases_tests;
 mod handler;
 mod http;
 mod links;
@@ -8,6 +11,7 @@ mod orchestrator;
 mod prompt;
 mod provider;
 mod queries;
+mod replacement;
 mod service;
 mod tools;
 mod types;
@@ -25,7 +29,7 @@ pub use messages::*;
 const CREATE_BODY_LIMIT: usize = 40 * 1024 * 1024;
 
 #[derive(OpenApi)]
-#[openapi(paths(handler::status, handler::list, handler::create, handler::get, handler::answer, handler::cancel, handler::retry))]
+#[openapi(paths(handler::status, handler::list, handler::create, handler::get, handler::answer, handler::cancel, handler::retry, handler::evidence, handler::confirm, handler::reject))]
 struct AgentDoc;
 
 pub fn openapi() -> utoipa::openapi::OpenApi {
@@ -43,6 +47,9 @@ where
         .route("/agent/tasks/:task_id/answers", post(handler::answer::<S>))
         .route("/agent/tasks/:task_id/cancel", post(handler::cancel::<S>))
         .route("/agent/tasks/:task_id/retry", post(handler::retry::<S>))
+        .route("/agent/evidence", get(handler::evidence::<S>))
+        .route("/agent/evidence/:evidence_id/confirm", post(handler::confirm::<S>))
+        .route("/agent/evidence/:evidence_id/reject", post(handler::reject::<S>))
 }
 
 pub async fn run_due_tasks(kernel: &Kernel, batch: i64) -> kernel::Result<usize> {

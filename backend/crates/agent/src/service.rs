@@ -140,7 +140,8 @@ pub async fn detail(kernel: &Kernel, actor: &Actor, task_id: &str) -> Result<Age
     let links = crate::links::from_steps(&steps);
     let observations = queries::observations(pool, task_id).await?;
     let attachments = queries::attachment_views(pool, task_id).await?;
-    Ok(AgentTaskDetailView { task: row.into_view(), steps, questions, links, observations, attachments })
+    let evidence = queries::evidence_for_task(pool, task_id).await?;
+    Ok(AgentTaskDetailView { task: row.into_view(), steps, questions, links, observations, attachments, evidence })
 }
 
 pub async fn answer(kernel: &Kernel, actor: &Actor, task_id: &str, input: AgentAnswerInput) -> Result<AgentTaskDetailView> {
@@ -229,4 +230,47 @@ pub async fn retry(kernel: &Kernel, actor: &Actor, task_id: &str) -> Result<Agen
         .await?;
     tx.commit().await?;
     detail(kernel, actor, task_id).await
+}
+
+pub async fn record_evidence(kernel: &Kernel, actor: &Actor, query: EvidenceQuery) -> Result<Vec<AgentEvidenceView>> {
+    if !matches!(query.record_type.as_str(), "property" | "offer") {
+        return Err(Error::bad_request(AGENT_TASK_STATE_INVALID).with_params(json!({ "allowed": ["property", "offer"] })));
+    }
+    queries::evidence_for_record(kernel.db.pool(), actor.city.code(), actor.user_id().as_str(), &query.record_type, &query.record_id).await
+}
+
+pub async fn confirm_evidence(kernel: &Kernel, actor: &Actor, evidence_id: &str) -> Result<AgentEvidenceAckView> {
+    actor.ensure_writable()?;
+    if !queries::confirm_evidence(kernel.db.pool(), actor.city.code(), actor.user_id().as_str(), evidence_id).await? {
+        return Err(Error::not_found(AGENT_EVIDENCE_NOT_FOUND));
+    }
+    Ok(AgentEvidenceAckView { id: evidence_id.to_string(), status: "CONFIRMED".to_string() })
+}
+
+pub async fn reject_evidence(kernel: &Kernel, actor: &Actor, evidence_id: &str, input: AgentRejectInput) -> Result<AgentEvidenceAckView> {
+    actor.ensure_writable()?;
+    let pool = kernel.db.pool();
+    let row = queries::evidence_row(pool, actor.city.code(), actor.user_id().as_str(), evidence_id)
+        .await?
+        .ok_or_else(|| Error::not_found(AGENT_EVIDENCE_NOT_FOUND))?;
+    if row.status != "PROPOSED" {
+        return Err(Error::not_found(AGENT_EVIDENCE_NOT_FOUND));
+    }
+    let replacement = input.replacement.as_deref().map(str::trim).filter(|value| !value.is_empty());
+    let status = if crate::replacement::is_replaceable(&row.record_type, &row.field_path) {
+        let value = replacement.ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_REQUIRED))?;
+        let current = domain::announcements::offer_detail(kernel, actor, &row.owner_id, &row.record_id).await?;
+        let body = crate::replacement::update_body(&row.field_path, value, current.version)
+            .ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
+        let update: domain::announcements::UpdateOfferInput =
+            serde_json::from_value(body).map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
+        domain::announcements::update_offer(kernel, actor, &row.owner_id, &row.record_id, update).await?;
+        "REPLACED"
+    } else {
+        "REJECTED"
+    };
+    if !queries::resolve_evidence(pool, actor.user_id().as_str(), evidence_id, status, replacement).await? {
+        return Err(Error::not_found(AGENT_EVIDENCE_NOT_FOUND));
+    }
+    Ok(AgentEvidenceAckView { id: evidence_id.to_string(), status: status.to_string() })
 }

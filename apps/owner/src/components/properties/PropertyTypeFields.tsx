@@ -1,14 +1,17 @@
 import { Button, Input, Select } from '@mungini/ui-web';
+import FieldEvidence from '@/components/assistant/FieldEvidence';
+import type { FieldBadgeFor } from '@/hooks/assistant/useFieldEvidence';
 import type { PropertyTypeFieldsView } from '@/hooks/properties/usePropertyTypeFields';
 
-type Props = { view: PropertyTypeFieldsView };
+type Props = { view: PropertyTypeFieldsView; badges?: FieldBadgeFor };
 
-export default function PropertyTypeFields({ view }: Props) {
+export default function PropertyTypeFields({ view, badges }: Props) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1 text-label text-muted-foreground">
         <span>{view.labels.propertyType}</span>
         <Select options={view.options} value={view.propertyType} onValueChange={view.chooseType} ariaLabel={view.labels.propertyType} placeholder={view.labels.selectType} />
+        <FieldEvidence badges={badges} field="propertyType" value={view.propertyType} />
       </div>
       {view.catalogError ? <p role="alert" className="text-label text-destructive">{view.labels.catalogError}</p> : null}
       {view.incompatible ? (
@@ -24,6 +27,7 @@ export default function PropertyTypeFields({ view }: Props) {
             {field.label}
             <Input inputMode={field.inputMode} value={field.value} onChange={(event) => field.onChange(event.target.value)} aria-label={field.label} required={field.required} invalid={field.invalid} />
             {field.invalid ? <span className="text-destructive">{view.labels.invalidNumber}</span> : null}
+            <FieldEvidence badges={badges} field={field.key} value={field.value} />
           </label>
         ))}
       </div>

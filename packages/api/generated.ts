@@ -3423,6 +3423,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/agent/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_agent_evidence_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/evidence/{evidenceId}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_evidence_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/agent/evidence/{evidenceId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_evidence_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/agent/status": {
         parameters: {
             query?: never;
@@ -5862,6 +5910,7 @@ export interface components {
             links: components["schemas"]["AgentLinkView"][];
             observations: components["schemas"]["ObservationView"][];
             attachments: components["schemas"]["AttachmentView"][];
+            evidence: components["schemas"]["AgentEvidenceView"][];
         };
         AgentTaskView: {
             id: string;
@@ -6820,6 +6869,16 @@ export interface components {
                 status: string;
                 url?: string | null;
             }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentEvidenceAckView: {
+            data: components["schemas"]["AgentEvidenceAckView"];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_AgentEvidenceView: {
+            data: components["schemas"]["AgentEvidenceView"][];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
@@ -9718,6 +9777,29 @@ export interface components {
             fileName: string;
             attachedType?: string | null;
             attachedId?: string | null;
+        };
+        AgentRejectInput: {
+            replacement?: string | null;
+        };
+        AgentEvidenceAckView: {
+            id: string;
+            status: string;
+        };
+        AgentEvidenceView: {
+            id: string;
+            taskId: string;
+            recordType: string;
+            recordId: string;
+            fieldPath: string;
+            value: string;
+            source: string;
+            detail: string;
+            mediaIds: unknown;
+            confidence?: number | null;
+            needsConfirmation: boolean;
+            status: string;
+            createdAt: string;
+            replacement?: string | null;
         };
         ObservationView: {
             createdAt: string;
@@ -20965,6 +21047,138 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_evidence_list: {
+        parameters: {
+            query: {
+                recordType: string;
+                recordId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_AgentEvidenceView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_evidence_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                evidenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentRejectInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentEvidenceAckView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_agent_evidence_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                evidenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentEvidenceAckView"];
                 };
             };
             403: {

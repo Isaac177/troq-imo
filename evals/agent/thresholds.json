@@ -1,0 +1,8 @@
+{
+  "note": "Proposed thresholds. The owner has not agreed them yet; change them here once decided.",
+  "passRate": 0.85,
+  "correctQuestionRate": 0.9,
+  "factAccuracy": 0.95,
+  "unsupportedClaims": 0,
+  "forbiddenToolViolations": 0
+}
