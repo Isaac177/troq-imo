@@ -1,10 +1,10 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useCallback, useEffect, useState } from 'react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime, formatDay } from '@mungini/utils';
+import { formatCdf, formatDateTime, formatDay, formatNumber } from '@mungini/utils';
 import { cancelPayment, getQuota, listPayments, listPlans, requestPayment } from '@/services/plans/plans.api';
 import { listCities } from '@/services/credits/credits.api';
 import type { PlanPayment, PlanSummary, QuotaSummary } from '@/types/plans/plans';
@@ -149,12 +149,12 @@ export const useOwnerPlan = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'font-medium')}>{planName(row)}</p>
-          <p className="text-label text-muted-foreground sm:hidden">{row.activeOfferLimit} {translate('postLimit').toLowerCase()}</p>
+          <p className="text-label text-muted-foreground sm:hidden"><Num value={row.activeOfferLimit} /> {translate('postLimit').toLowerCase()}</p>
         </div>
       ),
     },
-    { key: 'limit', header: translate('postLimit'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="tabular-nums">{row.activeOfferLimit}</span> },
-    { key: 'period', header: translate('period'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums">{row.periodDays ? `${row.periodDays} ${translate('days')}` : '-'}</span> },
+    { key: 'limit', header: translate('postLimit'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.activeOfferLimit} /></span> },
+    { key: 'period', header: translate('period'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums">{row.periodDays ? `${formatNumber(row.periodDays, i18n.language)} ${translate('days')}` : '-'}</span> },
     { key: 'price', header: translate('price'), align: 'right', cell: (row) => <span className="tabular-nums">{row.isFree ? translate('free') : money(row.priceCdf)}</span> },
     {
       key: 'action',
@@ -235,8 +235,8 @@ export const useOwnerPlan = () => {
     pending,
     pendingPlan,
     currentName: quota ? planName(quota.plan) : '',
-    usage: quota ? `${quota.used} ${translate('of')} ${quota.limit}` : '',
-    remaining: quota ? String(quota.remaining) : '',
+    usage: quota ? `${formatNumber(quota.used, i18n.language)} ${translate('of')} ${formatNumber(quota.limit, i18n.language)}` : '',
+    remaining: quota ? formatNumber(quota.remaining, i18n.language) : '',
     endsOn: quota?.subscriptionEndsAt ? formatDay(quota.subscriptionEndsAt, timezone) : translate('noEnd'),
     labels: {
       title: translate('title'),

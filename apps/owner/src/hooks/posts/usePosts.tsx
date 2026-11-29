@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn, Num } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDay } from '@mungini/utils';
 import { listPosts } from '@/services/posts/posts.api';
@@ -98,7 +98,7 @@ export const usePosts = () => {
       cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatCdf(row.price, labels.language, 0)}{row.pricePeriod === 'MONTH' ? ` ${t('perMonth')}` : ''}</span>,
     },
     { key: 'status', header: t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={labels.status(row.status)} /> },
-    { key: 'contacts', header: t('contacts'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums">{row.contactCount}</span> },
+    { key: 'contacts', header: t('contacts'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.contactCount} /></span> },
     { key: 'expires', header: t('expires'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{row.expiresAt ? formatDay(row.expiresAt, timezone) : ''}</span> },
   ];
 

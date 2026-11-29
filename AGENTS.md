@@ -52,6 +52,7 @@ Mungini is not allowed to grow new services, apps or databases for a new capabil
     - Phone tables: keep the row number, the title and the main figure. Hide secondary columns with `hidden sm:table-cell`. The page never scrolls sideways. A table may scroll only inside its own panel, and only when nothing else fits.
     - Phone layout: one column, full-width sheets (up to 92% of the content height), compact summary figures, KPI cards two by two.
     - Check every changed screen at 375px in English and French before calling it done, and name the screens checked in the report.
+23. Numbers use a space as the thousands separator, never a comma or a dot, everywhere a person reads a number: money, counts, areas, credits, tokens, ratings, percentages, file sizes, KPI cards, table cells, drawers, chat replies, locale text and seed examples. The space is a non-breaking space so a figure never wraps (`250 000 CDF`, `1 234 567`). Decimals use a comma in French and a dot in English. Format only through `@mungini/utils` (`formatNumber`, `formatCdf`, `createNumberFormat`) or `Num` and `useFormatNumber` from `@mungini/ui-web`. Never use `toLocaleString`, `Intl.NumberFormat`, `toFixed` or `String(number)` to display a number, and never hand-write a grouped number in a locale file. Number inputs group the same way (`AmountInput`). A screen that shows an unformatted number is not finished.
 
 ## 3. Frontend structure rules (from Troqbound)
 

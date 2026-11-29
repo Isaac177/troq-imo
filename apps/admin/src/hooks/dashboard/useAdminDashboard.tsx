@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
@@ -66,14 +66,14 @@ export const useAdminDashboard = () => {
       key: 'bookings',
       header: t('bookings'),
       align: 'right',
-      cell: (row) => <span className="tabular-nums">{row.bookings}</span>,
+      cell: (row) => <span className="tabular-nums"><Num value={row.bookings} /></span>,
       hideBelow: 'sm',
     },
     {
       key: 'cancellations',
       header: t('cancellations'),
       align: 'right',
-      cell: (row) => <span className="tabular-nums">{row.cancellations}</span>,
+      cell: (row) => <span className="tabular-nums"><Num value={row.cancellations} /></span>,
       hideBelow: 'md',
     },
   ];
@@ -105,9 +105,9 @@ export const useAdminDashboard = () => {
     },
     values: {
       revenue: formatCdf(totals?.totals.revenue, i18n.language, 0),
-      bookings: String(totals?.totals.bookings ?? 0),
-      pending: String(totals?.totals.pendingRequests ?? 0),
-      openCases: String(totals?.totals.openCases ?? 0),
+      bookings: totals?.totals.bookings ?? 0,
+      pending: totals?.totals.pendingRequests ?? 0,
+      openCases: totals?.totals.openCases ?? 0,
       credit: formatCdf(totals?.totals.creditBalance, i18n.language, 0),
     },
   };

@@ -2,8 +2,8 @@ import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { Button, type TableColumn, StatusDot } from '@mungini/ui-web';
-import { formatCdf, formatIsoDay } from '@mungini/utils';
+import { Button, type TableColumn, StatusDot, Num } from '@mungini/ui-web';
+import { formatCdf, formatIsoDay, formatNumber } from '@mungini/utils';
 import { createPromotion, listPlans, listPromotions, updatePromotion } from '@/services/rates/rates.api';
 import type { Promotion, RatePlan } from '@/types/rates/rates';
 
@@ -132,7 +132,7 @@ export const usePromotions = (propertyId: string, unitName: (id: string) => stri
     {
       key: 'discount',
       header: translate('discount'),
-      cell: (row) => <div className="min-w-0"><p className="font-medium tabular-nums">{Number(row.discountPercent).toFixed(2)}%</p><p className="truncate text-label text-muted-foreground">{planName(row.ratePlanId)} · {translate('minNights')} {row.minNights}</p></div>,
+      cell: (row) => <div className="min-w-0"><p className="font-medium tabular-nums">{formatNumber(row.discountPercent, i18n.language, 2)}%</p><p className="truncate text-label text-muted-foreground">{planName(row.ratePlanId)} · {translate('minNights')} <Num value={row.minNights} /></p></div>,
     },
     {
       key: 'dates',
@@ -141,7 +141,7 @@ export const usePromotions = (propertyId: string, unitName: (id: string) => stri
       cell: (row) => <span className="whitespace-nowrap tabular-nums">{row.startDate ? formatIsoDay(row.startDate) : '—'} – {row.endDate ? formatIsoDay(row.endDate) : '—'}</span>,
     },
     { key: 'cap', header: translate('capAmount'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.capAmount ? formatCdf(row.capAmount, i18n.language) : '—'}</span> },
-    { key: 'redemptions', header: translate('redeemed'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.redeemed}{row.redemptionLimit ? ` / ${row.redemptionLimit}` : ''}</span> },
+    { key: 'redemptions', header: translate('redeemed'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.redeemed} />{row.redemptionLimit ? ` / ${row.redemptionLimit}` : ''}</span> },
     { key: 'status', header: translate('promotionStatus'), cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={translate(`promotionStatuses.${row.status}`)} /> },
     { key: 'actions', header: '', align: 'right', cell: (row) => (canWrite ? <Button size="sm" variant="outlinePositive" onClick={() => void toggle(row)}>{row.status === 'ACTIVE' ? translate('pause') : translate('activate')}</Button> : null) },
   ];

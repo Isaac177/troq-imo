@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import type { TableColumn } from '@mungini/ui-web';
-import { formatCdf, formatDateTime } from '@mungini/utils';
+import { formatCdf, formatDateTime, formatNumber } from '@mungini/utils';
 import { getCreditLedger, getCreditSummary, listCities } from '@/services/credits/credits.api';
 import type { CreditLedgerRow, CreditSummary } from '@/types/credits/credits';
 
@@ -117,7 +117,7 @@ export const useOwnerCredits = () => {
     columns,
     statusTone,
     balance: summary ? formatCdf(summary.balance, i18n.language) : '',
-    rate: summary ? `${(summary.rateBps / 100).toFixed(2)}%` : '',
+    rate: summary ? `${formatNumber(summary.rateBps / 100, i18n.language, 2)}%` : '',
     threshold: summary ? formatCdf(summary.lowThreshold / 100, i18n.language) : '',
     status: summary ? (summary.enabled === false ? translate('disabled') : summary.low ? translate('low') : translate('enabled')) : '',
     labels: {

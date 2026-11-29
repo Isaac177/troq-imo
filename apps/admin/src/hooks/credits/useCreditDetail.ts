@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime } from '@mungini/utils';
+import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { getCommissionRate, getCreditDetail } from '@/services/credits/credits.api';
 import type { CommissionRate, CreditDetail, CreditStatus } from '@/types/credits/credits';
 import { useCityTimezone } from '@/hooks/credits/useCityTimezone';
@@ -54,7 +54,7 @@ export const useCreditDetail = (ownerId: string | null, onChanged: () => void) =
 
   const status: CreditStatus = !detail ? 'ENABLED' : !detail.enabled ? 'DISABLED' : detail.low ? 'LOW' : 'ENABLED';
   const money = (value: string | number | null | undefined) => (value === null || value === undefined ? '—' : formatCdf(value, i18n.language));
-  const percent = (bps: number) => new Intl.NumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
+  const percent = (bps: number) => createNumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
   const tone = (value: CreditStatus): 'success' | 'warning' | 'danger' => (value === 'DISABLED' ? 'danger' : value === 'LOW' ? 'warning' : 'success');
 
   return {

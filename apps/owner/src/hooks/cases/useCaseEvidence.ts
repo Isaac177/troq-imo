@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatDateTime } from '@mungini/utils';
+import { formatDateTime, formatNumber } from '@mungini/utils';
 import { useCityTimezone } from '@/hooks/cases/useCityTimezone';
 import { addEvidence, getEvidence, listEvidence } from '@/services/cases/cases.api';
 import { EVIDENCE_MIME_TYPES, MAX_EVIDENCE_BYTES, type CaseEvidence, type CaseEvidenceContent } from '@/types/cases/cases';
@@ -43,7 +43,7 @@ const saveContent = (fileName: string, mimeType: string, contentBase64: string) 
 };
 
 export const useCaseEvidence = (caseId: string | null, canUpload: boolean, onChanged: () => void) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const translateRaw = t as unknown as (key: string, options?: Record<string, unknown>) => string;
   const translate = useCallback((key: string, options?: Record<string, unknown>) => translateRaw(key, { ...options, ns: NAMESPACE }), [translateRaw]);
   const { client, session } = useSession();
@@ -148,8 +148,8 @@ export const useCaseEvidence = (caseId: string | null, canUpload: boolean, onCha
   };
 
   const sizeText = (bytes: number) => {
-    if (bytes >= 1024 * 1024) return translate('sizeMb', { size: (bytes / (1024 * 1024)).toFixed(1) });
-    return translate('sizeKb', { size: Math.max(1, Math.ceil(bytes / 1024)) });
+    if (bytes >= 1024 * 1024) return translate('sizeMb', { size: formatNumber(bytes / (1024 * 1024), i18n.language, 1) });
+    return translate('sizeKb', { size: formatNumber(Math.max(1, Math.ceil(bytes / 1024)), i18n.language) });
   };
 
   const previewKind = preview === null

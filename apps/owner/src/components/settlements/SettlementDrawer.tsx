@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Button, Drawer, Skeleton, StatusDot } from '@mungini/ui-web';
 import SettlementItemList from '@/components/settlements/SettlementItemList';
@@ -39,7 +39,7 @@ export default function SettlementDrawer({ settlementId, ownerId, onClose }: Pro
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.reservationCount}</dt>
-              <dd className={cn(textTones.count, 'tabular-nums')}>{detail.reservationCount}</dd>
+              <dd className={cn(textTones.count, 'tabular-nums')}><Num value={detail.reservationCount} /></dd>
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.commissionTotal}</dt>

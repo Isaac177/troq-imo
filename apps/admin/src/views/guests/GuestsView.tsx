@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
 import { Dialog, EmptyState, Input, PagedTable, Section, Select, type TableColumn } from '@mungini/ui-web';
@@ -23,7 +23,7 @@ export default function GuestsView() {
       key: 'bookings',
       header: view.labels.bookings,
       align: 'right',
-      cell: (row) => <span className="tabular-nums">{row.bookings}</span>,
+      cell: (row) => <span className="tabular-nums"><Num value={row.bookings} /></span>,
     },
     {
       key: 'spent',
@@ -92,15 +92,15 @@ export default function GuestsView() {
           <dl className="grid grid-cols-2 gap-3 text-body">
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.bookings}</dt>
-              <dd className={cn(textTones.count, 'tabular-nums')}>{view.selected.bookings}</dd>
+              <dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.selected.bookings} /></dd>
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.active}</dt>
-              <dd className="tabular-nums">{view.selected.activeBookings}</dd>
+              <dd className="tabular-nums"><Num value={view.selected.activeBookings} /></dd>
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.cancelled}</dt>
-              <dd className="tabular-nums">{view.selected.cancelledBookings}</dd>
+              <dd className="tabular-nums"><Num value={view.selected.cancelledBookings} /></dd>
             </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.spent}</dt>

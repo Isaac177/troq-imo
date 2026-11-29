@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
@@ -105,8 +105,8 @@ export const useCategoryCatalog = (timezone: string, onCatalogChanged: () => voi
         </div>
       ),
     },
-    { key: 'sortOrder', header: translate('categories.columns.sortOrder'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.sortOrder}</span> },
-    { key: 'units', header: translate('categories.columns.units'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.unitTypeCount}</span> },
+    { key: 'sortOrder', header: translate('categories.columns.sortOrder'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.sortOrder} /></span> },
+    { key: 'units', header: translate('categories.columns.units'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.unitTypeCount} /></span> },
     { key: 'status', header: translate('categories.columns.status'), cell: (row) => <StatusDot tone={row.active ? 'success' : 'muted'} label={statusLabel(row.active ? 'ACTIVE' : 'RETIRED')} /> },
     { key: 'updated', header: translate('categories.columns.updated'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.updatedAt, timezone)}</span> },
   ];

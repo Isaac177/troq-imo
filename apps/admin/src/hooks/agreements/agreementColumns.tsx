@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { StatusDot, type TableColumn } from '@mungini/ui-web';
 import { formatDateTime } from '@mungini/utils';
@@ -16,7 +16,7 @@ export const buildAgreementColumns = ({ translate, french, timezone }: Agreement
   {
     key: 'version',
     header: translate('version'),
-    cell: (row) => <span className={cn(textTones.identity, 'tabular-nums font-medium')}>{row.version}</span>,
+    cell: (row) => <span className={cn(textTones.identity, 'tabular-nums font-medium')}><Num value={row.version} /></span>,
   },
   {
     key: 'titleEn',

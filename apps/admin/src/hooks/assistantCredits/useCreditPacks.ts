@@ -1,3 +1,4 @@
+import { createNumberFormat } from '@mungini/utils';
 import { useEffect, useState } from 'react';
 import { useSession } from '@mungini/session';
 import { useAssistantCreditLabels } from '@/hooks/assistantCredits/useAssistantCreditLabels';
@@ -39,7 +40,7 @@ export const useCreditPacks = () => {
     }
   };
 
-  const number = new Intl.NumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
+  const number = createNumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
   return {
     labels, visible: allowed && packs.length > 0, error, busy, toggle,
     items: packs.map((pack) => ({ credits: pack.credits, text: number.format(pack.credits), active: pack.active })),

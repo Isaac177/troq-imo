@@ -1,5 +1,5 @@
 'use client';
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 
 import Link from 'next/link';
@@ -31,9 +31,9 @@ export const TripDetailView = ({ reservationId }: Props) => {
             <div><dt className="text-muted-foreground">{view.labels.status}</dt><dd>{view.state}</dd></div>
             <div><dt className="text-muted-foreground">{view.labels.checkIn}</dt><dd className="text-muted-foreground">{view.checkIn}</dd></div>
             <div><dt className="text-muted-foreground">{view.labels.checkOut}</dt><dd className="text-muted-foreground">{view.checkOut}</dd></div>
-            <div><dt className="text-muted-foreground">{view.labels.nights}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.nights}</dd></div>
+            <div><dt className="text-muted-foreground">{view.labels.nights}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.nights} /></dd></div>
             <div><dt className="text-muted-foreground">{view.labels.guest}</dt><dd className={textTones.people}>{view.trip.guest.fullName}</dd></div>
-            <div><dt className="text-muted-foreground">{view.labels.adults} / {view.labels.children}</dt><dd className={textTones.people}>{view.trip.adultCount} / {view.trip.childCount}</dd></div>
+            <div><dt className="text-muted-foreground">{view.labels.adults} / {view.labels.children}</dt><dd className={textTones.people}><Num value={view.trip.adultCount} /> / <Num value={view.trip.childCount} /></dd></div>
             <div><dt className="text-muted-foreground">{view.labels.total}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.total}</dd></div>
             {view.approvalDeadline ? <div><dt className="text-muted-foreground">{view.labels.approvalDeadline}</dt><dd className={cn(textTones.attention, 'tabular-nums')}>{view.approvalDeadline}</dd></div> : null}
             {view.holdExpiry ? <div><dt className="text-muted-foreground">{view.labels.holdExpiry}</dt><dd className="tabular-nums">{view.holdExpiry}</dd></div> : null}

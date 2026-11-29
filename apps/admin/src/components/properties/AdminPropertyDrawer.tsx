@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { ShieldAlert, Undo2 } from 'lucide-react';
 import { Button, Dialog, Drawer, Select, Skeleton } from '@mungini/ui-web';
@@ -25,11 +25,11 @@ export default function AdminPropertyDrawer({ propertyId, onClose, onChanged }: 
               <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd className={textTones.place}>{item.city}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.neighborhood}</dt><dd className={textTones.place}>{item.neighborhood}</dd></div>
               <div className="sm:col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd className={textTones.place}>{item.addressLine}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes} / {view.labels.units}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.unitTypeCount} / {item.unitCount}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.photoCount}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums text-muted-foreground">{item.publishedRevision}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums">{item.pendingRequests}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{item.openReservations}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes} / {view.labels.units}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={item.unitTypeCount} /> / <Num value={item.unitCount} /></dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={item.photoCount} /></dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums text-muted-foreground"><Num value={item.publishedRevision} /></dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums"><Num value={item.pendingRequests} /></dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={item.openReservations} /></dd></div>
             </dl>
 
             {propertyId ? <AdminPropertyPhotos propertyId={propertyId} /> : null}

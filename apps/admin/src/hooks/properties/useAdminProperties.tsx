@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
@@ -81,8 +81,8 @@ export const useAdminProperties = () => {
       ),
     },
     { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={statusLabel(row.status)} /> },
-    { key: 'revisions', header: translate('openRevisions'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.openRevisions}</span> },
-    { key: 'units', header: translate('unitTypes'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.unitTypeCount} / {row.unitCount}</span> },
+    { key: 'revisions', header: translate('openRevisions'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.openRevisions} /></span> },
+    { key: 'units', header: translate('unitTypes'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.unitTypeCount} /> / <Num value={row.unitCount} /></span> },
     { key: 'city', header: translate('city'), hideBelow: 'sm', cell: (row) => row.city },
   ];
 

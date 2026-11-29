@@ -3,7 +3,7 @@ import { textTones } from '@mungini/theme/tones';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { createServerI18n } from '@mungini/i18n/server';
-import { formatCdf } from '@mungini/utils';
+import { formatCdf, formatNumber } from '@mungini/utils';
 import SearchBar from '@/components/stays/SearchBar';
 import DiscoveryPagination from '@/components/pagination/DiscoveryPagination';
 import { redirect } from 'next/navigation';
@@ -62,8 +62,8 @@ export default async function Page({ searchParams }: HomeProps) {
               <div className="flex flex-col gap-1 p-3">
                 <p className={cn(textTones.identity, 'truncate text-body font-medium')}>{stay.name}</p>
                 <p className="text-label text-muted-foreground">
-                  {stay.best.propertyType} · {stay.reviewCount} {t('reviews')}
-                  {stay.verifiedRating ? ` · ${stay.verifiedRating.toFixed(1)}` : ''}
+                  {stay.best.propertyType} · {formatNumber(stay.reviewCount, language)} {t('reviews')}
+                  {stay.verifiedRating ? ` · ${formatNumber(stay.verifiedRating, language, 1)}` : ''}
                 </p>
                 <p className="mt-1 text-body text-foreground">
                   {t('from')} <span className="font-semibold tabular-nums text-tone-count">{formatCdf(stay.best.nightly, language, 0)}</span> {t('perNight')}

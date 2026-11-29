@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf } from '@mungini/utils';
+import { formatCdf, createNumberFormat } from '@mungini/utils';
 import { ownerApi } from '@/services/owner/owner.api';
 import { loadReport } from '@/services/reports/reports.api';
 import type { ReportProperty, ReportRange, ReportSummary } from '@/types/reports/reports';
@@ -73,7 +73,7 @@ export const useReports = () => {
     range, setRange: (value: ReportRange) => update({ from: value.start, to: value.end }),
     summary, loading, error,
     revenue: formatCdf(summary?.grossRevenue, i18n.language, 0),
-    rating: summary?.averageRating == null ? t('unavailable') : new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(summary.averageRating),
+    rating: summary?.averageRating == null ? t('unavailable') : createNumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(summary.averageRating),
     labels: {
       title: t('title'), subtitle: t('subtitle'), owner: t('owner'), property: t('property'), dates: t('dates'), error: t('error'), empty: t('empty'),
       revenue: t('revenue'), reservations: t('reservations'), confirmed: t('confirmed'), checkedIn: t('checkedIn'),

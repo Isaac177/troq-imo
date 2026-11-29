@@ -1,5 +1,5 @@
 import { BellOff, CheckCheck } from 'lucide-react';
-import { Badge, Button, cn, EmptyState, FadeIn, Pagination, Section, SegmentedControl } from '@mungini/ui-web';
+import { Badge, Button, cn, EmptyState, FadeIn, Pagination, Section, SegmentedControl, Num } from '@mungini/ui-web';
 import NotificationListSkeleton from '@/components/notifications/NotificationListSkeleton';
 import NotificationRow from '@/components/notifications/NotificationRow';
 import { useOwnerNotifications } from '@/hooks/notifications/useOwnerNotifications';
@@ -30,7 +30,7 @@ export default function NotificationsView() {
         <SegmentedControl items={view.filterItems} value={view.filter} onChange={view.changeFilter} ariaLabel={view.labels.filter} />
         <span className="flex items-center gap-2">
           <span className="text-label text-muted-foreground">{view.labels.unread}</span>
-          <Badge variant={view.unreadCount > 0 ? 'primary' : 'secondary'}>{view.unreadCount}</Badge>
+          <Badge variant={view.unreadCount > 0 ? 'primary' : 'secondary'}><Num value={view.unreadCount} /></Badge>
         </span>
       </div>
       {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}

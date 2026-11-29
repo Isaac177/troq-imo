@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -99,7 +99,7 @@ export const useOwnerSettlements = () => {
       header: translate('colReservations'),
       align: 'right',
       hideBelow: 'sm',
-      cell: (row) => <span className="tabular-nums">{row.reservationCount}</span>,
+      cell: (row) => <span className="tabular-nums"><Num value={row.reservationCount} /></span>,
     },
     {
       key: 'commission',

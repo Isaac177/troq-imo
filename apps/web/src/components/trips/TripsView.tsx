@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Button, Pagination, Select, StatusDot, UnderlineTabs } from '@mungini/ui-web';
+import { Button, Pagination, Select, StatusDot, UnderlineTabs, Num } from '@mungini/ui-web';
 import { useTrips } from '@/hooks/trips/useTrips';
 
 export const TripsView = () => {
@@ -10,7 +10,7 @@ export const TripsView = () => {
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 py-8 md:px-6">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <h1 className="text-title font-semibold">{view.labels.title}</h1>
-        {view.data ? <p className="text-label text-muted-foreground">{view.labels.tripCount}: {view.data.total}</p> : null}
+        {view.data ? <p className="text-label text-muted-foreground">{view.labels.tripCount}: <Num value={view.data.total} /></p> : null}
       </div>
       {view.status === 'loading' && <p className="text-body">{view.labels.loading}</p>}
       {view.status === 'anonymous' && <p className="text-body">{view.labels.signInPrompt} <Link className="text-primary hover:underline" href="/login">{view.labels.signIn}</Link></p>}
@@ -41,7 +41,7 @@ export const TripsView = () => {
                   </div>
                   {view.isHighlighted(item) ? <p className="text-label text-muted-foreground">{view.referenceMatch}</p> : null}
                   <p className="text-label tabular-nums text-muted-foreground">{view.labels.reference}: {item.reference}</p>
-                  <p className="text-label text-muted-foreground">{view.unit(item)} · {view.labels.nights}: {view.nights(item)} · {view.labels.guests}: {view.guests(item)}</p>
+                  <p className="text-label text-muted-foreground">{view.unit(item)} · {view.labels.nights}: <Num value={view.nights(item)} /> · {view.labels.guests}: {view.guests(item)}</p>
                   <p className="text-label text-muted-foreground">{view.labels.checkIn}: {view.date(item.checkIn)} · {view.labels.checkOut}: {view.date(item.checkOut)}</p>
                   {approval ? <p className="text-label tabular-nums text-muted-foreground">{view.labels.approvalDue}: {approval}</p> : null}
                   <p className="text-body">{view.labels.total}: {view.money(item)}</p>

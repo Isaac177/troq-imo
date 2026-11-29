@@ -1,5 +1,5 @@
 import { BellOff, CheckCheck } from 'lucide-react';
-import { Badge, Button, EmptyState, PagedTable, Section, SegmentedControl } from '@mungini/ui-web';
+import { Badge, Button, EmptyState, PagedTable, Section, SegmentedControl, Num } from '@mungini/ui-web';
 import { useAdminNotifications } from '@/hooks/notifications/useAdminNotifications';
 
 export default function NotificationsView() {
@@ -28,7 +28,7 @@ export default function NotificationsView() {
         <SegmentedControl items={view.filterItems} value={view.filter} onChange={view.changeFilter} ariaLabel={view.labels.filter} size="sm" />
         <span className="flex items-center gap-2">
           <span className="text-label text-muted-foreground">{view.labels.unread}</span>
-          <Badge variant={view.unreadCount > 0 ? 'primary' : 'secondary'}>{view.unreadCount}</Badge>
+          <Badge variant={view.unreadCount > 0 ? 'primary' : 'secondary'}><Num value={view.unreadCount} /></Badge>
         </span>
       </div>
       {view.actionError ? <p role="alert" className="text-label text-destructive">{view.actionError}</p> : null}

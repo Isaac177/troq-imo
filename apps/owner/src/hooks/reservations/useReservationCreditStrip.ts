@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { SessionClient } from '@mungini/session';
-import { formatCdf } from '@mungini/utils';
+import { formatCdf, createNumberFormat } from '@mungini/utils';
 import { getCreditSummary } from '@/services/credits/credits.api';
 import type { CreditSummary } from '@/types/credits/credits';
 import type { ReservationCreditStripView } from '@/types/reservations/reservations';
@@ -42,7 +42,7 @@ export const useReservationCreditStrip = ({ client, ownerId, enabled, refreshTok
 
   const status = !summary ? '' : summary.enabled === false ? translate('creditDisabled') : summary.low ? translate('creditLow') : translate('creditEnabled');
   const tone: ReservationCreditStripView['tone'] = !summary ? 'success' : summary.enabled === false ? 'danger' : summary.low ? 'warning' : 'success';
-  const rate = summary ? new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 2 }).format(summary.rateBps / 10000) : '';
+  const rate = summary ? createNumberFormat(language, { style: 'percent', maximumFractionDigits: 2 }).format(summary.rateBps / 10000) : '';
 
   return {
     visible: enabled && summary !== null,

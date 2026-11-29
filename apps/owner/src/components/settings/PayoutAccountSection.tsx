@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Pencil } from 'lucide-react';
 import { Button, EmptyState, FadeIn, Input, Section, Select, Skeleton } from '@mungini/ui-web';
@@ -71,7 +71,7 @@ export const PayoutAccountSection = () => {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 py-2">
               <dt className="text-muted-foreground">{view.labels.version}</dt>
-              <dd className={cn(textTones.count, 'tabular-nums')}>{view.account.version}</dd>
+              <dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.account.version} /></dd>
             </div>
           </dl>
         ) : null}

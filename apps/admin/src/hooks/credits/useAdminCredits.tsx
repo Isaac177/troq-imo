@@ -4,7 +4,7 @@ import { useEffect, useState, type ChangeEvent } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
-import { formatCdf, formatDateTime } from '@mungini/utils';
+import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { getCreditSummary, listCreditAccounts } from '@/services/credits/credits.api';
 import type { CreditAccount, CreditStatus, CreditSummary } from '@/types/credits/credits';
 import { useCityTimezone } from '@/hooks/credits/useCityTimezone';
@@ -66,7 +66,7 @@ export const useAdminCredits = () => {
   }, [client, city, status, term, page, refreshToken, translate]);
 
   const money = (value: string | number | null | undefined) => (value === null || value === undefined ? '—' : formatCdf(value, i18n.language));
-  const percent = (bps: number) => new Intl.NumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
+  const percent = (bps: number) => createNumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
   const stateLabel = (value: CreditStatus) => translate(`states.${value}`);
 
   const columns: TableColumn<CreditAccount>[] = [
@@ -126,10 +126,10 @@ export const useAdminCredits = () => {
     ],
     summaryCards: summary
       ? [
-          { key: 'accounts', label: translate('summary.accounts'), value: String(summary.accounts) },
+          { key: 'accounts', label: translate('summary.accounts'), value: summary.accounts },
           { key: 'totalBalance', label: translate('summary.totalBalance'), value: money(summary.totalBalance) },
-          { key: 'low', label: translate('summary.low'), value: String(summary.low) },
-          { key: 'disabled', label: translate('summary.disabled'), value: String(summary.disabled) },
+          { key: 'low', label: translate('summary.low'), value: summary.low },
+          { key: 'disabled', label: translate('summary.disabled'), value: summary.disabled },
           { key: 'commissionTaken30d', label: translate('summary.commissionTaken30d'), value: money(summary.commissionTaken30d) },
           { key: 'toppedUp30d', label: translate('summary.toppedUp30d'), value: money(summary.toppedUp30d) },
         ]

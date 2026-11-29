@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { LayoutAnimation } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatDateTime } from '@mungini/utils';
+import { formatDateTime, formatNumber } from '@mungini/utils';
 import { useCities } from '@/hooks/cities/useCities';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
 import {
@@ -200,7 +200,7 @@ export const useNotificationsScreen = () => {
     actionError,
     unread,
     unreadSummary:
-      unread === null ? '' : unread > 0 ? t('unreadSummary').replace('{count}', String(unread)) : t('allRead'),
+      unread === null ? '' : unread > 0 ? t('unreadSummary').replace('{count}', formatNumber(unread, i18n.language)) : t('allRead'),
     hasData: data !== null,
     empty,
     emptyTitle: filter === 'unread' ? t('emptyUnread') : t('emptyAll'),

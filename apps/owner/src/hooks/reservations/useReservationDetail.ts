@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { CalendarRange } from '@mungini/ui-web';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatIsoDay } from '@mungini/utils';
+import { formatCdf, formatIsoDay, formatNumber } from '@mungini/utils';
 import {
   cancelReservation,
   checkInReservation,
@@ -199,7 +199,7 @@ export const useReservationDetail = (reservationId: string | null, onChanged: ()
     canMessage: canDo('messages.write'),
     canWrite: canDo('reservations.write'),
     day: (value: string | null | undefined) => formatIsoDay(value),
-    rate: detail ? `${(detail.commissionRateBps / 100).toFixed(2)}%` : '',
+    rate: detail ? `${formatNumber(detail.commissionRateBps / 100, i18n.language, 2)}%` : '',
     stateLabel: (value: string) => translate(`states.${value}`),
     requestStateLabel: (value: string) => translate(`specialRequestStates.${value}`),
     labels: {

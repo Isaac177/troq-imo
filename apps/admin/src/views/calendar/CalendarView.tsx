@@ -1,4 +1,4 @@
-import { DateRangePicker, Input, Pagination, Section, Select } from '@mungini/ui-web';
+import { DateRangePicker, Input, Pagination, Section, Select, Num } from '@mungini/ui-web';
 import { useCalendarView } from '@/hooks/calendar/useCalendarView';
 
 export default function CalendarView() {
@@ -18,7 +18,7 @@ export default function CalendarView() {
         <div className="mt-5 space-y-6">
           <div className="space-y-4"><h2 className="text-title font-semibold">{view.labels.units}</h2>
             {view.calendar.units.length === 0 ? <p className="text-body text-muted-foreground">{view.labels.empty}</p> : null}
-            {view.calendar.units.map(unit => <div key={unit.unitTypeId} className="space-y-2"><h3 className="text-body font-semibold">{view.french ? unit.nameFr || unit.nameEn : unit.nameEn || unit.nameFr}</h3><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{unit.days.map(day => <div key={day.date} className="flex items-center justify-between gap-2 rounded-md bg-muted/40 px-3 py-2 text-label"><span className="font-medium tabular-nums">{view.day(day.date)}</span><span className="text-muted-foreground">{view.labels.allocated}: {day.allocated} / {day.capacity}</span><span className="tabular-nums">{day.price ? view.money(day.price) : '—'}</span></div>)}</div></div>)}
+            {view.calendar.units.map(unit => <div key={unit.unitTypeId} className="space-y-2"><h3 className="text-body font-semibold">{view.french ? unit.nameFr || unit.nameEn : unit.nameEn || unit.nameFr}</h3><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{unit.days.map(day => <div key={day.date} className="flex items-center justify-between gap-2 rounded-md bg-muted/40 px-3 py-2 text-label"><span className="font-medium tabular-nums">{view.day(day.date)}</span><span className="text-muted-foreground">{view.labels.allocated}: <Num value={day.allocated} /> / <Num value={day.capacity} /></span><span className="tabular-nums">{day.price ? view.money(day.price) : '—'}</span></div>)}</div></div>)}
             <Pagination page={view.page} pageSize={1} total={view.unitPages} onPageChange={view.setPage} showTotal={false} />
           </div>
           <div className="border-t border-border pt-4"><h2 className="text-title font-semibold">{view.labels.reservations}</h2>{view.calendar.reservations.length === 0 ? <p className="mt-2 text-body text-muted-foreground">{view.labels.noReservations}</p> : <ul className="mt-2 divide-y divide-border">{view.calendar.reservations.map(item => <li key={item.id} className="flex flex-wrap justify-between gap-2 py-2 text-body"><span>{item.guestName || item.reference}</span><span className="tabular-nums">{view.day(item.checkIn)} – {view.day(item.checkOut)}</span><span className="tabular-nums">{view.money(item.total)}</span></li>)}</ul>}</div>

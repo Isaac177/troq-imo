@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useMemo, useState } from 'react';
@@ -152,7 +152,7 @@ export const useOwnerReservations = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className="whitespace-nowrap tabular-nums text-foreground">{formatIsoDay(row.checkIn)} – {formatIsoDay(row.checkOut)}</p>
-          <p className="text-label text-muted-foreground">{row.nights.length} {translate('nights').toLowerCase()}</p>
+          <p className="text-label text-muted-foreground"><Num value={row.nights.length} /> {translate('nights').toLowerCase()}</p>
         </div>
       ),
     },

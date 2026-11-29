@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime } from '@mungini/utils';
+import { formatCdf, formatDateTime, formatNumber } from '@mungini/utils';
 import { closeCase, escalateCase, getCase, getEvidence, listCities } from '@/services/cases/cases.api';
 import type { AdminCaseDetail, CaseEvidence, EvidenceContent } from '@/types/cases/cases';
 
@@ -102,7 +102,7 @@ export const useCaseDetail = (caseId: string | null, onChanged: () => void) => {
   };
 
   const canAct = detail ? detail.item.state === 'OPEN' || detail.item.state === 'AWAITING_RESPONSE' : false;
-  const evidenceRows = (detail?.evidence ?? []).map((evidence) => ({ ...evidence, size: `${Math.max(1, Math.ceil(evidence.sizeBytes / 1024))} KB` }));
+  const evidenceRows = (detail?.evidence ?? []).map((evidence) => ({ ...evidence, size: `${formatNumber(Math.max(1, Math.ceil(evidence.sizeBytes / 1024)), i18n.language)} KB` }));
 
   return {
     assignmentChanged: () => { setReloadToken((value) => value + 1); onChanged(); },

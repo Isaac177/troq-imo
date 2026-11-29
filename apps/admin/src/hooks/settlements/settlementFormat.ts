@@ -1,4 +1,4 @@
-import { formatCdf, formatDateTime, formatDay, formatIsoDay } from '@mungini/utils';
+import { formatCdf, formatDateTime, formatDay, formatIsoDay, createNumberFormat } from '@mungini/utils';
 import type { SettlementItem, SettlementItemLine, SettlementState } from '@/types/settlements/settlements';
 import { SETTLEMENT_STATES } from '@/types/settlements/settlements';
 import type { SettlementTranslate } from '@/hooks/settlements/useSettlementCopy';
@@ -12,7 +12,7 @@ export const settlementStateLabel = (translate: SettlementTranslate, value: stri
   SETTLEMENT_STATES.includes(value as SettlementState) ? translate(`states.${value}`) : value;
 
 export const settlementRate = (rateBps: number, language: string): string =>
-  new Intl.NumberFormat(language, { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(rateBps / 10000);
+  createNumberFormat(language, { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(rateBps / 10000);
 
 export const maskAccountNumber = (value: string): string => (value.length <= 4 ? value : `•••• ${value.slice(-4)}`);
 

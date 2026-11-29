@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { SessionClient } from '@mungini/session';
-import { formatCdf } from '@mungini/utils';
+import { formatCdf, createNumberFormat } from '@mungini/utils';
 import { loadReport } from '@/services/reports/reports.api';
 import type { ReservationSummaryCard, ReservationSummaryView } from '@/types/reservations/reservations';
 import type { ReportSummary } from '@/types/reports/reports';
@@ -44,8 +44,8 @@ export const useReservationSummaryCards = ({ client, ownerId, propertyId, enable
 
   const items = useMemo<ReservationSummaryCard[]>(() => {
     if (!summary) return [];
-    const count = new Intl.NumberFormat(language, { maximumFractionDigits: 0 });
-    const rating = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
+    const count = createNumberFormat(language, { maximumFractionDigits: 0 });
+    const rating = createNumberFormat(language, { maximumFractionDigits: 1 });
     return [
       { key: 'total', label: translate('summaryTotal'), value: count.format(summary.reservations) },
       { key: 'active', label: translate('summaryActive'), value: count.format(summary.confirmed + summary.checkedIn) },

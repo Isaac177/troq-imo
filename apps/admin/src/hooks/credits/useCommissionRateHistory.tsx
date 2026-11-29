@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { type TableColumn } from '@mungini/ui-web';
-import { formatDateTime } from '@mungini/utils';
+import { formatDateTime, createNumberFormat } from '@mungini/utils';
 import { getCommissionRateHistory } from '@/services/credits/credits.api';
 import type { CommissionRateRow } from '@/types/credits/credits';
 
@@ -47,7 +47,7 @@ export const useCommissionRateHistory = (ownerId: string | null, reloadToken: nu
     };
   }, [client, ownerId, page, reloadToken, translate]);
 
-  const percent = (bps: number) => new Intl.NumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
+  const percent = (bps: number) => createNumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
   const reasonLabel = (value: string) => {
     const key = `reasons.${value}`;
     const label = translate(key);

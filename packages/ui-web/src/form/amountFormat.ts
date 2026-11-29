@@ -1,12 +1,8 @@
+import { GROUP_SEPARATOR, decimalSeparator } from '@mungini/utils';
+
 export type NumberSeparators = { group: string; decimal: string };
 
-export const separatorsOf = (locale: string): NumberSeparators => {
-  const parts = new Intl.NumberFormat(locale.startsWith('en') ? 'en-US' : 'fr-CD').formatToParts(1234567.8);
-  return {
-    group: parts.find((part) => part.type === 'group')?.value ?? ' ',
-    decimal: parts.find((part) => part.type === 'decimal')?.value ?? ',',
-  };
-};
+export const separatorsOf = (locale: string): NumberSeparators => ({ group: GROUP_SEPARATOR, decimal: decimalSeparator(locale) });
 
 export const normalizeAmountText = (text: string, separators: NumberSeparators, fractionDigits: number): string => {
   const decimalChars = new Set(['.', separators.decimal]);

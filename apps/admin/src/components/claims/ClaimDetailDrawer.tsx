@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Banknote, Gavel } from 'lucide-react';
 import { AmountInput, Button, Dialog, Drawer, Input, Select, Skeleton, Textarea } from '@mungini/ui-web';
@@ -40,7 +40,7 @@ export default function ClaimDetailDrawer({ caseId, onClose, onChanged }: Props)
                 {item.evidence.map((evidence) => (
                   <li key={evidence.id} className="flex items-center justify-between gap-2 py-2 text-body">
                     <span className="min-w-0 truncate">{evidence.fileName}</span>
-                    <span className="text-label tabular-nums text-muted-foreground">{Math.max(1, Math.ceil(evidence.sizeBytes / 1024))} KB</span>
+                    <span className="text-label tabular-nums text-muted-foreground"><Num value={Math.max(1, Math.ceil(evidence.sizeBytes / 1024))} /> KB</span>
                   </li>
                 ))}
               </ul>

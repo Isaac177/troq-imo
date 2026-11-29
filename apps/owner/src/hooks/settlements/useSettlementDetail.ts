@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime, formatDay, formatIsoDay } from '@mungini/utils';
+import { formatCdf, formatDateTime, formatDay, formatIsoDay, formatNumber } from '@mungini/utils';
 import { useCityTimezone } from '@/hooks/cases/useCityTimezone';
 import { getSettlement } from '@/services/settlements/settlements.api';
 import {
@@ -56,7 +56,7 @@ export const useSettlementDetail = (settlementId: string | null, ownerId: string
     id: item.id,
     reference: item.reservationReference ?? translate('unavailableReference'),
     referenceMissing: !item.reservationReference,
-    rateText: `${(item.rateBps / 100).toFixed(2)}%`,
+    rateText: `${formatNumber(item.rateBps / 100, i18n.language, 2)}%`,
     baseText: formatCdf(item.baseAmount, i18n.language),
     commissionText: formatCdf(item.commissionAmount, i18n.language),
     earnedText: formatDay(item.earnedAt, timezone),

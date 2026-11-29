@@ -1,3 +1,4 @@
+import { formatNumber } from '@mungini/utils';
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import Link from 'next/link';
@@ -81,7 +82,7 @@ export default async function StayPage({ params, searchParams }: StayProps) {
                 <p className={cn(textTones.identity, 'text-body font-medium')}>{unit.name}</p>
                 <p className="text-label text-muted-foreground">{unit.description}</p>
                 <p className="text-label text-muted-foreground tabular-nums">
-                  {t('adults')}: {unit.maxAdults} · {t('children')}: {unit.maxChildren}
+                  {t('adults')}: {formatNumber(unit.maxAdults, language)} · {t('children')}: {formatNumber(unit.maxChildren, language)}
                 </p>
               </li>
             ))}

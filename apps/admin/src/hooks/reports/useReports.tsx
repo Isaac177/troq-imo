@@ -1,9 +1,9 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf } from '@mungini/utils';
+import { formatCdf, createNumberFormat } from '@mungini/utils';
 import type { TableColumn } from '@mungini/ui-web';
 import { loadReport, loadReportOwners } from '@/services/reports/reports.api';
 import type { ReportOwnerRow, ReportRange, ReportSummary } from '@/types/reports/reports';
@@ -103,19 +103,19 @@ export const useReports = () => {
         </div>
       ),
     },
-    { key: 'bookings', header: labels.bookings, align: 'right', cell: (row) => <span className="tabular-nums">{row.bookings}</span> },
-    { key: 'cancellations', header: labels.cancellations, align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.cancellations}</span> },
+    { key: 'bookings', header: labels.bookings, align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.bookings} /></span> },
+    { key: 'cancellations', header: labels.cancellations, align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.cancellations} /></span> },
     { key: 'revenue', header: labels.grossRevenue, align: 'right', cell: (row) => <span className="tabular-nums">{formatCdf(row.revenue, i18n.language, 0)}</span> },
     { key: 'commission', header: labels.commissionTaken, align: 'right', cell: (row) => <span className="tabular-nums">{formatCdf(row.commissionTaken, i18n.language, 0)}</span> },
-    { key: 'nightsSold', header: labels.nightsSold, align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.nightsSold}</span> },
-    { key: 'pendingRequests', header: labels.pendingRequests, align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.pendingRequests}</span> },
-    { key: 'openCases', header: labels.openCases, align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.openCases}</span> },
+    { key: 'nightsSold', header: labels.nightsSold, align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.nightsSold} /></span> },
+    { key: 'pendingRequests', header: labels.pendingRequests, align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.pendingRequests} /></span> },
+    { key: 'openCases', header: labels.openCases, align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.openCases} /></span> },
   ];
 
   return {
     range, setRange, loading, error, summary, labels,
     ownerColumns, ownerRows, ownerPage, setOwnerPage, ownerPageSize, ownerTotal, ownersLoading, ownersError,
     revenue: formatCdf(summary?.grossRevenue, i18n.language, 0),
-    rating: summary?.averageRating == null ? t('unavailable') : new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(summary.averageRating),
+    rating: summary?.averageRating == null ? t('unavailable') : createNumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(summary.averageRating),
   };
 };

@@ -1,5 +1,5 @@
 import { textTones } from '@mungini/theme/tones';
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import type { CalendarMonthDay } from '@/hooks/calendar/useCalendarMonth';
 
 type Props = {
@@ -30,7 +30,7 @@ export default function CalendarMonthCell({ cell, fullLabel, onSelect }: Props) 
       )}
     >
       <span className={cn(textTones.identity, 'block text-label font-medium tabular-nums')}>{cell.dayNumber}</span>
-      <span className={cn(textTones.place, 'block w-full truncate text-body tabular-nums')}>{cell.allocated}/{cell.capacity}</span>
+      <span className={cn(textTones.place, 'block w-full truncate text-body tabular-nums')}><Num value={cell.allocated} />/<Num value={cell.capacity} /></span>
       <span className="block w-full truncate text-micro tabular-nums text-muted-foreground">{cell.priceLabel}</span>
       {cell.full ? (
         <span className="inline-flex min-w-0 items-center gap-1 text-micro text-foreground">

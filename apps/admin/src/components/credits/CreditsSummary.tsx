@@ -1,6 +1,6 @@
 import { Skeleton, StatCard } from '@mungini/ui-web';
 
-type Card = { key: string; label: string; value: string };
+type Card = { key: string; label: string; value: string | number };
 
 type Props = { cards: Card[]; loading: boolean };
 

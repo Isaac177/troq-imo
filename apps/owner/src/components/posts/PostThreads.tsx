@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { MessageSquare } from 'lucide-react';
 import { Pagination } from '@mungini/ui-web';
@@ -13,7 +13,7 @@ export default function PostThreads({ post }: Props) {
   const t = view.t;
   return (
     <div className="border-t border-border pt-3">
-      <p className={cn(textTones.count, 'text-body font-semibold')}>{t('conversations')} ({post.contactCount})</p>
+      <p className={cn(textTones.count, 'text-body font-semibold')}>{t('conversations')} (<Num value={post.contactCount} />)</p>
       {view.error ? <p role="alert" className="mt-2 text-label text-destructive">{view.error}</p> : null}
       {!view.loading && view.threads.length === 0 ? <p className="mt-2 text-label text-muted-foreground">{t('noConversations')}</p> : null}
       <ul className="mt-2 flex flex-col divide-y divide-border">
@@ -25,7 +25,7 @@ export default function PostThreads({ post }: Props) {
                 <span className={cn(textTones.identity, 'block truncate text-body font-medium')}>{thread.buyerName}</span>
                 <span className="block text-label tabular-nums text-muted-foreground">{view.stamp(thread.lastMessageAt)}</span>
               </span>
-              {thread.unreadCount > 0 ? <span className="rounded-full bg-primary px-2 py-0.5 text-micro font-medium text-primary-foreground">{thread.unreadCount}</span> : null}
+              {thread.unreadCount > 0 ? <span className="rounded-full bg-primary px-2 py-0.5 text-micro font-medium text-primary-foreground"><Num value={thread.unreadCount} /></span> : null}
             </button>
           </li>
         ))}

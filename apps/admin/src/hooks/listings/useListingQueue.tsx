@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
@@ -79,13 +79,13 @@ export const useListingQueue = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{row.propertyNameEn}</p>
-          <p className="truncate text-label text-muted-foreground">{row.ownerName} · {translate('revision')} {row.revisionNumber}</p>
+          <p className="truncate text-label text-muted-foreground">{row.ownerName} · {translate('revision')} <Num value={row.revisionNumber} /></p>
           <p className="text-label text-muted-foreground sm:hidden">{translate(`statuses.${row.reviewStatus}`)}</p>
         </div>
       ),
     },
     { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.reviewStatus)} label={translate(`statuses.${row.reviewStatus}`)} /> },
-    { key: 'changed', header: translate('changedFields'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.changedFields}</span> },
+    { key: 'changed', header: translate('changedFields'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.changedFields} /></span> },
     { key: 'submitted', header: translate('submittedAt'), hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{row.submittedAt ? formatDateTime(row.submittedAt, timezone) : '—'}</span> },
   ];
 

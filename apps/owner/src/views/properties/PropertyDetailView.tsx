@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Archive, ArrowLeft, CheckCircle2, History, Image, PauseCircle, Pencil, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -23,12 +23,12 @@ export default function PropertyDetailView() {
             <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd className="font-medium">{view.status}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd className={textTones.place}>{view.item.city}</dd></div>
             <div className="col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd className={textTones.place}>{view.item.addressLine}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.item.photoCount}</dd></div>
-            <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums text-muted-foreground">{view.item.publishedRevision}</dd></div>
-            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.item.unitTypeCount}</dd></div> : null}
-            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.units}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.item.unitCount}</dd></div> : null}
-            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.item.openReservations}</dd></div> : null}
-            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums">{view.item.pendingRequests}</dd></div> : null}
+            <div><dt className="text-label text-muted-foreground">{view.labels.photos}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.item.photoCount} /></dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.publishedRevision}</dt><dd className="tabular-nums text-muted-foreground"><Num value={view.item.publishedRevision} /></dd></div>
+            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.unitTypes}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.item.unitTypeCount} /></dd></div> : null}
+            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.units}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.item.unitCount} /></dd></div> : null}
+            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.item.openReservations} /></dd></div> : null}
+            {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums"><Num value={view.item.pendingRequests} /></dd></div> : null}
           </dl>
           <div><p className="text-label text-muted-foreground">{view.labels.guestContact}</p><p className="text-body">{view.item.effectiveGuestContactEmail}</p><p className="text-body tabular-nums">{view.item.effectiveGuestContactPhone}</p></div>
           {view.blockerLabels.length > 0 ? <div><p className="text-label text-muted-foreground">{view.labels.blockers}</p><ul className="list-inside list-disc text-body">{view.blockerLabels.map((label) => <li key={label}>{label}</li>)}</ul></div> : null}

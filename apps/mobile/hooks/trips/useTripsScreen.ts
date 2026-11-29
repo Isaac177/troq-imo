@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { LayoutAnimation } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatIsoDay } from '@mungini/utils';
+import { formatCdf, formatIsoDay, formatNumber } from '@mungini/utils';
 import { useCities } from '@/hooks/cities/useCities';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
 import { listTrips } from '@/services/trips/trips.api';
@@ -103,7 +103,7 @@ export const useTripsScreen = () => {
     status: stateLabel(item.state),
     statusColor: statusTone(colors, stateToneFor(item.state)),
     reference: `${t('reference')}: ${item.reference}`,
-    stay: `${t('nights')}: ${item.nights.length} · ${t('guests')}: ${item.adultCount} + ${item.childCount}`,
+    stay: `${t('nights')}: ${formatNumber(item.nights.length, language)} · ${t('guests')}: ${formatNumber(item.adultCount, language)} + ${formatNumber(item.childCount, language)}`,
     dates: `${t('checkIn')}: ${formatIsoDay(item.checkIn)} · ${t('checkOut')}: ${formatIsoDay(item.checkOut)}`,
     total: `${t('total')}: ${formatCdf(item.total, language)}`,
     coverUrl: item.cover?.url || item.unitTypeCoverUrl || null,
@@ -145,7 +145,7 @@ export const useTripsScreen = () => {
     loading,
     failed,
     retry,
-    total: data ? data.total : null,
+    total: data ? formatNumber(data.total, language) : null,
     showPagination: Boolean(data && data.total > data.pageSize),
     pagination: {
       page,

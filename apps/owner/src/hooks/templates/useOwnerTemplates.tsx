@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -158,7 +158,7 @@ export const useOwnerTemplates = () => {
     { key: 'model', header: translate('inventoryModel'), hideBelow: 'sm', cell: (row) => modelLabel(row.inventoryModel) },
     { key: 'category', header: translate('category'), hideBelow: 'sm', cell: (row) => categoryLabel(row.categoryCode) },
     { key: 'capacity', header: translate('capacity'), hideBelow: 'md', cell: (row) => translate('capacityValue', { adults: row.maxAdults, children: row.maxChildren }) },
-    { key: 'photos', header: translate('photos'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="tabular-nums">{row.imageCount}</span> },
+    { key: 'photos', header: translate('photos'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.imageCount} /></span> },
     { key: 'amount', header: translate('baseAmount'), align: 'right', cell: (row) => <span className="tabular-nums">{formatCdf(row.baseNightlyAmount, i18n.language)}</span> },
     { key: 'updated', header: translate('updated'), hideBelow: 'lg', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.updatedAt, timezone)}</span> },
     { key: 'status', header: translate('status'), cell: (row) => <StatusDot tone={row.status === 'ARCHIVED' ? 'muted' : 'success'} label={statusLabel(row.status)} /> },

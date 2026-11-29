@@ -27,6 +27,7 @@ Mungini has its own visual identity. The rules below supersede the earlier TROQ 
    - KPI cards tint their figure and icon with `StatCard tone`, chosen by what the figure means.
    - Table columns take their tone from `columnToneFor(key)` unless the column sets `tone`; a column that renders its own element sets the colour on that element.
    - One tone per piece of text, no coloured rows or backgrounds, no accent bars. A new component, menu item, button or column that expresses a role without its tone is unfinished.
+10. Numbers are always grouped with a space, never a comma or a dot: `250 000 CDF`, `1 234 567`, `12,5 %` in French and `12.5%` in English. Every figure, money, count, area, credit, token, rating and percentage goes through `formatNumber`, `formatCdf`, `createNumberFormat` or the `Num` component; a bare number in a cell, card or sentence is a bug.
 
 ## 2. Look and feel (decision D11)
 
@@ -192,6 +193,7 @@ In-app preview for documents (vouchers, cancellation notices, claim evidence) wi
 - [ ] Tab, layout, search and sort in the URL
 - [ ] Server-side pagination, sort and counts, `#` column
 - [ ] Dates dd/mm/yyyy, timestamps with time zone, phone through `PhoneField`
+- [ ] Numbers grouped with a non-breaking space (`250 000 CDF`), formatted through `formatNumber`, `formatCdf` or `Num`, never a comma, `toLocaleString` or `toFixed`
 - [ ] Every string in English and French, nothing hardcoded
 - [ ] Rounded borderless content surface and section headers; no boxed tables or contrasting table header background
 - [ ] Sticky cells match the rest of each row in normal, hover and selected states

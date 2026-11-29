@@ -1,10 +1,10 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Pencil } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
-import { formatCdf } from '@mungini/utils';
+import { formatCdf, formatNumber } from '@mungini/utils';
 import { listPlans } from '@/services/plans/plans.api';
 import type { Plan } from '@/types/plans/plans';
 import { usePlanLabels } from '@/hooks/plans/usePlanLabels';
@@ -64,9 +64,9 @@ export const usePlans = () => {
         </div>
       ),
     },
-    { key: 'limit', header: labels.t('limit'), align: 'right', cell: (row) => <span className="tabular-nums">{row.activeOfferLimit}</span> },
+    { key: 'limit', header: labels.t('limit'), align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.activeOfferLimit} /></span> },
     { key: 'price', header: labels.t('price'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatCdf(row.priceCdf, labels.language, 0)}</span> },
-    { key: 'period', header: labels.t('period'), align: 'right', hideBelow: 'md', cell: (row) => <span className="tabular-nums">{row.periodDays ? `${row.periodDays} ${labels.t('days')}` : '-'}</span> },
+    { key: 'period', header: labels.t('period'), align: 'right', hideBelow: 'md', cell: (row) => <span className="tabular-nums">{row.periodDays ? `${formatNumber(row.periodDays, labels.language)} ${labels.t('days')}` : '-'}</span> },
     { key: 'status', header: labels.t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={row.status === 'ACTIVE' ? 'success' : 'muted'} label={labels.planStatus(row.status)} /> },
     {
       key: 'edit',

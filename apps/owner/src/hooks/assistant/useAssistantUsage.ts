@@ -1,3 +1,4 @@
+import { createNumberFormat } from '@mungini/utils';
 import { useEffect, useState } from 'react';
 import type { StatusTone } from '@mungini/theme/tones';
 import { useSession } from '@mungini/session';
@@ -22,7 +23,7 @@ export const useAssistantUsage = (ownerId: string, refreshKey: number) => {
   }, [client, ownerId, refreshKey]);
 
   const locale = labels.language === 'fr' ? 'fr-FR' : 'en-US';
-  const number = new Intl.NumberFormat(locale);
+  const number = createNumberFormat(locale);
   const price = usage?.cdfPerCredit ?? 0;
   const bought = usage && price > 0 ? Math.floor(usage.purchasedCdf / price) : 0;
   const credits = usage?.credits ?? 0;

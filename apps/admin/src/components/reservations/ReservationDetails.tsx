@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Button, Drawer, Pagination } from '@mungini/ui-web';
 import { useReservationDetails } from '@/hooks/reservations/useReservationDetails';
@@ -23,14 +23,14 @@ export default function ReservationDetails({ id, onClose }: Props) {
           </dl>
 
           <section className="border-t border-border pt-3">
-            <h3 className="text-body font-semibold">{view.labels.stays} ({view.detail.items.total})</h3>
+            <h3 className="text-body font-semibold">{view.labels.stays} (<Num value={view.detail.items.total} />)</h3>
             {view.detail.items.items.length ? (
               <ul className="divide-y divide-border">
                 {view.detail.items.items.map((item) => (
                   <li key={item.id} className="space-y-1 py-3 text-body">
                     <p>{view.french ? item.unitTypeNameFr || item.unitTypeNameEn : item.unitTypeNameEn || item.unitTypeNameFr}</p>
                     <p className="tabular-nums text-muted-foreground">{view.day(item.checkIn)} – {view.day(item.checkOut)}</p>
-                    <p>{view.labels.quantity}: {item.quantity} · {view.labels.adults}: {item.adultCount} · {view.labels.children}: {item.childCount}</p>
+                    <p>{view.labels.quantity}: <Num value={item.quantity} /> · {view.labels.adults}: <Num value={item.adultCount} /> · {view.labels.children}: <Num value={item.childCount} /></p>
                     <p className="tabular-nums">{view.money(item.subtotalAmount)}</p>
                   </li>
                 ))}
@@ -39,7 +39,7 @@ export default function ReservationDetails({ id, onClose }: Props) {
           </section>
 
           <section className="border-t border-border pt-3">
-            <h3 className="text-body font-semibold">{view.labels.guests} ({view.detail.guests.total})</h3>
+            <h3 className="text-body font-semibold">{view.labels.guests} (<Num value={view.detail.guests.total} />)</h3>
             {view.detail.guests.items.length ? (
               <ul className="divide-y divide-border">
                 {view.detail.guests.items.map((guest, index) => (
@@ -53,7 +53,7 @@ export default function ReservationDetails({ id, onClose }: Props) {
           </section>
 
           <section className="border-t border-border pt-3">
-            <h3 className="text-body font-semibold">{view.labels.cases} ({view.detail.cases.total})</h3>
+            <h3 className="text-body font-semibold">{view.labels.cases} (<Num value={view.detail.cases.total} />)</h3>
             {view.detail.cases.items.length ? (
               <ul className="divide-y divide-border">
                 {view.detail.cases.items.map((item) => (
@@ -67,7 +67,7 @@ export default function ReservationDetails({ id, onClose }: Props) {
           </section>
 
           <section className="border-t border-border pt-3">
-            <h3 className="text-body font-semibold">{view.labels.amendments} ({view.detail.amendments.total})</h3>
+            <h3 className="text-body font-semibold">{view.labels.amendments} (<Num value={view.detail.amendments.total} />)</h3>
             {view.detail.amendments.items.length ? (
               <ul className="divide-y divide-border">
                 {view.detail.amendments.items.map((item) => (
@@ -81,7 +81,7 @@ export default function ReservationDetails({ id, onClose }: Props) {
           </section>
 
           <section className="border-t border-border pt-3">
-            <h3 className="text-body font-semibold">{view.labels.timeline} ({view.detail.timeline.total})</h3>
+            <h3 className="text-body font-semibold">{view.labels.timeline} (<Num value={view.detail.timeline.total} />)</h3>
             {view.detail.timeline.items.length ? (
               <ul className="divide-y divide-border">
                 {view.detail.timeline.items.map((item) => (

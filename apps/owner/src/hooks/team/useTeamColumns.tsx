@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Ban, KeyRound, ShieldCheck, UserMinus } from 'lucide-react';
 import { Button, type TableColumn } from '@mungini/ui-web';
@@ -20,7 +20,7 @@ export const useTeamColumns = (view: TeamView) => {
       ),
     },
     { key: 'role', header: view.labels.owner, cell: (row) => (row.isPrimary ? view.labels.owner : ''), hideBelow: 'sm' },
-    { key: 'permissions', header: view.labels.permissions, cell: (row) => <span className="tabular-nums text-muted-foreground">{row.permissions.length}</span>, align: 'right', hideBelow: 'sm' },
+    { key: 'permissions', header: view.labels.permissions, cell: (row) => <span className="tabular-nums text-muted-foreground"><Num value={row.permissions.length} /></span>, align: 'right', hideBelow: 'sm' },
     {
       key: 'actions',
       header: '',

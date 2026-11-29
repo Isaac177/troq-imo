@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 type Day = { date: string; label: string; allocated: number; capacity: number; full: boolean; price: string };
 
@@ -16,7 +16,7 @@ export default function UnitStrip({ name, days, labels }: Props) {
         {days.map((day) => (
           <div key={day.date} className="flex min-w-[84px] shrink-0 flex-col gap-0.5 rounded-md bg-muted/40 px-2 py-1.5 text-label">
             <span className="tabular-nums text-muted-foreground">{day.label}</span>
-            <span className={cn(textTones.place, 'text-body font-medium tabular-nums')}>{day.allocated}/{day.capacity}</span>
+            <span className={cn(textTones.place, 'text-body font-medium tabular-nums')}><Num value={day.allocated} />/<Num value={day.capacity} /></span>
             <span className="truncate tabular-nums text-muted-foreground">{day.price}</span>
             <span className={day.full ? 'text-muted-foreground' : 'text-foreground'}>{day.full ? labels.full : labels.open}</span>
           </div>

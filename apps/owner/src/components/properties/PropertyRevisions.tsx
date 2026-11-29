@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Plus } from 'lucide-react';
 import { Button, ConfirmDialog, Skeleton } from '@mungini/ui-web';
@@ -24,7 +24,7 @@ export default function PropertyRevisions({ propertyId, onChanged }: Props) {
         {view.rows.map((revision) => (
           <li key={revision.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-body">
             <div className="min-w-0">
-              <p className="truncate font-medium text-foreground">#{revision.revisionNumber} · {view.statusLabel(revision.reviewStatus)}</p>
+              <p className="truncate font-medium text-foreground">#<Num value={revision.revisionNumber} /> · {view.statusLabel(revision.reviewStatus)}</p>
               <p className="truncate text-label text-muted-foreground">{view.canWithdraw(revision.reviewStatus) ? view.time(revision.submittedAt) : view.time(revision.updatedAt)}</p>
             </div>
             <div className="flex gap-1">

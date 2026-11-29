@@ -71,10 +71,10 @@ export const useDashboard = () => {
     },
     values: {
       revenue: formatCdf(figures?.revenue, i18n.language, 0),
-      bookings: String(figures?.bookings ?? 0),
+      bookings: figures?.bookings ?? 0,
       occupancy: `${occupancy}%`,
-      pending: String(figures?.pendingRequests ?? 0),
-      openCases: String(figures?.openCases ?? 0),
+      pending: figures?.pendingRequests ?? 0,
+      openCases: figures?.openCases ?? 0,
     },
   };
 };

@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Ban, CalendarClock, Check, LogIn, LogOut, UserX, X } from 'lucide-react';
 import { Button, ConfirmDialog, DateRangePicker, Dialog, Drawer, Skeleton, Textarea } from '@mungini/ui-web';
@@ -34,7 +34,7 @@ export default function ReservationDrawer({ reservationId, onClose, onChanged }:
               <div><dt className="text-label text-muted-foreground">{view.labels.unit}</dt><dd className={textTones.identity}>{detail.unitTypeName}</dd>{view.unitPhotos.length ? <ul className="mt-2 flex gap-2 overflow-x-auto pb-1">{view.unitPhotos.map((photo) => <li key={photo.id} className="size-16 shrink-0 overflow-hidden rounded-md bg-muted"><img src={photo.url} alt={photo.alt} loading="lazy" className="size-full object-cover" /></li>)}</ul> : null}</div>
               {detail.assignedUnitCode ? <div><dt className="text-label text-muted-foreground">{view.labels.assignedUnit}</dt><dd className={textTones.identity}>{detail.assignedUnitCode}</dd></div> : null}
               <div><dt className="text-label text-muted-foreground">{view.labels.stay}</dt><dd className="tabular-nums text-muted-foreground">{view.day(detail.checkIn)} – {view.day(detail.checkOut)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.adults} / {view.labels.children}</dt><dd className={cn(textTones.people, 'tabular-nums')}>{detail.adultCount} / {detail.childCount}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.adults} / {view.labels.children}</dt><dd className={cn(textTones.people, 'tabular-nums')}><Num value={detail.adultCount} /> / <Num value={detail.childCount} /></dd></div>
               {detail.approvalDeadlineAt ? <div><dt className="text-label text-muted-foreground">{view.labels.approvalDeadline}</dt><dd className={cn(textTones.attention, 'tabular-nums')}>{view.day(detail.approvalDeadlineAt)}</dd></div> : null}
               <div><dt className="text-label text-muted-foreground">{view.labels.createdAt}</dt><dd className="tabular-nums text-muted-foreground">{view.day(detail.createdAt)}</dd></div>
             </dl>

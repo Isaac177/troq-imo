@@ -1,5 +1,5 @@
 import { Building2, Search } from 'lucide-react';
-import { Button, Checkbox, Input, Popover, Skeleton, cn } from '@mungini/ui-web';
+import { Button, Checkbox, Input, Popover, Skeleton, cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useComposerProperties } from '@/hooks/assistant/useComposerProperties';
 import type { AssistantComposerView } from '@/hooks/assistant/useAssistantComposer';
@@ -16,7 +16,7 @@ export default function ComposerBatch({ view }: Props) {
       className="w-80"
       trigger={
         <Button variant={batch.count > 0 ? 'outline' : 'ghost'} size={batch.count > 0 ? 'default' : 'icon'} icon={<Building2 />} aria-label={batch.labels.title} title={batch.labels.title}>
-          {batch.count > 0 ? <span className={cn('tabular-nums', textTones.count)}>{batch.count}</span> : null}
+          {batch.count > 0 ? <span className={cn('tabular-nums', textTones.count)}><Num value={batch.count} /></span> : null}
         </Button>
       }
     >
@@ -38,7 +38,7 @@ export default function ComposerBatch({ view }: Props) {
         </ul>
         {batch.count > 0 ? (
           <div className="flex items-center justify-between gap-2">
-            <span className={cn('text-label tabular-nums', textTones.count)}>{batch.count} {batch.labels.selected}</span>
+            <span className={cn('text-label tabular-nums', textTones.count)}><Num value={batch.count} /> {batch.labels.selected}</span>
             <Button variant="ghostDanger" size="sm" onClick={batch.clear}>{batch.labels.clear}</Button>
           </div>
         ) : null}

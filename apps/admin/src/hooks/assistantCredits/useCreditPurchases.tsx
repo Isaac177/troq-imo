@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime } from '@mungini/utils';
+import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useAssistantCreditLabels } from '@/hooks/assistantCredits/useAssistantCreditLabels';
 import { decideAssistantPurchase, listAssistantPurchases } from '@/services/assistantCredits/assistantCredits.api';
@@ -97,7 +97,7 @@ export const useCreditPurchases = () => {
   };
 
   const money = (value: number) => formatCdf(value, labels.language, 0);
-  const number = new Intl.NumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
+  const number = createNumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
 
   const columns: TableColumn<AssistantPurchase>[] = [
     {

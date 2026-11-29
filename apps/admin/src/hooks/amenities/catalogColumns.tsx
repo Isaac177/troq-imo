@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { StatusDot, type TableColumn } from '@mungini/ui-web';
 import { amenityIcon } from './amenityIcons';
@@ -33,7 +33,7 @@ export const amenityColumns = ({ translate, statusLabel, formatTimestamp, groupN
     },
   },
   { key: 'group', header: translate('columns.group'), hideBelow: 'sm', cell: (row) => groupName(row.groupCode) },
-  { key: 'order', header: translate('columns.order'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.sortOrder}</span> },
+  { key: 'order', header: translate('columns.order'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.sortOrder} /></span> },
   { key: 'state', header: translate('columns.state'), hideBelow: 'sm', cell: (row) => <StatusDot tone={row.active ? 'success' : 'muted'} label={statusLabel(row.active)} /> },
   { key: 'updated', header: translate('columns.updated'), hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums text-muted-foreground">{formatTimestamp(row.updatedAt)}</span> },
 ];
@@ -50,8 +50,8 @@ export const groupColumns = ({ translate, statusLabel, formatTimestamp }: Column
       </div>
     ),
   },
-  { key: 'amenityCount', header: translate('columns.amenityCount'), align: 'right', cell: (row) => <span className="tabular-nums">{row.amenityCount}</span> },
-  { key: 'order', header: translate('columns.order'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums">{row.sortOrder}</span> },
+  { key: 'amenityCount', header: translate('columns.amenityCount'), align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.amenityCount} /></span> },
+  { key: 'order', header: translate('columns.order'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.sortOrder} /></span> },
   { key: 'state', header: translate('columns.state'), hideBelow: 'sm', cell: (row) => <StatusDot tone={row.active ? 'success' : 'muted'} label={statusLabel(row.active)} /> },
   { key: 'updated', header: translate('columns.updated'), hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums text-muted-foreground">{formatTimestamp(row.updatedAt)}</span> },
 ];

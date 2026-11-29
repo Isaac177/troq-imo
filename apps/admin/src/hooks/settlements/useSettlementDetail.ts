@@ -1,3 +1,4 @@
+import { formatNumber } from '@mungini/utils';
 import { useEffect, useState } from 'react';
 import { useSession } from '@mungini/session';
 import {
@@ -73,7 +74,7 @@ export const useSettlementDetail = ({ ownerId, settlementId, timezone, language,
   const facts: SettlementFact[] = detail
     ? [
       { key: 'period', label: translate('period'), value: settlementPeriod(detail.periodFrom, detail.periodTo) },
-      { key: 'reservations', label: translate('reservationCount'), value: String(detail.reservationCount) },
+      { key: 'reservations', label: translate('reservationCount'), value: formatNumber(detail.reservationCount, language) },
       { key: 'commission', label: translate('commissionTotal'), value: settlementMoney(detail.commissionTotal, language) },
       { key: 'payment', label: translate('paymentReference'), value: detail.paymentRef || translate('notProvided') },
       ...(detail.reasonCode ? [{ key: 'reason', label: translate('reason'), value: settlementKeyLabel(translate, 'failReasons', detail.reasonCode) }] : []),

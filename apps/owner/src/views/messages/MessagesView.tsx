@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { Button, EmptyState, Input, Section, Select, Skeleton } from '@mungini/ui-web';
@@ -29,7 +29,7 @@ export default function MessagesView() {
               </li>
             ))}
           </ul>
-          <div className="mt-3 flex items-center justify-between"><span className="text-label tabular-nums">{view.total}</span><div className="flex items-center gap-1"><Button variant="ghost" size="icon" onClick={view.previous} disabled={!view.canPrevious} aria-label={view.labels.previous} title={view.labels.previous}><ChevronLeft /></Button><span className="text-label tabular-nums">{view.page}</span><Button variant="ghost" size="icon" onClick={view.next} disabled={!view.canNext} aria-label={view.labels.next} title={view.labels.next}><ChevronRight /></Button></div></div>
+          <div className="mt-3 flex items-center justify-between"><span className="text-label tabular-nums"><Num value={view.total} /></span><div className="flex items-center gap-1"><Button variant="ghost" size="icon" onClick={view.previous} disabled={!view.canPrevious} aria-label={view.labels.previous} title={view.labels.previous}><ChevronLeft /></Button><span className="text-label tabular-nums">{view.page}</span><Button variant="ghost" size="icon" onClick={view.next} disabled={!view.canNext} aria-label={view.labels.next} title={view.labels.next}><ChevronRight /></Button></div></div>
         </div>
         <div className="min-w-0">
           {view.selected ? <ReservationMessages key={view.selected} reservationId={view.selected} enabled onRead={view.onRead} /> : <EmptyState title={view.labels.choose} />}

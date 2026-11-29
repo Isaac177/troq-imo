@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
@@ -124,7 +124,7 @@ export const useOwnerReviews = () => {
   };
 
   const columns: TableColumn<Review>[] = [
-    { key: 'rating', header: translate('rating'), cell: (row) => <span className="tabular-nums font-medium">{row.rating} / 5</span> },
+    { key: 'rating', header: translate('rating'), cell: (row) => <span className="tabular-nums font-medium"><Num value={row.rating} /> / 5</span> },
     {
       key: 'review',
       header: translate('comment'),

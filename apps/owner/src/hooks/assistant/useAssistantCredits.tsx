@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { X } from 'lucide-react';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime } from '@mungini/utils';
+import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useCreditConverter } from '@/hooks/assistant/useCreditConverter';
 import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
@@ -114,7 +114,7 @@ export const useAssistantCredits = () => {
   };
 
   const money = (value: number) => formatCdf(value, labels.language, 0);
-  const number = new Intl.NumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
+  const number = createNumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
 
   const columns: TableColumn<CreditPurchase>[] = [
     {

@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
 import { Button, Dialog, EmptyState, Input, PagedTable, Section, Select, StatusDot, type TableColumn } from '@mungini/ui-web';
@@ -28,14 +28,14 @@ export default function OwnersView() {
       key: 'members',
       header: view.labels.members,
       align: 'right',
-      cell: (row) => <span className="tabular-nums">{row.memberCount}</span>,
+      cell: (row) => <span className="tabular-nums"><Num value={row.memberCount} /></span>,
       hideBelow: 'sm',
     },
     {
       key: 'properties',
       header: view.labels.properties,
       align: 'right',
-      cell: (row) => <span className="tabular-nums">{row.propertyCount}</span>,
+      cell: (row) => <span className="tabular-nums"><Num value={row.propertyCount} /></span>,
       hideBelow: 'md',
     },
     {

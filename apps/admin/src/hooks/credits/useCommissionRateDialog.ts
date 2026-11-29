@@ -1,3 +1,4 @@
+import { createNumberFormat } from '@mungini/utils';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
@@ -27,7 +28,7 @@ export const useCommissionRateDialog = (ownerId: string | null, currentBps: numb
     setFormError(null);
   }, [open, ownerId]);
 
-  const percent = (bps: number) => new Intl.NumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
+  const percent = (bps: number) => createNumberFormat(i18n.language, { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bps / 10000);
   const valid = isValidRate(rate);
   const unchanged = valid && Math.round(Number(rate) * 100) === currentBps;
   const canSubmit = Boolean(ownerId) && valid && !unchanged && reasonCode !== '' && !busy;

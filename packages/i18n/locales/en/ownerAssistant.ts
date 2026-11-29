@@ -3,7 +3,7 @@ export const ownerAssistant = {
   subtitle: 'Ask the assistant to prepare properties and posts. It works in the background and asks you when it needs a fact only you know.',
   newRequest: 'New request',
   requestLabel: 'What should the assistant do?',
-  requestPlaceholder: 'Create a rental post for my apartment in Himbi at 800,000 CDF per month',
+  requestPlaceholder: 'Create a rental post for my apartment in Himbi at 800 000 CDF per month',
   allowSubmit: 'Allow the assistant to submit the post for review',
   allowSubmitHelp: 'Without this, the assistant only prepares drafts.',
   owner: 'Owner',
@@ -102,7 +102,7 @@ export const ownerAssistant = {
   heroSubtitle: 'Tell me what to do with your properties and posts.',
   composerLabel: 'Message the assistant',
   examples: {
-    one: 'Create a rental post for my apartment in Himbi at 800,000 CDF per month',
+    one: 'Create a rental post for my apartment in Himbi at 800 000 CDF per month',
     two: 'Compare my draft posts and tell me which one is closest to ready',
     three: 'Why was my post sent back, and how do I fix it?',
     four: 'Add my property photos to my sale post',

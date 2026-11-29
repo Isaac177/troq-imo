@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn, Num } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDateTime } from '@mungini/utils';
 import { getPostsSummary, listCities, listPosts } from '@/services/posts/posts.api';
@@ -102,7 +102,7 @@ export const usePostQueue = () => {
     },
     { key: 'price', header: labels.t('price'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatCdf(row.price, labels.language, 0)}{row.pricePeriod === 'MONTH' ? ` ${labels.t('perMonth')}` : ''}</span> },
     { key: 'status', header: labels.t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /> },
-    { key: 'reports', header: labels.t('reports'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums">{row.openReports}</span> },
+    { key: 'reports', header: labels.t('reports'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.openReports} /></span> },
     { key: 'updated', header: labels.t('updated'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.updatedAt, timezone)}</span> },
   ];
 
@@ -128,8 +128,8 @@ export const usePostQueue = () => {
     selected,
     setSelected,
     onChanged,
-    pending: String(count('PENDING')),
-    live: String(count('LIVE')),
-    openReports: String(summary?.reportsOpen ?? 0),
+    pending: count('PENDING'),
+    live: count('LIVE'),
+    openReports: summary?.reportsOpen ?? 0,
   };
 };

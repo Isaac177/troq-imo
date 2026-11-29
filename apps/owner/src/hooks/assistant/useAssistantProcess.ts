@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { formatNumber } from '@mungini/utils';
 import { useAssistantLabels } from '@/hooks/assistant/useAssistantLabels';
 import { toolLook } from '@/utils/assistant/toolIcons';
 import type { AssistantDetail } from '@/types/assistant/assistant';
@@ -41,7 +42,7 @@ export const useAssistantProcess = (detail: AssistantDetail | null, running: boo
     expanded,
     toggle: () => setExpanded((value) => !value),
     visible: running || steps.length > 0,
-    summary: `${steps.length} ${t('processSteps')} - ${duration(seconds)}`,
+    summary: `${formatNumber(steps.length, labels.language)} ${t('processSteps')} - ${duration(seconds)}`,
     title: running ? t('processWorking') : t('process'),
     liveLabel: t('processThinking'),
   };
