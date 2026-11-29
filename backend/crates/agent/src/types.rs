@@ -1,0 +1,158 @@
+use chrono::{DateTime, Utc};
+use serde::{Deserialize, Serialize};
+use utoipa::{IntoParams, ToSchema};
+
+pub const QUEUED: &str = "QUEUED";
+pub const WORKING: &str = "WORKING";
+pub const NEEDS_INFORMATION: &str = "NEEDS_INFORMATION";
+pub const READY_FOR_REVIEW: &str = "READY_FOR_REVIEW";
+pub const COMPLETED: &str = "COMPLETED";
+pub const FAILED: &str = "FAILED";
+pub const CANCELLED: &str = "CANCELLED";
+
+pub const STATUSES: [&str; 7] = [QUEUED, WORKING, NEEDS_INFORMATION, READY_FOR_REVIEW, COMPLETED, FAILED, CANCELLED];
+pub const REQUEST_LIMIT: usize = 4000;
+pub const ANSWER_LIMIT: usize = 2000;
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentCreateTaskInput {
+    pub owner_id: String,
+    pub request: String,
+    pub property_id: Option<String>,
+    pub offer_id: Option<String>,
+    pub locale: Option<String>,
+    #[serde(default)]
+    pub allow_submit: bool,
+    pub idempotency_key: Option<String>,
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentAnswerInput {
+    pub question_id: String,
+    pub answer: String,
+}
+
+#[derive(Debug, Deserialize, IntoParams)]
+#[serde(rename_all = "camelCase")]
+#[into_params(parameter_in = Query)]
+pub struct AgentTaskListQuery {
+    pub status: Option<String>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+}
+
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct TaskRow {
+    pub id: String,
+    pub city_id: String,
+    pub owner_id: String,
+    pub user_id: String,
+    pub user_role: String,
+    pub status: String,
+    pub request: String,
+    pub locale: String,
+    pub allow_submit: bool,
+    pub property_id: Option<String>,
+    pub offer_id: Option<String>,
+    pub summary: Option<String>,
+    pub error_code: Option<String>,
+    pub current_step: Option<String>,
+    pub step_count: i32,
+    pub retry_count: i32,
+    pub model: Option<String>,
+    pub provider: Option<String>,
+    pub input_tokens: i64,
+    pub output_tokens: i64,
+    pub version: i32,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentTaskView {
+    pub id: String,
+    pub owner_id: String,
+    pub status: String,
+    pub request: String,
+    pub locale: String,
+    pub allow_submit: bool,
+    pub property_id: Option<String>,
+    pub offer_id: Option<String>,
+    pub summary: Option<String>,
+    pub error_code: Option<String>,
+    pub current_step: Option<String>,
+    pub step_count: i32,
+    pub retry_count: i32,
+    pub model: Option<String>,
+    pub version: i32,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
+impl TaskRow {
+    pub fn into_view(self) -> AgentTaskView {
+        AgentTaskView {
+            id: self.id,
+            owner_id: self.owner_id,
+            status: self.status,
+            request: self.request,
+            locale: self.locale,
+            allow_submit: self.allow_submit,
+            property_id: self.property_id,
+            offer_id: self.offer_id,
+            summary: self.summary,
+            error_code: self.error_code,
+            current_step: self.current_step,
+            step_count: self.step_count,
+            retry_count: self.retry_count,
+            model: self.model,
+            version: self.version,
+            created_at: self.created_at,
+            updated_at: self.updated_at,
+        }
+    }
+}
+
+#[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentStepView {
+    pub position: i32,
+    pub tool: String,
+    pub status: String,
+    pub error_code: Option<String>,
+    pub record_type: Option<String>,
+    pub record_id: Option<String>,
+    pub created_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentQuestionView {
+    pub id: String,
+    pub field_path: Option<String>,
+    pub prompt: String,
+    pub status: String,
+    pub answer: Option<String>,
+    pub created_at: DateTime<Utc>,
+    pub answered_at: Option<DateTime<Utc>>,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentLinkView {
+    pub record_type: String,
+    pub record_id: String,
+    pub route: String,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentTaskDetailView {
+    pub task: AgentTaskView,
+    pub steps: Vec<AgentStepView>,
+    pub questions: Vec<AgentQuestionView>,
+    pub links: Vec<AgentLinkView>,
+}

@@ -1,11 +1,9 @@
 import { Plus, Search } from 'lucide-react';
 import { Button, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
-import PropertyCreateDialog from '@/components/properties/PropertyCreateDialog';
-import PropertyDrawer from '@/components/properties/PropertyDrawer';
-import { useProperties } from '@/hooks/properties/useProperties';
+import { usePropertyListNavigation } from '@/hooks/properties/usePropertyListNavigation';
 
 export default function PropertiesView() {
-  const view = useProperties();
+  const view = usePropertyListNavigation();
 
   return (
     <>
@@ -34,7 +32,7 @@ export default function PropertiesView() {
                 leadingIcon={<Search />}
               />
             </div>
-            <Button variant="primary" size="sm" icon={<Plus />} collapseLabel aria-label={view.labels.newProperty} title={view.labels.newProperty} disabled={!view.timezone} onClick={view.openCreate}>{view.labels.newProperty}</Button>
+            <Button variant="primary" size="sm" icon={<Plus />} collapseLabel aria-label={view.labels.newProperty} title={view.labels.newProperty} disabled={!view.timezone} onClick={view.openCreatePage}>{view.labels.newProperty}</Button>
           </div>
         }
       >
@@ -50,12 +48,10 @@ export default function PropertiesView() {
           onPageChange={view.setPage}
           ariaLabel={view.labels.title}
           loading={view.loading}
-          onRowClick={(row) => view.setSelected(row)}
+          onRowClick={view.openProperty}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
       </Section>
-      <PropertyCreateDialog view={view} />
-      <PropertyDrawer view={view} />
     </>
   );
 }

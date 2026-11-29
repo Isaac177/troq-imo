@@ -1,0 +1,9 @@
+import type { components } from '@mungini/api';
+
+export type AssistantTask = components['schemas']['AgentTaskView'];
+export type AssistantDetail = components['schemas']['AgentTaskDetailView'];
+export type AssistantStep = components['schemas']['AgentStepView'];
+export type AssistantQuestion = components['schemas']['AgentQuestionView'];
+export type AssistantLink = components['schemas']['AgentLinkView'];
+export type AssistantRequest = { ownerId: string; request: string; propertyId?: string; offerId?: string; locale: string; allowSubmit: boolean };
+export type AssistantResult<T> = { data: T | null; error: string | null };

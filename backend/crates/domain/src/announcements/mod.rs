@@ -1,3 +1,5 @@
+#[cfg(test)]
+mod readiness_db_tests;
 mod admin_view;
 mod events;
 mod extract;
@@ -10,6 +12,7 @@ mod handler_owner_media;
 mod handler_owner_threads;
 mod handler_public;
 mod jobs;
+mod media_attach;
 mod media_service;
 mod media_view;
 mod messages;
@@ -22,6 +25,7 @@ mod query_public;
 mod query_report;
 mod query_thread;
 mod readiness;
+mod readiness_check;
 mod report_service;
 mod routes;
 mod service;
@@ -39,6 +43,11 @@ use kernel::KernelState;
 use utoipa::OpenApi;
 
 pub use jobs::{expire_offers, remind_expiring};
+pub use owner_view::OfferOwnerView;
+pub use readiness_check::{offer_readiness, OfferReadiness};
+pub use service::{create as create_offer, owner_detail as offer_detail, owner_list as offer_list, update as update_offer};
+pub use service_lifecycle::submit as submit_offer;
+pub use types::{CreateOfferInput, OfferActionInput, OwnerOfferQuery, UpdateOfferInput};
 
 pub fn public_routes<S>() -> Router<S>
 where
@@ -84,6 +93,7 @@ where
         handler_owner_lifecycle::remove,
         handler_owner_media::list,
         handler_owner_media::add,
+        handler_owner_media::attach,
         handler_owner_media::update,
         handler_owner_media::remove,
         handler_owner_threads::list,

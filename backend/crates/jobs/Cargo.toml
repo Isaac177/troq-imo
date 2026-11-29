@@ -6,6 +6,7 @@ edition.workspace = true
 [dependencies]
 kernel = { path = "../kernel" }
 domain = { path = "../domain" }
+agent = { path = "../agent" }
 async-trait = "0.1"
 serde_json = "1"
 sqlx = { version = "0.8", features = ["postgres", "runtime-tokio", "tls-rustls", "uuid", "chrono", "json", "macros", "migrate"] }

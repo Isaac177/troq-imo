@@ -13,6 +13,7 @@ export const listPosts = async (client: SessionClient, ownerId: string, filters:
     ...(filters.status ? { status: filters.status } : {}),
     ...(filters.offerKind ? { offerKind: filters.offerKind } : {}),
     ...(filters.q ? { q: filters.q } : {}),
+    ...(filters.propertyId ? { propertyId: filters.propertyId } : {}),
   };
   const response = await client.api.GET('/api/owner/owners/{ownerId}/offers', { params: { path: { ownerId }, query } });
   if (response.error || !response.data) return fail(response.error);

@@ -4,7 +4,10 @@ import { createServerI18n } from '@mungini/i18n/server';
 import { formatCdf } from '@mungini/utils';
 import SearchBar from '@/components/stays/SearchBar';
 import DiscoveryPagination from '@/components/pagination/DiscoveryPagination';
+import { redirect } from 'next/navigation';
+import { getPublicProduct } from '@/services/guest/offers.server';
 import { listStays, servedCities } from '@/services/guest/discovery.server';
+import { segmentFromCity } from '@/utils/posts/city';
 
 type HomeProps = {
   searchParams: Promise<{ search?: string; city?: string; page?: string }>;
@@ -20,6 +23,8 @@ export default async function Page({ searchParams }: HomeProps) {
   const city = params.city === 'KIN' ? 'KIN' : 'GOMA';
   const search = params.search ?? '';
   const page = pageNumber(params.page);
+  const product = await getPublicProduct(city);
+  if (product && !product.modules.stays) redirect(`/${segmentFromCity(city)}/posts`);
   const language = (await cookies()).get('mungini-language')?.value === 'fr' ? 'fr' : 'en';
   const i18n = createServerI18n(language);
   const t = i18n.getFixedT(language, 'guest') as unknown as (key: string) => string;

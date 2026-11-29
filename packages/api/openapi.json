@@ -1210,6 +1210,303 @@
         ],
         "type": "object"
       },
+      "AgentAnswerInput": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "questionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "questionId"
+        ],
+        "type": "object"
+      },
+      "AgentCreateTaskInput": {
+        "properties": {
+          "allowSubmit": {
+            "type": "boolean"
+          },
+          "idempotencyKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "propertyId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "request": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ownerId",
+          "request"
+        ],
+        "type": "object"
+      },
+      "AgentLinkView": {
+        "properties": {
+          "recordId": {
+            "type": "string"
+          },
+          "recordType": {
+            "type": "string"
+          },
+          "route": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recordId",
+          "recordType",
+          "route"
+        ],
+        "type": "object"
+      },
+      "AgentQuestionView": {
+        "properties": {
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "answeredAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "fieldPath": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "id",
+          "prompt",
+          "status"
+        ],
+        "type": "object"
+      },
+      "AgentStatusView": {
+        "properties": {
+          "configured": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "configured"
+        ],
+        "type": "object"
+      },
+      "AgentStepView": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "errorCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "recordId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recordType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "position",
+          "status",
+          "tool"
+        ],
+        "type": "object"
+      },
+      "AgentTaskDetailView": {
+        "properties": {
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/AgentLinkView"
+            },
+            "type": "array"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/AgentQuestionView"
+            },
+            "type": "array"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/AgentStepView"
+            },
+            "type": "array"
+          },
+          "task": {
+            "$ref": "#/components/schemas/AgentTaskView"
+          }
+        },
+        "required": [
+          "links",
+          "questions",
+          "steps",
+          "task"
+        ],
+        "type": "object"
+      },
+      "AgentTaskView": {
+        "properties": {
+          "allowSubmit": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currentStep": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errorCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "propertyId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "request": {
+            "type": "string"
+          },
+          "retryCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stepCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "allowSubmit",
+          "createdAt",
+          "id",
+          "locale",
+          "ownerId",
+          "request",
+          "retryCount",
+          "status",
+          "stepCount",
+          "updatedAt",
+          "version"
+        ],
+        "type": "object"
+      },
       "AgreementInput": {
         "properties": {
           "bodyEn": {
@@ -1759,6 +2056,20 @@
           "endDate",
           "reason",
           "createdAt"
+        ],
+        "type": "object"
+      },
+      "AttachPropertyMediaInput": {
+        "properties": {
+          "propertyMediaIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "propertyMediaIds"
         ],
         "type": "object"
       },
@@ -4748,6 +5059,63 @@
           "success",
           "data",
           "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_AgentStatusView": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentStatusView"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data",
+          "metadata",
+          "success"
+        ],
+        "type": "object"
+      },
+      "Envelope_AgentTaskDetailView": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentTaskDetailView"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data",
+          "metadata",
+          "success"
+        ],
+        "type": "object"
+      },
+      "Envelope_AgentTaskView": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentTaskView"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data",
+          "metadata",
+          "success"
         ],
         "type": "object"
       },
@@ -8367,6 +8735,88 @@
         ],
         "type": "object"
       },
+      "Envelope_Page_ActivityView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "byYou": {
+                      "type": "boolean"
+                    },
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "resourceId": {
+                      "type": "string"
+                    },
+                    "resourceType": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "action",
+                    "resourceType",
+                    "resourceId",
+                    "byYou",
+                    "createdAt"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_Page_AdminApplicationView": {
         "properties": {
           "data": {
@@ -9592,6 +10042,53 @@
           "success",
           "data",
           "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_Page_AgentTaskView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "#/components/schemas/AgentTaskView"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "page",
+              "pageSize",
+              "total"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data",
+          "metadata",
+          "success"
         ],
         "type": "object"
       },
@@ -18300,6 +18797,85 @@
                 "mimeType",
                 "sizeBytes",
                 "addedByUserId",
+                "createdAt"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_Vec_OfferMediaView": {
+        "properties": {
+          "data": {
+            "items": {
+              "properties": {
+                "altEn": {
+                  "type": "string"
+                },
+                "altFr": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "fileName": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "isCover": {
+                  "type": "boolean"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "offerId": {
+                  "type": "string"
+                },
+                "position": {
+                  "format": "int32",
+                  "type": "integer"
+                },
+                "sizeBytes": {
+                  "format": "int32",
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "offerId",
+                "position",
+                "isCover",
+                "altEn",
+                "altFr",
+                "fileName",
+                "mimeType",
+                "sizeBytes",
+                "status",
                 "createdAt"
               ],
               "type": "object"
@@ -40500,6 +41076,461 @@
         ]
       }
     },
+    "/api/owner/agent/status": {
+      "get": {
+        "operationId": "owner_agent_status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentStatusView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/owner/agent/tasks": {
+      "get": {
+        "operationId": "owner_agent_tasks_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_AgentTaskView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
+        ]
+      },
+      "post": {
+        "operationId": "owner_agent_tasks_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentCreateTaskInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentTaskView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/owner/agent/tasks/{taskId}": {
+      "get": {
+        "operationId": "owner_agent_tasks_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentTaskDetailView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/owner/agent/tasks/{taskId}/answers": {
+      "post": {
+        "operationId": "owner_agent_tasks_answer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentAnswerInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentTaskDetailView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/owner/agent/tasks/{taskId}/cancel": {
+      "post": {
+        "operationId": "owner_agent_tasks_cancel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentTaskDetailView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/owner/agent/tasks/{taskId}/retry": {
+      "post": {
+        "operationId": "owner_agent_tasks_retry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentTaskDetailView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "agent"
+        ]
+      }
+    },
     "/api/owner/analytics/summary": {
       "get": {
         "operationId": "owner_analytics_summary",
@@ -43950,6 +44981,14 @@
           },
           {
             "in": "query",
+            "name": "propertyId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "q",
             "required": false,
             "schema": {
@@ -44447,6 +45486,99 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Envelope_OfferMediaView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/media/from-property": {
+      "post": {
+        "operationId": "owner_offer_media_attach",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttachPropertyMediaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_OfferMediaView"
                 }
               }
             },
@@ -46496,6 +47628,91 @@
         ],
         "tags": [
           "handler"
+        ]
+      }
+    },
+    "/api/owner/properties/{propertyId}/activity": {
+      "get": {
+        "operationId": "owner_property_activity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_ActivityView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "activity"
         ]
       }
     },

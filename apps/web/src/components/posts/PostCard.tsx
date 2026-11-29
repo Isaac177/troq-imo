@@ -1,0 +1,21 @@
+import Link from 'next/link';
+
+type Props = { href: string; title: string; price: string; place: string; kind: string; coverUrl: string | null | undefined; noPhoto: string };
+
+export default function PostCard({ href, title, price, place, kind, coverUrl, noPhoto }: Props) {
+  return (
+    <Link href={href} className="group flex flex-col overflow-hidden rounded-card border border-border bg-card transition-colors duration-200 ease-in-out hover:bg-muted/40">
+      {coverUrl ? (
+        <img src={coverUrl} alt={title} className="h-[160px] w-full object-cover" loading="lazy" />
+      ) : (
+        <div className="flex h-[160px] w-full items-center justify-center bg-muted text-label text-muted-foreground">{noPhoto}</div>
+      )}
+      <div className="flex flex-col gap-1 p-3">
+        <p className="text-label text-muted-foreground">{kind}</p>
+        <p className="truncate text-body font-medium text-foreground">{title}</p>
+        <p className="text-body font-semibold tabular-nums text-foreground">{price}</p>
+        <p className="truncate text-label text-muted-foreground">{place}</p>
+      </div>
+    </Link>
+  );
+}

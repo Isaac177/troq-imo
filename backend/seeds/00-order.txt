@@ -73,3 +73,4 @@ announcements/14-media-kin.sql
 announcements/15-threads-more.sql
 announcements/16-reveals-reports-more.sql
 plans/01-plans.sql
+agent/01-tasks.sql

@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { Button, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
-import PostCreateDialog from '@/components/posts/PostCreateDialog';
-import PostDrawer from '@/components/posts/PostDrawer';
 import { usePosts } from '@/hooks/posts/usePosts';
 
 export default function PostsView() {
@@ -29,12 +27,11 @@ export default function PostsView() {
                 <Select options={view.owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName }))} value={view.ownerId} onValueChange={view.setOwnerId} ariaLabel={t('title')} />
               </div>
             ) : null}
-            <Button variant="primary" size="sm" icon={<Plus />} collapseLabel aria-label={t('newPost')} title={t('newPost')} onClick={() => view.setCreateOpen(true)}>{t('newPost')}</Button>
+            <Button variant="primary" size="sm" icon={<Plus />} collapseLabel aria-label={t('newPost')} title={t('newPost')} onClick={view.createPost}>{t('newPost')}</Button>
           </div>
         }
       >
         {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
-        {view.notice ? <p role="status" className="text-label text-foreground">{view.notice}</p> : null}
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Input value={view.search} onChange={(event) => view.setSearch(event.target.value)} placeholder={t('search')} aria-label={t('search')} />
           <Select options={view.statusOptions} value={view.status} onValueChange={view.setStatus} ariaLabel={t('status')} />
@@ -44,7 +41,7 @@ export default function PostsView() {
           rows={view.items}
           columns={view.columns}
           getRowId={(row) => row.id}
-          onRowClick={view.openAd}
+          onRowClick={view.openPost}
           page={view.page}
           pageSize={view.pageSize}
           total={view.total}
@@ -54,8 +51,6 @@ export default function PostsView() {
           emptyState={<EmptyState title={t('empty')} />}
         />
       </Section>
-      <PostCreateDialog open={view.createOpen} onOpenChange={view.setCreateOpen} ownerId={view.ownerId} onCreated={view.onCreated} />
-      <PostDrawer post={view.selected} onClose={view.closeAd} onChanged={view.refreshSelected} />
     </div>
   );
 }

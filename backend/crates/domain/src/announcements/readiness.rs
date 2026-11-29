@@ -4,12 +4,13 @@ use serde_json::json;
 use sqlx::{Postgres, Transaction};
 
 use super::messages::{
-    OFFER_INVALID_KIND, OFFER_OWNER_NOT_ACTIVE, OFFER_PHOTO_REQUIRED, OFFER_PROPERTY_NOT_FOUND,
-    OFFER_PROPERTY_TYPE_REQUIRED, OFFER_PROPERTY_UNAVAILABLE,
+    OFFER_DESCRIPTION_REQUIRED, OFFER_INVALID_KIND, OFFER_OWNER_NOT_ACTIVE, OFFER_PHOTO_REQUIRED, OFFER_PRICE_REQUIRED,
+    OFFER_PROPERTY_NOT_FOUND, OFFER_PROPERTY_TYPE_REQUIRED, OFFER_PROPERTY_UNAVAILABLE,
 };
 use super::owner_view::OfferOwnerRow;
 use super::query_owner;
 use super::validators;
+use crate::properties::property_types::types::PropertyTypeFields;
 
 pub fn property_error(status: &str) -> Option<Error> {
     if matches!(status, "SUSPENDED" | "ARCHIVED") {
@@ -26,6 +27,12 @@ pub async fn ensure_offer_ready(
 ) -> Result<()> {
     validators::title("titleEn", &offer.title_en, true).map(|_| ())?;
     validators::title("titleFr", &offer.title_fr, true).map(|_| ())?;
+    if offer.price_cdf <= 0 {
+        return Err(Error::conflict(OFFER_PRICE_REQUIRED));
+    }
+    if offer.description_en.trim().is_empty() || offer.description_fr.trim().is_empty() {
+        return Err(Error::conflict(OFFER_DESCRIPTION_REQUIRED));
+    }
     let owner_active = query_owner::owner_state_tx(tx, &offer.owner_id)
         .await?
         .map(|(status, _)| status)
@@ -51,6 +58,16 @@ pub async fn ensure_offer_ready(
         return Err(Error::conflict(OFFER_INVALID_KIND)
             .with_params(json!({ "kind": offer.offer_kind, "propertyType": property_type })));
     }
+    let fields = PropertyTypeFields {
+        property_type: Some(property_type.to_string()),
+        area_sqm: offer.area_sqm,
+        plot_area_sqm: offer.plot_area_sqm,
+        bedrooms: offer.bedrooms,
+        bathrooms: offer.bathrooms,
+        rooms: offer.rooms,
+        document_type: offer.document_type.clone(),
+    };
+    crate::properties::property_types::service::ensure_declared_on(&mut **tx, &fields).await?;
     if !query_owner::kind_enabled_tx(tx, city, &offer.offer_kind).await? {
         return Err(Error::conflict(OFFER_INVALID_KIND).with_params(json!({ "kind": offer.offer_kind })));
     }

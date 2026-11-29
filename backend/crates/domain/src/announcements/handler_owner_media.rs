@@ -7,9 +7,10 @@ use kernel::kernel::KernelState;
 use kernel::paging::Page;
 
 use super::extract;
+use super::media_attach;
 use super::media_service;
 use super::media_view::{OfferMediaRemoved, OfferMediaView};
-use super::types::{AddOfferMediaInput, MediaQuery, RemoveOfferMediaInput, UpdateOfferMediaInput};
+use super::types::{AddOfferMediaInput, AttachPropertyMediaInput, MediaQuery, RemoveOfferMediaInput, UpdateOfferMediaInput};
 
 #[utoipa::path(
     get, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media", operation_id = "owner_offer_media_list", tag = "announcements",
@@ -70,5 +71,20 @@ pub async fn remove<S>(
 ) -> Result<Json<Envelope<OfferMediaRemoved>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let data = media_service::remove(state.kernel(), &actor, &owner_id, &offer_id, &media_id, extract::body(input)?).await?;
+    Ok(Json(Envelope::ok(data, request_id)))
+}
+
+#[utoipa::path(
+    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media/from-property", operation_id = "owner_offer_media_attach", tag = "announcements",
+    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = AttachPropertyMediaInput,
+    responses((status = 200, body = Envelope<Vec<OfferMediaView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
+)]
+pub async fn attach<S>(
+    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    Path((owner_id, offer_id)): Path<(String, String)>,
+    input: std::result::Result<Json<AttachPropertyMediaInput>, JsonRejection>,
+) -> Result<Json<Envelope<Vec<OfferMediaView>>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    let data = media_attach::attach_property_media(state.kernel(), &actor, &owner_id, &offer_id, extract::body(input)?).await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }

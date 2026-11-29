@@ -17,7 +17,7 @@ const fail = <T>(error: unknown): RequestResult<T> => {
   return { data: null, error: apiErrorCode(error), blockers: params?.blockers ?? [] };
 };
 
-export const createProperty = async (client: SessionClient, input: { ownerId: string; nameEn: string; nameFr: string; timezone: string; addressLine: string; descriptionEn: string; descriptionFr: string }): Promise<RequestResult<PropertyView>> => {
+export const createProperty = async (client: SessionClient, input: { ownerId: string; nameEn: string; nameFr: string; timezone: string; addressLine: string; descriptionEn: string; descriptionFr: string; propertyType: string | null; areaSqm: number | null; plotAreaSqm: number | null; bedrooms: number | null; bathrooms: number | null; rooms: number | null; documentType: string | null }): Promise<RequestResult<PropertyView>> => {
   const response = await client.api.POST('/api/owner/properties', { body: { ...input, idempotencyKey: crypto.randomUUID() } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null, blockers: [] };
@@ -89,10 +89,10 @@ export const listMedia = async (client: SessionClient, propertyId: string): Prom
   return { data: media, error: null, blockers: [] };
 };
 
-export const addMedia = async (client: SessionClient, propertyId: string, input: { fileName: string; mimeType: string; contentBase64: string; altEn: string; altFr: string }): Promise<RequestResult<PropertyMedia>> => {
+export const addMedia = async (client: SessionClient, propertyId: string, input: { fileName: string; mimeType: string; contentBase64: string; altEn: string; altFr: string; clientKey?: string }): Promise<RequestResult<PropertyMedia>> => {
   const response = await client.api.POST('/api/owner/properties/{propertyId}/media', {
     params: { path: { propertyId } },
-    body: { ...input, clientKey: crypto.randomUUID() },
+    body: { ...input, clientKey: input.clientKey ?? crypto.randomUUID() },
   });
   if (response.error || !response.data) return fail(response.error);
   return { data: { ...response.data.data, url: null }, error: null, blockers: [] };

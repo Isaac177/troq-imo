@@ -3,15 +3,16 @@ import { useSession } from '@mungini/session';
 import { useDebouncedValue } from '@mungini/ui-web';
 import { ownerApi, type PropertyView } from '@/services/owner/owner.api';
 import { createAd } from '@/services/posts/posts.api';
+import { getProperty } from '@/services/properties/propertyDetail.api';
 import { getProduct } from '@/services/product/product.api';
 import type { ProductSummary } from '@/types/product/product';
 import type { Post } from '@/types/posts/posts';
 import { EMPTY_FIELDS, fieldsBody, usePostFields } from '@/hooks/posts/usePostFields';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 
-type Props = { open: boolean; ownerId: string; onCreated: (post: Post) => void };
+type Props = { open: boolean; ownerId: string; presetPropertyId?: string; onCreated: (post: Post) => void };
 
-export const usePostCreate = ({ open, ownerId, onCreated }: Props) => {
+export const usePostCreate = ({ open, ownerId, presetPropertyId, onCreated }: Props) => {
   const labels = usePostLabels();
   const { client } = useSession();
   const api = useMemo(() => ownerApi(client), [client]);
@@ -21,13 +22,15 @@ export const usePostCreate = ({ open, ownerId, onCreated }: Props) => {
   const [search, setSearch] = useState('');
   const term = useDebouncedValue(search, 250);
   const [propertyId, setPropertyId] = useState('');
+  const [presetProperty, setPresetProperty] = useState<PropertyView | null>(null);
   const [offerKind, setOfferKind] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
-    setPropertyId('');
+    setPropertyId(presetPropertyId ?? '');
+    setPresetProperty(null);
     setOfferKind('');
     setSearch('');
     setError(null);
@@ -36,10 +39,15 @@ export const usePostCreate = ({ open, ownerId, onCreated }: Props) => {
     void getProduct(client).then((value) => {
       if (active) setProduct(value);
     }).catch(() => undefined);
+    if (presetPropertyId) {
+      void getProperty(client, presetPropertyId).then((result) => {
+        if (active && result.data) setPresetProperty(result.data as PropertyView);
+      }).catch(() => undefined);
+    }
     return () => {
       active = false;
     };
-  }, [open, client]);
+  }, [open, client, presetPropertyId]);
 
   useEffect(() => {
     if (!open || !ownerId) return;
@@ -52,7 +60,8 @@ export const usePostCreate = ({ open, ownerId, onCreated }: Props) => {
     };
   }, [api, open, ownerId, term]);
 
-  const property = properties.find((item) => item.id === propertyId) ?? null;
+  const allProperties = presetProperty && !properties.some((item) => item.id === presetProperty.id) ? [presetProperty, ...properties] : properties;
+  const property = allProperties.find((item) => item.id === propertyId) ?? null;
   const propertyType = product?.propertyTypes.find((item) => item.code === property?.propertyType) ?? null;
   const kinds = (product?.offerKinds ?? []).filter((kind) => propertyType?.offerKinds.includes(kind.code));
   const visible = (field: string) => Boolean(propertyType?.fields.includes(field));
@@ -84,7 +93,7 @@ export const usePostCreate = ({ open, ownerId, onCreated }: Props) => {
     labels,
     fields,
     visible,
-    propertyOptions: properties.map((item) => ({ value: item.id, label: item.nameEn })),
+    propertyOptions: allProperties.map((item) => ({ value: item.id, label: item.nameEn })),
     propertyId,
     choose,
     search,

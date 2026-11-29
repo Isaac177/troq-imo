@@ -221,8 +221,10 @@ pub async fn remove(
     .await?;
     tx.commit().await?;
     if let Some(key) = storage_key {
-        if let Err(error) = delete_image(storage, &key).await {
-            tracing::warn!(media_id = %media.id, error = %error, "media object deletion failed");
+        if !queries::key_in_use(pool, &key).await.unwrap_or(true) {
+            if let Err(error) = delete_image(storage, &key).await {
+                tracing::warn!(media_id = %media.id, error = %error, "media object deletion failed");
+            }
         }
     }
     Ok(PropertyMediaRemoved { media_id: media.id.clone(), status: "REMOVED".into() })

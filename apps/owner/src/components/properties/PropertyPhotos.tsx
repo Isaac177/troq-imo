@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, ImagePlus, Star, Trash2 } from 'lucide-react';
-import { Button, ConfirmDialog, Dialog, Input, Skeleton, Switch } from '@mungini/ui-web';
+import { Button, ConfirmDialog, Dialog, Skeleton } from '@mungini/ui-web';
+import BatchUploadPanel from '@/components/media/BatchUploadPanel';
 import { usePropertyMedia } from '@/hooks/properties/usePropertyMedia';
 
 type Props = { propertyId: string; onChanged: () => void };
@@ -40,33 +41,16 @@ export default function PropertyPhotos({ propertyId, onChanged }: Props) {
         open={view.open}
         onOpenChange={view.setOpen}
         title={view.labels.addPhoto}
-        footer={
-          <div className="flex justify-end gap-2">
-            <Button variant="outline" disabled={view.busy} onClick={() => view.setOpen(false)}>{view.labels.dismiss}</Button>
-            <Button variant="primary" loading={view.busy} disabled={!view.picked} onClick={() => void view.submit()}>{view.labels.addPhoto}</Button>
-          </div>
-        }
+        footer={<div className="flex justify-end"><Button variant="outline" disabled={view.batch.running} onClick={() => view.setOpen(false)}>{view.labels.dismiss}</Button></div>}
       >
-        <div className="flex flex-col gap-3">
-          {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
-          <Button asChild variant="outline" size="sm">
-            <label>
-              <ImagePlus aria-hidden="true" />
-              {view.labels.choosePhoto}
-              <input type="file" accept="image/jpeg,image/png" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) view.pickFile(file); }} />
-            </label>
-          </Button>
-          {view.picked ? <p className="text-label text-muted-foreground">{view.picked.fileName}</p> : null}
-          <label className="flex flex-col gap-1 text-label text-muted-foreground">
-            {view.labels.photoAltEn}
-            <Input value={view.altEn} onChange={(event) => view.setAltEn(event.target.value)} aria-label={view.labels.photoAltEn} />
-          </label>
-          <label className="flex flex-col gap-1 text-label text-muted-foreground">
-            {view.labels.photoAltFr}
-            <Input value={view.altFr} onChange={(event) => view.setAltFr(event.target.value)} aria-label={view.labels.photoAltFr} />
-          </label>
-          <Switch checked={view.cover} onCheckedChange={view.setCover} label={view.labels.setCover} />
-        </div>
+        <BatchUploadPanel
+          view={view.batch}
+          labels={{
+            choose: view.labels.choosePhotos, start: view.labels.startUpload, retry: view.labels.retryFailed, remove: view.labels.removePhoto,
+            progress: `${view.batch.done} / ${view.batch.total}`, altEn: view.labels.photoAltEn, altFr: view.labels.photoAltFr,
+            pending: view.labels.uploadPending, uploading: view.labels.uploadUploading, done: view.labels.uploadDone, failed: view.labels.uploadFailed,
+          }}
+        />
       </Dialog>
 
       <ConfirmDialog

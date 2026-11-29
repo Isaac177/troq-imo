@@ -53,6 +53,9 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, query: &OwnerOfferQuer
     if let Some(kind) = query.offer_kind.as_deref() {
         builder.push(" AND o.offer_kind = ").push_bind(kind.to_string());
     }
+    if let Some(property_id) = query.property_id.as_deref() {
+        builder.push(" AND o.property_id = ").push_bind(property_id.to_string());
+    }
     if let Some(text) = search {
         let pattern = format!("%{}%", escape_like(text));
         builder

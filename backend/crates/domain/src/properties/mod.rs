@@ -3,6 +3,7 @@ pub mod amenities;
 pub mod offer_kinds;
 pub mod property_types;
 
+mod activity;
 mod catalog_docs;
 mod catalog_routes;
 mod categories;
@@ -21,6 +22,8 @@ mod scope;
 mod validation;
 
 pub use categories::{active_codes as active_category_codes, ensure_selectable as ensure_category_selectable};
+pub use property::service as property_service;
+pub use property::types::{CreatePropertyInput, PropertyListQuery};
 pub use property::queries::{find as find_property, lock as lock_property};
 pub use property::types::{PropertyView, PROPERTY_STATUSES};
 pub use routes::{admin_routes, guest_routes, owner_routes, public_routes};

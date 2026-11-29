@@ -7,7 +7,7 @@ use super::types::ReadinessView;
 use crate::properties::messages::LISTING_NOT_READY;
 use crate::properties::revisions::content::ListingContent;
 
-pub fn content_blockers(content: &ListingContent) -> Vec<&'static str> {
+pub fn content_blockers(content: &ListingContent, stays: bool) -> Vec<&'static str> {
     let mut blockers = Vec::new();
     let checks = [
         (content.name_en.is_empty(), "MISSING_NAME_EN"),
@@ -17,8 +17,8 @@ pub fn content_blockers(content: &ListingContent) -> Vec<&'static str> {
         (content.neighborhood.is_empty(), "MISSING_NEIGHBORHOOD"),
         (content.address_line.is_empty(), "MISSING_ADDRESS"),
         (content.latitude.is_none() || content.longitude.is_none(), "MISSING_COORDINATES"),
-        (content.check_in_from.is_none(), "MISSING_CHECK_IN_TIME"),
-        (content.check_out_by.is_none(), "MISSING_CHECK_OUT_TIME"),
+        (stays && content.check_in_from.is_none(), "MISSING_CHECK_IN_TIME"),
+        (stays && content.check_out_by.is_none(), "MISSING_CHECK_OUT_TIME"),
     ];
     for (missing, code) in checks {
         if missing {
@@ -34,15 +34,16 @@ pub async fn blockers(
     property_id: &str,
     content: &ListingContent,
 ) -> Result<Vec<&'static str>> {
-    let mut blockers = content_blockers(content);
+    let stays = queries::nightly_enabled(&mut *conn, property_id).await?;
+    let mut blockers = content_blockers(content, stays);
     if queries::owner_status(&mut *conn, owner_id).await?.as_deref() != Some("ACTIVE") {
         blockers.push("OWNER_NOT_ACTIVE");
     }
     let facts = queries::readiness_facts(&mut *conn, property_id).await?;
-    if !facts.has_sellable_unit {
+    if stays && !facts.has_sellable_unit {
         blockers.push("NO_SELLABLE_UNIT");
     }
-    if !facts.has_base_rate {
+    if stays && !facts.has_base_rate {
         blockers.push("NO_BASE_RATE");
     }
     if !facts.has_cover_photo {
@@ -111,7 +112,16 @@ mod tests {
 
     #[test]
     fn complete_content_has_no_blockers() {
-        assert!(content_blockers(&complete()).is_empty());
+        assert!(content_blockers(&complete(), true).is_empty());
+    }
+
+    #[test]
+    fn stay_times_are_not_required_without_nightly_rentals() {
+        let mut bare = complete();
+        bare.check_in_from = None;
+        bare.check_out_by = None;
+        assert!(content_blockers(&bare, false).is_empty());
+        assert_eq!(content_blockers(&bare, true), vec!["MISSING_CHECK_IN_TIME", "MISSING_CHECK_OUT_TIME"]);
     }
 
     #[test]
@@ -121,7 +131,7 @@ mod tests {
         bare.check_out_by = None;
         bare.latitude = None;
         assert_eq!(
-            content_blockers(&bare),
+            content_blockers(&bare, true),
             vec!["MISSING_DESCRIPTION_FR", "MISSING_COORDINATES", "MISSING_CHECK_OUT_TIME"]
         );
     }

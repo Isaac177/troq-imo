@@ -25,7 +25,7 @@ use super::types::{AddOfferMediaInput, RemoveOfferMediaInput, UpdateOfferMediaIn
 use crate::properties::media::{check_image, clean_alt_text, delete_image, image_url, upload_image, ImageFolder};
 
 const MAX_MIME_TYPE_LENGTH: usize = 32;
-const MAX_MEDIA_PER_OFFER: i64 = 12;
+pub(super) const MAX_MEDIA_PER_OFFER: i64 = 12;
 
 pub async fn presign(storage: &Storage, key: Option<&str>) -> Option<String> {
     let key = key?;
@@ -51,7 +51,7 @@ pub async fn cover_urls(kernel: &Kernel, city: City, offer_ids: &[String]) -> Ha
     urls
 }
 
-async fn to_view(kernel: &Kernel, row: OfferMediaRow) -> OfferMediaView {
+pub(super) async fn to_view(kernel: &Kernel, row: OfferMediaRow) -> OfferMediaView {
     let url = presign(&kernel.storage, row.storage_key.as_deref()).await;
     row.into_view(url)
 }
@@ -254,8 +254,10 @@ pub async fn remove(
     .await?;
     tx.commit().await?;
     if let Some(key) = storage_key {
-        if let Err(error) = delete_image(&kernel.storage, &key).await {
-            tracing::warn!(media_id, error = %error, "offer media object deletion failed");
+        if !crate::properties::media::key_in_use(pool, &key).await.unwrap_or(true) {
+            if let Err(error) = delete_image(&kernel.storage, &key).await {
+                tracing::warn!(media_id, error = %error, "offer media object deletion failed");
+            }
         }
     }
     Ok(OfferMediaRemoved { media_id: media_id.to_string() })

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
+import { useProduct } from '@/hooks/layout/useProduct';
+import { usePropertyTypeFields } from '@/hooks/properties/usePropertyTypeFields';
 import { listAmenities, submitRevision, updateRevision } from '@/services/properties/properties.api';
 import type { Amenity, ListingContent, Revision } from '@/services/properties/properties.api';
 
@@ -10,6 +12,8 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
   const { t } = useTranslation('owner');
   const translate = t as unknown as (key: string) => string;
   const { client } = useSession();
+  const typeFields = usePropertyTypeFields(false);
+  const { stays } = useProduct();
   const [nameEn, setNameEn] = useState('');
   const [nameFr, setNameFr] = useState('');
   const [descriptionEn, setDescriptionEn] = useState('');
@@ -23,8 +27,8 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
   const [checkOutBy, setCheckOutBy] = useState('');
   const [houseRulesEn, setHouseRulesEn] = useState('');
   const [houseRulesFr, setHouseRulesFr] = useState('');
-  const [petsPolicy, setPetsPolicy] = useState('NOT_ALLOWED');
-  const [smokingPolicy, setSmokingPolicy] = useState('NOT_ALLOWED');
+  const [petsPolicy, setPetsPolicy] = useState('');
+  const [smokingPolicy, setSmokingPolicy] = useState('');
   const [guestContactPhone, setGuestContactPhone] = useState('');
   const [guestContactEmail, setGuestContactEmail] = useState('');
   const [amenities, setAmenities] = useState<string[]>([]);
@@ -52,6 +56,7 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
     setNotice(null);
     if (!revision) return;
     const content = revision.content;
+    typeFields.reset(content);
     setNameEn(content.nameEn);
     setNameFr(content.nameFr);
     setDescriptionEn(content.descriptionEn);
@@ -65,14 +70,16 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
     setCheckOutBy(content.checkOutBy ?? '');
     setHouseRulesEn(content.houseRulesEn);
     setHouseRulesFr(content.houseRulesFr);
-    setPetsPolicy(content.petsPolicy ?? 'NOT_ALLOWED');
-    setSmokingPolicy(content.smokingPolicy ?? 'NOT_ALLOWED');
+    setPetsPolicy(content.petsPolicy ?? '');
+    setSmokingPolicy(content.smokingPolicy ?? '');
     setGuestContactPhone(content.guestContactPhone);
     setGuestContactEmail(content.guestContactEmail);
     setAmenities(content.amenities);
   }, [revision]);
 
   const content = (): ListingContent => ({
+    ...revision?.content,
+    ...typeFields.body,
     nameEn, nameFr, descriptionEn, descriptionFr, neighborhood, addressLine,
     latitude: latitude.trim() ? Number(latitude) : null,
     longitude: longitude.trim() ? Number(longitude) : null,
@@ -87,10 +94,10 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
   });
 
   const save = async (): Promise<Revision | null> => {
-    if (!propertyId || !revision) return null;
+    if (!propertyId || !revision || !typeFields.ready) return null;
     const result = await updateRevision(client, propertyId, revision.id, revision.version, content());
     if (result.error || !result.data) {
-      setError(message(result.error));
+      setError(typeFields.errorFor(result.error) || message(result.error));
       setBlockers(result.blockers);
       return null;
     }
@@ -131,6 +138,7 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
   const toggleAmenity = (code: string) => setAmenities((current) => (current.includes(code) ? current.filter((value) => value !== code) : [...current, code]));
 
   return {
+    typeFields, stays,
     nameEn, setNameEn, nameFr, setNameFr, descriptionEn, setDescriptionEn, descriptionFr, setDescriptionFr, neighborhood, setNeighborhood,
     addressLine, setAddressLine, latitude, setLatitude, longitude, setLongitude, checkInFrom, setCheckInFrom, checkInUntil, setCheckInUntil,
     checkOutBy, setCheckOutBy, houseRulesEn, setHouseRulesEn, houseRulesFr, setHouseRulesFr, petsPolicy, setPetsPolicy, smokingPolicy, setSmokingPolicy,

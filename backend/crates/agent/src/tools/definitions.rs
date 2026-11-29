@@ -1,0 +1,96 @@
+use serde_json::{json, Value};
+
+fn tool(name: &str, description: &str, properties: Value, required: &[&str]) -> Value {
+    json!({
+        "type": "function",
+        "function": {
+            "name": name,
+            "description": description,
+            "parameters": { "type": "object", "properties": properties, "required": required, "additionalProperties": false },
+        },
+    })
+}
+
+fn post_fields() -> Value {
+    json!({
+        "titleEn": { "type": "string" },
+        "titleFr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "descriptionFr": { "type": "string" },
+        "price": { "type": "string", "description": "Amount in CDF as digits only." },
+        "areaSqm": { "type": "number" },
+        "plotAreaSqm": { "type": "number" },
+        "bedrooms": { "type": "integer" },
+        "bathrooms": { "type": "integer" },
+        "rooms": { "type": "integer" },
+        "documentType": { "type": "string" },
+    })
+}
+
+fn merged(base: Value, extra: Value) -> Value {
+    let mut out = base.as_object().cloned().unwrap_or_default();
+    out.extend(extra.as_object().cloned().unwrap_or_default());
+    Value::Object(out)
+}
+
+pub fn definitions() -> Vec<Value> {
+    vec![
+        tool("get_creation_context", "Return the city, owner, locale, enabled offer kinds and the records the owner is working on.", json!({}), &[]),
+        tool("find_properties", "Search the owner's properties.", json!({ "search": { "type": "string" }, "status": { "type": "string" }, "page": { "type": "integer" } }), &[]),
+        tool("get_property", "Load one property of the owner. Defaults to the property attached to the task.", json!({ "propertyId": { "type": "string" } }), &[]),
+        tool("get_property_posts", "List the posts of a property. Defaults to the property attached to the task.", json!({ "propertyId": { "type": "string" }, "page": { "type": "integer" } }), &[]),
+        tool("get_property_type_catalog", "Return the active property types with their fields, required fields and compatible offer kinds.", json!({}), &[]),
+        tool("get_post_readiness", "Check whether a post can be submitted and return the first blocker. Defaults to the post attached to the task.", json!({ "offerId": { "type": "string" } }), &[]),
+        tool(
+            "create_property_draft",
+            "Create a property draft for the owner. Use only facts the owner stated. Never invent a location, area or legal document.",
+            json!({
+                "nameEn": { "type": "string" }, "nameFr": { "type": "string" },
+                "descriptionEn": { "type": "string" }, "descriptionFr": { "type": "string" },
+                "addressLine": { "type": "string" }, "propertyType": { "type": "string" },
+                "areaSqm": { "type": "number" }, "plotAreaSqm": { "type": "number" },
+                "bedrooms": { "type": "integer" }, "bathrooms": { "type": "integer" }, "rooms": { "type": "integer" },
+                "documentType": { "type": "string" },
+            }),
+            &["nameEn"],
+        ),
+        tool(
+            "create_post_draft",
+            "Create a sale or long-term rental post draft on a property. Use only facts the owner stated; ask the owner for a missing price instead of guessing.",
+            merged(json!({ "propertyId": { "type": "string" }, "offerKind": { "type": "string", "enum": ["sale", "rent_long"] } }), post_fields()),
+            &["offerKind", "titleEn", "titleFr", "price"],
+        ),
+        tool(
+            "update_post_draft",
+            "Change fields of a post that is still editable. Defaults to the post attached to the task.",
+            merged(json!({ "offerId": { "type": "string" } }), post_fields()),
+            &[],
+        ),
+        tool(
+            "submit_post",
+            "Send a ready post to moderation. Only works when the owner allowed submission for this task.",
+            json!({ "offerId": { "type": "string" } }),
+            &[],
+        ),
+        tool(
+            "ask_owner",
+            "Ask the owner one question that only they can answer, then stop. Use it for price, exact location, legal document, ownership or any missing fact.",
+            json!({ "prompt": { "type": "string" }, "field": { "type": "string" } }),
+            &["prompt"],
+        ),
+        tool("finish", "End the task with a short plain summary for the owner of what was done and what remains.", json!({ "summary": { "type": "string" } }), &["summary"]),
+    ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_dispatchable_tool_is_defined_once() {
+        let names: Vec<String> = definitions().iter().filter_map(|item| item.pointer("/function/name").and_then(Value::as_str).map(String::from)).collect();
+        for name in ["get_creation_context", "find_properties", "get_property", "get_property_posts", "get_property_type_catalog", "get_post_readiness", "create_property_draft", "create_post_draft", "update_post_draft", "submit_post", "ask_owner", "finish"] {
+            assert_eq!(names.iter().filter(|candidate| candidate.as_str() == name).count(), 1, "{name}");
+        }
+    }
+}

@@ -4,9 +4,11 @@ import AppProviders from '@/components/app/AppProviders';
 import SiteHeader from '@/components/layout/SiteHeader';
 import { cookies } from 'next/headers';
 import { createServerI18n } from '@mungini/i18n/server';
+import { siteUrl } from '@/env';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: createServerI18n('en').t('appName'),
 };
 

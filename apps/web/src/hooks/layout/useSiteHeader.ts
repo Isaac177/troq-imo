@@ -5,17 +5,20 @@ import { useRouter } from 'next/navigation';
 export const useSiteHeader = () => {
   const { i18n } = useTranslation();
   const router = useRouter();
-  const { session, status, logout } = useSession();
+  const { session, status, logout, city } = useSession();
   const t = i18n.getFixedT(i18n.language, 'guest') as unknown as (key: string) => string;
   const common = i18n.getFixedT(i18n.language, 'common') as unknown as (key: string) => string;
+  const posts = i18n.getFixedT(i18n.language, 'guestPosts') as unknown as (key: string) => string;
   const name = [session?.user.firstName, session?.user.lastName].filter(Boolean).join(' ') || session?.user.email || '';
 
   return {
     status,
     name,
+    postsHref: `/${city === 'KIN' ? 'kin' : 'goma'}/posts`,
     labels: {
       appName: common('appName'),
       home: t('homeTitle'),
+      posts: posts('navPosts'),
       account: t('account'),
       signIn: t('signIn'),
       register: t('register'),

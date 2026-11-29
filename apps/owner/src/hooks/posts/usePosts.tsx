@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDay } from '@mungini/utils';
-import { getAd, listPosts } from '@/services/posts/posts.api';
+import { listPosts } from '@/services/posts/posts.api';
 import { listCities } from '@/services/credits/credits.api';
 import type { Post } from '@/types/posts/posts';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
@@ -29,12 +30,8 @@ export const usePosts = () => {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Post | null>(null);
-  const [createOpen, setCreateOpen] = useState(false);
   const [timezone, setTimezone] = useState('UTC');
-  const [reload, setReload] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!owners.some((owner) => owner.ownerId === ownerId)) setOwnerId(owners[0]?.ownerId ?? '');
@@ -73,23 +70,7 @@ export const usePosts = () => {
     return () => {
       active = false;
     };
-  }, [client, ownerId, page, status, offerKind, q, reload]);
-
-  useEffect(() => {
-    if (!selectedId) {
-      setSelected(null);
-      return;
-    }
-    setSelected(items.find((item) => item.id === selectedId) ?? null);
-  }, [selectedId, items]);
-
-  const refreshSelected = useCallback(async () => {
-    if (selectedId && ownerId) {
-      const result = await getAd(client, ownerId, selectedId);
-      if (result.data) setSelected(result.data);
-    }
-    setReload((value) => value + 1);
-  }, [client, ownerId, selectedId]);
+  }, [client, ownerId, page, status, offerKind, q]);
 
   const columns: TableColumn<Post>[] = [
     {
@@ -142,20 +123,8 @@ export const usePosts = () => {
     pageSize: PAGE_SIZE,
     loading,
     error,
-    notice,
     columns,
-    selected,
-    openAd: (post: Post) => setSelectedId(post.id),
-    closeAd: () => setSelectedId(null),
-    refreshSelected,
-    createOpen,
-    setCreateOpen,
-    onCreated: (post: Post) => {
-      setCreateOpen(false);
-      setNotice(t('created'));
-      setSelectedId(post.id);
-      setSelected(post);
-      setReload((value) => value + 1);
-    },
+    openPost: (post: Post) => navigate(`/posts/${encodeURIComponent(post.id)}`),
+    createPost: () => navigate('/posts/new'),
   };
 };

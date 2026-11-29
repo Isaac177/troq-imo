@@ -46,6 +46,7 @@ pub fn cdf(minor: i64) -> String {
 pub struct OwnerOfferQuery {
     pub status: Option<String>,
     pub offer_kind: Option<String>,
+    pub property_id: Option<String>,
     pub q: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,
@@ -171,6 +172,12 @@ pub struct OfferDecisionInput {
     #[serde(default)]
     pub guidance: Option<String>,
     pub expected_version: i32,
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AttachPropertyMediaInput {
+    pub property_media_ids: Vec<String>,
 }
 
 #[derive(Debug, Deserialize, ToSchema)]

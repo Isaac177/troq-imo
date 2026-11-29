@@ -22,6 +22,8 @@ const OFFER_EXPIRY_INTERVAL: Duration = Duration::from_secs(3600);
 const OFFER_EXPIRY_BATCH: usize = 100;
 const OFFER_REMINDER_BATCH: usize = 100;
 const PLAN_EXPIRY_BATCH: usize = 100;
+const AGENT_INTERVAL: Duration = Duration::from_secs(3);
+const AGENT_BATCH: usize = 2;
 
 pub fn spawn(tasks: &mut JoinSet<()>, kernel: &Kernel, stop: &Stop) {
     if kernel.config.product.nightly() {
@@ -131,6 +133,14 @@ pub fn spawn(tasks: &mut JoinSet<()>, kernel: &Kernel, stop: &Stop) {
         |kernel| async move {
             adapters::remind_plan_subscriptions(&kernel, PLAN_EXPIRY_BATCH as i64).await
         },
+    ));
+    tasks.spawn(every(
+        "agent_tasks",
+        AGENT_INTERVAL,
+        AGENT_BATCH,
+        kernel.clone(),
+        stop.clone(),
+        |kernel| async move { adapters::run_agent_tasks(&kernel, AGENT_BATCH as i64).await },
     ));
     let config = Arc::new(NotificationsConfig::from_env());
     tasks.spawn(every(

@@ -15,6 +15,9 @@ export default function SiteHeader() {
         <Link href="/" className="truncate text-title font-semibold">
           {header.labels.appName}
         </Link>
+        <Link href={header.postsHref} className="text-body text-muted-foreground hover:text-foreground">
+          {header.labels.posts}
+        </Link>
         <div className="flex-1" />
         <Button
           variant="ghost"

@@ -170,3 +170,13 @@ pub async fn update_if_version(
         .await?;
     Ok(result.rows_affected() == 1)
 }
+
+pub async fn key_in_use(pool: &PgPool, key: &str) -> Result<bool> {
+    Ok(sqlx::query_scalar(
+        r#"SELECT EXISTS (SELECT 1 FROM offer_media WHERE storage_key = $1)
+              OR EXISTS (SELECT 1 FROM stay_property_media WHERE "storageKey" = $1 AND status <> 'REMOVED')"#,
+    )
+    .bind(key)
+    .fetch_one(pool)
+    .await?)
+}

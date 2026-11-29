@@ -3,10 +3,10 @@ import { useSession } from '@mungini/session';
 import { addPostPhoto, listPostPhotos, removePostPhoto, updatePostPhoto } from '@/services/posts/posts.api';
 import type { Post, PostPhoto } from '@/types/posts/posts';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
+import { useBatchUpload } from '@/hooks/media/useBatchUpload';
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_PHOTOS = 12;
 
-type Picked = { fileName: string; mimeType: string; contentBase64: string };
 type Props = { post: Post; onChanged: () => Promise<void> };
 
 export const usePostPhotos = ({ post, onChanged }: Props) => {
@@ -17,11 +17,7 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
-  const [picked, setPicked] = useState<Picked | null>(null);
-  const [altEn, setAltEn] = useState('');
-  const [altFr, setAltFr] = useState('');
   const [busy, setBusy] = useState(false);
-  const [formError, setFormError] = useState<string | null>(null);
   const [removeTarget, setRemoveTarget] = useState<PostPhoto | null>(null);
   const editable = ['DRAFT', 'CHANGES_REQUESTED', 'PAUSED'].includes(post.status);
 
@@ -46,45 +42,24 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
     await onChanged();
   };
 
+  const batch = useBatchUpload({
+    maxFiles: Math.max(1, MAX_PHOTOS - photos.length),
+    invalidSize: labels.error('OFFER_MEDIA_CONTENT_INVALID'),
+    invalidType: labels.error('OFFER_MEDIA_MIME_TYPE_INVALID'),
+    unreadable: labels.error('OFFER_MEDIA_CONTENT_INVALID'),
+    upload: async (payload) => {
+      const result = await addPostPhoto(client, post.ownerId, post.id, payload);
+      return result.error ? labels.error(result.error) : null;
+    },
+    onUploaded: async () => {
+      await load();
+      await afterChange(labels.translate('photoUploaded'));
+    },
+  });
+
   const openUpload = () => {
-    setPicked(null);
-    setAltEn('');
-    setAltFr('');
-    setFormError(null);
+    batch.reset();
     setOpen(true);
-  };
-
-  const pickFile = (file: File) => {
-    setFormError(null);
-    if (file.size > MAX_BYTES) {
-      setFormError(labels.error('OFFER_MEDIA_CONTENT_INVALID'));
-      return;
-    }
-    if (!['image/jpeg', 'image/png'].includes(file.type)) {
-      setFormError(labels.error('OFFER_MEDIA_MIME_TYPE_INVALID'));
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      const value = typeof reader.result === 'string' ? reader.result : '';
-      setPicked({ fileName: file.name, mimeType: file.type, contentBase64: value.includes(',') ? value.slice(value.indexOf(',') + 1) : value });
-    };
-    reader.onerror = () => setFormError(labels.error('OFFER_MEDIA_CONTENT_INVALID'));
-    reader.readAsDataURL(file);
-  };
-
-  const submit = async () => {
-    if (!picked) return;
-    setBusy(true);
-    setFormError(null);
-    const result = await addPostPhoto(client, post.ownerId, post.id, { ...picked, altEn, altFr });
-    setBusy(false);
-    if (result.error) {
-      setFormError(labels.error(result.error));
-      return;
-    }
-    setOpen(false);
-    await afterChange(labels.translate('photoUploaded'));
   };
 
   const setCover = async (photo: PostPhoto) => {
@@ -121,8 +96,8 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
   };
 
   return {
-    photos, loading, error, notice, editable, open, setOpen, openUpload, picked, pickFile, altEn, setAltEn, altFr, setAltFr,
-    busy, formError, submit, setCover, move, removeTarget, setRemoveTarget, confirmRemove,
+    photos, loading, error, notice, editable, open, setOpen, openUpload, batch, reload: load,
+    busy, setCover, move, removeTarget, setRemoveTarget, confirmRemove,
     altFor: (photo: PostPhoto) => (labels.language === 'fr' ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || photo.fileName,
     t: labels.translate,
   };

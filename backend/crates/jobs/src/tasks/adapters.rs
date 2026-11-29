@@ -37,3 +37,7 @@ pub async fn deliver_notifications(
     let contacts = domain::identity::IdentityContacts::new(kernel.db.pool().clone());
     notifications::deliver_pending(kernel, config, Some(&contacts), limit).await
 }
+
+pub async fn run_agent_tasks(kernel: &Kernel, batch: i64) -> Result<usize> {
+    agent::run_due_tasks(kernel, batch).await
+}

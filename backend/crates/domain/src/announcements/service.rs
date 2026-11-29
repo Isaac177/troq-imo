@@ -4,6 +4,7 @@ use kernel::city::City;
 use kernel::error::{Error, Result};
 use kernel::ids::new_id;
 use kernel::kernel::Kernel;
+use sqlx::{Postgres, Transaction};
 use kernel::outbox;
 use kernel::paging::{Page, PageRequest};
 use kernel::permissions::names::{OFFERS_READ, OFFERS_WRITE};
@@ -167,9 +168,6 @@ pub async fn update(
     ensure_editable(&offer)?;
     ensure_version(offer.version, input.expected_version)?;
     let moves_to_review = offer.status == PAUSED;
-    if moves_to_review {
-        super::readiness::ensure_offer_ready(&mut tx, &offer, actor.city).await?;
-    }
     let title_en = changes.0.clone().unwrap_or_else(|| offer.title_en.clone());
     let title_fr = changes.1.clone().unwrap_or_else(|| offer.title_fr.clone());
     sqlx::query(
@@ -201,6 +199,9 @@ pub async fn update(
     .bind(moves_to_review)
     .execute(&mut *tx)
     .await?;
+    if moves_to_review {
+        ensure_updated_ready(&mut tx, offer_id, actor.city).await?;
+    }
     audit::record(&mut tx, &actor.audit(), AuditEntry {
         action: "offer.update",
         resource_type: "offer",
@@ -222,4 +223,16 @@ pub async fn update(
         .await?
         .ok_or_else(|| Error::not_found(OFFER_NOT_FOUND))?;
     Ok(with_cover(kernel, offer, actor.city).await)
+}
+
+
+pub(super) async fn ensure_updated_ready(
+    tx: &mut Transaction<'_, Postgres>,
+    offer_id: &str,
+    city: City,
+) -> Result<()> {
+    let updated = query_owner::lock(tx, offer_id)
+        .await?
+        .ok_or_else(|| Error::not_found(OFFER_NOT_FOUND))?;
+    super::readiness::ensure_offer_ready(tx, &updated, city).await
 }

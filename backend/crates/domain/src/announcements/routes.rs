@@ -53,6 +53,7 @@ where
                 .post(handler_owner_media::add::<S>)
                 .layer(DefaultBodyLimit::max(MEDIA_BODY_LIMIT)),
         )
+        .route("/owners/:owner_id/offers/:offer_id/media/from-property", post(handler_owner_media::attach::<S>))
         .route(
             "/owners/:owner_id/offers/:offer_id/media/:media_id",
             patch(handler_owner_media::update::<S>)
