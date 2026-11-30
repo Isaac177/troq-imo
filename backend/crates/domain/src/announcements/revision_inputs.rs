@@ -1,6 +1,8 @@
 use serde::Deserialize;
 use utoipa::ToSchema;
 
+use crate::announcements::offer_inputs::UpdateOfferInput;
+
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateOfferRevisionInput {
@@ -26,6 +28,50 @@ pub struct UpdateOfferRevisionInput {
     pub document_type: Option<String>,
     #[serde(default)]
     pub clear_fields: Vec<String>,
+    pub offer_kind: Option<String>,
+    pub property_type: Option<String>,
+    pub neighborhood: Option<String>,
+    pub address_line: Option<String>,
+    pub latitude: Option<f64>,
+    pub longitude: Option<f64>,
+    pub amenities: Option<Vec<String>>,
+    pub house_rules_en: Option<String>,
+    pub house_rules_fr: Option<String>,
+    pub pets_policy: Option<String>,
+    pub smoking_policy: Option<String>,
+}
+
+impl UpdateOfferRevisionInput {
+    pub fn into_offer_input(self) -> UpdateOfferInput {
+        UpdateOfferInput {
+            expected_version: self.expected_version,
+            title_en: self.title_en,
+            title_fr: self.title_fr,
+            description_en: self.description_en,
+            description_fr: self.description_fr,
+            price: self.price,
+            price_on_request: self.price_on_request,
+            area_sqm: self.area_sqm,
+            plot_area_sqm: self.plot_area_sqm,
+            bedrooms: self.bedrooms,
+            bathrooms: self.bathrooms,
+            rooms: self.rooms,
+            document_type: self.document_type,
+            clear_fields: self.clear_fields,
+            property_type: self.property_type,
+            neighborhood: self.neighborhood,
+            address_line: self.address_line,
+            latitude: self.latitude,
+            longitude: self.longitude,
+            amenities: self.amenities,
+            house_rules_en: self.house_rules_en,
+            house_rules_fr: self.house_rules_fr,
+            pets_policy: self.pets_policy,
+            smoking_policy: self.smoking_policy,
+            offer_kind: self.offer_kind,
+            property_id: None,
+        }
+    }
 }
 
 #[derive(Debug, Deserialize, ToSchema)]

@@ -2056,6 +2056,12 @@
       },
       "AgentFieldAssistInput": {
         "properties": {
+          "current": {
+            "items": {
+              "$ref": "#/components/schemas/AgentFieldValue"
+            },
+            "type": "array"
+          },
           "draftId": {
             "type": [
               "string",
@@ -2063,6 +2069,12 @@
             ]
           },
           "fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "history": {
             "items": {
               "type": "string"
             },
@@ -2076,6 +2088,12 @@
           },
           "mode": {
             "type": "string"
+          },
+          "offerId": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "ownerId": {
             "type": "string"

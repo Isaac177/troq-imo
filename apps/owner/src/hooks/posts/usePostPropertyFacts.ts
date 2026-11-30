@@ -15,6 +15,7 @@ export const usePostPropertyFacts = (propertyId: string | null | undefined, lang
   const { client } = useSession();
   const [property, setProperty] = useState<PostPropertyExtras | null>(null);
   const [amenityNames, setAmenityNames] = useState<Record<string, string>>({});
+  const [amenityIcons, setAmenityIcons] = useState<Record<string, string>>({});
 
   useEffect(() => {
     let active = true;
@@ -24,12 +25,15 @@ export const usePostPropertyFacts = (propertyId: string | null | undefined, lang
       setProperty(null);
     }
     void listAmenities(client, language).then((result) => {
-      if (active) setAmenityNames(Object.fromEntries((result.data ?? []).map((item) => [item.code, item.name])));
+      if (!active) return;
+      const items = result.data ?? [];
+      setAmenityNames(Object.fromEntries(items.map((item) => [item.code, item.name])));
+      setAmenityIcons(Object.fromEntries(items.map((item) => [item.code, item.icon])));
     }).catch(() => undefined);
     return () => {
       active = false;
     };
   }, [client, propertyId, language]);
 
-  return { property, amenityNames };
+  return { property, amenityNames, amenityIcons };
 };

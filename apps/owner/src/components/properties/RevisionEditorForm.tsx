@@ -79,7 +79,7 @@ export default function RevisionEditorForm({ view }: Props) {
           </section>
           <section id="section-contact" className="flex scroll-mt-20 flex-col gap-3">
             <h2 className="text-body font-semibold">{labels.sectionContact}</h2>
-            <PropertyContactSection profile={view.profile} labels={{ contactPrivacy: labels.contactPrivacy, guestContactPhone: labels.guestContactPhone, guestContactEmail: labels.guestContactEmail, invalidEmail: labels.invalidEmail, houseRulesEn: labels.houseRulesEn, houseRulesFr: labels.houseRulesFr, petsPolicy: labels.petsPolicy, smokingPolicy: labels.smokingPolicy }} hints={{ houseRulesEn: view.assist.hintFor('houseRulesEn'), houseRulesFr: view.assist.hintFor('houseRulesFr') }} petsOptions={labels.petsOptions} smokingOptions={labels.smokingOptions} />
+            <PropertyContactSection showRules profile={view.profile} labels={{ contactPrivacy: labels.contactPrivacy, guestContactPhone: labels.guestContactPhone, guestContactEmail: labels.guestContactEmail, invalidEmail: labels.invalidEmail, houseRulesEn: labels.houseRulesEn, houseRulesFr: labels.houseRulesFr, petsPolicy: labels.petsPolicy, smokingPolicy: labels.smokingPolicy }} hints={{ houseRulesEn: view.assist.hintFor('houseRulesEn'), houseRulesFr: view.assist.hintFor('houseRulesFr') }} petsOptions={labels.petsOptions} smokingOptions={labels.smokingOptions} />
           </section>
         </div>
       </div>

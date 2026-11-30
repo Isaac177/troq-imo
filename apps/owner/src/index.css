@@ -2,3 +2,25 @@
 @source "./src";
 
 html, body, #root { min-height: 100%; margin: 0; }
+
+@keyframes mg-fire {
+  0% { background-position: 0% 100%, 100% 100%, 50% 100%; }
+  50% { background-position: 60% 80%, 30% 100%, 90% 100%; }
+  100% { background-position: 100% 90%, 70% 100%, 20% 100%; }
+}
+
+@utility mg-fire-glow {
+  background-image:
+    radial-gradient(45% 70% at 15% 100%, hsl(var(--primary) / 0.6), transparent 70%),
+    radial-gradient(40% 60% at 60% 100%, hsl(262 83% 58% / 0.5), transparent 70%),
+    radial-gradient(35% 55% at 90% 100%, hsl(var(--primary) / 0.55), transparent 70%);
+  background-size: 160% 160%, 180% 180%, 140% 140%;
+  animation: mg-fire 8s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-fire-glow {
+    animation: none;
+  }
+}
+

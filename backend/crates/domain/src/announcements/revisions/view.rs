@@ -1,5 +1,6 @@
 use chrono::{DateTime, Utc};
 use serde::Serialize;
+use serde_json::Value;
 use utoipa::ToSchema;
 
 use crate::announcements::types::cdf_optional;
@@ -23,6 +24,17 @@ pub struct OfferRevisionRow {
     pub bathrooms: Option<i16>,
     pub rooms: Option<i16>,
     pub document_type: Option<String>,
+    pub offer_kind: String,
+    pub property_type: Option<String>,
+    pub neighborhood: String,
+    pub address_line: String,
+    pub latitude: Option<f64>,
+    pub longitude: Option<f64>,
+    pub amenities: Value,
+    pub house_rules_en: String,
+    pub house_rules_fr: String,
+    pub pets_policy: Option<String>,
+    pub smoking_policy: Option<String>,
     pub proposed_by_user_id: String,
     pub decided_by_user_id: Option<String>,
     pub decision_reason_code: Option<String>,
@@ -82,6 +94,16 @@ pub struct OfferRevisionView {
     pub offer_id: String,
     pub offer_kind: String,
     pub property_id: Option<String>,
+    pub property_type: Option<String>,
+    pub neighborhood: String,
+    pub address_line: String,
+    pub latitude: Option<f64>,
+    pub longitude: Option<f64>,
+    pub amenities: Vec<String>,
+    pub house_rules_en: String,
+    pub house_rules_fr: String,
+    pub pets_policy: Option<String>,
+    pub smoking_policy: Option<String>,
     pub status: String,
     pub title_en: String,
     pub title_fr: String,
@@ -134,15 +156,24 @@ impl OfferRevisionRow {
 
     pub fn into_view(
         self,
-        offer_kind: String,
         property_id: Option<String>,
         photos: Vec<OfferRevisionPhotoView>,
     ) -> OfferRevisionView {
         OfferRevisionView {
             id: self.id,
             offer_id: self.offer_id,
-            offer_kind,
+            offer_kind: self.offer_kind,
             property_id,
+            property_type: self.property_type,
+            neighborhood: self.neighborhood,
+            address_line: self.address_line,
+            latitude: self.latitude,
+            longitude: self.longitude,
+            amenities: serde_json::from_value(self.amenities).unwrap_or_default(),
+            house_rules_en: self.house_rules_en,
+            house_rules_fr: self.house_rules_fr,
+            pets_policy: self.pets_policy,
+            smoking_policy: self.smoking_policy,
             status: self.status,
             title_en: self.title_en,
             title_fr: self.title_fr,

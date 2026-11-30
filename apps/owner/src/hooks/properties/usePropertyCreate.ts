@@ -4,6 +4,7 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { usePhotoManager } from '@/hooks/media/usePhotoManager';
 import { useFormAssist } from '@/hooks/properties/useFormAssist';
+import { propertyAssistContext } from '@/hooks/properties/propertyAssistContext';
 import { usePropertyTypeFields } from '@/hooks/properties/usePropertyTypeFields';
 import { usePropertyProfileFields } from '@/hooks/properties/usePropertyProfileFields';
 import { useAmenities } from '@/hooks/properties/useAmenities';
@@ -16,7 +17,9 @@ import { ensureCover } from '@/services/properties/propertyCover.api';
 const MAX_PHOTOS = 12;
 
 export const usePropertyCreate = () => {
-  const { t } = useTranslation('ownerPropertyCreate');
+  const { t, i18n } = useTranslation('ownerPropertyCreate');
+  const { t: editor } = useTranslation('ownerPostEditor');
+  const editorText = editor as unknown as (key: string) => string;
   const text = t as unknown as (key: string) => string;
   const { t: owner } = useTranslation('owner');
   const ownerText = owner as unknown as (key: string) => string;
@@ -128,6 +131,25 @@ export const usePropertyCreate = () => {
       setters[field]?.(value);
     },
     ownerId,
+    context: propertyAssistContext({
+      language: i18n.language,
+      nameEn,
+      nameFr,
+      propertyType: typeFields.options.find((option) => option.value === typeFields.propertyType)?.label ?? '',
+      documentType: typeFields.documentOptions.find((option) => option.value === typeFields.documentType)?.label ?? '',
+      areaSqm: typeFields.body.areaSqm,
+      plotAreaSqm: typeFields.body.plotAreaSqm,
+      bedrooms: typeFields.body.bedrooms,
+      bathrooms: typeFields.body.bathrooms,
+      rooms: typeFields.body.rooms,
+      amenities: amenities.items.filter((item) => profile.values.amenities.includes(item.code)).map((item) => item.name),
+      pets: profile.values.petsPolicy ? ownerText(`policies.${profile.values.petsPolicy}`) : '',
+      smoking: profile.values.smokingPolicy ? ownerText(`policies.${profile.values.smokingPolicy}`) : '',
+      neighborhood: profile.values.neighborhood,
+      addressLine: profile.values.addressLine,
+      houseRulesEn: profile.values.houseRulesEn,
+      houseRulesFr: profile.values.houseRulesFr,
+    }),
     getDraftId: draft.getDraftId,
     flush: draft.flush,
     hasPhotos: draft.photos.length > 0,
@@ -198,7 +220,9 @@ export const usePropertyCreate = () => {
       resetFields();
     },
     draftId: draft.draftId,
+    refineLabels: { label: editorText('refineLabel'), placeholder: editorText('refinePlaceholder'), submitLabel: editorText('refineSubmit') },
     labels: {
+      sectionWriting: editorText('sectionWriting'),
       title: text('title'), subtitle: text('subtitle'), requiredNote: text('requiredNote'),
       sectionType: text('sectionType'), sectionIdentity: text('sectionIdentity'), sectionDescriptions: text('sectionDescriptions'), sectionPhotos: text('sectionPhotos'),
       owner: text('owner'), nameEn: text('nameEn'), nameFr: text('nameFr'), address: text('address'), timezone: text('timezone'),

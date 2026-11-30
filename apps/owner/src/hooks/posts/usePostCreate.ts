@@ -13,6 +13,7 @@ import { usePostDocumentTypes } from '@/hooks/posts/usePostDocumentTypes';
 import { usePostPropertyOptions } from '@/hooks/posts/usePostPropertyOptions';
 import { inheritedHints } from '@/hooks/posts/postInherited';
 import { usePostStandalone } from '@/hooks/posts/usePostStandalone';
+import { postAssistContext } from '@/hooks/posts/postAssistContext';
 import { usePostCreateDraft } from '@/hooks/posts/usePostCreateDraft';
 import { useFormAssist } from '@/hooks/properties/useFormAssist';
 
@@ -151,6 +152,21 @@ export const usePostCreate = ({ open, ownerId, presetPropertyId, draftParam, onD
     },
     ownerId,
     getOfferId: draft.getDraftId,
+    context: postAssistContext({
+      values: fields.values,
+      language: labels.language,
+      offerKind: offerKind ? labels.kind(offerKind) : '',
+      propertyType: propertyType ? (labels.language.startsWith('fr') ? propertyType.nameFr || propertyType.nameEn : propertyType.nameEn || propertyType.nameFr) : '',
+      documentType: documents.options.find((item) => item.value === fields.values.documentType)?.label ?? '',
+      priceOnRequest: labels.translate('priceOnRequest'),
+      pets: standalone.profile.values.petsPolicy ? labels.translate(`petsOptions.${standalone.profile.values.petsPolicy}`) : '',
+      smoking: standalone.profile.values.smokingPolicy ? labels.translate(`smokingOptions.${standalone.profile.values.smokingPolicy}`) : '',
+      amenities: standalone.amenities.items.filter((item) => standalone.profile.values.amenities.includes(item.code)).map((item) => item.name),
+      neighborhood: isStandalone ? standalone.profile.values.neighborhood : property?.neighborhood ?? '',
+      addressLine: standalone.profile.values.addressLine,
+      houseRulesEn: standalone.profile.values.houseRulesEn,
+      houseRulesFr: standalone.profile.values.houseRulesFr,
+    }),
     flush: async () => {
       await draft.flush();
     },
@@ -232,6 +248,11 @@ export const usePostCreate = ({ open, ownerId, presetPropertyId, draftParam, onD
     hints,
     photosHint,
     assistMessage: assist.message,
+    descriptionRefine: assist.refineBox('description'),
+    ruleHints: { en: assist.hintFor('houseRulesEn'), fr: assist.hintFor('houseRulesFr') },
+    rulesRefine: assist.refineBox('rules'),
+    refineLabels: { label: editorT('refineLabel'), placeholder: editorT('refinePlaceholder'), submitLabel: editorT('refineSubmit') },
+    sectionWriting: editorT('sectionWriting'),
     draft,
     discard,
   };

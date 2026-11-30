@@ -43,8 +43,12 @@ pub struct AgentAttachmentInput {
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AgentAnswerInput {
+    #[serde(default)]
     pub question_id: String,
+    #[serde(default)]
     pub answer: String,
+    #[serde(default)]
+    pub answers: Vec<crate::questions::AnswerItem>,
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
@@ -148,17 +152,7 @@ pub struct AgentStepView {
     pub created_at: DateTime<Utc>,
 }
 
-#[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct AgentQuestionView {
-    pub id: String,
-    pub field_path: Option<String>,
-    pub prompt: String,
-    pub status: String,
-    pub answer: Option<String>,
-    pub created_at: DateTime<Utc>,
-    pub answered_at: Option<DateTime<Utc>>,
-}
+pub use crate::questions::AgentQuestionView;
 
 #[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

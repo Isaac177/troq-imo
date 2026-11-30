@@ -20,5 +20,9 @@ export const ownerPostEditor: OwnerPostEditorLocale = {
   draftSaved: 'Brouillon enregistré.',
   draftFailed: 'Le brouillon n’a pas pu être enregistré.',
   discardDraft: 'Supprimer le brouillon',
+  refineLabel: 'Demandez à l’IA de modifier ce texte',
+  refinePlaceholder: 'Par exemple : rendez-le plus court, mentionnez le jardin, retirez la règle sur les visiteurs',
+  refineSubmit: 'Réviser',
+  sectionWriting: 'Descriptions et règlement',
   notStated: 'Non renseigné',
 };

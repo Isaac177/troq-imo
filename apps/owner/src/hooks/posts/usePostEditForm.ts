@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from '@mungini/session';
-import { getProduct } from '@/services/product/product.api';
 import { runPostAction, updateAd } from '@/services/posts/posts.api';
 import { addRevisionPhoto, cancelRevision, createRevision, getRevision, listRevisions, removeRevisionPhoto, reorderRevisionPhotos, updateRevision, updateRevisionPhoto, attachRevisionPropertyPhotos } from '@/services/posts/revisions.api';
-import type { ProductSummary } from '@/types/product/product';
 import type { Post } from '@/types/posts/posts';
 import type { Revision } from '@/types/posts/revisions';
-import { EMPTY_FIELDS, fieldsBody, fieldsFromAd, fieldsFromRevision, usePostFields } from '@/hooks/posts/usePostFields';
+import { EMPTY_FIELDS, fieldsFromAd, fieldsFromRevision, usePostFields } from '@/hooks/posts/usePostFields';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
-import { usePostDocumentTypes } from '@/hooks/posts/usePostDocumentTypes';
+import { usePostEditSections } from '@/hooks/posts/usePostEditSections';
 import { useFieldEvidence } from '@/hooks/assistant/useFieldEvidence';
 import { usePhotoManager } from '@/hooks/media/usePhotoManager';
 
@@ -24,22 +22,13 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
   const editable = isLive || EDITABLE.includes(post.status);
   const fields = usePostFields(isLive ? EMPTY_FIELDS : fieldsFromAd(post));
   const badges = useFieldEvidence('offer', post.id);
-  const documents = usePostDocumentTypes(fields.values.documentType);
-  const [product, setProduct] = useState<ProductSummary | null>(null);
   const [revision, setRevision] = useState<Revision | null>(null);
   const [loading, setLoading] = useState(isLive);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    void getProduct(client).then((value) => {
-      if (active) setProduct(value);
-    }).catch(() => undefined);
-    return () => { active = false; };
-  }, [client]);
+  const sections = usePostEditSections({ post, base: revision ?? post, baseKey: revision ? `${revision.id}:${revision.version}` : '', fields, onChanged });
 
   const applyRevision = useCallback((next: Revision) => {
     setRevision(next);
@@ -81,14 +70,13 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
   const save = async () => {
     setBusy(true);
     setError(null);
-    const body = fieldsBody(fields.values);
     if (isLive) {
       if (!revision) {
         setBusy(false);
         setError(labels.error(null));
         return;
       }
-      const result = await updateRevision(client, post.ownerId, post.id, revision.id, { ...body, expectedVersion: revision.version });
+      const result = await updateRevision(client, post.ownerId, post.id, revision.id, { ...sections.buildUpdate(), expectedVersion: revision.version });
       setBusy(false);
       if (result.error || !result.data) {
         setError(labels.error(result.error));
@@ -100,7 +88,7 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
       await onChanged();
       return;
     }
-    const result = await updateAd(client, post.ownerId, post.id, { ...body, expectedVersion: post.version });
+    const result = await updateAd(client, post.ownerId, post.id, { ...sections.buildUpdate(), expectedVersion: post.version });
     setBusy(false);
     if (result.error) {
       setError(labels.error(result.error));
@@ -176,16 +164,13 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
     return result.error ?? null;
   };
 
-  const base = revision ? fieldsFromRevision(revision) : fieldsFromAd(post);
-  const propertyType = product?.propertyTypes.find((item) => item.code === post.propertyType) ?? null;
 
   return {
     labels, fields,
-    documentOptions: documents.options, documentPlaceholder: documents.placeholder,
-    visible: (field: string) => Boolean(propertyType?.fields.includes(field)),
     editable, isLive, revision, loading, busy, error, notice, badges,
-    dirty: JSON.stringify(base) !== JSON.stringify(fields.values),
+    dirty: sections.dirty,
     save, cancel, confirmCancel, setConfirmCancel, photos, attachReuse,
+    sections,
     refresh,
     actions: isLive ? [] : (post.status === 'PAUSED' ? ['resume', 'remove'] : post.status === 'DRAFT' || post.status === 'CHANGES_REQUESTED' ? ['submit', 'remove'] : ['remove']),
     run: async (action: 'submit' | 'pause' | 'resume' | 'renew' | 'remove') => {

@@ -4,8 +4,9 @@ use serde_json::Value;
 use sqlx::{PgConnection, PgPool};
 
 use crate::evidence::CheckedEvidence;
+pub use crate::question_queries::{add_questions, questions};
 use crate::types::{
-    AgentEvidenceView, AgentQuestionView, AgentStepView, AttachmentRow, AttachmentView, EvidenceRow, ObservationView, TaskRow, COMPLETED,
+    AgentEvidenceView, AgentStepView, AttachmentRow, AttachmentView, EvidenceRow, ObservationView, TaskRow, COMPLETED,
     READY_FOR_REVIEW,
 };
 
@@ -53,15 +54,6 @@ pub async fn list(pool: &PgPool, city: &str, user_id: &str, status: Option<&str>
 pub async fn steps(pool: &PgPool, task_id: &str) -> Result<Vec<AgentStepView>> {
     Ok(sqlx::query_as::<_, AgentStepView>(
         "SELECT position, tool, status, error_code, record_type, record_id, created_at FROM agent_steps WHERE task_id = $1 ORDER BY position",
-    )
-    .bind(task_id)
-    .fetch_all(pool)
-    .await?)
-}
-
-pub async fn questions(pool: &PgPool, task_id: &str) -> Result<Vec<AgentQuestionView>> {
-    Ok(sqlx::query_as::<_, AgentQuestionView>(
-        "SELECT id, field_path, prompt, status, answer, created_at, answered_at FROM agent_questions WHERE task_id = $1 ORDER BY created_at, id",
     )
     .bind(task_id)
     .fetch_all(pool)
@@ -144,17 +136,6 @@ pub async fn record_step(
         .bind(task_id)
         .bind(position)
         .bind(tool)
-        .execute(pool)
-        .await?;
-    Ok(())
-}
-
-pub async fn add_question(pool: &PgPool, task_id: &str, field: Option<&str>, prompt: &str) -> Result<()> {
-    sqlx::query("INSERT INTO agent_questions (id, task_id, field_path, prompt) VALUES ($1, $2, $3, $4)")
-        .bind(kernel::ids::new_id("agent-question"))
-        .bind(task_id)
-        .bind(field)
-        .bind(prompt)
         .execute(pool)
         .await?;
     Ok(())

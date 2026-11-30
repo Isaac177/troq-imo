@@ -73,7 +73,7 @@ export const useLocalPhotoQueue = ({ maxFiles, initialCount, autoStart, messages
   }, [commit, messages.unreadable, onUploaded, upload]);
 
   const run = useCallback(async (targetId: string) => {
-    target.current = targetId;
+    if (targetId) target.current = targetId;
     if (running.current) return false;
     running.current = true;
     setBusy(true);
@@ -135,7 +135,7 @@ export const useLocalPhotoQueue = ({ maxFiles, initialCount, autoStart, messages
       });
     }
     commit(() => next);
-    if (autoStart && target.current) void run(target.current);
+    if (autoStart) void run(target.current ?? '');
   }, [autoStart, commit, initialCount, maxFiles, messages, run]);
 
   const retry = useCallback((key: string) => {

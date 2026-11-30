@@ -5,7 +5,7 @@ use kernel::kernel::Kernel;
 use kernel::paging::{Page, PageRequest};
 use kernel::permissions::names::OFFERS_READ;
 
-use super::kind_conflict::{self, KindAvailability};
+use super::kind_conflict;
 use super::media_service;
 use super::messages::{OFFER_NOT_FOUND, OFFER_PROPERTY_NOT_FOUND};
 use super::owner_view::{OfferOwnerRow, OfferOwnerView};

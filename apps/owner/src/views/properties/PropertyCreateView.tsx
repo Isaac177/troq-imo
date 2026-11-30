@@ -11,7 +11,7 @@ export default function PropertyCreateView() {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <Button asChild variant="ghost" size="sm" className="self-start"><Link to="/properties"><ArrowLeft aria-hidden="true" />{t('propertiesTitle')}</Link></Button>
-      <Section title={view.labels.title} description={view.labels.subtitle}>
+      <Section title={view.labels.title} description={view.labels.subtitle} bodyClassName="overflow-visible">
         <PropertyCreateForm view={view} />
       </Section>
     </div>

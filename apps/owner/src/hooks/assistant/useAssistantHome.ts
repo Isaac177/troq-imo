@@ -4,6 +4,7 @@ import { useSession } from '@mungini/session';
 import { useAssistantComposer } from '@/hooks/assistant/useAssistantComposer';
 import { useAssistantHistory } from '@/hooks/assistant/useAssistantHistory';
 import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
+import { useKeyboardInset } from '@/hooks/layout/useKeyboardInset';
 
 const SUGGESTIONS = ['createRental', 'createSale', 'fixRejected', 'compareDrafts'];
 
@@ -22,12 +23,13 @@ export const useAssistantHome = () => {
     },
   });
   const usage = useAssistantUsage(composer.ownerId, refreshKey);
+  const keyboardInset = useKeyboardInset();
   const t = composer.labels.translate;
   const hour = new Date().getHours();
   const greeting = hour < 12 ? t('greetingMorning') : hour < 18 ? t('greetingAfternoon') : t('greetingEvening');
   const name = session?.user.firstName ?? '';
   return {
-    composer, history, usage,
+    composer, history, usage, keyboardInset,
     greeting: name ? `${greeting}, ${name}` : greeting,
     subtitle: t('heroSubtitle'),
     suggestions: SUGGESTIONS.map((key) => ({ key, label: t(`suggestions.${key}.label`), prompt: t(`suggestions.${key}.prompt`) })),

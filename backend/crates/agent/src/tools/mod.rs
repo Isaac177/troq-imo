@@ -3,6 +3,7 @@ mod attach_property;
 mod inherited;
 mod moderation;
 mod context;
+mod description_length;
 mod definitions;
 pub(crate) mod photos;
 mod read;
@@ -25,7 +26,7 @@ pub struct ToolContext<'a> {
 
 pub enum Ending {
     Finish(String),
-    Ask { prompt: String, field: Option<String> },
+    Ask(Vec<crate::questions::AskedQuestion>),
 }
 
 pub struct ToolOutcome {
@@ -60,8 +61,8 @@ pub async fn dispatch(ctx: &ToolContext<'_>, name: &str, arguments: &Value) -> R
         "update_post_draft" => write::update_post(ctx, arguments).await,
         "submit_post" => write::submit_post(ctx, arguments).await,
         "ask_owner" => {
-            let prompt = text(arguments, "prompt").ok_or("AGENT_TOOL_ARGUMENTS_INVALID")?;
-            Ok(ToolOutcome { output: json!({ "asked": true }), record: None, ending: Some(Ending::Ask { prompt, field: text(arguments, "field") }) })
+            let questions = crate::questions::parse_ask(arguments).map_err(str::to_string)?;
+            Ok(ToolOutcome { output: json!({ "asked": questions.len() }), record: None, ending: Some(Ending::Ask(questions)) })
         }
         "finish" => {
             let summary = text(arguments, "summary").ok_or("AGENT_TOOL_ARGUMENTS_INVALID")?;

@@ -9,6 +9,7 @@ import PostPropertySection from '@/components/posts/PostPropertySection';
 import PostQuotaLine from '@/components/posts/PostQuotaLine';
 import PostRulesSection from '@/components/posts/PostRulesSection';
 import PostScopeSwitch from '@/components/posts/PostScopeSwitch';
+import PostWritingSection from '@/components/posts/PostWritingSection';
 import PostStandaloneSection from '@/components/posts/PostStandaloneSection';
 import { usePostLocationLabels } from '@/hooks/posts/usePostLocationLabels';
 import type { usePostCreatePage } from '@/hooks/posts/usePostCreatePage';
@@ -36,6 +37,7 @@ export default function PostCreateForm({ page }: Props) {
     ...(standalone ? [{ key: 'amenities', label: t('sectionAmenities') }, { key: 'rules', label: e('sectionRules') }] : []),
     { key: 'kind', label: e('sectionKind') },
     { key: 'content', label: e('sectionContent') },
+    { key: 'writing', label: e('sectionWriting') },
   ];
   return (
     <div className="flex flex-col gap-4">
@@ -85,7 +87,19 @@ export default function PostCreateForm({ page }: Props) {
           </section>
           <section id="section-content" className="flex scroll-mt-20 flex-col gap-3">
             <h2 className="text-body font-semibold">{e('sectionContent')}</h2>
-            {view.offerKind ? <PostFields fields={view.fields} visible={view.visible} labels={fieldLabels} documentOptions={view.documentOptions} documentPlaceholder={view.documentPlaceholder} inherited={view.inherited} hints={view.hints} /> : null}
+            <PostFields fields={view.fields} visible={view.visible} labels={fieldLabels} documentOptions={view.documentOptions} documentPlaceholder={view.documentPlaceholder} inherited={view.inherited} hints={view.hints} />
+          </section>
+          <section id="section-writing" className="flex scroll-mt-20 flex-col gap-3">
+            <h2 className="text-body font-semibold">{e('sectionWriting')}</h2>
+            <PostWritingSection
+              fields={view.fields}
+              labels={{ descriptionEn: t('descriptionEn'), descriptionFr: t('descriptionFr') }}
+              hints={{ en: view.hints.descriptionEn, fr: view.hints.descriptionFr }}
+              description={view.descriptionRefine}
+              refineLabels={view.refineLabels}
+              disabled={view.busy}
+              rules={standalone ? { labelEn: locationLabels.houseRulesEn, labelFr: locationLabels.houseRulesFr, en: view.standalone.profile.values.houseRulesEn, fr: view.standalone.profile.values.houseRulesFr, setEn: view.standalone.profile.set('houseRulesEn'), setFr: view.standalone.profile.set('houseRulesFr'), hintEn: view.ruleHints.en, hintFr: view.ruleHints.fr, refine: view.rulesRefine } : undefined}
+            />
           </section>
           <PostQuotaLine ownerId={page.ownerId} />
           <div className="flex flex-wrap justify-end gap-2">

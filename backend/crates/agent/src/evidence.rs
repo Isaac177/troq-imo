@@ -1,6 +1,8 @@
 use serde::Deserialize;
 use serde_json::Value;
 
+use crate::evidence_numbers::mentions_number;
+
 pub const FACT_FIELDS: [&str; 27] = [
     "price",
     "documentType",
@@ -119,34 +121,6 @@ pub fn value_text(value: &Value) -> String {
         Value::Null => String::new(),
         other => other.to_string(),
     }
-}
-
-fn digits(text: &str) -> String {
-    text.chars().filter(char::is_ascii_digit).collect()
-}
-
-fn mentions_number(owner_text: &str, value: &str) -> bool {
-    let wanted = value.split('.').next().unwrap_or(value);
-    let wanted = digits(wanted);
-    if wanted.is_empty() {
-        return false;
-    }
-    let mut current = String::new();
-    for character in owner_text.chars().chain(std::iter::once(' ')) {
-        if character.is_ascii_digit() {
-            current.push(character);
-        } else if matches!(character, ',' | '.' | ' ' | '\u{a0}' | '\u{202f}')
-            && !current.is_empty()
-        {
-            continue;
-        } else if !current.is_empty() {
-            if current == wanted {
-                return true;
-            }
-            current.clear();
-        }
-    }
-    false
 }
 
 fn mentions_text(owner_text: &str, value: &str) -> bool {

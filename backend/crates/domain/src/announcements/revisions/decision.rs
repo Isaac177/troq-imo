@@ -61,6 +61,9 @@ async fn apply_content(
         r#"UPDATE offers SET title_en = $2, title_fr = $3, description_en = $4, description_fr = $5,
            price_cdf = $6, price_on_request = $7, area_sqm = $8::float8, plot_area_sqm = $9::float8,
            bedrooms = $10::smallint, bathrooms = $11::smallint, rooms = $12::smallint, document_type = $13,
+           offer_kind = $14, price_period = $15, property_type = $16, neighborhood = $17, address_line = $18,
+           latitude = $19::float8, longitude = $20::float8, amenities = $21, house_rules_en = $22,
+           house_rules_fr = $23, pets_policy = $24, smoking_policy = $25,
            version = version + 1, updated_at = now() WHERE id = $1"#,
     )
     .bind(offer_id)
@@ -76,6 +79,18 @@ async fn apply_content(
     .bind(revision.bathrooms)
     .bind(revision.rooms)
     .bind(revision.document_type.as_deref())
+    .bind(&revision.offer_kind)
+    .bind(validators::period_for(&revision.offer_kind))
+    .bind(revision.property_type.as_deref())
+    .bind(&revision.neighborhood)
+    .bind(&revision.address_line)
+    .bind(revision.latitude)
+    .bind(revision.longitude)
+    .bind(&revision.amenities)
+    .bind(&revision.house_rules_en)
+    .bind(&revision.house_rules_fr)
+    .bind(revision.pets_policy.as_deref())
+    .bind(revision.smoking_policy.as_deref())
     .execute(&mut **tx)
     .await?;
     Ok(())

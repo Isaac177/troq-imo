@@ -12,6 +12,8 @@ use crate::messages::*;
 use crate::queries;
 use crate::types::*;
 
+pub use crate::service_answer::answer;
+
 pub fn role_code(role: Role) -> &'static str {
     match role {
         Role::Guest => "guest",
@@ -147,47 +149,6 @@ pub async fn detail(kernel: &Kernel, actor: &Actor, task_id: &str) -> Result<Age
     let attachments = queries::attachment_views(pool, task_id).await?;
     let evidence = queries::evidence_for_task(pool, task_id).await?;
     Ok(AgentTaskDetailView { task: row.into_view(), steps, questions, links, observations, attachments, evidence })
-}
-
-pub async fn answer(kernel: &Kernel, actor: &Actor, task_id: &str, input: AgentAnswerInput) -> Result<AgentTaskDetailView> {
-    actor.ensure_writable()?;
-    let answer = input.answer.trim();
-    if answer.is_empty() || answer.chars().count() > ANSWER_LIMIT {
-        return Err(Error::bad_request(AGENT_ANSWER_REQUIRED).with_params(json!({ "max": ANSWER_LIMIT })));
-    }
-    let pool = kernel.db.pool();
-    let mut tx = pool.begin().await?;
-    let task = own_task(actor, queries::lock(&mut tx, task_id).await?)?;
-    if task.status != NEEDS_INFORMATION {
-        return Err(Error::conflict(AGENT_TASK_STATE_INVALID).with_params(json!({ "status": task.status })));
-    }
-    let prompt: Option<String> = sqlx::query_scalar("SELECT prompt FROM agent_questions WHERE id = $1 AND task_id = $2 AND status = 'OPEN' FOR UPDATE")
-        .bind(&input.question_id)
-        .bind(task_id)
-        .fetch_optional(&mut *tx)
-        .await?;
-    let prompt = prompt.ok_or_else(|| Error::not_found(AGENT_QUESTION_NOT_FOUND))?;
-    sqlx::query("UPDATE agent_questions SET status = 'ANSWERED', answer = $2, answered_at = now() WHERE id = $1")
-        .bind(&input.question_id)
-        .bind(answer)
-        .execute(&mut *tx)
-        .await?;
-    let content = json!({ "role": "user", "content": format!("Answer to \"{prompt}\": {answer}") });
-    queries::append_message(&mut tx, task_id, "user", &content).await?;
-    sqlx::query("UPDATE agent_tasks SET status = 'QUEUED', updated_at = now(), version = version + 1 WHERE id = $1")
-        .bind(task_id)
-        .execute(&mut *tx)
-        .await?;
-    audit::record(&mut tx, &actor.audit(), AuditEntry {
-        action: "agent.task_answer",
-        resource_type: "agent_task",
-        resource_id: task_id,
-        reason: None,
-        change: json!({ "questionId": input.question_id }),
-    })
-    .await?;
-    tx.commit().await?;
-    detail(kernel, actor, task_id).await
 }
 
 pub async fn cancel(kernel: &Kernel, actor: &Actor, task_id: &str) -> Result<AgentTaskDetailView> {

@@ -9,12 +9,15 @@ use serde_json::json;
 
 use super::media_queries;
 use super::queries;
+use super::scope::{self, RevisionScope};
 use super::view::{OfferRevisionSummaryView, OfferRevisionView};
 use crate::announcements::events;
 use crate::announcements::media_service;
 use crate::announcements::messages::{
-    OFFER_NOT_LIVE, OFFER_REVISION_NOT_FOUND, OFFER_REVISION_NOT_PENDING,
+    OFFER_NOT_LIVE, OFFER_PROPERTY_FEATURES_INHERITED, OFFER_REVISION_NOT_FOUND, OFFER_REVISION_NOT_PENDING,
 };
+use crate::announcements::service_create::linked_property;
+use crate::announcements::standalone_catalog;
 use crate::announcements::owner_view::OfferOwnerRow;
 use crate::announcements::proposal;
 use crate::announcements::service_scope::{locked_offer, owned_offer};
@@ -33,7 +36,7 @@ pub async fn to_view(
         let url = media_service::presign(&kernel.storage, media.storage_key.as_deref()).await;
         photos.push(media.into_view(url));
     }
-    Ok(row.into_view(offer.offer_kind.clone(), offer.property_id.clone(), photos))
+    Ok(row.into_view(offer.property_id.clone(), photos))
 }
 
 pub async fn list(
@@ -121,20 +124,23 @@ pub async fn update(
 ) -> Result<OfferRevisionView> {
     actor.ensure_writable()?;
     let pool = kernel.db.pool();
+    let offer_input = input.into_offer_input();
+    let change = scope::parse_change(&offer_input)?;
+    let expected_version = offer_input.expected_version;
     let patch = proposal::OfferPatch {
-        title_en: input.title_en,
-        title_fr: input.title_fr,
-        description_en: input.description_en,
-        description_fr: input.description_fr,
-        price: input.price,
-        price_on_request: input.price_on_request,
-        area_sqm: input.area_sqm,
-        plot_area_sqm: input.plot_area_sqm,
-        bedrooms: input.bedrooms,
-        bathrooms: input.bathrooms,
-        rooms: input.rooms,
-        document_type: input.document_type,
-        clear_fields: input.clear_fields,
+        title_en: offer_input.title_en,
+        title_fr: offer_input.title_fr,
+        description_en: offer_input.description_en,
+        description_fr: offer_input.description_fr,
+        price: offer_input.price,
+        price_on_request: offer_input.price_on_request,
+        area_sqm: offer_input.area_sqm,
+        plot_area_sqm: offer_input.plot_area_sqm,
+        bedrooms: offer_input.bedrooms,
+        bathrooms: offer_input.bathrooms,
+        rooms: offer_input.rooms,
+        document_type: offer_input.document_type,
+        clear_fields: offer_input.clear_fields,
     };
     let mut tx = pool.begin().await?;
     let offer = locked_offer(&mut tx, actor, owner_id, offer_id, OFFERS_WRITE).await?;
@@ -143,11 +149,23 @@ pub async fn update(
         return Err(Error::conflict(OFFER_REVISION_NOT_PENDING)
             .with_params(json!({ "status": revision.status })));
     }
-    if revision.version != input.expected_version {
+    if revision.version != expected_version {
         return Err(Error::conflict(
             crate::announcements::messages::OFFER_REVISION_VERSION_CONFLICT,
         )
-        .with_params(json!({ "expected": input.expected_version, "actual": revision.version })));
+        .with_params(json!({ "expected": expected_version, "actual": revision.version })));
+    }
+    let scope_before = RevisionScope::from_row(&revision);
+    let scope_after = scope_before.clone().with_change(change);
+    if offer.property_id.is_some() && scope_after.features != scope_before.features {
+        return Err(Error::conflict(OFFER_PROPERTY_FEATURES_INHERITED));
+    }
+    if offer.property_id.is_none() {
+        standalone_catalog::ensure_catalog(pool, &scope_after.features, &scope_after.offer_kind, true).await?;
+    } else if scope_after.offer_kind != scope_before.offer_kind {
+        if let Some(property_id) = offer.property_id.as_deref() {
+            linked_property(pool, actor, owner_id, &scope_after.offer_kind, property_id, offer_id).await?;
+        }
     }
     let current = proposal::OfferContent {
         title_en: revision.title_en.clone(),
@@ -164,7 +182,7 @@ pub async fn update(
         document_type: revision.document_type.clone(),
     };
     let content = proposal::apply(current, patch)?;
-    queries::update_content(&mut tx, revision_id, revision.version, &content).await?;
+    queries::update_content(&mut tx, revision_id, revision.version, &content, &scope_after).await?;
     if queries::mark_submitted(&mut tx, revision_id).await? {
         let owner_user = events::owner_user(&mut tx, owner_id).await?;
         outbox::enqueue(

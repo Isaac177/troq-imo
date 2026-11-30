@@ -7,10 +7,14 @@ use super::view::OfferRevisionRow;
 use crate::announcements::messages::{OFFER_REVISION_NOT_FOUND, OFFER_REVISION_VERSION_CONFLICT};
 use crate::announcements::owner_view::OfferOwnerRow;
 use crate::announcements::proposal::OfferContent;
+use crate::announcements::standalone_queries;
+use super::scope::RevisionScope;
 
 const COLUMNS: &str = r#"id, owner_id, offer_id, status, title_en, title_fr, description_en,
     description_fr, price_cdf, price_on_request, price_period, area_sqm::float8 AS area_sqm,
     plot_area_sqm::float8 AS plot_area_sqm, bedrooms, bathrooms, rooms, document_type,
+    offer_kind, property_type, neighborhood, address_line, latitude::float8 AS latitude,
+    longitude::float8 AS longitude, amenities, house_rules_en, house_rules_fr, pets_policy, smoking_policy,
     proposed_by_user_id, decided_by_user_id, decision_reason_code, decision_guidance, decided_at, submitted_at,
     version, created_at, updated_at,
     (SELECT COUNT(*) FROM offer_revision_media m WHERE m.revision_id = offer_revisions.id AND m.status = 'READY') AS photo_count"#;
@@ -92,12 +96,16 @@ pub async fn insert(
     user_id: &str,
 ) -> Result<String> {
     let id = new_id("orev");
+    let features = standalone_queries::stored_features(tx, &offer.id).await?;
     sqlx::query(
         r#"INSERT INTO offer_revisions (id, owner_id, offer_id, status, title_en, title_fr,
            description_en, description_fr, price_cdf, price_on_request, price_period, area_sqm, plot_area_sqm,
-           bedrooms, bathrooms, rooms, document_type, proposed_by_user_id)
+           bedrooms, bathrooms, rooms, document_type, proposed_by_user_id,
+           offer_kind, property_type, neighborhood, address_line, latitude, longitude, amenities,
+           house_rules_en, house_rules_fr, pets_policy, smoking_policy)
            VALUES ($1, $2, $3, $4, 'PENDING', $5, $6, $7, $8, $9, $10, $11, $12::float8, $13::float8,
-                   $14::smallint, $15::smallint, $16::smallint, $17, $18)"#,
+                   $14::smallint, $15::smallint, $16::smallint, $17, $18,
+                   $19, $20, $21, $22, $23::float8, $24::float8, $25, $26, $27, $28, $29)"#,
     )
     .bind(&id)
     .bind(&offer.city_id)
@@ -117,6 +125,17 @@ pub async fn insert(
     .bind(content.rooms)
     .bind(content.document_type.as_deref())
     .bind(user_id)
+    .bind(&offer.offer_kind)
+    .bind(features.property_type.as_deref())
+    .bind(&features.neighborhood)
+    .bind(&features.address_line)
+    .bind(features.latitude())
+    .bind(features.longitude())
+    .bind(features.amenities_json())
+    .bind(&features.house_rules_en)
+    .bind(&features.house_rules_fr)
+    .bind(features.pets_policy.as_deref())
+    .bind(features.smoking_policy.as_deref())
     .execute(&mut **tx)
     .await?;
     Ok(id)
@@ -147,11 +166,16 @@ pub async fn update_content(
     revision_id: &str,
     expected: i32,
     content: &OfferContent,
+    scope: &RevisionScope,
 ) -> Result<()> {
+    let features = &scope.features;
     let updated = sqlx::query(
         r#"UPDATE offer_revisions SET title_en = $3, title_fr = $4, description_en = $5, description_fr = $6,
            price_cdf = $7, price_on_request = $8, area_sqm = $9::float8, plot_area_sqm = $10::float8,
            bedrooms = $11::smallint, bathrooms = $12::smallint, rooms = $13::smallint, document_type = $14,
+           offer_kind = $15, price_period = $16, property_type = $17, neighborhood = $18, address_line = $19,
+           latitude = $20::float8, longitude = $21::float8, amenities = $22, house_rules_en = $23,
+           house_rules_fr = $24, pets_policy = $25, smoking_policy = $26,
            version = version + 1, updated_at = now()
            WHERE id = $1 AND version = $2"#,
     )
@@ -169,6 +193,18 @@ pub async fn update_content(
     .bind(content.bathrooms)
     .bind(content.rooms)
     .bind(content.document_type.as_deref())
+    .bind(&scope.offer_kind)
+    .bind(scope.period())
+    .bind(features.property_type.as_deref())
+    .bind(&features.neighborhood)
+    .bind(&features.address_line)
+    .bind(features.latitude())
+    .bind(features.longitude())
+    .bind(scope.amenities_json())
+    .bind(&features.house_rules_en)
+    .bind(&features.house_rules_fr)
+    .bind(features.pets_policy.as_deref())
+    .bind(features.smoking_policy.as_deref())
     .execute(&mut **tx)
     .await?;
     if updated.rows_affected() == 0 {

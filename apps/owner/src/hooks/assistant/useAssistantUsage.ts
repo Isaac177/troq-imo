@@ -43,7 +43,7 @@ export const useAssistantUsage = (ownerId: string, refreshKey: number) => {
     tokensPerCreditValue: usage?.tokensPerCredit ?? 0,
     balanceExact: number.format(credits),
     state: credits <= 0 ? t('usageEmpty') : remainingPercent <= 20 ? t('usageLow') : remainingPercent <= 50 ? t('usageHalf') : t('usageGood'),
-    cardLabels: { title: t('usageCardTitle'), left: t('usageLeft'), bought: t('usageBought'), price: t('usagePrice'), tokens: t('usageTokensPer'), unit: t('usageUnit') },
+    cardLabels: { title: t('usageCardTitle'), remaining: t('usageRemaining'), bought: t('usageBought'), price: t('usagePrice'), tokens: t('usageTokensPer'), unit: t('usageUnit') },
     labels: { title: t('usageTitle'), unit: t('usageUnit'), reached: t('usageLimitReached'), buy: t('usageBuy') },
   };
 };

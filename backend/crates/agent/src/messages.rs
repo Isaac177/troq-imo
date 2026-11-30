@@ -6,6 +6,7 @@ pub const AGENT_TASK_STATE_INVALID: ErrorCode = ErrorCode::new("AGENT_TASK_STATE
 pub const AGENT_REQUEST_REQUIRED: ErrorCode = ErrorCode::new("AGENT_REQUEST_REQUIRED");
 pub const AGENT_REQUEST_TOO_LONG: ErrorCode = ErrorCode::new("AGENT_REQUEST_TOO_LONG");
 pub const AGENT_ANSWER_REQUIRED: ErrorCode = ErrorCode::new("AGENT_ANSWER_REQUIRED");
+pub const AGENT_ANSWER_INVALID: ErrorCode = ErrorCode::new("AGENT_ANSWER_INVALID");
 pub const AGENT_QUESTION_NOT_FOUND: ErrorCode = ErrorCode::new("AGENT_QUESTION_NOT_FOUND");
 pub const AGENT_ATTACHMENT_INVALID: ErrorCode = ErrorCode::new("AGENT_ATTACHMENT_INVALID");
 pub const AGENT_ATTACHMENT_LIMIT: ErrorCode = ErrorCode::new("AGENT_ATTACHMENT_LIMIT");

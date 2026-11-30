@@ -8,6 +8,7 @@ mod media_service;
 mod property_photos;
 mod queries;
 mod readiness;
+mod scope;
 mod service;
 mod view;
 

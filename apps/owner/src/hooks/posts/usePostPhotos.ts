@@ -17,7 +17,7 @@ export const usePostPhotos = ({ post, ownerId, ensure, onChanged }: Props) => {
   const { client } = useSession();
   const [photos, setPhotos] = useState<PostPhoto[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (!offerId) {
@@ -26,14 +26,15 @@ export const usePostPhotos = ({ post, ownerId, ensure, onChanged }: Props) => {
     }
     const result = await listPostPhotos(client, owner, offerId);
     if (result.error) {
-      setError(labels.error(result.error));
+      setErrorCode(result.error);
       return;
     }
+    setErrorCode(null);
     setPhotos([...(result.data ?? [])].sort((left, right) => left.position - right.position));
-  }, [client, owner, offerId, labels]);
+  }, [client, owner, offerId]);
 
   useEffect(() => {
-    setError(null);
+    setErrorCode(null);
     setLoading(true);
     void load().finally(() => setLoading(false));
   }, [load, version]);
@@ -91,7 +92,7 @@ export const usePostPhotos = ({ post, ownerId, ensure, onChanged }: Props) => {
     return result.error ?? null;
   };
 
-  return { photos: manager, loading, error, refresh, attachReuse, t: labels.translate, altFor: (photo: PostPhoto) => (labels.language === 'fr' ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || photo.fileName };
+  return { photos: manager, loading, error: errorCode ? labels.error(errorCode) : null, refresh, attachReuse, t: labels.translate, altFor: (photo: PostPhoto) => (labels.language === 'fr' ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || photo.fileName };
 };
 
 export type PostPhotosView = ReturnType<typeof usePostPhotos>;

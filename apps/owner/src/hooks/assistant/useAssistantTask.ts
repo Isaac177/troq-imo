@@ -4,7 +4,8 @@ import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
 import { parseObservation } from '@/utils/assistant/observation';
 import { useAssistantLabels } from '@/hooks/assistant/useAssistantLabels';
-import { answerAssistantTask, cancelAssistantTask, forgetAssistantTask, getAssistantTask, retryAssistantTask } from '@/services/assistant/assistant.api';
+import { answerAssistantTask, answerAssistantTasks, cancelAssistantTask, forgetAssistantTask, getAssistantTask, retryAssistantTask } from '@/services/assistant/assistant.api';
+import { useQuestionForm } from '@/hooks/assistant/useQuestionForm';
 import { listCities } from '@/services/properties/properties.api';
 import type { AssistantDetail, AssistantResult } from '@/types/assistant/assistant';
 
@@ -102,6 +103,23 @@ export const useAssistantTask = () => {
 
   const openQuestions = detail?.questions.filter((question) => question.status === 'OPEN') ?? [];
   const firstQuestion = openQuestions[0] ?? null;
+  const questionForm = useQuestionForm({
+    questions: openQuestions,
+    translate: t,
+    onSubmit: async (items) => {
+      setBusy(true);
+      try {
+        const result = await answerAssistantTasks(client, taskId, items);
+        apply(result);
+        return Boolean(result.data);
+      } catch {
+        setError(labels.error(null));
+        return false;
+      } finally {
+        setBusy(false);
+      }
+    },
+  });
   const forget = async () => {
     setBusy(true);
     try {
@@ -149,6 +167,7 @@ export const useAssistantTask = () => {
     canCancel: ['QUEUED', 'WORKING', 'NEEDS_INFORMATION'].includes(status),
     canRetry: status === 'FAILED',
     openQuestions,
+    questionForm,
     errorLabel: detail?.task.errorCode ? labels.error(detail.task.errorCode) : '',
     observations: (detail?.observations ?? []).map((item) => {
       const parsed = parseObservation(item.observation);

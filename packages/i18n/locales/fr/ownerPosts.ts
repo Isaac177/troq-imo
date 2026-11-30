@@ -1,6 +1,8 @@
 import { ownerPostsFields } from './ownerPostsFields';
 import type { OwnerPostsLocale } from '../en/ownerPosts';
 
+import { ownerPostsErrors } from './ownerPostsErrors';
+
 export const ownerPosts: OwnerPostsLocale = {
   ...ownerPostsFields,
   invalidPropertyNumber: 'Saisissez une valeur valide dans la plage autorisée.',
@@ -259,6 +261,7 @@ export const ownerPosts: OwnerPostsLocale = {
     OTHER: 'Autre motif',
   },
   errors: {
+    ...ownerPostsErrors,
     PROPERTY_TYPE_REQUIRED_FIELD_MISSING: 'Renseignez les champs obligatoires pour ce type de propriété.',
     PROPERTY_TYPE_FIELD_NOT_ALLOWED: 'Retirez les champs qui ne correspondent pas à ce type de propriété.',
     PROPERTY_TYPE_INACTIVE: 'Ce type de propriété n’est plus disponible.',
@@ -279,11 +282,6 @@ export const ownerPosts: OwnerPostsLocale = {
     OFFER_MEDIA_CONTENT_INVALID: 'Cette photo n’a pas pu être utilisée.',
     OFFER_MEDIA_MIME_TYPE_INVALID: 'Utilisez une photo JPEG ou PNG.',
     OFFER_OWNER_NOT_ACTIVE: 'Votre compte propriétaire n’est pas actif.',
-        OFFER_PROPERTY_TYPE_UNKNOWN: 'Ce type de bien n’existe pas.',
-    OFFER_NEIGHBORHOOD_REQUIRED: 'Indiquez le quartier de l’annonce.',
-    OFFER_POST_INCOMPLETE: 'Complétez d’abord l’annonce : {{missing}}',
-    OFFER_STANDALONE_REVISION_UNSUPPORTED: 'L’emplacement et les caractéristiques d’une annonce en ligne sans bien ne peuvent pas être modifiés. Mettez d’abord l’annonce en pause.',
-    OFFER_PROPERTY_FEATURES_INHERITED: 'Cette annonce utilise les informations de son bien. Modifiez-les sur le bien.',
     OFFER_PROPERTY_INCOMPLETE: 'Complétez d’abord la propriété : {{missing}}',
     OFFER_KIND_CONFLICT: 'Cette propriété a déjà une annonce active de l’autre type.',
     OFFER_NOT_LIVE: 'Seule une annonce en ligne peut recevoir une révision.',

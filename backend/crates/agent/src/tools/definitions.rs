@@ -11,12 +11,14 @@ fn tool(name: &str, description: &str, properties: Value, required: &[&str]) -> 
     })
 }
 
+const DESCRIPTION_RULE: &str = "At least 100 words, in two or three plain paragraphs. Describe the setting and surroundings, the rooms and layout, the condition, and what the buyer or tenant gets. Use only facts you know, and write the same content in the other language.";
+
 fn post_fields() -> Value {
     json!({
         "titleEn": { "type": "string" },
         "titleFr": { "type": "string" },
-        "descriptionEn": { "type": "string" },
-        "descriptionFr": { "type": "string" },
+        "descriptionEn": { "type": "string", "description": DESCRIPTION_RULE },
+        "descriptionFr": { "type": "string", "description": DESCRIPTION_RULE },
         "price": { "type": "string", "description": "Amount in CDF as digits only. Leave empty when priceOnRequest is true." },
         "priceOnRequest": { "type": "boolean", "description": "Set true when the owner says the price is on request. The price is then not shown and must not be invented." },
         "areaSqm": { "type": "number" },
@@ -93,7 +95,7 @@ pub fn definitions() -> Vec<Value> {
             "Create a property draft for the owner. Use only facts the owner stated. Never invent a location, area or legal document.",
             json!({
                 "nameEn": { "type": "string" }, "nameFr": { "type": "string" },
-                "descriptionEn": { "type": "string" }, "descriptionFr": { "type": "string" },
+                "descriptionEn": { "type": "string", "description": DESCRIPTION_RULE }, "descriptionFr": { "type": "string", "description": DESCRIPTION_RULE },
                 "addressLine": { "type": "string" }, "neighborhood": { "type": "string" },
                 "amenities": { "type": "array", "items": { "type": "string" } },
                 "houseRulesEn": { "type": "string" }, "houseRulesFr": { "type": "string" },
@@ -140,9 +142,36 @@ pub fn definitions() -> Vec<Value> {
         ),
         tool(
             "ask_owner",
-            "Ask the owner one question that only they can answer, then stop. Use it for price, exact location, legal document, ownership or any missing fact.",
-            json!({ "prompt": { "type": "string" }, "field": { "type": "string" } }),
-            &["prompt"],
+            "Ask the owner every question you still need, in one call, then stop. Each question has a kind: NUMBER for counts and measures (area, bedrooms, bathrooms, price, deposit), SINGLE for one choice from options, MULTI for several choices from options, TEXT for names, addresses and other words. Give options for SINGLE and MULTI only. Use it for price, exact location, legal document, ownership or any missing fact.",
+            json!({
+                "questions": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "prompt": { "type": "string" },
+                            "field": { "type": "string" },
+                            "kind": { "type": "string", "enum": ["TEXT", "NUMBER", "SINGLE", "MULTI"] },
+                            "unit": { "type": "string" },
+                            "options": {
+                                "type": "array",
+                                "maxItems": 12,
+                                "items": {
+                                    "type": "object",
+                                    "properties": { "value": { "type": "string" }, "label": { "type": "string" } },
+                                    "required": ["value", "label"],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "required": ["prompt", "kind"],
+                        "additionalProperties": false
+                    }
+                }
+            }),
+            &["questions"],
         ),
         tool("finish", "End the task with a short plain summary for the owner of what was done and what remains.", json!({ "summary": { "type": "string" } }), &["summary"]),
     ]

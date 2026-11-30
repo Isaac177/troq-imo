@@ -19,8 +19,8 @@ export default function PropertyCreateForm({ view }: Props) {
     { key: 'facts', label: labels.sectionType },
     { key: 'location', label: labels.sectionLocation },
     { key: 'amenities', label: labels.sectionAmenities },
-    { key: 'descriptions', label: labels.sectionDescriptions },
     { key: 'contact', label: labels.sectionContact },
+    { key: 'descriptions', label: labels.sectionWriting },
   ];
   return (
     <div className="flex flex-col gap-4">
@@ -71,13 +71,13 @@ export default function PropertyCreateForm({ view }: Props) {
             <h2 className="text-body font-semibold">{labels.sectionAmenities}</h2>
             <AmenityPicker view={view.amenities} value={view.profile.values.amenities} />
           </section>
-          <section id="section-descriptions" className="flex scroll-mt-20 flex-col gap-3">
-            <h2 className="text-body font-semibold">{labels.sectionDescriptions}</h2>
-            <PropertyCreateDescriptions view={view} />
-          </section>
           <section id="section-contact" className="flex scroll-mt-20 flex-col gap-3">
             <h2 className="text-body font-semibold">{labels.sectionContact}</h2>
             <PropertyContactSection profile={view.profile} labels={{ contactPrivacy: labels.contactPrivacy, guestContactPhone: labels.guestContactPhone, guestContactEmail: labels.guestContactEmail, invalidEmail: labels.invalidEmail, houseRulesEn: labels.houseRulesEn, houseRulesFr: labels.houseRulesFr, petsPolicy: labels.petsPolicy, smokingPolicy: labels.smokingPolicy }} hints={{ houseRulesEn: view.assist.hintFor('houseRulesEn'), houseRulesFr: view.assist.hintFor('houseRulesFr') }} petsOptions={labels.petsOptions} smokingOptions={labels.smokingOptions} />
+          </section>
+          <section id="section-descriptions" className="flex scroll-mt-20 flex-col gap-3">
+            <h2 className="text-body font-semibold">{labels.sectionWriting}</h2>
+            <PropertyCreateDescriptions view={view} />
           </section>
           <PropertyCompletenessCard percentage={view.completeness.percentage} missing={view.completeness.missing} labels={{ title: labels.completeness, missing: labels.completenessMissing, sections: labels.completenessSections, items: labels.completenessItems }} />
         </div>

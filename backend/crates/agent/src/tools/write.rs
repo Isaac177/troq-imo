@@ -1,6 +1,7 @@
 use serde_json::{json, Value};
 
 use super::context::{offer_scope, owner_id, property_scope};
+use super::description_length;
 use super::{text, ToolContext, ToolOutcome};
 use crate::evidence::{self, CheckedEvidence, EvidenceError};
 use crate::queries;
@@ -67,6 +68,7 @@ pub async fn create_property(
     let name = text(arguments, "nameEn")
         .or_else(|| text(arguments, "nameFr"))
         .ok_or_else(invalid)?;
+    description_length::check(arguments)?;
     let body = with_defaults(
         arguments,
         json!({
@@ -93,6 +95,7 @@ pub async fn create_property(
 }
 
 pub async fn create_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
+    description_length::check(arguments)?;
     let standalone = arguments
         .get("standalone")
         .and_then(Value::as_bool)
@@ -124,6 +127,7 @@ pub async fn create_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<Too
 
 pub async fn update_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
     let offer_id = offer_scope(ctx, arguments).ok_or_else(invalid)?;
+    description_length::check(arguments)?;
     let current =
         domain::announcements::offer_detail(ctx.kernel, ctx.actor, owner_id(ctx), &offer_id)
             .await

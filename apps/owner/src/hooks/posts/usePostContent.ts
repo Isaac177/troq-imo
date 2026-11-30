@@ -1,5 +1,9 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { formatNumber } from '@mungini/utils';
+import { useSession } from '@mungini/session';
+import { getProduct } from '@/services/product/product.api';
+import type { ProductSummary } from '@/types/product/product';
 import { usePostDocumentTypes } from '@/hooks/posts/usePostDocumentTypes';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 import { usePostPropertyFacts } from '@/hooks/posts/usePostPropertyFacts';
@@ -8,6 +12,7 @@ import type { Post } from '@/types/posts/posts';
 type Raw = number | string | null | undefined;
 export type PostFact = { key: string; label: string; value: string; sourceText: string };
 export type PostLine = { label: string; text: string };
+export type PostAmenity = { code: string; name: string; icon: string };
 
 const isSet = (value: Raw) => value !== null && value !== undefined && value !== '';
 
@@ -18,9 +23,25 @@ export const usePostContent = (post: Post) => {
   const t = labels.translate;
   const language = i18n.language;
   const fr = language.startsWith('fr');
-  const { property, amenityNames } = usePostPropertyFacts(post.propertyId, language);
+  const { client } = useSession();
+  const [product, setProduct] = useState<ProductSummary | null>(null);
+  const { property, amenityNames, amenityIcons } = usePostPropertyFacts(post.propertyId, language);
   const documents = usePostDocumentTypes('');
   const documentLabel = (code: string) => documents.options.find((item) => item.value === code)?.label ?? code;
+
+  useEffect(() => {
+    let active = true;
+    void getProduct(client).then((value) => {
+      if (active) setProduct(value);
+    }).catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [client]);
+
+  const typeCode = post.propertyType || property?.propertyType || '';
+  const typeEntry = product?.propertyTypes.find((item) => item.code === typeCode) ?? null;
+  const typeName = typeEntry ? (fr ? typeEntry.nameFr || typeEntry.nameEn : typeEntry.nameEn || typeEntry.nameFr) : typeCode;
 
   const fact = (key: string, label: string, own: Raw, effective: Raw, format: (value: Raw) => string, documentFormat = false): PostFact => {
     const hasOwn = isSet(own);
@@ -37,6 +58,7 @@ export const usePostContent = (post: Post) => {
   const count = (value: Raw) => formatNumber(value, language, 0);
 
   const facts: PostFact[] = [
+    { key: 'propertyType', label: t('propertyType'), value: typeName || editor('notStated'), sourceText: post.propertyType ? editor('fromPost') : property?.propertyType ? editor('fromProperty') : '' },
     fact('area', t('area'), post.areaSqm, post.effectiveAreaSqm, area),
     fact('plotArea', t('plotArea'), post.plotAreaSqm, post.effectivePlotAreaSqm, area),
     fact('bedrooms', t('bedrooms'), post.bedrooms, post.effectiveBedrooms, count),
@@ -55,13 +77,15 @@ export const usePostContent = (post: Post) => {
     { label: t('descriptionEn'), text: post.descriptionEn },
     { label: t('descriptionFr'), text: post.descriptionFr },
   ].filter((line) => line.text);
-  const amenities = post.amenities.map((code) => amenityNames[code] ?? code);
+  const amenities: PostAmenity[] = post.amenities.map((code) => ({ code, name: amenityNames[code] ?? code, icon: amenityIcons[code] ?? '' }));
   const rules: PostLine[] = [
-    { label: t('houseRules'), text: fr ? post.houseRulesFr || post.houseRulesEn : post.houseRulesEn || post.houseRulesFr },
+    { label: t('houseRulesEn'), text: post.houseRulesEn },
+    { label: t('houseRulesFr'), text: post.houseRulesFr },
     { label: t('petsPolicy'), text: post.petsPolicy ? t(`petsOptions.${post.petsPolicy}`) : '' },
     { label: t('smokingPolicy'), text: post.smokingPolicy ? t(`smokingOptions.${post.smokingPolicy}`) : '' },
   ].filter((line) => line.text);
   const place: PostLine[] = [
+    { label: t('city'), text: post.city },
     { label: t('neighborhood'), text: post.neighborhood },
     { label: t('addressLine'), text: post.addressLine },
   ].filter((line) => line.text);

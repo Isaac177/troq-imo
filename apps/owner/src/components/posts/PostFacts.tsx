@@ -1,3 +1,4 @@
+import PropertyAmenities from '@/components/properties/PropertyAmenities';
 import type { PostContentView } from '@/hooks/posts/usePostContent';
 
 type Props = { view: PostContentView };
@@ -28,16 +29,7 @@ export default function PostFacts({ view }: Props) {
           </dl>
         </div>
       ) : null}
-      {view.amenities.length > 0 ? (
-        <div className="flex flex-col gap-2">
-          <p className="text-body font-semibold text-foreground">{view.labels.amenities}</p>
-          <ul className="flex flex-wrap gap-1">
-            {view.amenities.map((name) => (
-              <li key={name} className="rounded-md bg-muted px-2 py-1 text-label text-muted-foreground">{name}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      <PropertyAmenities title={view.labels.amenities} items={view.amenities} />
       {view.rules.map((line) => (
         <div key={line.label} className="flex flex-col gap-0.5">
           <p className="text-label text-muted-foreground">{line.label}</p>

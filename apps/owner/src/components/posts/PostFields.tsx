@@ -15,7 +15,7 @@ type Props = {
   documentOptions: SelectOption[];
   documentPlaceholder: string;
   inherited?: InheritedHints;
-  hints?: Partial<Record<'titleEn' | 'titleFr' | 'descriptionEn' | 'descriptionFr', FormHint | null>>;
+  hints?: Partial<Record<'titleEn' | 'titleFr', FormHint | null>>;
 };
 
 export default function PostFields({ fields, visible, labels, disabled, badges, documentOptions, documentPlaceholder, inherited = {}, hints = {} }: Props) {
@@ -87,16 +87,6 @@ export default function PostFields({ fields, visible, labels, disabled, badges, 
           </div>
         ) : null}
       </div>
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {labels.descriptionEn}
-        <Textarea rows={3} value={values.descriptionEn} onChange={(event) => set('descriptionEn')(event.target.value)} disabled={disabled} aria-label={labels.descriptionEn} />
-        {hints.descriptionEn ? <AiFieldHint text={hints.descriptionEn.text} busy={hints.descriptionEn.busy} onClick={hints.descriptionEn.onClick} /> : null}
-      </label>
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {labels.descriptionFr}
-        <Textarea rows={3} value={values.descriptionFr} onChange={(event) => set('descriptionFr')(event.target.value)} disabled={disabled} aria-label={labels.descriptionFr} />
-        {hints.descriptionFr ? <AiFieldHint text={hints.descriptionFr.text} busy={hints.descriptionFr.busy} onClick={hints.descriptionFr.onClick} /> : null}
-      </label>
     </div>
   );
 }

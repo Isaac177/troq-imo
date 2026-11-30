@@ -1,5 +1,7 @@
 import { ownerPostsFields } from './ownerPostsFields';
 
+import { ownerPostsErrors } from './ownerPostsErrors';
+
 export const ownerPosts = {
   ...ownerPostsFields,
   invalidPropertyNumber: 'Enter a valid value within the allowed range.',
@@ -258,6 +260,7 @@ export const ownerPosts = {
     OTHER: 'Other reason',
   },
   errors: {
+    ...ownerPostsErrors,
     PROPERTY_TYPE_REQUIRED_FIELD_MISSING: 'Complete the required fields for this property type.',
     PROPERTY_TYPE_FIELD_NOT_ALLOWED: 'Remove fields that do not apply to this property type.',
     PROPERTY_TYPE_INACTIVE: 'This property type is no longer available.',
@@ -278,11 +281,6 @@ export const ownerPosts = {
     OFFER_MEDIA_CONTENT_INVALID: 'This photo could not be used.',
     OFFER_MEDIA_MIME_TYPE_INVALID: 'Use a JPEG or PNG photo.',
     OFFER_OWNER_NOT_ACTIVE: 'Your owner account is not active.',
-        OFFER_PROPERTY_TYPE_UNKNOWN: 'This property type does not exist.',
-    OFFER_NEIGHBORHOOD_REQUIRED: 'Enter the neighborhood of the post.',
-    OFFER_POST_INCOMPLETE: 'Complete the post first: {{missing}}',
-    OFFER_STANDALONE_REVISION_UNSUPPORTED: 'The location and features of a live post without a property cannot be changed. Pause the post first.',
-    OFFER_PROPERTY_FEATURES_INHERITED: 'This post uses the facts of its property. Change them on the property.',
     OFFER_PROPERTY_INCOMPLETE: 'Complete the property first: {{missing}}',
     OFFER_KIND_CONFLICT: 'This property already has an active post of the other kind.',
     OFFER_NOT_LIVE: 'Only a live post can receive a revision.',

@@ -6325,10 +6325,13 @@ export interface components {
             value: string;
         };
         AgentFieldAssistInput: {
+            current?: components["schemas"]["AgentFieldValue"][];
             draftId?: string | null;
             fields: string[];
+            history?: string[];
             known?: components["schemas"]["AgentFieldValue"][];
             mode: string;
+            offerId?: string | null;
             ownerId: string;
             propertyId?: string | null;
             sourceText?: string | null;

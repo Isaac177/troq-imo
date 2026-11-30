@@ -18,6 +18,10 @@ export const ownerPostEditor = {
   draftSaved: 'Draft saved.',
   draftFailed: 'The draft could not be saved.',
   discardDraft: 'Discard draft',
+  refineLabel: 'Ask the AI to change this text',
+  refinePlaceholder: 'For example: make it shorter, mention the garden, remove the rule about visitors',
+  refineSubmit: 'Revise',
+  sectionWriting: 'Descriptions and house rules',
   notStated: 'Not stated',
 };
 

@@ -94,7 +94,7 @@ export const useAssistantHistory = () => {
     askForget: (task: AssistantTask) => setForgetTarget(task),
     cancelForget: () => setForgetTarget(null),
     forgetOpen: forgetTarget !== null, forgetBusy, confirmForget,
-    labels: { title: t('previousChats'), refresh: t('refresh'), previous: t('previous'), next: t('next'), empty: t('emptyHistory'), forget: t('forgetAction'), forgetTitle: t('forgetTitle'), forgetBody: t('forgetBody'), forgetConfirm: t('forgetConfirm') },
+    labels: { title: t('allChats'), recent: t('recentChats'), seeAll: t('seeAllChats'), back: t('backToAssistant'), refresh: t('refresh'), previous: t('previous'), next: t('next'), empty: t('emptyHistory'), forget: t('forgetAction'), forgetTitle: t('forgetTitle'), forgetBody: t('forgetBody'), forgetConfirm: t('forgetConfirm') },
   };
 };
 

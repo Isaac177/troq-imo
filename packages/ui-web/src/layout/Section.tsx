@@ -7,11 +7,13 @@ type SectionProps = {
   actions?: ReactNode;
   children: ReactNode;
   className?: string;
+  bodyClassName?: string;
 };
 
-export const Section = ({ title, description, actions, children, className }: SectionProps) => (
+export const Section = ({ title, description, actions, children, className, bodyClassName }: SectionProps) => (
   <Panel
     className={className}
+    bodyClassName={bodyClassName}
     header={
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">

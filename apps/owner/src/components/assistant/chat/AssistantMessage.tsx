@@ -4,7 +4,7 @@ import { textTones } from '@mungini/theme/tones';
 import AssistantProcess from '@/components/assistant/process/AssistantProcess';
 import EvidenceList from '@/components/assistant/EvidenceList';
 import ObservationList from '@/components/assistant/chat/ObservationList';
-import QuestionCard from '@/components/assistant/chat/QuestionCard';
+import QuestionForm from '@/components/assistant/chat/QuestionForm';
 import ReplyCard from '@/components/assistant/chat/ReplyCard';
 import ResultLinks from '@/components/assistant/chat/ResultLinks';
 import type { AssistantProcessView } from '@/hooks/assistant/useAssistantProcess';
@@ -26,7 +26,7 @@ export default function AssistantMessage({ view, process }: Props) {
         <AssistantProcess view={process} />
         {view.errorLabel ? <p role="alert" className={cn('animate-rise text-body', textTones.problem)}>{view.errorLabel}</p> : null}
         {summary ? <ReplyCard text={summary} copyLabel={t('copy')} copiedLabel={t('copied')} /> : null}
-        {view.openQuestions.map((question) => <QuestionCard key={question.id} prompt={question.prompt} />)}
+        {view.openQuestions.length > 0 ? <QuestionForm view={view.questionForm} /> : null}
         <ResultLinks links={detail.links.map((link) => ({ key: `${link.recordType}-${link.recordId}`, route: link.route, label: view.linkLabel(link.recordType) }))} />
         <ObservationList items={view.observations} title={t('observations')} note={t('observationsNote')} featuresLabel={t('features')} issuesLabel={t('issues')} confidenceLabel={t('confidence')} />
         {detail.evidence.length > 0 ? <EvidenceList recordType="offer" recordId={detail.task.id} preloaded={detail.evidence} onChanged={view.refresh} /> : null}

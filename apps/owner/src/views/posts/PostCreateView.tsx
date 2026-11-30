@@ -10,7 +10,7 @@ export default function PostCreateView() {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <Button asChild variant="ghost" size="sm" className="self-start"><Link to={page.backHref}><ArrowLeft aria-hidden="true" />{t('back')}</Link></Button>
-      <Section title={t('createTitle')}><PostCreateForm page={page} /></Section>
+      <Section title={t('createTitle')} bodyClassName="overflow-visible"><PostCreateForm page={page} /></Section>
     </div>
   );
 }

@@ -15,7 +15,7 @@ export default function HistoryGrid({ view }: Props) {
       {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
       {view.loading && view.items.length === 0 ? <Skeleton shape="block" className="h-24" /> : null}
       {!view.loading && view.items.length === 0 && !view.error ? <p className="text-body text-muted-foreground">{view.labels.empty}</p> : null}
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="flex flex-col">
         {view.items.map((item, index) => <HistoryCard key={item.id} item={item} view={view} index={index} />)}
       </ul>
       {view.pages > 1 ? (

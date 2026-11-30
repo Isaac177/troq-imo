@@ -4,6 +4,7 @@ use serde_json::json;
 use sqlx::{Postgres, Transaction};
 
 use super::media_queries;
+use super::scope::RevisionScope;
 use super::view::OfferRevisionRow;
 use crate::announcements::messages::{
     OFFER_DESCRIPTION_REQUIRED, OFFER_INVALID_KIND, OFFER_OWNER_NOT_ACTIVE, OFFER_PHOTO_REQUIRED,
@@ -11,7 +12,7 @@ use crate::announcements::messages::{
     OFFER_PROPERTY_TYPE_REQUIRED, OFFER_PROPERTY_UNAVAILABLE,
 };
 use crate::announcements::owner_view::OfferOwnerRow;
-use crate::announcements::{kind_conflict, query_owner, readiness, standalone_queries, validators};
+use crate::announcements::{kind_conflict, query_owner, readiness, validators};
 use crate::properties::property_types::types::PropertyTypeFields;
 
 pub async fn ensure_revision_ready(
@@ -43,7 +44,7 @@ pub async fn ensure_revision_ready(
     match offer.property_id.as_deref() {
         Some(property_id) => ensure_linked_revision_ready(tx, offer, revision, property_id, city).await,
         None => {
-            let features = standalone_queries::stored_features(tx, &offer.id).await?;
+            let features = RevisionScope::from_row(revision).features;
             let fields = PropertyTypeFields {
                 property_type: features.property_type.clone(),
                 area_sqm: revision.area_sqm,
@@ -57,7 +58,7 @@ pub async fn ensure_revision_ready(
             let photo_ready = media_queries::ready_count(tx, &revision.id).await? > 0;
             readiness::ensure_standalone_ready(
                 tx,
-                &offer.offer_kind,
+                &revision.offer_kind,
                 fields,
                 &features.neighborhood,
                 photo_ready,
@@ -89,9 +90,9 @@ async fn ensure_linked_revision_ready(
         return Err(Error::conflict(OFFER_PROPERTY_TYPE_REQUIRED)
             .with_params(json!({ "propertyId": property.id })));
     };
-    if !query_owner::kind_allowed_for_type_tx(tx, property_type, &offer.offer_kind).await? {
+    if !query_owner::kind_allowed_for_type_tx(tx, property_type, &revision.offer_kind).await? {
         return Err(Error::conflict(OFFER_INVALID_KIND)
-            .with_params(json!({ "kind": offer.offer_kind, "propertyType": property_type })));
+            .with_params(json!({ "kind": revision.offer_kind, "propertyType": property_type })));
     }
     let fields = PropertyTypeFields {
         property_type: Some(property_type.to_string()),
@@ -104,14 +105,14 @@ async fn ensure_linked_revision_ready(
         ..PropertyTypeFields::default()
     };
     crate::properties::property_types::service::ensure_declared_on(&mut **tx, &fields).await?;
-    if !query_owner::kind_enabled_tx(tx, city, &offer.offer_kind).await? {
+    if !query_owner::kind_enabled_tx(tx, city, &revision.offer_kind).await? {
         return Err(
-            Error::conflict(OFFER_INVALID_KIND).with_params(json!({ "kind": offer.offer_kind }))
+            Error::conflict(OFFER_INVALID_KIND).with_params(json!({ "kind": revision.offer_kind }))
         );
     }
     if media_queries::ready_count(tx, &revision.id).await? == 0 {
         return Err(Error::conflict(OFFER_PHOTO_REQUIRED));
     }
-    kind_conflict::ensure_exclusive(tx, property_id, &offer.offer_kind, &offer.id).await?;
+    kind_conflict::ensure_exclusive(tx, property_id, &revision.offer_kind, &offer.id).await?;
     Ok(())
 }

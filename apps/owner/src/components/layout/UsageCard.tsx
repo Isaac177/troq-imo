@@ -18,7 +18,7 @@ export default function UsageCard({ view, onNavigate }: Props) {
       <span className="flex items-end justify-between gap-2">
         <span className="flex flex-col gap-1">
           <span className="text-[26px] font-semibold leading-none tabular-nums text-foreground">{view.remaining}</span>
-          <span className="text-label text-muted-foreground">{view.cardLabels.unit} {view.cardLabels.left}</span>
+          <span className="text-label text-muted-foreground">{view.cardLabels.unit} {view.cardLabels.remaining}</span>
         </span>
         <span className={cn('rounded-full bg-background/80 px-2 py-0.5 text-micro font-semibold', statusTextTones[view.tone])}>{view.state}</span>
       </span>

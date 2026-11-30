@@ -120,8 +120,8 @@ async fn drive(kernel: &Kernel, client: &reqwest::Client, config: &AgentConfig, 
                     let status = queries::end_status(pool, &task.id).await.map_err(|_| OUTPUT_INVALID)?;
                     return queries::finish(pool, &task.id, status, Some(summary.as_str()), None).await.map_err(|_| OUTPUT_INVALID);
                 }
-                Some(Ending::Ask { prompt, field }) => {
-                    queries::add_question(pool, &task.id, field.as_deref(), &prompt).await.map_err(|_| OUTPUT_INVALID)?;
+                Some(Ending::Ask(questions)) => {
+                    queries::add_questions(pool, &task.id, &questions).await.map_err(|_| OUTPUT_INVALID)?;
                     return queries::finish(pool, &task.id, NEEDS_INFORMATION, None, None).await.map_err(|_| OUTPUT_INVALID);
                 }
                 None => {}

@@ -5,11 +5,13 @@ import ComposerAttach from '@/components/assistant/composer/ComposerAttach';
 import ComposerBatch from '@/components/assistant/composer/ComposerBatch';
 import ComposerDictation from '@/components/assistant/composer/ComposerDictation';
 import ComposerFiles from '@/components/assistant/composer/ComposerFiles';
+import CreditRing from '@/components/assistant/composer/CreditRing';
 import type { AssistantComposerView } from '@/hooks/assistant/useAssistantComposer';
+import type { AssistantUsageView } from '@/hooks/assistant/useAssistantUsage';
 
-type Props = { view: AssistantComposerView; hero?: boolean; question?: string };
+type Props = { view: AssistantComposerView; hero?: boolean; question?: string; usage?: AssistantUsageView };
 
-export default function AssistantComposer({ view, hero = false, question }: Props) {
+export default function AssistantComposer({ view, hero = false, question, usage }: Props) {
   const t = view.labels.translate;
   return (
     <div className="flex flex-col gap-2">
@@ -19,7 +21,7 @@ export default function AssistantComposer({ view, hero = false, question }: Prop
       {!view.configured ? <p role="status" className="text-label text-muted-foreground">{t('notConfigured')}</p> : null}
       {view.error ? <p role="alert" className={cn('text-label', textTones.problem)}>{view.error}</p> : null}
       {view.notice ? <p role="status" className={cn('text-label', textTones.positive)}>{view.notice}</p> : null}
-      <div className={cn('flex flex-col gap-2 rounded-2xl border border-border bg-card p-2.5 shadow-sm transition-shadow duration-300 ease-in-out focus-within:shadow-md', hero && 'min-h-[132px] justify-between')}>
+      <div className={cn('flex flex-col gap-2 rounded-2xl bg-card p-2.5 shadow-lg transition-shadow duration-300 ease-in-out focus-within:shadow-xl', hero && 'justify-between')}>
         {view.hasContext ? (
           <div className="flex items-center justify-between gap-2 rounded-lg bg-muted px-2.5 py-1">
             <p className={cn('flex items-center gap-1.5 text-label', textTones.identity)}><Sparkles className="size-3.5" aria-hidden="true" />{view.contextLabel}</p>
@@ -55,6 +57,7 @@ export default function AssistantComposer({ view, hero = false, question }: Prop
             ) : null}
           </div>
           <div className="ml-auto flex items-center gap-1">
+            {usage ? <CreditRing view={usage} /> : null}
             <ComposerDictation view={view} />
             <Button variant="primary" size="icon" icon={<ArrowUp />} loading={view.busy} disabled={!view.canSend} aria-label={t('send')} title={t('send')} onClick={() => void view.submit()} />
           </div>

@@ -33,6 +33,12 @@ export const answerAssistantTask = async (client: SessionClient, taskId: string,
   return { data: response.data.data, error: null };
 };
 
+export const answerAssistantTasks = async (client: SessionClient, taskId: string, answers: { questionId: string; answer: string; values: string[] }[]): Promise<AssistantResult<AssistantDetail>> => {
+  const response = await client.api.POST('/api/owner/agent/tasks/{taskId}/answers', { params: { path: { taskId } }, body: { questionId: '', answer: '', answers } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
 export const cancelAssistantTask = async (client: SessionClient, taskId: string): Promise<AssistantResult<AssistantDetail>> => {
   const response = await client.api.POST('/api/owner/agent/tasks/{taskId}/cancel', { params: { path: { taskId } } });
   if (response.error || !response.data) return fail(response.error);
