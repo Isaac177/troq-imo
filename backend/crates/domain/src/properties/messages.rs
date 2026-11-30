@@ -27,6 +27,7 @@ pub const MEDIA_ALT_TEXT_TOO_LONG: ErrorCode = ErrorCode::new("MEDIA_ALT_TEXT_TO
 pub const MEDIA_COVER_CANNOT_BE_CLEARED: ErrorCode = ErrorCode::new("MEDIA_COVER_CANNOT_BE_CLEARED");
 pub const MEDIA_COVER_NOT_READY: ErrorCode = ErrorCode::new("MEDIA_COVER_NOT_READY");
 pub const MEDIA_VERSION_CONFLICT: ErrorCode = ErrorCode::new("MEDIA_VERSION_CONFLICT");
+pub const MEDIA_ORDER_INVALID: ErrorCode = ErrorCode::new("MEDIA_ORDER_INVALID");
 
 pub const CATEGORY_NOT_FOUND: ErrorCode = ErrorCode::new("CATEGORY_NOT_FOUND");
 pub const CATEGORY_UNKNOWN: ErrorCode = ErrorCode::new("CATEGORY_UNKNOWN");

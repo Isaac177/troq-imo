@@ -7,6 +7,7 @@ export type PostFieldValues = {
   descriptionEn: string;
   descriptionFr: string;
   price: string;
+  priceOnRequest: boolean;
   area: string;
   plotArea: string;
   bedrooms: string;
@@ -16,7 +17,7 @@ export type PostFieldValues = {
 };
 
 export const EMPTY_FIELDS: PostFieldValues = {
-  titleEn: '', titleFr: '', descriptionEn: '', descriptionFr: '', price: '',
+  titleEn: '', titleFr: '', descriptionEn: '', descriptionFr: '', price: '', priceOnRequest: false,
   area: '', plotArea: '', bedrooms: '', bathrooms: '', rooms: '', documentType: '',
 };
 
@@ -28,7 +29,8 @@ export const fieldsFromAd = (post: Post): PostFieldValues => ({
   titleFr: post.titleFr,
   descriptionEn: post.descriptionEn,
   descriptionFr: post.descriptionFr,
-  price: post.price.replace(/\.00$/, ''),
+  price: (post.price ?? '').replace(/\.00$/, ''),
+  priceOnRequest: post.priceOnRequest,
   area: text(post.areaSqm),
   plotArea: text(post.plotAreaSqm),
   bedrooms: text(post.bedrooms),
@@ -37,12 +39,28 @@ export const fieldsFromAd = (post: Post): PostFieldValues => ({
   documentType: text(post.documentType),
 });
 
+export const fieldsFromRevision = (revision: { titleEn: string; titleFr: string; descriptionEn: string; descriptionFr: string; price?: string | null; priceOnRequest?: boolean; areaSqm?: number | null; plotAreaSqm?: number | null; bedrooms?: number | null; bathrooms?: number | null; rooms?: number | null; documentType?: string | null }): PostFieldValues => ({
+  titleEn: revision.titleEn,
+  titleFr: revision.titleFr,
+  descriptionEn: revision.descriptionEn,
+  descriptionFr: revision.descriptionFr,
+  price: (revision.price ?? '').replace(/\.00$/, ''),
+  priceOnRequest: revision.priceOnRequest ?? false,
+  area: text(revision.areaSqm),
+  plotArea: text(revision.plotAreaSqm),
+  bedrooms: text(revision.bedrooms),
+  bathrooms: text(revision.bathrooms),
+  rooms: text(revision.rooms),
+  documentType: text(revision.documentType),
+});
+
 export const fieldsBody = (values: PostFieldValues) => ({
   titleEn: values.titleEn.trim(),
   titleFr: values.titleFr.trim(),
   descriptionEn: values.descriptionEn,
   descriptionFr: values.descriptionFr,
-  price: values.price.trim(),
+  price: values.priceOnRequest ? '' : values.price.trim(),
+  priceOnRequest: values.priceOnRequest,
   areaSqm: number(values.area),
   plotAreaSqm: number(values.plotArea),
   bedrooms: number(values.bedrooms),
@@ -54,7 +72,8 @@ export const fieldsBody = (values: PostFieldValues) => ({
 export const usePostFields = (initial: PostFieldValues = EMPTY_FIELDS) => {
   const [values, setValues] = useState<PostFieldValues>(initial);
   const set = (key: keyof PostFieldValues) => (value: string) => setValues((current) => ({ ...current, [key]: value }));
-  return { values, setValues, set, reset: (next: PostFieldValues = EMPTY_FIELDS) => setValues(next) };
+  const setPriceOnRequest = (value: boolean) => setValues((current) => ({ ...current, priceOnRequest: value, price: value ? '' : current.price }));
+  return { values, setValues, set, setPriceOnRequest, reset: (next: PostFieldValues = EMPTY_FIELDS) => setValues(next) };
 };
 
 export type PostFieldsView = ReturnType<typeof usePostFields>;

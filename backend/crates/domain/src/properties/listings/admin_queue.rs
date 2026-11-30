@@ -36,18 +36,41 @@ const CHANGED_FIELDS_SQL: &str = r#"
     + ((r.snapshot->>'bathrooms')::int IS DISTINCT FROM p.bathrooms)::int
     + ((r.snapshot->>'rooms')::int IS DISTINCT FROM p.rooms)::int
     + (r.snapshot->>'documentType' IS DISTINCT FROM p.document_type)::int
-    + (r.snapshot->'amenities' IS DISTINCT FROM p.amenities)::int)::bigint"#;
+    + (r.snapshot->'amenities' IS DISTINCT FROM p.amenities)::int
+    + (r.snapshot->>'furnishedState' IS DISTINCT FROM p.furnished_state)::int
+    + ((r.snapshot->>'parkingSpaces')::int IS DISTINCT FROM p.parking_spaces)::int
+    + ((r.snapshot->>'floorNumber')::int IS DISTINCT FROM p.floor_number)::int
+    + ((r.snapshot->>'totalFloors')::int IS DISTINCT FROM p.total_floors)::int
+    + ((r.snapshot->>'yearBuilt')::int IS DISTINCT FROM p.year_built)::int
+    + (r.snapshot->>'buildingCondition' IS DISTINCT FROM p.building_condition)::int
+    + (r.snapshot->>'waterSupply' IS DISTINCT FROM p.water_supply)::int
+    + (r.snapshot->>'electricitySupply' IS DISTINCT FROM p.electricity_supply)::int
+    + ((r.snapshot->>'hasGuard')::boolean IS DISTINCT FROM p.has_guard)::int
+    + ((r.snapshot->>'hasFence')::boolean IS DISTINCT FROM p.has_fence)::int
+    + ((r.snapshot->>'hasCamera')::boolean IS DISTINCT FROM p.has_camera)::int
+    + ((r.snapshot->>'fencedPlot')::boolean IS DISTINCT FROM p.fenced_plot)::int
+    + (r.snapshot->>'roadAccess' IS DISTINCT FROM p.road_access)::int
+    + ((r.snapshot->>'distanceToMainRoadM')::int IS DISTINCT FROM p.distance_to_main_road_m)::int
+    + (r.snapshot->>'availableFrom' IS DISTINCT FROM p.available_from::text)::int
+    + ((r.snapshot->>'depositMonths')::int IS DISTINCT FROM p.deposit_months)::int
+    + ((r.snapshot->>'minimumLeaseMonths')::int IS DISTINCT FROM p.minimum_lease_months)::int)::bigint"#;
 
 pub fn queue_status(value: Option<String>) -> Result<String> {
     let status = value.unwrap_or_else(|| DEFAULT_QUEUE_STATUS.to_string());
     if QUEUE_STATUSES.contains(&status.as_str()) {
         Ok(status)
     } else {
-        Err(Error::bad_request(QUEUE_STATUS_INVALID).with_params(json!({ "allowed": QUEUE_STATUSES })))
+        Err(Error::bad_request(QUEUE_STATUS_INVALID)
+            .with_params(json!({ "allowed": QUEUE_STATUSES })))
     }
 }
 
-pub async fn queue(pool: &PgPool, city: City, status: &str, page: PageRequest) -> Result<Page<QueueItem>> {
+pub async fn queue(
+    pool: &PgPool,
+    city: City,
+    status: &str,
+    page: PageRequest,
+) -> Result<Page<QueueItem>> {
     let total: i64 = sqlx::query_scalar(
         r#"SELECT COUNT(*) FROM stay_property_revisions r JOIN stay_properties p ON p.id = r."propertyId"
            WHERE r."reviewStatus" = $1 AND p.city_id = $2"#,

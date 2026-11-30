@@ -64,14 +64,21 @@ pub async fn decide(
         return Err(Error::conflict(OFFER_REPORT_STATUS_INVALID)
             .with_params(json!({ "status": current, "allowed": [OPEN] })));
     }
-    audit::record(&mut tx, &actor.audit(), AuditEntry {
-        action: "offer_report.decide",
-        resource_type: "offer_report",
-        resource_id: report_id,
-        reason: (!note.is_empty()).then_some(note.as_str()),
-        change: json!({ "from": OPEN, "to": status }),
-    })
+    audit::record(
+        &mut tx,
+        &actor.audit(),
+        AuditEntry {
+            action: "offer_report.decide",
+            resource_type: "offer_report",
+            resource_id: report_id,
+            reason: (!note.is_empty()).then_some(note.as_str()),
+            change: json!({ "from": OPEN, "to": status }),
+        },
+    )
     .await?;
     tx.commit().await?;
-    Ok(OfferReportDecision { id: report_id.to_string(), status: status.to_string() })
+    Ok(OfferReportDecision {
+        id: report_id.to_string(),
+        status: status.to_string(),
+    })
 }

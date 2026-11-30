@@ -5,15 +5,15 @@ import { createServerI18n } from '@mungini/i18n/server';
 import DiscoveryPagination from '@/components/pagination/DiscoveryPagination';
 import PostCard from '@/components/posts/PostCard';
 import PostFilters from '@/components/posts/PostFilters';
-import { getPublicProduct, listOffers } from '@/services/guest/offers.server';
+import { getPublicProduct, listOffers, listPublicAmenities } from '@/services/guest/offers.server';
 import { servedCities } from '@/services/guest/discovery.server';
 import { cityFromSegment, segmentFromCity } from '@/utils/posts/city';
-import { postPrice, postTitle, slugTitle } from '@/utils/posts/format';
+import { postCardFacts, postPrice, postTitle, slugTitle } from '@/utils/posts/format';
 import { postSlug } from '@/utils/posts/slug';
 
 type Props = {
   params: Promise<{ city: string }>;
-  searchParams: Promise<{ offerKind?: string; propertyType?: string; q?: string; bedroomsMin?: string; page?: string }>;
+  searchParams: Promise<{ offerKind?: string; propertyType?: string; q?: string; bedroomsMin?: string; furnished?: string; parkingMin?: string; minPrice?: string; maxPrice?: string; amenities?: string; page?: string }>;
 };
 
 const PAGE_SIZE = 12;
@@ -36,8 +36,8 @@ export default async function PostsPage({ params, searchParams }: Props) {
   const page = Math.max(1, Math.floor(Number(query.page)) || 1);
   const language = await languageOf();
   const t = createServerI18n(language).getFixedT(language, 'guestPosts') as unknown as (key: string) => string;
-  const filters = { offerKind: query.offerKind ?? '', propertyType: query.propertyType ?? '', q: query.q ?? '', bedroomsMin: query.bedroomsMin ?? '' };
-  const [cities, product, result] = await Promise.all([servedCities(), getPublicProduct(city), listOffers(city, { ...filters, page, pageSize: PAGE_SIZE })]);
+  const filters = { offerKind: query.offerKind ?? '', propertyType: query.propertyType ?? '', q: query.q ?? '', bedroomsMin: query.bedroomsMin ?? '', furnished: query.furnished ?? '', parkingMin: query.parkingMin ?? '', minPrice: query.minPrice ?? '', maxPrice: query.maxPrice ?? '', amenities: query.amenities ?? '' };
+  const [cities, product, result, amenities] = await Promise.all([servedCities(), getPublicProduct(city), listOffers(city, { ...filters, page, pageSize: PAGE_SIZE }), listPublicAmenities(city, language)]);
   const items = result?.items ?? [];
   const kindName = (code: string) => {
     const kind = product?.offerKinds.find((item) => item.code === code);
@@ -49,7 +49,7 @@ export default async function PostsPage({ params, searchParams }: Props) {
       <section className="flex flex-col gap-3">
         <h1 className="text-[22px] font-semibold md:text-[28px]">{t('title')}</h1>
         <p className="text-body text-muted-foreground">{t('subtitle')}</p>
-        <PostFilters city={city} cities={cities} product={product} initial={filters} />
+        <PostFilters city={city} cities={cities} product={product} amenities={amenities} initial={filters} />
       </section>
       {items.length === 0 ? (
         <p className="rounded-card border border-border bg-card px-4 py-10 text-center text-body text-muted-foreground">{t('empty')}</p>
@@ -60,16 +60,17 @@ export default async function PostsPage({ params, searchParams }: Props) {
               key={post.id}
               href={`/${segmentFromCity(city)}/posts/${postSlug(slugTitle(post), post.id)}`}
               title={postTitle(post, language)}
-              price={postPrice(post, language, t('perMonth'))}
+              price={postPrice(post, language, t('perMonth'), t('priceOnRequest'))}
               place={[language === 'fr' ? post.propertyNameFr || post.propertyNameEn : post.propertyNameEn || post.propertyNameFr, post.neighborhood].filter(Boolean).join(' - ')}
               kind={kindName(post.offerKind)}
+              facts={postCardFacts(post, language, t)}
               coverUrl={post.coverPhotoUrl}
               noPhoto={t('noPhoto')}
             />
           ))}
         </section>
       )}
-      {result && result.total > PAGE_SIZE ? <DiscoveryPagination city={city} search={filters.q} page={page} pageSize={PAGE_SIZE} total={result.total} basePath={`/${segmentFromCity(city)}/posts`} params={Object.fromEntries(Object.entries({ offerKind: filters.offerKind, propertyType: filters.propertyType, bedroomsMin: filters.bedroomsMin }).filter(([, value]) => value))} /> : null}
+      {result && result.total > PAGE_SIZE ? <DiscoveryPagination city={city} search={filters.q} page={page} pageSize={PAGE_SIZE} total={result.total} basePath={`/${segmentFromCity(city)}/posts`} params={Object.fromEntries(Object.entries({ offerKind: filters.offerKind, propertyType: filters.propertyType, bedroomsMin: filters.bedroomsMin, furnished: filters.furnished, parkingMin: filters.parkingMin, minPrice: filters.minPrice, maxPrice: filters.maxPrice, amenities: filters.amenities }).filter(([, value]) => value))} /> : null}
     </main>
   );
 }

@@ -1,8 +1,8 @@
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
-import { Skeleton, StatusDot } from '@mungini/ui-web';
-import { formatCdf } from '@mungini/utils';
+import { Num, Skeleton, StatusDot } from '@mungini/ui-web';
 import PostDecisionForm from '@/components/posts/PostDecisionForm';
+import PostRevisionDiff from '@/components/posts/PostRevisionDiff';
 import { postTone } from '@/hooks/posts/usePostQueue';
 import type { PostReviewView } from '@/hooks/posts/usePostReview';
 
@@ -13,12 +13,21 @@ export default function PostReviewBody({ view }: Props) {
   const post = view.post;
   if (view.loading && !post) return <div className="space-y-2"><Skeleton shape="line" /><Skeleton shape="block" /></div>;
   if (!post) return view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null;
+  const detail = post as typeof post & { furnishedState?: string | null; parkingSpaces?: number | null; availableFrom?: string | null; houseRulesEn?: string; houseRulesFr?: string; petsPolicy?: string | null; smokingPolicy?: string | null };
   const facts = [
     [t('owner'), post.owner.displayName],
     [t('property'), view.labels.propertyName(post)],
     [t('kind'), view.labels.kind(post.offerKind)],
-    [t('price'), `${formatCdf(post.price, view.labels.language, 0)}${post.pricePeriod === 'MONTH' ? ` ${t('perMonth')}` : ''}`],
+    [t('price'), view.labels.price(post)],
     [t('location'), post.neighborhood],
+    [t('area'), post.areaSqm],
+    [t('plotArea'), post.plotAreaSqm],
+    [t('bedrooms'), post.bedrooms],
+    [t('bathrooms'), post.bathrooms],
+    [t('furnished'), detail.furnishedState],
+    [t('parking'), detail.parkingSpaces],
+    [t('availableFrom'), detail.availableFrom ? detail.availableFrom.split('-').reverse().join('/') : null],
+    [t('houseRules'), detail.houseRulesEn || detail.houseRulesFr],
   ].filter(([, value]) => value);
   return (
     <div className="flex flex-col gap-4">
@@ -28,10 +37,22 @@ export default function PostReviewBody({ view }: Props) {
         {facts.map(([label, value]) => (
           <div key={label} className="min-w-0">
             <dt className="text-label text-muted-foreground">{label}</dt>
-            <dd className="truncate text-body text-foreground">{value}</dd>
+            <dd className="truncate text-body text-foreground">{typeof value === 'number' ? <Num value={value} /> : value}</dd>
           </div>
         ))}
       </dl>
+      {view.isRevision ? <p className="text-label font-medium text-tone-attention">{t('revisionOfLive')}</p> : null}
+      {view.isRevision ? <PostRevisionDiff view={view} /> : null}
+      {view.isRevision && view.revision && view.revision.photos.length > 0 ? (
+        <div className="flex flex-col gap-2">
+          <p className="text-body font-semibold text-foreground">{t('compareProposed')}: {t('photos')}</p>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {view.revision.photos.map((photo: { id: string; url?: string | null; altEn: string; altFr: string }) => (
+              <li key={photo.id}><img src={photo.url ?? ''} alt={photo.altEn || photo.altFr} className="h-24 w-full rounded-md object-cover" /></li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <div className="flex flex-col gap-1">
         <p className={cn(textTones.identity, 'text-body font-semibold')}>{t('description')}</p>
         <p className={cn(textTones.identity, 'whitespace-pre-line text-body')}>{view.labels.language === 'fr' ? post.descriptionFr || post.descriptionEn : post.descriptionEn || post.descriptionFr}</p>

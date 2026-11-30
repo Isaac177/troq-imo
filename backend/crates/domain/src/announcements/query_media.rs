@@ -6,7 +6,11 @@ use super::media_view::OfferMediaRow;
 
 const COLUMNS: &str = "id, offer_id, position, is_cover, alt_en, alt_fr, file_name, mime_type, size_bytes, status, created_at, storage_key";
 
-pub async fn list(pool: &PgPool, offer_id: &str, page: PageRequest) -> Result<(Vec<OfferMediaRow>, i64)> {
+pub async fn list(
+    pool: &PgPool,
+    offer_id: &str,
+    page: PageRequest,
+) -> Result<(Vec<OfferMediaRow>, i64)> {
     let total: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM offer_media WHERE offer_id = $1")
         .bind(offer_id)
         .fetch_one(pool)
@@ -23,6 +27,16 @@ pub async fn list(pool: &PgPool, offer_id: &str, page: PageRequest) -> Result<(V
     Ok((rows, total))
 }
 
+pub async fn all(pool: &PgPool, offer_id: &str) -> Result<Vec<OfferMediaRow>> {
+    let sql = format!(
+        "SELECT {COLUMNS} FROM offer_media WHERE offer_id = $1 ORDER BY position, created_at, id"
+    );
+    Ok(sqlx::query_as::<_, OfferMediaRow>(&sql)
+        .bind(offer_id)
+        .fetch_all(pool)
+        .await?)
+}
+
 pub async fn find(pool: &PgPool, offer_id: &str, media_id: &str) -> Result<Option<OfferMediaRow>> {
     let sql = format!("SELECT {COLUMNS} FROM offer_media WHERE id = $1 AND offer_id = $2");
     Ok(sqlx::query_as::<_, OfferMediaRow>(&sql)
@@ -37,7 +51,8 @@ pub async fn find_tx(
     offer_id: &str,
     media_id: &str,
 ) -> Result<Option<OfferMediaRow>> {
-    let sql = format!("SELECT {COLUMNS} FROM offer_media WHERE id = $1 AND offer_id = $2 FOR UPDATE");
+    let sql =
+        format!("SELECT {COLUMNS} FROM offer_media WHERE id = $1 AND offer_id = $2 FOR UPDATE");
     Ok(sqlx::query_as::<_, OfferMediaRow>(&sql)
         .bind(media_id)
         .bind(offer_id)
@@ -46,29 +61,37 @@ pub async fn find_tx(
 }
 
 pub async fn count(tx: &mut Transaction<'_, Postgres>, offer_id: &str) -> Result<i64> {
-    Ok(sqlx::query_scalar("SELECT COUNT(*) FROM offer_media WHERE offer_id = $1")
-        .bind(offer_id)
-        .fetch_one(&mut **tx)
-        .await?)
+    Ok(
+        sqlx::query_scalar("SELECT COUNT(*) FROM offer_media WHERE offer_id = $1")
+            .bind(offer_id)
+            .fetch_one(&mut **tx)
+            .await?,
+    )
 }
 
 pub fn clamp_position(position: i32, length: usize) -> usize {
     let last = length.saturating_sub(1);
-    usize::try_from(position.max(1) - 1).unwrap_or(last).min(last)
+    usize::try_from(position.max(1) - 1)
+        .unwrap_or(last)
+        .min(last)
 }
 
 pub async fn next_position(tx: &mut Transaction<'_, Postgres>, offer_id: &str) -> Result<i32> {
-    Ok(sqlx::query_scalar("SELECT COALESCE(MAX(position), 0) + 1 FROM offer_media WHERE offer_id = $1")
-        .bind(offer_id)
-        .fetch_one(&mut **tx)
-        .await?)
+    Ok(sqlx::query_scalar(
+        "SELECT COALESCE(MAX(position), 0) + 1 FROM offer_media WHERE offer_id = $1",
+    )
+    .bind(offer_id)
+    .fetch_one(&mut **tx)
+    .await?)
 }
 
 pub async fn has_cover(tx: &mut Transaction<'_, Postgres>, offer_id: &str) -> Result<bool> {
-    Ok(sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM offer_media WHERE offer_id = $1 AND is_cover)")
-        .bind(offer_id)
-        .fetch_one(&mut **tx)
-        .await?)
+    Ok(sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM offer_media WHERE offer_id = $1 AND is_cover)",
+    )
+    .bind(offer_id)
+    .fetch_one(&mut **tx)
+    .await?)
 }
 
 pub struct NewOfferMedia<'a> {
@@ -121,7 +144,11 @@ pub async fn update_alt(
     Ok(())
 }
 
-pub async fn clear_covers(tx: &mut Transaction<'_, Postgres>, offer_id: &str, keep: Option<&str>) -> Result<()> {
+pub async fn clear_covers(
+    tx: &mut Transaction<'_, Postgres>,
+    offer_id: &str,
+    keep: Option<&str>,
+) -> Result<()> {
     sqlx::query("UPDATE offer_media SET is_cover = FALSE WHERE offer_id = $1 AND is_cover AND ($2::text IS NULL OR id <> $2)")
         .bind(offer_id)
         .bind(keep)
@@ -139,18 +166,27 @@ pub async fn set_cover(tx: &mut Transaction<'_, Postgres>, media_id: &str) -> Re
 }
 
 pub async fn delete(tx: &mut Transaction<'_, Postgres>, media_id: &str) -> Result<()> {
-    sqlx::query("DELETE FROM offer_media WHERE id = $1").bind(media_id).execute(&mut **tx).await?;
+    sqlx::query("DELETE FROM offer_media WHERE id = $1")
+        .bind(media_id)
+        .execute(&mut **tx)
+        .await?;
     Ok(())
 }
 
 pub async fn positions(tx: &mut Transaction<'_, Postgres>, offer_id: &str) -> Result<Vec<String>> {
-    Ok(sqlx::query_scalar("SELECT id FROM offer_media WHERE offer_id = $1 ORDER BY position, created_at, id")
-        .bind(offer_id)
-        .fetch_all(&mut **tx)
-        .await?)
+    Ok(sqlx::query_scalar(
+        "SELECT id FROM offer_media WHERE offer_id = $1 ORDER BY position, created_at, id",
+    )
+    .bind(offer_id)
+    .fetch_all(&mut **tx)
+    .await?)
 }
 
-pub async fn apply_positions(tx: &mut Transaction<'_, Postgres>, offer_id: &str, ids: &[String]) -> Result<()> {
+pub async fn apply_positions(
+    tx: &mut Transaction<'_, Postgres>,
+    offer_id: &str,
+    ids: &[String],
+) -> Result<()> {
     sqlx::query("UPDATE offer_media SET position = position + 100000 WHERE offer_id = $1")
         .bind(offer_id)
         .execute(&mut **tx)

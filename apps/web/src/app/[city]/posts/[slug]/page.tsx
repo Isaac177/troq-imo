@@ -47,6 +47,18 @@ export default async function PostPage({ params }: Props) {
   const facts = detailFacts(post, t);
   const description = postDescription(post, language);
   const photos = [...post.photos].sort((a, b) => a.position - b.position);
+  const detail = post as typeof post & {
+    amenities?: { code: string; nameEn: string; nameFr: string; groupNameEn: string; groupNameFr: string; icon: string }[];
+    houseRulesEn?: string; houseRulesFr?: string; petsPolicy?: string | null; smokingPolicy?: string | null;
+    city?: string; latitude?: number | null; longitude?: number | null; ownerSince?: string | null; ownerVerified?: boolean;
+  };
+  const amenities = detail.amenities ?? [];
+  const groups = Object.values(amenities.reduce<Record<string, { name: string; items: typeof amenities }>>((result, item) => {
+    const name = language === 'fr' ? item.groupNameFr || item.groupNameEn : item.groupNameEn || item.groupNameFr;
+    result[name] = result[name] ?? { name, items: [] };
+    return result;
+  }, {}));
+  const rules = post.offerKind === 'rent_long' ? (language === 'fr' ? detail.houseRulesFr || detail.houseRulesEn : detail.houseRulesEn || detail.houseRulesFr) : '';
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-5 px-3 py-6 md:px-6 md:py-10">
@@ -54,7 +66,7 @@ export default async function PostPage({ params }: Props) {
       <header className="flex flex-col gap-1">
         <p className="text-label text-muted-foreground">{kindName}</p>
         <h1 className="text-[22px] font-semibold md:text-[28px]">{title}</h1>
-        <p className="text-title font-semibold tabular-nums">{postPrice(post, language, t('perMonth'))}</p>
+        <p className="text-title font-semibold tabular-nums">{postPrice(post, language, t('perMonth'), t('priceOnRequest'))}</p>
         <p className="text-body text-muted-foreground">{[pick(language, post.propertyNameFr, post.propertyNameEn), post.neighborhood].filter(Boolean).join(' - ')}</p>
       </header>
       {photos.length > 0 ? (
@@ -80,11 +92,44 @@ export default async function PostPage({ params }: Props) {
           </dl>
         </section>
       ) : null}
+      {amenities.length > 0 ? (
+        <section className="flex flex-col gap-3 rounded-card border border-border bg-card p-4">
+          <h2 className="text-title font-semibold">{t('amenities')}</h2>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {groups.map((group) => (
+              <div key={group.name}>
+                <p className="text-label font-medium text-foreground">{group.name}</p>
+                <ul className="mt-1 flex flex-wrap gap-1">
+                  {group.items.map((item) => <li key={item.code} className="rounded-md bg-muted px-2 py-1 text-label text-muted-foreground">{language === 'fr' ? item.nameFr || item.nameEn : item.nameEn || item.nameFr}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+      {detail.latitude !== null && detail.latitude !== undefined && detail.longitude !== null && detail.longitude !== undefined ? (
+        <section className="flex flex-col gap-2 rounded-card border border-border bg-card p-4">
+          <h2 className="text-title font-semibold">{t('location')}</h2>
+          <p className="text-body text-muted-foreground">{[post.neighborhood, detail.city].filter(Boolean).join(', ')}</p>
+          <div className="relative h-44 overflow-hidden rounded-card bg-muted">
+            <span className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-destructive" aria-hidden="true" />
+          </div>
+          <p className="text-label text-muted-foreground">{t('approximateLocation')}</p>
+        </section>
+      ) : null}
+      {rules || detail.petsPolicy || detail.smokingPolicy ? (
+        <section className="flex flex-col gap-2 rounded-card border border-border bg-card p-4">
+          <h2 className="text-title font-semibold">{t('houseRules')}</h2>
+          {rules ? <p className="whitespace-pre-line text-body text-muted-foreground">{rules}</p> : null}
+          {detail.petsPolicy ? <p className="text-body text-muted-foreground">{t('pets')}: {t(`petsOptions.${detail.petsPolicy}`)}</p> : null}
+          {detail.smokingPolicy ? <p className="text-body text-muted-foreground">{t('smoking')}: {t(`smokingOptions.${detail.smokingPolicy}`)}</p> : null}
+        </section>
+      ) : null}
       {description ? (
         <section className="flex flex-col gap-2 rounded-card border border-border bg-card p-4">
           <h2 className="text-title font-semibold">{t('description')}</h2>
           <p className="whitespace-pre-line text-body text-muted-foreground">{description}</p>
-          <p className="text-label text-muted-foreground">{t('listedBy')} {post.ownerDisplayName}</p>
+          <p className="text-label text-muted-foreground">{t('listedBy')} {post.ownerDisplayName}{detail.ownerVerified ? ` · ${t('verified')}` : ''}</p>
         </section>
       ) : null}
       <PostContact offerId={post.id} />

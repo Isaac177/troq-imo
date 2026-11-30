@@ -4,8 +4,9 @@ use serde_json::json;
 use sqlx::{Postgres, Transaction};
 
 use super::messages::{
-    OFFER_DESCRIPTION_REQUIRED, OFFER_INVALID_KIND, OFFER_OWNER_NOT_ACTIVE, OFFER_PHOTO_REQUIRED, OFFER_PRICE_REQUIRED,
-    OFFER_PROPERTY_NOT_FOUND, OFFER_PROPERTY_TYPE_REQUIRED, OFFER_PROPERTY_UNAVAILABLE,
+    OFFER_DESCRIPTION_REQUIRED, OFFER_INVALID_KIND, OFFER_OWNER_NOT_ACTIVE, OFFER_PHOTO_REQUIRED,
+    OFFER_PRICE_REQUIRED, OFFER_PROPERTY_INCOMPLETE, OFFER_PROPERTY_NOT_FOUND,
+    OFFER_PROPERTY_TYPE_REQUIRED, OFFER_PROPERTY_UNAVAILABLE,
 };
 use super::owner_view::OfferOwnerRow;
 use super::query_owner;
@@ -27,7 +28,13 @@ pub async fn ensure_offer_ready(
 ) -> Result<()> {
     validators::title("titleEn", &offer.title_en, true).map(|_| ())?;
     validators::title("titleFr", &offer.title_fr, true).map(|_| ())?;
-    if offer.price_cdf <= 0 {
+    if offer.price_on_request {
+        if offer.price_cdf.is_some() {
+            return Err(Error::bad_request(
+                super::messages::OFFER_PRICE_ON_REQUEST_INVALID,
+            ));
+        }
+    } else if offer.price_cdf.unwrap_or(0) <= 0 {
         return Err(Error::conflict(OFFER_PRICE_REQUIRED));
     }
     if offer.description_en.trim().is_empty() || offer.description_fr.trim().is_empty() {
@@ -50,6 +57,36 @@ pub async fn ensure_offer_ready(
     if let Some(error) = property_error(&property.status) {
         return Err(error);
     }
+    super::kind_conflict::ensure_exclusive(tx, &offer.property_id, &offer.offer_kind, &offer.id)
+        .await?;
+    let mut gaps: Vec<&str> = Vec::new();
+    if property.neighborhood.trim().is_empty() {
+        gaps.push("neighborhood");
+    }
+    if offer.area_sqm.or(property.area_sqm).is_none()
+        && offer.plot_area_sqm.or(property.plot_area_sqm).is_none()
+    {
+        gaps.push("areaOrPlot");
+    }
+    if offer.offer_kind == "rent_long" {
+        if offer.bedrooms.or(property.bedrooms).is_none()
+            && offer.rooms.or(property.rooms).is_none()
+        {
+            gaps.push("rooms");
+        }
+        let has_rules = !property.house_rules_en.trim().is_empty()
+            || !property.house_rules_fr.trim().is_empty()
+            || property.pets_policy.is_some()
+            || property.smoking_policy.is_some();
+        if !has_rules {
+            gaps.push("houseRules");
+        }
+    }
+    if !gaps.is_empty() {
+        return Err(
+            Error::conflict(OFFER_PROPERTY_INCOMPLETE).with_params(json!({ "missing": gaps }))
+        );
+    }
     let Some(property_type) = property.property_type.as_deref() else {
         return Err(Error::conflict(OFFER_PROPERTY_TYPE_REQUIRED)
             .with_params(json!({ "propertyId": property.id })));
@@ -66,10 +103,13 @@ pub async fn ensure_offer_ready(
         bathrooms: offer.bathrooms,
         rooms: offer.rooms,
         document_type: offer.document_type.clone(),
+        ..PropertyTypeFields::default()
     };
     crate::properties::property_types::service::ensure_declared_on(&mut **tx, &fields).await?;
     if !query_owner::kind_enabled_tx(tx, city, &offer.offer_kind).await? {
-        return Err(Error::conflict(OFFER_INVALID_KIND).with_params(json!({ "kind": offer.offer_kind })));
+        return Err(
+            Error::conflict(OFFER_INVALID_KIND).with_params(json!({ "kind": offer.offer_kind }))
+        );
     }
     if !query_owner::has_ready_photo(tx, &offer.id).await? {
         return Err(Error::conflict(OFFER_PHOTO_REQUIRED));

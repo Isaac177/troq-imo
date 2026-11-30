@@ -5,7 +5,9 @@ import EvidenceList from '@/components/assistant/EvidenceList';
 import PostActions from '@/components/posts/PostActions';
 import PostPhotos from '@/components/posts/PostPhotos';
 import PostThreads from '@/components/posts/PostThreads';
+import RevisionBanner from '@/components/posts/RevisionBanner';
 import { usePostEditor } from '@/hooks/posts/usePostEditor';
+import { useRevisionCompare } from '@/hooks/posts/useRevisionCompare';
 import type { PostRecordView } from '@/hooks/posts/usePostRecord';
 import type { Post } from '@/types/posts/posts';
 
@@ -13,6 +15,7 @@ type Props = { post: Post; record: PostRecordView };
 
 export default function PostDetailBody({ post, record }: Props) {
   const view = usePostEditor({ post, onChanged: record.refresh });
+  const revision = useRevisionCompare(post, record.refresh);
   const t = view.labels.translate;
   return (
     <div className="flex flex-col gap-4">
@@ -28,6 +31,12 @@ export default function PostDetailBody({ post, record }: Props) {
           <Button asChild variant="outline" size="sm"><Link to={record.previewHref} aria-label={t('preview')} title={t('preview')}><Eye aria-hidden="true" /><span className="hidden sm:inline">{t('preview')}</span></Link></Button>
         </div>
       </div>
+      {view.conflict ? (
+        <p role="alert" className="text-label text-tone-problem">
+          {t('kindBlocked').replace('{{kind}}', view.labels.kind(view.conflict.kind)).replace('{{status}}', view.labels.status(view.conflict.status)).replace('{{requested}}', view.kindLabel)}{' '}
+          <Link className="underline" to={`/posts/${encodeURIComponent(view.conflict.id)}`}>{t('openBlockingPost')}</Link>
+        </p>
+      ) : null}
       {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
       {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
       {view.guidance || view.reason ? (
@@ -35,6 +44,15 @@ export default function PostDetailBody({ post, record }: Props) {
           <p className="text-body font-medium text-foreground">{t('moderationTitle')}</p>
           {view.reason ? <p className="text-label text-muted-foreground">{t('reason')}: {view.reason}</p> : null}
           {view.guidance ? <p className="text-label text-muted-foreground">{view.guidance}</p> : null}
+        </div>
+      ) : null}
+      <RevisionBanner view={revision} />
+      {revision.rejected ? (
+        <div className="rounded-lg bg-muted px-3 py-2">
+          <p className="text-body font-medium text-tone-problem">{revision.labels.rejectedTitle}</p>
+          {revision.rejected.reason ? <p className="text-label text-muted-foreground">{revision.labels.feedback}: {revision.labels.reason?.(revision.rejected.reason) ?? revision.rejected.reason}</p> : null}
+          {revision.rejected.guidance ? <p className="text-label text-muted-foreground">{revision.rejected.guidance}</p> : null}
+          <Button asChild variant="outline" size="sm" className="mt-2"><Link to={record.editHref}>{revision.labels.editAgain}</Link></Button>
         </div>
       ) : null}
       <PostActions view={view} />

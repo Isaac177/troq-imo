@@ -1,10 +1,22 @@
-import { Checkbox, Input, PhoneField, Select, Textarea } from '@mungini/ui-web';
+import { Input, Textarea } from '@mungini/ui-web';
+import AmenityPicker from '@/components/properties/AmenityPicker';
+import PropertyContactSection from '@/components/properties/PropertyContactSection';
+import PropertyFormNav from '@/components/properties/PropertyFormNav';
+import PropertyLocationSection from '@/components/properties/PropertyLocationSection';
 import PropertyTypeFields from '@/components/properties/PropertyTypeFields';
 import type { RevisionEditorView } from '@/hooks/properties/useRevisionEditor';
 
 type Props = { view: RevisionEditorView };
 
 export default function RevisionEditorForm({ view }: Props) {
+  const labels = view.labels;
+  const sections = [
+    { key: 'facts', label: labels.sectionFacts },
+    { key: 'location', label: labels.sectionLocation },
+    { key: 'amenities', label: labels.sectionAmenities },
+    { key: 'descriptions', label: labels.sectionDescriptions },
+    { key: 'contact', label: labels.sectionContact },
+  ];
   return (
     <div className="flex flex-col gap-4">
       {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
@@ -12,105 +24,65 @@ export default function RevisionEditorForm({ view }: Props) {
       {view.blockerLabels.length > 0 ? (
         <div>
           <p className="text-label text-muted-foreground">{view.labels.blockers}</p>
-          <ul className="mt-1 list-inside list-disc text-body">
-            {view.blockerLabels.map((label) => <li key={label}>{label}</li>)}
-          </ul>
+          <ul className="mt-1 list-inside list-disc text-body">{view.blockerLabels.map((label) => <li key={label}>{label}</li>)}</ul>
         </div>
       ) : null}
-
-      <PropertyTypeFields view={view.typeFields} badges={view.badges} />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {view.labels.nameEn}
-          <Input value={view.nameEn} onChange={(event) => view.setNameEn(event.target.value)} aria-label={view.labels.nameEn} />
-        </label>
-        <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {view.labels.nameFr}
-          <Input value={view.nameFr} onChange={(event) => view.setNameFr(event.target.value)} aria-label={view.labels.nameFr} />
-        </label>
-      </div>
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.descriptionEn}
-        <Textarea rows={3} value={view.descriptionEn} onChange={(event) => view.setDescriptionEn(event.target.value)} aria-label={view.labels.descriptionEn} />
-      </label>
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.descriptionFr}
-        <Textarea rows={3} value={view.descriptionFr} onChange={(event) => view.setDescriptionFr(event.target.value)} aria-label={view.labels.descriptionFr} />
-      </label>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {view.labels.neighborhood}
-          <Input value={view.neighborhood} onChange={(event) => view.setNeighborhood(event.target.value)} aria-label={view.labels.neighborhood} />
-        </label>
-        <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {view.labels.addressLine}
-          <Input value={view.addressLine} onChange={(event) => view.setAddressLine(event.target.value)} aria-label={view.labels.addressLine} />
-        </label>
-        <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {view.labels.latitude}
-          <Input inputMode="decimal" value={view.latitude} onChange={(event) => view.setLatitude(event.target.value)} aria-label={view.labels.latitude} />
-        </label>
-        <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {view.labels.longitude}
-          <Input inputMode="decimal" value={view.longitude} onChange={(event) => view.setLongitude(event.target.value)} aria-label={view.labels.longitude} />
-        </label>
-      </div>
-
-      {view.stays ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <label className="flex flex-col gap-1 text-label text-muted-foreground">
-            {view.labels.checkInFrom}
-            <Input type="time" value={view.checkInFrom} onChange={(event) => view.setCheckInFrom(event.target.value)} aria-label={view.labels.checkInFrom} />
-          </label>
-          <label className="flex flex-col gap-1 text-label text-muted-foreground">
-            {view.labels.checkInUntil}
-            <Input type="time" value={view.checkInUntil} onChange={(event) => view.setCheckInUntil(event.target.value)} aria-label={view.labels.checkInUntil} />
-          </label>
-          <label className="flex flex-col gap-1 text-label text-muted-foreground">
-            {view.labels.checkOutBy}
-            <Input type="time" value={view.checkOutBy} onChange={(event) => view.setCheckOutBy(event.target.value)} aria-label={view.labels.checkOutBy} />
-          </label>
-        </div>
-      ) : null}
-
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.houseRulesEn}
-        <Textarea rows={2} value={view.houseRulesEn} onChange={(event) => view.setHouseRulesEn(event.target.value)} aria-label={view.labels.houseRulesEn} />
-      </label>
-      <label className="flex flex-col gap-1 text-label text-muted-foreground">
-        {view.labels.houseRulesFr}
-        <Textarea rows={2} value={view.houseRulesFr} onChange={(event) => view.setHouseRulesFr(event.target.value)} aria-label={view.labels.houseRulesFr} />
-      </label>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {view.labels.petsPolicy}
-          <Select options={view.petsOptions} value={view.petsPolicy} onValueChange={view.setPetsPolicy} ariaLabel={view.labels.petsPolicy} />
-        </label>
-        <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {view.labels.smokingPolicy}
-          <Select options={view.smokingOptions} value={view.smokingPolicy} onValueChange={view.setSmokingPolicy} ariaLabel={view.labels.smokingPolicy} />
-        </label>
-      </div>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="flex flex-col gap-1 text-label text-muted-foreground">
-          <span>{view.labels.guestContactPhone}</span>
-          <PhoneField value={view.guestContactPhone} onChange={view.setGuestContactPhone} />
-        </div>
-        <label className="flex flex-col gap-1 text-label text-muted-foreground">
-          {view.labels.guestContactEmail}
-          <Input type="email" value={view.guestContactEmail} onChange={(event) => view.setGuestContactEmail(event.target.value)} aria-label={view.labels.guestContactEmail} />
-        </label>
-      </div>
-
-      <div>
-        <p className="text-label text-muted-foreground">{view.labels.amenities}</p>
-        <div className="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
-          {view.catalog.map((amenity) => (
-            <Checkbox key={amenity.code} checked={view.amenities.includes(amenity.code)} onCheckedChange={() => view.toggleAmenity(amenity.code)} label={amenity.name} />
-          ))}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[160px_minmax(0,1fr)]">
+        <div className="lg:pt-1"><PropertyFormNav sections={sections} /></div>
+        <div className="flex min-w-0 flex-col gap-5">
+          <section id="section-facts" className="flex scroll-mt-20 flex-col gap-3">
+            <h2 className="text-body font-semibold">{labels.sectionFacts}</h2>
+            <PropertyTypeFields view={view.typeFields} badges={view.badges} />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="flex flex-col gap-1 text-label text-muted-foreground">
+                {view.labels.nameEn}
+                <Input value={view.nameEn} onChange={(event) => view.setNameEn(event.target.value)} aria-label={view.labels.nameEn} />
+              </label>
+              <label className="flex flex-col gap-1 text-label text-muted-foreground">
+                {view.labels.nameFr}
+                <Input value={view.nameFr} onChange={(event) => view.setNameFr(event.target.value)} aria-label={view.labels.nameFr} />
+              </label>
+            </div>
+          </section>
+          <section id="section-location" className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5">
+            <h2 className="text-body font-semibold">{labels.sectionLocation}</h2>
+            <PropertyLocationSection profile={view.profile} city={view.city ?? ''} labels={{ city: labels.city, neighborhood: labels.neighborhood, addressLine: labels.addressLine, locationPrivacy: labels.locationPrivacy, approximateMap: labels.approximateMap, mapHint: labels.mapHint, useCurrentLocation: labels.useCurrentLocation, locationDenied: labels.locationDenied, latitude: labels.latitude, longitude: labels.longitude }} />
+          </section>
+          <section id="section-amenities" className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5">
+            <h2 className="text-body font-semibold">{labels.sectionAmenities}</h2>
+            <AmenityPicker view={view.amenities} value={view.profile.values.amenities} />
+          </section>
+          <section id="section-descriptions" className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5">
+            <h2 className="text-body font-semibold">{labels.sectionDescriptions}</h2>
+            <label className="flex flex-col gap-1 text-label text-muted-foreground">
+              {view.labels.descriptionEn}
+              <Textarea rows={3} value={view.descriptionEn} onChange={(event) => view.setDescriptionEn(event.target.value)} aria-label={view.labels.descriptionEn} />
+            </label>
+            <label className="flex flex-col gap-1 text-label text-muted-foreground">
+              {view.labels.descriptionFr}
+              <Textarea rows={3} value={view.descriptionFr} onChange={(event) => view.setDescriptionFr(event.target.value)} aria-label={view.labels.descriptionFr} />
+            </label>
+            {view.stays ? (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <label className="flex flex-col gap-1 text-label text-muted-foreground">
+                  {view.labels.checkInFrom}
+                  <Input type="time" value={view.checkInFrom} onChange={(event) => view.setCheckInFrom(event.target.value)} aria-label={view.labels.checkInFrom} />
+                </label>
+                <label className="flex flex-col gap-1 text-label text-muted-foreground">
+                  {view.labels.checkInUntil}
+                  <Input type="time" value={view.checkInUntil} onChange={(event) => view.setCheckInUntil(event.target.value)} aria-label={view.labels.checkInUntil} />
+                </label>
+                <label className="flex flex-col gap-1 text-label text-muted-foreground">
+                  {view.labels.checkOutBy}
+                  <Input type="time" value={view.checkOutBy} onChange={(event) => view.setCheckOutBy(event.target.value)} aria-label={view.labels.checkOutBy} />
+                </label>
+              </div>
+            ) : null}
+          </section>
+          <section id="section-contact" className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5">
+            <h2 className="text-body font-semibold">{labels.sectionContact}</h2>
+            <PropertyContactSection profile={view.profile} labels={{ contactPrivacy: labels.contactPrivacy, guestContactPhone: labels.guestContactPhone, guestContactEmail: labels.guestContactEmail, invalidEmail: labels.invalidEmail, houseRulesEn: labels.houseRulesEn, houseRulesFr: labels.houseRulesFr, petsPolicy: labels.petsPolicy, smokingPolicy: labels.smokingPolicy }} petsOptions={labels.petsOptions} smokingOptions={labels.smokingOptions} />
+          </section>
         </div>
       </div>
     </div>

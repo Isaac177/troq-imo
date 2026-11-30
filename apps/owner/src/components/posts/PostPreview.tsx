@@ -33,6 +33,8 @@ export default function PostPreview({ post }: { post: Post }) {
         </dl>
       ) : null}
       {view.description ? <p className="whitespace-pre-line text-body text-foreground">{view.description}</p> : null}
+      {view.amenities.length > 0 ? <div><p className="text-body font-semibold text-foreground">{view.labels.amenities}</p><ul className="mt-1 flex flex-wrap gap-1">{view.amenities.map((name) => <li key={name} className="rounded-md bg-muted px-2 py-1 text-label text-muted-foreground">{name}</li>)}</ul></div> : null}
+      {view.rules || view.pets || view.smoking ? <div className="flex flex-col gap-1"><p className="text-body font-semibold text-foreground">{view.labels.rules}</p>{view.rules ? <p className="whitespace-pre-line text-body text-muted-foreground">{view.rules}</p> : null}{view.pets ? <p className="text-label text-muted-foreground">{view.labels.pets}: {view.pets}</p> : null}{view.smoking ? <p className="text-label text-muted-foreground">{view.labels.smoking}: {view.smoking}</p> : null}</div> : null}
     </div>
   );
 }

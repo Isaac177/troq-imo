@@ -6,8 +6,8 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::Json;
 use serde::Serialize;
-use utoipa::ToSchema;
 use serde_json::{json, Value};
+use utoipa::ToSchema;
 
 pub use codes::ErrorCode;
 
@@ -103,7 +103,7 @@ impl Error {
         }
     }
 
-    fn params(&self) -> Option<&Value> {
+    pub fn params(&self) -> Option<&Value> {
         match self {
             Self::BadRequest(detail)
             | Self::Unauthorized(detail)
@@ -169,12 +169,30 @@ mod tests {
 
     #[test]
     fn every_variant_maps_to_one_status_and_code() {
-        assert_eq!(Error::bad_request(codes::PAGE_INVALID).status(), StatusCode::BAD_REQUEST);
-        assert_eq!(Error::unauthorized(codes::AUTH_REQUIRED).status(), StatusCode::UNAUTHORIZED);
-        assert_eq!(Error::forbidden(codes::PERMISSION_MISSING).status(), StatusCode::FORBIDDEN);
-        assert_eq!(Error::not_found(codes::NOT_FOUND).status(), StatusCode::NOT_FOUND);
-        assert_eq!(Error::conflict(codes::NOT_FOUND).status(), StatusCode::CONFLICT);
-        assert_eq!(Error::internal("x").status(), StatusCode::INTERNAL_SERVER_ERROR);
+        assert_eq!(
+            Error::bad_request(codes::PAGE_INVALID).status(),
+            StatusCode::BAD_REQUEST
+        );
+        assert_eq!(
+            Error::unauthorized(codes::AUTH_REQUIRED).status(),
+            StatusCode::UNAUTHORIZED
+        );
+        assert_eq!(
+            Error::forbidden(codes::PERMISSION_MISSING).status(),
+            StatusCode::FORBIDDEN
+        );
+        assert_eq!(
+            Error::not_found(codes::NOT_FOUND).status(),
+            StatusCode::NOT_FOUND
+        );
+        assert_eq!(
+            Error::conflict(codes::NOT_FOUND).status(),
+            StatusCode::CONFLICT
+        );
+        assert_eq!(
+            Error::internal("x").status(),
+            StatusCode::INTERNAL_SERVER_ERROR
+        );
         assert_eq!(Error::internal("x").code().as_str(), "INTERNAL_ERROR");
     }
 

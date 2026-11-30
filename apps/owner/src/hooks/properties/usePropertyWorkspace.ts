@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { getProperty } from '@/services/properties/propertyDetail.api';
-import { propertyLifecycle } from '@/services/properties/properties.api';
+import { listAmenities, propertyLifecycle } from '@/services/properties/properties.api';
 import type { PropertyView } from '@/services/properties/properties.api';
 import { useProduct } from '@/hooks/layout/useProduct';
 
@@ -14,6 +14,7 @@ export const usePropertyWorkspace = () => {
   const { t: posts } = useTranslation('ownerPosts');
   const { t: assistant } = useTranslation('ownerAssistant');
   const translate = t as unknown as (key: string) => string;
+  const postsText = posts as unknown as (key: string) => string;
   const { client, city } = useSession();
   const { stays } = useProduct();
   const [item, setItem] = useState<PropertyView | null>(null);
@@ -22,6 +23,7 @@ export const usePropertyWorkspace = () => {
   const [action, setAction] = useState<'PUBLISH' | 'PAUSE' | 'ARCHIVE' | null>(null);
   const [busy, setBusy] = useState(false);
   const [blockers, setBlockers] = useState<string[]>([]);
+  const [amenityNames, setAmenityNames] = useState<Record<string, string>>({});
 
   const refresh = useCallback(async () => {
     if (!propertyId) return;
@@ -37,6 +39,9 @@ export const usePropertyWorkspace = () => {
 
   useEffect(() => {
     let active = true;
+    void listAmenities(client, i18n.language).then((result) => {
+      if (active) setAmenityNames(Object.fromEntries((result.data ?? []).map((item) => [item.code, item.name])));
+    }).catch(() => undefined);
     setItem(null);
     setLoading(true);
     setError('');
@@ -50,7 +55,7 @@ export const usePropertyWorkspace = () => {
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [client, propertyId, city, translate]);
+  }, [client, propertyId, city, translate, i18n.language]);
 
   const openLifecycle = (next: 'PUBLISH' | 'PAUSE' | 'ARCHIVE') => {
     setAction(next);
@@ -82,12 +87,32 @@ export const usePropertyWorkspace = () => {
   const body = action === 'PUBLISH' ? translate('confirmPublishBody') : action === 'PAUSE' ? translate('confirmPauseBody') : translate('confirmArchiveBody');
   const confirm = action === 'PUBLISH' ? translate('publish') : action === 'PAUSE' ? translate('pause') : translate('archive');
 
+  const extras = item as (typeof item & { furnishedState?: string | null; parkingSpaces?: number | null; floorNumber?: number | null; totalFloors?: number | null; yearBuilt?: number | null; buildingCondition?: string | null; waterSupply?: string | null; electricitySupply?: string | null; hasGuard?: boolean | null; hasFence?: boolean | null; hasCamera?: boolean | null; fencedPlot?: boolean | null; roadAccess?: string | null; distanceToMainRoadM?: number | null; availableFrom?: string | null; depositMonths?: number | null; minimumLeaseMonths?: number | null; completeness?: { percentage: number; missing: { key: string; section: string }[] } }) | null;
+  const codes = Array.isArray(item?.amenities) ? item.amenities as string[] : [];
+  const factRows = extras ? [
+    ['propertyType', extras.propertyType], ['area', extras.areaSqm], ['plotArea', extras.plotAreaSqm], ['bedrooms', extras.bedrooms],
+    ['bathrooms', extras.bathrooms], ['rooms', extras.rooms], ['furnished', extras.furnishedState], ['parking', extras.parkingSpaces],
+    ['floor', extras.floorNumber], ['totalFloors', extras.totalFloors], ['yearBuilt', extras.yearBuilt], ['condition', extras.buildingCondition],
+    ['water', extras.waterSupply], ['electricity', extras.electricitySupply], ['guard', extras.hasGuard], ['fence', extras.hasFence],
+    ['camera', extras.hasCamera], ['fencedPlot', extras.fencedPlot], ['roadAccess', extras.roadAccess], ['distanceToMainRoad', extras.distanceToMainRoadM],
+    ['availableFrom', extras.availableFrom ? extras.availableFrom.split('-').reverse().join('/') : null], ['depositMonths', extras.depositMonths], ['minLeaseMonths', extras.minimumLeaseMonths],
+  ].filter(([, value]) => value !== null && value !== undefined && value !== '') : [];
   return {
     propertyId, propertyHref: `/properties/${encodeURIComponent(propertyId)}`, mediaHref: `/properties/${encodeURIComponent(propertyId)}/media`, assistantHref: `/assistant?property=${encodeURIComponent(propertyId)}`, activityHref: `/properties/${encodeURIComponent(propertyId)}/activity`, editHref: `/properties/${encodeURIComponent(propertyId)}/edit`, item, name, loading, error, refresh, stays, action, setAction, busy, openLifecycle, submitLifecycle, title, body, confirm,
     canPublish: item?.status === 'APPROVED' || item?.status === 'PAUSED',
     canPause: item?.status === 'PUBLISHED',
     canArchive: Boolean(item && item.status !== 'ARCHIVED'),
     status: item ? translate(`propertyStatuses.${item.status}`) : '',
+    amenityNames, amenityCodes: codes, factRows,
+    factValue: (key: string, value: unknown) => {
+      if (typeof value === 'number') return null;
+      if (typeof value === 'boolean') return value ? postsText('yes') : postsText('no');
+      const text = String(value);
+      const lookup = `${key}Options.${text}`;
+      const translated = postsText(lookup);
+      return translated === lookup ? text : translated;
+    },
+    factLabel: (key: string) => postsText(key), completeness: extras?.completeness ?? { percentage: 0, missing: [] },
     blockerLabels: blockers.map((code) => {
       const key = `blockerLabels.${code}`;
       const label = translate(key);
@@ -100,7 +125,11 @@ export const usePropertyWorkspace = () => {
       openReservations: translate('openReservations'), pendingRequests: translate('pendingRequestCount'),
       guestContact: translate('guestContact'), blockers: translate('blockers'), publish: translate('publish'),
       pause: translate('pause'), archive: translate('archive'), close: translate('close'),
-      edit: posts('editProperty'), askAi: assistant('askAi'), activity: posts('activity'), retry: common('retry'), back: common('back'), loading: common('loading'),
+      edit: postsText('editProperty'), askAi: assistant('askAi'), activity: postsText('activity'), retry: common('retry'), back: common('back'), loading: common('loading'),
+      completeness: postsText('completeness'), completenessMissing: postsText('completenessMissing'), amenities: postsText('amenities'), location: postsText('location'),
+      neighborhood: postsText('neighborhood'), facts: postsText('previewFacts'),
+      completenessSections: { facts: postsText('sectionFacts'), location: postsText('sectionLocation'), amenities: postsText('sectionAmenities'), descriptions: postsText('sectionDescriptions'), photos: postsText('sectionPhotos'), contact: postsText('sectionContact'), rules: postsText('sectionRules') },
+      completenessItems: Object.fromEntries(['propertyType','areaOrPlot','documentType','neighborhood','addressLine','coordinates','amenities','descriptionEn','descriptionFr','photos','guestContactPhone','guestContactEmail','houseRules','petsPolicy','smokingPolicy'].map((key) => [key, postsText(key)])),
     },
   };
 };

@@ -1,14 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSession } from '@mungini/session';
 import { useDebouncedValue } from '@mungini/ui-web';
 import { ownerApi, type PropertyView } from '@/services/owner/owner.api';
-import { createAd } from '@/services/posts/posts.api';
+import { addPostPhoto, createAd, getKindAvailability } from '@/services/posts/posts.api';
 import { getProperty } from '@/services/properties/propertyDetail.api';
 import { getProduct } from '@/services/product/product.api';
 import type { ProductSummary } from '@/types/product/product';
-import type { Post } from '@/types/posts/posts';
+import type { KindAvailability, Post } from '@/types/posts/posts';
 import { EMPTY_FIELDS, fieldsBody, usePostFields } from '@/hooks/posts/usePostFields';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
+import { usePhotoManager } from '@/hooks/media/usePhotoManager';
 
 type Props = { open: boolean; ownerId: string; presetPropertyId?: string; onCreated: (post: Post) => void };
 
@@ -24,14 +25,29 @@ export const usePostCreate = ({ open, ownerId, presetPropertyId, onCreated }: Pr
   const [propertyId, setPropertyId] = useState('');
   const [presetProperty, setPresetProperty] = useState<PropertyView | null>(null);
   const [offerKind, setOfferKind] = useState('');
+  const [availability, setAvailability] = useState<KindAvailability[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const createdRef = useRef<string | null>(null);
+
+  const photos = usePhotoManager({
+    mode: 'deferred',
+    maxFiles: 12,
+    upload: async (payload) => {
+      const offerId = createdRef.current;
+      if (!offerId) return { error: labels.error(null) };
+      const result = await addPostPhoto(client, ownerId, offerId, payload);
+      return result.error || !result.data ? { error: result.error ?? labels.error(null) } : { id: result.data.id, url: result.data.url };
+    },
+  });
 
   useEffect(() => {
     if (!open) return;
+    createdRef.current = null;
     setPropertyId(presetPropertyId ?? '');
     setPresetProperty(null);
     setOfferKind('');
+    setAvailability([]);
     setSearch('');
     setError(null);
     fields.reset(EMPTY_FIELDS);
@@ -60,21 +76,39 @@ export const usePostCreate = ({ open, ownerId, presetPropertyId, onCreated }: Pr
     };
   }, [api, open, ownerId, term]);
 
+  useEffect(() => {
+    if (!open || !propertyId || !ownerId) {
+      setAvailability([]);
+      return;
+    }
+    let active = true;
+    void getKindAvailability(client, ownerId, propertyId).then((result) => {
+      if (active) setAvailability(result.data ?? []);
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [client, open, ownerId, propertyId]);
+
   const allProperties = presetProperty && !properties.some((item) => item.id === presetProperty.id) ? [presetProperty, ...properties] : properties;
   const property = allProperties.find((item) => item.id === propertyId) ?? null;
   const propertyType = product?.propertyTypes.find((item) => item.code === property?.propertyType) ?? null;
   const kinds = (product?.offerKinds ?? []).filter((kind) => propertyType?.offerKinds.includes(kind.code));
+  const blocked = (code: string) => availability.find((item) => item.offerKind === code && !item.available) ?? null;
+  const conflict = blocked(offerKind);
   const visible = (field: string) => Boolean(propertyType?.fields.includes(field));
   const missingRequired = (propertyType?.requiredFields ?? []).some((field) => {
     const key = field as keyof typeof fields.values;
     return String(fields.values[key] ?? '').trim() === '';
   });
-  const ready = Boolean(propertyId && offerKind && fields.values.titleEn.trim() && fields.values.titleFr.trim() && fields.values.price.trim() && !missingRequired);
+  const ready = Boolean(propertyId && offerKind && fields.values.titleEn.trim() && fields.values.titleFr.trim() && (fields.values.priceOnRequest || fields.values.price.trim()) && !missingRequired);
 
   const choose = (value: string) => {
     setPropertyId(value);
     setOfferKind('');
   };
+
+  useEffect(() => {
+    if (offerKind && blocked(offerKind)) setOfferKind('');
+  }, [availability, offerKind]);
 
   const submit = async () => {
     setBusy(true);
@@ -86,6 +120,9 @@ export const usePostCreate = ({ open, ownerId, presetPropertyId, onCreated }: Pr
       setError(labels.error(result.error));
       return;
     }
+    createdRef.current = result.data.id;
+    if (photos.total > 0) await photos.start(result.data.id);
+    createdRef.current = null;
     onCreated(result.data);
   };
 
@@ -98,7 +135,13 @@ export const usePostCreate = ({ open, ownerId, presetPropertyId, onCreated }: Pr
     choose,
     search,
     setSearch,
-    kindOptions: kinds.map((kind) => ({ value: kind.code, label: labels.kind(kind.code) })),
+    kindOptions: kinds.map((kind) => ({
+      value: kind.code,
+      label: blocked(kind.code) ? `${labels.kind(kind.code)} - ${labels.kind(blocked(kind.code)?.blockingOfferKind ?? '')}` : labels.kind(kind.code),
+      disabled: Boolean(blocked(kind.code)),
+    })),
+    conflict,
+    blockedKinds: availability.filter((item) => !item.available),
     offerKind,
     setOfferKind,
     hasProperty: Boolean(property),
@@ -106,5 +149,6 @@ export const usePostCreate = ({ open, ownerId, presetPropertyId, onCreated }: Pr
     busy,
     error,
     submit,
+    photos,
   };
 };

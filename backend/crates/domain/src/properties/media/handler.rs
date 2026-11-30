@@ -9,20 +9,39 @@ use super::access::{scoped, scoped_media, scoped_media_by_id};
 use super::kind::MediaKind;
 use super::service;
 use super::types::{
-    AddMediaInput, PropertyMediaContent, PropertyMediaRemoved, PropertyMediaView, RemoveMediaInput, UpdateMediaInput,
+    AddMediaInput, PropertyMediaContent, PropertyMediaRemoved, PropertyMediaView, RemoveMediaInput,
+    UpdateMediaInput,
 };
 use crate::properties::http::JsonBody;
 
 type Reply<T> = Result<Json<Envelope<T>>>;
 
-async fn list_for(kernel: &Kernel, actor: &Actor, id: &str, admin: bool) -> Result<Vec<PropertyMediaView>> {
+async fn list_for(
+    kernel: &Kernel,
+    actor: &Actor,
+    id: &str,
+    admin: bool,
+) -> Result<Vec<PropertyMediaView>> {
     let scope = scoped(kernel.db.pool(), actor, id, false, admin).await?;
     service::list(kernel.db.pool(), scope.target()).await
 }
 
-async fn add_for(kernel: &Kernel, actor: &Actor, id: &str, input: AddMediaInput, admin: bool) -> Result<PropertyMediaView> {
+async fn add_for(
+    kernel: &Kernel,
+    actor: &Actor,
+    id: &str,
+    input: AddMediaInput,
+    admin: bool,
+) -> Result<PropertyMediaView> {
     let scope = scoped(kernel.db.pool(), actor, id, true, admin).await?;
-    service::add(kernel.db.pool(), &kernel.storage, actor, scope.target(), input).await
+    service::add(
+        kernel.db.pool(),
+        &kernel.storage,
+        actor,
+        scope.target(),
+        input,
+    )
+    .await
 }
 
 async fn update_for(
@@ -44,12 +63,31 @@ async fn remove_for(
     admin: bool,
 ) -> Result<PropertyMediaRemoved> {
     let (scope, media) = scoped_media(kernel.db.pool(), actor, ids.0, ids.1, true, admin).await?;
-    service::remove(kernel.db.pool(), &kernel.storage, actor, scope.target(), &media, input).await
+    service::remove(
+        kernel.db.pool(),
+        &kernel.storage,
+        actor,
+        scope.target(),
+        &media,
+        input,
+    )
+    .await
 }
 
-async fn content_for(kernel: &Kernel, actor: &Actor, media_id: &str, admin: bool) -> Result<PropertyMediaContent> {
+async fn content_for(
+    kernel: &Kernel,
+    actor: &Actor,
+    media_id: &str,
+    admin: bool,
+) -> Result<PropertyMediaContent> {
     let media = scoped_media_by_id(kernel.db.pool(), actor, media_id, admin).await?;
-    service::content(kernel.db.pool(), &kernel.storage, MediaKind::Property, media).await
+    service::content(
+        kernel.db.pool(),
+        &kernel.storage,
+        MediaKind::Property,
+        media,
+    )
+    .await
 }
 
 #[utoipa::path(
@@ -57,9 +95,19 @@ async fn content_for(kernel: &Kernel, actor: &Actor, media_id: &str, admin: bool
     params(("propertyId" = String, Path)),
     responses((status = 200, body = Envelope<Vec<PropertyMediaView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn owner_list<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path(id): Path<String>) -> Reply<Vec<PropertyMediaView>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(list_for(state.kernel(), &actor, &id, false).await?, rid)))
+pub async fn owner_list<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path(id): Path<String>,
+) -> Reply<Vec<PropertyMediaView>>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        list_for(state.kernel(), &actor, &id, false).await?,
+        rid,
+    )))
 }
 
 #[utoipa::path(
@@ -67,9 +115,20 @@ where S: KernelState + Clone + Send + Sync + 'static {
     params(("propertyId" = String, Path)), request_body = AddMediaInput,
     responses((status = 200, body = Envelope<PropertyMediaView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn owner_add<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path(id): Path<String>, JsonBody(input): JsonBody<AddMediaInput>) -> Reply<PropertyMediaView>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(add_for(state.kernel(), &actor, &id, input, false).await?, rid)))
+pub async fn owner_add<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path(id): Path<String>,
+    JsonBody(input): JsonBody<AddMediaInput>,
+) -> Reply<PropertyMediaView>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        add_for(state.kernel(), &actor, &id, input, false).await?,
+        rid,
+    )))
 }
 
 #[utoipa::path(
@@ -77,9 +136,20 @@ where S: KernelState + Clone + Send + Sync + 'static {
     params(("propertyId" = String, Path), ("mediaId" = String, Path)), request_body = UpdateMediaInput,
     responses((status = 200, body = Envelope<PropertyMediaView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn owner_update<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path((id, media_id)): Path<(String, String)>, JsonBody(input): JsonBody<UpdateMediaInput>) -> Reply<PropertyMediaView>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(update_for(state.kernel(), &actor, (&id, &media_id), input, false).await?, rid)))
+pub async fn owner_update<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path((id, media_id)): Path<(String, String)>,
+    JsonBody(input): JsonBody<UpdateMediaInput>,
+) -> Reply<PropertyMediaView>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        update_for(state.kernel(), &actor, (&id, &media_id), input, false).await?,
+        rid,
+    )))
 }
 
 #[utoipa::path(
@@ -87,9 +157,20 @@ where S: KernelState + Clone + Send + Sync + 'static {
     params(("propertyId" = String, Path), ("mediaId" = String, Path)), request_body = RemoveMediaInput,
     responses((status = 200, body = Envelope<PropertyMediaRemoved>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn owner_remove<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path((id, media_id)): Path<(String, String)>, JsonBody(input): JsonBody<RemoveMediaInput>) -> Reply<PropertyMediaRemoved>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(remove_for(state.kernel(), &actor, (&id, &media_id), input, false).await?, rid)))
+pub async fn owner_remove<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path((id, media_id)): Path<(String, String)>,
+    JsonBody(input): JsonBody<RemoveMediaInput>,
+) -> Reply<PropertyMediaRemoved>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        remove_for(state.kernel(), &actor, (&id, &media_id), input, false).await?,
+        rid,
+    )))
 }
 
 #[utoipa::path(
@@ -97,9 +178,19 @@ where S: KernelState + Clone + Send + Sync + 'static {
     params(("mediaId" = String, Path)),
     responses((status = 200, body = Envelope<PropertyMediaContent>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn owner_content<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path(media_id): Path<String>) -> Reply<PropertyMediaContent>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(content_for(state.kernel(), &actor, &media_id, false).await?, rid)))
+pub async fn owner_content<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path(media_id): Path<String>,
+) -> Reply<PropertyMediaContent>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        content_for(state.kernel(), &actor, &media_id, false).await?,
+        rid,
+    )))
 }
 
 #[utoipa::path(
@@ -107,9 +198,19 @@ where S: KernelState + Clone + Send + Sync + 'static {
     params(("propertyId" = String, Path)),
     responses((status = 200, body = Envelope<Vec<PropertyMediaView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn admin_list<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path(id): Path<String>) -> Reply<Vec<PropertyMediaView>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(list_for(state.kernel(), &actor, &id, true).await?, rid)))
+pub async fn admin_list<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path(id): Path<String>,
+) -> Reply<Vec<PropertyMediaView>>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        list_for(state.kernel(), &actor, &id, true).await?,
+        rid,
+    )))
 }
 
 #[utoipa::path(
@@ -117,9 +218,20 @@ where S: KernelState + Clone + Send + Sync + 'static {
     params(("propertyId" = String, Path)), request_body = AddMediaInput,
     responses((status = 200, body = Envelope<PropertyMediaView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn admin_add<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path(id): Path<String>, JsonBody(input): JsonBody<AddMediaInput>) -> Reply<PropertyMediaView>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(add_for(state.kernel(), &actor, &id, input, true).await?, rid)))
+pub async fn admin_add<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path(id): Path<String>,
+    JsonBody(input): JsonBody<AddMediaInput>,
+) -> Reply<PropertyMediaView>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        add_for(state.kernel(), &actor, &id, input, true).await?,
+        rid,
+    )))
 }
 
 #[utoipa::path(
@@ -127,9 +239,20 @@ where S: KernelState + Clone + Send + Sync + 'static {
     params(("propertyId" = String, Path), ("mediaId" = String, Path)), request_body = UpdateMediaInput,
     responses((status = 200, body = Envelope<PropertyMediaView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn admin_update<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path((id, media_id)): Path<(String, String)>, JsonBody(input): JsonBody<UpdateMediaInput>) -> Reply<PropertyMediaView>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(update_for(state.kernel(), &actor, (&id, &media_id), input, true).await?, rid)))
+pub async fn admin_update<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path((id, media_id)): Path<(String, String)>,
+    JsonBody(input): JsonBody<UpdateMediaInput>,
+) -> Reply<PropertyMediaView>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        update_for(state.kernel(), &actor, (&id, &media_id), input, true).await?,
+        rid,
+    )))
 }
 
 #[utoipa::path(
@@ -137,9 +260,20 @@ where S: KernelState + Clone + Send + Sync + 'static {
     params(("propertyId" = String, Path), ("mediaId" = String, Path)), request_body = RemoveMediaInput,
     responses((status = 200, body = Envelope<PropertyMediaRemoved>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
-pub async fn admin_remove<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path((id, media_id)): Path<(String, String)>, JsonBody(input): JsonBody<RemoveMediaInput>) -> Reply<PropertyMediaRemoved>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(remove_for(state.kernel(), &actor, (&id, &media_id), input, true).await?, rid)))
+pub async fn admin_remove<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path((id, media_id)): Path<(String, String)>,
+    JsonBody(input): JsonBody<RemoveMediaInput>,
+) -> Reply<PropertyMediaRemoved>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        remove_for(state.kernel(), &actor, (&id, &media_id), input, true).await?,
+        rid,
+    )))
 }
 
 #[utoipa::path(
@@ -147,7 +281,17 @@ where S: KernelState + Clone + Send + Sync + 'static {
     params(("mediaId" = String, Path)),
     responses((status = 200, body = Envelope<PropertyMediaContent>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
-pub async fn admin_content<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Path(media_id): Path<String>) -> Reply<PropertyMediaContent>
-where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(content_for(state.kernel(), &actor, &media_id, true).await?, rid)))
+pub async fn admin_content<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(rid): RequestId,
+    Path(media_id): Path<String>,
+) -> Reply<PropertyMediaContent>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Ok(Json(Envelope::ok(
+        content_for(state.kernel(), &actor, &media_id, true).await?,
+        rid,
+    )))
 }

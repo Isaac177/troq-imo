@@ -2,6 +2,7 @@ import type { SessionClient } from '@mungini/session';
 import { apiErrorCode } from '@mungini/session';
 import type {
   PostActionResult, PostDecisionBody, PostDetail, PostPage, PostSummary, ReportDecisionBody, ReportDecisionResult, ReportPage, RequestResult,
+  Revision, RevisionDecisionBody,
 } from '@/types/posts/posts';
 
 const fail = <T>(error: unknown): RequestResult<T> => ({ data: null, error: apiErrorCode(error) });
@@ -35,6 +36,18 @@ export const getPost = async (client: SessionClient, offerId: string): Promise<R
 
 export const decidePost = async (client: SessionClient, offerId: string, body: PostDecisionBody): Promise<RequestResult<PostActionResult>> => {
   const response = await client.api.POST('/api/admin/offers/{offerId}/decide', { params: { path: { offerId } }, body });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
+export const getRevision = async (client: SessionClient, offerId: string, revisionId: string): Promise<RequestResult<Revision>> => {
+  const response = await client.api.GET('/api/admin/offers/{offerId}/revisions/{revisionId}', { params: { path: { offerId, revisionId } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
+export const decideRevision = async (client: SessionClient, offerId: string, revisionId: string, body: RevisionDecisionBody): Promise<RequestResult<Revision>> => {
+  const response = await client.api.POST('/api/admin/offers/{offerId}/revisions/{revisionId}/decide', { params: { path: { offerId, revisionId } }, body });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };

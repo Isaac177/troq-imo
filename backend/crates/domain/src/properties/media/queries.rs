@@ -4,23 +4,37 @@ use sqlx::{PgPool, Postgres, Transaction};
 use super::kind::MediaKind;
 use super::types::{media_columns, MediaChanges, PropertyMediaView};
 
-pub async fn list(pool: &PgPool, kind: MediaKind, owner_id: &str) -> Result<Vec<PropertyMediaView>> {
+pub async fn list(
+    pool: &PgPool,
+    kind: MediaKind,
+    owner_id: &str,
+) -> Result<Vec<PropertyMediaView>> {
     let sql = format!(
         r#"SELECT {} FROM {} WHERE {owner} = $1 AND status <> 'REMOVED' ORDER BY "sortOrder", "createdAt", id"#,
         media_columns(kind),
         kind.table(),
         owner = kind.owner_column()
     );
-    Ok(sqlx::query_as::<_, PropertyMediaView>(&sql).bind(owner_id).fetch_all(pool).await?)
+    Ok(sqlx::query_as::<_, PropertyMediaView>(&sql)
+        .bind(owner_id)
+        .fetch_all(pool)
+        .await?)
 }
 
-pub async fn find(pool: &PgPool, kind: MediaKind, media_id: &str) -> Result<Option<PropertyMediaView>> {
+pub async fn find(
+    pool: &PgPool,
+    kind: MediaKind,
+    media_id: &str,
+) -> Result<Option<PropertyMediaView>> {
     let sql = format!(
         "SELECT {} FROM {} WHERE id = $1 AND status <> 'REMOVED'",
         media_columns(kind),
         kind.table()
     );
-    Ok(sqlx::query_as::<_, PropertyMediaView>(&sql).bind(media_id).fetch_optional(pool).await?)
+    Ok(sqlx::query_as::<_, PropertyMediaView>(&sql)
+        .bind(media_id)
+        .fetch_optional(pool)
+        .await?)
 }
 
 pub async fn find_by_client_key(
@@ -35,38 +49,78 @@ pub async fn find_by_client_key(
         kind.table(),
         owner = kind.owner_column()
     );
-    Ok(sqlx::query_as::<_, PropertyMediaView>(&sql).bind(owner_id).bind(client_key).fetch_optional(pool).await?)
+    Ok(sqlx::query_as::<_, PropertyMediaView>(&sql)
+        .bind(owner_id)
+        .bind(client_key)
+        .fetch_optional(pool)
+        .await?)
 }
 
-pub async fn storage_key(pool: &PgPool, kind: MediaKind, media_id: &str, ready_only: bool) -> Result<Option<String>> {
-    let filter = if ready_only { " AND status = 'READY'" } else { "" };
-    let sql = format!(r#"SELECT "storageKey" FROM {} WHERE id = $1{filter}"#, kind.table());
-    let key: Option<Option<String>> = sqlx::query_scalar(&sql).bind(media_id).fetch_optional(pool).await?;
+pub async fn storage_key(
+    pool: &PgPool,
+    kind: MediaKind,
+    media_id: &str,
+    ready_only: bool,
+) -> Result<Option<String>> {
+    let filter = if ready_only {
+        " AND status = 'READY'"
+    } else {
+        ""
+    };
+    let sql = format!(
+        r#"SELECT "storageKey" FROM {} WHERE id = $1{filter}"#,
+        kind.table()
+    );
+    let key: Option<Option<String>> = sqlx::query_scalar(&sql)
+        .bind(media_id)
+        .fetch_optional(pool)
+        .await?;
     Ok(key.flatten())
 }
 
-pub async fn lock_owner(tx: &mut Transaction<'_, Postgres>, kind: MediaKind, owner_id: &str) -> Result<()> {
-    let sql = format!("SELECT id FROM {} WHERE id = $1 FOR UPDATE", kind.owner_table());
+pub async fn lock_owner(
+    tx: &mut Transaction<'_, Postgres>,
+    kind: MediaKind,
+    owner_id: &str,
+) -> Result<()> {
+    let sql = format!(
+        "SELECT id FROM {} WHERE id = $1 FOR UPDATE",
+        kind.owner_table()
+    );
     sqlx::query(&sql).bind(owner_id).execute(&mut **tx).await?;
     Ok(())
 }
 
-pub async fn next_sort_order(tx: &mut Transaction<'_, Postgres>, kind: MediaKind, owner_id: &str) -> Result<i32> {
+pub async fn next_sort_order(
+    tx: &mut Transaction<'_, Postgres>,
+    kind: MediaKind,
+    owner_id: &str,
+) -> Result<i32> {
     let sql = format!(
         r#"SELECT COALESCE(MAX("sortOrder"), 0) + 1 FROM {} WHERE {owner} = $1 AND status <> 'REMOVED'"#,
         kind.table(),
         owner = kind.owner_column()
     );
-    Ok(sqlx::query_scalar::<_, i32>(&sql).bind(owner_id).fetch_one(&mut **tx).await?)
+    Ok(sqlx::query_scalar::<_, i32>(&sql)
+        .bind(owner_id)
+        .fetch_one(&mut **tx)
+        .await?)
 }
 
-pub async fn has_cover(tx: &mut Transaction<'_, Postgres>, kind: MediaKind, owner_id: &str) -> Result<bool> {
+pub async fn has_cover(
+    tx: &mut Transaction<'_, Postgres>,
+    kind: MediaKind,
+    owner_id: &str,
+) -> Result<bool> {
     let sql = format!(
         r#"SELECT EXISTS (SELECT 1 FROM {} WHERE {owner} = $1 AND "isCover")"#,
         kind.table(),
         owner = kind.owner_column()
     );
-    Ok(sqlx::query_scalar::<_, bool>(&sql).bind(owner_id).fetch_one(&mut **tx).await?)
+    Ok(sqlx::query_scalar::<_, bool>(&sql)
+        .bind(owner_id)
+        .fetch_one(&mut **tx)
+        .await?)
 }
 
 pub async fn clear_covers_except(
@@ -80,11 +134,19 @@ pub async fn clear_covers_except(
         kind.table(),
         owner = kind.owner_column()
     );
-    sqlx::query(&sql).bind(owner_id).bind(media_id).execute(&mut **tx).await?;
+    sqlx::query(&sql)
+        .bind(owner_id)
+        .bind(media_id)
+        .execute(&mut **tx)
+        .await?;
     Ok(())
 }
 
-pub async fn promote_first_ready(tx: &mut Transaction<'_, Postgres>, kind: MediaKind, owner_id: &str) -> Result<()> {
+pub async fn promote_first_ready(
+    tx: &mut Transaction<'_, Postgres>,
+    kind: MediaKind,
+    owner_id: &str,
+) -> Result<()> {
     let sql = format!(
         r#"UPDATE {table} SET "isCover" = TRUE WHERE id = (SELECT id FROM {table}
            WHERE {owner} = $1 AND status = 'READY' ORDER BY "sortOrder", "createdAt", id LIMIT 1)"#,
@@ -112,7 +174,11 @@ pub struct NewMedia<'a> {
     pub actor: &'a str,
 }
 
-pub async fn insert(tx: &mut Transaction<'_, Postgres>, kind: MediaKind, media: NewMedia<'_>) -> Result<()> {
+pub async fn insert(
+    tx: &mut Transaction<'_, Postgres>,
+    kind: MediaKind,
+    media: NewMedia<'_>,
+) -> Result<()> {
     let sql = format!(
         r#"INSERT INTO {} (id, {}, status, "sortOrder", "isCover", "altEn", "altFr", "fileName", "mimeType",
            "sizeBytes", "rejectionReason", "clientKey", "addedByUserId", "storageKey")
@@ -169,6 +235,29 @@ pub async fn update_if_version(
         .execute(&mut **tx)
         .await?;
     Ok(result.rows_affected() == 1)
+}
+
+pub async fn reorder(
+    tx: &mut Transaction<'_, Postgres>,
+    kind: MediaKind,
+    owner_id: &str,
+    media_ids: &[String],
+) -> Result<()> {
+    for (index, media_id) in media_ids.iter().enumerate() {
+        let sql = format!(
+            r#"UPDATE {} SET "sortOrder" = $3, version = version + 1, "updatedAt" = now()
+               WHERE id = $1 AND {owner} = $2 AND status <> 'REMOVED'"#,
+            kind.table(),
+            owner = kind.owner_column()
+        );
+        sqlx::query(&sql)
+            .bind(media_id)
+            .bind(owner_id)
+            .bind((index + 1) as i32)
+            .execute(&mut **tx)
+            .await?;
+    }
+    Ok(())
 }
 
 pub async fn key_in_use(pool: &PgPool, key: &str) -> Result<bool> {

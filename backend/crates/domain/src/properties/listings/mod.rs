@@ -9,6 +9,8 @@ pub mod lifecycle;
 mod queries;
 pub mod readiness;
 mod review;
+mod review_decision;
+mod review_document;
 pub mod service;
 mod revision_view;
 pub mod types;

@@ -17,10 +17,14 @@ use super::types::{AdminReportQuery, DecideReportInput};
     responses((status = 200, body = Envelope<Page<AdminReportItem>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
 )]
 pub async fn list<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     query: std::result::Result<Query<AdminReportQuery>, QueryRejection>,
 ) -> Result<Json<Envelope<Page<AdminReportItem>>>>
-where S: KernelState + Clone + Send + Sync + 'static {
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
     let query = extract::query(query)?;
     let page = extract::paging(query.page, query.page_size)?;
     let data = report_service::list(state.kernel(), &actor, query, page).await?;
@@ -33,11 +37,16 @@ where S: KernelState + Clone + Send + Sync + 'static {
     responses((status = 200, body = Envelope<OfferReportDecision>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn decide<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path(report_id): Path<String>,
     input: std::result::Result<Json<DecideReportInput>, JsonRejection>,
 ) -> Result<Json<Envelope<OfferReportDecision>>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = report_service::decide(state.kernel(), &actor, &report_id, extract::body(input)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data =
+        report_service::decide(state.kernel(), &actor, &report_id, extract::body(input)?).await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }

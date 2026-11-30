@@ -33,7 +33,10 @@ const ADMIN_FILTER: &str = r#"WHERE ($1::boolean IS NULL OR t.active = $1)
         SELECT 1 FROM property_type_offer_kinds f WHERE f.property_type = t.code AND f.offer_kind = $3))"#;
 
 fn normalized_offer_kind(value: Option<&str>) -> Option<String> {
-    value.map(str::trim).filter(|text| !text.is_empty()).map(str::to_ascii_lowercase)
+    value
+        .map(str::trim)
+        .filter(|text| !text.is_empty())
+        .map(str::to_ascii_lowercase)
 }
 
 pub async fn catalog(
@@ -71,12 +74,14 @@ pub async fn list(
 ) -> Result<Page<PropertyTypeView>> {
     let search = like_pattern(query.search.as_deref());
     let offer_kind = normalized_offer_kind(query.offer_kind.as_deref());
-    let total: i64 = sqlx::query_scalar(&format!("SELECT COUNT(*) FROM property_types t {ADMIN_FILTER}"))
-        .bind(active)
-        .bind(&search)
-        .bind(&offer_kind)
-        .fetch_one(pool)
-        .await?;
+    let total: i64 = sqlx::query_scalar(&format!(
+        "SELECT COUNT(*) FROM property_types t {ADMIN_FILTER}"
+    ))
+    .bind(active)
+    .bind(&search)
+    .bind(&offer_kind)
+    .fetch_one(pool)
+    .await?;
     let sql = format!(
         "SELECT {ADMIN_COLUMNS} FROM property_types t {ADMIN_FILTER} ORDER BY t.sort_order, t.code LIMIT $4 OFFSET $5"
     );
@@ -99,7 +104,10 @@ pub async fn find(pool: &PgPool, code: &str) -> Result<Option<PropertyTypeView>>
         .await?)
 }
 
-pub async fn record_for_key_share_on(conn: &mut sqlx::PgConnection, code: &str) -> Result<Option<PropertyTypeRecord>> {
+pub async fn record_for_key_share_on(
+    conn: &mut sqlx::PgConnection,
+    code: &str,
+) -> Result<Option<PropertyTypeRecord>> {
     Ok(sqlx::query_as::<_, PropertyTypeRecord>(
         "SELECT code, active, fields, required_fields FROM property_types WHERE code = $1 FOR KEY SHARE",
     )
@@ -108,7 +116,10 @@ pub async fn record_for_key_share_on(conn: &mut sqlx::PgConnection, code: &str) 
     .await?)
 }
 
-pub async fn options_for_kinds(pool: &PgPool, kinds: &[String]) -> Result<Vec<PropertyTypePublicView>> {
+pub async fn options_for_kinds(
+    pool: &PgPool,
+    kinds: &[String],
+) -> Result<Vec<PropertyTypePublicView>> {
     let sql = format!(
         r#"SELECT {PUBLIC_COLUMNS} FROM property_types t
            WHERE t.active AND EXISTS (
@@ -120,4 +131,13 @@ pub async fn options_for_kinds(pool: &PgPool, kinds: &[String]) -> Result<Vec<Pr
         .bind(kinds.to_vec())
         .fetch_all(pool)
         .await?)
+}
+
+pub async fn document_types(pool: &PgPool) -> Result<Vec<super::types::DocumentTypeView>> {
+    Ok(sqlx::query_as::<_, super::types::DocumentTypeView>(
+        r#"SELECT code, name_en, name_fr, sort_order FROM property_document_types
+           WHERE active ORDER BY sort_order, code"#,
+    )
+    .fetch_all(pool)
+    .await?)
 }

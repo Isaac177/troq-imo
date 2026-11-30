@@ -10,7 +10,10 @@ use super::extract;
 use super::media_attach;
 use super::media_service;
 use super::media_view::{OfferMediaRemoved, OfferMediaView};
-use super::types::{AddOfferMediaInput, AttachPropertyMediaInput, MediaQuery, RemoveOfferMediaInput, UpdateOfferMediaInput};
+use super::types::{
+    AddOfferMediaInput, AttachPropertyMediaInput, MediaQuery, RemoveOfferMediaInput,
+    ReorderOfferMediaInput, UpdateOfferMediaInput,
+};
 
 #[utoipa::path(
     get, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media", operation_id = "owner_offer_media_list", tag = "announcements",
@@ -18,11 +21,15 @@ use super::types::{AddOfferMediaInput, AttachPropertyMediaInput, MediaQuery, Rem
     responses((status = 200, body = Envelope<Page<OfferMediaView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn list<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id)): Path<(String, String)>,
     query: std::result::Result<Query<MediaQuery>, QueryRejection>,
 ) -> Result<Json<Envelope<Page<OfferMediaView>>>>
-where S: KernelState + Clone + Send + Sync + 'static {
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
     let query = extract::query(query)?;
     let page = extract::paging(query.page, query.page_size)?;
     let data = media_service::list(state.kernel(), &actor, &owner_id, &offer_id, page).await?;
@@ -35,12 +42,23 @@ where S: KernelState + Clone + Send + Sync + 'static {
     responses((status = 200, body = Envelope<OfferMediaView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn add<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id)): Path<(String, String)>,
     input: std::result::Result<Json<AddOfferMediaInput>, JsonRejection>,
 ) -> Result<Json<Envelope<OfferMediaView>>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = media_service::add(state.kernel(), &actor, &owner_id, &offer_id, extract::body(input)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = media_service::add(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        extract::body(input)?,
+    )
+    .await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -50,12 +68,24 @@ where S: KernelState + Clone + Send + Sync + 'static {
     responses((status = 200, body = Envelope<OfferMediaView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn update<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id, media_id)): Path<(String, String, String)>,
     input: std::result::Result<Json<UpdateOfferMediaInput>, JsonRejection>,
 ) -> Result<Json<Envelope<OfferMediaView>>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = media_service::update(state.kernel(), &actor, &owner_id, &offer_id, &media_id, extract::body(input)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = media_service::update(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        &media_id,
+        extract::body(input)?,
+    )
+    .await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -65,12 +95,24 @@ where S: KernelState + Clone + Send + Sync + 'static {
     responses((status = 200, body = Envelope<OfferMediaRemoved>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn remove<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id, media_id)): Path<(String, String, String)>,
     input: std::result::Result<Json<RemoveOfferMediaInput>, JsonRejection>,
 ) -> Result<Json<Envelope<OfferMediaRemoved>>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = media_service::remove(state.kernel(), &actor, &owner_id, &offer_id, &media_id, extract::body(input)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = media_service::remove(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        &media_id,
+        extract::body(input)?,
+    )
+    .await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -80,11 +122,48 @@ where S: KernelState + Clone + Send + Sync + 'static {
     responses((status = 200, body = Envelope<Vec<OfferMediaView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn attach<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id)): Path<(String, String)>,
     input: std::result::Result<Json<AttachPropertyMediaInput>, JsonRejection>,
 ) -> Result<Json<Envelope<Vec<OfferMediaView>>>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = media_attach::attach_property_media(state.kernel(), &actor, &owner_id, &offer_id, extract::body(input)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = media_attach::attach_property_media(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        extract::body(input)?,
+    )
+    .await?;
+    Ok(Json(Envelope::ok(data, request_id)))
+}
+
+#[utoipa::path(
+    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media/reorder", operation_id = "owner_offer_media_reorder", tag = "announcements",
+    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = ReorderOfferMediaInput,
+    responses((status = 200, body = Envelope<Vec<OfferMediaView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
+)]
+pub async fn reorder<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
+    Path((owner_id, offer_id)): Path<(String, String)>,
+    input: std::result::Result<Json<ReorderOfferMediaInput>, JsonRejection>,
+) -> Result<Json<Envelope<Vec<OfferMediaView>>>>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = media_service::reorder(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        extract::body(input)?,
+    )
+    .await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }

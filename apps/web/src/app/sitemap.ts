@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const city of CITIES) {
     entries.push({ url: `${siteUrl}/${segmentFromCity(city)}/posts` });
     for (let page = 1; page <= MAX_PAGES; page += 1) {
-      const result = await listOffers(city, { page, pageSize: PAGE_SIZE, offerKind: '', propertyType: '', q: '', bedroomsMin: '' });
+      const result = await listOffers(city, { page, pageSize: PAGE_SIZE, offerKind: '', propertyType: '', q: '', bedroomsMin: '', furnished: '', parkingMin: '', minPrice: '', maxPrice: '', amenities: '' });
       if (!result || result.items.length === 0) break;
       for (const post of result.items) {
         entries.push({ url: `${siteUrl}/${segmentFromCity(city)}/posts/${postSlug(slugTitle(post), post.id)}`, lastModified: post.publishedAt ?? undefined });

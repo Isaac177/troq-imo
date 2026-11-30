@@ -84,6 +84,23 @@ pub struct PropertyTypeFields {
     pub bathrooms: Option<i16>,
     pub rooms: Option<i16>,
     pub document_type: Option<String>,
+    pub furnished_state: Option<String>,
+    pub parking_spaces: Option<i16>,
+    pub floor_number: Option<i16>,
+    pub total_floors: Option<i16>,
+    pub year_built: Option<i16>,
+    pub building_condition: Option<String>,
+    pub water_supply: Option<String>,
+    pub electricity_supply: Option<String>,
+    pub has_guard: Option<bool>,
+    pub has_fence: Option<bool>,
+    pub has_camera: Option<bool>,
+    pub fenced_plot: Option<bool>,
+    pub road_access: Option<String>,
+    pub distance_to_main_road_m: Option<i32>,
+    pub available_from: Option<String>,
+    pub deposit_months: Option<i16>,
+    pub minimum_lease_months: Option<i16>,
 }
 
 impl PropertyTypeFields {
@@ -107,6 +124,57 @@ impl PropertyTypeFields {
         if self.document_type.is_some() {
             fields.push("documentType");
         }
+        if self.furnished_state.is_some() {
+            fields.push("furnished");
+        }
+        if self.parking_spaces.is_some() {
+            fields.push("parking");
+        }
+        if self.floor_number.is_some() {
+            fields.push("floor");
+        }
+        if self.total_floors.is_some() {
+            fields.push("totalFloors");
+        }
+        if self.year_built.is_some() {
+            fields.push("yearBuilt");
+        }
+        if self.building_condition.is_some() {
+            fields.push("condition");
+        }
+        if self.water_supply.is_some() {
+            fields.push("water");
+        }
+        if self.electricity_supply.is_some() {
+            fields.push("electricity");
+        }
+        if self.has_guard.is_some() {
+            fields.push("guard");
+        }
+        if self.has_fence.is_some() {
+            fields.push("fence");
+        }
+        if self.has_camera.is_some() {
+            fields.push("camera");
+        }
+        if self.fenced_plot.is_some() {
+            fields.push("fencedPlot");
+        }
+        if self.road_access.is_some() {
+            fields.push("roadAccess");
+        }
+        if self.distance_to_main_road_m.is_some() {
+            fields.push("distanceToMainRoad");
+        }
+        if self.available_from.is_some() {
+            fields.push("availableFrom");
+        }
+        if self.deposit_months.is_some() {
+            fields.push("depositMonths");
+        }
+        if self.minimum_lease_months.is_some() {
+            fields.push("minLeaseMonths");
+        }
         fields
     }
 
@@ -117,4 +185,13 @@ impl PropertyTypeFields {
     pub fn has_field(&self, field: &str) -> bool {
         self.declared().contains(&field)
     }
+}
+
+#[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct DocumentTypeView {
+    pub code: String,
+    pub name_en: String,
+    pub name_fr: String,
+    pub sort_order: i32,
 }

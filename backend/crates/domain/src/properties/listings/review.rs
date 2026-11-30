@@ -12,7 +12,7 @@ use super::revision_view::load;
 use super::types::{ListingDecisionInput, ModerationInput};
 use super::{queries, readiness};
 use crate::properties::messages::{
-    DECISION_UNKNOWN, PROPERTY_NOT_FOUND, REASON_CODES_NOT_ALLOWED, REASON_CODES_REQUIRED, REASON_CODE_REQUIRED,
+    PROPERTY_NOT_FOUND, REASON_CODES_NOT_ALLOWED, REASON_CODES_REQUIRED, REASON_CODE_REQUIRED,
     REASON_CODE_UNKNOWN, REVISION_NOT_FOUND,
 };
 use crate::properties::property::queries as property_queries;
@@ -30,26 +30,15 @@ pub const LISTING_REASON_CODES: [&str; 6] = [
     "POLICY_MISSING",
     "OTHER",
 ];
-pub const SUSPENSION_REASON_CODES: [&str; 4] = ["SAFETY_CONCERN", "POLICY_VIOLATION", "OPERATOR_REQUEST", "OTHER"];
+pub const SUSPENSION_REASON_CODES: [&str; 4] = [
+    "SAFETY_CONCERN",
+    "POLICY_VIOLATION",
+    "OPERATOR_REQUEST",
+    "OTHER",
+];
 const MAX_GUIDANCE_LENGTH: usize = 1000;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Decision {
-    Approve,
-    RequestChanges,
-    Reject,
-}
-
-impl Decision {
-    fn parse(value: &str) -> Result<Self> {
-        match value {
-            "APPROVE" => Ok(Self::Approve),
-            "REQUEST_CHANGES" => Ok(Self::RequestChanges),
-            "REJECT" => Ok(Self::Reject),
-            _ => Err(Error::bad_request(DECISION_UNKNOWN)),
-        }
-    }
-}
+use super::review_decision::Decision;
 
 fn reason_codes(decision: Decision, codes: &[String]) -> Result<Vec<String>> {
     if decision == Decision::Approve {
@@ -75,13 +64,21 @@ fn reason_codes(decision: Decision, codes: &[String]) -> Result<Vec<String>> {
 }
 
 fn guidance(value: Option<String>) -> Result<Option<String>> {
-    match value.map(|text| text.trim().to_string()).filter(|text| !text.is_empty()) {
+    match value
+        .map(|text| text.trim().to_string())
+        .filter(|text| !text.is_empty())
+    {
         Some(text) => bounded("guidance", &text, MAX_GUIDANCE_LENGTH).map(Some),
         None => Ok(None),
     }
 }
 
-pub async fn decide(pool: &PgPool, actor: &Actor, revision_id: &str, input: ListingDecisionInput) -> Result<RevisionView> {
+pub async fn decide(
+    pool: &PgPool,
+    actor: &Actor,
+    revision_id: &str,
+    input: ListingDecisionInput,
+) -> Result<RevisionView> {
     actor.ensure_writable()?;
     crate::properties::scope::ensure_moderator(actor)?;
     let decision = Decision::parse(&input.decision)?;
@@ -104,17 +101,36 @@ pub async fn decide(pool: &PgPool, actor: &Actor, revision_id: &str, input: List
         Decision::Approve => {
             ensure_not_archived(&property)?;
             let content = ListingContent::from_snapshot(&revision.snapshot)?;
-            let fields = crate::properties::property_types::field_rules::validate_values(content.property_fields(), &[])?;
-            crate::properties::property_types::service::ensure_declared_on(&mut *tx, &fields).await?;
+            super::review_document::ensure_active(&mut tx, content.document_type.as_deref())
+                .await?;
+            let fields = crate::properties::property_types::field_rules::validate_values(
+                content.property_fields(),
+                &[],
+            )?;
+            crate::properties::property_types::service::ensure_declared_on(&mut *tx, &fields)
+                .await?;
             readiness::ensure_ready(&mut tx, &property.operator_id, &property_id, &content).await?;
-            apply_content(&mut tx, &property_id, &content, Some(revision.summary.revision_number)).await?;
+            apply_content(
+                &mut tx,
+                &property_id,
+                &content,
+                Some(revision.summary.revision_number),
+            )
+            .await?;
             "APPROVED"
         }
         Decision::RequestChanges => "CHANGES_REQUESTED",
         Decision::Reject => "REJECTED",
     };
-    queries::set_revision_decision(&mut tx, revision_id, status, actor.user_id().as_str(), &reasons, guidance.as_deref())
-        .await?;
+    queries::set_revision_decision(
+        &mut tx,
+        revision_id,
+        status,
+        actor.user_id().as_str(),
+        &reasons,
+        guidance.as_deref(),
+    )
+    .await?;
     let event = format!("property.revision.{}", status.to_lowercase());
     let data = payload(
         &mut tx,
@@ -136,10 +152,17 @@ pub async fn decide(pool: &PgPool, actor: &Actor, revision_id: &str, input: List
     load(pool, revision_id).await
 }
 
-pub async fn suspend(pool: &PgPool, actor: &Actor, property_id: &str, input: ModerationInput) -> Result<PropertyView> {
+pub async fn suspend(
+    pool: &PgPool,
+    actor: &Actor,
+    property_id: &str,
+    input: ModerationInput,
+) -> Result<PropertyView> {
     actor.ensure_writable()?;
     crate::properties::scope::ensure_moderator(actor)?;
-    let reason = input.reason_code.ok_or_else(|| field_error(REASON_CODE_REQUIRED, "reasonCode"))?;
+    let reason = input
+        .reason_code
+        .ok_or_else(|| field_error(REASON_CODE_REQUIRED, "reasonCode"))?;
     if !SUSPENSION_REASON_CODES.contains(&reason.as_str()) {
         return Err(Error::bad_request(REASON_CODE_UNKNOWN).with_params(json!({ "code": reason })));
     }
@@ -149,23 +172,46 @@ pub async fn suspend(pool: &PgPool, actor: &Actor, property_id: &str, input: Mod
         .ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))?;
     actor.ensure_city(kernel::City::from_code(&property.city)?)?;
     ensure_version(property.version, input.expected_version)?;
-    ensure_status(&property.status, &["APPROVED", "PUBLISHED", "PAUSED"], "suspend")?;
+    ensure_status(
+        &property.status,
+        &["APPROVED", "PUBLISHED", "PAUSED"],
+        "suspend",
+    )?;
     queries::set_property_status(&mut tx, &property.id, "SUSPENDED").await?;
     let data = payload(&mut tx, &property.id, None, json!({ "reasonCode": reason })).await?;
-    outbox::enqueue(&mut tx, actor.city, "property", &property.id, "property.suspended", data).await?;
-    audit::record(&mut tx, &actor.audit(), AuditEntry {
-        action: "listing.suspend",
-        resource_type: "property",
-        resource_id: &property.id,
-        reason: Some(&reason),
-        change: json!({ "from": property.status, "to": "SUSPENDED" }),
-    })
+    outbox::enqueue(
+        &mut tx,
+        actor.city,
+        "property",
+        &property.id,
+        "property.suspended",
+        data,
+    )
+    .await?;
+    audit::record(
+        &mut tx,
+        &actor.audit(),
+        AuditEntry {
+            action: "listing.suspend",
+            resource_type: "property",
+            resource_id: &property.id,
+            reason: Some(&reason),
+            change: json!({ "from": property.status, "to": "SUSPENDED" }),
+        },
+    )
     .await?;
     tx.commit().await?;
-    property_queries::find(pool, &property.id).await?.ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))
+    property_queries::find(pool, &property.id)
+        .await?
+        .ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))
 }
 
-pub async fn reinstate(pool: &PgPool, actor: &Actor, property_id: &str, input: ModerationInput) -> Result<PropertyView> {
+pub async fn reinstate(
+    pool: &PgPool,
+    actor: &Actor,
+    property_id: &str,
+    input: ModerationInput,
+) -> Result<PropertyView> {
     actor.ensure_writable()?;
     crate::properties::scope::ensure_moderator(actor)?;
     let mut tx = pool.begin().await?;
@@ -177,17 +223,31 @@ pub async fn reinstate(pool: &PgPool, actor: &Actor, property_id: &str, input: M
     ensure_status(&property.status, &["SUSPENDED"], "reinstate")?;
     queries::set_property_status(&mut tx, &property.id, "APPROVED").await?;
     let data = payload(&mut tx, &property.id, None, json!({ "status": "APPROVED" })).await?;
-    outbox::enqueue(&mut tx, actor.city, "property", &property.id, "property.reinstated", data).await?;
-    audit::record(&mut tx, &actor.audit(), AuditEntry {
-        action: "listing.reinstate",
-        resource_type: "property",
-        resource_id: &property.id,
-        reason: None,
-        change: json!({ "from": "SUSPENDED", "to": "APPROVED" }),
-    })
+    outbox::enqueue(
+        &mut tx,
+        actor.city,
+        "property",
+        &property.id,
+        "property.reinstated",
+        data,
+    )
+    .await?;
+    audit::record(
+        &mut tx,
+        &actor.audit(),
+        AuditEntry {
+            action: "listing.reinstate",
+            resource_type: "property",
+            resource_id: &property.id,
+            reason: None,
+            change: json!({ "from": "SUSPENDED", "to": "APPROVED" }),
+        },
+    )
     .await?;
     tx.commit().await?;
-    property_queries::find(pool, &property.id).await?.ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))
+    property_queries::find(pool, &property.id)
+        .await?
+        .ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))
 }
 
 #[cfg(test)]
@@ -200,18 +260,27 @@ mod tests {
         assert!(reason_codes(Decision::Approve, &["OTHER".into()]).is_err());
         assert!(reason_codes(Decision::Reject, &[]).is_err());
         assert!(reason_codes(Decision::RequestChanges, &["MADE_UP".into()]).is_err());
-        assert_eq!(reason_codes(Decision::Reject, &["OTHER".into()]).unwrap(), vec!["OTHER"]);
+        assert_eq!(
+            reason_codes(Decision::Reject, &["OTHER".into()]).unwrap(),
+            vec!["OTHER"]
+        );
     }
 
     #[test]
     fn decisions_parse_from_wire_values() {
-        assert_eq!(Decision::parse("REQUEST_CHANGES").unwrap(), Decision::RequestChanges);
+        assert_eq!(
+            Decision::parse("REQUEST_CHANGES").unwrap(),
+            Decision::RequestChanges
+        );
         assert!(Decision::parse("MAYBE").is_err());
     }
 
     #[test]
     fn guidance_is_trimmed_bounded_and_optional() {
-        assert_eq!(guidance(Some("  fix ".into())).unwrap().as_deref(), Some("fix"));
+        assert_eq!(
+            guidance(Some("  fix ".into())).unwrap().as_deref(),
+            Some("fix")
+        );
         assert_eq!(guidance(Some("  ".into())).unwrap(), None);
         assert!(guidance(Some("x".repeat(MAX_GUIDANCE_LENGTH + 1))).is_err());
     }

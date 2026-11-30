@@ -17,7 +17,8 @@ fn post_fields() -> Value {
         "titleFr": { "type": "string" },
         "descriptionEn": { "type": "string" },
         "descriptionFr": { "type": "string" },
-        "price": { "type": "string", "description": "Amount in CDF as digits only." },
+        "price": { "type": "string", "description": "Amount in CDF as digits only. Leave empty when priceOnRequest is true." },
+        "priceOnRequest": { "type": "boolean", "description": "Set true when the owner says the price is on request. The price is then not shown and must not be invented." },
         "areaSqm": { "type": "number" },
         "plotAreaSqm": { "type": "number" },
         "bedrooms": { "type": "integer" },
@@ -78,23 +79,38 @@ pub fn definitions() -> Vec<Value> {
             json!({
                 "nameEn": { "type": "string" }, "nameFr": { "type": "string" },
                 "descriptionEn": { "type": "string" }, "descriptionFr": { "type": "string" },
-                "addressLine": { "type": "string" }, "propertyType": { "type": "string" },
+                "addressLine": { "type": "string" }, "neighborhood": { "type": "string" },
+                "amenities": { "type": "array", "items": { "type": "string" } },
+                "houseRulesEn": { "type": "string" }, "houseRulesFr": { "type": "string" },
+                "petsPolicy": { "type": "string", "enum": ["NOT_ALLOWED", "ALLOWED", "ON_REQUEST"] },
+                "smokingPolicy": { "type": "string", "enum": ["NOT_ALLOWED", "ALLOWED"] },
+                "guestContactPhone": { "type": "string" }, "guestContactEmail": { "type": "string" },
+                "propertyType": { "type": "string" },
                 "areaSqm": { "type": "number" }, "plotAreaSqm": { "type": "number" },
                 "bedrooms": { "type": "integer" }, "bathrooms": { "type": "integer" }, "rooms": { "type": "integer" },
                 "documentType": { "type": "string" },
+                "furnishedState": { "type": "string", "enum": ["UNFURNISHED", "SEMI_FURNISHED", "FURNISHED"] },
+                "parkingSpaces": { "type": "integer" }, "floorNumber": { "type": "integer" }, "totalFloors": { "type": "integer" },
+                "yearBuilt": { "type": "integer" }, "buildingCondition": { "type": "string", "enum": ["NEW", "GOOD", "TO_RENOVATE"] },
+                "waterSupply": { "type": "string", "enum": ["NONE", "PUBLIC", "BOREHOLE", "TANKER", "RIVER"] },
+                "electricitySupply": { "type": "string", "enum": ["NONE", "GRID", "GENERATOR", "SOLAR", "MIXED"] },
+                "hasGuard": { "type": "boolean" }, "hasFence": { "type": "boolean" }, "hasCamera": { "type": "boolean" },
+                "fencedPlot": { "type": "boolean" }, "roadAccess": { "type": "string", "enum": ["PAVED", "EARTH", "TRACK", "MAIN_ROAD"] },
+                "distanceToMainRoadM": { "type": "integer" }, "availableFrom": { "type": "string" },
+                "depositMonths": { "type": "integer" }, "minimumLeaseMonths": { "type": "integer" },
                 "evidence": evidence_schema(),
             }),
             &["nameEn"],
         ),
         tool(
             "create_post_draft",
-            "Create a sale or long-term rental post draft on a property. Use only facts the owner stated; ask the owner for a missing price instead of guessing.",
+            "Create a sale or long-term rental post draft on a property. Use only facts the owner stated. Ask for a missing price unless the owner says the price is on request; never invent one. A live post of the other kind on the same property blocks this, and the answer names the blocking post.",
             merged(json!({ "propertyId": { "type": "string" }, "offerKind": { "type": "string", "enum": ["sale", "rent_long"] } }), post_fields()),
-            &["offerKind", "titleEn", "titleFr", "price"],
+            &["offerKind", "titleEn", "titleFr"],
         ),
         tool(
             "update_post_draft",
-            "Change fields of a post that is still editable. Defaults to the post attached to the task.",
+            "Change fields of a post. A draft is edited in place. A live post is never overwritten: the change becomes a pending revision, the live post stays visible, and a reviewer decides. Tell the owner the change is waiting for review. Defaults to the post attached to the task.",
             merged(json!({ "offerId": { "type": "string" } }), post_fields()),
             &[],
         ),
@@ -120,9 +136,39 @@ mod tests {
 
     #[test]
     fn every_dispatchable_tool_is_defined_once() {
-        let names: Vec<String> = definitions().iter().filter_map(|item| item.pointer("/function/name").and_then(Value::as_str).map(String::from)).collect();
-        for name in ["get_creation_context", "find_properties", "get_property", "get_property_posts", "get_property_type_catalog", "get_post_readiness", "get_moderation_feedback", "analyze_photos", "attach_photos", "create_property_draft", "create_post_draft", "update_post_draft", "submit_post", "ask_owner", "finish"] {
-            assert_eq!(names.iter().filter(|candidate| candidate.as_str() == name).count(), 1, "{name}");
+        let names: Vec<String> = definitions()
+            .iter()
+            .filter_map(|item| {
+                item.pointer("/function/name")
+                    .and_then(Value::as_str)
+                    .map(String::from)
+            })
+            .collect();
+        for name in [
+            "get_creation_context",
+            "find_properties",
+            "get_property",
+            "get_property_posts",
+            "get_property_type_catalog",
+            "get_post_readiness",
+            "get_moderation_feedback",
+            "analyze_photos",
+            "attach_photos",
+            "create_property_draft",
+            "create_post_draft",
+            "update_post_draft",
+            "submit_post",
+            "ask_owner",
+            "finish",
+        ] {
+            assert_eq!(
+                names
+                    .iter()
+                    .filter(|candidate| candidate.as_str() == name)
+                    .count(),
+                1,
+                "{name}"
+            );
         }
     }
 }

@@ -1,10 +1,22 @@
 import type { SessionClient } from '@mungini/session';
 import { apiErrorCode } from '@mungini/session';
 import type {
-  Post, PostAction, PostActionResult, PostCreateBody, PostFilters, PostPage, PostPhoto, PostPhotoUpdate, PostPhotoUpload, PostUpdateBody, RequestResult,
+  KindAvailability, OfferReadiness, Post, PostAction, PostActionResult, PostCreateBody, PostFilters, PostPage, PostPhoto, PostPhotoUpdate, PostPhotoUpload, PostUpdateBody, RequestResult,
 } from '@/types/posts/posts';
 
 const fail = <T>(error: unknown): RequestResult<T> => ({ data: null, error: apiErrorCode(error) });
+
+export const getKindAvailability = async (client: SessionClient, ownerId: string, propertyId: string): Promise<RequestResult<KindAvailability[]>> => {
+  const response = await client.api.GET('/api/owner/owners/{ownerId}/offers/kind-availability', { params: { path: { ownerId }, query: { propertyId } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
+export const getReadiness = async (client: SessionClient, ownerId: string, offerId: string): Promise<RequestResult<OfferReadiness>> => {
+  const response = await client.api.GET('/api/owner/owners/{ownerId}/offers/{offerId}/readiness', { params: { path: { ownerId, offerId } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
 
 export const listPosts = async (client: SessionClient, ownerId: string, filters: PostFilters): Promise<RequestResult<PostPage>> => {
   const query = {
@@ -69,6 +81,15 @@ export const addPostPhoto = async (client: SessionClient, ownerId: string, offer
 
 export const updatePostPhoto = async (client: SessionClient, ownerId: string, offerId: string, mediaId: string, body: PostPhotoUpdate): Promise<RequestResult<PostPhoto>> => {
   const response = await client.api.PATCH('/api/owner/owners/{ownerId}/offers/{offerId}/media/{mediaId}', { params: { path: { ownerId, offerId, mediaId } }, body });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
+export const reorderPostPhotos = async (client: SessionClient, ownerId: string, offerId: string, mediaIds: string[], expectedVersion: number): Promise<RequestResult<PostPhoto[]>> => {
+  const response = await client.api.POST('/api/owner/owners/{ownerId}/offers/{offerId}/media/reorder', {
+    params: { path: { ownerId, offerId } },
+    body: { mediaIds, expectedVersion },
+  });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };

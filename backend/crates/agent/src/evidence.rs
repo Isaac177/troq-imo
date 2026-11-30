@@ -1,11 +1,87 @@
 use serde::Deserialize;
 use serde_json::Value;
 
-pub const FACT_FIELDS: [&str; 9] = [
-    "price", "documentType", "addressLine", "areaSqm", "plotAreaSqm", "bedrooms", "bathrooms", "rooms", "propertyType",
+pub const FACT_FIELDS: [&str; 27] = [
+    "price",
+    "documentType",
+    "addressLine",
+    "areaSqm",
+    "plotAreaSqm",
+    "bedrooms",
+    "bathrooms",
+    "rooms",
+    "propertyType",
+    "neighborhood",
+    "furnishedState",
+    "parkingSpaces",
+    "floorNumber",
+    "totalFloors",
+    "yearBuilt",
+    "buildingCondition",
+    "waterSupply",
+    "electricitySupply",
+    "hasGuard",
+    "hasFence",
+    "hasCamera",
+    "fencedPlot",
+    "roadAccess",
+    "distanceToMainRoadM",
+    "availableFrom",
+    "depositMonths",
+    "minimumLeaseMonths",
 ];
-const OWNER_ONLY: [&str; 5] = ["price", "documentType", "addressLine", "areaSqm", "plotAreaSqm"];
-const NUMERIC: [&str; 6] = ["price", "areaSqm", "plotAreaSqm", "bedrooms", "bathrooms", "rooms"];
+const OWNER_ONLY: [&str; 23] = [
+    "price",
+    "documentType",
+    "addressLine",
+    "areaSqm",
+    "plotAreaSqm",
+    "neighborhood",
+    "furnishedState",
+    "parkingSpaces",
+    "floorNumber",
+    "totalFloors",
+    "yearBuilt",
+    "buildingCondition",
+    "waterSupply",
+    "electricitySupply",
+    "hasGuard",
+    "hasFence",
+    "hasCamera",
+    "fencedPlot",
+    "roadAccess",
+    "distanceToMainRoadM",
+    "availableFrom",
+    "depositMonths",
+    "minimumLeaseMonths",
+];
+const NUMERIC: [&str; 13] = [
+    "price",
+    "areaSqm",
+    "plotAreaSqm",
+    "bedrooms",
+    "bathrooms",
+    "rooms",
+    "parkingSpaces",
+    "floorNumber",
+    "totalFloors",
+    "yearBuilt",
+    "distanceToMainRoadM",
+    "depositMonths",
+    "minimumLeaseMonths",
+];
+const LOOSE_OWNER: [&str; 10] = [
+    "furnishedState",
+    "buildingCondition",
+    "waterSupply",
+    "electricitySupply",
+    "hasGuard",
+    "hasFence",
+    "hasCamera",
+    "fencedPlot",
+    "roadAccess",
+    "availableFrom",
+];
 const SOURCES: [&str; 4] = ["owner_request", "owner_answer", "photo", "existing_record"];
 
 #[derive(Debug, Clone, Deserialize)]
@@ -71,7 +147,9 @@ fn mentions_number(owner_text: &str, value: &str) -> bool {
     for character in owner_text.chars().chain(std::iter::once(' ')) {
         if character.is_ascii_digit() {
             current.push(character);
-        } else if matches!(character, ',' | '.' | ' ' | '\u{a0}' | '\u{202f}') && !current.is_empty() {
+        } else if matches!(character, ',' | '.' | ' ' | '\u{a0}' | '\u{202f}')
+            && !current.is_empty()
+        {
             continue;
         } else if !current.is_empty() {
             if current == wanted {
@@ -88,7 +166,12 @@ fn mentions_text(owner_text: &str, value: &str) -> bool {
     !wanted.is_empty() && owner_text.to_lowercase().contains(&wanted)
 }
 
-pub fn check(arguments: &Value, evidence: &Value, owner_text: &str, known_media: &[String]) -> Result<Vec<CheckedEvidence>, EvidenceError> {
+pub fn check(
+    arguments: &Value,
+    evidence: &Value,
+    owner_text: &str,
+    known_media: &[String],
+) -> Result<Vec<CheckedEvidence>, EvidenceError> {
     let claims: serde_json::Map<String, Value> = evidence.as_object().cloned().unwrap_or_default();
     let mut missing = Vec::new();
     let mut checked = Vec::new();
@@ -101,14 +184,18 @@ pub fn check(arguments: &Value, evidence: &Value, owner_text: &str, known_media:
             missing.push(field.to_string());
             continue;
         };
-        let claim: EvidenceClaim = serde_json::from_value(raw.clone()).map_err(|_| EvidenceError::Invalid(field.to_string()))?;
+        let claim: EvidenceClaim = serde_json::from_value(raw.clone())
+            .map_err(|_| EvidenceError::Invalid(field.to_string()))?;
         if !SOURCES.contains(&claim.source.as_str()) {
             return Err(EvidenceError::Invalid(field.to_string()));
         }
         if claim.source == "photo" && OWNER_ONLY.contains(&field) {
             return Err(EvidenceError::SourceNotAllowed(field.to_string()));
         }
-        if claim.source == "photo" && (claim.media_ids.is_empty() || claim.media_ids.iter().any(|id| !known_media.contains(id))) {
+        if claim.source == "photo"
+            && (claim.media_ids.is_empty()
+                || claim.media_ids.iter().any(|id| !known_media.contains(id)))
+        {
             return Err(EvidenceError::Invalid(field.to_string()));
         }
         if claim.source == "existing_record" && claim.detail.trim().is_empty() {
@@ -141,7 +228,11 @@ pub fn check(arguments: &Value, evidence: &Value, owner_text: &str, known_media:
             confidence: claim.confidence,
         });
     }
-    if missing.is_empty() { Ok(checked) } else { Err(EvidenceError::Required(missing)) }
+    if missing.is_empty() {
+        Ok(checked)
+    } else {
+        Err(EvidenceError::Required(missing))
+    }
 }
 
 #[cfg(test)]
@@ -161,7 +252,10 @@ mod tests {
     fn owner_numbers_must_appear_in_the_owner_text() {
         let claim = json!({ "price": { "source": "owner_request", "detail": "stated rent" } });
         assert!(check(&json!({ "price": "800000" }), &claim, TEXT, &[]).is_ok());
-        assert_eq!(check(&json!({ "price": "900000" }), &claim, TEXT, &[]).unwrap_err(), EvidenceError::Ungrounded("price".into()));
+        assert_eq!(
+            check(&json!({ "price": "900000" }), &claim, TEXT, &[]).unwrap_err(),
+            EvidenceError::Ungrounded("price".into())
+        );
     }
 
     #[test]
@@ -173,10 +267,14 @@ mod tests {
 
     #[test]
     fn photo_evidence_needs_known_media_and_confirmation() {
-        let claim = json!({ "bedrooms": { "source": "photo", "mediaIds": ["m1"], "confidence": 0.7 } });
+        let claim =
+            json!({ "bedrooms": { "source": "photo", "mediaIds": ["m1"], "confidence": 0.7 } });
         let checked = check(&json!({ "bedrooms": 3 }), &claim, "", &["m1".into()]).unwrap();
         assert!(checked[0].needs_confirmation);
-        assert_eq!(check(&json!({ "bedrooms": 3 }), &claim, "", &["other".into()]).unwrap_err(), EvidenceError::Invalid("bedrooms".into()));
+        assert_eq!(
+            check(&json!({ "bedrooms": 3 }), &claim, "", &["other".into()]).unwrap_err(),
+            EvidenceError::Invalid("bedrooms".into())
+        );
     }
 
     #[test]

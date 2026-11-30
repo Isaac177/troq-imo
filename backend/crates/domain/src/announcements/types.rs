@@ -11,7 +11,16 @@ pub const REMOVED: &str = "REMOVED";
 pub const REJECTED: &str = "REJECTED";
 pub const CHANGES_REQUESTED: &str = "CHANGES_REQUESTED";
 
-pub const OWNER_STATUSES: [&str; 8] = [DRAFT, PENDING, LIVE, PAUSED, EXPIRED, REMOVED, REJECTED, CHANGES_REQUESTED];
+pub const OWNER_STATUSES: [&str; 8] = [
+    DRAFT,
+    PENDING,
+    LIVE,
+    PAUSED,
+    EXPIRED,
+    REMOVED,
+    REJECTED,
+    CHANGES_REQUESTED,
+];
 
 pub const SALE: &str = "sale";
 pub const RENT_LONG: &str = "rent_long";
@@ -30,7 +39,14 @@ pub const MODERATION_REASONS: [&str; 7] = [
     "OTHER",
 ];
 
-pub const REPORT_REASONS: [&str; 6] = ["SPAM", "FRAUD", "WRONG_CATEGORY", "SOLD", "OFFENSIVE", "OTHER"];
+pub const REPORT_REASONS: [&str; 6] = [
+    "SPAM",
+    "FRAUD",
+    "WRONG_CATEGORY",
+    "SOLD",
+    "OFFENSIVE",
+    "OTHER",
+];
 pub const OPEN: &str = "OPEN";
 pub const REVIEWED: &str = "REVIEWED";
 pub const DISMISSED: &str = "DISMISSED";
@@ -38,6 +54,10 @@ pub const REPORT_STATUSES: [&str; 3] = [OPEN, REVIEWED, DISMISSED];
 
 pub fn cdf(minor: i64) -> String {
     Money::from_minor(minor).to_wire()
+}
+
+pub fn cdf_optional(minor: Option<i64>) -> Option<String> {
+    minor.map(cdf)
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
@@ -62,6 +82,9 @@ pub struct PublicOfferQuery {
     pub min_price: Option<String>,
     pub max_price: Option<String>,
     pub bedrooms_min: Option<i16>,
+    pub furnished: Option<String>,
+    pub parking_min: Option<i16>,
+    pub amenities: Option<String>,
     pub area_min: Option<f64>,
     pub area_max: Option<f64>,
     pub plot_area_min: Option<f64>,
@@ -117,6 +140,13 @@ pub struct MessageQuery {
     pub page_size: Option<u32>,
 }
 
+#[derive(Debug, Deserialize, IntoParams)]
+#[serde(rename_all = "camelCase")]
+#[into_params(parameter_in = Query)]
+pub struct KindAvailabilityQuery {
+    pub property_id: String,
+}
+
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateOfferInput {
@@ -132,6 +162,8 @@ pub struct CreateOfferInput {
     pub description_fr: String,
     #[serde(default)]
     pub price: String,
+    #[serde(default)]
+    pub price_on_request: bool,
     pub area_sqm: Option<f64>,
     pub plot_area_sqm: Option<f64>,
     pub bedrooms: Option<i16>,
@@ -149,6 +181,7 @@ pub struct UpdateOfferInput {
     pub description_en: Option<String>,
     pub description_fr: Option<String>,
     pub price: Option<String>,
+    pub price_on_request: Option<bool>,
     pub area_sqm: Option<f64>,
     pub plot_area_sqm: Option<f64>,
     pub bedrooms: Option<i16>,
@@ -203,6 +236,15 @@ pub struct UpdateOfferMediaInput {
     pub is_cover: Option<bool>,
     pub position: Option<i32>,
 }
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ReorderOfferMediaInput {
+    pub expected_version: i32,
+    pub media_ids: Vec<String>,
+}
+
+pub use super::revision_inputs::*;
 
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

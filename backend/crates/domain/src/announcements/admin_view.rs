@@ -4,7 +4,7 @@ use utoipa::ToSchema;
 
 use super::owner_view::OfferOwnerView;
 use super::public_view::OfferPhotoView;
-use super::types::cdf;
+use super::types::cdf_optional;
 
 #[derive(Debug, sqlx::FromRow)]
 pub struct AdminOfferRow {
@@ -16,7 +16,8 @@ pub struct AdminOfferRow {
     pub status: String,
     pub title_en: String,
     pub title_fr: String,
-    pub price_cdf: i64,
+    pub price_cdf: Option<i64>,
+    pub price_on_request: bool,
     pub price_period: String,
     pub property_name_en: String,
     pub property_name_fr: String,
@@ -32,6 +33,9 @@ pub struct AdminOfferRow {
     pub expires_at: Option<DateTime<Utc>>,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
+    pub pending_revision_id: Option<String>,
+    pub pending_revision_version: Option<i32>,
+    pub pending_revision_created_at: Option<DateTime<Utc>>,
 }
 
 #[derive(Debug, Clone, Serialize, ToSchema)]
@@ -45,7 +49,8 @@ pub struct AdminOfferItem {
     pub status: String,
     pub title_en: String,
     pub title_fr: String,
-    pub price: String,
+    pub price: Option<String>,
+    pub price_on_request: bool,
     pub price_period: String,
     pub property_name_en: String,
     pub property_name_fr: String,
@@ -62,6 +67,9 @@ pub struct AdminOfferItem {
     pub expires_at: Option<DateTime<Utc>>,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
+    pub pending_revision_id: Option<String>,
+    pub pending_revision_version: Option<i32>,
+    pub pending_revision_created_at: Option<DateTime<Utc>>,
 }
 
 impl From<AdminOfferRow> for AdminOfferItem {
@@ -75,7 +83,8 @@ impl From<AdminOfferRow> for AdminOfferItem {
             status: row.status,
             title_en: row.title_en,
             title_fr: row.title_fr,
-            price: cdf(row.price_cdf),
+            price: cdf_optional(row.price_cdf),
+            price_on_request: row.price_on_request,
             price_period: row.price_period,
             property_name_en: row.property_name_en,
             property_name_fr: row.property_name_fr,
@@ -92,6 +101,9 @@ impl From<AdminOfferRow> for AdminOfferItem {
             expires_at: row.expires_at,
             created_at: row.created_at,
             updated_at: row.updated_at,
+            pending_revision_id: row.pending_revision_id,
+            pending_revision_version: row.pending_revision_version,
+            pending_revision_created_at: row.pending_revision_created_at,
         }
     }
 }

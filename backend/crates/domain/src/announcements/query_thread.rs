@@ -17,7 +17,11 @@ pub struct GuestOfferRow {
     pub property_status: String,
 }
 
-pub async fn guest_offer(pool: &PgPool, city: City, offer_id: &str) -> Result<Option<GuestOfferRow>> {
+pub async fn guest_offer(
+    pool: &PgPool,
+    city: City,
+    offer_id: &str,
+) -> Result<Option<GuestOfferRow>> {
     Ok(sqlx::query_as::<_, GuestOfferRow>(
         r#"SELECT o.owner_id, o.offer_kind, o.status, o.title_en, o.title_fr,
            h.status AS owner_status, p.status AS property_status
@@ -51,7 +55,10 @@ pub async fn threads_for_offer(
         .bind(offer_id)
         .fetch_one(pool)
         .await?;
-    let sql = format!("{} WHERE t.offer_id = $1 ORDER BY t.last_message_at DESC, t.id LIMIT $2 OFFSET $3", thread_sql("BUYER"));
+    let sql = format!(
+        "{} WHERE t.offer_id = $1 ORDER BY t.last_message_at DESC, t.id LIMIT $2 OFFSET $3",
+        thread_sql("BUYER")
+    );
     let rows = sqlx::query_as::<_, OfferThreadRow>(&sql)
         .bind(offer_id)
         .bind(page.limit())
@@ -61,8 +68,15 @@ pub async fn threads_for_offer(
     Ok((rows, total))
 }
 
-pub async fn thread_for_buyer(pool: &PgPool, offer_id: &str, buyer_id: &str) -> Result<Option<OfferThreadRow>> {
-    let sql = format!("{} WHERE t.offer_id = $1 AND t.buyer_user_id = $2", thread_sql("OWNER"));
+pub async fn thread_for_buyer(
+    pool: &PgPool,
+    offer_id: &str,
+    buyer_id: &str,
+) -> Result<Option<OfferThreadRow>> {
+    let sql = format!(
+        "{} WHERE t.offer_id = $1 AND t.buyer_user_id = $2",
+        thread_sql("OWNER")
+    );
     Ok(sqlx::query_as::<_, OfferThreadRow>(&sql)
         .bind(offer_id)
         .bind(buyer_id)
@@ -70,8 +84,15 @@ pub async fn thread_for_buyer(pool: &PgPool, offer_id: &str, buyer_id: &str) -> 
         .await?)
 }
 
-pub async fn find_thread(pool: &PgPool, offer_id: &str, thread_id: &str) -> Result<Option<OfferThreadRow>> {
-    let sql = format!("{} WHERE t.id = $1 AND t.offer_id = $2", thread_sql("BUYER"));
+pub async fn find_thread(
+    pool: &PgPool,
+    offer_id: &str,
+    thread_id: &str,
+) -> Result<Option<OfferThreadRow>> {
+    let sql = format!(
+        "{} WHERE t.id = $1 AND t.offer_id = $2",
+        thread_sql("BUYER")
+    );
     Ok(sqlx::query_as::<_, OfferThreadRow>(&sql)
         .bind(thread_id)
         .bind(offer_id)
@@ -87,7 +108,10 @@ pub struct NewThread<'a> {
     pub buyer_user_id: &'a str,
 }
 
-pub async fn insert_thread(tx: &mut Transaction<'_, Postgres>, thread: NewThread<'_>) -> Result<()> {
+pub async fn insert_thread(
+    tx: &mut Transaction<'_, Postgres>,
+    thread: NewThread<'_>,
+) -> Result<()> {
     sqlx::query(
         "INSERT INTO offer_threads (id, city_id, offer_id, owner_id, buyer_user_id) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (offer_id, buyer_user_id) DO NOTHING",
     )
@@ -101,7 +125,11 @@ pub async fn insert_thread(tx: &mut Transaction<'_, Postgres>, thread: NewThread
     Ok(())
 }
 
-pub async fn messages(pool: &PgPool, thread_id: &str, page: PageRequest) -> Result<(Vec<OfferMessageView>, i64)> {
+pub async fn messages(
+    pool: &PgPool,
+    thread_id: &str,
+    page: PageRequest,
+) -> Result<(Vec<OfferMessageView>, i64)> {
     let total: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM offer_messages WHERE thread_id = $1")
         .bind(thread_id)
         .fetch_one(pool)
@@ -159,10 +187,11 @@ pub async fn mark_read(pool: &PgPool, thread_id: &str, role: &str) -> Result<()>
 }
 
 pub async fn reveal_count(pool: &PgPool, offer_id: &str) -> Result<i64> {
-    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM offer_contact_reveals WHERE offer_id = $1")
-        .bind(offer_id)
-        .fetch_one(pool)
-        .await?;
+    let count: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM offer_contact_reveals WHERE offer_id = $1")
+            .bind(offer_id)
+            .fetch_one(pool)
+            .await?;
     Ok(count)
 }
 
@@ -183,11 +212,13 @@ pub async fn insert_reveal(
 }
 
 pub async fn owner_whatsapp(pool: &PgPool, owner_id: &str) -> Result<Option<String>> {
-    Ok(sqlx::query_scalar("SELECT whatsapp_number FROM owners WHERE id = $1")
-        .bind(owner_id)
-        .fetch_optional(pool)
-        .await?
-        .flatten())
+    Ok(
+        sqlx::query_scalar("SELECT whatsapp_number FROM owners WHERE id = $1")
+            .bind(owner_id)
+            .fetch_optional(pool)
+            .await?
+            .flatten(),
+    )
 }
 
 pub fn is_public_offer(offer: &GuestOfferRow) -> bool {

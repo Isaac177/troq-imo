@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn, Num } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime } from '@mungini/utils';
+import { formatDateTime } from '@mungini/utils';
 import { getPostsSummary, listCities, listPosts } from '@/services/posts/posts.api';
 import type { PostItem, PostSummary } from '@/types/posts/posts';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
@@ -95,12 +95,13 @@ export const usePostQueue = () => {
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
           <p className="truncate text-label text-muted-foreground">{row.ownerName} - {labels.kind(row.offerKind)}</p>
-          <p className="text-label tabular-nums sm:hidden">{formatCdf(row.price, labels.language, 0)}{row.pricePeriod === 'MONTH' ? ` ${labels.t('perMonth')}` : ''}</p>
+          {row.pendingRevisionId ? <p className="truncate text-label text-tone-attention">{labels.t('revisionOfLive')}</p> : null}
+          <p className="text-label tabular-nums sm:hidden">{labels.price(row)}</p>
           <div className="text-label sm:hidden"><StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /></div>
         </div>
       ),
     },
-    { key: 'price', header: labels.t('price'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatCdf(row.price, labels.language, 0)}{row.pricePeriod === 'MONTH' ? ` ${labels.t('perMonth')}` : ''}</span> },
+    { key: 'price', header: labels.t('price'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row)}</span> },
     { key: 'status', header: labels.t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /> },
     { key: 'reports', header: labels.t('reports'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.openReports} /></span> },
     { key: 'updated', header: labels.t('updated'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.updatedAt, timezone)}</span> },

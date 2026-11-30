@@ -2,7 +2,14 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 
-pub const PROPERTY_STATUSES: [&str; 6] = ["DRAFT", "APPROVED", "PUBLISHED", "PAUSED", "SUSPENDED", "ARCHIVED"];
+pub const PROPERTY_STATUSES: [&str; 6] = [
+    "DRAFT",
+    "APPROVED",
+    "PUBLISHED",
+    "PAUSED",
+    "SUSPENDED",
+    "ARCHIVED",
+];
 
 #[derive(Debug, Deserialize, IntoParams)]
 #[serde(rename_all = "camelCase")]
@@ -27,6 +34,20 @@ pub struct CreatePropertyInput {
     #[serde(default)]
     pub description_fr: String,
     #[serde(default)]
+    pub neighborhood: String,
+    #[serde(default)]
+    pub amenities: Vec<String>,
+    #[serde(default)]
+    pub house_rules_en: String,
+    #[serde(default)]
+    pub house_rules_fr: String,
+    pub pets_policy: Option<String>,
+    pub smoking_policy: Option<String>,
+    #[serde(default)]
+    pub guest_contact_phone: String,
+    #[serde(default)]
+    pub guest_contact_email: String,
+    #[serde(default)]
     pub address_line: String,
     pub latitude: Option<f64>,
     pub longitude: Option<f64>,
@@ -37,6 +58,23 @@ pub struct CreatePropertyInput {
     pub bathrooms: Option<i16>,
     pub rooms: Option<i16>,
     pub document_type: Option<String>,
+    pub furnished_state: Option<String>,
+    pub parking_spaces: Option<i16>,
+    pub floor_number: Option<i16>,
+    pub total_floors: Option<i16>,
+    pub year_built: Option<i16>,
+    pub building_condition: Option<String>,
+    pub water_supply: Option<String>,
+    pub electricity_supply: Option<String>,
+    pub has_guard: Option<bool>,
+    pub has_fence: Option<bool>,
+    pub has_camera: Option<bool>,
+    pub fenced_plot: Option<bool>,
+    pub road_access: Option<String>,
+    pub distance_to_main_road_m: Option<i32>,
+    pub available_from: Option<String>,
+    pub deposit_months: Option<i16>,
+    pub minimum_lease_months: Option<i16>,
     pub idempotency_key: Option<String>,
 }
 
@@ -77,6 +115,23 @@ pub struct PropertyView {
     pub bathrooms: Option<i16>,
     pub rooms: Option<i16>,
     pub document_type: Option<String>,
+    pub furnished_state: Option<String>,
+    pub parking_spaces: Option<i16>,
+    pub floor_number: Option<i16>,
+    pub total_floors: Option<i16>,
+    pub year_built: Option<i16>,
+    pub building_condition: Option<String>,
+    pub water_supply: Option<String>,
+    pub electricity_supply: Option<String>,
+    pub has_guard: Option<bool>,
+    pub has_fence: Option<bool>,
+    pub has_camera: Option<bool>,
+    pub fenced_plot: Option<bool>,
+    pub road_access: Option<String>,
+    pub distance_to_main_road_m: Option<i32>,
+    pub available_from: Option<String>,
+    pub deposit_months: Option<i16>,
+    pub minimum_lease_months: Option<i16>,
     pub verification_status: String,
     pub version: i32,
     pub created_at: DateTime<Utc>,
@@ -90,4 +145,6 @@ pub struct PropertyView {
     pub photo_count: i64,
     pub open_reservations: i64,
     pub pending_requests: i64,
+    #[sqlx(skip)]
+    pub completeness: crate::properties::completeness::PropertyCompleteness,
 }

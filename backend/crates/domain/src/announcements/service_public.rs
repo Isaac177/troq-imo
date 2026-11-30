@@ -36,21 +36,31 @@ async fn filters(pool: &PgPool, query: PublicOfferQuery) -> Result<PublicFilters
     measure("areaMax", query.area_max).map(|_| ())?;
     measure("plotAreaMin", query.plot_area_min).map(|_| ())?;
     let order = sort(query.sort.as_deref())?;
-    Ok(PublicFilters { query, min_price, max_price, sort: order })
+    Ok(PublicFilters {
+        query,
+        min_price,
+        max_price,
+        sort: order,
+    })
 }
 
-pub async fn list(kernel: &Kernel, city: City, query: PublicOfferQuery, page: PageRequest) -> Result<Page<PublicOfferItem>> {
+pub async fn list(
+    kernel: &Kernel,
+    city: City,
+    query: PublicOfferQuery,
+    page: PageRequest,
+) -> Result<Page<PublicOfferItem>> {
     let filters = filters(kernel.db.pool(), query).await?;
     let (rows, total) = query_public::list(kernel.db.pool(), city, &filters, page).await?;
     let ids: Vec<String> = rows.iter().map(|row| row.id.clone()).collect();
     let mut covers = media_service::cover_urls(kernel, city, &ids).await;
-    let items = rows
-        .into_iter()
-        .map(|row| {
-            let cover = covers.remove(&row.id);
-            row.into_item(cover)
-        })
-        .collect();
+    let mut items = Vec::with_capacity(rows.len());
+    for row in rows {
+        let cover = covers.remove(&row.id);
+        let codes: Vec<String> = serde_json::from_value(row.amenities.clone()).unwrap_or_default();
+        let details = query_public::amenities(kernel.db.pool(), &codes).await?;
+        items.push(row.into_item(cover, details));
+    }
     Ok(Page::new(items, total, page))
 }
 
@@ -73,5 +83,7 @@ pub async fn detail(kernel: &Kernel, city: City, offer_id: &str) -> Result<Publi
             None => tracing::warn!(offer_id, photo_id = %photo.id, "offer photo unavailable"),
         }
     }
-    Ok(row.into_detail(views))
+    let codes: Vec<String> = serde_json::from_value(row.amenities.clone()).unwrap_or_default();
+    let amenities = query_public::amenities(kernel.db.pool(), &codes).await?;
+    Ok(row.into_detail(views, amenities))
 }

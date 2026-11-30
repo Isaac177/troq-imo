@@ -22,6 +22,7 @@ mod inbox_write;
 mod invitation;
 mod links;
 mod notice;
+mod offer_copy;
 mod offer_events;
 mod plan_copy;
 mod plan_events;

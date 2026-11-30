@@ -5,13 +5,19 @@ use kernel::permissions::names::OFFERS_MODERATE;
 use sqlx::{PgPool, Postgres, Transaction};
 
 use super::messages::{
-    OFFER_MEDIA_NOT_EDITABLE, OFFER_NOT_EDITABLE, OFFER_NOT_FOUND, OFFER_OWNER_NOT_ACTIVE, OFFER_VERSION_CONFLICT,
+    OFFER_MEDIA_NOT_EDITABLE, OFFER_NOT_EDITABLE, OFFER_NOT_FOUND, OFFER_OWNER_NOT_ACTIVE,
+    OFFER_VERSION_CONFLICT,
 };
 use super::owner_view::OfferOwnerRow;
 use super::query_owner;
 use super::types::{CHANGES_REQUESTED, DRAFT, PAUSED, REMOVED};
 
-pub async fn owner_access(pool: &PgPool, actor: &Actor, owner_id: &str, permission: &str) -> Result<()> {
+pub async fn owner_access(
+    pool: &PgPool,
+    actor: &Actor,
+    owner_id: &str,
+    permission: &str,
+) -> Result<()> {
     if !actor.access.is_member_of(owner_id) {
         return Err(Error::not_found(codes::NOT_FOUND));
     }
@@ -40,7 +46,12 @@ pub async fn owned_offer(
     let offer = query_owner::find_owned(pool, owner_id, offer_id)
         .await?
         .ok_or_else(|| Error::not_found(OFFER_NOT_FOUND))?;
-    if query_owner::owner_state(pool, owner_id).await?.map(|(status, _)| status).as_deref() != Some("ACTIVE") {
+    if query_owner::owner_state(pool, owner_id)
+        .await?
+        .map(|(status, _)| status)
+        .as_deref()
+        != Some("ACTIVE")
+    {
         return Err(Error::conflict(OFFER_OWNER_NOT_ACTIVE));
     }
     actor.ensure_city(City::from_code(&offer.city_id)?)?;
@@ -64,7 +75,12 @@ pub async fn locked_offer(
     if offer.owner_id != owner_id {
         return Err(Error::not_found(OFFER_NOT_FOUND));
     }
-    if query_owner::owner_state_tx(tx, owner_id).await?.map(|(status, _)| status).as_deref() != Some("ACTIVE") {
+    if query_owner::owner_state_tx(tx, owner_id)
+        .await?
+        .map(|(status, _)| status)
+        .as_deref()
+        != Some("ACTIVE")
+    {
         return Err(Error::conflict(OFFER_OWNER_NOT_ACTIVE));
     }
     actor.ensure_city(City::from_code(&offer.city_id)?)?;
@@ -72,7 +88,12 @@ pub async fn locked_offer(
     Ok(offer)
 }
 
-pub async fn admin_offer(pool: &PgPool, actor: &Actor, offer_id: &str, permission: &str) -> Result<OfferOwnerRow> {
+pub async fn admin_offer(
+    pool: &PgPool,
+    actor: &Actor,
+    offer_id: &str,
+    permission: &str,
+) -> Result<OfferOwnerRow> {
     actor.require_platform(permission)?;
     let offer = query_owner::find(pool, offer_id)
         .await?
@@ -98,7 +119,8 @@ pub fn ensure_editable(offer: &OfferOwnerRow) -> Result<()> {
     if matches!(offer.status.as_str(), DRAFT | CHANGES_REQUESTED | PAUSED) {
         Ok(())
     } else {
-        Err(Error::conflict(OFFER_NOT_EDITABLE).with_params(serde_json::json!({ "status": offer.status })))
+        Err(Error::conflict(OFFER_NOT_EDITABLE)
+            .with_params(serde_json::json!({ "status": offer.status })))
     }
 }
 
@@ -108,7 +130,8 @@ pub fn ensure_media_editable(offer: &OfferOwnerRow) -> Result<()> {
     } else if offer.status == REMOVED {
         Err(Error::not_found(OFFER_NOT_FOUND))
     } else {
-        Err(Error::conflict(OFFER_MEDIA_NOT_EDITABLE).with_params(serde_json::json!({ "status": offer.status })))
+        Err(Error::conflict(OFFER_MEDIA_NOT_EDITABLE)
+            .with_params(serde_json::json!({ "status": offer.status })))
     }
 }
 

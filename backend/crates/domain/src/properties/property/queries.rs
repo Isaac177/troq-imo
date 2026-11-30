@@ -21,6 +21,10 @@ const BASE_COLUMNS: &str = r#"p.id, p."operatorId" AS operator_id, p.city_id AS 
     p.amenities, p."verificationStatus" AS verification_status, p.version,
     p.property_type, p.area_sqm::float8 AS area_sqm, p.plot_area_sqm::float8 AS plot_area_sqm,
     p.bedrooms, p.bathrooms, p.rooms, p.document_type,
+    p.furnished_state, p.parking_spaces, p.floor_number, p.total_floors, p.year_built,
+    p.building_condition, p.water_supply, p.electricity_supply, p.has_guard, p.has_fence,
+    p.has_camera, p.fenced_plot, p.road_access, p.distance_to_main_road_m,
+    p.available_from::text AS available_from, p.deposit_months, p.minimum_lease_months,
     p."createdAt" AS created_at, p."updatedAt" AS updated_at"#;
 
 pub fn columns() -> String {
@@ -34,13 +38,25 @@ pub struct ListScope {
 }
 
 pub async fn find(pool: &PgPool, property_id: &str) -> Result<Option<PropertyView>> {
-    let sql = format!("SELECT {} FROM stay_properties p WHERE p.id = $1", columns());
-    Ok(sqlx::query_as::<_, PropertyView>(&sql).bind(property_id).fetch_optional(pool).await?)
+    let sql = format!(
+        "SELECT {} FROM stay_properties p WHERE p.id = $1",
+        columns()
+    );
+    Ok(sqlx::query_as::<_, PropertyView>(&sql)
+        .bind(property_id)
+        .fetch_optional(pool)
+        .await?)
 }
 
 pub async fn lock(conn: &mut PgConnection, property_id: &str) -> Result<Option<PropertyView>> {
-    let sql = format!("SELECT {} FROM stay_properties p WHERE p.id = $1 FOR UPDATE OF p", columns());
-    Ok(sqlx::query_as::<_, PropertyView>(&sql).bind(property_id).fetch_optional(&mut *conn).await?)
+    let sql = format!(
+        "SELECT {} FROM stay_properties p WHERE p.id = $1 FOR UPDATE OF p",
+        columns()
+    );
+    Ok(sqlx::query_as::<_, PropertyView>(&sql)
+        .bind(property_id)
+        .fetch_optional(&mut *conn)
+        .await?)
 }
 
 pub async fn list(
@@ -51,17 +67,24 @@ pub async fn list(
     page: PageRequest,
 ) -> Result<Page<PropertyView>> {
     let search = like_pattern(query.search.as_deref());
-    let mut total = QueryBuilder::<Postgres>::new("SELECT COUNT(*) FROM stay_properties p WHERE TRUE");
+    let mut total =
+        QueryBuilder::<Postgres>::new("SELECT COUNT(*) FROM stay_properties p WHERE TRUE");
     push_filters(&mut total, city, query, search.as_deref(), scope);
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
-    let mut items = QueryBuilder::<Postgres>::new(format!("SELECT {} FROM stay_properties p WHERE TRUE", columns()));
+    let mut items = QueryBuilder::<Postgres>::new(format!(
+        "SELECT {} FROM stay_properties p WHERE TRUE",
+        columns()
+    ));
     push_filters(&mut items, city, query, search.as_deref(), scope);
     items
         .push(r#" ORDER BY p."nameEn", p.id LIMIT "#)
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let rows = items.build_query_as::<PropertyView>().fetch_all(pool).await?;
+    let rows = items
+        .build_query_as::<PropertyView>()
+        .fetch_all(pool)
+        .await?;
     Ok(Page::new(rows, total, page))
 }
 
@@ -72,7 +95,9 @@ fn push_filters(
     search: Option<&str>,
     scope: &ListScope,
 ) {
-    builder.push(" AND p.city_id = ").push_bind(city.code().to_string());
+    builder
+        .push(" AND p.city_id = ")
+        .push_bind(city.code().to_string());
     builder
         .push(r#" AND p."operatorId" = ANY("#)
         .push_bind(scope.member_owners.clone())
@@ -82,10 +107,14 @@ fn push_filters(
         .push_bind(scope.property_ids.clone())
         .push("))");
     if let Some(status) = query.status.as_deref() {
-        builder.push(" AND p.status = ").push_bind(status.to_string());
+        builder
+            .push(" AND p.status = ")
+            .push_bind(status.to_string());
     }
     if let Some(owner_id) = query.owner_id.as_deref() {
-        builder.push(r#" AND p."operatorId" = "#).push_bind(owner_id.to_string());
+        builder
+            .push(r#" AND p."operatorId" = "#)
+            .push_bind(owner_id.to_string());
     }
     if let Some(search) = search {
         builder
@@ -98,11 +127,13 @@ fn push_filters(
 }
 
 pub async fn owner_status(pool: &PgPool, owner_id: &str, city: City) -> Result<Option<String>> {
-    Ok(sqlx::query_scalar("SELECT status FROM owners WHERE id = $1 AND city_id = $2")
-        .bind(owner_id)
-        .bind(city.code())
-        .fetch_optional(pool)
-        .await?)
+    Ok(
+        sqlx::query_scalar("SELECT status FROM owners WHERE id = $1 AND city_id = $2")
+            .bind(owner_id)
+            .bind(city.code())
+            .fetch_optional(pool)
+            .await?,
+    )
 }
 
 pub async fn insert(
@@ -118,10 +149,16 @@ pub async fn insert(
     sqlx::query(
         r#"INSERT INTO stay_properties
            (id, city_id, "operatorId", timezone, status, "nameEn", "nameFr", "descriptionEn", "descriptionFr",
-            "addressLine", latitude, longitude, property_type, area_sqm, plot_area_sqm, bedrooms, bathrooms,
-            rooms, document_type)
+            "addressLine", latitude, longitude, neighborhood, amenities, "houseRulesEn", "houseRulesFr",
+            "petsPolicy", "smokingPolicy", "guestContactPhone", "guestContactEmail",
+            property_type, area_sqm, plot_area_sqm, bedrooms, bathrooms, rooms, document_type,
+            furnished_state, parking_spaces, floor_number, total_floors, year_built, building_condition,
+            water_supply, electricity_supply, has_guard, has_fence, has_camera, fenced_plot, road_access,
+            distance_to_main_road_m, available_from, deposit_months, minimum_lease_months)
            VALUES ($1, $2, $3, $4, 'DRAFT', $5, $6, $7, $8, $9, $10::float8::numeric, $11::float8::numeric,
-            $12, $13::float8::numeric, $14::float8::numeric, $15, $16, $17, $18)"#,
+            $12, $13::jsonb, $14, $15, $16, $17, $18, $19, $20, $21::float8::numeric, $22::float8::numeric,
+            $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40,
+            $41::text::date, $42, $43)"#,
     )
     .bind(property_id)
     .bind(city.code())
@@ -134,6 +171,14 @@ pub async fn insert(
     .bind(&input.address_line)
     .bind(latitude)
     .bind(longitude)
+    .bind(&input.neighborhood)
+    .bind(serde_json::json!(&input.amenities))
+    .bind(&input.house_rules_en)
+    .bind(&input.house_rules_fr)
+    .bind(input.pets_policy.as_deref())
+    .bind(input.smoking_policy.as_deref())
+    .bind(&input.guest_contact_phone)
+    .bind(&input.guest_contact_email)
     .bind(&input.fields.property_type)
     .bind(input.fields.area_sqm)
     .bind(input.fields.plot_area_sqm)
@@ -141,7 +186,33 @@ pub async fn insert(
     .bind(input.fields.bathrooms)
     .bind(input.fields.rooms)
     .bind(&input.fields.document_type)
+    .bind(&input.fields.furnished_state)
+    .bind(input.fields.parking_spaces)
+    .bind(input.fields.floor_number)
+    .bind(input.fields.total_floors)
+    .bind(input.fields.year_built)
+    .bind(&input.fields.building_condition)
+    .bind(&input.fields.water_supply)
+    .bind(&input.fields.electricity_supply)
+    .bind(input.fields.has_guard)
+    .bind(input.fields.has_fence)
+    .bind(input.fields.has_camera)
+    .bind(input.fields.fenced_plot)
+    .bind(&input.fields.road_access)
+    .bind(input.fields.distance_to_main_road_m)
+    .bind(&input.fields.available_from)
+    .bind(input.fields.deposit_months)
+    .bind(input.fields.minimum_lease_months)
     .execute(&mut **tx)
     .await?;
     Ok(())
+}
+
+pub async fn document_type_active(pool: &PgPool, code: &str) -> Result<bool> {
+    Ok(sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM property_document_types WHERE code = $1 AND active)",
+    )
+    .bind(code)
+    .fetch_one(pool)
+    .await?)
 }

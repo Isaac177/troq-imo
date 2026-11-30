@@ -6,14 +6,20 @@ pub struct Template {
     pub body_fr: &'static str,
 }
 
-const fn tpl(
+pub(crate) const fn tpl(
     key: &'static str,
     title_en: &'static str,
     body_en: &'static str,
     title_fr: &'static str,
     body_fr: &'static str,
 ) -> Template {
-    Template { key, title_en, body_en, title_fr, body_fr }
+    Template {
+        key,
+        title_en,
+        body_en,
+        title_fr,
+        body_fr,
+    }
 }
 
 pub static TEMPLATES: &[Template] = &[
@@ -178,73 +184,14 @@ pub static TEMPLATES: &[Template] = &[
         "Transfert de propriété annulé",
         "Le transfert de propriété de {ownerName} a été annulé.",
     ),
-    tpl(
-        "offer.submitted.admin",
-        "New post to review",
-        "{offerTitle} was submitted for review.",
-        "Nouvelle annonce à valider",
-        "{offerTitleFr} a été soumise pour validation.",
-    ),
-    tpl(
-        "offer.approved.owner",
-        "Post approved",
-        "Your post {offerTitle} is live.",
-        "Annonce approuvée",
-        "Votre annonce {offerTitleFr} est en ligne.",
-    ),
-    tpl(
-        "offer.rejected.owner",
-        "Post rejected",
-        "Your post {offerTitle} was rejected. Open the app to see the reason.",
-        "Annonce refusée",
-        "Votre annonce {offerTitleFr} a été refusée. Ouvrez l'application pour voir la raison.",
-    ),
-    tpl(
-        "offer.changes_requested.owner",
-        "Changes requested",
-        "Your post {offerTitle} needs changes before it can go live.",
-        "Modifications demandées",
-        "Votre annonce {offerTitleFr} doit être modifiée avant publication.",
-    ),
-    tpl(
-        "offer.message.owner",
-        "New message about your post",
-        "{offerTitle}: {preview}",
-        "Nouveau message sur votre annonce",
-        "{offerTitleFr} : {preview}",
-    ),
-    tpl(
-        "offer.message.buyer",
-        "New reply from the owner",
-        "{offerTitle}: {preview}",
-        "Nouvelle réponse du propriétaire",
-        "{offerTitleFr} : {preview}",
-    ),
-    tpl(
-        "offer.expiring.owner",
-        "Your post expires soon",
-        "Your post {offerTitle} expires in a few days. Renew it to keep receiving contacts.",
-        "Votre annonce expire bientôt",
-        "Votre annonce {offerTitleFr} expire dans quelques jours. Renouvelez-la pour continuer à recevoir des contacts.",
-    ),
-    tpl(
-        "offer.expired.owner",
-        "Your post has expired",
-        "Your post {offerTitle} has expired. Renew it to publish it again.",
-        "Votre annonce a expiré",
-        "Votre annonce {offerTitleFr} a expiré. Renouvelez-la pour la publier à nouveau.",
-    ),
-    tpl(
-        "offer.report.admin",
-        "Post reported",
-        "{offerTitle} was reported. Review the report.",
-        "Annonce signalée",
-        "{offerTitleFr} a été signalée. Examinez le signalement.",
-    ),
 ];
 
 pub fn find(key: &str) -> Option<&'static Template> {
-    TEMPLATES.iter().chain(super::plan_copy::PLAN_TEMPLATES).find(|template| template.key == key)
+    TEMPLATES
+        .iter()
+        .chain(super::plan_copy::PLAN_TEMPLATES)
+        .chain(super::offer_copy::OFFER_TEMPLATES)
+        .find(|template| template.key == key)
 }
 
 #[cfg(test)]
@@ -259,22 +206,42 @@ mod tests {
             assert!(!template.title_en.is_empty() && !template.title_fr.is_empty());
             assert!(!template.body_en.is_empty() && !template.body_fr.is_empty());
         }
-        assert_eq!(TEMPLATES.len() + super::super::plan_copy::PLAN_TEMPLATES.len(), EVENTS.len());
+        assert_eq!(
+            TEMPLATES.len()
+                + super::super::plan_copy::PLAN_TEMPLATES.len()
+                + super::super::offer_copy::OFFER_TEMPLATES.len(),
+            EVENTS.len()
+        );
     }
 
     #[test]
     fn placeholders_match_between_languages() {
-        for template in TEMPLATES.iter().chain(super::super::plan_copy::PLAN_TEMPLATES) {
+        for template in TEMPLATES
+            .iter()
+            .chain(super::super::plan_copy::PLAN_TEMPLATES)
+            .chain(super::super::offer_copy::OFFER_TEMPLATES)
+        {
             let en = placeholders(template.body_en);
-            let fr = placeholders(template.body_fr).into_iter().map(|name| name.trim_end_matches("Fr").to_string()).collect::<Vec<_>>();
+            let fr = placeholders(template.body_fr)
+                .into_iter()
+                .map(|name| name.trim_end_matches("Fr").to_string())
+                .collect::<Vec<_>>();
             for name in &en {
-                assert!(fr.contains(&name.trim_end_matches("Fr").to_string()), "{}", template.key);
+                assert!(
+                    fr.contains(&name.trim_end_matches("Fr").to_string()),
+                    "{}",
+                    template.key
+                );
             }
         }
     }
 
     fn placeholders(text: &str) -> Vec<String> {
-        text.split('{').skip(1).filter_map(|rest| rest.split('}').next()).map(str::to_string).collect()
+        text.split('{')
+            .skip(1)
+            .filter_map(|rest| rest.split('}').next())
+            .map(str::to_string)
+            .collect()
     }
 }
 
@@ -285,7 +252,6 @@ pub static REGISTRATION_OTP: Template = tpl(
     "Code de vérification Mungini",
     "Votre code d'inscription est {code}.",
 );
-
 
 pub static OWNER_INVITATION: Template = tpl(
     "identity.invitation.created",

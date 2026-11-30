@@ -20,17 +20,30 @@ fn offer_entity(notice: Notice, data: &Value) -> Notice {
 
 fn owner_notice(key: &'static str, data: &Value, dedupe: String) -> Option<Notice> {
     let owner = text(data, "ownerUserId");
-    (!owner.is_empty()).then(|| offer_entity(titled(Notice::user(key, owner), data), data).dedupe(dedupe))
+    (!owner.is_empty())
+        .then(|| offer_entity(titled(Notice::user(key, owner), data), data).dedupe(dedupe))
 }
 
-fn reported(key: &'static str, permissions: &'static [&'static str], data: &Value, dedupe: String) -> Notice {
-    offer_entity(titled(Notice::platform_team_for(key, permissions), data), data).dedupe(dedupe)
+fn reported(
+    key: &'static str,
+    permissions: &'static [&'static str],
+    data: &Value,
+    dedupe: String,
+) -> Notice {
+    offer_entity(
+        titled(Notice::platform_team_for(key, permissions), data),
+        data,
+    )
+    .dedupe(dedupe)
 }
 
 fn reported_report(data: &Value, dedupe: String) -> Notice {
-    titled(Notice::platform_team_for(events::OFFER_REPORT_ADMIN, OFFER_REPORT_PERMISSIONS), data)
-        .entity("offer_report", text(data, "reportId"))
-        .dedupe(dedupe)
+    titled(
+        Notice::platform_team_for(events::OFFER_REPORT_ADMIN, OFFER_REPORT_PERMISSIONS),
+        data,
+    )
+    .entity("offer_report", text(data, "reportId"))
+    .dedupe(dedupe)
 }
 
 fn message(data: &Value) -> Option<Notice> {
@@ -43,7 +56,11 @@ fn message(data: &Value) -> Option<Notice> {
     if recipient.is_empty() {
         return None;
     }
-    let dedupe = format!("offer.message_sent:{}:{}", text(data, "offerId"), text(data, "messageId"));
+    let dedupe = format!(
+        "offer.message_sent:{}:{}",
+        text(data, "offerId"),
+        text(data, "messageId")
+    );
     Some(
         offer_entity(titled(Notice::user(key, recipient), data), data)
             .param("preview", preview(text(data, "body")))
@@ -60,7 +77,11 @@ pub fn offer_notices(event: &str, data: &Value) -> Vec<Notice> {
             data,
             format!("offer.submitted:{offer_id}"),
         )),
-        "offer.approved" => owner_notice(events::OFFER_APPROVED_OWNER, data, format!("offer.approved:{offer_id}")),
+        "offer.approved" => owner_notice(
+            events::OFFER_APPROVED_OWNER,
+            data,
+            format!("offer.approved:{offer_id}"),
+        ),
         "offer.rejected" => owner_notice(
             events::OFFER_REJECTED_OWNER,
             data,
@@ -69,7 +90,10 @@ pub fn offer_notices(event: &str, data: &Value) -> Vec<Notice> {
         "offer.changes_requested" => owner_notice(
             events::OFFER_CHANGES_REQUESTED_OWNER,
             data,
-            format!("offer.changes_requested:{offer_id}:{}", text(data, "reasonCode")),
+            format!(
+                "offer.changes_requested:{offer_id}:{}",
+                text(data, "reasonCode")
+            ),
         ),
         "offer.message_sent" => message(data),
         "offer.expiring" => owner_notice(
@@ -77,8 +101,40 @@ pub fn offer_notices(event: &str, data: &Value) -> Vec<Notice> {
             data,
             format!("offer.expiring:{offer_id}:{}", text(data, "expiresAt")),
         ),
-        "offer.expired" => owner_notice(events::OFFER_EXPIRED_OWNER, data, format!("offer.expired:{offer_id}")),
-        "offer.report_created" => Some(reported_report(data, format!("offer.report_created:{}", text(data, "reportId")))),
+        "offer.expired" => owner_notice(
+            events::OFFER_EXPIRED_OWNER,
+            data,
+            format!("offer.expired:{offer_id}"),
+        ),
+        "offer.report_created" => Some(reported_report(
+            data,
+            format!("offer.report_created:{}", text(data, "reportId")),
+        )),
+        "offer.revision_submitted" => Some(reported(
+            events::OFFER_REVISION_SUBMITTED_ADMIN,
+            OFFER_SUBMIT_PERMISSIONS,
+            data,
+            format!(
+                "offer.revision_submitted:{offer_id}:{}",
+                text(data, "revisionId")
+            ),
+        )),
+        "offer.revision_approved" => owner_notice(
+            events::OFFER_REVISION_APPROVED_OWNER,
+            data,
+            format!(
+                "offer.revision_approved:{offer_id}:{}",
+                text(data, "revisionId")
+            ),
+        ),
+        "offer.revision_rejected" => owner_notice(
+            events::OFFER_REVISION_REJECTED_OWNER,
+            data,
+            format!(
+                "offer.revision_rejected:{offer_id}:{}",
+                text(data, "revisionId")
+            ),
+        ),
         _ => None,
     };
     found.into_iter().collect()
@@ -109,7 +165,10 @@ mod tests {
     fn owner_decisions_need_the_primary_user() {
         let found = offer_notices("offer.rejected", &data());
         assert_eq!(found[0].event, events::OFFER_REJECTED_OWNER);
-        assert_eq!(found[0].dedupe_key.as_deref(), Some("offer.rejected:o1:DUPLICATE"));
+        assert_eq!(
+            found[0].dedupe_key.as_deref(),
+            Some("offer.rejected:o1:DUPLICATE")
+        );
         let mut missing = data();
         missing["ownerUserId"] = json!("");
         assert!(offer_notices("offer.approved", &missing).is_empty());
@@ -122,7 +181,10 @@ mod tests {
         assert_eq!(found[0].params["preview"], "Is the plot fenced?");
         let mut reply = data();
         reply["senderRole"] = json!("OWNER");
-        assert_eq!(offer_notices("offer.message_sent", &reply)[0].event, events::OFFER_MESSAGE_BUYER);
+        assert_eq!(
+            offer_notices("offer.message_sent", &reply)[0].event,
+            events::OFFER_MESSAGE_BUYER
+        );
     }
 
     #[test]
@@ -132,7 +194,10 @@ mod tests {
         let found = offer_notices("offer.report_created", &payload);
         assert_eq!(found[0].event, events::OFFER_REPORT_ADMIN);
         assert_eq!(found[0].entity, Some(("offer_report".into(), "r1".into())));
-        assert_eq!(found[0].dedupe_key.as_deref(), Some("offer.report_created:r1"));
+        assert_eq!(
+            found[0].dedupe_key.as_deref(),
+            Some("offer.report_created:r1")
+        );
         assert!(offer_notices("offer.updated", &payload).is_empty());
     }
 }

@@ -3,22 +3,28 @@ use kernel::error::Result;
 use kernel::paging::PageRequest;
 use sqlx::{PgPool, Postgres, QueryBuilder};
 
-use super::admin_view::{AdminOfferRow, AdminOfferOwnerView};
+use super::admin_view::{AdminOfferOwnerView, AdminOfferRow};
 use super::types::AdminOfferQuery;
 use super::validators::{clean_search, escape_like};
 
 const FROM_SQL: &str = r#" FROM offers o
     JOIN stay_properties p ON p.id = o.property_id
     JOIN owners h ON h.id = o.owner_id
+    LEFT JOIN LATERAL (
+        SELECT r.id, r.version, r.created_at FROM offer_revisions r
+        WHERE r.offer_id = o.id AND r.status = 'PENDING' AND r.submitted_at IS NOT NULL LIMIT 1
+    ) pending ON true
     WHERE o.city_id = "#;
 
 const SELECT_SQL: &str = r#"SELECT o.id, o.city_id, o.owner_id, o.property_id, o.offer_kind, o.status,
-    o.title_en, o.title_fr, o.price_cdf, o.price_period,
+    o.title_en, o.title_fr, o.price_cdf, o.price_on_request, o.price_period,
     p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr, p.property_type, p.neighborhood,
     h.display_name AS owner_name, h.status AS owner_status,
     (SELECT COUNT(*) FROM offer_media m WHERE m.offer_id = o.id AND m.status = 'READY') AS photo_count,
     (SELECT COUNT(*) FROM offer_reports r WHERE r.offer_id = o.id AND r.status = 'OPEN') AS open_reports,
-    o.moderation_reason_code, o.version, o.published_at, o.expires_at, o.created_at, o.updated_at"#;
+    o.moderation_reason_code, o.version, o.published_at, o.expires_at, o.created_at, o.updated_at,
+    pending.id AS pending_revision_id, pending.version AS pending_revision_version,
+    pending.created_at AS pending_revision_created_at"#;
 
 pub async fn list(
     pool: &PgPool,
@@ -41,7 +47,10 @@ pub async fn list(
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let rows = items.build_query_as::<AdminOfferRow>().fetch_all(pool).await?;
+    let rows = items
+        .build_query_as::<AdminOfferRow>()
+        .fetch_all(pool)
+        .await?;
     Ok((rows, total))
 }
 
@@ -52,10 +61,17 @@ fn push_filters(
     owner: Option<&str>,
 ) {
     if let Some(status) = query.status.as_deref() {
-        builder.push(" AND o.status = ").push_bind(status.to_string());
+        builder
+            .push(" AND (o.status = ")
+            .push_bind(status.to_string())
+            .push(" OR (pending.id IS NOT NULL AND ")
+            .push_bind(status.to_string())
+            .push(" = 'PENDING'))");
     }
     if let Some(kind) = query.offer_kind.as_deref() {
-        builder.push(" AND o.offer_kind = ").push_bind(kind.to_string());
+        builder
+            .push(" AND o.offer_kind = ")
+            .push_bind(kind.to_string());
     }
     if let Some(text) = owner {
         let pattern = format!("%{}%", escape_like(text));
@@ -92,13 +108,15 @@ pub async fn owner(pool: &PgPool, owner_id: &str) -> Result<Option<AdminOfferOwn
     .bind(owner_id)
     .fetch_optional(pool)
     .await?;
-    Ok(row.map(|(id, display_name, status, city, primary_user_id)| AdminOfferOwnerView {
-        id,
-        display_name,
-        status,
-        city,
-        primary_user_id,
-    }))
+    Ok(row.map(
+        |(id, display_name, status, city, primary_user_id)| AdminOfferOwnerView {
+            id,
+            display_name,
+            status,
+            city,
+            primary_user_id,
+        },
+    ))
 }
 
 pub async fn summary(pool: &PgPool, city: City) -> Result<(Vec<(String, String, i64)>, i64)> {
@@ -108,9 +126,11 @@ pub async fn summary(pool: &PgPool, city: City) -> Result<(Vec<(String, String, 
     .bind(city.code())
     .fetch_all(pool)
     .await?;
-    let open: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM offer_reports WHERE city_id = $1 AND status = 'OPEN'")
-        .bind(city.code())
-        .fetch_one(pool)
-        .await?;
+    let open: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM offer_reports WHERE city_id = $1 AND status = 'OPEN'",
+    )
+    .bind(city.code())
+    .fetch_one(pool)
+    .await?;
     Ok((rows, open))
 }

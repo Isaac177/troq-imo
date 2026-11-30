@@ -17,10 +17,18 @@ pub const OFFER_DESCRIPTION_REQUIRED: ErrorCode = ErrorCode::new("OFFER_DESCRIPT
 pub const OFFER_PHOTO_REQUIRED: ErrorCode = ErrorCode::new("OFFER_PHOTO_REQUIRED");
 pub const OFFER_TITLE_REQUIRED: ErrorCode = ErrorCode::new("OFFER_TITLE_REQUIRED");
 pub const OFFER_LIVE_EXISTS: ErrorCode = ErrorCode::new("OFFER_LIVE_EXISTS");
+pub const OFFER_KIND_CONFLICT: ErrorCode = ErrorCode::new("OFFER_KIND_CONFLICT");
+pub const OFFER_REVISION_NOT_FOUND: ErrorCode = ErrorCode::new("OFFER_REVISION_NOT_FOUND");
+pub const OFFER_REVISION_NOT_PENDING: ErrorCode = ErrorCode::new("OFFER_REVISION_NOT_PENDING");
+pub const OFFER_REVISION_VERSION_CONFLICT: ErrorCode =
+    ErrorCode::new("OFFER_REVISION_VERSION_CONFLICT");
+pub const OFFER_PRICE_ON_REQUEST_INVALID: ErrorCode =
+    ErrorCode::new("OFFER_PRICE_ON_REQUEST_INVALID");
 pub const OFFER_EXPIRED: ErrorCode = ErrorCode::new("OFFER_EXPIRED");
 pub const OFFER_PROPERTY_NOT_FOUND: ErrorCode = ErrorCode::new("OFFER_PROPERTY_NOT_FOUND");
 pub const OFFER_PROPERTY_UNAVAILABLE: ErrorCode = ErrorCode::new("OFFER_PROPERTY_UNAVAILABLE");
 pub const OFFER_PROPERTY_TYPE_REQUIRED: ErrorCode = ErrorCode::new("OFFER_PROPERTY_TYPE_REQUIRED");
+pub const OFFER_PROPERTY_INCOMPLETE: ErrorCode = ErrorCode::new("OFFER_PROPERTY_INCOMPLETE");
 pub const OFFER_PROPERTY_TYPE_UNKNOWN: ErrorCode = ErrorCode::new("OFFER_PROPERTY_TYPE_UNKNOWN");
 pub const OFFER_OWNER_NOT_ACTIVE: ErrorCode = ErrorCode::new("OFFER_OWNER_NOT_ACTIVE");
 pub const OFFER_REASON_REQUIRED: ErrorCode = ErrorCode::new("OFFER_REASON_REQUIRED");
@@ -30,11 +38,14 @@ pub const OFFER_GUIDANCE_TOO_LONG: ErrorCode = ErrorCode::new("OFFER_GUIDANCE_TO
 pub const OFFER_MEDIA_NOT_FOUND: ErrorCode = ErrorCode::new("OFFER_MEDIA_NOT_FOUND");
 pub const OFFER_MEDIA_NOT_EDITABLE: ErrorCode = ErrorCode::new("OFFER_MEDIA_NOT_EDITABLE");
 pub const OFFER_MEDIA_CONTENT_INVALID: ErrorCode = ErrorCode::new("OFFER_MEDIA_CONTENT_INVALID");
-pub const OFFER_MEDIA_MIME_TYPE_INVALID: ErrorCode = ErrorCode::new("OFFER_MEDIA_MIME_TYPE_INVALID");
+pub const OFFER_MEDIA_MIME_TYPE_INVALID: ErrorCode =
+    ErrorCode::new("OFFER_MEDIA_MIME_TYPE_INVALID");
 pub const OFFER_MEDIA_ALT_TOO_LONG: ErrorCode = ErrorCode::new("OFFER_MEDIA_ALT_TOO_LONG");
 pub const OFFER_MEDIA_COVER_NOT_READY: ErrorCode = ErrorCode::new("OFFER_MEDIA_COVER_NOT_READY");
-pub const OFFER_MEDIA_COVER_CANNOT_BE_CLEARED: ErrorCode = ErrorCode::new("OFFER_MEDIA_COVER_CANNOT_BE_CLEARED");
+pub const OFFER_MEDIA_COVER_CANNOT_BE_CLEARED: ErrorCode =
+    ErrorCode::new("OFFER_MEDIA_COVER_CANNOT_BE_CLEARED");
 pub const OFFER_MEDIA_LIMIT_REACHED: ErrorCode = ErrorCode::new("OFFER_MEDIA_LIMIT_REACHED");
+pub const OFFER_MEDIA_ORDER_INVALID: ErrorCode = ErrorCode::new("OFFER_MEDIA_ORDER_INVALID");
 pub const OFFER_THREAD_NOT_FOUND: ErrorCode = ErrorCode::new("OFFER_THREAD_NOT_FOUND");
 pub const OFFER_MESSAGE_BODY_INVALID: ErrorCode = ErrorCode::new("OFFER_MESSAGE_BODY_INVALID");
 pub const OFFER_REPORT_NOT_FOUND: ErrorCode = ErrorCode::new("OFFER_REPORT_NOT_FOUND");

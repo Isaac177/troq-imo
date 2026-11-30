@@ -19,8 +19,8 @@ use super::query_public;
 use super::readiness;
 use super::service_scope::{ensure_version, locked_admin_offer};
 use super::types::{
-    AdminOfferQuery, OfferActionView, OfferDecisionInput, PENDING, CHANGES_REQUESTED, DRAFT, EXPIRED, LIVE,
-    PAUSED, REJECTED, REMOVED,
+    AdminOfferQuery, OfferActionView, OfferDecisionInput, CHANGES_REQUESTED, DRAFT, EXPIRED, LIVE,
+    PAUSED, PENDING, REJECTED, REMOVED,
 };
 use super::validators::{self, Decision};
 
@@ -48,7 +48,9 @@ pub async fn queue(
 }
 
 pub async fn detail(kernel: &Kernel, actor: &Actor, offer_id: &str) -> Result<AdminOfferDetail> {
-    let offer = super::service_scope::admin_offer(kernel.db.pool(), actor, offer_id, OFFERS_MODERATE).await?;
+    let offer =
+        super::service_scope::admin_offer(kernel.db.pool(), actor, offer_id, OFFERS_MODERATE)
+            .await?;
     let owner = query_admin::owner(kernel.db.pool(), &offer.owner_id)
         .await?
         .ok_or_else(|| Error::not_found(OFFER_NOT_FOUND))?;
@@ -67,8 +69,15 @@ pub async fn detail(kernel: &Kernel, actor: &Actor, offer_id: &str) -> Result<Ad
         }
     }
     let mut offer_view: OfferOwnerView = offer.into_view();
-    offer_view.cover_photo_url = photos.iter().find(|photo| photo.is_cover).map(|photo| photo.url.clone());
-    Ok(AdminOfferDetail { offer: offer_view, owner, photos })
+    offer_view.cover_photo_url = photos
+        .iter()
+        .find(|photo| photo.is_cover)
+        .map(|photo| photo.url.clone());
+    Ok(AdminOfferDetail {
+        offer: offer_view,
+        owner,
+        photos,
+    })
 }
 
 fn kind_summary(kind: &str) -> AdminKindSummary {
@@ -114,11 +123,18 @@ pub async fn summary(kernel: &Kernel, actor: &Actor) -> Result<AdminOffersSummar
         }
         match by_status.iter().position(|entry| entry.status == status) {
             Some(index) => by_status[index].total += count,
-            None => by_status.push(AdminStatusCount { status, total: count }),
+            None => by_status.push(AdminStatusCount {
+                status,
+                total: count,
+            }),
         }
     }
     by_status.sort_by(|left, right| left.status.cmp(&right.status));
-    Ok(AdminOffersSummary { by_kind, by_status, reports_open })
+    Ok(AdminOffersSummary {
+        by_kind,
+        by_status,
+        reports_open,
+    })
 }
 
 pub async fn decide(
@@ -136,11 +152,14 @@ pub async fn decide(
     let offer = locked_admin_offer(&mut tx, actor, offer_id).await?;
     ensure_version(offer.version, input.expected_version)?;
     if offer.status != PENDING {
-        return Err(Error::conflict(OFFER_INVALID_STATUS).with_params(json!({ "status": offer.status, "allowed": [PENDING] })));
+        return Err(Error::conflict(OFFER_INVALID_STATUS)
+            .with_params(json!({ "status": offer.status, "allowed": [PENDING] })));
     }
     if decision == Decision::Approve {
         readiness::ensure_offer_ready(&mut tx, &offer, actor.city).await?;
-        if super::query_owner::other_live(&mut tx, &offer.property_id, &offer.offer_kind, offer_id).await? {
+        if super::query_owner::other_live(&mut tx, &offer.property_id, &offer.offer_kind, offer_id)
+            .await?
+        {
             return Err(Error::conflict(OFFER_LIVE_EXISTS));
         }
         let updated = sqlx::query(
@@ -167,18 +186,35 @@ pub async fn decide(
         .execute(&mut *tx)
         .await?;
     }
-    audit::record(&mut tx, &actor.audit(), AuditEntry {
-        action: "offer.decide",
-        resource_type: "offer",
-        resource_id: offer_id,
-        reason,
-        change: json!({ "from": offer.status, "to": decision.status(), "guidance": guidance }),
-    })
+    audit::record(
+        &mut tx,
+        &actor.audit(),
+        AuditEntry {
+            action: "offer.decide",
+            resource_type: "offer",
+            resource_id: offer_id,
+            reason,
+            change: json!({ "from": offer.status, "to": decision.status(), "guidance": guidance }),
+        },
+    )
     .await?;
     let owner_user = events::owner_user(&mut tx, &offer.owner_id).await?;
-    let base = events::offer_data(offer_id, &offer.owner_id, owner_user, &offer.title_en, &offer.title_fr);
-    outbox::enqueue(&mut tx, actor.city, "offer", offer_id, decision.event(),
-        events::decision_data(base, reason, guidance.as_deref())).await?;
+    let base = events::offer_data(
+        offer_id,
+        &offer.owner_id,
+        owner_user,
+        &offer.title_en,
+        &offer.title_fr,
+    );
+    outbox::enqueue(
+        &mut tx,
+        actor.city,
+        "offer",
+        offer_id,
+        decision.event(),
+        events::decision_data(base, reason, guidance.as_deref()),
+    )
+    .await?;
     tx.commit().await?;
     Ok(OfferActionView {
         id: offer_id.to_string(),

@@ -1311,6 +1311,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/offers/{offerId}/revisions/{revisionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_offer_revision_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/offers/{offerId}/revisions/{revisionId}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_offer_revision_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/owner-applications": {
         parameters: {
             query?: never;
@@ -1545,6 +1577,22 @@ export interface paths {
         get: operations["admin_property_media_list"];
         put?: never;
         post: operations["admin_property_media_add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/properties/{propertyId}/media/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_property_media_reorder"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3887,6 +3935,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/owners/{ownerId}/offers/kind-availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offers_kind_availability"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/owners/{ownerId}/offers/{offerId}": {
         parameters: {
             query?: never;
@@ -3951,6 +4015,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/media/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_media_reorder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/owners/{ownerId}/offers/{offerId}/media/{mediaId}": {
         parameters: {
             query?: never;
@@ -3977,6 +4057,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["owner_offers_pause"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offers_readiness"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4029,6 +4125,118 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_revisions_list"];
+        put?: never;
+        post: operations["owner_offer_revisions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_revisions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["owner_offer_revisions_update"];
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_revisions_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_revision_media_add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media/from-property": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_revision_media_attach"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_revision_media_reorder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media/{mediaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["owner_offer_revision_media_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["owner_offer_revision_media_update"];
         trace?: never;
     };
     "/api/owner/owners/{ownerId}/offers/{offerId}/submit": {
@@ -4345,6 +4553,22 @@ export interface paths {
         get: operations["owner_property_media_list"];
         put?: never;
         post: operations["owner_property_media_add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/properties/{propertyId}/media/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_property_media_reorder"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5597,8 +5821,12 @@ export interface components {
             ownerId: string;
             ownerName: string;
             ownerStatus: string;
+            pendingRevisionCreatedAt?: string | null;
+            pendingRevisionId?: string | null;
+            pendingRevisionVersion?: number | null;
             photoCount: number;
-            price: string;
+            price?: string | null;
+            priceOnRequest: boolean;
             pricePeriod: string;
             propertyId: string;
             propertyNameEn: string;
@@ -6455,6 +6683,7 @@ export interface components {
             offerKind: string;
             plotAreaSqm?: number | null;
             price?: string;
+            priceOnRequest?: boolean;
             propertyId: string;
             rooms?: number | null;
             titleEn?: string;
@@ -6463,6 +6692,9 @@ export interface components {
         CreateOfferReportInput: {
             note?: string;
             reasonCode: string;
+        };
+        CreateOfferRevisionInput: {
+            expectedOfferVersion?: number | null;
         };
         CreatePlanInput: {
             bookingMode?: string;
@@ -7546,6 +7778,9 @@ export interface components {
                 bathrooms?: number | null;
                 bedrooms?: number | null;
                 city: string;
+                conflictingOfferId?: string | null;
+                conflictingOfferKind?: string | null;
+                conflictingOfferStatus?: string | null;
                 contactCount: number;
                 coverPhotoUrl?: string | null;
                 createdAt: string;
@@ -7560,9 +7795,13 @@ export interface components {
                 offerKind: string;
                 ownerId: string;
                 pausedAt?: string | null;
+                pendingRevisionCreatedAt?: string | null;
+                pendingRevisionId?: string | null;
+                pendingRevisionVersion?: number | null;
                 photoCount: number;
                 plotAreaSqm?: number | null;
-                price: string;
+                price?: string | null;
+                priceOnRequest: boolean;
                 pricePeriod: string;
                 propertyId: string;
                 propertyNameEn: string;
@@ -7581,6 +7820,17 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_OfferReadiness: {
+            data: {
+                blocker?: string | null;
+                blockingOfferId?: string | null;
+                blockingOfferKind?: string | null;
+                blockingOfferStatus?: string | null;
+                ready: boolean;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_OfferReportCreated: {
             data: {
                 id: string;
@@ -7593,6 +7843,58 @@ export interface components {
             data: {
                 id: string;
                 status: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_OfferRevisionPhotoView: {
+            data: {
+                altEn: string;
+                altFr: string;
+                fileName: string;
+                id: string;
+                isCover: boolean;
+                liveMediaId?: string | null;
+                mimeType: string;
+                position: number;
+                sizeBytes: number;
+                sourcePropertyMediaId?: string | null;
+                status: string;
+                url?: string | null;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_OfferRevisionView: {
+            data: {
+                areaSqm?: number | null;
+                bathrooms?: number | null;
+                bedrooms?: number | null;
+                createdAt: string;
+                decidedAt?: string | null;
+                decidedByUserId?: string | null;
+                decisionGuidance?: string | null;
+                decisionReasonCode?: string | null;
+                descriptionEn: string;
+                descriptionFr: string;
+                documentType?: string | null;
+                id: string;
+                offerId: string;
+                offerKind: string;
+                photos: components["schemas"]["OfferRevisionPhotoView"][];
+                plotAreaSqm?: number | null;
+                price?: string | null;
+                priceOnRequest: boolean;
+                pricePeriod: string;
+                propertyId: string;
+                proposedByUserId: string;
+                rooms?: number | null;
+                status: string;
+                submittedAt?: string | null;
+                titleEn: string;
+                titleFr: string;
+                updatedAt: string;
+                version: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -7900,8 +8202,12 @@ export interface components {
                     ownerId: string;
                     ownerName: string;
                     ownerStatus: string;
+                    pendingRevisionCreatedAt?: string | null;
+                    pendingRevisionId?: string | null;
+                    pendingRevisionVersion?: number | null;
                     photoCount: number;
-                    price: string;
+                    price?: string | null;
+                    priceOnRequest: boolean;
                     pricePeriod: string;
                     propertyId: string;
                     propertyNameEn: string;
@@ -8668,6 +8974,9 @@ export interface components {
                     bathrooms?: number | null;
                     bedrooms?: number | null;
                     city: string;
+                    conflictingOfferId?: string | null;
+                    conflictingOfferKind?: string | null;
+                    conflictingOfferStatus?: string | null;
                     contactCount: number;
                     coverPhotoUrl?: string | null;
                     createdAt: string;
@@ -8682,9 +8991,13 @@ export interface components {
                     offerKind: string;
                     ownerId: string;
                     pausedAt?: string | null;
+                    pendingRevisionCreatedAt?: string | null;
+                    pendingRevisionId?: string | null;
+                    pendingRevisionVersion?: number | null;
                     photoCount: number;
                     plotAreaSqm?: number | null;
-                    price: string;
+                    price?: string | null;
+                    priceOnRequest: boolean;
                     pricePeriod: string;
                     propertyId: string;
                     propertyNameEn: string;
@@ -8695,6 +9008,35 @@ export interface components {
                     removedAt?: string | null;
                     rooms?: number | null;
                     status: string;
+                    titleEn: string;
+                    titleFr: string;
+                    updatedAt: string;
+                    version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_OfferRevisionSummaryView: {
+            data: {
+                items: {
+                    createdAt: string;
+                    decidedAt?: string | null;
+                    decidedByUserId?: string | null;
+                    decisionGuidance?: string | null;
+                    decisionReasonCode?: string | null;
+                    id: string;
+                    offerId: string;
+                    photoCount: number;
+                    price?: string | null;
+                    priceOnRequest: boolean;
+                    pricePeriod: string;
+                    proposedByUserId: string;
+                    status: string;
+                    submittedAt?: string | null;
                     titleEn: string;
                     titleFr: string;
                     updatedAt: string;
@@ -8987,7 +9329,8 @@ export interface components {
                     neighborhood: string;
                     offerKind: string;
                     plotAreaSqm?: number | null;
-                    price: string;
+                    price?: string | null;
+                    priceOnRequest: boolean;
                     pricePeriod: string;
                     propertyNameEn: string;
                     propertyNameFr: string;
@@ -9628,7 +9971,8 @@ export interface components {
                 ownerDisplayName: string;
                 photos: components["schemas"]["OfferPhotoView"][];
                 plotAreaSqm?: number | null;
-                price: string;
+                price?: string | null;
+                priceOnRequest: boolean;
                 pricePeriod: string;
                 propertyNameEn: string;
                 propertyNameFr: string;
@@ -10122,6 +10466,17 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Vec_KindAvailability: {
+            data: {
+                available: boolean;
+                blockingOfferId?: string | null;
+                blockingOfferKind?: string | null;
+                blockingOfferStatus?: string | null;
+                offerKind: string;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Vec_OfferMediaView: {
             data: {
                 altEn: string;
@@ -10134,6 +10489,24 @@ export interface components {
                 offerId: string;
                 position: number;
                 sizeBytes: number;
+                status: string;
+                url?: string | null;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_OfferRevisionPhotoView: {
+            data: {
+                altEn: string;
+                altFr: string;
+                fileName: string;
+                id: string;
+                isCover: boolean;
+                liveMediaId?: string | null;
+                mimeType: string;
+                position: number;
+                sizeBytes: number;
+                sourcePropertyMediaId?: string | null;
                 status: string;
                 url?: string | null;
             }[];
@@ -10386,6 +10759,13 @@ export interface components {
             channel: string;
             contact: string;
             language?: string | null;
+        };
+        KindAvailability: {
+            available: boolean;
+            blockingOfferId?: string | null;
+            blockingOfferKind?: string | null;
+            blockingOfferStatus?: string | null;
+            offerKind: string;
         };
         LifecycleInput: {
             action: string;
@@ -10658,6 +11038,9 @@ export interface components {
             bathrooms?: number | null;
             bedrooms?: number | null;
             city: string;
+            conflictingOfferId?: string | null;
+            conflictingOfferKind?: string | null;
+            conflictingOfferStatus?: string | null;
             contactCount: number;
             coverPhotoUrl?: string | null;
             createdAt: string;
@@ -10672,9 +11055,13 @@ export interface components {
             offerKind: string;
             ownerId: string;
             pausedAt?: string | null;
+            pendingRevisionCreatedAt?: string | null;
+            pendingRevisionId?: string | null;
+            pendingRevisionVersion?: number | null;
             photoCount: number;
             plotAreaSqm?: number | null;
-            price: string;
+            price?: string | null;
+            priceOnRequest: boolean;
             pricePeriod: string;
             propertyId: string;
             propertyNameEn: string;
@@ -10698,6 +11085,13 @@ export interface components {
             position: number;
             url: string;
         };
+        OfferReadiness: {
+            blocker?: string | null;
+            blockingOfferId?: string | null;
+            blockingOfferKind?: string | null;
+            blockingOfferStatus?: string | null;
+            ready: boolean;
+        };
         OfferReportCreated: {
             id: string;
             status: string;
@@ -10705,6 +11099,76 @@ export interface components {
         OfferReportDecision: {
             id: string;
             status: string;
+        };
+        OfferRevisionDecisionInput: {
+            decision: string;
+            expectedVersion: number;
+            guidance?: string | null;
+            reasonCode?: string | null;
+        };
+        OfferRevisionPhotoView: {
+            altEn: string;
+            altFr: string;
+            fileName: string;
+            id: string;
+            isCover: boolean;
+            liveMediaId?: string | null;
+            mimeType: string;
+            position: number;
+            sizeBytes: number;
+            sourcePropertyMediaId?: string | null;
+            status: string;
+            url?: string | null;
+        };
+        OfferRevisionSummaryView: {
+            createdAt: string;
+            decidedAt?: string | null;
+            decidedByUserId?: string | null;
+            decisionGuidance?: string | null;
+            decisionReasonCode?: string | null;
+            id: string;
+            offerId: string;
+            photoCount: number;
+            price?: string | null;
+            priceOnRequest: boolean;
+            pricePeriod: string;
+            proposedByUserId: string;
+            status: string;
+            submittedAt?: string | null;
+            titleEn: string;
+            titleFr: string;
+            updatedAt: string;
+            version: number;
+        };
+        OfferRevisionView: {
+            areaSqm?: number | null;
+            bathrooms?: number | null;
+            bedrooms?: number | null;
+            createdAt: string;
+            decidedAt?: string | null;
+            decidedByUserId?: string | null;
+            decisionGuidance?: string | null;
+            decisionReasonCode?: string | null;
+            descriptionEn: string;
+            descriptionFr: string;
+            documentType?: string | null;
+            id: string;
+            offerId: string;
+            offerKind: string;
+            photos: components["schemas"]["OfferRevisionPhotoView"][];
+            plotAreaSqm?: number | null;
+            price?: string | null;
+            priceOnRequest: boolean;
+            pricePeriod: string;
+            propertyId: string;
+            proposedByUserId: string;
+            rooms?: number | null;
+            status: string;
+            submittedAt?: string | null;
+            titleEn: string;
+            titleFr: string;
+            updatedAt: string;
+            version: number;
         };
         OfferThreadMessages: {
             messages: components["schemas"]["Page_OfferMessageView"];
@@ -11308,7 +11772,8 @@ export interface components {
             ownerDisplayName: string;
             photos: components["schemas"]["OfferPhotoView"][];
             plotAreaSqm?: number | null;
-            price: string;
+            price?: string | null;
+            priceOnRequest: boolean;
             pricePeriod: string;
             propertyNameEn: string;
             propertyNameFr: string;
@@ -11328,7 +11793,8 @@ export interface components {
             neighborhood: string;
             offerKind: string;
             plotAreaSqm?: number | null;
-            price: string;
+            price?: string | null;
+            priceOnRequest: boolean;
             pricePeriod: string;
             propertyNameEn: string;
             propertyNameFr: string;
@@ -11452,8 +11918,22 @@ export interface components {
         RemoveOfferMediaInput: {
             expectedVersion: number;
         };
+        RemoveRevisionMediaInput: {
+            expectedRevisionVersion: number;
+        };
         RemovedRule: {
             id: string;
+        };
+        ReorderMediaInput: {
+            mediaIds: string[];
+        };
+        ReorderOfferMediaInput: {
+            expectedVersion: number;
+            mediaIds: string[];
+        };
+        ReorderRevisionMediaInput: {
+            expectedRevisionVersion: number;
+            mediaIds: string[];
         };
         ReplyReviewInput: {
             reply: string;
@@ -11558,6 +12038,18 @@ export interface components {
         };
         RevisionAction: {
             expectedVersion: number;
+        };
+        RevisionMediaFromPropertyInput: {
+            expectedRevisionVersion: number;
+            propertyMediaIds: string[];
+        };
+        RevisionMediaInput: {
+            altEn?: string;
+            altFr?: string;
+            contentBase64: string;
+            expectedRevisionVersion: number;
+            fileName: string;
+            mimeType: string;
         };
         RevisionSummary: {
             authorUserId: string;
@@ -11918,6 +12410,7 @@ export interface components {
             expectedVersion: number;
             plotAreaSqm?: number | null;
             price?: string | null;
+            priceOnRequest?: boolean | null;
             rooms?: number | null;
             titleEn?: string | null;
             titleFr?: string | null;
@@ -11928,6 +12421,22 @@ export interface components {
             expectedVersion: number;
             isCover?: boolean | null;
             position?: number | null;
+        };
+        UpdateOfferRevisionInput: {
+            areaSqm?: number | null;
+            bathrooms?: number | null;
+            bedrooms?: number | null;
+            clearFields?: string[];
+            descriptionEn?: string | null;
+            descriptionFr?: string | null;
+            documentType?: string | null;
+            expectedVersion: number;
+            plotAreaSqm?: number | null;
+            price?: string | null;
+            priceOnRequest?: boolean | null;
+            rooms?: number | null;
+            titleEn?: string | null;
+            titleFr?: string | null;
         };
         UpdateOwnerContact: {
             guestContactEmail: string;
@@ -11950,6 +12459,13 @@ export interface components {
         UpdateRevision: {
             content: components["schemas"]["ListingContent"];
             expectedVersion: number;
+        };
+        UpdateRevisionMediaInput: {
+            altEn?: string | null;
+            altFr?: string | null;
+            expectedRevisionVersion: number;
+            isCover?: boolean | null;
+            position?: number | null;
         };
         UpdateSettingInput: {
             reasonCode: string;
@@ -15811,6 +16327,102 @@ export interface operations {
             };
         };
     };
+    admin_offer_revision_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offerId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_offer_revision_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offerId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferRevisionDecisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     admin_owner_applications_list: {
         parameters: {
             query?: {
@@ -16633,6 +17245,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_PropertyMediaView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_property_media_reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_PropertyMediaView"];
                 };
             };
             400: {
@@ -23385,6 +24046,45 @@ export interface operations {
             };
         };
     };
+    owner_offers_kind_availability: {
+        parameters: {
+            query: {
+                propertyId: string;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_KindAvailability"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_offers_get: {
         parameters: {
             query?: never;
@@ -23676,6 +24376,64 @@ export interface operations {
             };
         };
     };
+    owner_offer_media_reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderOfferMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_OfferMediaView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_offer_media_remove: {
         parameters: {
             query?: never;
@@ -23836,6 +24594,44 @@ export interface operations {
             };
         };
     };
+    owner_offers_readiness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferReadiness"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_offers_remove: {
         parameters: {
             query?: never;
@@ -23958,6 +24754,535 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_OfferActionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_OfferRevisionSummaryView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateOfferRevisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOfferRevisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferActionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevisionMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionPhotoView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_attach: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevisionMediaFromPropertyInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_OfferRevisionPhotoView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderRevisionMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_OfferRevisionPhotoView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+                revisionId: string;
+                mediaId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemoveRevisionMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionPhotoView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                offerId: string;
+                revisionId: string;
+                mediaId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRevisionMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionPhotoView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
             403: {
@@ -25066,6 +26391,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_PropertyMediaView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_property_media_reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_PropertyMediaView"];
                 };
             };
             400: {

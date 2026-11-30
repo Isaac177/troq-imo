@@ -4,6 +4,7 @@ import { Archive, ArrowLeft, CheckCircle2, History, Image, PauseCircle, Pencil, 
 import { Link } from 'react-router-dom';
 import { Button, ConfirmDialog, Section, Skeleton } from '@mungini/ui-web';
 import EvidenceList from '@/components/assistant/EvidenceList';
+import PropertyCompletenessCard from '@/components/properties/PropertyCompletenessCard';
 import PropertyPosts from '@/components/properties/PropertyPosts';
 import PropertyRevisions from '@/components/properties/PropertyRevisions';
 import PropertyUnits from '@/components/properties/PropertyUnits';
@@ -30,6 +31,19 @@ export default function PropertyDetailView() {
             {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.item.openReservations} /></dd></div> : null}
             {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums"><Num value={view.item.pendingRequests} /></dd></div> : null}
           </dl>
+          <PropertyCompletenessCard percentage={view.completeness.percentage} missing={view.completeness.missing} labels={{ title: view.labels.completeness, missing: view.labels.completenessMissing, sections: view.labels.completenessSections, items: view.labels.completenessItems }} />
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+            {view.factRows.map(([key, value]) => (
+              <div key={String(key)}>
+                <dt className="text-label text-muted-foreground">{view.factLabel(String(key))}</dt>
+                <dd className="text-body tabular-nums text-foreground">{typeof value === 'number' ? <Num value={value} /> : view.factValue(String(key), value)}</dd>
+              </div>
+            ))}
+          </dl>
+          <div>
+            <p className="text-label text-muted-foreground">{view.labels.amenities}</p>
+            <ul className="mt-1 flex flex-wrap gap-1">{view.amenityCodes.map((code) => <li key={code} className="rounded-md bg-muted px-2 py-1 text-label text-foreground">{view.amenityNames[code] ?? code}</li>)}</ul>
+          </div>
           <div><p className="text-label text-muted-foreground">{view.labels.guestContact}</p><p className="text-body">{view.item.effectiveGuestContactEmail}</p><p className="text-body tabular-nums">{view.item.effectiveGuestContactPhone}</p></div>
           {view.blockerLabels.length > 0 ? <div><p className="text-label text-muted-foreground">{view.labels.blockers}</p><ul className="list-inside list-disc text-body">{view.blockerLabels.map((label) => <li key={label}>{label}</li>)}</ul></div> : null}
           <div className="flex flex-wrap gap-2">

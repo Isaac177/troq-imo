@@ -11,3 +11,6 @@ export type ReportPage = components['schemas']['Envelope_Page_AdminReportItem'][
 export type ReportDecisionBody = components['schemas']['DecideReportInput'];
 export type ReportDecisionResult = components['schemas']['OfferReportDecision'];
 export type RequestResult<T> = { data: T | null; error: string | null };
+
+export type Revision = components['schemas']['OfferRevisionView'];
+export type RevisionDecisionBody = components['schemas']['OfferRevisionDecisionInput'];

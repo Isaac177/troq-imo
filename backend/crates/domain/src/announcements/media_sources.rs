@@ -6,7 +6,13 @@ use kernel::permissions::names::OFFERS_READ;
 use super::service_scope::owned_offer;
 use crate::properties::media::PhotoSource;
 
-pub async fn offer_photo_sources(kernel: &Kernel, actor: &Actor, owner_id: &str, offer_id: &str, limit: i64) -> Result<Vec<PhotoSource>> {
+pub async fn offer_photo_sources(
+    kernel: &Kernel,
+    actor: &Actor,
+    owner_id: &str,
+    offer_id: &str,
+    limit: i64,
+) -> Result<Vec<PhotoSource>> {
     owned_offer(kernel.db.pool(), actor, owner_id, offer_id, OFFERS_READ).await?;
     Ok(sqlx::query_as::<_, PhotoSource>(
         "SELECT id, alt_en, alt_fr, file_name, mime_type, storage_key

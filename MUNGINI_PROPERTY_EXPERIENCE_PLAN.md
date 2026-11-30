@@ -194,6 +194,28 @@ AI creation starts with a prompt, photos, or both. The agent analyzes the availa
 
 A saved draft must have a stable identity and a direct route. Navigating away, a failed upload, and a network interruption must not silently lose completed work. Define save semantics and unsaved-change handling before implementation.
 
+
+
+### 6.1 Property completeness and post readiness
+
+Completeness is computed on the server in `properties/completeness.rs` and returned in `PropertyView.completeness`. Each item maps to a form section anchor. The percentage is the share of fifteen checks that pass; unknown values are missing, never zero.
+
+| Check | Section | Sale | Long rental |
+|---|---|---|---|
+| property type | facts | required | required |
+| area or plot area | facts | required | required |
+| document type | facts | required | required |
+| neighbourhood | location | required | required |
+| address line | location | required | required |
+| coordinates | location | required | required |
+| three amenities | amenities | required | required |
+| description en and fr | descriptions | required | required |
+| one photo | photos | required | required |
+| contact phone and email | contact | required | required |
+| house rules, pets, smoking | rules | recommended | required |
+
+A sale post cannot be submitted without type, area or plot area, neighbourhood, a photo and both descriptions. A long rental additionally needs rooms or bedrooms and at least one of house rules, pets policy or smoking policy. The post readiness service raises `OFFER_PROPERTY_INCOMPLETE` with the missing keys before moderation.
+
 ## 7. Property workspace
 
 The property overview is the central page for an asset. It includes identity, cover, type, location, state, completeness, current posts, recent activity, and meaningful next actions. It links to Edit, Photos and media, Posts, Activity, and Ask AI. Do not show stay-only concepts when stays are disabled.

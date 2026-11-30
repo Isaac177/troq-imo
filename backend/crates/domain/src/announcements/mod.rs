@@ -1,5 +1,3 @@
-#[cfg(test)]
-mod readiness_db_tests;
 mod admin_view;
 mod clear_fields;
 mod events;
@@ -13,12 +11,16 @@ mod handler_owner_media;
 mod handler_owner_threads;
 mod handler_public;
 mod jobs;
+mod kind_conflict;
 mod media_attach;
+mod media_reorder;
 mod media_service;
 mod media_sources;
 mod media_view;
 mod messages;
 mod owner_view;
+mod property_record;
+mod proposal;
 mod public_view;
 mod query_admin;
 mod query_media;
@@ -28,13 +30,18 @@ mod query_report;
 mod query_thread;
 mod readiness;
 mod readiness_check;
+#[cfg(test)]
+mod readiness_db_tests;
 mod report_service;
+mod revision_inputs;
+mod revisions;
 mod routes;
 mod service;
 mod service_admin;
 mod service_lifecycle;
 mod service_public;
 mod service_scope;
+mod service_update;
 mod sql;
 mod thread_service;
 mod types;
@@ -50,9 +57,17 @@ pub use media_service::add as add_offer_media;
 pub use media_sources::offer_photo_sources;
 pub use owner_view::OfferOwnerView;
 pub use readiness_check::{offer_readiness, OfferReadiness};
-pub use service::{create as create_offer, owner_detail as offer_detail, owner_list as offer_list, update as update_offer};
+pub use revisions::{
+    cancel_revision, create_revision, decide_revision, revision_detail, revision_list,
+    update_revision, OfferRevisionDecisionInput, OfferRevisionView,
+};
+pub use service::{create as create_offer, owner_detail as offer_detail, owner_list as offer_list};
 pub use service_lifecycle::submit as submit_offer;
-pub use types::{AddOfferMediaInput, AttachPropertyMediaInput, CreateOfferInput, OfferActionInput, OwnerOfferQuery, UpdateOfferInput};
+pub use service_update::update as update_offer;
+pub use types::{
+    AddOfferMediaInput, AttachPropertyMediaInput, CreateOfferInput, OfferActionInput,
+    OwnerOfferQuery, UpdateOfferInput,
+};
 
 pub fn public_routes<S>() -> Router<S>
 where
@@ -91,6 +106,8 @@ where
         handler_owner::create,
         handler_owner::get,
         handler_owner::update,
+        handler_owner::readiness,
+        handler_owner::kind_availability,
         handler_owner_lifecycle::submit,
         handler_owner_lifecycle::pause,
         handler_owner_lifecycle::resume,
@@ -101,6 +118,19 @@ where
         handler_owner_media::attach,
         handler_owner_media::update,
         handler_owner_media::remove,
+        handler_owner_media::reorder,
+        revisions::handler::list,
+        revisions::handler::create,
+        revisions::handler::get,
+        revisions::handler::update,
+        revisions::handler::cancel,
+        revisions::handler::add_media,
+        revisions::handler::attach_media,
+        revisions::handler::reorder_media,
+        revisions::handler::update_media,
+        revisions::handler::remove_media,
+        revisions::admin_handler::admin_get,
+        revisions::admin_handler::admin_decide,
         handler_owner_threads::list,
         handler_owner_threads::messages,
         handler_owner_threads::send,
@@ -121,6 +151,7 @@ where
         public_view::PublicOfferItem,
         public_view::PublicOfferDetail,
         public_view::OfferPhotoView,
+        public_view::PublicAmenityView,
         owner_view::OfferOwnerView,
         owner_view::OfferThreadView,
         owner_view::OfferMessageView,
@@ -138,7 +169,12 @@ where
         admin_view::AdminReportItem,
         admin_view::OfferReportCreated,
         admin_view::OfferReportDecision,
-        types::OfferActionView
+        types::OfferActionView,
+        readiness_check::OfferReadiness,
+        kind_conflict::KindAvailability,
+        revisions::OfferRevisionSummaryView,
+        revisions::OfferRevisionView,
+        revisions::OfferRevisionPhotoView
     ))
 )]
 struct Doc;

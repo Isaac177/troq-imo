@@ -16,10 +16,18 @@ const FROM_SQL: &str = r#" FROM offers o
     WHERE o.city_id = "#;
 
 const SELECT_SQL: &str = r#"SELECT o.id, o.offer_kind, o.title_en, o.title_fr, o.description_en, o.description_fr,
-    o.price_cdf, o.price_period, o.area_sqm::float8 AS area_sqm, o.plot_area_sqm::float8 AS plot_area_sqm,
+    o.price_cdf, o.price_on_request, o.price_period, o.area_sqm::float8 AS area_sqm, o.plot_area_sqm::float8 AS plot_area_sqm,
     o.bedrooms, o.bathrooms, o.rooms, o.document_type, o.expires_at, o.published_at,
     p.property_type, p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr, p.neighborhood,
-    h.display_name AS owner_display_name"#;
+    p.city_id AS city, p.latitude::float8 AS latitude, p.longitude::float8 AS longitude,
+    p.amenities, p."houseRulesEn" AS house_rules_en, p."houseRulesFr" AS house_rules_fr,
+    p."petsPolicy" AS pets_policy, p."smokingPolicy" AS smoking_policy,
+    p.furnished_state, p.parking_spaces, p.floor_number, p.total_floors, p.year_built,
+    p.building_condition, p.water_supply, p.electricity_supply, p.has_guard, p.has_fence,
+    p.has_camera, p.fenced_plot, p.road_access, p.distance_to_main_road_m,
+    p.available_from::text AS available_from, p.deposit_months, p.minimum_lease_months,
+    p."verificationStatus" AS verification_status, h.display_name AS owner_display_name,
+    h.created_at AS owner_since"#;
 
 const VISIBLE_SQL: &str = " AND o.status = 'LIVE' AND o.offer_kind IN ('sale', 'rent_long') AND k.active AND ck.enabled AND h.status = 'ACTIVE' AND p.status NOT IN ('SUSPENDED', 'ARCHIVED')";
 
@@ -51,7 +59,10 @@ pub async fn list(
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let rows = items.build_query_as::<PublicOfferRow>().fetch_all(pool).await?;
+    let rows = items
+        .build_query_as::<PublicOfferRow>()
+        .fetch_all(pool)
+        .await?;
     Ok((rows, total))
 }
 
@@ -59,10 +70,14 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, filters: &PublicFilter
     let query = &filters.query;
     builder.push(VISIBLE_SQL);
     if let Some(kind) = query.offer_kind.as_deref() {
-        builder.push(" AND o.offer_kind = ").push_bind(kind.to_string());
+        builder
+            .push(" AND o.offer_kind = ")
+            .push_bind(kind.to_string());
     }
     if let Some(property_type) = query.property_type.as_deref() {
-        builder.push(" AND p.property_type = ").push_bind(property_type.to_string());
+        builder
+            .push(" AND p.property_type = ")
+            .push_bind(property_type.to_string());
     }
     if let Some(text) = super::validators::clean_search(query.q.as_deref()) {
         let pattern = format!("%{}%", escape_like(text));
@@ -86,17 +101,52 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, filters: &PublicFilter
     if let Some(bedrooms) = query.bedrooms_min {
         builder.push(" AND o.bedrooms >= ").push_bind(bedrooms);
     }
+    if let Some(furnished) = query
+        .furnished
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        builder
+            .push(" AND p.furnished_state = ")
+            .push_bind(furnished.to_string());
+    }
+    if let Some(parking) = query.parking_min {
+        builder.push(" AND p.parking_spaces >= ").push_bind(parking);
+    }
+    if let Some(amenities) = query.amenities.as_deref() {
+        let codes: Vec<String> = amenities
+            .split(',')
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .map(str::to_string)
+            .collect();
+        if !codes.is_empty() {
+            builder.push(" AND p.amenities ?& ").push_bind(codes);
+        }
+    }
     if let Some(area) = query.area_min {
-        builder.push(" AND o.area_sqm >= (").push_bind(area).push(")::numeric");
+        builder
+            .push(" AND o.area_sqm >= (")
+            .push_bind(area)
+            .push(")::numeric");
     }
     if let Some(area) = query.area_max {
-        builder.push(" AND o.area_sqm <= (").push_bind(area).push(")::numeric");
+        builder
+            .push(" AND o.area_sqm <= (")
+            .push_bind(area)
+            .push(")::numeric");
     }
     if let Some(plot_area) = query.plot_area_min {
-        builder.push(" AND o.plot_area_sqm >= (").push_bind(plot_area).push(")::numeric");
+        builder
+            .push(" AND o.plot_area_sqm >= (")
+            .push_bind(plot_area)
+            .push(")::numeric");
     }
     if let Some(document_type) = super::validators::clean_search(query.document_type.as_deref()) {
-        builder.push(" AND o.document_type = ").push_bind(document_type.to_string());
+        builder
+            .push(" AND o.document_type = ")
+            .push_bind(document_type.to_string());
     }
 }
 
@@ -129,7 +179,11 @@ pub async fn property_type_active(pool: &PgPool, code: &str) -> Result<bool> {
     .await?)
 }
 
-pub async fn cover_keys(pool: &PgPool, city: City, offer_ids: &[String]) -> Result<Vec<(String, String)>> {
+pub async fn cover_keys(
+    pool: &PgPool,
+    city: City,
+    offer_ids: &[String],
+) -> Result<Vec<(String, String)>> {
     if offer_ids.is_empty() {
         return Ok(Vec::new());
     }
@@ -141,6 +195,26 @@ pub async fn cover_keys(pool: &PgPool, city: City, offer_ids: &[String]) -> Resu
     )
     .bind(city.code())
     .bind(offer_ids.to_vec())
+    .fetch_all(pool)
+    .await?)
+}
+
+pub async fn amenities(
+    pool: &PgPool,
+    codes: &[String],
+) -> Result<Vec<super::public_view::PublicAmenityView>> {
+    if codes.is_empty() {
+        return Ok(Vec::new());
+    }
+    Ok(sqlx::query_as::<_, super::public_view::PublicAmenityView>(
+        r#"SELECT a.code, a."nameEn" AS name_en, a."nameFr" AS name_fr, g.code AS group_code,
+                  g."nameEn" AS group_name_en, g."nameFr" AS group_name_fr, a.icon
+           FROM property_amenities a
+           JOIN property_amenity_groups g ON g.id = a."groupId"
+           WHERE a.code = ANY($1)
+           ORDER BY g."sortOrder", a."sortOrder", a.code"#,
+    )
+    .bind(codes.to_vec())
     .fetch_all(pool)
     .await?)
 }

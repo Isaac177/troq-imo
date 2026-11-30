@@ -6,7 +6,7 @@ export type PublicOfferDetail = components['schemas']['PublicOfferDetail'];
 export type PublicOfferPage = components['schemas']['Envelope_Page_PublicOfferItem']['data'];
 export type PublicProduct = components['schemas']['ProductView'];
 
-export type OfferFilters = { page: number; pageSize: number; offerKind: string; propertyType: string; q: string; bedroomsMin: string };
+export type OfferFilters = { page: number; pageSize: number; offerKind: string; propertyType: string; q: string; bedroomsMin: string; furnished: string; parkingMin: string; minPrice: string; maxPrice: string; amenities: string };
 
 const base = apiBaseUrl.replace(/\/$/, '');
 
@@ -27,9 +27,22 @@ export const listOffers = (city: string, filters: OfferFilters) => {
   if (filters.propertyType) query.set('propertyType', filters.propertyType);
   if (filters.q.trim()) query.set('q', filters.q.trim());
   if (filters.bedroomsMin) query.set('bedroomsMin', filters.bedroomsMin);
+  if (filters.furnished) query.set('furnished', filters.furnished);
+  if (filters.parkingMin) query.set('parkingMin', filters.parkingMin);
+  if (filters.minPrice) query.set('minPrice', filters.minPrice);
+  if (filters.maxPrice) query.set('maxPrice', filters.maxPrice);
+  if (filters.amenities) query.set('amenities', filters.amenities);
   return load<PublicOfferPage>(`/api/public/offers?${query.toString()}`, city);
 };
 
 export const getOffer = (city: string, offerId: string) => load<PublicOfferDetail>(`/api/public/offers/${encodeURIComponent(offerId)}`, city);
 
 export const getPublicProduct = (city: string) => load<PublicProduct>('/api/public/product', city);
+
+
+export type PublicAmenity = { code: string; name: string; groupCode: string; icon: string };
+
+export const listPublicAmenities = async (city: string, locale: string): Promise<PublicAmenity[]> => {
+  const data = await load<{ items: PublicAmenity[] }>(`/api/public/amenities?locale=${locale}&page=1&pageSize=100`, city);
+  return data?.items ?? [];
+};

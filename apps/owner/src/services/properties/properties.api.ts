@@ -10,6 +10,8 @@ export type RevisionSummary = components['schemas']['RevisionSummary'];
 export type Revision = components['schemas']['RevisionView'];
 export type ListingContent = components['schemas']['ListingContent'];
 export type Amenity = components['schemas']['Amenity'];
+export type AmenityGroup = components['schemas']['AmenityGroup'];
+export type DocumentType = components['schemas']['DocumentTypeView'];
 export type RequestResult<T> = { data: T | null; error: string | null; blockers: string[] };
 
 const fail = <T>(error: unknown): RequestResult<T> => {
@@ -17,7 +19,9 @@ const fail = <T>(error: unknown): RequestResult<T> => {
   return { data: null, error: apiErrorCode(error), blockers: params?.blockers ?? [] };
 };
 
-export const createProperty = async (client: SessionClient, input: { ownerId: string; nameEn: string; nameFr: string; timezone: string; addressLine: string; descriptionEn: string; descriptionFr: string; propertyType: string | null; areaSqm: number | null; plotAreaSqm: number | null; bedrooms: number | null; bathrooms: number | null; rooms: number | null; documentType: string | null }): Promise<RequestResult<PropertyView>> => {
+export type CreatePropertyBody = { ownerId: string; nameEn: string; nameFr: string; timezone: string; addressLine: string; neighborhood: string; amenities: string[]; houseRulesEn: string; houseRulesFr: string; petsPolicy: string | null; smokingPolicy: string | null; guestContactPhone: string; guestContactEmail: string; descriptionEn: string; descriptionFr: string; propertyType: string | null; areaSqm: number | null; plotAreaSqm: number | null; bedrooms: number | null; bathrooms: number | null; rooms: number | null; documentType: string | null; furnishedState: string | null; parkingSpaces: number | null; floorNumber: number | null; totalFloors: number | null; yearBuilt: number | null; buildingCondition: string | null; waterSupply: string | null; electricitySupply: string | null; hasGuard: boolean | null; hasFence: boolean | null; hasCamera: boolean | null; fencedPlot: boolean | null; roadAccess: string | null; distanceToMainRoadM: number | null; availableFrom: string | null; depositMonths: number | null; minimumLeaseMonths: number | null };
+
+export const createProperty = async (client: SessionClient, input: CreatePropertyBody): Promise<RequestResult<PropertyView>> => {
   const response = await client.api.POST('/api/owner/properties', { body: { ...input, idempotencyKey: crypto.randomUUID() } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null, blockers: [] };
@@ -107,6 +111,15 @@ export const updateMedia = async (client: SessionClient, propertyId: string, med
   return { data: { ...response.data.data, url: null }, error: null, blockers: [] };
 };
 
+export const reorderMedia = async (client: SessionClient, propertyId: string, mediaIds: string[]): Promise<RequestResult<PropertyMedia[]>> => {
+  const response = await client.api.POST('/api/owner/properties/{propertyId}/media/reorder', {
+    params: { path: { propertyId } },
+    body: { mediaIds },
+  });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data.map((item) => ({ ...item, url: null })), error: null, blockers: [] };
+};
+
 export const removeMedia = async (client: SessionClient, propertyId: string, mediaId: string, expectedVersion: number): Promise<RequestResult<{ mediaId: string; status: string }>> => {
   const response = await client.api.DELETE('/api/owner/properties/{propertyId}/media/{mediaId}', {
     params: { path: { propertyId, mediaId } },
@@ -152,8 +165,21 @@ export const withdrawRevision = async (client: SessionClient, propertyId: string
   return { data: response.data.data, error: null, blockers: [] };
 };
 
-export const listAmenities = async (client: SessionClient): Promise<RequestResult<Amenity[]>> => {
-  const response = await client.api.GET('/api/public/amenities', { params: { query: { page: 1, pageSize: 100 } } });
+export const listAmenities = async (client: SessionClient, locale = 'en'): Promise<RequestResult<Amenity[]>> => {
+  const response = await client.api.GET('/api/public/amenities', { params: { query: { locale, page: 1, pageSize: 100 } } });
   if (!response.data) return { data: null, error: 'INTERNAL_ERROR', blockers: [] };
   return { data: response.data.data.items.filter((item) => item.active), error: null, blockers: [] };
+};
+
+
+export const listAmenityGroups = async (client: SessionClient, locale = 'en'): Promise<RequestResult<AmenityGroup[]>> => {
+  const response = await client.api.GET('/api/public/amenity-groups', { params: { query: { locale, page: 1, pageSize: 100 } } });
+  if (!response.data) return { data: null, error: 'INTERNAL_ERROR', blockers: [] };
+  return { data: response.data.data.items.filter((item) => item.active), error: null, blockers: [] };
+};
+
+export const listDocumentTypes = async (client: SessionClient): Promise<RequestResult<DocumentType[]>> => {
+  const response = await client.api.GET('/api/public/property-document-types', { params: {} });
+  if (!response.data) return { data: null, error: 'INTERNAL_ERROR', blockers: [] };
+  return { data: response.data.data, error: null, blockers: [] };
 };

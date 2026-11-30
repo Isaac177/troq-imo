@@ -16,9 +16,18 @@ pub fn content_blockers(content: &ListingContent, stays: bool) -> Vec<&'static s
         (content.description_fr.is_empty(), "MISSING_DESCRIPTION_FR"),
         (content.neighborhood.is_empty(), "MISSING_NEIGHBORHOOD"),
         (content.address_line.is_empty(), "MISSING_ADDRESS"),
-        (content.latitude.is_none() || content.longitude.is_none(), "MISSING_COORDINATES"),
-        (stays && content.check_in_from.is_none(), "MISSING_CHECK_IN_TIME"),
-        (stays && content.check_out_by.is_none(), "MISSING_CHECK_OUT_TIME"),
+        (
+            content.latitude.is_none() || content.longitude.is_none(),
+            "MISSING_COORDINATES",
+        ),
+        (
+            stays && content.check_in_from.is_none(),
+            "MISSING_CHECK_IN_TIME",
+        ),
+        (
+            stays && content.check_out_by.is_none(),
+            "MISSING_CHECK_OUT_TIME",
+        ),
     ];
     for (missing, code) in checks {
         if missing {
@@ -36,7 +45,11 @@ pub async fn blockers(
 ) -> Result<Vec<&'static str>> {
     let stays = queries::nightly_enabled(&mut *conn, property_id).await?;
     let mut blockers = content_blockers(content, stays);
-    if queries::owner_status(&mut *conn, owner_id).await?.as_deref() != Some("ACTIVE") {
+    if queries::owner_status(&mut *conn, owner_id)
+        .await?
+        .as_deref()
+        != Some("ACTIVE")
+    {
         blockers.push("OWNER_NOT_ACTIVE");
     }
     let facts = queries::readiness_facts(&mut *conn, property_id).await?;
@@ -59,7 +72,10 @@ pub async fn inspect(
     content: &ListingContent,
 ) -> Result<ReadinessView> {
     let blockers = blockers(conn, owner_id, property_id, content).await?;
-    Ok(ReadinessView { ready: blockers.is_empty(), blockers: blockers.into_iter().map(String::from).collect() })
+    Ok(ReadinessView {
+        ready: blockers.is_empty(),
+        blockers: blockers.into_iter().map(String::from).collect(),
+    })
 }
 
 pub async fn ensure_ready(
@@ -107,6 +123,23 @@ mod tests {
             bathrooms: None,
             rooms: None,
             document_type: None,
+            furnished_state: None,
+            parking_spaces: None,
+            floor_number: None,
+            total_floors: None,
+            year_built: None,
+            building_condition: None,
+            water_supply: None,
+            electricity_supply: None,
+            has_guard: None,
+            has_fence: None,
+            has_camera: None,
+            fenced_plot: None,
+            road_access: None,
+            distance_to_main_road_m: None,
+            available_from: None,
+            deposit_months: None,
+            minimum_lease_months: None,
         }
     }
 
@@ -121,7 +154,10 @@ mod tests {
         bare.check_in_from = None;
         bare.check_out_by = None;
         assert!(content_blockers(&bare, false).is_empty());
-        assert_eq!(content_blockers(&bare, true), vec!["MISSING_CHECK_IN_TIME", "MISSING_CHECK_OUT_TIME"]);
+        assert_eq!(
+            content_blockers(&bare, true),
+            vec!["MISSING_CHECK_IN_TIME", "MISSING_CHECK_OUT_TIME"]
+        );
     }
 
     #[test]
@@ -132,7 +168,11 @@ mod tests {
         bare.latitude = None;
         assert_eq!(
             content_blockers(&bare, true),
-            vec!["MISSING_DESCRIPTION_FR", "MISSING_COORDINATES", "MISSING_CHECK_OUT_TIME"]
+            vec![
+                "MISSING_DESCRIPTION_FR",
+                "MISSING_COORDINATES",
+                "MISSING_CHECK_OUT_TIME"
+            ]
         );
     }
 }

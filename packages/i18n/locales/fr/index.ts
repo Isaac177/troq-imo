@@ -6,6 +6,7 @@ export { ownerCalendar } from './ownerCalendar';
 export { ownerCredits } from './ownerCredits';
 export { ownerPlans } from './ownerPlans';
 export { ownerPosts } from './ownerPosts';
+export { ownerMedia } from './ownerMedia';
 export { ownerPropertyCreate } from './ownerPropertyCreate';
 export { ownerAssistant } from './ownerAssistant';
 export { ownerRates } from './ownerRates';

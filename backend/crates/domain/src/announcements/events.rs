@@ -2,7 +2,10 @@ use kernel::error::Result;
 use serde_json::{json, Value};
 use sqlx::{Postgres, Transaction};
 
-pub async fn owner_user(tx: &mut Transaction<'_, Postgres>, owner_id: &str) -> Result<Option<String>> {
+pub async fn owner_user(
+    tx: &mut Transaction<'_, Postgres>,
+    owner_id: &str,
+) -> Result<Option<String>> {
     Ok(sqlx::query_scalar(
         "SELECT m.user_id FROM owner_members m JOIN identity_users u ON u.id = m.user_id WHERE m.owner_id = $1 AND m.is_primary AND m.status = 'ACTIVE' AND u.status = 'ACTIVE' ORDER BY m.created_at, m.id LIMIT 1",
     )
@@ -96,7 +99,11 @@ mod tests {
 
     #[test]
     fn decision_payload_keeps_reason_and_guidance() {
-        let data = decision_data(offer_data("o1", "h1", None, "Villa", "Villa FR"), Some("DUPLICATE"), Some("See the other post."));
+        let data = decision_data(
+            offer_data("o1", "h1", None, "Villa", "Villa FR"),
+            Some("DUPLICATE"),
+            Some("See the other post."),
+        );
         assert_eq!(data["reasonCode"], "DUPLICATE");
         assert_eq!(data["guidance"], "See the other post.");
         assert!(data["ownerUserId"].is_null());

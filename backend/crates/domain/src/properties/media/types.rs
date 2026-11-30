@@ -30,6 +30,12 @@ pub struct UpdateMediaInput {
 
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
+pub struct ReorderMediaInput {
+    pub media_ids: Vec<String>,
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct RemoveMediaInput {
     pub expected_version: i32,
 }

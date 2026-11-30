@@ -17,12 +17,23 @@ type Reply = Result<Json<Envelope<OfferActionView>>>;
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn submit<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id)): Path<(String, String)>,
     body: std::result::Result<Json<OfferActionInput>, JsonRejection>,
 ) -> Reply
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = service_lifecycle::submit(state.kernel(), &actor, &owner_id, &offer_id, extract::body(body)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = service_lifecycle::submit(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        extract::body(body)?,
+    )
+    .await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -32,12 +43,23 @@ where S: KernelState + Clone + Send + Sync + 'static {
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn pause<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id)): Path<(String, String)>,
     body: std::result::Result<Json<OfferActionInput>, JsonRejection>,
 ) -> Reply
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = service_lifecycle::pause(state.kernel(), &actor, &owner_id, &offer_id, extract::body(body)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = service_lifecycle::pause(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        extract::body(body)?,
+    )
+    .await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -47,12 +69,23 @@ where S: KernelState + Clone + Send + Sync + 'static {
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn resume<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id)): Path<(String, String)>,
     body: std::result::Result<Json<OfferActionInput>, JsonRejection>,
 ) -> Reply
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = service_lifecycle::resume(state.kernel(), &actor, &owner_id, &offer_id, extract::body(body)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = service_lifecycle::resume(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        extract::body(body)?,
+    )
+    .await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -62,12 +95,23 @@ where S: KernelState + Clone + Send + Sync + 'static {
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn renew<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id)): Path<(String, String)>,
     body: std::result::Result<Json<OfferActionInput>, JsonRejection>,
 ) -> Reply
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = service_lifecycle::renew(state.kernel(), &actor, &owner_id, &offer_id, extract::body(body)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = service_lifecycle::renew(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        extract::body(body)?,
+    )
+    .await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -77,11 +121,22 @@ where S: KernelState + Clone + Send + Sync + 'static {
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn remove<S>(
-    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId,
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
     Path((owner_id, offer_id)): Path<(String, String)>,
     body: std::result::Result<Json<OfferActionInput>, JsonRejection>,
 ) -> Reply
-where S: KernelState + Clone + Send + Sync + 'static {
-    let data = service_lifecycle::remove(state.kernel(), &actor, &owner_id, &offer_id, extract::body(body)?).await?;
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = service_lifecycle::remove(
+        state.kernel(),
+        &actor,
+        &owner_id,
+        &offer_id,
+        extract::body(body)?,
+    )
+    .await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }

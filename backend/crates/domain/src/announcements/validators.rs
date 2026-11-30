@@ -31,8 +31,8 @@ impl Sort {
     pub fn order_by(self) -> &'static str {
         match self {
             Self::Newest => "o.published_at DESC NULLS LAST, o.id",
-            Self::PriceAsc => "o.price_cdf ASC, o.id",
-            Self::PriceDesc => "o.price_cdf DESC, o.id",
+            Self::PriceAsc => "o.price_cdf ASC NULLS LAST, o.id",
+            Self::PriceDesc => "o.price_cdf DESC NULLS LAST, o.id",
         }
     }
 }
@@ -92,6 +92,13 @@ pub fn price(value: &str) -> Result<i64> {
     Money::parse(trimmed)
         .map(|money| money.minor())
         .map_err(|_| Error::bad_request(OFFER_INVALID_PRICE))
+}
+
+pub fn price_value(value: &str, on_request: bool) -> Result<Option<i64>> {
+    if on_request {
+        return Ok(None);
+    }
+    price(value).map(Some)
 }
 
 pub fn status(value: &str) -> Result<&str> {

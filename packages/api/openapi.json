@@ -616,12 +616,38 @@
           "ownerStatus": {
             "type": "string"
           },
+          "pendingRevisionCreatedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pendingRevisionId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pendingRevisionVersion": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "photoCount": {
             "format": "int64",
             "type": "integer"
           },
           "price": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priceOnRequest": {
+            "type": "boolean"
           },
           "pricePeriod": {
             "type": "string"
@@ -675,7 +701,7 @@
           "status",
           "titleEn",
           "titleFr",
-          "price",
+          "priceOnRequest",
           "pricePeriod",
           "propertyNameEn",
           "propertyNameFr",
@@ -4552,6 +4578,9 @@
           "price": {
             "type": "string"
           },
+          "priceOnRequest": {
+            "type": "boolean"
+          },
           "propertyId": {
             "type": "string"
           },
@@ -4587,6 +4616,18 @@
         "required": [
           "reasonCode"
         ],
+        "type": "object"
+      },
+      "CreateOfferRevisionInput": {
+        "properties": {
+          "expectedOfferVersion": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
         "type": "object"
       },
       "CreatePlanInput": {
@@ -9386,6 +9427,24 @@
               "city": {
                 "type": "string"
               },
+              "conflictingOfferId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conflictingOfferKind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conflictingOfferStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "contactCount": {
                 "format": "int64",
                 "type": "integer"
@@ -9450,6 +9509,26 @@
                   "null"
                 ]
               },
+              "pendingRevisionCreatedAt": {
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pendingRevisionId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pendingRevisionVersion": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "photoCount": {
                 "format": "int64",
                 "type": "integer"
@@ -9462,7 +9541,13 @@
                 ]
               },
               "price": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priceOnRequest": {
+                "type": "boolean"
               },
               "pricePeriod": {
                 "type": "string"
@@ -9539,7 +9624,7 @@
               "titleFr",
               "descriptionEn",
               "descriptionFr",
-              "price",
+              "priceOnRequest",
               "pricePeriod",
               "version",
               "createdAt",
@@ -9549,6 +9634,57 @@
               "neighborhood",
               "photoCount",
               "contactCount"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_OfferReadiness": {
+        "properties": {
+          "data": {
+            "properties": {
+              "blocker": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "blockingOfferId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "blockingOfferKind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "blockingOfferStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ready": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ready"
             ],
             "type": "object"
           },
@@ -9611,6 +9747,257 @@
             "required": [
               "id",
               "status"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_OfferRevisionPhotoView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "altEn": {
+                "type": "string"
+              },
+              "altFr": {
+                "type": "string"
+              },
+              "fileName": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "isCover": {
+                "type": "boolean"
+              },
+              "liveMediaId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mimeType": {
+                "type": "string"
+              },
+              "position": {
+                "format": "int32",
+                "type": "integer"
+              },
+              "sizeBytes": {
+                "format": "int32",
+                "type": "integer"
+              },
+              "sourcePropertyMediaId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "position",
+              "isCover",
+              "altEn",
+              "altFr",
+              "fileName",
+              "mimeType",
+              "sizeBytes",
+              "status"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_OfferRevisionView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "areaSqm": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "bathrooms": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "bedrooms": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "decidedAt": {
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "decidedByUserId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "decisionGuidance": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "decisionReasonCode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "descriptionEn": {
+                "type": "string"
+              },
+              "descriptionFr": {
+                "type": "string"
+              },
+              "documentType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "offerId": {
+                "type": "string"
+              },
+              "offerKind": {
+                "type": "string"
+              },
+              "photos": {
+                "items": {
+                  "$ref": "#/components/schemas/OfferRevisionPhotoView"
+                },
+                "type": "array"
+              },
+              "plotAreaSqm": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "price": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priceOnRequest": {
+                "type": "boolean"
+              },
+              "pricePeriod": {
+                "type": "string"
+              },
+              "propertyId": {
+                "type": "string"
+              },
+              "proposedByUserId": {
+                "type": "string"
+              },
+              "rooms": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "submittedAt": {
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "titleEn": {
+                "type": "string"
+              },
+              "titleFr": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "version": {
+                "format": "int32",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "offerId",
+              "offerKind",
+              "propertyId",
+              "status",
+              "titleEn",
+              "titleFr",
+              "descriptionEn",
+              "descriptionFr",
+              "priceOnRequest",
+              "pricePeriod",
+              "proposedByUserId",
+              "version",
+              "createdAt",
+              "updatedAt",
+              "photos"
             ],
             "type": "object"
           },
@@ -11013,12 +11400,38 @@
                     "ownerStatus": {
                       "type": "string"
                     },
+                    "pendingRevisionCreatedAt": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pendingRevisionId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pendingRevisionVersion": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
                     "photoCount": {
                       "format": "int64",
                       "type": "integer"
                     },
                     "price": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "priceOnRequest": {
+                      "type": "boolean"
                     },
                     "pricePeriod": {
                       "type": "string"
@@ -11072,7 +11485,7 @@
                     "status",
                     "titleEn",
                     "titleFr",
-                    "price",
+                    "priceOnRequest",
                     "pricePeriod",
                     "propertyNameEn",
                     "propertyNameFr",
@@ -14668,6 +15081,24 @@
                     "city": {
                       "type": "string"
                     },
+                    "conflictingOfferId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "conflictingOfferKind": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "conflictingOfferStatus": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "contactCount": {
                       "format": "int64",
                       "type": "integer"
@@ -14732,6 +15163,26 @@
                         "null"
                       ]
                     },
+                    "pendingRevisionCreatedAt": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pendingRevisionId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pendingRevisionVersion": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
                     "photoCount": {
                       "format": "int64",
                       "type": "integer"
@@ -14744,7 +15195,13 @@
                       ]
                     },
                     "price": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "priceOnRequest": {
+                      "type": "boolean"
                     },
                     "pricePeriod": {
                       "type": "string"
@@ -14821,7 +15278,7 @@
                     "titleFr",
                     "descriptionEn",
                     "descriptionFr",
-                    "price",
+                    "priceOnRequest",
                     "pricePeriod",
                     "version",
                     "createdAt",
@@ -14831,6 +15288,147 @@
                     "neighborhood",
                     "photoCount",
                     "contactCount"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_Page_OfferRevisionSummaryView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "decidedAt": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "decidedByUserId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "decisionGuidance": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "decisionReasonCode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "offerId": {
+                      "type": "string"
+                    },
+                    "photoCount": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "priceOnRequest": {
+                      "type": "boolean"
+                    },
+                    "pricePeriod": {
+                      "type": "string"
+                    },
+                    "proposedByUserId": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "submittedAt": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "titleEn": {
+                      "type": "string"
+                    },
+                    "titleFr": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "version": {
+                      "format": "int32",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "offerId",
+                    "status",
+                    "titleEn",
+                    "titleFr",
+                    "priceOnRequest",
+                    "pricePeriod",
+                    "version",
+                    "proposedByUserId",
+                    "createdAt",
+                    "updatedAt",
+                    "photoCount"
                   ],
                   "type": "object"
                 },
@@ -16227,7 +16825,13 @@
                       ]
                     },
                     "price": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "priceOnRequest": {
+                      "type": "boolean"
                     },
                     "pricePeriod": {
                       "type": "string"
@@ -16265,7 +16869,7 @@
                     "titleFr",
                     "descriptionEn",
                     "descriptionFr",
-                    "price",
+                    "priceOnRequest",
                     "pricePeriod",
                     "propertyNameEn",
                     "propertyNameFr",
@@ -19211,7 +19815,13 @@
                 ]
               },
               "price": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priceOnRequest": {
+                "type": "boolean"
               },
               "pricePeriod": {
                 "type": "string"
@@ -19256,7 +19866,7 @@
               "titleFr",
               "descriptionEn",
               "descriptionFr",
-              "price",
+              "priceOnRequest",
               "pricePeriod",
               "propertyNameEn",
               "propertyNameFr",
@@ -21421,6 +22031,58 @@
         ],
         "type": "object"
       },
+      "Envelope_Vec_KindAvailability": {
+        "properties": {
+          "data": {
+            "items": {
+              "properties": {
+                "available": {
+                  "type": "boolean"
+                },
+                "blockingOfferId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "blockingOfferKind": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "blockingOfferStatus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "offerKind": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "offerKind",
+                "available"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_Vec_OfferMediaView": {
         "properties": {
           "data": {
@@ -21481,6 +22143,88 @@
                 "sizeBytes",
                 "status",
                 "createdAt"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_Vec_OfferRevisionPhotoView": {
+        "properties": {
+          "data": {
+            "items": {
+              "properties": {
+                "altEn": {
+                  "type": "string"
+                },
+                "altFr": {
+                  "type": "string"
+                },
+                "fileName": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "isCover": {
+                  "type": "boolean"
+                },
+                "liveMediaId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "position": {
+                  "format": "int32",
+                  "type": "integer"
+                },
+                "sizeBytes": {
+                  "format": "int32",
+                  "type": "integer"
+                },
+                "sourcePropertyMediaId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "position",
+                "isCover",
+                "altEn",
+                "altFr",
+                "fileName",
+                "mimeType",
+                "sizeBytes",
+                "status"
               ],
               "type": "object"
             },
@@ -22591,6 +23335,39 @@
         "required": [
           "channel",
           "contact"
+        ],
+        "type": "object"
+      },
+      "KindAvailability": {
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "blockingOfferId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blockingOfferKind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blockingOfferStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offerKind": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "offerKind",
+          "available"
         ],
         "type": "object"
       },
@@ -23822,6 +24599,24 @@
           "city": {
             "type": "string"
           },
+          "conflictingOfferId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conflictingOfferKind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conflictingOfferStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "contactCount": {
             "format": "int64",
             "type": "integer"
@@ -23886,6 +24681,26 @@
               "null"
             ]
           },
+          "pendingRevisionCreatedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pendingRevisionId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pendingRevisionVersion": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "photoCount": {
             "format": "int64",
             "type": "integer"
@@ -23898,7 +24713,13 @@
             ]
           },
           "price": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priceOnRequest": {
+            "type": "boolean"
           },
           "pricePeriod": {
             "type": "string"
@@ -23975,7 +24796,7 @@
           "titleFr",
           "descriptionEn",
           "descriptionFr",
-          "price",
+          "priceOnRequest",
           "pricePeriod",
           "version",
           "createdAt",
@@ -24020,6 +24841,41 @@
         ],
         "type": "object"
       },
+      "OfferReadiness": {
+        "properties": {
+          "blocker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blockingOfferId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blockingOfferKind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blockingOfferStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ready": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ready"
+        ],
+        "type": "object"
+      },
       "OfferReportCreated": {
         "properties": {
           "id": {
@@ -24047,6 +24903,350 @@
         "required": [
           "id",
           "status"
+        ],
+        "type": "object"
+      },
+      "OfferRevisionDecisionInput": {
+        "properties": {
+          "decision": {
+            "type": "string"
+          },
+          "expectedVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "guidance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "decision",
+          "expectedVersion"
+        ],
+        "type": "object"
+      },
+      "OfferRevisionPhotoView": {
+        "properties": {
+          "altEn": {
+            "type": "string"
+          },
+          "altFr": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "isCover": {
+            "type": "boolean"
+          },
+          "liveMediaId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "position": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "sizeBytes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "sourcePropertyMediaId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "position",
+          "isCover",
+          "altEn",
+          "altFr",
+          "fileName",
+          "mimeType",
+          "sizeBytes",
+          "status"
+        ],
+        "type": "object"
+      },
+      "OfferRevisionSummaryView": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "decidedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decidedByUserId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decisionGuidance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decisionReasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "offerId": {
+            "type": "string"
+          },
+          "photoCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "price": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priceOnRequest": {
+            "type": "boolean"
+          },
+          "pricePeriod": {
+            "type": "string"
+          },
+          "proposedByUserId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "submittedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "titleEn": {
+            "type": "string"
+          },
+          "titleFr": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "offerId",
+          "status",
+          "titleEn",
+          "titleFr",
+          "priceOnRequest",
+          "pricePeriod",
+          "version",
+          "proposedByUserId",
+          "createdAt",
+          "updatedAt",
+          "photoCount"
+        ],
+        "type": "object"
+      },
+      "OfferRevisionView": {
+        "properties": {
+          "areaSqm": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "bathrooms": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "bedrooms": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "decidedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decidedByUserId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decisionGuidance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decisionReasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "descriptionEn": {
+            "type": "string"
+          },
+          "descriptionFr": {
+            "type": "string"
+          },
+          "documentType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "offerId": {
+            "type": "string"
+          },
+          "offerKind": {
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/OfferRevisionPhotoView"
+            },
+            "type": "array"
+          },
+          "plotAreaSqm": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "price": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priceOnRequest": {
+            "type": "boolean"
+          },
+          "pricePeriod": {
+            "type": "string"
+          },
+          "propertyId": {
+            "type": "string"
+          },
+          "proposedByUserId": {
+            "type": "string"
+          },
+          "rooms": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "submittedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "titleEn": {
+            "type": "string"
+          },
+          "titleFr": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "offerId",
+          "offerKind",
+          "propertyId",
+          "status",
+          "titleEn",
+          "titleFr",
+          "descriptionEn",
+          "descriptionFr",
+          "priceOnRequest",
+          "pricePeriod",
+          "proposedByUserId",
+          "version",
+          "createdAt",
+          "updatedAt",
+          "photos"
         ],
         "type": "object"
       },
@@ -26836,7 +28036,13 @@
             ]
           },
           "price": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priceOnRequest": {
+            "type": "boolean"
           },
           "pricePeriod": {
             "type": "string"
@@ -26881,7 +28087,7 @@
           "titleFr",
           "descriptionEn",
           "descriptionFr",
-          "price",
+          "priceOnRequest",
           "pricePeriod",
           "propertyNameEn",
           "propertyNameFr",
@@ -26936,7 +28142,13 @@
             ]
           },
           "price": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priceOnRequest": {
+            "type": "boolean"
           },
           "pricePeriod": {
             "type": "string"
@@ -26974,7 +28186,7 @@
           "titleFr",
           "descriptionEn",
           "descriptionFr",
-          "price",
+          "priceOnRequest",
           "pricePeriod",
           "propertyNameEn",
           "propertyNameFr",
@@ -27481,6 +28693,18 @@
         ],
         "type": "object"
       },
+      "RemoveRevisionMediaInput": {
+        "properties": {
+          "expectedRevisionVersion": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expectedRevisionVersion"
+        ],
+        "type": "object"
+      },
       "RemovedRule": {
         "properties": {
           "id": {
@@ -27489,6 +28713,58 @@
         },
         "required": [
           "id"
+        ],
+        "type": "object"
+      },
+      "ReorderMediaInput": {
+        "properties": {
+          "mediaIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "mediaIds"
+        ],
+        "type": "object"
+      },
+      "ReorderOfferMediaInput": {
+        "properties": {
+          "expectedVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "mediaIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "expectedVersion",
+          "mediaIds"
+        ],
+        "type": "object"
+      },
+      "ReorderRevisionMediaInput": {
+        "properties": {
+          "expectedRevisionVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "mediaIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "expectedRevisionVersion",
+          "mediaIds"
         ],
         "type": "object"
       },
@@ -28003,6 +29279,55 @@
         },
         "required": [
           "expectedVersion"
+        ],
+        "type": "object"
+      },
+      "RevisionMediaFromPropertyInput": {
+        "properties": {
+          "expectedRevisionVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "propertyMediaIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "expectedRevisionVersion",
+          "propertyMediaIds"
+        ],
+        "type": "object"
+      },
+      "RevisionMediaInput": {
+        "properties": {
+          "altEn": {
+            "type": "string"
+          },
+          "altFr": {
+            "type": "string"
+          },
+          "contentBase64": {
+            "type": "string"
+          },
+          "expectedRevisionVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expectedRevisionVersion",
+          "fileName",
+          "mimeType",
+          "contentBase64"
         ],
         "type": "object"
       },
@@ -29695,6 +31020,12 @@
               "null"
             ]
           },
+          "priceOnRequest": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "rooms": {
             "format": "int32",
             "type": [
@@ -29748,6 +31079,101 @@
             "format": "int32",
             "type": [
               "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "expectedVersion"
+        ],
+        "type": "object"
+      },
+      "UpdateOfferRevisionInput": {
+        "properties": {
+          "areaSqm": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "bathrooms": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "bedrooms": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "clearFields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "descriptionEn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "descriptionFr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "documentType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expectedVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "plotAreaSqm": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "price": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priceOnRequest": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "rooms": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "titleEn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "titleFr": {
+            "type": [
+              "string",
               "null"
             ]
           }
@@ -29857,6 +31283,43 @@
         "required": [
           "expectedVersion",
           "content"
+        ],
+        "type": "object"
+      },
+      "UpdateRevisionMediaInput": {
+        "properties": {
+          "altEn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "altFr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expectedRevisionVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "isCover": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "position": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "expectedRevisionVersion"
         ],
         "type": "object"
       },
@@ -36664,6 +38127,162 @@
         ]
       }
     },
+    "/api/admin/offers/{offerId}/revisions/{revisionId}": {
+      "get": {
+        "operationId": "admin_offer_revision_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/admin/offers/{offerId}/revisions/{revisionId}/decide": {
+      "post": {
+        "operationId": "admin_offer_revision_decide",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfferRevisionDecisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
     "/api/admin/owner-applications": {
       "get": {
         "operationId": "admin_owner_applications_list",
@@ -38038,6 +39657,81 @@
         ],
         "tags": [
           "media"
+        ]
+      }
+    },
+    "/api/admin/properties/{propertyId}/media/reorder": {
+      "post": {
+        "operationId": "admin_property_media_reorder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderMediaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_PropertyMediaView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "media_reorder"
         ]
       }
     },
@@ -49558,6 +51252,69 @@
         ]
       }
     },
+    "/api/owner/owners/{ownerId}/offers/kind-availability": {
+      "get": {
+        "operationId": "owner_offers_kind_availability",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "propertyId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_KindAvailability"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
     "/api/owner/owners/{ownerId}/offers/{offerId}": {
       "get": {
         "operationId": "owner_offers_get",
@@ -50042,6 +51799,99 @@
         ]
       }
     },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/media/reorder": {
+      "post": {
+        "operationId": "owner_offer_media_reorder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderOfferMediaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_OfferMediaView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
     "/api/owner/owners/{ownerId}/offers/{offerId}/media/{mediaId}": {
       "delete": {
         "operationId": "owner_offer_media_remove",
@@ -50315,6 +52165,69 @@
         ]
       }
     },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/readiness": {
+      "get": {
+        "operationId": "owner_offers_readiness",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferReadiness"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
     "/api/owner/owners/{ownerId}/offers/{offerId}/remove": {
       "post": {
         "operationId": "owner_offers_remove",
@@ -50518,6 +52431,940 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Envelope_OfferActionView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions": {
+      "get": {
+        "operationId": "owner_offer_revisions_list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_OfferRevisionSummaryView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      },
+      "post": {
+        "operationId": "owner_offer_revisions_create",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferRevisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}": {
+      "get": {
+        "operationId": "owner_offer_revisions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      },
+      "patch": {
+        "operationId": "owner_offer_revisions_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOfferRevisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/cancel": {
+      "post": {
+        "operationId": "owner_offer_revisions_cancel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfferActionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media": {
+      "post": {
+        "operationId": "owner_offer_revision_media_add",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionMediaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionPhotoView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media/from-property": {
+      "post": {
+        "operationId": "owner_offer_revision_media_attach",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionMediaFromPropertyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_OfferRevisionPhotoView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media/reorder": {
+      "post": {
+        "operationId": "owner_offer_revision_media_reorder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderRevisionMediaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_OfferRevisionPhotoView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media/{mediaId}": {
+      "delete": {
+        "operationId": "owner_offer_revision_media_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "mediaId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoveRevisionMediaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionPhotoView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      },
+      "patch": {
+        "operationId": "owner_offer_revision_media_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "mediaId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRevisionMediaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionPhotoView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
             },
@@ -52406,6 +55253,81 @@
         ],
         "tags": [
           "media"
+        ]
+      }
+    },
+    "/api/owner/properties/{propertyId}/media/reorder": {
+      "post": {
+        "operationId": "owner_property_media_reorder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderMediaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_PropertyMediaView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "media_reorder"
         ]
       }
     },

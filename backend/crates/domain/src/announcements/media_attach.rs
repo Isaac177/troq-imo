@@ -27,7 +27,11 @@ struct PropertyPhoto {
     storage_key: String,
 }
 
-async fn property_photos(tx: &mut Transaction<'_, Postgres>, property_id: &str, ids: &[String]) -> Result<Vec<PropertyPhoto>> {
+async fn property_photos(
+    tx: &mut Transaction<'_, Postgres>,
+    property_id: &str,
+    ids: &[String],
+) -> Result<Vec<PropertyPhoto>> {
     Ok(sqlx::query_as::<_, PropertyPhoto>(
         r#"SELECT id, "altEn" AS alt_en, "altFr" AS alt_fr, "fileName" AS file_name, "mimeType" AS mime_type,
                   "sizeBytes" AS size_bytes, "storageKey" AS storage_key
@@ -41,12 +45,18 @@ async fn property_photos(tx: &mut Transaction<'_, Postgres>, property_id: &str, 
     .await?)
 }
 
-async fn already_attached(tx: &mut Transaction<'_, Postgres>, offer_id: &str, storage_key: &str) -> Result<bool> {
-    Ok(sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM offer_media WHERE offer_id = $1 AND storage_key = $2)")
-        .bind(offer_id)
-        .bind(storage_key)
-        .fetch_one(&mut **tx)
-        .await?)
+async fn already_attached(
+    tx: &mut Transaction<'_, Postgres>,
+    offer_id: &str,
+    storage_key: &str,
+) -> Result<bool> {
+    Ok(sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM offer_media WHERE offer_id = $1 AND storage_key = $2)",
+    )
+    .bind(offer_id)
+    .bind(storage_key)
+    .fetch_one(&mut **tx)
+    .await?)
 }
 
 pub async fn attach_property_media(
@@ -64,7 +74,8 @@ pub async fn attach_property_media(
         }
     }
     if requested.is_empty() || requested.len() > MAX_ATTACH_PER_CALL {
-        return Err(Error::bad_request(OFFER_MEDIA_NOT_FOUND).with_params(json!({ "max": MAX_ATTACH_PER_CALL })));
+        return Err(Error::bad_request(OFFER_MEDIA_NOT_FOUND)
+            .with_params(json!({ "max": MAX_ATTACH_PER_CALL })));
     }
     let pool = kernel.db.pool();
     let mut tx = pool.begin().await?;
@@ -82,23 +93,27 @@ pub async fn attach_property_media(
             continue;
         }
         if count >= MAX_MEDIA_PER_OFFER {
-            return Err(Error::conflict(OFFER_MEDIA_LIMIT_REACHED).with_params(json!({ "max": MAX_MEDIA_PER_OFFER })));
+            return Err(Error::conflict(OFFER_MEDIA_LIMIT_REACHED)
+                .with_params(json!({ "max": MAX_MEDIA_PER_OFFER })));
         }
         let media_id = new_id("omed");
         let position = query_media::next_position(&mut tx, offer_id).await?;
-        query_media::insert(&mut tx, query_media::NewOfferMedia {
-            id: &media_id,
-            offer_id,
-            position,
-            is_cover: !has_cover,
-            alt_en: &photo.alt_en,
-            alt_fr: &photo.alt_fr,
-            file_name: &photo.file_name,
-            mime_type: &photo.mime_type,
-            size_bytes: photo.size_bytes,
-            storage_key: Some(&photo.storage_key),
-            status: "READY",
-        })
+        query_media::insert(
+            &mut tx,
+            query_media::NewOfferMedia {
+                id: &media_id,
+                offer_id,
+                position,
+                is_cover: !has_cover,
+                alt_en: &photo.alt_en,
+                alt_fr: &photo.alt_fr,
+                file_name: &photo.file_name,
+                mime_type: &photo.mime_type,
+                size_bytes: photo.size_bytes,
+                storage_key: Some(&photo.storage_key),
+                status: "READY",
+            },
+        )
         .await?;
         sqlx::query("UPDATE offer_media SET source_property_media_id = $2 WHERE id = $1")
             .bind(&media_id)
@@ -112,13 +127,17 @@ pub async fn attach_property_media(
     if !added.is_empty() && !query_media::bump_offer(&mut tx, offer_id, offer.version).await? {
         return Err(Error::conflict(OFFER_VERSION_CONFLICT));
     }
-    audit::record(&mut tx, &actor.audit(), AuditEntry {
-        action: "offer.media_attached",
-        resource_type: "offer",
-        resource_id: offer_id,
-        reason: None,
-        change: json!({ "propertyMediaIds": requested, "mediaIds": added }),
-    })
+    audit::record(
+        &mut tx,
+        &actor.audit(),
+        AuditEntry {
+            action: "offer.media_attached",
+            resource_type: "offer",
+            resource_id: offer_id,
+            reason: None,
+            change: json!({ "propertyMediaIds": requested, "mediaIds": added }),
+        },
+    )
     .await?;
     tx.commit().await?;
     let mut views = Vec::with_capacity(added.len());

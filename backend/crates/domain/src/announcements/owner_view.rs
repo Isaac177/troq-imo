@@ -2,7 +2,7 @@ use chrono::{DateTime, Utc};
 use serde::Serialize;
 use utoipa::ToSchema;
 
-use super::types::cdf;
+use super::types::cdf_optional;
 
 #[derive(Debug, sqlx::FromRow)]
 pub struct OfferOwnerRow {
@@ -16,7 +16,8 @@ pub struct OfferOwnerRow {
     pub title_fr: String,
     pub description_en: String,
     pub description_fr: String,
-    pub price_cdf: i64,
+    pub price_cdf: Option<i64>,
+    pub price_on_request: bool,
     pub price_period: String,
     pub area_sqm: Option<f64>,
     pub plot_area_sqm: Option<f64>,
@@ -40,6 +41,12 @@ pub struct OfferOwnerRow {
     pub neighborhood: String,
     pub photo_count: i64,
     pub contact_count: i64,
+    pub conflicting_offer_id: Option<String>,
+    pub conflicting_offer_kind: Option<String>,
+    pub conflicting_offer_status: Option<String>,
+    pub pending_revision_id: Option<String>,
+    pub pending_revision_version: Option<i32>,
+    pub pending_revision_created_at: Option<DateTime<Utc>>,
 }
 
 #[derive(Debug, Clone, Serialize, ToSchema)]
@@ -55,7 +62,8 @@ pub struct OfferOwnerView {
     pub title_fr: String,
     pub description_en: String,
     pub description_fr: String,
-    pub price: String,
+    pub price: Option<String>,
+    pub price_on_request: bool,
     pub price_period: String,
     pub area_sqm: Option<f64>,
     pub plot_area_sqm: Option<f64>,
@@ -80,6 +88,12 @@ pub struct OfferOwnerView {
     pub photo_count: i64,
     pub contact_count: i64,
     pub cover_photo_url: Option<String>,
+    pub conflicting_offer_id: Option<String>,
+    pub conflicting_offer_kind: Option<String>,
+    pub conflicting_offer_status: Option<String>,
+    pub pending_revision_id: Option<String>,
+    pub pending_revision_version: Option<i32>,
+    pub pending_revision_created_at: Option<DateTime<Utc>>,
 }
 
 impl OfferOwnerRow {
@@ -95,7 +109,8 @@ impl OfferOwnerRow {
             title_fr: self.title_fr,
             description_en: self.description_en,
             description_fr: self.description_fr,
-            price: cdf(self.price_cdf),
+            price: cdf_optional(self.price_cdf),
+            price_on_request: self.price_on_request,
             price_period: self.price_period,
             area_sqm: self.area_sqm,
             plot_area_sqm: self.plot_area_sqm,
@@ -120,6 +135,12 @@ impl OfferOwnerRow {
             photo_count: self.photo_count,
             contact_count: self.contact_count,
             cover_photo_url: None,
+            conflicting_offer_id: self.conflicting_offer_id,
+            conflicting_offer_kind: self.conflicting_offer_kind,
+            conflicting_offer_status: self.conflicting_offer_status,
+            pending_revision_id: self.pending_revision_id,
+            pending_revision_version: self.pending_revision_version,
+            pending_revision_created_at: self.pending_revision_created_at,
         }
     }
 }

@@ -1,4 +1,5 @@
 import { useTranslation } from '@mungini/i18n';
+import { formatCdf } from '@mungini/utils';
 
 export const usePostLabels = () => {
   const { t, i18n } = useTranslation('ownerPosts');
@@ -19,6 +20,11 @@ export const usePostLabels = () => {
       const key = `errors.${code ?? ''}`;
       const text = translate(key);
       return text === key ? translate('error') : text;
+    },
+    price: (post: { price?: string | null; priceOnRequest?: boolean; pricePeriod: string }) => {
+      if (post.priceOnRequest) return translate('priceOnRequest');
+      const amount = formatCdf(post.price, i18n.language, 0);
+      return post.pricePeriod === 'MONTH' ? `${amount} ${translate('perMonth')}` : amount;
     },
     title: (post: { titleEn: string; titleFr: string }) => (i18n.language === 'fr' ? post.titleFr || post.titleEn : post.titleEn || post.titleFr),
     propertyName: (post: { propertyNameEn: string; propertyNameFr: string }) => (i18n.language === 'fr' ? post.propertyNameFr || post.propertyNameEn : post.propertyNameEn || post.propertyNameFr),

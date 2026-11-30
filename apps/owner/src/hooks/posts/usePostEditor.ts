@@ -47,7 +47,7 @@ export const usePostEditor = ({ post, onChanged }: Props) => {
   }, [client]);
 
   const propertyType = product?.propertyTypes.find((item) => item.code === post.propertyType) ?? null;
-  const editable = EDITABLE.includes(post.status);
+  const editable = post.status === 'LIVE' || EDITABLE.includes(post.status);
   const dirty = JSON.stringify(fieldsFromAd(post)) !== JSON.stringify(fields.values);
 
   const save = async () => {
@@ -100,6 +100,7 @@ export const usePostEditor = ({ post, onChanged }: Props) => {
     statusLabel: labels.status(post.status),
     statusTone: TONES[post.status as keyof typeof TONES] ?? ('muted' as const),
     kindLabel: labels.kind(post.offerKind),
+    conflict: post.conflictingOfferId ? { id: post.conflictingOfferId, kind: post.conflictingOfferKind ?? '', status: post.conflictingOfferStatus ?? '' } : null,
   };
 };
 

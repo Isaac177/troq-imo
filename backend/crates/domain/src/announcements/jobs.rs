@@ -43,17 +43,28 @@ pub async fn expire_offers(kernel: &Kernel, batch: i64) -> Result<usize> {
         .bind(&id)
         .execute(&mut *tx)
         .await?;
-        audit::record(&mut tx, &system_actor(city, "offer-expiry"), AuditEntry {
-            action: "offer.expired",
-            resource_type: "offer",
-            resource_id: &id,
-            reason: None,
-            change: json!({ "from": "LIVE", "to": "EXPIRED" }),
-        })
+        audit::record(
+            &mut tx,
+            &system_actor(city, "offer-expiry"),
+            AuditEntry {
+                action: "offer.expired",
+                resource_type: "offer",
+                resource_id: &id,
+                reason: None,
+                change: json!({ "from": "LIVE", "to": "EXPIRED" }),
+            },
+        )
         .await?;
         let owner_user = events::owner_user(&mut tx, &owner_id).await?;
-        outbox::enqueue(&mut tx, city, "offer", &id, "offer.expired",
-            events::offer_data(&id, &owner_id, owner_user, &title_en, &title_fr)).await?;
+        outbox::enqueue(
+            &mut tx,
+            city,
+            "offer",
+            &id,
+            "offer.expired",
+            events::offer_data(&id, &owner_id, owner_user, &title_en, &title_fr),
+        )
+        .await?;
         tx.commit().await?;
         expired += 1;
     }
@@ -82,17 +93,23 @@ pub async fn remind_expiring(kernel: &Kernel, batch: i64) -> Result<usize> {
         };
         let city = City::from_code(&city_code)?;
         let expires_text = expires_at.to_rfc3339();
-        sqlx::query("UPDATE offers SET reminder_sent_at = now() WHERE id = $1 AND reminder_sent_at IS NULL")
-            .bind(&id)
-            .execute(&mut *tx)
-            .await?;
-        audit::record(&mut tx, &system_actor(city, "offer-reminder"), AuditEntry {
-            action: "offer.reminder_sent",
-            resource_type: "offer",
-            resource_id: &id,
-            reason: None,
-            change: json!({ "expiresAt": expires_text }),
-        })
+        sqlx::query(
+            "UPDATE offers SET reminder_sent_at = now() WHERE id = $1 AND reminder_sent_at IS NULL",
+        )
+        .bind(&id)
+        .execute(&mut *tx)
+        .await?;
+        audit::record(
+            &mut tx,
+            &system_actor(city, "offer-reminder"),
+            AuditEntry {
+                action: "offer.reminder_sent",
+                resource_type: "offer",
+                resource_id: &id,
+                reason: None,
+                change: json!({ "expiresAt": expires_text }),
+            },
+        )
         .await?;
         let owner_user = events::owner_user(&mut tx, &owner_id).await?;
         let mut data = events::offer_data(&id, &owner_id, owner_user, &title_en, &title_fr);

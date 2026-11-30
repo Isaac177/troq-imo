@@ -15,7 +15,10 @@ pub struct NewReport<'a> {
     pub note: &'a str,
 }
 
-pub async fn insert(tx: &mut Transaction<'_, Postgres>, report: NewReport<'_>) -> std::result::Result<(), sqlx::Error> {
+pub async fn insert(
+    tx: &mut Transaction<'_, Postgres>,
+    report: NewReport<'_>,
+) -> std::result::Result<(), sqlx::Error> {
     sqlx::query(
         "INSERT INTO offer_reports (id, city_id, offer_id, reporter_user_id, reason_code, note) VALUES ($1, $2, $3, $4, $5, $6)",
     )
@@ -60,25 +63,33 @@ pub async fn list(
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let rows = items.build_query_as::<AdminReportRow>().fetch_all(pool).await?;
+    let rows = items
+        .build_query_as::<AdminReportRow>()
+        .fetch_all(pool)
+        .await?;
     Ok((rows, total))
 }
 
 fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, query: &AdminReportQuery) {
     if let Some(status) = query.status.as_deref() {
-        builder.push(" AND r.status = ").push_bind(status.to_string());
+        builder
+            .push(" AND r.status = ")
+            .push_bind(status.to_string());
     }
     if let Some(reason) = query.reason_code.as_deref() {
-        builder.push(" AND r.reason_code = ").push_bind(reason.to_string());
+        builder
+            .push(" AND r.reason_code = ")
+            .push_bind(reason.to_string());
     }
 }
 
 pub async fn status(pool: &PgPool, city: City, report_id: &str) -> Result<Option<String>> {
-    let status: Option<String> = sqlx::query_scalar("SELECT status FROM offer_reports WHERE id = $1 AND city_id = $2")
-        .bind(report_id)
-        .bind(city.code())
-        .fetch_optional(pool)
-        .await?;
+    let status: Option<String> =
+        sqlx::query_scalar("SELECT status FROM offer_reports WHERE id = $1 AND city_id = $2")
+            .bind(report_id)
+            .bind(city.code())
+            .fetch_optional(pool)
+            .await?;
     Ok(status)
 }
 

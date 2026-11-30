@@ -3,13 +3,37 @@ use serde_json::json;
 
 use super::messages::{
     PROPERTY_TYPE_CODE_INVALID, PROPERTY_TYPE_FIELD_UNKNOWN, PROPERTY_TYPE_ICON_INVALID,
-    PROPERTY_TYPE_NAME_INVALID, PROPERTY_TYPE_OFFER_KIND_INVALID,
-    PROPERTY_TYPE_OFFER_KINDS_REQUIRED, PROPERTY_TYPE_REQUIRED_FIELD_NOT_DECLARED,
+    PROPERTY_TYPE_NAME_INVALID, PROPERTY_TYPE_OFFER_KINDS_REQUIRED,
+    PROPERTY_TYPE_OFFER_KIND_INVALID, PROPERTY_TYPE_REQUIRED_FIELD_NOT_DECLARED,
     PROPERTY_TYPE_REQUIRED_FIELD_UNKNOWN, PROPERTY_TYPE_STATUS_INVALID,
 };
 use super::types::PropertyTypeInput;
 
-pub const FIELDS: [&str; 6] = ["area", "plotArea", "bedrooms", "bathrooms", "rooms", "documentType"];
+pub const FIELDS: [&str; 23] = [
+    "area",
+    "plotArea",
+    "bedrooms",
+    "bathrooms",
+    "rooms",
+    "documentType",
+    "furnished",
+    "parking",
+    "floor",
+    "totalFloors",
+    "yearBuilt",
+    "condition",
+    "water",
+    "electricity",
+    "guard",
+    "fence",
+    "camera",
+    "fencedPlot",
+    "roadAccess",
+    "distanceToMainRoad",
+    "availableFrom",
+    "depositMonths",
+    "minLeaseMonths",
+];
 const MAX_NAME_LENGTH: usize = 80;
 const MAX_ICON_LENGTH: usize = 48;
 const MAX_CODE_LENGTH: usize = 32;
@@ -48,7 +72,10 @@ fn offer_kind_code(value: &str) -> Result<String> {
     let trimmed = value.trim();
     let valid = !trimmed.is_empty()
         && trimmed.len() <= MAX_OFFER_KIND_LENGTH
-        && trimmed.chars().next().is_some_and(|c| c.is_ascii_lowercase())
+        && trimmed
+            .chars()
+            .next()
+            .is_some_and(|c| c.is_ascii_lowercase())
         && trimmed
             .chars()
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
@@ -74,7 +101,8 @@ pub fn validate(input: &PropertyTypeInput) -> Result<ValidatedPropertyType> {
     for value in &input.fields {
         let field = value.trim();
         if !FIELDS.contains(&field) {
-            return Err(Error::bad_request(PROPERTY_TYPE_FIELD_UNKNOWN).with_params(json!({ "field": field })));
+            return Err(Error::bad_request(PROPERTY_TYPE_FIELD_UNKNOWN)
+                .with_params(json!({ "field": field })));
         }
         if !fields.iter().any(|known| known == field) {
             fields.push(field.to_string());
@@ -84,10 +112,14 @@ pub fn validate(input: &PropertyTypeInput) -> Result<ValidatedPropertyType> {
     for value in &input.required_fields {
         let field = value.trim();
         if !FIELDS.contains(&field) {
-            return Err(Error::bad_request(PROPERTY_TYPE_REQUIRED_FIELD_UNKNOWN).with_params(json!({ "field": field })));
+            return Err(Error::bad_request(PROPERTY_TYPE_REQUIRED_FIELD_UNKNOWN)
+                .with_params(json!({ "field": field })));
         }
         if !fields.iter().any(|known| known == field) {
-            return Err(Error::bad_request(PROPERTY_TYPE_REQUIRED_FIELD_NOT_DECLARED).with_params(json!({ "field": field })));
+            return Err(
+                Error::bad_request(PROPERTY_TYPE_REQUIRED_FIELD_NOT_DECLARED)
+                    .with_params(json!({ "field": field })),
+            );
         }
         if !required_fields.iter().any(|known| known == field) {
             required_fields.push(field.to_string());
@@ -122,7 +154,11 @@ pub fn code_from_name(value: &str) -> Result<String> {
             code.push('_');
         }
     }
-    let code: String = code.trim_end_matches('_').chars().take(MAX_BASE_LENGTH).collect();
+    let code: String = code
+        .trim_end_matches('_')
+        .chars()
+        .take(MAX_BASE_LENGTH)
+        .collect();
     let code = code.trim_end_matches('_').to_string();
     let valid = !code.is_empty() && code.chars().next().is_some_and(|c| c.is_ascii_uppercase());
     if valid {
@@ -136,7 +172,10 @@ pub fn existing_code(value: &str) -> Result<String> {
     let trimmed = value.trim();
     let valid = !trimmed.is_empty()
         && trimmed.len() <= MAX_CODE_LENGTH
-        && trimmed.chars().next().is_some_and(|c| c.is_ascii_uppercase())
+        && trimmed
+            .chars()
+            .next()
+            .is_some_and(|c| c.is_ascii_uppercase())
         && trimmed
             .chars()
             .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_');

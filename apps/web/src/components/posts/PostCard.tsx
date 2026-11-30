@@ -2,9 +2,9 @@ import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import Link from 'next/link';
 
-type Props = { href: string; title: string; price: string; place: string; kind: string; coverUrl: string | null | undefined; noPhoto: string };
+type Props = { href: string; title: string; price: string; place: string; kind: string; facts: string; coverUrl: string | null | undefined; noPhoto: string };
 
-export default function PostCard({ href, title, price, place, kind, coverUrl, noPhoto }: Props) {
+export default function PostCard({ href, title, price, place, kind, facts, coverUrl, noPhoto }: Props) {
   return (
     <Link href={href} className="group flex flex-col overflow-hidden rounded-card border border-border bg-card transition-colors duration-200 ease-in-out hover:bg-muted/40">
       {coverUrl ? (
@@ -17,6 +17,7 @@ export default function PostCard({ href, title, price, place, kind, coverUrl, no
         <p className={cn(textTones.identity, 'truncate text-body font-medium')}>{title}</p>
         <p className={cn(textTones.count, 'text-body font-semibold tabular-nums')}>{price}</p>
         <p className="truncate text-label text-muted-foreground">{place}</p>
+        {facts ? <p className="truncate text-label text-muted-foreground">{facts}</p> : null}
       </div>
     </Link>
   );

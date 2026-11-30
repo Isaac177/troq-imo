@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
-import { formatCdf } from '@mungini/utils';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 import { listPosts } from '@/services/posts/posts.api';
 import type { Post } from '@/types/posts/posts';
@@ -57,6 +56,14 @@ export const usePropertyPosts = (ownerId: string | undefined, propertyId: string
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
           <p className="truncate text-label text-muted-foreground">{labels.kind(row.offerKind)}</p>
+          {row.pendingRevisionId ? <p className="truncate text-label text-tone-attention">{t('pendingRevision')}</p> : null}
+          {row.conflictingOfferId ? (
+            <p className="truncate text-label text-tone-problem">
+              <Link className="underline" to={`/posts/${encodeURIComponent(row.conflictingOfferId)}`} onClick={(event) => event.stopPropagation()}>
+                {t('kindBlocked').replace('{{kind}}', labels.kind(row.conflictingOfferKind ?? '')).replace('{{status}}', labels.status(row.conflictingOfferStatus ?? '')).replace('{{requested}}', labels.kind(row.offerKind))}
+              </Link>
+            </p>
+          ) : null}
         </div>
       ),
     },
@@ -64,7 +71,7 @@ export const usePropertyPosts = (ownerId: string | undefined, propertyId: string
       key: 'price',
       header: t('price'),
       align: 'right',
-      cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatCdf(row.price, labels.language, 0)}{row.pricePeriod === 'MONTH' ? ` ${t('perMonth')}` : ''}</span>,
+      cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row)}</span>,
     },
     { key: 'status', header: t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={labels.status(row.status)} /> },
   ];

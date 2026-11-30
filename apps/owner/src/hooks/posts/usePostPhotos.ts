@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from '@mungini/session';
-import { addPostPhoto, listPostPhotos, removePostPhoto, updatePostPhoto } from '@/services/posts/posts.api';
+import { addPostPhoto, attachPropertyPhotos, listPostPhotos, removePostPhoto, reorderPostPhotos, updatePostPhoto } from '@/services/posts/posts.api';
 import type { Post, PostPhoto } from '@/types/posts/posts';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
-import { useBatchUpload } from '@/hooks/media/useBatchUpload';
+import { usePhotoManager } from '@/hooks/media/usePhotoManager';
 
 const MAX_PHOTOS = 12;
 
@@ -15,12 +15,6 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
   const [photos, setPhotos] = useState<PostPhoto[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
-  const [reuseOpen, setReuseOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [removeTarget, setRemoveTarget] = useState<PostPhoto | null>(null);
-  const editable = ['DRAFT', 'CHANGES_REQUESTED', 'PAUSED'].includes(post.status);
 
   const load = useCallback(async () => {
     const result = await listPostPhotos(client, post.ownerId, post.id);
@@ -29,84 +23,64 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
       return;
     }
     setPhotos([...(result.data ?? [])].sort((left, right) => left.position - right.position));
-  }, [client, post.ownerId, post.id]);
+  }, [client, post.ownerId, post.id, labels]);
 
   useEffect(() => {
-    setNotice(null);
     setError(null);
     setLoading(true);
     void load().finally(() => setLoading(false));
   }, [load, post.version]);
 
-  const afterChange = async (message: string) => {
-    setNotice(message);
+  const refresh = useCallback(async () => {
+    await load();
     await onChanged();
-  };
+  }, [load, onChanged]);
 
-  const batch = useBatchUpload({
-    maxFiles: Math.max(1, MAX_PHOTOS - photos.length),
-    invalidSize: labels.error('OFFER_MEDIA_CONTENT_INVALID'),
-    invalidType: labels.error('OFFER_MEDIA_MIME_TYPE_INVALID'),
-    unreadable: labels.error('OFFER_MEDIA_CONTENT_INVALID'),
+  const manager = usePhotoManager({
+    mode: 'immediate',
+    maxFiles: MAX_PHOTOS,
+    targetId: post.id,
+    stored: photos.map((photo) => ({
+      id: photo.id, url: photo.url ?? null, fileName: photo.fileName, sizeBytes: photo.sizeBytes,
+      altEn: photo.altEn, altFr: photo.altFr, isCover: photo.isCover, status: photo.status,
+    })),
     upload: async (payload) => {
       const result = await addPostPhoto(client, post.ownerId, post.id, payload);
-      return result.error ? labels.error(result.error) : null;
+      return result.error || !result.data ? { error: result.error ?? labels.error(null) } : { id: result.data.id, url: result.data.url };
     },
-    onUploaded: async () => {
-      await load();
-      await afterChange(labels.translate('photoUploaded'));
+    onUploaded: refresh,
+    onRemoveStored: async (id) => {
+      const result = await removePostPhoto(client, post.ownerId, post.id, id, post.version);
+      if (result.error) return result.error;
+      await refresh();
+      return null;
+    },
+    onSetCoverStored: async (id) => {
+      const result = await updatePostPhoto(client, post.ownerId, post.id, id, { expectedVersion: post.version, isCover: true });
+      if (result.error) return result.error;
+      await refresh();
+      return null;
+    },
+    onReorderStored: async (ids) => {
+      const result = await reorderPostPhotos(client, post.ownerId, post.id, ids, post.version);
+      if (result.error) return result.error;
+      await refresh();
+      return null;
+    },
+    onUpdateAltStored: async (id, altEn, altFr) => {
+      const result = await updatePostPhoto(client, post.ownerId, post.id, id, { expectedVersion: post.version, altEn, altFr });
+      if (result.error) return result.error;
+      await refresh();
+      return null;
     },
   });
 
-  const afterAttach = async () => {
-    await load();
-    await afterChange(labels.translate('photosAttached'));
+  const attachReuse = async (ids: string[]) => {
+    const result = await attachPropertyPhotos(client, post.ownerId, post.id, ids);
+    return result.error ?? null;
   };
 
-  const openUpload = () => {
-    batch.reset();
-    setOpen(true);
-  };
-
-  const setCover = async (photo: PostPhoto) => {
-    const result = await updatePostPhoto(client, post.ownerId, post.id, photo.id, { expectedVersion: post.version, isCover: true });
-    if (result.error) {
-      setError(labels.error(result.error));
-      return;
-    }
-    await afterChange(labels.translate('actionDone'));
-  };
-
-  const move = async (photo: PostPhoto, direction: -1 | 1) => {
-    const neighbor = photos[photos.findIndex((item) => item.id === photo.id) + direction];
-    if (!neighbor) return;
-    const result = await updatePostPhoto(client, post.ownerId, post.id, photo.id, { expectedVersion: post.version, position: neighbor.position });
-    if (result.error) {
-      setError(labels.error(result.error));
-      return;
-    }
-    await afterChange(labels.translate('actionDone'));
-  };
-
-  const confirmRemove = async () => {
-    if (!removeTarget) return;
-    setBusy(true);
-    const result = await removePostPhoto(client, post.ownerId, post.id, removeTarget.id, post.version);
-    setBusy(false);
-    setRemoveTarget(null);
-    if (result.error) {
-      setError(labels.error(result.error));
-      return;
-    }
-    await afterChange(labels.translate('photoRemoved'));
-  };
-
-  return {
-    photos, loading, error, notice, editable, open, setOpen, openUpload, batch, reuseOpen, setReuseOpen, afterAttach, reload: load,
-    busy, setCover, move, removeTarget, setRemoveTarget, confirmRemove,
-    altFor: (photo: PostPhoto) => (labels.language === 'fr' ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || photo.fileName,
-    t: labels.translate,
-  };
+  return { photos: manager, loading, error, refresh, attachReuse, t: labels.translate, altFor: (photo: PostPhoto) => (labels.language === 'fr' ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || photo.fileName };
 };
 
 export type PostPhotosView = ReturnType<typeof usePostPhotos>;

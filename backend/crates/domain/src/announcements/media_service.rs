@@ -22,7 +22,9 @@ use super::query_media;
 use super::query_public;
 use super::service_scope::{ensure_media_editable, ensure_version, locked_offer, owned_offer};
 use super::types::{AddOfferMediaInput, RemoveOfferMediaInput, UpdateOfferMediaInput};
-use crate::properties::media::{check_image, clean_alt_text, delete_image, image_url, upload_image, ImageFolder};
+use crate::properties::media::{
+    check_image, clean_alt_text, delete_image, image_url, upload_image, ImageFolder,
+};
 
 const MAX_MIME_TYPE_LENGTH: usize = 32;
 pub(super) const MAX_MEDIA_PER_OFFER: i64 = 12;
@@ -38,7 +40,11 @@ pub async fn presign(storage: &Storage, key: Option<&str>) -> Option<String> {
     }
 }
 
-pub async fn cover_urls(kernel: &Kernel, city: City, offer_ids: &[String]) -> HashMap<String, String> {
+pub async fn cover_urls(
+    kernel: &Kernel,
+    city: City,
+    offer_ids: &[String],
+) -> HashMap<String, String> {
     let mut urls = HashMap::new();
     let Ok(keys) = query_public::cover_keys(kernel.db.pool(), city, offer_ids).await else {
         return urls;
@@ -99,9 +105,16 @@ pub async fn add(
     let image_type = check_image(&input.mime_type, &content)
         .map_err(|_| Error::bad_request(OFFER_MEDIA_CONTENT_INVALID))?;
     let media_id = new_id("omed");
-    let storage_key = upload_image(&kernel.storage, actor.city, ImageFolder::Offer, &media_id, image_type, &content)
-        .await
-        .map_err(|error| Error::internal(error.to_string()))?;
+    let storage_key = upload_image(
+        &kernel.storage,
+        actor.city,
+        ImageFolder::Offer,
+        &media_id,
+        image_type,
+        &content,
+    )
+    .await
+    .map_err(|error| Error::internal(error.to_string()))?;
     let mut tx = match pool.begin().await {
         Ok(tx) => tx,
         Err(error) => {
@@ -113,34 +126,42 @@ pub async fn add(
         let offer = locked_offer(&mut tx, actor, owner_id, offer_id, OFFERS_WRITE).await?;
         ensure_media_editable(&offer)?;
         if query_media::count(&mut tx, offer_id).await? >= MAX_MEDIA_PER_OFFER {
-            return Err(Error::conflict(OFFER_MEDIA_LIMIT_REACHED).with_params(json!({ "max": MAX_MEDIA_PER_OFFER })));
+            return Err(Error::conflict(OFFER_MEDIA_LIMIT_REACHED)
+                .with_params(json!({ "max": MAX_MEDIA_PER_OFFER })));
         }
         let position = query_media::next_position(&mut tx, offer_id).await?;
         let is_cover = !query_media::has_cover(&mut tx, offer_id).await?;
-        query_media::insert(&mut tx, query_media::NewOfferMedia {
-            id: &media_id,
-            offer_id,
-            position,
-            is_cover,
-            alt_en: &alt_en,
-            alt_fr: &alt_fr,
-            file_name: &file_name,
-            mime_type: &input.mime_type,
-            size_bytes: content.len() as i32,
-            storage_key: Some(&storage_key),
-            status: "READY",
-        })
+        query_media::insert(
+            &mut tx,
+            query_media::NewOfferMedia {
+                id: &media_id,
+                offer_id,
+                position,
+                is_cover,
+                alt_en: &alt_en,
+                alt_fr: &alt_fr,
+                file_name: &file_name,
+                mime_type: &input.mime_type,
+                size_bytes: content.len() as i32,
+                storage_key: Some(&storage_key),
+                status: "READY",
+            },
+        )
         .await?;
         if !query_media::bump_offer(&mut tx, offer_id, offer.version).await? {
             return Err(Error::conflict(super::messages::OFFER_VERSION_CONFLICT));
         }
-        audit::record(&mut tx, &actor.audit(), AuditEntry {
-            action: "offer.media_added",
-            resource_type: "offer",
-            resource_id: offer_id,
-            reason: None,
-            change: json!({ "mediaId": media_id, "sizeBytes": content.len() }),
-        })
+        audit::record(
+            &mut tx,
+            &actor.audit(),
+            AuditEntry {
+                action: "offer.media_added",
+                resource_type: "offer",
+                resource_id: offer_id,
+                reason: None,
+                change: json!({ "mediaId": media_id, "sizeBytes": content.len() }),
+            },
+        )
         .await?;
         Ok::<(), Error>(())
     }
@@ -244,21 +265,32 @@ pub async fn remove(
     if !query_media::bump_offer(&mut tx, offer_id, offer.version).await? {
         return Err(Error::conflict(super::messages::OFFER_VERSION_CONFLICT));
     }
-    audit::record(&mut tx, &actor.audit(), AuditEntry {
-        action: "offer.media_removed",
-        resource_type: "offer",
-        resource_id: offer_id,
-        reason: None,
-        change: json!({ "mediaId": media_id }),
-    })
+    audit::record(
+        &mut tx,
+        &actor.audit(),
+        AuditEntry {
+            action: "offer.media_removed",
+            resource_type: "offer",
+            resource_id: offer_id,
+            reason: None,
+            change: json!({ "mediaId": media_id }),
+        },
+    )
     .await?;
     tx.commit().await?;
     if let Some(key) = storage_key {
-        if !crate::properties::media::key_in_use(pool, &key).await.unwrap_or(true) {
+        if !crate::properties::media::key_in_use(pool, &key)
+            .await
+            .unwrap_or(true)
+        {
             if let Err(error) = delete_image(&kernel.storage, &key).await {
                 tracing::warn!(media_id, error = %error, "offer media object deletion failed");
             }
         }
     }
-    Ok(OfferMediaRemoved { media_id: media_id.to_string() })
+    Ok(OfferMediaRemoved {
+        media_id: media_id.to_string(),
+    })
 }
+
+pub use super::media_reorder::reorder;

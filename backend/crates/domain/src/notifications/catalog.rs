@@ -15,7 +15,14 @@ const fn def(
     db_type: &'static str,
     default_email: bool,
 ) -> EventDef {
-    EventDef { key, category: "stays", audience, priority, db_type, default_email }
+    EventDef {
+        key,
+        category: "stays",
+        audience,
+        priority,
+        db_type,
+        default_email,
+    }
 }
 
 const fn plan_def(
@@ -25,7 +32,14 @@ const fn plan_def(
     db_type: &'static str,
     default_email: bool,
 ) -> EventDef {
-    EventDef { key, category: "plans", audience, priority, db_type, default_email }
+    EventDef {
+        key,
+        category: "plans",
+        audience,
+        priority,
+        db_type,
+        default_email,
+    }
 }
 
 const fn offer_def(
@@ -35,7 +49,14 @@ const fn offer_def(
     db_type: &'static str,
     default_email: bool,
 ) -> EventDef {
-    EventDef { key, category: "offers", audience, priority, db_type, default_email }
+    EventDef {
+        key,
+        category: "offers",
+        audience,
+        priority,
+        db_type,
+        default_email,
+    }
 }
 
 pub const OFFER_SUBMITTED_ADMIN: &str = "offer.submitted.admin";
@@ -47,6 +68,9 @@ pub const OFFER_MESSAGE_BUYER: &str = "offer.message.buyer";
 pub const OFFER_EXPIRING_OWNER: &str = "offer.expiring.owner";
 pub const OFFER_EXPIRED_OWNER: &str = "offer.expired.owner";
 pub const OFFER_REPORT_ADMIN: &str = "offer.report.admin";
+pub const OFFER_REVISION_SUBMITTED_ADMIN: &str = "offer.revision_submitted.admin";
+pub const OFFER_REVISION_APPROVED_OWNER: &str = "offer.revision_approved.owner";
+pub const OFFER_REVISION_REJECTED_OWNER: &str = "offer.revision_rejected.owner";
 pub const PLAN_PAYMENT_REQUESTED_ADMIN: &str = "plan.payment_requested.admin";
 pub const PLAN_PAYMENT_APPROVED_OWNER: &str = "plan.payment_approved.owner";
 pub const PLAN_PAYMENT_REJECTED_OWNER: &str = "plan.payment_rejected.owner";
@@ -90,9 +114,27 @@ pub static EVENTS: &[EventDef] = &[
     def(AMENDMENT_ACCEPTED_OWNER, "owner", "NORMAL", "INFO", false),
     def(MESSAGE_GUEST, "guest", "NORMAL", "MESSAGE", false),
     def(MESSAGE_OWNER, "owner", "NORMAL", "MESSAGE", false),
-    def(REVIEW_SUBMITTED_OWNER, "owner", "NORMAL", "REVIEW_RECEIVED", false),
-    def(REVIEW_REPLIED_GUEST, "guest", "NORMAL", "REVIEW_RECEIVED", false),
-    def(SPECIAL_REQUEST_DECIDED_GUEST, "guest", "HIGH", "INFO", false),
+    def(
+        REVIEW_SUBMITTED_OWNER,
+        "owner",
+        "NORMAL",
+        "REVIEW_RECEIVED",
+        false,
+    ),
+    def(
+        REVIEW_REPLIED_GUEST,
+        "guest",
+        "NORMAL",
+        "REVIEW_RECEIVED",
+        false,
+    ),
+    def(
+        SPECIAL_REQUEST_DECIDED_GUEST,
+        "guest",
+        "HIGH",
+        "INFO",
+        false,
+    ),
     def(PROPERTY_CREATED_ADMIN, "admin", "NORMAL", "INFO", false),
     def(REVISION_SUBMITTED_ADMIN, "admin", "NORMAL", "INFO", false),
     def(PROPERTY_SUSPENDED_OWNER, "owner", "URGENT", "ALERT", true),
@@ -106,17 +148,56 @@ pub static EVENTS: &[EventDef] = &[
     offer_def(OFFER_SUBMITTED_ADMIN, "admin", "NORMAL", "INFO", false),
     offer_def(OFFER_APPROVED_OWNER, "owner", "HIGH", "INFO", true),
     offer_def(OFFER_REJECTED_OWNER, "owner", "HIGH", "ALERT", true),
-    offer_def(OFFER_CHANGES_REQUESTED_OWNER, "owner", "NORMAL", "REMINDER", false),
+    offer_def(
+        OFFER_CHANGES_REQUESTED_OWNER,
+        "owner",
+        "NORMAL",
+        "REMINDER",
+        false,
+    ),
     offer_def(OFFER_MESSAGE_OWNER, "owner", "NORMAL", "MESSAGE", false),
     offer_def(OFFER_MESSAGE_BUYER, "guest", "NORMAL", "MESSAGE", false),
     offer_def(OFFER_EXPIRING_OWNER, "owner", "NORMAL", "REMINDER", false),
     offer_def(OFFER_EXPIRED_OWNER, "owner", "NORMAL", "ALERT", true),
     offer_def(OFFER_REPORT_ADMIN, "admin", "HIGH", "ALERT", false),
-    plan_def(PLAN_PAYMENT_REQUESTED_ADMIN, "admin", "NORMAL", "REMINDER", false),
+    offer_def(
+        OFFER_REVISION_SUBMITTED_ADMIN,
+        "admin",
+        "NORMAL",
+        "INFO",
+        false,
+    ),
+    offer_def(OFFER_REVISION_APPROVED_OWNER, "owner", "HIGH", "INFO", true),
+    offer_def(
+        OFFER_REVISION_REJECTED_OWNER,
+        "owner",
+        "HIGH",
+        "ALERT",
+        true,
+    ),
+    plan_def(
+        PLAN_PAYMENT_REQUESTED_ADMIN,
+        "admin",
+        "NORMAL",
+        "REMINDER",
+        false,
+    ),
     plan_def(PLAN_PAYMENT_APPROVED_OWNER, "owner", "HIGH", "INFO", true),
     plan_def(PLAN_PAYMENT_REJECTED_OWNER, "owner", "HIGH", "ALERT", true),
-    plan_def(PLAN_SUBSCRIPTION_EXPIRING_OWNER, "owner", "NORMAL", "REMINDER", false),
-    plan_def(PLAN_SUBSCRIPTION_EXPIRED_OWNER, "owner", "NORMAL", "ALERT", true),
+    plan_def(
+        PLAN_SUBSCRIPTION_EXPIRING_OWNER,
+        "owner",
+        "NORMAL",
+        "REMINDER",
+        false,
+    ),
+    plan_def(
+        PLAN_SUBSCRIPTION_EXPIRED_OWNER,
+        "owner",
+        "NORMAL",
+        "ALERT",
+        true,
+    ),
     plan_def(PLAN_CREDITS_COMPLETED_OWNER, "owner", "HIGH", "INFO", true),
     plan_def(PLAN_CREDITS_FAILED_OWNER, "owner", "HIGH", "ALERT", true),
 ];
@@ -132,8 +213,15 @@ mod tests {
     #[test]
     fn keys_are_unique_and_scoped() {
         for (index, event) in EVENTS.iter().enumerate() {
-            assert!(event.key.starts_with("stay.") || event.key.starts_with("offer.") || event.key.starts_with("plan."));
-            assert!(EVENTS.iter().skip(index + 1).all(|other| other.key != event.key));
+            assert!(
+                event.key.starts_with("stay.")
+                    || event.key.starts_with("offer.")
+                    || event.key.starts_with("plan.")
+            );
+            assert!(EVENTS
+                .iter()
+                .skip(index + 1)
+                .all(|other| other.key != event.key));
         }
         assert_eq!(EVENTS.len(), 39);
     }
@@ -147,6 +235,8 @@ mod tests {
 
     #[test]
     fn audiences_are_the_three_apps() {
-        assert!(EVENTS.iter().all(|event| ["guest", "owner", "admin"].contains(&event.audience)));
+        assert!(EVENTS
+            .iter()
+            .all(|event| ["guest", "owner", "admin"].contains(&event.audience)));
     }
 }
