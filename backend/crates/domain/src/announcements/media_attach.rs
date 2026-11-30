@@ -29,9 +29,12 @@ struct PropertyPhoto {
 
 async fn property_photos(
     tx: &mut Transaction<'_, Postgres>,
-    property_id: &str,
+    property_id: Option<&str>,
     ids: &[String],
 ) -> Result<Vec<PropertyPhoto>> {
+    let Some(property_id) = property_id else {
+        return Ok(Vec::new());
+    };
     Ok(sqlx::query_as::<_, PropertyPhoto>(
         r#"SELECT id, "altEn" AS alt_en, "altFr" AS alt_fr, "fileName" AS file_name, "mimeType" AS mime_type,
                   "sizeBytes" AS size_bytes, "storageKey" AS storage_key
@@ -81,7 +84,7 @@ pub async fn attach_property_media(
     let mut tx = pool.begin().await?;
     let offer = locked_offer(&mut tx, actor, owner_id, offer_id, OFFERS_WRITE).await?;
     ensure_media_editable(&offer)?;
-    let photos = property_photos(&mut tx, &offer.property_id, &requested).await?;
+    let photos = property_photos(&mut tx, offer.property_id.as_deref(), &requested).await?;
     if photos.len() != requested.len() {
         return Err(Error::not_found(OFFER_MEDIA_NOT_FOUND));
     }

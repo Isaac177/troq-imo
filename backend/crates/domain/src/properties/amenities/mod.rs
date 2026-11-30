@@ -2,7 +2,7 @@ pub mod handler;
 mod amenity_writes;
 mod catalog;
 mod group_writes;
-mod known;
+pub(crate) mod known;
 mod validation;
 mod queries;
 mod types;

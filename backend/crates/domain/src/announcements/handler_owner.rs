@@ -72,6 +72,52 @@ where
 }
 
 #[utoipa::path(
+    get, path = "/api/owner/offers/{offerId}", operation_id = "owner_offer_get", tag = "announcements",
+    params(("offerId" = String, Path)),
+    responses((status = 200, body = Envelope<OfferOwnerView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
+)]
+pub async fn get_by_offer<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
+    Path(offer_id): Path<String>,
+) -> Result<Json<Envelope<OfferOwnerView>>>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let data = service::owner_detail_by_offer(state.kernel(), &actor, &offer_id).await?;
+    Ok(Json(Envelope::ok(data, request_id)))
+}
+
+#[derive(Debug, serde::Deserialize, utoipa::IntoParams)]
+#[serde(rename_all = "camelCase")]
+#[into_params(parameter_in = Query)]
+pub struct DraftsQuery {
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+}
+
+#[utoipa::path(
+    get, path = "/api/owner/post-drafts", operation_id = "owner_post_drafts", tag = "announcements",
+    params(DraftsQuery),
+    responses((status = 200, body = Envelope<Page<OfferOwnerView>>), (status = 403, body = ErrorBody))
+)]
+pub async fn drafts<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
+    query: std::result::Result<Query<DraftsQuery>, QueryRejection>,
+) -> Result<Json<Envelope<Page<OfferOwnerView>>>>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let query = extract::query(query)?;
+    let page = extract::paging(query.page, query.page_size)?;
+    let data = service::owner_drafts(state.kernel(), &actor, page).await?;
+    Ok(Json(Envelope::ok(data, request_id)))
+}
+
+#[utoipa::path(
     patch, path = "/api/owner/owners/{ownerId}/offers/{offerId}", operation_id = "owner_offers_update", tag = "announcements",
     params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = UpdateOfferInput,
     responses((status = 200, body = Envelope<OfferOwnerView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))

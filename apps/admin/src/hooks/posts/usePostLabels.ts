@@ -29,6 +29,6 @@ export const usePostLabels = () => {
       return post.pricePeriod === 'MONTH' ? `${amount} ${translate('perMonth')}` : amount;
     },
     title: (post: { titleEn: string; titleFr: string }) => (i18n.language === 'fr' ? post.titleFr || post.titleEn : post.titleEn || post.titleFr),
-    propertyName: (post: { propertyNameEn: string; propertyNameFr: string }) => (i18n.language === 'fr' ? post.propertyNameFr || post.propertyNameEn : post.propertyNameEn || post.propertyNameFr),
+    propertyName: (post: { propertyNameEn?: string | null; propertyNameFr?: string | null }) => (i18n.language === 'fr' ? post.propertyNameFr || post.propertyNameEn : post.propertyNameEn || post.propertyNameFr) || translate('noProperty'),
   };
 };

@@ -18,6 +18,12 @@ export const getReadiness = async (client: SessionClient, ownerId: string, offer
   return { data: response.data.data, error: null };
 };
 
+export const listPostDrafts = async (client: SessionClient, page: number, pageSize: number): Promise<RequestResult<PostPage>> => {
+  const response = await client.api.GET('/api/owner/post-drafts', { params: { query: { page, pageSize } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
 export const listPosts = async (client: SessionClient, ownerId: string, filters: PostFilters): Promise<RequestResult<PostPage>> => {
   const query = {
     page: filters.page,
@@ -34,6 +40,12 @@ export const listPosts = async (client: SessionClient, ownerId: string, filters:
 
 export const getAd = async (client: SessionClient, ownerId: string, offerId: string): Promise<RequestResult<Post>> => {
   const response = await client.api.GET('/api/owner/owners/{ownerId}/offers/{offerId}', { params: { path: { ownerId, offerId } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
+export const getOffer = async (client: SessionClient, offerId: string): Promise<RequestResult<Post>> => {
+  const response = await client.api.GET('/api/owner/offers/{offerId}', { params: { path: { offerId } } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };

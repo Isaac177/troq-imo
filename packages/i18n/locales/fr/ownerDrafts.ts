@@ -2,9 +2,16 @@ import type { OwnerDraftsLocale } from '../en/ownerDrafts';
 
 export const ownerDrafts: OwnerDraftsLocale = {
   title: 'Brouillons',
-  subtitle: 'Les propriétés que vous avez commencées sans les créer. Tout est enregistré pendant que vous écrivez.',
+  subtitle: 'Les propriétés et annonces que vous avez commencées sans les terminer. Tout est enregistré pendant que vous écrivez.',
   newProperty: 'Nouvelle propriété',
   untitled: 'Propriété sans titre',
+  tabsAria: 'Type de brouillon',
+  tabProperties: 'Propriétés',
+  tabPosts: 'Annonces',
+  newPost: 'Nouvelle annonce',
+  untitledPost: 'Annonce sans titre',
+  emptyPostsTitle: 'Aucun brouillon d’annonce',
+  emptyPostsDescription: 'Commencez une annonce, elle est enregistrée ici automatiquement pour la terminer plus tard depuis n’importe quel appareil.',
   continue: 'Continuer',
   discard: 'Supprimer',
   progress: '{{percent}} % rempli',

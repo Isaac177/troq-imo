@@ -9,27 +9,38 @@ use super::types::PublicOfferQuery;
 use super::validators::{escape_like, Sort};
 
 const FROM_SQL: &str = r#" FROM offers o
-    JOIN stay_properties p ON p.id = o.property_id AND p.city_id = o.city_id AND p."operatorId" = o.owner_id
+    LEFT JOIN stay_properties p ON p.id = o.property_id AND p.city_id = o.city_id AND p."operatorId" = o.owner_id
     JOIN owners h ON h.id = o.owner_id
     JOIN offer_kinds k ON k.code = o.offer_kind
     JOIN city_offer_kinds ck ON ck.offer_kind = o.offer_kind AND ck.city_id = o.city_id
     WHERE o.city_id = "#;
 
 const SELECT_SQL: &str = r#"SELECT o.id, o.offer_kind, o.title_en, o.title_fr, o.description_en, o.description_fr,
-    o.price_cdf, o.price_on_request, o.price_period, o.area_sqm::float8 AS area_sqm, o.plot_area_sqm::float8 AS plot_area_sqm,
-    o.bedrooms, o.bathrooms, o.rooms, o.document_type, o.expires_at, o.published_at,
-    p.property_type, p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr, p.neighborhood,
-    p.city_id AS city, p.latitude::float8 AS latitude, p.longitude::float8 AS longitude,
-    p.amenities, p."houseRulesEn" AS house_rules_en, p."houseRulesFr" AS house_rules_fr,
-    p."petsPolicy" AS pets_policy, p."smokingPolicy" AS smoking_policy,
+    o.price_cdf, o.price_on_request, o.price_period,
+    COALESCE(o.area_sqm::float8, p.area_sqm::float8) AS area_sqm,
+    COALESCE(o.plot_area_sqm::float8, p.plot_area_sqm::float8) AS plot_area_sqm,
+    COALESCE(o.bedrooms, p.bedrooms) AS bedrooms, COALESCE(o.bathrooms, p.bathrooms) AS bathrooms,
+    COALESCE(o.rooms, p.rooms) AS rooms, COALESCE(o.document_type, p.document_type) AS document_type,
+    o.expires_at, o.published_at,
+    COALESCE(o.property_type, p.property_type) AS property_type,
+    COALESCE(p."nameEn", '') AS property_name_en, COALESCE(p."nameFr", '') AS property_name_fr,
+    COALESCE(NULLIF(o.neighborhood, ''), p.neighborhood, '') AS neighborhood,
+    o.city_id AS city,
+    COALESCE(o.latitude::float8, p.latitude::float8) AS latitude,
+    COALESCE(o.longitude::float8, p.longitude::float8) AS longitude,
+    CASE WHEN o.property_id IS NULL THEN o.amenities ELSE p.amenities END AS amenities,
+    COALESCE(NULLIF(o.house_rules_en, ''), p."houseRulesEn", '') AS house_rules_en,
+    COALESCE(NULLIF(o.house_rules_fr, ''), p."houseRulesFr", '') AS house_rules_fr,
+    COALESCE(o.pets_policy, p."petsPolicy") AS pets_policy,
+    COALESCE(o.smoking_policy, p."smokingPolicy") AS smoking_policy,
     p.furnished_state, p.parking_spaces, p.floor_number, p.total_floors, p.year_built,
     p.building_condition, p.water_supply, p.electricity_supply, p.has_guard, p.has_fence,
     p.has_camera, p.fenced_plot, p.road_access, p.distance_to_main_road_m,
     p.available_from::text AS available_from, p.deposit_months, p.minimum_lease_months,
-    p."verificationStatus" AS verification_status, h.display_name AS owner_display_name,
+    COALESCE(p."verificationStatus", 'UNVERIFIED') AS verification_status, h.display_name AS owner_display_name,
     h.created_at AS owner_since"#;
 
-const VISIBLE_SQL: &str = " AND o.status = 'LIVE' AND o.offer_kind IN ('sale', 'rent_long') AND k.active AND ck.enabled AND h.status = 'ACTIVE' AND p.status NOT IN ('SUSPENDED', 'ARCHIVED')";
+const VISIBLE_SQL: &str = " AND o.status = 'LIVE' AND o.offer_kind IN ('sale', 'rent_long') AND k.active AND ck.enabled AND h.status = 'ACTIVE' AND (o.property_id IS NULL OR p.id IS NOT NULL) AND (p.status IS NULL OR p.status NOT IN ('SUSPENDED', 'ARCHIVED'))";
 
 pub struct PublicFilters {
     pub query: PublicOfferQuery,
@@ -76,7 +87,7 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, filters: &PublicFilter
     }
     if let Some(property_type) = query.property_type.as_deref() {
         builder
-            .push(" AND p.property_type = ")
+            .push(" AND COALESCE(o.property_type, p.property_type) = ")
             .push_bind(property_type.to_string());
     }
     if let Some(text) = super::validators::clean_search(query.q.as_deref()) {
@@ -99,7 +110,7 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, filters: &PublicFilter
         builder.push(" AND o.price_cdf <= ").push_bind(max_price);
     }
     if let Some(bedrooms) = query.bedrooms_min {
-        builder.push(" AND o.bedrooms >= ").push_bind(bedrooms);
+        builder.push(" AND COALESCE(o.bedrooms, p.bedrooms) >= ").push_bind(bedrooms);
     }
     if let Some(furnished) = query
         .furnished
@@ -122,30 +133,30 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, filters: &PublicFilter
             .map(str::to_string)
             .collect();
         if !codes.is_empty() {
-            builder.push(" AND p.amenities ?& ").push_bind(codes);
+            builder.push(" AND (CASE WHEN o.property_id IS NULL THEN o.amenities ELSE p.amenities END) ?& ").push_bind(codes);
         }
     }
     if let Some(area) = query.area_min {
         builder
-            .push(" AND o.area_sqm >= (")
+            .push(" AND COALESCE(o.area_sqm, p.area_sqm) >= (")
             .push_bind(area)
             .push(")::numeric");
     }
     if let Some(area) = query.area_max {
         builder
-            .push(" AND o.area_sqm <= (")
+            .push(" AND COALESCE(o.area_sqm, p.area_sqm) <= (")
             .push_bind(area)
             .push(")::numeric");
     }
     if let Some(plot_area) = query.plot_area_min {
         builder
-            .push(" AND o.plot_area_sqm >= (")
+            .push(" AND COALESCE(o.plot_area_sqm, p.plot_area_sqm) >= (")
             .push_bind(plot_area)
             .push(")::numeric");
     }
     if let Some(document_type) = super::validators::clean_search(query.document_type.as_deref()) {
         builder
-            .push(" AND o.document_type = ")
+            .push(" AND COALESCE(o.document_type, p.document_type) = ")
             .push_bind(document_type.to_string());
     }
 }

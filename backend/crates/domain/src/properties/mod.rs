@@ -20,7 +20,7 @@ mod property;
 mod revisions;
 mod routes;
 mod scope;
-mod validation;
+pub(crate) mod validation;
 
 pub use categories::{active_codes as active_category_codes, ensure_selectable as ensure_category_selectable};
 pub use property::service as property_service;

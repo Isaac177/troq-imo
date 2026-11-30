@@ -1,4 +1,6 @@
 use kernel::Money;
+
+pub use super::offer_inputs::{CreateOfferInput, UpdateOfferInput};
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 
@@ -147,50 +149,7 @@ pub struct KindAvailabilityQuery {
     pub property_id: String,
 }
 
-#[derive(Debug, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct CreateOfferInput {
-    pub property_id: String,
-    pub offer_kind: String,
-    #[serde(default)]
-    pub title_en: String,
-    #[serde(default)]
-    pub title_fr: String,
-    #[serde(default)]
-    pub description_en: String,
-    #[serde(default)]
-    pub description_fr: String,
-    #[serde(default)]
-    pub price: String,
-    #[serde(default)]
-    pub price_on_request: bool,
-    pub area_sqm: Option<f64>,
-    pub plot_area_sqm: Option<f64>,
-    pub bedrooms: Option<i16>,
-    pub bathrooms: Option<i16>,
-    pub rooms: Option<i16>,
-    pub document_type: Option<String>,
-}
 
-#[derive(Debug, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct UpdateOfferInput {
-    pub expected_version: i32,
-    pub title_en: Option<String>,
-    pub title_fr: Option<String>,
-    pub description_en: Option<String>,
-    pub description_fr: Option<String>,
-    pub price: Option<String>,
-    pub price_on_request: Option<bool>,
-    pub area_sqm: Option<f64>,
-    pub plot_area_sqm: Option<f64>,
-    pub bedrooms: Option<i16>,
-    pub bathrooms: Option<i16>,
-    pub rooms: Option<i16>,
-    pub document_type: Option<String>,
-    #[serde(default)]
-    pub clear_fields: Vec<String>,
-}
 
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

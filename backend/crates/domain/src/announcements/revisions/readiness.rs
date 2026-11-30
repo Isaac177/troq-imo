@@ -11,7 +11,7 @@ use crate::announcements::messages::{
     OFFER_PROPERTY_TYPE_REQUIRED, OFFER_PROPERTY_UNAVAILABLE,
 };
 use crate::announcements::owner_view::OfferOwnerRow;
-use crate::announcements::{kind_conflict, query_owner, validators};
+use crate::announcements::{kind_conflict, query_owner, readiness, standalone_queries, validators};
 use crate::properties::property_types::types::PropertyTypeFields;
 
 pub async fn ensure_revision_ready(
@@ -40,7 +40,42 @@ pub async fn ensure_revision_ready(
     if !owner_active {
         return Err(Error::conflict(OFFER_OWNER_NOT_ACTIVE));
     }
-    let property = query_owner::property_tx(tx, &offer.property_id, city)
+    match offer.property_id.as_deref() {
+        Some(property_id) => ensure_linked_revision_ready(tx, offer, revision, property_id, city).await,
+        None => {
+            let features = standalone_queries::stored_features(tx, &offer.id).await?;
+            let fields = PropertyTypeFields {
+                property_type: features.property_type.clone(),
+                area_sqm: revision.area_sqm,
+                plot_area_sqm: revision.plot_area_sqm,
+                bedrooms: revision.bedrooms,
+                bathrooms: revision.bathrooms,
+                rooms: revision.rooms,
+                document_type: revision.document_type.clone(),
+                ..PropertyTypeFields::default()
+            };
+            let photo_ready = media_queries::ready_count(tx, &revision.id).await? > 0;
+            readiness::ensure_standalone_ready(
+                tx,
+                &offer.offer_kind,
+                fields,
+                &features.neighborhood,
+                photo_ready,
+                city,
+            )
+            .await
+        }
+    }
+}
+
+async fn ensure_linked_revision_ready(
+    tx: &mut Transaction<'_, Postgres>,
+    offer: &OfferOwnerRow,
+    revision: &OfferRevisionRow,
+    property_id: &str,
+    city: City,
+) -> Result<()> {
+    let property = query_owner::property_tx(tx, property_id, city)
         .await?
         .ok_or_else(|| Error::not_found(OFFER_PROPERTY_NOT_FOUND))?;
     if property.owner_id != revision.owner_id {
@@ -60,12 +95,12 @@ pub async fn ensure_revision_ready(
     }
     let fields = PropertyTypeFields {
         property_type: Some(property_type.to_string()),
-        area_sqm: revision.area_sqm,
-        plot_area_sqm: revision.plot_area_sqm,
-        bedrooms: revision.bedrooms,
-        bathrooms: revision.bathrooms,
-        rooms: revision.rooms,
-        document_type: revision.document_type.clone(),
+        area_sqm: revision.area_sqm.or(property.area_sqm),
+        plot_area_sqm: revision.plot_area_sqm.or(property.plot_area_sqm),
+        bedrooms: revision.bedrooms.or(property.bedrooms),
+        bathrooms: revision.bathrooms.or(property.bathrooms),
+        rooms: revision.rooms.or(property.rooms),
+        document_type: revision.document_type.clone().or(property.document_type.clone()),
         ..PropertyTypeFields::default()
     };
     crate::properties::property_types::service::ensure_declared_on(&mut **tx, &fields).await?;
@@ -77,6 +112,6 @@ pub async fn ensure_revision_ready(
     if media_queries::ready_count(tx, &revision.id).await? == 0 {
         return Err(Error::conflict(OFFER_PHOTO_REQUIRED));
     }
-    kind_conflict::ensure_exclusive(tx, &offer.property_id, &offer.offer_kind, &offer.id).await?;
+    kind_conflict::ensure_exclusive(tx, property_id, &offer.offer_kind, &offer.id).await?;
     Ok(())
 }

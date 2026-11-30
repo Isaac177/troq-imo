@@ -6,6 +6,7 @@ import { requestFieldAssist, type FieldAssistMode } from '@/services/assistant/f
 
 const PAIRS: Record<string, { counterpart: string; lang: 'En' | 'Fr' }> = {
   nameEn: { counterpart: 'nameFr', lang: 'En' }, nameFr: { counterpart: 'nameEn', lang: 'Fr' },
+  titleEn: { counterpart: 'titleFr', lang: 'En' }, titleFr: { counterpart: 'titleEn', lang: 'Fr' },
   descriptionEn: { counterpart: 'descriptionFr', lang: 'En' }, descriptionFr: { counterpart: 'descriptionEn', lang: 'Fr' },
   houseRulesEn: { counterpart: 'houseRulesFr', lang: 'En' }, houseRulesFr: { counterpart: 'houseRulesEn', lang: 'Fr' },
 };
@@ -19,13 +20,14 @@ type Options = {
   ownerId?: string;
   propertyId?: string | null;
   getDraftId?: () => string | null;
+  getOfferId?: () => string | null;
   hasPhotos?: boolean;
   flush?: () => Promise<void>;
 };
 
 export type FormHint = { text: string; busy: boolean; onClick: () => void };
 
-export const useFormAssist = ({ values, apply, ownerId, propertyId, getDraftId, hasPhotos = false, flush }: Options) => {
+export const useFormAssist = ({ values, apply, ownerId, propertyId, getDraftId, getOfferId, hasPhotos = false, flush }: Options) => {
   const { t } = useTranslation('ownerPosts');
   const text = t as unknown as (key: string) => string;
   const labels = useAssistantLabels();
@@ -36,8 +38,9 @@ export const useFormAssist = ({ values, apply, ownerId, propertyId, getDraftId, 
   const filled = (field: string) => Boolean((values[field] ?? '').trim());
 
   const run = async (mode: FieldAssistMode, fields: string[], sourceText?: string) => {
+    const linked = Boolean(getOfferId);
     const known = CONTEXT.filter(filled).map((field) => ({ field, value: values[field] ?? '' }));
-    if (!owner || (mode === 'prefill' && known.length === 0 && !hasPhotos && !propertyId)) {
+    if (!owner || (!linked && mode === 'prefill' && known.length === 0 && !hasPhotos && !propertyId)) {
       setMessage(text('aiNeedsContext'));
       return;
     }
@@ -45,8 +48,9 @@ export const useFormAssist = ({ values, apply, ownerId, propertyId, getDraftId, 
     setWorking((current) => [...current, ...fields]);
     try {
       if (flush) await flush();
-      const draftId = getDraftId?.() ?? null;
-      const result = await requestFieldAssist(client, { ownerId: owner, mode, fields, sourceText, known: draftId ? [] : known, draftId, propertyId });
+      const offerId = getOfferId?.() ?? null;
+      const draftId = offerId ? null : getDraftId?.() ?? null;
+      const result = await requestFieldAssist(client, { ownerId: owner, mode, fields, sourceText, known: offerId || draftId ? [] : known, draftId, propertyId, offerId });
       if (result.error) {
         setMessage(labels.error(result.error));
         return;

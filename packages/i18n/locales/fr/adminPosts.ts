@@ -24,6 +24,7 @@ export const adminPosts: AdminPostsLocale = {
   liveCount: 'Annonces en ligne',
   openReports: 'Signalements ouverts',
   close: 'Fermer',
+  noProperty: 'Aucun bien enregistré',
   property: 'Bien',
   location: 'Emplacement',
   photos: 'Photos',

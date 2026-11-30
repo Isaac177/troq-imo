@@ -2143,6 +2143,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_users_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_users_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/{userId}/platform-permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["admin_users_set_platform_permissions"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/guest/amendments/{amendmentId}/accept": {
         parameters: {
             query?: never;
@@ -3071,6 +3119,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/agent/field-assist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_agent_field_assist"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/agent/status": {
         parameters: {
             query?: never;
@@ -3097,150 +3161,6 @@ export interface paths {
         get: operations["owner_agent_tasks_list"];
         put?: never;
         post: operations["owner_agent_tasks_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/property-draft-photos/{photoId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["owner_property_draft_photo_remove"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/property-drafts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_property_drafts_list"];
-        put?: never;
-        post: operations["owner_property_draft_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/property-drafts/{draftId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_property_draft_get"];
-        put: operations["owner_property_draft_save"];
-        post?: never;
-        delete: operations["owner_property_draft_discard"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/property-drafts/{draftId}/attach": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_property_draft_attach"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/property-drafts/{draftId}/photos": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_property_draft_photo_add"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/users": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["admin_users_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/users/{userId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["admin_users_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/users/{userId}/platform-permissions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["admin_users_set_platform_permissions"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/agent/field-assist": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_agent_field_assist"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3865,6 +3785,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["notifications_owner_mark_read"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/offers/{offerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4591,6 +4527,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/post-drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_post_drafts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/price-preview": {
         parameters: {
             query?: never;
@@ -4973,6 +4925,86 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["inventory_unit_types_update"];
+        trace?: never;
+    };
+    "/api/owner/property-draft-photos/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["owner_property_draft_photo_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/property-drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_property_drafts_list"];
+        put?: never;
+        post: operations["owner_property_draft_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/property-drafts/{draftId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_property_draft_get"];
+        put: operations["owner_property_draft_save"];
+        post?: never;
+        delete: operations["owner_property_draft_discard"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/property-drafts/{draftId}/attach": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_property_draft_attach"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/property-drafts/{draftId}/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_property_draft_photo_add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/owner/push-tokens": {
@@ -5791,6 +5823,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/property-document-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_property_document_types"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/property-types": {
         parameters: {
             query?: never;
@@ -5849,6 +5897,11 @@ export interface components {
             contentBase64: string;
             fileName: string;
             kind: string;
+            mimeType: string;
+        };
+        AddDraftPhotoInput: {
+            contentBase64: string;
+            fileName: string;
             mimeType: string;
         };
         AddEvidenceInput: {
@@ -5972,7 +6025,7 @@ export interface components {
             price?: string | null;
             priceOnRequest: boolean;
             pricePeriod: string;
-            propertyId: string;
+            propertyId?: string | null;
             propertyNameEn: string;
             propertyNameFr: string;
             propertyType?: string | null;
@@ -6105,106 +6158,6 @@ export interface components {
             content: components["schemas"]["ListingContent"];
             expectedVersion: number;
         };
-        AgentAdjustmentInput: {
-            amountCdf?: number | null;
-            credits?: number | null;
-            direction: string;
-            ownerId: string;
-            reason: string;
-        };
-        AgentAdjustmentView: {
-            amountCdf: number;
-            balanceCdf: number;
-            cdfPerCredit: number;
-            credits: number;
-            ledgerId: string;
-            ownerId: string;
-        };
-        AgentAdminPackView: {
-            active: boolean;
-            credits: number;
-            sortOrder: number;
-        };
-        AgentAnswerInput: {
-            answer: string;
-            questionId: string;
-        };
-        AgentAttachmentInput: {
-            contentBase64: string;
-            fileName: string;
-            mimeType: string;
-        };
-        AgentBatchInput: {
-            allowSubmit?: boolean;
-            idempotencyKey?: string | null;
-            locale?: string | null;
-            ownerId: string;
-            propertyIds: string[];
-            request: string;
-        };
-        AgentFieldAssistInput: {
-            draftId?: string | null;
-            fields: string[];
-            known?: components["schemas"]["AgentFieldValue"][];
-            mode: string;
-            ownerId: string;
-            propertyId?: string | null;
-            sourceText?: string | null;
-        };
-        AgentFieldAssistView: {
-            values: components["schemas"]["AgentFieldValue"][];
-        };
-        AgentFieldValue: {
-            field: string;
-            value: string;
-        };
-        AddDraftPhotoInput: {
-            contentBase64: string;
-            fileName: string;
-            mimeType: string;
-        };
-        AttachDraftInput: {
-            propertyId: string;
-        };
-        CreateDraftInput: {
-            form: { [key: string]: unknown };
-            ownerId: string;
-        };
-        DraftAttachedView: {
-            attached: number;
-        };
-        DraftPhotoView: {
-            fileName: string;
-            id: string;
-            sizeBytes: number;
-            url?: string | null;
-        };
-        DraftRemovedView: {
-            id: string;
-        };
-        DraftSummaryView: {
-            coverUrl?: string | null;
-            id: string;
-            nameEn: string;
-            nameFr: string;
-            neighborhood: string;
-            ownerId: string;
-            ownerName: string;
-            photoCount: number;
-            progress: number;
-            propertyType?: string | null;
-            updatedAt: string;
-        };
-        PropertyDraftView: {
-            form: { [key: string]: unknown };
-            id: string;
-            ownerId: string;
-            photos: components["schemas"]["DraftPhotoView"][];
-            updatedAt: string;
-        };
-        SaveDraftInput: {
-            form: { [key: string]: unknown };
-        };
         AdminUserCounts: {
             all: number;
             hosts: number;
@@ -6249,8 +6202,42 @@ export interface components {
             platformPermissionCount: number;
             status: string;
         };
-        SetPlatformPermissions: {
-            permissions: string[];
+        AgentAdjustmentInput: {
+            amountCdf?: number | null;
+            credits?: number | null;
+            direction: string;
+            ownerId: string;
+            reason: string;
+        };
+        AgentAdjustmentView: {
+            amountCdf: number;
+            balanceCdf: number;
+            cdfPerCredit: number;
+            credits: number;
+            ledgerId: string;
+            ownerId: string;
+        };
+        AgentAdminPackView: {
+            active: boolean;
+            credits: number;
+            sortOrder: number;
+        };
+        AgentAnswerInput: {
+            answer: string;
+            questionId: string;
+        };
+        AgentAttachmentInput: {
+            contentBase64: string;
+            fileName: string;
+            mimeType: string;
+        };
+        AgentBatchInput: {
+            allowSubmit?: boolean;
+            idempotencyKey?: string | null;
+            locale?: string | null;
+            ownerId: string;
+            propertyIds: string[];
+            request: string;
         };
         AgentConsumptionDayView: {
             cdfCharged: number;
@@ -6335,6 +6322,22 @@ export interface components {
             source: string;
             status: string;
             taskId: string;
+            value: string;
+        };
+        AgentFieldAssistInput: {
+            draftId?: string | null;
+            fields: string[];
+            known?: components["schemas"]["AgentFieldValue"][];
+            mode: string;
+            ownerId: string;
+            propertyId?: string | null;
+            sourceText?: string | null;
+        };
+        AgentFieldAssistView: {
+            values: components["schemas"]["AgentFieldValue"][];
+        };
+        AgentFieldValue: {
+            field: string;
             value: string;
         };
         AgentForgottenView: {
@@ -6617,6 +6620,9 @@ export interface components {
             reservationItemId: string;
             startDate: string;
         };
+        AttachDraftInput: {
+            propertyId: string;
+        };
         AttachPropertyMediaInput: {
             propertyMediaIds: string[];
         };
@@ -6857,6 +6863,10 @@ export interface components {
             expectedVersion: number;
             resolution: string;
         };
+        CompletenessIssue: {
+            key: string;
+            section: string;
+        };
         ContactChangeInput: {
             channel: string;
             contact: string;
@@ -6920,6 +6930,10 @@ export interface components {
             startDate: string;
             unitTypeId: string;
         };
+        CreateDraftInput: {
+            form: Record<string, never>;
+            ownerId: string;
+        };
         CreateFeedTokenInput: {
             propertyId: string;
         };
@@ -6928,18 +6942,28 @@ export interface components {
             permissions: string[];
         };
         CreateOfferInput: {
+            addressLine?: string;
+            amenities?: string[];
             areaSqm?: number | null;
             bathrooms?: number | null;
             bedrooms?: number | null;
             descriptionEn?: string;
             descriptionFr?: string;
             documentType?: string | null;
+            houseRulesEn?: string;
+            houseRulesFr?: string;
+            latitude?: number | null;
+            longitude?: number | null;
+            neighborhood?: string;
             offerKind: string;
+            petsPolicy?: string | null;
             plotAreaSqm?: number | null;
             price?: string;
             priceOnRequest?: boolean;
-            propertyId: string;
+            propertyId?: string | null;
+            propertyType?: string | null;
             rooms?: number | null;
+            smokingPolicy?: string | null;
             titleEn?: string;
             titleFr?: string;
         };
@@ -6973,22 +6997,47 @@ export interface components {
         };
         CreatePropertyInput: {
             addressLine?: string;
+            amenities?: string[];
             areaSqm?: number | null;
+            availableFrom?: string | null;
             bathrooms?: number | null;
             bedrooms?: number | null;
+            buildingCondition?: string | null;
+            depositMonths?: number | null;
             descriptionEn?: string;
             descriptionFr?: string;
+            distanceToMainRoadM?: number | null;
             documentType?: string | null;
+            electricitySupply?: string | null;
+            fencedPlot?: boolean | null;
+            floorNumber?: number | null;
+            furnishedState?: string | null;
+            guestContactEmail?: string;
+            guestContactPhone?: string;
+            hasCamera?: boolean | null;
+            hasFence?: boolean | null;
+            hasGuard?: boolean | null;
+            houseRulesEn?: string;
+            houseRulesFr?: string;
             idempotencyKey?: string | null;
             latitude?: number | null;
             longitude?: number | null;
+            minimumLeaseMonths?: number | null;
             nameEn: string;
             nameFr: string;
+            neighborhood?: string;
             ownerId: string;
+            parkingSpaces?: number | null;
+            petsPolicy?: string | null;
             plotAreaSqm?: number | null;
             propertyType?: string | null;
+            roadAccess?: string | null;
             rooms?: number | null;
+            smokingPolicy?: string | null;
             timezone: string;
+            totalFloors?: number | null;
+            waterSupply?: string | null;
+            yearBuilt?: number | null;
         };
         CreateRevision: {
             content?: null | components["schemas"]["ListingContent"];
@@ -7166,6 +7215,12 @@ export interface components {
             reasonCode?: string | null;
             status: string;
         };
+        DocumentTypeView: {
+            code: string;
+            nameEn: string;
+            nameFr: string;
+            sortOrder: number;
+        };
         DocumentView: {
             bytes: number;
             createdAt: string;
@@ -7178,6 +7233,31 @@ export interface components {
             locale: string;
             pageCount: number;
             sha256Prefix: string;
+        };
+        DraftAttachedView: {
+            attached: number;
+        };
+        DraftPhotoView: {
+            fileName: string;
+            id: string;
+            sizeBytes: number;
+            url?: string | null;
+        };
+        DraftRemovedView: {
+            id: string;
+        };
+        DraftSummaryView: {
+            coverUrl?: string | null;
+            id: string;
+            nameEn: string;
+            nameFr: string;
+            neighborhood: string;
+            ownerId: string;
+            ownerName: string;
+            photoCount: number;
+            progress: number;
+            propertyType?: string | null;
+            updatedAt: string;
         };
         Envelope_AdminCaseDetail: {
             data: {
@@ -7284,6 +7364,28 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_AdminUserDetail: {
+            data: {
+                grantable: string[];
+                overrides: components["schemas"]["AdminUserOverride"][];
+                owners: components["schemas"]["AdminUserOwner"][];
+                platformPermissions: string[];
+                user: components["schemas"]["AdminUserSummary"];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AdminUserList: {
+            data: {
+                counts: components["schemas"]["AdminUserCounts"];
+                items: components["schemas"]["AdminUserSummary"][];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_AgentAdjustmentView: {
             data: {
                 amountCdf: number;
@@ -7335,6 +7437,13 @@ export interface components {
             data: {
                 id: string;
                 status: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AgentFieldAssistView: {
+            data: {
+                values: components["schemas"]["AgentFieldValue"][];
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -7794,6 +7903,30 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_DraftAttachedView: {
+            data: {
+                attached: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_DraftPhotoView: {
+            data: {
+                fileName: string;
+                id: string;
+                sizeBytes: number;
+                url?: string | null;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_DraftRemovedView: {
+            data: {
+                id: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_EvidenceContent: {
             data: {
                 contentBase64: string;
@@ -8028,6 +8161,8 @@ export interface components {
         };
         Envelope_OfferOwnerView: {
             data: {
+                addressLine: string;
+                amenities: string[];
                 areaSqm?: number | null;
                 bathrooms?: number | null;
                 bedrooms?: number | null;
@@ -8041,8 +8176,18 @@ export interface components {
                 descriptionEn: string;
                 descriptionFr: string;
                 documentType?: string | null;
+                effectiveAreaSqm?: number | null;
+                effectiveBathrooms?: number | null;
+                effectiveBedrooms?: number | null;
+                effectiveDocumentType?: string | null;
+                effectivePlotAreaSqm?: number | null;
+                effectiveRooms?: number | null;
                 expiresAt?: string | null;
+                houseRulesEn: string;
+                houseRulesFr: string;
                 id: string;
+                latitude?: number | null;
+                longitude?: number | null;
                 moderationGuidance?: string | null;
                 moderationReasonCode?: string | null;
                 neighborhood: string;
@@ -8052,19 +8197,22 @@ export interface components {
                 pendingRevisionCreatedAt?: string | null;
                 pendingRevisionId?: string | null;
                 pendingRevisionVersion?: number | null;
+                petsPolicy?: string | null;
                 photoCount: number;
                 plotAreaSqm?: number | null;
                 price?: string | null;
                 priceOnRequest: boolean;
                 pricePeriod: string;
-                propertyId: string;
-                propertyNameEn: string;
-                propertyNameFr: string;
+                propertyId?: string | null;
+                propertyNameEn?: string | null;
+                propertyNameFr?: string | null;
                 propertyType?: string | null;
                 publishedAt?: string | null;
                 reminderSentAt?: string | null;
                 removedAt?: string | null;
                 rooms?: number | null;
+                smokingPolicy?: string | null;
+                standalone: boolean;
                 status: string;
                 titleEn: string;
                 titleFr: string;
@@ -8080,6 +8228,7 @@ export interface components {
                 blockingOfferId?: string | null;
                 blockingOfferKind?: string | null;
                 blockingOfferStatus?: string | null;
+                missing: string[];
                 ready: boolean;
             };
             metadata: components["schemas"]["Metadata"];
@@ -8140,7 +8289,7 @@ export interface components {
                 price?: string | null;
                 priceOnRequest: boolean;
                 pricePeriod: string;
-                propertyId: string;
+                propertyId?: string | null;
                 proposedByUserId: string;
                 rooms?: number | null;
                 status: string;
@@ -8463,7 +8612,7 @@ export interface components {
                     price?: string | null;
                     priceOnRequest: boolean;
                     pricePeriod: string;
-                    propertyId: string;
+                    propertyId?: string | null;
                     propertyNameEn: string;
                     propertyNameFr: string;
                     propertyType?: string | null;
@@ -9005,6 +9154,28 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_DraftSummaryView: {
+            data: {
+                items: {
+                    coverUrl?: string | null;
+                    id: string;
+                    nameEn: string;
+                    nameFr: string;
+                    neighborhood: string;
+                    ownerId: string;
+                    ownerName: string;
+                    photoCount: number;
+                    progress: number;
+                    propertyType?: string | null;
+                    updatedAt: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_FeedTokenView: {
             data: {
                 items: {
@@ -9224,6 +9395,8 @@ export interface components {
         Envelope_Page_OfferOwnerView: {
             data: {
                 items: {
+                    addressLine: string;
+                    amenities: string[];
                     areaSqm?: number | null;
                     bathrooms?: number | null;
                     bedrooms?: number | null;
@@ -9237,8 +9410,18 @@ export interface components {
                     descriptionEn: string;
                     descriptionFr: string;
                     documentType?: string | null;
+                    effectiveAreaSqm?: number | null;
+                    effectiveBathrooms?: number | null;
+                    effectiveBedrooms?: number | null;
+                    effectiveDocumentType?: string | null;
+                    effectivePlotAreaSqm?: number | null;
+                    effectiveRooms?: number | null;
                     expiresAt?: string | null;
+                    houseRulesEn: string;
+                    houseRulesFr: string;
                     id: string;
+                    latitude?: number | null;
+                    longitude?: number | null;
                     moderationGuidance?: string | null;
                     moderationReasonCode?: string | null;
                     neighborhood: string;
@@ -9248,19 +9431,22 @@ export interface components {
                     pendingRevisionCreatedAt?: string | null;
                     pendingRevisionId?: string | null;
                     pendingRevisionVersion?: number | null;
+                    petsPolicy?: string | null;
                     photoCount: number;
                     plotAreaSqm?: number | null;
                     price?: string | null;
                     priceOnRequest: boolean;
                     pricePeriod: string;
-                    propertyId: string;
-                    propertyNameEn: string;
-                    propertyNameFr: string;
+                    propertyId?: string | null;
+                    propertyNameEn?: string | null;
+                    propertyNameFr?: string | null;
                     propertyType?: string | null;
                     publishedAt?: string | null;
                     reminderSentAt?: string | null;
                     removedAt?: string | null;
                     rooms?: number | null;
+                    smokingPolicy?: string | null;
+                    standalone: boolean;
                     status: string;
                     titleEn: string;
                     titleFr: string;
@@ -9520,49 +9706,67 @@ export interface components {
                     addressLine: string;
                     amenities: unknown;
                     areaSqm?: number | null;
+                    availableFrom?: string | null;
                     bathrooms?: number | null;
                     bedrooms?: number | null;
+                    buildingCondition?: string | null;
                     checkInFrom?: string | null;
                     checkInUntil?: string | null;
                     checkOutBy?: string | null;
                     city: string;
+                    completeness: components["schemas"]["PropertyCompleteness"];
                     coverMediaId?: string | null;
                     coverMediaMime?: string | null;
                     coverMediaVersion?: number | null;
                     createdAt: string;
+                    depositMonths?: number | null;
                     descriptionEn: string;
                     descriptionFr: string;
+                    distanceToMainRoadM?: number | null;
                     documentType?: string | null;
                     effectiveGuestContactEmail: string;
                     effectiveGuestContactPhone: string;
+                    electricitySupply?: string | null;
+                    fencedPlot?: boolean | null;
+                    floorNumber?: number | null;
                     fromAmount?: string | null;
+                    furnishedState?: string | null;
                     guestContactEmail: string;
                     guestContactPhone: string;
+                    hasCamera?: boolean | null;
+                    hasFence?: boolean | null;
+                    hasGuard?: boolean | null;
                     houseRulesEn: string;
                     houseRulesFr: string;
                     id: string;
                     latitude?: number | null;
                     longitude?: number | null;
+                    minimumLeaseMonths?: number | null;
                     nameEn: string;
                     nameFr: string;
                     neighborhood: string;
                     openReservations: number;
                     ownerId: string;
+                    parkingSpaces?: number | null;
                     pendingRequests: number;
                     petsPolicy?: string | null;
                     photoCount: number;
                     plotAreaSqm?: number | null;
                     propertyType?: string | null;
                     publishedRevision: number;
+                    roadAccess?: string | null;
                     rooms?: number | null;
                     smokingPolicy?: string | null;
                     status: string;
                     timezone: string;
+                    totalFloors?: number | null;
                     unitCount: number;
                     unitTypeCount: number;
                     updatedAt: string;
                     verificationStatus: string;
                     version: number;
+                    waterSupply?: string | null;
+                    yearBuilt?: number | null;
                 }[];
                 page: number;
                 pageSize: number;
@@ -9574,14 +9778,21 @@ export interface components {
         Envelope_Page_PublicOfferItem: {
             data: {
                 items: {
+                    amenities: components["schemas"]["PublicAmenityView"][];
                     areaSqm?: number | null;
+                    availableFrom?: string | null;
                     bedrooms?: number | null;
+                    city: string;
                     coverPhotoUrl?: string | null;
                     descriptionEn: string;
                     descriptionFr: string;
+                    furnishedState?: string | null;
                     id: string;
+                    latitude?: number | null;
+                    longitude?: number | null;
                     neighborhood: string;
                     offerKind: string;
+                    parkingSpaces?: number | null;
                     plotAreaSqm?: number | null;
                     price?: string | null;
                     priceOnRequest: boolean;
@@ -10105,6 +10316,17 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_PropertyDraftView: {
+            data: {
+                form: Record<string, never>;
+                id: string;
+                ownerId: string;
+                photos: components["schemas"]["DraftPhotoView"][];
+                updatedAt: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_PropertyMediaContent: {
             data: {
                 media: components["schemas"]["PropertyMediaView"];
@@ -10163,66 +10385,106 @@ export interface components {
                 addressLine: string;
                 amenities: unknown;
                 areaSqm?: number | null;
+                availableFrom?: string | null;
                 bathrooms?: number | null;
                 bedrooms?: number | null;
+                buildingCondition?: string | null;
                 checkInFrom?: string | null;
                 checkInUntil?: string | null;
                 checkOutBy?: string | null;
                 city: string;
+                completeness: components["schemas"]["PropertyCompleteness"];
                 coverMediaId?: string | null;
                 coverMediaMime?: string | null;
                 coverMediaVersion?: number | null;
                 createdAt: string;
+                depositMonths?: number | null;
                 descriptionEn: string;
                 descriptionFr: string;
+                distanceToMainRoadM?: number | null;
                 documentType?: string | null;
                 effectiveGuestContactEmail: string;
                 effectiveGuestContactPhone: string;
+                electricitySupply?: string | null;
+                fencedPlot?: boolean | null;
+                floorNumber?: number | null;
                 fromAmount?: string | null;
+                furnishedState?: string | null;
                 guestContactEmail: string;
                 guestContactPhone: string;
+                hasCamera?: boolean | null;
+                hasFence?: boolean | null;
+                hasGuard?: boolean | null;
                 houseRulesEn: string;
                 houseRulesFr: string;
                 id: string;
                 latitude?: number | null;
                 longitude?: number | null;
+                minimumLeaseMonths?: number | null;
                 nameEn: string;
                 nameFr: string;
                 neighborhood: string;
                 openReservations: number;
                 ownerId: string;
+                parkingSpaces?: number | null;
                 pendingRequests: number;
                 petsPolicy?: string | null;
                 photoCount: number;
                 plotAreaSqm?: number | null;
                 propertyType?: string | null;
                 publishedRevision: number;
+                roadAccess?: string | null;
                 rooms?: number | null;
                 smokingPolicy?: string | null;
                 status: string;
                 timezone: string;
+                totalFloors?: number | null;
                 unitCount: number;
                 unitTypeCount: number;
                 updatedAt: string;
                 verificationStatus: string;
                 version: number;
+                waterSupply?: string | null;
+                yearBuilt?: number | null;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
         Envelope_PublicOfferDetail: {
             data: {
+                amenities: components["schemas"]["PublicAmenityView"][];
                 areaSqm?: number | null;
+                availableFrom?: string | null;
                 bathrooms?: number | null;
                 bedrooms?: number | null;
+                buildingCondition?: string | null;
+                city: string;
+                depositMonths?: number | null;
                 descriptionEn: string;
                 descriptionFr: string;
+                distanceToMainRoadM?: number | null;
                 documentType?: string | null;
+                electricitySupply?: string | null;
                 expiresAt?: string | null;
+                fencedPlot?: boolean | null;
+                floorNumber?: number | null;
+                furnishedState?: string | null;
+                hasCamera?: boolean | null;
+                hasFence?: boolean | null;
+                hasGuard?: boolean | null;
+                houseRulesEn: string;
+                houseRulesFr: string;
                 id: string;
+                latitude?: number | null;
+                longitude?: number | null;
+                minimumLeaseMonths?: number | null;
                 neighborhood: string;
                 offerKind: string;
                 ownerDisplayName: string;
+                ownerSince?: string | null;
+                ownerVerified: boolean;
+                parkingSpaces?: number | null;
+                petsPolicy?: string | null;
                 photos: components["schemas"]["OfferPhotoView"][];
                 plotAreaSqm?: number | null;
                 price?: string | null;
@@ -10232,9 +10494,14 @@ export interface components {
                 propertyNameFr: string;
                 propertyType?: string | null;
                 publishedAt?: string | null;
+                roadAccess?: string | null;
                 rooms?: number | null;
+                smokingPolicy?: string | null;
                 titleEn: string;
                 titleFr: string;
+                totalFloors?: number | null;
+                waterSupply?: string | null;
+                yearBuilt?: number | null;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -10615,51 +10882,6 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
-        Envelope_DraftAttachedView: {
-            data: components["schemas"]["DraftAttachedView"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_DraftPhotoView: {
-            data: components["schemas"]["DraftPhotoView"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_DraftRemovedView: {
-            data: components["schemas"]["DraftRemovedView"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_PropertyDraftView: {
-            data: components["schemas"]["PropertyDraftView"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_Page_DraftSummaryView: {
-            data: {
-                items: components["schemas"]["DraftSummaryView"][];
-                page: number;
-                pageSize: number;
-                total: number;
-            };
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_AdminUserDetail: {
-            data: components["schemas"]["AdminUserDetail"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_AdminUserList: {
-            data: components["schemas"]["AdminUserList"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_AgentFieldAssistView: {
-            data: components["schemas"]["AgentFieldAssistView"];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
         Envelope_Vec_AgentEvidenceView: {
             data: {
                 confidence?: number | null;
@@ -10748,6 +10970,16 @@ export interface components {
             data: {
                 city: string;
                 propertyCount: number;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_DocumentTypeView: {
+            data: {
+                code: string;
+                nameEn: string;
+                nameFr: string;
+                sortOrder: number;
             }[];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -11074,28 +11306,45 @@ export interface components {
             addressLine: string;
             amenities: string[];
             areaSqm?: number | null;
+            availableFrom?: string | null;
             bathrooms?: number | null;
             bedrooms?: number | null;
+            buildingCondition?: string | null;
             checkInFrom?: string | null;
             checkInUntil?: string | null;
             checkOutBy?: string | null;
+            depositMonths?: number | null;
             descriptionEn: string;
             descriptionFr: string;
+            distanceToMainRoadM?: number | null;
             documentType?: string | null;
+            electricitySupply?: string | null;
+            fencedPlot?: boolean | null;
+            floorNumber?: number | null;
+            furnishedState?: string | null;
             guestContactEmail: string;
             guestContactPhone: string;
+            hasCamera?: boolean | null;
+            hasFence?: boolean | null;
+            hasGuard?: boolean | null;
             houseRulesEn: string;
             houseRulesFr: string;
             latitude?: number | null;
             longitude?: number | null;
+            minimumLeaseMonths?: number | null;
             nameEn: string;
             nameFr: string;
             neighborhood: string;
+            parkingSpaces?: number | null;
             petsPolicy?: string | null;
             plotAreaSqm?: number | null;
             propertyType?: string | null;
+            roadAccess?: string | null;
             rooms?: number | null;
             smokingPolicy?: string | null;
+            totalFloors?: number | null;
+            waterSupply?: string | null;
+            yearBuilt?: number | null;
         };
         ListingDecisionInput: {
             decision: string;
@@ -11333,6 +11582,8 @@ export interface components {
             threadId: string;
         };
         OfferOwnerView: {
+            addressLine: string;
+            amenities: string[];
             areaSqm?: number | null;
             bathrooms?: number | null;
             bedrooms?: number | null;
@@ -11346,8 +11597,18 @@ export interface components {
             descriptionEn: string;
             descriptionFr: string;
             documentType?: string | null;
+            effectiveAreaSqm?: number | null;
+            effectiveBathrooms?: number | null;
+            effectiveBedrooms?: number | null;
+            effectiveDocumentType?: string | null;
+            effectivePlotAreaSqm?: number | null;
+            effectiveRooms?: number | null;
             expiresAt?: string | null;
+            houseRulesEn: string;
+            houseRulesFr: string;
             id: string;
+            latitude?: number | null;
+            longitude?: number | null;
             moderationGuidance?: string | null;
             moderationReasonCode?: string | null;
             neighborhood: string;
@@ -11357,19 +11618,22 @@ export interface components {
             pendingRevisionCreatedAt?: string | null;
             pendingRevisionId?: string | null;
             pendingRevisionVersion?: number | null;
+            petsPolicy?: string | null;
             photoCount: number;
             plotAreaSqm?: number | null;
             price?: string | null;
             priceOnRequest: boolean;
             pricePeriod: string;
-            propertyId: string;
-            propertyNameEn: string;
-            propertyNameFr: string;
+            propertyId?: string | null;
+            propertyNameEn?: string | null;
+            propertyNameFr?: string | null;
             propertyType?: string | null;
             publishedAt?: string | null;
             reminderSentAt?: string | null;
             removedAt?: string | null;
             rooms?: number | null;
+            smokingPolicy?: string | null;
+            standalone: boolean;
             status: string;
             titleEn: string;
             titleFr: string;
@@ -11389,6 +11653,7 @@ export interface components {
             blockingOfferId?: string | null;
             blockingOfferKind?: string | null;
             blockingOfferStatus?: string | null;
+            missing: string[];
             ready: boolean;
         };
         OfferReportCreated: {
@@ -11459,7 +11724,7 @@ export interface components {
             price?: string | null;
             priceOnRequest: boolean;
             pricePeriod: string;
-            propertyId: string;
+            propertyId?: string | null;
             proposedByUserId: string;
             rooms?: number | null;
             status: string;
@@ -11919,6 +12184,10 @@ export interface components {
         ProofResponse: {
             proof: string;
         };
+        PropertyCompleteness: {
+            missing: components["schemas"]["CompletenessIssue"][];
+            percentage: number;
+        };
         PropertyDetailView: {
             amenities: string[];
             city: string;
@@ -11931,6 +12200,13 @@ export interface components {
             timezone: string;
             unitTypes: components["schemas"]["UnitTypeView"][];
             verificationStatus: string;
+        };
+        PropertyDraftView: {
+            form: Record<string, never>;
+            id: string;
+            ownerId: string;
+            photos: components["schemas"]["DraftPhotoView"][];
+            updatedAt: string;
         };
         PropertyFacts: {
             coverMediaId?: string | null;
@@ -12009,66 +12285,115 @@ export interface components {
             addressLine: string;
             amenities: unknown;
             areaSqm?: number | null;
+            availableFrom?: string | null;
             bathrooms?: number | null;
             bedrooms?: number | null;
+            buildingCondition?: string | null;
             checkInFrom?: string | null;
             checkInUntil?: string | null;
             checkOutBy?: string | null;
             city: string;
+            completeness: components["schemas"]["PropertyCompleteness"];
             coverMediaId?: string | null;
             coverMediaMime?: string | null;
             coverMediaVersion?: number | null;
             createdAt: string;
+            depositMonths?: number | null;
             descriptionEn: string;
             descriptionFr: string;
+            distanceToMainRoadM?: number | null;
             documentType?: string | null;
             effectiveGuestContactEmail: string;
             effectiveGuestContactPhone: string;
+            electricitySupply?: string | null;
+            fencedPlot?: boolean | null;
+            floorNumber?: number | null;
             fromAmount?: string | null;
+            furnishedState?: string | null;
             guestContactEmail: string;
             guestContactPhone: string;
+            hasCamera?: boolean | null;
+            hasFence?: boolean | null;
+            hasGuard?: boolean | null;
             houseRulesEn: string;
             houseRulesFr: string;
             id: string;
             latitude?: number | null;
             longitude?: number | null;
+            minimumLeaseMonths?: number | null;
             nameEn: string;
             nameFr: string;
             neighborhood: string;
             openReservations: number;
             ownerId: string;
+            parkingSpaces?: number | null;
             pendingRequests: number;
             petsPolicy?: string | null;
             photoCount: number;
             plotAreaSqm?: number | null;
             propertyType?: string | null;
             publishedRevision: number;
+            roadAccess?: string | null;
             rooms?: number | null;
             smokingPolicy?: string | null;
             status: string;
             timezone: string;
+            totalFloors?: number | null;
             unitCount: number;
             unitTypeCount: number;
             updatedAt: string;
             verificationStatus: string;
             version: number;
+            waterSupply?: string | null;
+            yearBuilt?: number | null;
         };
         ProposeInput: {
             checkIn: string;
             checkOut: string;
         };
+        PublicAmenityView: {
+            code: string;
+            groupCode: string;
+            groupNameEn: string;
+            groupNameFr: string;
+            icon: string;
+            nameEn: string;
+            nameFr: string;
+        };
         PublicOfferDetail: {
+            amenities: components["schemas"]["PublicAmenityView"][];
             areaSqm?: number | null;
+            availableFrom?: string | null;
             bathrooms?: number | null;
             bedrooms?: number | null;
+            buildingCondition?: string | null;
+            city: string;
+            depositMonths?: number | null;
             descriptionEn: string;
             descriptionFr: string;
+            distanceToMainRoadM?: number | null;
             documentType?: string | null;
+            electricitySupply?: string | null;
             expiresAt?: string | null;
+            fencedPlot?: boolean | null;
+            floorNumber?: number | null;
+            furnishedState?: string | null;
+            hasCamera?: boolean | null;
+            hasFence?: boolean | null;
+            hasGuard?: boolean | null;
+            houseRulesEn: string;
+            houseRulesFr: string;
             id: string;
+            latitude?: number | null;
+            longitude?: number | null;
+            minimumLeaseMonths?: number | null;
             neighborhood: string;
             offerKind: string;
             ownerDisplayName: string;
+            ownerSince?: string | null;
+            ownerVerified: boolean;
+            parkingSpaces?: number | null;
+            petsPolicy?: string | null;
             photos: components["schemas"]["OfferPhotoView"][];
             plotAreaSqm?: number | null;
             price?: string | null;
@@ -12078,19 +12403,31 @@ export interface components {
             propertyNameFr: string;
             propertyType?: string | null;
             publishedAt?: string | null;
+            roadAccess?: string | null;
             rooms?: number | null;
+            smokingPolicy?: string | null;
             titleEn: string;
             titleFr: string;
+            totalFloors?: number | null;
+            waterSupply?: string | null;
+            yearBuilt?: number | null;
         };
         PublicOfferItem: {
+            amenities: components["schemas"]["PublicAmenityView"][];
             areaSqm?: number | null;
+            availableFrom?: string | null;
             bedrooms?: number | null;
+            city: string;
             coverPhotoUrl?: string | null;
             descriptionEn: string;
             descriptionFr: string;
+            furnishedState?: string | null;
             id: string;
+            latitude?: number | null;
+            longitude?: number | null;
             neighborhood: string;
             offerKind: string;
+            parkingSpaces?: number | null;
             plotAreaSqm?: number | null;
             price?: string | null;
             priceOnRequest: boolean;
@@ -12385,6 +12722,9 @@ export interface components {
             startDate?: string | null;
             weekdays: number[];
         };
+        SaveDraftInput: {
+            form: Record<string, never>;
+        };
         SavedCatalogItem: {
             code: string;
         };
@@ -12481,6 +12821,9 @@ export interface components {
         SetOwnerOverride: {
             effect: components["schemas"]["OverrideEffect"];
             permission: string;
+        };
+        SetPlatformPermissions: {
+            permissions: string[];
         };
         SetPropertyGrants: {
             permissions: string[];
@@ -12699,6 +13042,8 @@ export interface components {
             sortOrder?: number | null;
         };
         UpdateOfferInput: {
+            addressLine?: string | null;
+            amenities?: string[] | null;
             areaSqm?: number | null;
             bathrooms?: number | null;
             bedrooms?: number | null;
@@ -12707,10 +13052,20 @@ export interface components {
             descriptionFr?: string | null;
             documentType?: string | null;
             expectedVersion: number;
+            houseRulesEn?: string | null;
+            houseRulesFr?: string | null;
+            latitude?: number | null;
+            longitude?: number | null;
+            neighborhood?: string | null;
+            offerKind?: string | null;
+            petsPolicy?: string | null;
             plotAreaSqm?: number | null;
             price?: string | null;
             priceOnRequest?: boolean | null;
+            propertyId?: string | null;
+            propertyType?: string | null;
             rooms?: number | null;
+            smokingPolicy?: string | null;
             titleEn?: string | null;
             titleFr?: string | null;
         };
@@ -19292,6 +19647,132 @@ export interface operations {
             };
         };
     };
+    admin_users_list: {
+        parameters: {
+            query?: {
+                role?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminUserList"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_users_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminUserDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_users_set_platform_permissions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPlatformPermissions"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminUserDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     amendments_accept: {
         parameters: {
             query?: never;
@@ -21795,6 +22276,61 @@ export interface operations {
             };
         };
     };
+    owner_agent_field_assist: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentFieldAssistInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AgentFieldAssistView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_agent_status: {
         parameters: {
             query?: never;
@@ -21880,530 +22416,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_AgentTaskView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_property_drafts_list: {
-        parameters: {
-            query?: {
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_DraftSummaryView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_property_draft_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateDraftInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_PropertyDraftView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_property_draft_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                draftId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_PropertyDraftView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_property_draft_save: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                draftId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SaveDraftInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_PropertyDraftView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_property_draft_discard: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                draftId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_DraftRemovedView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_property_draft_photo_add: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                draftId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddDraftPhotoInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_DraftPhotoView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_property_draft_photo_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                photoId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_DraftRemovedView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_property_draft_attach: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                draftId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AttachDraftInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_DraftAttachedView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    admin_users_list: {
-        parameters: {
-            query?: {
-                role?: string;
-                search?: string;
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AdminUserList"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    admin_users_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                userId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AdminUserDetail"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    admin_users_set_platform_permissions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                userId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetPlatformPermissions"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AdminUserDetail"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_agent_field_assist: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AgentFieldAssistInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AgentFieldAssistView"];
                 };
             };
             400: {
@@ -24153,6 +24165,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_MarkedCount"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferOwnerView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
             404: {
@@ -26045,7 +26094,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionPhotoView"];
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
                 };
             };
             403: {
@@ -26845,6 +26894,36 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_post_drafts: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_OfferOwnerView"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28275,6 +28354,349 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_property_draft_photo_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                photoId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_DraftRemovedView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_property_drafts_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_DraftSummaryView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_property_draft_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDraftInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PropertyDraftView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_property_draft_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                draftId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PropertyDraftView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_property_draft_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                draftId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveDraftInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PropertyDraftView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_property_draft_discard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                draftId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_DraftRemovedView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_property_draft_attach: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                draftId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttachDraftInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_DraftAttachedView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_property_draft_photo_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                draftId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddDraftPhotoInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_DraftPhotoView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29765,6 +30187,9 @@ export interface operations {
                 minPrice?: string;
                 maxPrice?: string;
                 bedroomsMin?: number;
+                furnished?: string;
+                parkingMin?: number;
+                amenities?: string;
                 areaMin?: number;
                 areaMax?: number;
                 plotAreaMin?: number;
@@ -30067,6 +30492,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    public_property_document_types: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_DocumentTypeView"];
                 };
             };
         };

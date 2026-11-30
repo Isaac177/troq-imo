@@ -10,6 +10,7 @@ export type CommandOption = {
   keywords?: string[];
   detail?: string;
   leading?: ReactNode;
+  image?: string | null;
 };
 
 type CommandProps = {
@@ -49,6 +50,7 @@ export const Command = ({ options, selectedValue, onSelect, searchPlaceholder, e
             onSelect={() => onSelect(option.value)}
             className="flex min-h-9 cursor-default select-none items-center gap-2 rounded-md px-2 text-body text-foreground outline-none transition-colors duration-200 ease-in-out data-[selected=true]:bg-accent"
           >
+            {option.image ? <img src={option.image} alt="" className="size-8 shrink-0 rounded-md object-cover" /> : null}
             {option.leading ? <span className="shrink-0" aria-hidden="true">{option.leading}</span> : null}
             <span className="min-w-0 flex-1 truncate">{option.label}</span>
             {option.detail ? <span className="shrink-0 text-label tabular-nums text-muted-foreground">{option.detail}</span> : null}

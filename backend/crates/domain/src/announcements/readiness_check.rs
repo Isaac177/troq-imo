@@ -16,6 +16,7 @@ pub struct OfferReadiness {
     pub blocking_offer_id: Option<String>,
     pub blocking_offer_kind: Option<String>,
     pub blocking_offer_status: Option<String>,
+    pub missing: Vec<String>,
 }
 
 pub async fn offer_readiness(
@@ -35,6 +36,7 @@ pub async fn offer_readiness(
             blocking_offer_id: None,
             blocking_offer_kind: None,
             blocking_offer_status: None,
+            missing: Vec::new(),
         },
         Err(error) => {
             let params = error.params();
@@ -44,12 +46,18 @@ pub async fn offer_readiness(
                     .and_then(|value| value.as_str())
                     .map(str::to_string)
             };
+            let missing = params
+                .and_then(|value| value.get("missing"))
+                .and_then(|value| value.as_array())
+                .map(|items| items.iter().filter_map(|item| item.as_str().map(str::to_string)).collect())
+                .unwrap_or_default();
             OfferReadiness {
                 ready: false,
                 blocker: Some(error.code().as_str().to_string()),
                 blocking_offer_id: text("blockingOfferId"),
                 blocking_offer_kind: text("blockingOfferKind"),
                 blocking_offer_status: text("blockingOfferStatus"),
+                missing,
             }
         }
     })

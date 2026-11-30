@@ -7,9 +7,12 @@ import { usePhotoManager } from '@/hooks/media/usePhotoManager';
 
 const MAX_PHOTOS = 12;
 
-type Props = { post: Post; onChanged: () => Promise<void> };
+type Props = { post: Post | null; ownerId?: string; ensure?: () => Promise<string | null>; onChanged: () => Promise<void> };
 
-export const usePostPhotos = ({ post, onChanged }: Props) => {
+export const usePostPhotos = ({ post, ownerId, ensure, onChanged }: Props) => {
+  const owner = post?.ownerId ?? ownerId ?? '';
+  const offerId = post?.id ?? null;
+  const version = post?.version ?? 0;
   const labels = usePostLabels();
   const { client } = useSession();
   const [photos, setPhotos] = useState<PostPhoto[]>([]);
@@ -17,19 +20,23 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const result = await listPostPhotos(client, post.ownerId, post.id);
+    if (!offerId) {
+      setPhotos([]);
+      return;
+    }
+    const result = await listPostPhotos(client, owner, offerId);
     if (result.error) {
       setError(labels.error(result.error));
       return;
     }
     setPhotos([...(result.data ?? [])].sort((left, right) => left.position - right.position));
-  }, [client, post.ownerId, post.id, labels]);
+  }, [client, owner, offerId, labels]);
 
   useEffect(() => {
     setError(null);
     setLoading(true);
     void load().finally(() => setLoading(false));
-  }, [load, post.version]);
+  }, [load, version]);
 
   const refresh = useCallback(async () => {
     await load();
@@ -39,36 +46,38 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
   const manager = usePhotoManager({
     mode: 'immediate',
     maxFiles: MAX_PHOTOS,
-    targetId: post.id,
+    targetId: offerId ?? undefined,
     stored: photos.map((photo) => ({
       id: photo.id, url: photo.url ?? null, fileName: photo.fileName, sizeBytes: photo.sizeBytes,
       altEn: photo.altEn, altFr: photo.altFr, isCover: photo.isCover, status: photo.status,
     })),
     upload: async (payload) => {
-      const result = await addPostPhoto(client, post.ownerId, post.id, payload);
+      const target = offerId ?? (ensure ? await ensure() : null);
+      if (!target) return { error: labels.error(null) };
+      const result = await addPostPhoto(client, owner, target, payload);
       return result.error || !result.data ? { error: result.error ?? labels.error(null) } : { id: result.data.id, url: result.data.url };
     },
     onUploaded: refresh,
     onRemoveStored: async (id) => {
-      const result = await removePostPhoto(client, post.ownerId, post.id, id, post.version);
+      const result = await removePostPhoto(client, owner, offerId ?? '', id, version);
       if (result.error) return result.error;
       await refresh();
       return null;
     },
     onSetCoverStored: async (id) => {
-      const result = await updatePostPhoto(client, post.ownerId, post.id, id, { expectedVersion: post.version, isCover: true });
+      const result = await updatePostPhoto(client, owner, offerId ?? '', id, { expectedVersion: version, isCover: true });
       if (result.error) return result.error;
       await refresh();
       return null;
     },
     onReorderStored: async (ids) => {
-      const result = await reorderPostPhotos(client, post.ownerId, post.id, ids, post.version);
+      const result = await reorderPostPhotos(client, owner, offerId ?? '', ids, version);
       if (result.error) return result.error;
       await refresh();
       return null;
     },
     onUpdateAltStored: async (id, altEn, altFr) => {
-      const result = await updatePostPhoto(client, post.ownerId, post.id, id, { expectedVersion: post.version, altEn, altFr });
+      const result = await updatePostPhoto(client, owner, offerId ?? '', id, { expectedVersion: version, altEn, altFr });
       if (result.error) return result.error;
       await refresh();
       return null;
@@ -76,7 +85,9 @@ export const usePostPhotos = ({ post, onChanged }: Props) => {
   });
 
   const attachReuse = async (ids: string[]) => {
-    const result = await attachPropertyPhotos(client, post.ownerId, post.id, ids);
+    const target = offerId ?? (ensure ? await ensure() : null);
+    if (!target) return labels.error(null);
+    const result = await attachPropertyPhotos(client, owner, target, ids);
     return result.error ?? null;
   };
 

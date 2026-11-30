@@ -20,4 +20,7 @@ export const ownerPostsFields = {
   draftSaved: 'Draft saved',
   draftFailed: 'The draft could not be saved. Check your connection.',
   sectionRules: 'House rules',
+  noProperty: 'No property',
+  petsOptions: { NOT_ALLOWED: 'Not allowed', ALLOWED: 'Allowed', ON_REQUEST: 'On request' },
+  smokingOptions: { NOT_ALLOWED: 'Not allowed', ALLOWED: 'Allowed' },
 };

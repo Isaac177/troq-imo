@@ -28,12 +28,12 @@ export default function PostEditForm({ post, record }: Props) {
       {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
       {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
       {!view.editable ? <p className="text-label text-muted-foreground">{t('notEditable')}</p> : null}
-      <PostFields fields={view.fields} visible={view.visible} labels={fieldLabels} disabled={!view.editable || view.busy || view.loading} badges={view.badges} />
+      <PostFields fields={view.fields} visible={view.visible} labels={fieldLabels} disabled={!view.editable || view.busy || view.loading} badges={view.badges} documentOptions={view.documentOptions} documentPlaceholder={view.documentPlaceholder} />
       {view.isLive ? (
         <div className="border-t border-border pt-3">
           <p className="text-body font-semibold text-foreground">{t('photos')}</p>
           <div className="mt-2">
-            <PhotoManager view={view.photos} disabled={view.busy || view.loading} reuse={{ propertyId: post.propertyId, attach: view.attachReuse, onAttached: view.refresh }} />
+            <PhotoManager view={view.photos} disabled={view.busy || view.loading} reuse={post.propertyId ? { propertyId: post.propertyId, attach: view.attachReuse, onAttached: view.refresh } : undefined} />
           </div>
         </div>
       ) : null}

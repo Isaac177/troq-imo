@@ -196,7 +196,7 @@ pub async fn attach_property(
     let mut tx = pool.begin().await?;
     let (offer, revision) = locked(&mut tx, actor, owner_id, offer_id, revision_id).await?;
     ensure_version(revision.version, input.expected_revision_version)?;
-    let photos = property_photos(&mut tx, &offer.property_id, &requested).await?;
+    let photos = property_photos(&mut tx, offer.property_id.as_deref(), &requested).await?;
     if photos.len() != requested.len() {
         return Err(Error::not_found(OFFER_MEDIA_NOT_FOUND));
     }

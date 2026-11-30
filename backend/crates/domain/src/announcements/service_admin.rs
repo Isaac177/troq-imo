@@ -157,10 +157,10 @@ pub async fn decide(
     }
     if decision == Decision::Approve {
         readiness::ensure_offer_ready(&mut tx, &offer, actor.city).await?;
-        if super::query_owner::other_live(&mut tx, &offer.property_id, &offer.offer_kind, offer_id)
-            .await?
-        {
-            return Err(Error::conflict(OFFER_LIVE_EXISTS));
+        if let Some(property_id) = offer.property_id.as_deref() {
+            if super::query_owner::other_live(&mut tx, property_id, &offer.offer_kind, offer_id).await? {
+                return Err(Error::conflict(OFFER_LIVE_EXISTS));
+            }
         }
         let updated = sqlx::query(
             "UPDATE offers SET status = $2, published_at = now(), expires_at = now() + interval '30 days', reminder_sent_at = NULL, moderation_reason_code = NULL, moderation_guidance = NULL, version = version + 1, updated_at = now() WHERE id = $1",

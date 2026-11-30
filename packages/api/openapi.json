@@ -101,6 +101,25 @@
         ],
         "type": "object"
       },
+      "AddDraftPhotoInput": {
+        "properties": {
+          "contentBase64": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fileName",
+          "mimeType",
+          "contentBase64"
+        ],
+        "type": "object"
+      },
       "AddEvidenceInput": {
         "properties": {
           "contentBase64": {
@@ -653,7 +672,10 @@
             "type": "string"
           },
           "propertyId": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "propertyNameEn": {
             "type": "string"
@@ -696,7 +718,6 @@
           "id",
           "city",
           "ownerId",
-          "propertyId",
           "offerKind",
           "status",
           "titleEn",
@@ -1274,6 +1295,215 @@
         ],
         "type": "object"
       },
+      "AdminUserCounts": {
+        "properties": {
+          "all": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "hosts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "users": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "all",
+          "hosts",
+          "users"
+        ],
+        "type": "object"
+      },
+      "AdminUserDetail": {
+        "properties": {
+          "grantable": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "overrides": {
+            "items": {
+              "$ref": "#/components/schemas/AdminUserOverride"
+            },
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/AdminUserOwner"
+            },
+            "type": "array"
+          },
+          "platformPermissions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "user": {
+            "$ref": "#/components/schemas/AdminUserSummary"
+          }
+        },
+        "required": [
+          "user",
+          "owners",
+          "platformPermissions",
+          "overrides",
+          "grantable"
+        ],
+        "type": "object"
+      },
+      "AdminUserList": {
+        "properties": {
+          "counts": {
+            "$ref": "#/components/schemas/AdminUserCounts"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdminUserSummary"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "pageSize": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize",
+          "counts"
+        ],
+        "type": "object"
+      },
+      "AdminUserOverride": {
+        "properties": {
+          "effect": {
+            "type": "string"
+          },
+          "permission": {
+            "type": "string"
+          },
+          "scopeId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scopeType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "permission",
+          "scopeType",
+          "effect"
+        ],
+        "type": "object"
+      },
+      "AdminUserOwner": {
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "isPrimary": {
+            "type": "boolean"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ownerId",
+          "displayName",
+          "status",
+          "isPrimary"
+        ],
+        "type": "object"
+      },
+      "AdminUserSummary": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "firstName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "homeCity": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lastLoginAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ownerCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "platformPermissionCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "homeCity",
+          "ownerCount",
+          "platformPermissionCount",
+          "createdAt"
+        ],
+        "type": "object"
+      },
       "AgentAdjustmentInput": {
         "properties": {
           "amountCdf": {
@@ -1821,6 +2051,81 @@
           "needsConfirmation",
           "status",
           "createdAt"
+        ],
+        "type": "object"
+      },
+      "AgentFieldAssistInput": {
+        "properties": {
+          "draftId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "known": {
+            "items": {
+              "$ref": "#/components/schemas/AgentFieldValue"
+            },
+            "type": "array"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "propertyId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "ownerId",
+          "mode",
+          "fields"
+        ],
+        "type": "object"
+      },
+      "AgentFieldAssistView": {
+        "properties": {
+          "values": {
+            "items": {
+              "$ref": "#/components/schemas/AgentFieldValue"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "type": "object"
+      },
+      "AgentFieldValue": {
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "value"
         ],
         "type": "object"
       },
@@ -3109,6 +3414,17 @@
         ],
         "type": "object"
       },
+      "AttachDraftInput": {
+        "properties": {
+          "propertyId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "propertyId"
+        ],
+        "type": "object"
+      },
       "AttachPropertyMediaInput": {
         "properties": {
           "propertyMediaIds": {
@@ -4229,6 +4545,21 @@
         ],
         "type": "object"
       },
+      "CompletenessIssue": {
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "section"
+        ],
+        "type": "object"
+      },
       "ContactChangeInput": {
         "properties": {
           "channel": {
@@ -4501,6 +4832,21 @@
         ],
         "type": "object"
       },
+      "CreateDraftInput": {
+        "properties": {
+          "form": {
+            "type": "object"
+          },
+          "ownerId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ownerId",
+          "form"
+        ],
+        "type": "object"
+      },
       "CreateFeedTokenInput": {
         "properties": {
           "propertyId": {
@@ -4532,6 +4878,15 @@
       },
       "CreateOfferInput": {
         "properties": {
+          "addressLine": {
+            "type": "string"
+          },
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "areaSqm": {
             "format": "double",
             "type": [
@@ -4565,8 +4920,37 @@
               "null"
             ]
           },
+          "houseRulesEn": {
+            "type": "string"
+          },
+          "houseRulesFr": {
+            "type": "string"
+          },
+          "latitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "neighborhood": {
+            "type": "string"
+          },
           "offerKind": {
             "type": "string"
+          },
+          "petsPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "plotAreaSqm": {
             "format": "double",
@@ -4582,12 +4966,27 @@
             "type": "boolean"
           },
           "propertyId": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "propertyType": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "rooms": {
             "format": "int32",
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "smokingPolicy": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -4599,7 +4998,6 @@
           }
         },
         "required": [
-          "propertyId",
           "offerKind"
         ],
         "type": "object"
@@ -4733,10 +5131,22 @@
           "addressLine": {
             "type": "string"
           },
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "areaSqm": {
             "format": "double",
             "type": [
               "number",
+              "null"
+            ]
+          },
+          "availableFrom": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -4754,17 +5164,92 @@
               "null"
             ]
           },
+          "buildingCondition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "depositMonths": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "descriptionEn": {
             "type": "string"
           },
           "descriptionFr": {
             "type": "string"
           },
+          "distanceToMainRoadM": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "documentType": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "electricitySupply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fencedPlot": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "floorNumber": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "furnishedState": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guestContactEmail": {
+            "type": "string"
+          },
+          "guestContactPhone": {
+            "type": "string"
+          },
+          "hasCamera": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasFence": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasGuard": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "houseRulesEn": {
+            "type": "string"
+          },
+          "houseRulesFr": {
+            "type": "string"
           },
           "idempotencyKey": {
             "type": [
@@ -4786,14 +5271,37 @@
               "null"
             ]
           },
+          "minimumLeaseMonths": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "nameEn": {
             "type": "string"
           },
           "nameFr": {
             "type": "string"
           },
+          "neighborhood": {
+            "type": "string"
+          },
           "ownerId": {
             "type": "string"
+          },
+          "parkingSpaces": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "petsPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "plotAreaSqm": {
             "format": "double",
@@ -4808,6 +5316,12 @@
               "null"
             ]
           },
+          "roadAccess": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "rooms": {
             "format": "int32",
             "type": [
@@ -4815,8 +5329,34 @@
               "null"
             ]
           },
+          "smokingPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "timezone": {
             "type": "string"
+          },
+          "totalFloors": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "waterSupply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "yearBuilt": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
           }
         },
         "required": [
@@ -5615,6 +6155,30 @@
         ],
         "type": "object"
       },
+      "DocumentTypeView": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameFr": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "nameEn",
+          "nameFr",
+          "sortOrder"
+        ],
+        "type": "object"
+      },
       "DocumentView": {
         "properties": {
           "bytes": {
@@ -5668,6 +6232,113 @@
           "pageCount",
           "bytes",
           "createdAt"
+        ],
+        "type": "object"
+      },
+      "DraftAttachedView": {
+        "properties": {
+          "attached": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "attached"
+        ],
+        "type": "object"
+      },
+      "DraftPhotoView": {
+        "properties": {
+          "fileName": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "fileName",
+          "sizeBytes"
+        ],
+        "type": "object"
+      },
+      "DraftRemovedView": {
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "DraftSummaryView": {
+        "properties": {
+          "coverUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameFr": {
+            "type": "string"
+          },
+          "neighborhood": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "ownerName": {
+            "type": "string"
+          },
+          "photoCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "progress": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "propertyType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ownerId",
+          "ownerName",
+          "nameEn",
+          "nameFr",
+          "neighborhood",
+          "photoCount",
+          "progress",
+          "updatedAt"
         ],
         "type": "object"
       },
@@ -6154,6 +6825,112 @@
         ],
         "type": "object"
       },
+      "Envelope_AdminUserDetail": {
+        "properties": {
+          "data": {
+            "properties": {
+              "grantable": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "overrides": {
+                "items": {
+                  "$ref": "#/components/schemas/AdminUserOverride"
+                },
+                "type": "array"
+              },
+              "owners": {
+                "items": {
+                  "$ref": "#/components/schemas/AdminUserOwner"
+                },
+                "type": "array"
+              },
+              "platformPermissions": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "user": {
+                "$ref": "#/components/schemas/AdminUserSummary"
+              }
+            },
+            "required": [
+              "user",
+              "owners",
+              "platformPermissions",
+              "overrides",
+              "grantable"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_AdminUserList": {
+        "properties": {
+          "data": {
+            "properties": {
+              "counts": {
+                "$ref": "#/components/schemas/AdminUserCounts"
+              },
+              "items": {
+                "items": {
+                  "$ref": "#/components/schemas/AdminUserSummary"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize",
+              "counts"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_AgentAdjustmentView": {
         "properties": {
           "data": {
@@ -6376,6 +7153,36 @@
             "required": [
               "id",
               "status"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_AgentFieldAssistView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "values": {
+                "items": {
+                  "$ref": "#/components/schemas/AgentFieldValue"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "values"
             ],
             "type": "object"
           },
@@ -8408,6 +9215,103 @@
         ],
         "type": "object"
       },
+      "Envelope_DraftAttachedView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "attached": {
+                "format": "int32",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "attached"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_DraftPhotoView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "fileName": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "sizeBytes": {
+                "format": "int32",
+                "type": "integer"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "fileName",
+              "sizeBytes"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_DraftRemovedView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_EvidenceContent": {
         "properties": {
           "data": {
@@ -9403,6 +10307,15 @@
         "properties": {
           "data": {
             "properties": {
+              "addressLine": {
+                "type": "string"
+              },
+              "amenities": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
               "areaSqm": {
                 "format": "double",
                 "type": [
@@ -9471,6 +10384,47 @@
                   "null"
                 ]
               },
+              "effectiveAreaSqm": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "effectiveBathrooms": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "effectiveBedrooms": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "effectiveDocumentType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "effectivePlotAreaSqm": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "effectiveRooms": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "expiresAt": {
                 "format": "date-time",
                 "type": [
@@ -9478,8 +10432,28 @@
                   "null"
                 ]
               },
+              "houseRulesEn": {
+                "type": "string"
+              },
+              "houseRulesFr": {
+                "type": "string"
+              },
               "id": {
                 "type": "string"
+              },
+              "latitude": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "longitude": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
               },
               "moderationGuidance": {
                 "type": [
@@ -9529,6 +10503,12 @@
                   "null"
                 ]
               },
+              "petsPolicy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "photoCount": {
                 "format": "int64",
                 "type": "integer"
@@ -9553,13 +10533,22 @@
                 "type": "string"
               },
               "propertyId": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "propertyNameEn": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "propertyNameFr": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "propertyType": {
                 "type": [
@@ -9595,6 +10584,15 @@
                   "null"
                 ]
               },
+              "smokingPolicy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "standalone": {
+                "type": "boolean"
+              },
               "status": {
                 "type": "string"
               },
@@ -9617,7 +10615,7 @@
               "id",
               "city",
               "ownerId",
-              "propertyId",
+              "standalone",
               "offerKind",
               "status",
               "titleEn",
@@ -9629,9 +10627,11 @@
               "version",
               "createdAt",
               "updatedAt",
-              "propertyNameEn",
-              "propertyNameFr",
               "neighborhood",
+              "addressLine",
+              "amenities",
+              "houseRulesEn",
+              "houseRulesFr",
               "photoCount",
               "contactCount"
             ],
@@ -9679,12 +10679,19 @@
                   "null"
                 ]
               },
+              "missing": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
               "ready": {
                 "type": "boolean"
               }
             },
             "required": [
-              "ready"
+              "ready",
+              "missing"
             ],
             "type": "object"
           },
@@ -9944,7 +10951,10 @@
                 "type": "string"
               },
               "propertyId": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "proposedByUserId": {
                 "type": "string"
@@ -9985,7 +10995,6 @@
               "id",
               "offerId",
               "offerKind",
-              "propertyId",
               "status",
               "titleEn",
               "titleFr",
@@ -11437,7 +12446,10 @@
                       "type": "string"
                     },
                     "propertyId": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "propertyNameEn": {
                       "type": "string"
@@ -11480,7 +12492,6 @@
                     "id",
                     "city",
                     "ownerId",
-                    "propertyId",
                     "offerKind",
                     "status",
                     "titleEn",
@@ -14022,6 +15033,108 @@
         ],
         "type": "object"
       },
+      "Envelope_Page_DraftSummaryView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "coverUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "nameEn": {
+                      "type": "string"
+                    },
+                    "nameFr": {
+                      "type": "string"
+                    },
+                    "neighborhood": {
+                      "type": "string"
+                    },
+                    "ownerId": {
+                      "type": "string"
+                    },
+                    "ownerName": {
+                      "type": "string"
+                    },
+                    "photoCount": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "progress": {
+                      "format": "int32",
+                      "type": "integer"
+                    },
+                    "propertyType": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "updatedAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ownerId",
+                    "ownerName",
+                    "nameEn",
+                    "nameFr",
+                    "neighborhood",
+                    "photoCount",
+                    "progress",
+                    "updatedAt"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_Page_FeedTokenView": {
         "properties": {
           "data": {
@@ -15057,6 +16170,15 @@
               "items": {
                 "items": {
                   "properties": {
+                    "addressLine": {
+                      "type": "string"
+                    },
+                    "amenities": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
                     "areaSqm": {
                       "format": "double",
                       "type": [
@@ -15125,6 +16247,47 @@
                         "null"
                       ]
                     },
+                    "effectiveAreaSqm": {
+                      "format": "double",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "effectiveBathrooms": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "effectiveBedrooms": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "effectiveDocumentType": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "effectivePlotAreaSqm": {
+                      "format": "double",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "effectiveRooms": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
                     "expiresAt": {
                       "format": "date-time",
                       "type": [
@@ -15132,8 +16295,28 @@
                         "null"
                       ]
                     },
+                    "houseRulesEn": {
+                      "type": "string"
+                    },
+                    "houseRulesFr": {
+                      "type": "string"
+                    },
                     "id": {
                       "type": "string"
+                    },
+                    "latitude": {
+                      "format": "double",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "longitude": {
+                      "format": "double",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "moderationGuidance": {
                       "type": [
@@ -15183,6 +16366,12 @@
                         "null"
                       ]
                     },
+                    "petsPolicy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "photoCount": {
                       "format": "int64",
                       "type": "integer"
@@ -15207,13 +16396,22 @@
                       "type": "string"
                     },
                     "propertyId": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "propertyNameEn": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "propertyNameFr": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "propertyType": {
                       "type": [
@@ -15249,6 +16447,15 @@
                         "null"
                       ]
                     },
+                    "smokingPolicy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "standalone": {
+                      "type": "boolean"
+                    },
                     "status": {
                       "type": "string"
                     },
@@ -15271,7 +16478,7 @@
                     "id",
                     "city",
                     "ownerId",
-                    "propertyId",
+                    "standalone",
                     "offerKind",
                     "status",
                     "titleEn",
@@ -15283,9 +16490,11 @@
                     "version",
                     "createdAt",
                     "updatedAt",
-                    "propertyNameEn",
-                    "propertyNameFr",
                     "neighborhood",
+                    "addressLine",
+                    "amenities",
+                    "houseRulesEn",
+                    "houseRulesFr",
                     "photoCount",
                     "contactCount"
                   ],
@@ -16507,6 +17716,12 @@
                         "null"
                       ]
                     },
+                    "availableFrom": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "bathrooms": {
                       "format": "int32",
                       "type": [
@@ -16518,6 +17733,12 @@
                       "format": "int32",
                       "type": [
                         "integer",
+                        "null"
+                      ]
+                    },
+                    "buildingCondition": {
+                      "type": [
+                        "string",
                         "null"
                       ]
                     },
@@ -16542,6 +17763,9 @@
                     "city": {
                       "type": "string"
                     },
+                    "completeness": {
+                      "$ref": "#/components/schemas/PropertyCompleteness"
+                    },
                     "coverMediaId": {
                       "type": [
                         "string",
@@ -16565,11 +17789,25 @@
                       "format": "date-time",
                       "type": "string"
                     },
+                    "depositMonths": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
                     "descriptionEn": {
                       "type": "string"
                     },
                     "descriptionFr": {
                       "type": "string"
+                    },
+                    "distanceToMainRoadM": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     },
                     "documentType": {
                       "type": [
@@ -16583,7 +17821,32 @@
                     "effectiveGuestContactPhone": {
                       "type": "string"
                     },
+                    "electricitySupply": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "fencedPlot": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "floorNumber": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
                     "fromAmount": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "furnishedState": {
                       "type": [
                         "string",
                         "null"
@@ -16594,6 +17857,24 @@
                     },
                     "guestContactPhone": {
                       "type": "string"
+                    },
+                    "hasCamera": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "hasFence": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "hasGuard": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "houseRulesEn": {
                       "type": "string"
@@ -16618,6 +17899,13 @@
                         "null"
                       ]
                     },
+                    "minimumLeaseMonths": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
                     "nameEn": {
                       "type": "string"
                     },
@@ -16633,6 +17921,13 @@
                     },
                     "ownerId": {
                       "type": "string"
+                    },
+                    "parkingSpaces": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     },
                     "pendingRequests": {
                       "format": "int64",
@@ -16665,6 +17960,12 @@
                       "format": "int32",
                       "type": "integer"
                     },
+                    "roadAccess": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "rooms": {
                       "format": "int32",
                       "type": [
@@ -16684,6 +17985,13 @@
                     "timezone": {
                       "type": "string"
                     },
+                    "totalFloors": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
                     "unitCount": {
                       "format": "int64",
                       "type": "integer"
@@ -16702,6 +18010,19 @@
                     "version": {
                       "format": "int32",
                       "type": "integer"
+                    },
+                    "waterSupply": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "yearBuilt": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     }
                   },
                   "required": [
@@ -16732,7 +18053,8 @@
                     "unitCount",
                     "photoCount",
                     "openReservations",
-                    "pendingRequests"
+                    "pendingRequests",
+                    "completeness"
                   ],
                   "type": "object"
                 },
@@ -16782,10 +18104,22 @@
               "items": {
                 "items": {
                   "properties": {
+                    "amenities": {
+                      "items": {
+                        "$ref": "#/components/schemas/PublicAmenityView"
+                      },
+                      "type": "array"
+                    },
                     "areaSqm": {
                       "format": "double",
                       "type": [
                         "number",
+                        "null"
+                      ]
+                    },
+                    "availableFrom": {
+                      "type": [
+                        "string",
                         "null"
                       ]
                     },
@@ -16795,6 +18129,9 @@
                         "integer",
                         "null"
                       ]
+                    },
+                    "city": {
+                      "type": "string"
                     },
                     "coverPhotoUrl": {
                       "type": [
@@ -16808,14 +18145,41 @@
                     "descriptionFr": {
                       "type": "string"
                     },
+                    "furnishedState": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "id": {
                       "type": "string"
+                    },
+                    "latitude": {
+                      "format": "double",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "longitude": {
+                      "format": "double",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "neighborhood": {
                       "type": "string"
                     },
                     "offerKind": {
                       "type": "string"
+                    },
+                    "parkingSpaces": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     },
                     "plotAreaSqm": {
                       "format": "double",
@@ -16873,7 +18237,9 @@
                     "pricePeriod",
                     "propertyNameEn",
                     "propertyNameFr",
-                    "neighborhood"
+                    "neighborhood",
+                    "city",
+                    "amenities"
                   ],
                   "type": "object"
                 },
@@ -19260,6 +20626,53 @@
         ],
         "type": "object"
       },
+      "Envelope_PropertyDraftView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "form": {
+                "type": "object"
+              },
+              "id": {
+                "type": "string"
+              },
+              "ownerId": {
+                "type": "string"
+              },
+              "photos": {
+                "items": {
+                  "$ref": "#/components/schemas/DraftPhotoView"
+                },
+                "type": "array"
+              },
+              "updatedAt": {
+                "format": "date-time",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "ownerId",
+              "form",
+              "photos",
+              "updatedAt"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_PropertyMediaContent": {
         "properties": {
           "data": {
@@ -19502,6 +20915,12 @@
                   "null"
                 ]
               },
+              "availableFrom": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "bathrooms": {
                 "format": "int32",
                 "type": [
@@ -19513,6 +20932,12 @@
                 "format": "int32",
                 "type": [
                   "integer",
+                  "null"
+                ]
+              },
+              "buildingCondition": {
+                "type": [
+                  "string",
                   "null"
                 ]
               },
@@ -19537,6 +20962,9 @@
               "city": {
                 "type": "string"
               },
+              "completeness": {
+                "$ref": "#/components/schemas/PropertyCompleteness"
+              },
               "coverMediaId": {
                 "type": [
                   "string",
@@ -19560,11 +20988,25 @@
                 "format": "date-time",
                 "type": "string"
               },
+              "depositMonths": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "descriptionEn": {
                 "type": "string"
               },
               "descriptionFr": {
                 "type": "string"
+              },
+              "distanceToMainRoadM": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
               },
               "documentType": {
                 "type": [
@@ -19578,7 +21020,32 @@
               "effectiveGuestContactPhone": {
                 "type": "string"
               },
+              "electricitySupply": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fencedPlot": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "floorNumber": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "fromAmount": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "furnishedState": {
                 "type": [
                   "string",
                   "null"
@@ -19589,6 +21056,24 @@
               },
               "guestContactPhone": {
                 "type": "string"
+              },
+              "hasCamera": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "hasFence": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "hasGuard": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
               },
               "houseRulesEn": {
                 "type": "string"
@@ -19613,6 +21098,13 @@
                   "null"
                 ]
               },
+              "minimumLeaseMonths": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "nameEn": {
                 "type": "string"
               },
@@ -19628,6 +21120,13 @@
               },
               "ownerId": {
                 "type": "string"
+              },
+              "parkingSpaces": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
               },
               "pendingRequests": {
                 "format": "int64",
@@ -19660,6 +21159,12 @@
                 "format": "int32",
                 "type": "integer"
               },
+              "roadAccess": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "rooms": {
                 "format": "int32",
                 "type": [
@@ -19679,6 +21184,13 @@
               "timezone": {
                 "type": "string"
               },
+              "totalFloors": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "unitCount": {
                 "format": "int64",
                 "type": "integer"
@@ -19697,6 +21209,19 @@
               "version": {
                 "format": "int32",
                 "type": "integer"
+              },
+              "waterSupply": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "yearBuilt": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -19727,7 +21252,8 @@
               "unitCount",
               "photoCount",
               "openReservations",
-              "pendingRequests"
+              "pendingRequests",
+              "completeness"
             ],
             "type": "object"
           },
@@ -19749,10 +21275,22 @@
         "properties": {
           "data": {
             "properties": {
+              "amenities": {
+                "items": {
+                  "$ref": "#/components/schemas/PublicAmenityView"
+                },
+                "type": "array"
+              },
               "areaSqm": {
                 "format": "double",
                 "type": [
                   "number",
+                  "null"
+                ]
+              },
+              "availableFrom": {
+                "type": [
+                  "string",
                   "null"
                 ]
               },
@@ -19770,13 +21308,42 @@
                   "null"
                 ]
               },
+              "buildingCondition": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "city": {
+                "type": "string"
+              },
+              "depositMonths": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "descriptionEn": {
                 "type": "string"
               },
               "descriptionFr": {
                 "type": "string"
               },
+              "distanceToMainRoadM": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
               "documentType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "electricitySupply": {
                 "type": [
                   "string",
                   "null"
@@ -19789,8 +21356,72 @@
                   "null"
                 ]
               },
+              "fencedPlot": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "floorNumber": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "furnishedState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hasCamera": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "hasFence": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "hasGuard": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "houseRulesEn": {
+                "type": "string"
+              },
+              "houseRulesFr": {
+                "type": "string"
+              },
               "id": {
                 "type": "string"
+              },
+              "latitude": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "longitude": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "minimumLeaseMonths": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
               },
               "neighborhood": {
                 "type": "string"
@@ -19800,6 +21431,29 @@
               },
               "ownerDisplayName": {
                 "type": "string"
+              },
+              "ownerSince": {
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ownerVerified": {
+                "type": "boolean"
+              },
+              "parkingSpaces": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "petsPolicy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "photos": {
                 "items": {
@@ -19845,10 +21499,22 @@
                   "null"
                 ]
               },
+              "roadAccess": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "rooms": {
                 "format": "int32",
                 "type": [
                   "integer",
+                  "null"
+                ]
+              },
+              "smokingPolicy": {
+                "type": [
+                  "string",
                   "null"
                 ]
               },
@@ -19857,6 +21523,26 @@
               },
               "titleFr": {
                 "type": "string"
+              },
+              "totalFloors": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "waterSupply": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "yearBuilt": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -19872,6 +21558,11 @@
               "propertyNameFr",
               "neighborhood",
               "ownerDisplayName",
+              "ownerVerified",
+              "city",
+              "amenities",
+              "houseRulesEn",
+              "houseRulesFr",
               "photos"
             ],
             "type": "object"
@@ -21975,6 +23666,49 @@
         ],
         "type": "object"
       },
+      "Envelope_Vec_DocumentTypeView": {
+        "properties": {
+          "data": {
+            "items": {
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "nameEn": {
+                  "type": "string"
+                },
+                "nameFr": {
+                  "type": "string"
+                },
+                "sortOrder": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "code",
+                "nameEn",
+                "nameFr",
+                "sortOrder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_Vec_EvidenceView": {
         "properties": {
           "data": {
@@ -23405,6 +25139,12 @@
               "null"
             ]
           },
+          "availableFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "bathrooms": {
             "format": "int32",
             "type": [
@@ -23416,6 +25156,12 @@
             "format": "int32",
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "buildingCondition": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -23437,13 +25183,52 @@
               "null"
             ]
           },
+          "depositMonths": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "descriptionEn": {
             "type": "string"
           },
           "descriptionFr": {
             "type": "string"
           },
+          "distanceToMainRoadM": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "documentType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "electricitySupply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fencedPlot": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "floorNumber": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "furnishedState": {
             "type": [
               "string",
               "null"
@@ -23454,6 +25239,24 @@
           },
           "guestContactPhone": {
             "type": "string"
+          },
+          "hasCamera": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasFence": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasGuard": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "houseRulesEn": {
             "type": "string"
@@ -23475,6 +25278,13 @@
               "null"
             ]
           },
+          "minimumLeaseMonths": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "nameEn": {
             "type": "string"
           },
@@ -23483,6 +25293,13 @@
           },
           "neighborhood": {
             "type": "string"
+          },
+          "parkingSpaces": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "petsPolicy": {
             "type": [
@@ -23503,6 +25320,12 @@
               "null"
             ]
           },
+          "roadAccess": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "rooms": {
             "format": "int32",
             "type": [
@@ -23513,6 +25336,26 @@
           "smokingPolicy": {
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "totalFloors": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "waterSupply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "yearBuilt": {
+            "format": "int32",
+            "type": [
+              "integer",
               "null"
             ]
           }
@@ -24575,6 +26418,15 @@
       },
       "OfferOwnerView": {
         "properties": {
+          "addressLine": {
+            "type": "string"
+          },
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "areaSqm": {
             "format": "double",
             "type": [
@@ -24643,6 +26495,47 @@
               "null"
             ]
           },
+          "effectiveAreaSqm": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "effectiveBathrooms": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "effectiveBedrooms": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "effectiveDocumentType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effectivePlotAreaSqm": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "effectiveRooms": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "expiresAt": {
             "format": "date-time",
             "type": [
@@ -24650,8 +26543,28 @@
               "null"
             ]
           },
+          "houseRulesEn": {
+            "type": "string"
+          },
+          "houseRulesFr": {
+            "type": "string"
+          },
           "id": {
             "type": "string"
+          },
+          "latitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "moderationGuidance": {
             "type": [
@@ -24701,6 +26614,12 @@
               "null"
             ]
           },
+          "petsPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "photoCount": {
             "format": "int64",
             "type": "integer"
@@ -24725,13 +26644,22 @@
             "type": "string"
           },
           "propertyId": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "propertyNameEn": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "propertyNameFr": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "propertyType": {
             "type": [
@@ -24767,6 +26695,15 @@
               "null"
             ]
           },
+          "smokingPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "standalone": {
+            "type": "boolean"
+          },
           "status": {
             "type": "string"
           },
@@ -24789,7 +26726,7 @@
           "id",
           "city",
           "ownerId",
-          "propertyId",
+          "standalone",
           "offerKind",
           "status",
           "titleEn",
@@ -24801,9 +26738,11 @@
           "version",
           "createdAt",
           "updatedAt",
-          "propertyNameEn",
-          "propertyNameFr",
           "neighborhood",
+          "addressLine",
+          "amenities",
+          "houseRulesEn",
+          "houseRulesFr",
           "photoCount",
           "contactCount"
         ],
@@ -24867,12 +26806,19 @@
               "null"
             ]
           },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "ready": {
             "type": "boolean"
           }
         },
         "required": [
-          "ready"
+          "ready",
+          "missing"
         ],
         "type": "object"
       },
@@ -25193,7 +27139,10 @@
             "type": "string"
           },
           "propertyId": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "proposedByUserId": {
             "type": "string"
@@ -25234,7 +27183,6 @@
           "id",
           "offerId",
           "offerKind",
-          "propertyId",
           "status",
           "titleEn",
           "titleFr",
@@ -27306,6 +29254,25 @@
         ],
         "type": "object"
       },
+      "PropertyCompleteness": {
+        "properties": {
+          "missing": {
+            "items": {
+              "$ref": "#/components/schemas/CompletenessIssue"
+            },
+            "type": "array"
+          },
+          "percentage": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "percentage",
+          "missing"
+        ],
+        "type": "object"
+      },
       "PropertyDetailView": {
         "properties": {
           "amenities": {
@@ -27368,6 +29335,37 @@
           "media",
           "unitTypes",
           "ratePlans"
+        ],
+        "type": "object"
+      },
+      "PropertyDraftView": {
+        "properties": {
+          "form": {
+            "type": "object"
+          },
+          "id": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/DraftPhotoView"
+            },
+            "type": "array"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ownerId",
+          "form",
+          "photos",
+          "updatedAt"
         ],
         "type": "object"
       },
@@ -27722,6 +29720,12 @@
               "null"
             ]
           },
+          "availableFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "bathrooms": {
             "format": "int32",
             "type": [
@@ -27733,6 +29737,12 @@
             "format": "int32",
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "buildingCondition": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -27757,6 +29767,9 @@
           "city": {
             "type": "string"
           },
+          "completeness": {
+            "$ref": "#/components/schemas/PropertyCompleteness"
+          },
           "coverMediaId": {
             "type": [
               "string",
@@ -27780,11 +29793,25 @@
             "format": "date-time",
             "type": "string"
           },
+          "depositMonths": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "descriptionEn": {
             "type": "string"
           },
           "descriptionFr": {
             "type": "string"
+          },
+          "distanceToMainRoadM": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "documentType": {
             "type": [
@@ -27798,7 +29825,32 @@
           "effectiveGuestContactPhone": {
             "type": "string"
           },
+          "electricitySupply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fencedPlot": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "floorNumber": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "fromAmount": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "furnishedState": {
             "type": [
               "string",
               "null"
@@ -27809,6 +29861,24 @@
           },
           "guestContactPhone": {
             "type": "string"
+          },
+          "hasCamera": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasFence": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasGuard": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "houseRulesEn": {
             "type": "string"
@@ -27833,6 +29903,13 @@
               "null"
             ]
           },
+          "minimumLeaseMonths": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "nameEn": {
             "type": "string"
           },
@@ -27848,6 +29925,13 @@
           },
           "ownerId": {
             "type": "string"
+          },
+          "parkingSpaces": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "pendingRequests": {
             "format": "int64",
@@ -27880,6 +29964,12 @@
             "format": "int32",
             "type": "integer"
           },
+          "roadAccess": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "rooms": {
             "format": "int32",
             "type": [
@@ -27899,6 +29989,13 @@
           "timezone": {
             "type": "string"
           },
+          "totalFloors": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "unitCount": {
             "format": "int64",
             "type": "integer"
@@ -27917,6 +30014,19 @@
           "version": {
             "format": "int32",
             "type": "integer"
+          },
+          "waterSupply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "yearBuilt": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
           }
         },
         "required": [
@@ -27947,7 +30057,8 @@
           "unitCount",
           "photoCount",
           "openReservations",
-          "pendingRequests"
+          "pendingRequests",
+          "completeness"
         ],
         "type": "object"
       },
@@ -27968,12 +30079,59 @@
         ],
         "type": "object"
       },
+      "PublicAmenityView": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "groupCode": {
+            "type": "string"
+          },
+          "groupNameEn": {
+            "type": "string"
+          },
+          "groupNameFr": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameFr": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "nameEn",
+          "nameFr",
+          "groupCode",
+          "groupNameEn",
+          "groupNameFr",
+          "icon"
+        ],
+        "type": "object"
+      },
       "PublicOfferDetail": {
         "properties": {
+          "amenities": {
+            "items": {
+              "$ref": "#/components/schemas/PublicAmenityView"
+            },
+            "type": "array"
+          },
           "areaSqm": {
             "format": "double",
             "type": [
               "number",
+              "null"
+            ]
+          },
+          "availableFrom": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -27991,13 +30149,42 @@
               "null"
             ]
           },
+          "buildingCondition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "city": {
+            "type": "string"
+          },
+          "depositMonths": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "descriptionEn": {
             "type": "string"
           },
           "descriptionFr": {
             "type": "string"
           },
+          "distanceToMainRoadM": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "documentType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "electricitySupply": {
             "type": [
               "string",
               "null"
@@ -28010,8 +30197,72 @@
               "null"
             ]
           },
+          "fencedPlot": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "floorNumber": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "furnishedState": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hasCamera": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasFence": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasGuard": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "houseRulesEn": {
+            "type": "string"
+          },
+          "houseRulesFr": {
+            "type": "string"
+          },
           "id": {
             "type": "string"
+          },
+          "latitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "minimumLeaseMonths": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "neighborhood": {
             "type": "string"
@@ -28021,6 +30272,29 @@
           },
           "ownerDisplayName": {
             "type": "string"
+          },
+          "ownerSince": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ownerVerified": {
+            "type": "boolean"
+          },
+          "parkingSpaces": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "petsPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "photos": {
             "items": {
@@ -28066,10 +30340,22 @@
               "null"
             ]
           },
+          "roadAccess": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "rooms": {
             "format": "int32",
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "smokingPolicy": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -28078,6 +30364,26 @@
           },
           "titleFr": {
             "type": "string"
+          },
+          "totalFloors": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "waterSupply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "yearBuilt": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
           }
         },
         "required": [
@@ -28093,16 +30399,33 @@
           "propertyNameFr",
           "neighborhood",
           "ownerDisplayName",
+          "ownerVerified",
+          "city",
+          "amenities",
+          "houseRulesEn",
+          "houseRulesFr",
           "photos"
         ],
         "type": "object"
       },
       "PublicOfferItem": {
         "properties": {
+          "amenities": {
+            "items": {
+              "$ref": "#/components/schemas/PublicAmenityView"
+            },
+            "type": "array"
+          },
           "areaSqm": {
             "format": "double",
             "type": [
               "number",
+              "null"
+            ]
+          },
+          "availableFrom": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -28112,6 +30435,9 @@
               "integer",
               "null"
             ]
+          },
+          "city": {
+            "type": "string"
           },
           "coverPhotoUrl": {
             "type": [
@@ -28125,14 +30451,41 @@
           "descriptionFr": {
             "type": "string"
           },
+          "furnishedState": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "id": {
             "type": "string"
+          },
+          "latitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "neighborhood": {
             "type": "string"
           },
           "offerKind": {
             "type": "string"
+          },
+          "parkingSpaces": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "plotAreaSqm": {
             "format": "double",
@@ -28190,7 +30543,9 @@
           "pricePeriod",
           "propertyNameEn",
           "propertyNameFr",
-          "neighborhood"
+          "neighborhood",
+          "city",
+          "amenities"
         ],
         "type": "object"
       },
@@ -29499,6 +31854,17 @@
         ],
         "type": "object"
       },
+      "SaveDraftInput": {
+        "properties": {
+          "form": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "form"
+        ],
+        "type": "object"
+      },
       "SavedCatalogItem": {
         "properties": {
           "code": {
@@ -29975,6 +32341,20 @@
         "required": [
           "permission",
           "effect"
+        ],
+        "type": "object"
+      },
+      "SetPlatformPermissions": {
+        "properties": {
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "permissions"
         ],
         "type": "object"
       },
@@ -30958,6 +33338,21 @@
       },
       "UpdateOfferInput": {
         "properties": {
+          "addressLine": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "areaSqm": {
             "format": "double",
             "type": [
@@ -31007,6 +33402,50 @@
             "format": "int32",
             "type": "integer"
           },
+          "houseRulesEn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "houseRulesFr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "neighborhood": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offerKind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "petsPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "plotAreaSqm": {
             "format": "double",
             "type": [
@@ -31026,10 +33465,28 @@
               "null"
             ]
           },
+          "propertyId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "propertyType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "rooms": {
             "format": "int32",
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "smokingPolicy": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -42824,6 +45281,219 @@
         ]
       }
     },
+    "/api/admin/users": {
+      "get": {
+        "operationId": "admin_users_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "role",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdminUserList"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin_users"
+        ]
+      }
+    },
+    "/api/admin/users/{userId}": {
+      "get": {
+        "operationId": "admin_users_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdminUserDetail"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin_users"
+        ]
+      }
+    },
+    "/api/admin/users/{userId}/platform-permissions": {
+      "put": {
+        "operationId": "admin_users_set_platform_permissions",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPlatformPermissions"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdminUserDetail"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin_users"
+        ]
+      }
+    },
     "/api/guest/amendments/{amendmentId}/accept": {
       "post": {
         "operationId": "amendments_accept",
@@ -46986,6 +49656,81 @@
         ]
       }
     },
+    "/api/owner/agent/field-assist": {
+      "post": {
+        "operationId": "owner_agent_field_assist",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentFieldAssistInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AgentFieldAssistView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "handler_assist"
+        ]
+      }
+    },
     "/api/owner/agent/status": {
       "get": {
         "operationId": "owner_agent_status",
@@ -50056,6 +52801,61 @@
         ],
         "tags": [
           "notifications"
+        ]
+      }
+    },
+    "/api/owner/offers/{offerId}": {
+      "get": {
+        "operationId": "owner_offer_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferOwnerView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
         ]
       }
     },
@@ -53257,7 +56057,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope_OfferRevisionPhotoView"
+                  "$ref": "#/components/schemas/Envelope_OfferRevisionView"
                 }
               }
             },
@@ -54618,6 +57418,63 @@
         ],
         "tags": [
           "owner"
+        ]
+      }
+    },
+    "/api/owner/post-drafts": {
+      "get": {
+        "operationId": "owner_post_drafts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_OfferOwnerView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
         ]
       }
     },
@@ -57086,6 +59943,522 @@
         ],
         "tags": [
           "unit_types"
+        ]
+      }
+    },
+    "/api/owner/property-draft-photos/{photoId}": {
+      "delete": {
+        "operationId": "owner_property_draft_photo_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "photoId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_DraftRemovedView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "drafts::handler"
+        ]
+      }
+    },
+    "/api/owner/property-drafts": {
+      "get": {
+        "operationId": "owner_property_drafts_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_DraftSummaryView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "drafts::handler"
+        ]
+      },
+      "post": {
+        "operationId": "owner_property_draft_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDraftInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_PropertyDraftView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "drafts::handler"
+        ]
+      }
+    },
+    "/api/owner/property-drafts/{draftId}": {
+      "delete": {
+        "operationId": "owner_property_draft_discard",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draftId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_DraftRemovedView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "drafts::handler"
+        ]
+      },
+      "get": {
+        "operationId": "owner_property_draft_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draftId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_PropertyDraftView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "drafts::handler"
+        ]
+      },
+      "put": {
+        "operationId": "owner_property_draft_save",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draftId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveDraftInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_PropertyDraftView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "drafts::handler"
+        ]
+      }
+    },
+    "/api/owner/property-drafts/{draftId}/attach": {
+      "post": {
+        "operationId": "owner_property_draft_attach",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draftId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttachDraftInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_DraftAttachedView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "drafts::handler"
+        ]
+      }
+    },
+    "/api/owner/property-drafts/{draftId}/photos": {
+      "post": {
+        "operationId": "owner_property_draft_photo_add",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draftId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddDraftPhotoInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_DraftPhotoView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "drafts::handler"
         ]
       }
     },
@@ -59656,6 +63029,31 @@
           },
           {
             "in": "query",
+            "name": "furnished",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "parkingMin",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "amenities",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "areaMin",
             "required": false,
             "schema": {
@@ -60357,6 +63755,26 @@
         },
         "tags": [
           "reviews"
+        ]
+      }
+    },
+    "/api/public/property-document-types": {
+      "get": {
+        "operationId": "public_property_document_types",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_DocumentTypeView"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "property_types"
         ]
       }
     },

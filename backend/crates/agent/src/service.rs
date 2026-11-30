@@ -36,8 +36,11 @@ pub(crate) fn own_task(actor: &Actor, row: Option<TaskRow>) -> Result<TaskRow> {
     Ok(row)
 }
 
-fn clean_request(value: &str) -> Result<String> {
+fn clean_request(value: &str, has_attachments: bool, locale: &str) -> Result<String> {
     let text = value.trim();
+    if text.is_empty() && has_attachments {
+        return Ok(if locale == "fr" { PHOTOS_ONLY_REQUEST_FR } else { PHOTOS_ONLY_REQUEST_EN }.to_string());
+    }
     if text.is_empty() {
         return Err(Error::bad_request(AGENT_REQUEST_REQUIRED));
     }
@@ -53,7 +56,8 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentCreateTaskInput)
     if !config.configured() {
         return Err(Error::conflict(AGENT_NOT_CONFIGURED));
     }
-    let request = clean_request(&input.request)?;
+    let locale = if input.locale.as_deref() == Some("fr") { "fr" } else { "en" };
+    let request = clean_request(&input.request, !input.attachments.is_empty(), locale)?;
     let pool = kernel.db.pool();
     if !actor.access.is_member_of(&input.owner_id) {
         return Err(Error::not_found(AGENT_TASK_NOT_FOUND));
@@ -74,7 +78,6 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentCreateTaskInput)
     if let Some(offer_id) = input.offer_id.as_deref() {
         domain::announcements::offer_detail(kernel, actor, &input.owner_id, offer_id).await?;
     }
-    let locale = if input.locale.as_deref() == Some("fr") { "fr" } else { "en" };
     let task_id = new_id("agent-task");
     let stored = crate::attachments::store_all(&kernel.storage, actor.city, &input.attachments).await?;
     let mut tx = match pool.begin().await {

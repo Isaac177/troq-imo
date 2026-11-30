@@ -20,14 +20,14 @@ export default function PostReviewBody({ view }: Props) {
     [t('kind'), view.labels.kind(post.offerKind)],
     [t('price'), view.labels.price(post)],
     [t('location'), post.neighborhood],
-    [t('area'), post.areaSqm],
-    [t('plotArea'), post.plotAreaSqm],
-    [t('bedrooms'), post.bedrooms],
-    [t('bathrooms'), post.bathrooms],
+    [t('area'), post.effectiveAreaSqm],
+    [t('plotArea'), post.effectivePlotAreaSqm],
+    [t('bedrooms'), post.effectiveBedrooms],
+    [t('bathrooms'), post.effectiveBathrooms],
     [t('furnished'), detail.furnishedState],
     [t('parking'), detail.parkingSpaces],
     [t('availableFrom'), detail.availableFrom ? detail.availableFrom.split('-').reverse().join('/') : null],
-    [t('houseRules'), detail.houseRulesEn || detail.houseRulesFr],
+    [t('houseRules'), post.houseRulesEn || post.houseRulesFr],
   ].filter(([, value]) => value);
   return (
     <div className="flex flex-col gap-4">

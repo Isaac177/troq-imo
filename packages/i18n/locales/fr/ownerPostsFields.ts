@@ -20,4 +20,7 @@ export const ownerPostsFields = {
   draftSaved: 'Brouillon enregistré',
   draftFailed: 'Le brouillon n’a pas pu être enregistré. Vérifiez votre connexion.',
   sectionRules: 'Règles de la maison',
+  noProperty: 'Sans bien',
+  petsOptions: { NOT_ALLOWED: 'Non autorisés', ALLOWED: 'Autorisés', ON_REQUEST: 'Sur demande' },
+  smokingOptions: { NOT_ALLOWED: 'Interdit', ALLOWED: 'Autorisé' },
 };

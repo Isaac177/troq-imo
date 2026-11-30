@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSession } from '@mungini/session';
 import { listPropertyDrafts } from '@/services/properties/propertyDraft.api';
+import { listPostDrafts } from '@/services/posts/posts.api';
 import { onDraftsChanged } from '@/utils/properties/draftEvents';
 
 export const useDraftCount = (enabled: boolean) => {
@@ -18,8 +19,8 @@ export const useDraftCount = (enabled: boolean) => {
       return;
     }
     let active = true;
-    void listPropertyDrafts(client, 1, 1).then((result) => {
-      if (active && result.data) setCount(result.data.total);
+    void Promise.all([listPropertyDrafts(client, 1, 1), listPostDrafts(client, 1, 1)]).then(([properties, posts]) => {
+      if (active) setCount((properties.data?.total ?? 0) + (posts.data?.total ?? 0));
     }).catch(() => undefined);
     return () => {
       active = false;

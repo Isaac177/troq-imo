@@ -12,6 +12,8 @@ pub const CANCELLED: &str = "CANCELLED";
 
 pub const STATUSES: [&str; 7] = [QUEUED, WORKING, NEEDS_INFORMATION, READY_FOR_REVIEW, COMPLETED, FAILED, CANCELLED];
 pub const REQUEST_LIMIT: usize = 4000;
+pub const PHOTOS_ONLY_REQUEST_EN: &str = "Create a post from the attached photos.";
+pub const PHOTOS_ONLY_REQUEST_FR: &str = "Créer une annonce à partir des photos jointes.";
 pub const ANSWER_LIMIT: usize = 2000;
 pub const ATTACHMENT_LIMIT: usize = 6;
 

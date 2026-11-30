@@ -29,6 +29,21 @@ fn post_fields() -> Value {
     })
 }
 
+fn standalone_fields() -> Value {
+    json!({
+        "propertyType": { "type": "string", "description": "Code from get_property_type_catalog. Needed when the post has no property." },
+        "neighborhood": { "type": "string" },
+        "addressLine": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "amenities": { "type": "array", "items": { "type": "string" } },
+        "houseRulesEn": { "type": "string" },
+        "houseRulesFr": { "type": "string" },
+        "petsPolicy": { "type": "string", "enum": ["NOT_ALLOWED", "ALLOWED", "ON_REQUEST"] },
+        "smokingPolicy": { "type": "string", "enum": ["NOT_ALLOWED", "ALLOWED"] },
+    })
+}
+
 fn evidence_schema() -> Value {
     json!({
         "type": "object",
@@ -104,14 +119,17 @@ pub fn definitions() -> Vec<Value> {
         ),
         tool(
             "create_post_draft",
-            "Create a sale or long-term rental post draft on a property. Use only facts the owner stated. Ask for a missing price unless the owner says the price is on request; never invent one. A live post of the other kind on the same property blocks this, and the answer names the blocking post.",
-            merged(json!({ "propertyId": { "type": "string" }, "offerKind": { "type": "string", "enum": ["sale", "rent_long"] } }), post_fields()),
+            "Create a sale or long-term rental post draft, on a property or standalone. Use standalone for a post built from photos or from the owner's words with no registered property, even when the photos are the only input. Set standalone to true, or give no propertyId and attach no property, to create a post with no registered property: it then needs propertyType and neighborhood and carries its own location, amenities and rules. A post on a property never repeats the facts the property already holds. Use only facts the owner stated. Ask for a missing price unless the owner says the price is on request; never invent one. A live post of the other kind on the same property blocks this, and the answer names the blocking post.",
+            merged(
+                merged(json!({ "propertyId": { "type": "string" }, "standalone": { "type": "boolean" }, "offerKind": { "type": "string", "enum": ["sale", "rent_long"] } }), post_fields()),
+                standalone_fields(),
+            ),
             &["offerKind", "titleEn", "titleFr"],
         ),
         tool(
             "update_post_draft",
             "Change fields of a post. A draft is edited in place. A live post is never overwritten: the change becomes a pending revision, the live post stays visible, and a reviewer decides. Tell the owner the change is waiting for review. Defaults to the post attached to the task.",
-            merged(json!({ "offerId": { "type": "string" } }), post_fields()),
+            merged(merged(json!({ "offerId": { "type": "string" } }), post_fields()), standalone_fields()),
             &[],
         ),
         tool(

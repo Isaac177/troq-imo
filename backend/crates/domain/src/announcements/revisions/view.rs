@@ -81,7 +81,7 @@ pub struct OfferRevisionView {
     pub id: String,
     pub offer_id: String,
     pub offer_kind: String,
-    pub property_id: String,
+    pub property_id: Option<String>,
     pub status: String,
     pub title_en: String,
     pub title_fr: String,
@@ -135,7 +135,7 @@ impl OfferRevisionRow {
     pub fn into_view(
         self,
         offer_kind: String,
-        property_id: String,
+        property_id: Option<String>,
         photos: Vec<OfferRevisionPhotoView>,
     ) -> OfferRevisionView {
         OfferRevisionView {

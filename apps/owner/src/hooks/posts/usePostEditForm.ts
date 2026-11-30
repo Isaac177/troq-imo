@@ -8,6 +8,7 @@ import type { Post } from '@/types/posts/posts';
 import type { Revision } from '@/types/posts/revisions';
 import { EMPTY_FIELDS, fieldsBody, fieldsFromAd, fieldsFromRevision, usePostFields } from '@/hooks/posts/usePostFields';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
+import { usePostDocumentTypes } from '@/hooks/posts/usePostDocumentTypes';
 import { useFieldEvidence } from '@/hooks/assistant/useFieldEvidence';
 import { usePhotoManager } from '@/hooks/media/usePhotoManager';
 
@@ -23,6 +24,7 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
   const editable = isLive || EDITABLE.includes(post.status);
   const fields = usePostFields(isLive ? EMPTY_FIELDS : fieldsFromAd(post));
   const badges = useFieldEvidence('offer', post.id);
+  const documents = usePostDocumentTypes(fields.values.documentType);
   const [product, setProduct] = useState<ProductSummary | null>(null);
   const [revision, setRevision] = useState<Revision | null>(null);
   const [loading, setLoading] = useState(isLive);
@@ -179,6 +181,7 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
 
   return {
     labels, fields,
+    documentOptions: documents.options, documentPlaceholder: documents.placeholder,
     visible: (field: string) => Boolean(propertyType?.fields.includes(field)),
     editable, isLive, revision, loading, busy, error, notice, badges,
     dirty: JSON.stringify(base) !== JSON.stringify(fields.values),

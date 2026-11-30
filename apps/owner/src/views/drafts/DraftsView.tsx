@@ -1,5 +1,5 @@
 import { FilePen, Plus } from 'lucide-react';
-import { Button, ConfirmDialog, EmptyState, Pagination, Section, Skeleton } from '@mungini/ui-web';
+import { Button, ConfirmDialog, EmptyState, Pagination, Section, Skeleton, UnderlineTabs } from '@mungini/ui-web';
 import DraftRow from '@/components/drafts/DraftRow';
 import { useDrafts } from '@/hooks/drafts/useDrafts';
 
@@ -14,6 +14,7 @@ export default function DraftsView() {
         description={labels.subtitle}
         actions={<Button variant="primary" size="sm" icon={<Plus />} collapseLabel aria-label={labels.newProperty} title={labels.newProperty} onClick={view.create}>{labels.newProperty}</Button>}
       >
+        <UnderlineTabs items={view.tabs} value={view.tab} onChange={view.chooseTab} ariaLabel={labels.tabsAria} className="px-3 md:px-4" />
         {view.error ? <p role="alert" className="px-3 pt-3 text-label text-destructive md:px-4">{view.error}</p> : null}
         {view.notice ? <p role="status" className="px-3 pt-3 text-label text-muted-foreground md:px-4">{view.notice}</p> : null}
         {view.loading && view.rows.length === 0 ? (
@@ -46,8 +47,8 @@ export default function DraftsView() {
                 coverUrl={row.coverUrl}
                 continueLabel={labels.continue}
                 discardLabel={labels.discard}
-                onOpen={() => view.open(row.source)}
-                onDiscard={() => view.askDiscard(row.source)}
+                onOpen={row.open}
+                onDiscard={row.discard}
               />
             ))}
           </ul>

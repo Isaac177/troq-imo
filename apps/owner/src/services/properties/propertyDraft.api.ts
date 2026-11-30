@@ -28,7 +28,7 @@ export const listPropertyDrafts = async (client: SessionClient, page: number, pa
 };
 
 export const createPropertyDraft = async (client: SessionClient, ownerId: string, form: Record<string, unknown>): Promise<DraftResult<PropertyDraft>> => {
-  const response = await client.api.POST('/api/owner/property-drafts', { body: { ownerId, form } });
+  const response = await client.api.POST('/api/owner/property-drafts', { body: { ownerId, form: form as Record<string, never> } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };
@@ -40,7 +40,7 @@ export const getPropertyDraft = async (client: SessionClient, draftId: string): 
 };
 
 export const savePropertyDraft = async (client: SessionClient, draftId: string, form: Record<string, unknown>): Promise<DraftResult<true>> => {
-  const response = await client.api.PUT('/api/owner/property-drafts/{draftId}', { params: { path: { draftId } }, body: { form } });
+  const response = await client.api.PUT('/api/owner/property-drafts/{draftId}', { params: { path: { draftId } }, body: { form: form as Record<string, never> } });
   if (response.error || !response.data) return fail(response.error);
   return { data: true, error: null };
 };

@@ -13,7 +13,23 @@ pub const COLUMNS: &str = r#"o.id, o.city_id, o.owner_id, o.property_id, o.offer
     o.bedrooms, o.bathrooms, o.rooms, o.document_type, o.expires_at, o.published_at, o.paused_at,
     o.removed_at, o.reminder_sent_at, o.moderation_reason_code, o.moderation_guidance, o.version,
     o.created_at, o.updated_at,
-    p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr, p.property_type, p.neighborhood,
+    p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr,
+    COALESCE(o.property_type, p.property_type) AS property_type,
+    COALESCE(NULLIF(o.neighborhood, ''), p.neighborhood, '') AS neighborhood,
+    COALESCE(NULLIF(o.address_line, ''), p."addressLine", '') AS address_line,
+    COALESCE(o.latitude::float8, p.latitude::float8) AS latitude,
+    COALESCE(o.longitude::float8, p.longitude::float8) AS longitude,
+    CASE WHEN o.property_id IS NULL THEN o.amenities ELSE p.amenities END AS amenities,
+    COALESCE(NULLIF(o.house_rules_en, ''), p."houseRulesEn", '') AS house_rules_en,
+    COALESCE(NULLIF(o.house_rules_fr, ''), p."houseRulesFr", '') AS house_rules_fr,
+    COALESCE(o.pets_policy, p."petsPolicy") AS pets_policy,
+    COALESCE(o.smoking_policy, p."smokingPolicy") AS smoking_policy,
+    COALESCE(o.area_sqm::float8, p.area_sqm::float8) AS effective_area_sqm,
+    COALESCE(o.plot_area_sqm::float8, p.plot_area_sqm::float8) AS effective_plot_area_sqm,
+    COALESCE(o.bedrooms, p.bedrooms) AS effective_bedrooms,
+    COALESCE(o.bathrooms, p.bathrooms) AS effective_bathrooms,
+    COALESCE(o.rooms, p.rooms) AS effective_rooms,
+    COALESCE(o.document_type, p.document_type) AS effective_document_type,
     (SELECT COUNT(*) FROM offer_media m WHERE m.offer_id = o.id AND m.status = 'READY') AS photo_count,
     (SELECT COUNT(*) FROM offer_contact_reveals r WHERE r.offer_id = o.id) AS contact_count,
     conflict.id AS conflicting_offer_id,
@@ -23,7 +39,7 @@ pub const COLUMNS: &str = r#"o.id, o.city_id, o.owner_id, o.property_id, o.offer
     pending.version AS pending_revision_version,
     pending.created_at AS pending_revision_created_at"#;
 
-const CONFLICT_JOIN: &str = r#" LEFT JOIN LATERAL (
+pub(super) const CONFLICT_JOIN: &str = r#" LEFT JOIN LATERAL (
         SELECT b.id, b.offer_kind, b.status FROM offers b
         WHERE b.property_id = o.property_id AND b.id <> o.id AND b.offer_kind <> o.offer_kind
           AND b.status IN ('LIVE', 'PENDING', 'PAUSED')
@@ -45,7 +61,7 @@ pub async fn list(
 ) -> Result<(Vec<OfferOwnerRow>, i64)> {
     let search = clean_search(query.q.as_deref());
     let mut total = QueryBuilder::<Postgres>::new(
-        "SELECT COUNT(*) FROM offers o JOIN stay_properties p ON p.id = o.property_id WHERE o.city_id = ",
+        "SELECT COUNT(*) FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id WHERE o.city_id = ",
     );
     total
         .push_bind(city.code())
@@ -55,7 +71,7 @@ pub async fn list(
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
 
     let mut items = QueryBuilder::<Postgres>::new(format!(
-        "SELECT {COLUMNS} FROM offers o JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.city_id = "
+        "SELECT {COLUMNS} FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.city_id = "
     ));
     items
         .push_bind(city.code())
@@ -114,7 +130,7 @@ pub async fn find_owned(
     owner_id: &str,
     offer_id: &str,
 ) -> Result<Option<OfferOwnerRow>> {
-    let sql = format!("SELECT {COLUMNS} FROM offers o JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.id = $1 AND o.owner_id = $2");
+    let sql = format!("SELECT {COLUMNS} FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.id = $1 AND o.owner_id = $2");
     Ok(sqlx::query_as::<_, OfferOwnerRow>(&sql)
         .bind(offer_id)
         .bind(owner_id)
@@ -123,7 +139,7 @@ pub async fn find_owned(
 }
 
 pub async fn find(pool: &PgPool, offer_id: &str) -> Result<Option<OfferOwnerRow>> {
-    let sql = format!("SELECT {COLUMNS} FROM offers o JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.id = $1");
+    let sql = format!("SELECT {COLUMNS} FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.id = $1");
     Ok(sqlx::query_as::<_, OfferOwnerRow>(&sql)
         .bind(offer_id)
         .fetch_optional(pool)
@@ -135,7 +151,7 @@ pub async fn lock(
     offer_id: &str,
 ) -> Result<Option<OfferOwnerRow>> {
     let sql = format!(
-        "SELECT {COLUMNS} FROM offers o JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.id = $1 FOR UPDATE OF o"
+        "SELECT {COLUMNS} FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.id = $1 FOR UPDATE OF o"
     );
     Ok(sqlx::query_as::<_, OfferOwnerRow>(&sql)
         .bind(offer_id)

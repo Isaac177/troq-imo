@@ -1,16 +1,18 @@
 import { Pause, Play, RefreshCw, Send, Trash2 } from 'lucide-react';
 import { Button, ConfirmDialog } from '@mungini/ui-web';
+import PostQuotaLine from '@/components/posts/PostQuotaLine';
 import type { PostEditorView } from '@/hooks/posts/usePostEditor';
 import type { PostAction } from '@/types/posts/posts';
 
-type Props = { view: PostEditorView };
+type Props = { view: PostEditorView; ownerId: string };
 
 const ICONS = { submit: <Send />, pause: <Pause />, resume: <Play />, renew: <RefreshCw />, remove: <Trash2 /> };
 
-export default function PostActions({ view }: Props) {
+export default function PostActions({ view, ownerId }: Props) {
   const t = view.labels.translate;
   return (
     <>
+      {view.actions.includes('submit') ? <PostQuotaLine ownerId={ownerId} /> : null}
       <div className="flex flex-wrap gap-2">
         {view.actions.map((action: PostAction) => (
           <Button

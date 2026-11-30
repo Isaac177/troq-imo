@@ -19,7 +19,7 @@ use crate::tools::photos::extract_json;
 const KNOWN_LIMIT: usize = 12;
 const PHOTO_LIMIT: i64 = 6;
 
-const SYSTEM_PROMPT: &str = "You fill in form fields of a property listing for a marketplace in Goma and Kinshasa. \
+const SYSTEM_PROMPT: &str = "You fill in form fields of a property listing for a marketplace in Goma and Kinshasa. A listing is a property sale or rent, or a standalone post that describes its own place. \
 Fields ending in En are written in English and fields ending in Fr in French. Names are short titles. Descriptions are plain text paragraphs. House rules are short plain sentences. \
 In translate mode, translate the source text faithfully into the language of the requested field without adding, removing or softening anything. \
 In prefill mode, write the requested fields only from the known values and from what the photos clearly show, and mention a feature only if a photo shows it. When both an English and a French field are requested, write both with the same meaning. \
@@ -81,6 +81,15 @@ fn image_part(mime_type: &str, bytes: &[u8]) -> Option<Value> {
 
 async fn property_images(kernel: &Kernel, actor: &Actor, property_id: &str) -> Result<Vec<Value>> {
     let sources = domain::properties::media::property_photo_sources(kernel.db.pool(), actor, property_id, PHOTO_LIMIT).await?;
+    Ok(source_images(kernel, actor, sources).await)
+}
+
+async fn offer_images(kernel: &Kernel, actor: &Actor, owner_id: &str, offer_id: &str) -> Result<Vec<Value>> {
+    let sources = domain::announcements::offer_photo_sources(kernel, actor, owner_id, offer_id, PHOTO_LIMIT).await?;
+    Ok(source_images(kernel, actor, sources).await)
+}
+
+async fn source_images(kernel: &Kernel, actor: &Actor, sources: Vec<domain::properties::media::PhotoSource>) -> Vec<Value> {
     let mut parts = Vec::new();
     for source in sources {
         if !key_in_scopes(&source.storage_key, &[Scope::for_city(actor.city)]) {
@@ -91,7 +100,26 @@ async fn property_images(kernel: &Kernel, actor: &Actor, property_id: &str) -> R
             parts.push(part);
         }
     }
-    Ok(parts)
+    parts
+}
+
+fn offer_known(offer: &domain::announcements::OfferOwnerView) -> Vec<AgentFieldValue> {
+    [
+        ("titleEn", offer.title_en.as_str()),
+        ("titleFr", offer.title_fr.as_str()),
+        ("descriptionEn", offer.description_en.as_str()),
+        ("descriptionFr", offer.description_fr.as_str()),
+        ("houseRulesEn", offer.house_rules_en.as_str()),
+        ("houseRulesFr", offer.house_rules_fr.as_str()),
+        ("neighborhood", offer.neighborhood.as_str()),
+        ("addressLine", offer.address_line.as_str()),
+    ]
+    .into_iter()
+    .filter_map(|(field, value)| {
+        let value = value.trim();
+        (!value.is_empty() && value.chars().count() <= TEXT_LIMIT).then(|| AgentFieldValue { field: field.to_string(), value: value.to_string() })
+    })
+    .collect()
 }
 
 fn draft_known(form: &Value) -> Vec<AgentFieldValue> {
@@ -105,7 +133,7 @@ fn draft_known(form: &Value) -> Vec<AgentFieldValue> {
 }
 
 fn limit_for(field: &str) -> usize {
-    if field.starts_with("name") {
+    if field.starts_with("name") || field.starts_with("title") {
         160
     } else if field.starts_with("description") {
         2000
@@ -152,6 +180,10 @@ pub async fn assist(kernel: &Kernel, actor: &Actor, input: AgentFieldAssistInput
         let (form, photos) = crate::drafts::service::context(kernel, actor, &input.owner_id, draft_id).await?;
         known = draft_known(&form);
         images = photos.iter().take(PHOTO_LIMIT as usize).filter_map(|(mime, bytes)| image_part(mime, bytes)).collect();
+    } else if let Some(offer_id) = input.offer_id.as_deref() {
+        let offer = domain::announcements::offer_detail(kernel, actor, &input.owner_id, offer_id).await?;
+        known = offer_known(&offer);
+        images = offer_images(kernel, actor, &input.owner_id, offer_id).await?;
     } else if let Some(property_id) = input.property_id.as_deref() {
         images = property_images(kernel, actor, property_id).await?;
     }

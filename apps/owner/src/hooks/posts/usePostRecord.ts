@@ -1,35 +1,29 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSession } from '@mungini/session';
-import { getAd } from '@/services/posts/posts.api';
+import { getOffer } from '@/services/posts/posts.api';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 import type { Post } from '@/types/posts/posts';
 
 export const usePostRecord = () => {
   const { postId = '' } = useParams();
   const labels = usePostLabels();
-  const { session, client, city } = useSession();
+  const { client, city } = useSession();
   const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const owners = session?.owners ?? [];
-  const ownerKey = owners.map((owner) => owner.ownerId).join(',');
 
   const load = useCallback(async (): Promise<boolean> => {
-    let code: string | null = null;
-    for (const owner of owners) {
-      const result = await getAd(client, owner.ownerId, postId);
-      if (result.data) {
-        setPost(result.data);
-        setError(null);
-        return true;
-      }
-      code = result.error;
+    const result = await getOffer(client, postId);
+    if (result.data) {
+      setPost(result.data);
+      setError(null);
+      return true;
     }
     setPost(null);
-    setError(labels.error(code));
+    setError(labels.error(result.error));
     return false;
-  }, [client, postId, ownerKey]);
+  }, [client, postId]);
 
   useEffect(() => {
     let active = true;
@@ -54,7 +48,7 @@ export const usePostRecord = () => {
     assistantHref: `/assistant?post=${encodeURIComponent(postId)}`,
     editHref: `/posts/${encodeURIComponent(postId)}/edit`,
     previewHref: `/posts/${encodeURIComponent(postId)}/preview`,
-    propertyHref: post ? `/properties/${encodeURIComponent(post.propertyId)}` : '/properties',
+    propertyHref: post?.propertyId ? `/properties/${encodeURIComponent(post.propertyId)}` : '',
   };
 };
 

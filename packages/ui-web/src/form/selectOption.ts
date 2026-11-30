@@ -5,4 +5,6 @@ export type SelectOption = {
   label: string;
   tone?: StatusTone;
   disabled?: boolean;
+  detail?: string;
+  image?: string | null;
 };

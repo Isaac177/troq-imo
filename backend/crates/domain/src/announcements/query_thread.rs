@@ -24,9 +24,9 @@ pub async fn guest_offer(
 ) -> Result<Option<GuestOfferRow>> {
     Ok(sqlx::query_as::<_, GuestOfferRow>(
         r#"SELECT o.owner_id, o.offer_kind, o.status, o.title_en, o.title_fr,
-           h.status AS owner_status, p.status AS property_status
+           h.status AS owner_status, COALESCE(p.status, 'ACTIVE') AS property_status
            FROM offers o JOIN owners h ON h.id = o.owner_id
-           JOIN stay_properties p ON p.id = o.property_id
+           LEFT JOIN stay_properties p ON p.id = o.property_id
            WHERE o.id = $1 AND o.city_id = $2"#,
     )
     .bind(offer_id)

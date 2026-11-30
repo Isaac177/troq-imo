@@ -3,8 +3,8 @@ use utoipa::ToSchema;
 
 pub const MODE_TRANSLATE: &str = "translate";
 pub const MODE_PREFILL: &str = "prefill";
-pub const WRITABLE_FIELDS: [&str; 6] = ["nameEn", "nameFr", "descriptionEn", "descriptionFr", "houseRulesEn", "houseRulesFr"];
-pub const CONTEXT_FIELDS: [&str; 8] = ["nameEn", "nameFr", "descriptionEn", "descriptionFr", "houseRulesEn", "houseRulesFr", "neighborhood", "addressLine"];
+pub const WRITABLE_FIELDS: [&str; 8] = ["nameEn", "nameFr", "titleEn", "titleFr", "descriptionEn", "descriptionFr", "houseRulesEn", "houseRulesFr"];
+pub const CONTEXT_FIELDS: [&str; 10] = ["nameEn", "nameFr", "titleEn", "titleFr", "descriptionEn", "descriptionFr", "houseRulesEn", "houseRulesFr", "neighborhood", "addressLine"];
 pub const TEXT_LIMIT: usize = 4000;
 
 #[derive(Debug, Clone, Deserialize, Serialize, ToSchema)]
@@ -25,6 +25,7 @@ pub struct AgentFieldAssistInput {
     pub known: Vec<AgentFieldValue>,
     pub draft_id: Option<String>,
     pub property_id: Option<String>,
+    pub offer_id: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]

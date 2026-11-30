@@ -3,9 +3,12 @@ use sqlx::{Postgres, Transaction};
 
 pub async fn property_photos(
     tx: &mut Transaction<'_, Postgres>,
-    property_id: &str,
+    property_id: Option<&str>,
     ids: &[String],
 ) -> Result<Vec<(String, String, String, String, String, i32, String)>> {
+    let Some(property_id) = property_id else {
+        return Ok(Vec::new());
+    };
     Ok(sqlx::query_as(
         r#"SELECT id, "altEn", "altFr", "fileName", "mimeType", "sizeBytes", "storageKey"
            FROM stay_property_media

@@ -55,7 +55,7 @@ pub async fn owned_offer(
         return Err(Error::conflict(OFFER_OWNER_NOT_ACTIVE));
     }
     actor.ensure_city(City::from_code(&offer.city_id)?)?;
-    actor.require_scoped(permission, Some(owner_id), Some(&offer.property_id))?;
+    actor.require_scoped(permission, Some(owner_id), offer.property_id.as_deref())?;
     Ok(offer)
 }
 
@@ -84,7 +84,7 @@ pub async fn locked_offer(
         return Err(Error::conflict(OFFER_OWNER_NOT_ACTIVE));
     }
     actor.ensure_city(City::from_code(&offer.city_id)?)?;
-    actor.require_scoped(permission, Some(owner_id), Some(&offer.property_id))?;
+    actor.require_scoped(permission, Some(owner_id), offer.property_id.as_deref())?;
     Ok(offer)
 }
 

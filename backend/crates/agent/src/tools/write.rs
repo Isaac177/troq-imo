@@ -93,8 +93,19 @@ pub async fn create_property(
 }
 
 pub async fn create_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
-    let property_id = property_scope(ctx, arguments).ok_or_else(invalid)?;
-    let body = with_defaults(arguments, json!({ "propertyId": property_id }))?;
+    let standalone = arguments
+        .get("standalone")
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    let property_id = if standalone {
+        None
+    } else {
+        property_scope(ctx, arguments)
+    };
+    let body = match property_id {
+        Some(property_id) => with_defaults(arguments, json!({ "propertyId": property_id }))?,
+        None => with_defaults(arguments, json!({}))?,
+    };
     let items = checked_evidence(ctx, arguments).await?;
     let input: domain::announcements::CreateOfferInput =
         serde_json::from_value(body).map_err(|_| invalid())?;

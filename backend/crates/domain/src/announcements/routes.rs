@@ -50,6 +50,8 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
+        .route("/offers/:offer_id", get(handler_owner::get_by_offer::<S>))
+        .route("/post-drafts", get(handler_owner::drafts::<S>))
         .route(
             "/owners/:owner_id/offers",
             get(handler_owner::list::<S>).post(handler_owner::create::<S>),

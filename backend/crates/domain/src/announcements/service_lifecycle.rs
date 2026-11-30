@@ -130,8 +130,10 @@ pub async fn resume(
         return Err(Error::conflict(OFFER_EXPIRED));
     }
     readiness::ensure_offer_ready(&mut tx, &offer, actor.city).await?;
-    if query_owner::other_live(&mut tx, &offer.property_id, &offer.offer_kind, offer_id).await? {
-        return Err(Error::conflict(OFFER_LIVE_EXISTS));
+    if let Some(property_id) = offer.property_id.as_deref() {
+        if query_owner::other_live(&mut tx, property_id, &offer.offer_kind, offer_id).await? {
+            return Err(Error::conflict(OFFER_LIVE_EXISTS));
+        }
     }
     sqlx::query("UPDATE offers SET status = $2, paused_at = NULL, version = version + 1, updated_at = now() WHERE id = $1")
         .bind(offer_id)

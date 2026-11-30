@@ -15,13 +15,16 @@ fn entry(field: &str, value: String) -> CheckedEvidence {
 }
 
 pub fn inherited_evidence(view: &OfferOwnerView, written: &[CheckedEvidence]) -> Vec<CheckedEvidence> {
+    if view.property_id.is_none() {
+        return Vec::new();
+    }
     let candidates: [(&str, Option<String>); 6] = [
-        ("areaSqm", view.area_sqm.map(|value| value.to_string())),
-        ("plotAreaSqm", view.plot_area_sqm.map(|value| value.to_string())),
-        ("bedrooms", view.bedrooms.map(|value| value.to_string())),
-        ("bathrooms", view.bathrooms.map(|value| value.to_string())),
-        ("rooms", view.rooms.map(|value| value.to_string())),
-        ("documentType", view.document_type.clone().filter(|value| !value.trim().is_empty())),
+        ("areaSqm", view.effective_area_sqm.map(|value| value.to_string())),
+        ("plotAreaSqm", view.effective_plot_area_sqm.map(|value| value.to_string())),
+        ("bedrooms", view.effective_bedrooms.map(|value| value.to_string())),
+        ("bathrooms", view.effective_bathrooms.map(|value| value.to_string())),
+        ("rooms", view.effective_rooms.map(|value| value.to_string())),
+        ("documentType", view.effective_document_type.clone().filter(|value| !value.trim().is_empty())),
     ];
     candidates
         .into_iter()

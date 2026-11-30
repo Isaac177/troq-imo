@@ -3,9 +3,12 @@ import { Link } from 'react-router-dom';
 import { Button, StatusDot } from '@mungini/ui-web';
 import EvidenceList from '@/components/assistant/EvidenceList';
 import PostActions from '@/components/posts/PostActions';
+import PostContent from '@/components/posts/PostContent';
+import PostFacts from '@/components/posts/PostFacts';
 import PostPhotos from '@/components/posts/PostPhotos';
 import PostThreads from '@/components/posts/PostThreads';
 import RevisionBanner from '@/components/posts/RevisionBanner';
+import { usePostContent } from '@/hooks/posts/usePostContent';
 import { usePostEditor } from '@/hooks/posts/usePostEditor';
 import { useRevisionCompare } from '@/hooks/posts/useRevisionCompare';
 import type { PostRecordView } from '@/hooks/posts/usePostRecord';
@@ -16,6 +19,7 @@ type Props = { post: Post; record: PostRecordView };
 export default function PostDetailBody({ post, record }: Props) {
   const view = usePostEditor({ post, onChanged: record.refresh });
   const revision = useRevisionCompare(post, record.refresh);
+  const content = usePostContent(post);
   const t = view.labels.translate;
   return (
     <div className="flex flex-col gap-4">
@@ -23,7 +27,7 @@ export default function PostDetailBody({ post, record }: Props) {
         <div className="flex flex-wrap items-center gap-2">
           <StatusDot tone={view.statusTone} label={view.statusLabel} />
           <span className="text-label text-muted-foreground">{view.kindLabel}</span>
-          <Button asChild variant="link" size="sm"><Link to={record.propertyHref}>{record.labels.propertyName(post)}</Link></Button>
+          {record.propertyHref ? <Button asChild variant="link" size="sm"><Link to={record.propertyHref}>{record.labels.propertyName(post)}</Link></Button> : <span className="text-label text-foreground">{record.labels.propertyName(post)}</span>}
         </div>
         <div className="flex gap-2">
           <Button asChild variant="outline" size="sm"><Link to={record.assistantHref} aria-label={t('askAi')} title={t('askAi')}><Sparkles aria-hidden="true" /><span className="hidden sm:inline">{t('askAi')}</span></Link></Button>
@@ -55,7 +59,9 @@ export default function PostDetailBody({ post, record }: Props) {
           <Button asChild variant="outline" size="sm" className="mt-2"><Link to={record.editHref}>{revision.labels.editAgain}</Link></Button>
         </div>
       ) : null}
-      <PostActions view={view} />
+      <PostContent view={content} />
+      <PostFacts view={content} />
+      <PostActions view={view} ownerId={post.ownerId} />
       <EvidenceList recordType="offer" recordId={post.id} onChanged={record.refresh} />
       <PostPhotos post={post} onChanged={record.refresh} />
       <PostThreads post={post} />

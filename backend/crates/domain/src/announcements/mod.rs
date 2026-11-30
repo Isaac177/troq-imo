@@ -2,6 +2,7 @@ mod admin_view;
 mod clear_fields;
 mod events;
 mod extract;
+mod features;
 mod handler_admin;
 mod handler_admin_reports;
 mod handler_guest;
@@ -18,9 +19,11 @@ mod media_service;
 mod media_sources;
 mod media_view;
 mod messages;
+mod offer_inputs;
 mod owner_view;
 mod property_record;
 mod proposal;
+mod query_drafts;
 mod public_view;
 mod query_admin;
 mod query_media;
@@ -38,11 +41,15 @@ mod revisions;
 mod routes;
 mod service;
 mod service_admin;
+mod service_create;
 mod service_lifecycle;
 mod service_public;
 mod service_scope;
 mod service_update;
 mod sql;
+mod standalone_catalog;
+mod standalone_queries;
+mod standalone_validators;
 mod thread_service;
 mod types;
 mod validators;
@@ -105,6 +112,8 @@ where
         handler_owner::list,
         handler_owner::create,
         handler_owner::get,
+        handler_owner::get_by_offer,
+        handler_owner::drafts,
         handler_owner::update,
         handler_owner::readiness,
         handler_owner::kind_availability,

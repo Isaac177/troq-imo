@@ -98,7 +98,7 @@ export const useAssistantComposer = (options: ComposerOptions) => {
   };
 
   const submit = async () => {
-    if (!request.trim() || busy) return;
+    if (busy || (!request.trim() && (answering || files.length === 0 || propertyIds.length > 0))) return;
     setBusy(true);
     setError(null);
     setNotice('');
@@ -127,7 +127,7 @@ export const useAssistantComposer = (options: ComposerOptions) => {
     ownerOptions: owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName })),
     placeholder: answering ? t('answerPlaceholder') : t(EXAMPLE_KEYS[exampleIndex] ?? EXAMPLE_KEYS[0] ?? ''),
     placeholderKey: answering ? 'answer' : EXAMPLE_KEYS[exampleIndex],
-    canSend: configured && Boolean(request.trim()) && Boolean(ownerId) && !busy,
+    canSend: configured && (Boolean(request.trim()) || (!answering && files.length > 0 && propertyIds.length === 0)) && Boolean(ownerId) && !busy,
     hasContext, contextLabel: options.propertyId ? t('contextProperty') : options.offerId ? t('contextPost') : '',
     clearContext: options.onClearContext,
     addFiles: (picked: File[]) => {

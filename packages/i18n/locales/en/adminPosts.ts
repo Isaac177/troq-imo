@@ -22,6 +22,7 @@ export const adminPosts = {
   liveCount: 'Live posts',
   openReports: 'Open reports',
   close: 'Close',
+  noProperty: 'No registered property',
   property: 'Property',
   location: 'Location',
   photos: 'Photos',

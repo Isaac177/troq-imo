@@ -14,7 +14,7 @@ export default function PostPhotos({ post, onChanged }: Props) {
       {view.error ? <p role="alert" className="mt-2 text-label text-destructive">{view.error}</p> : null}
       {view.loading && view.photos.items.length === 0 ? <div className="mt-2 space-y-2"><Skeleton shape="block" /></div> : null}
       <div className="mt-2">
-        <PhotoManager view={view.photos} reuse={{ propertyId: post.propertyId, attach: view.attachReuse, onAttached: view.refresh }} />
+        <PhotoManager view={view.photos} reuse={post.propertyId ? { propertyId: post.propertyId, attach: view.attachReuse, onAttached: view.refresh } : undefined} />
       </div>
     </div>
   );
