@@ -13,3 +13,6 @@ pub const AGREEMENT_REQUIRED: ErrorCode = ErrorCode::new("AGREEMENT_REQUIRED");
 pub const TRANSFER_STATE_INVALID: ErrorCode = ErrorCode::new("TRANSFER_STATE_INVALID");
 pub const OWNER_PROTECTED: ErrorCode = ErrorCode::new("PRIMARY_PROTECTED");
 pub const INVITEE_CITY_MISMATCH: ErrorCode = ErrorCode::new("INVITEE_CITY_MISMATCH");
+pub const USER_NOT_FOUND: ErrorCode = ErrorCode::new("IDENTITY_USER_NOT_FOUND");
+pub const USER_SELF_CHANGE: ErrorCode = ErrorCode::new("IDENTITY_USER_SELF_CHANGE");
+pub const PERMISSION_ESCALATION: ErrorCode = ErrorCode::new("IDENTITY_PERMISSION_ESCALATION");

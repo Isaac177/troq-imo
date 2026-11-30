@@ -208,6 +208,8 @@ export const ownerAssistant: OwnerAssistantLocale = {
     AGENT_PROVIDER_UNAVAILABLE: 'Le service de l’assistant n’a pas répondu.',
     AGENT_OUTPUT_INVALID: 'L’assistant a produit une réponse inutilisable.',
     AGENT_STEP_LIMIT: 'L’assistant s’est arrêté avant d’avoir terminé. Essayez une demande plus petite.',
+    AGENT_FIELD_ASSIST_INVALID: 'Ajoutez une photo ou remplissez quelques champs d’abord.',
+    AGENT_DRAFT_INVALID: 'Le brouillon est invalide.',
     AGENT_BUDGET_REACHED: 'Vous n\'avez plus de crédits assistant. Achetez des crédits pour continuer.',
     AGENT_DISABLED: 'L\'assistant est désactivé pour cette entreprise.',
     AGENT_TASK_BUDGET: 'Cette tâche a dépassé son quota et a été arrêtée. Essayez une demande plus petite.',

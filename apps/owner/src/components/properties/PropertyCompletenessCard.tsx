@@ -3,12 +3,13 @@ import { statusTextTones } from '@mungini/theme/tones';
 import { useCompletenessGroups, type CompletenessIssue } from '@/hooks/properties/useCompletenessGroups';
 
 type Props = {
+  baseHref?: string;
   percentage: number;
   missing: CompletenessIssue[];
   labels: { title: string; missing: string; sections: Record<string, string>; items: Record<string, string> };
 };
 
-export default function PropertyCompletenessCard({ percentage, missing, labels }: Props) {
+export default function PropertyCompletenessCard({ baseHref = '', percentage, missing, labels }: Props) {
   const tone = percentage >= 80 ? statusTextTones.success : percentage >= 50 ? statusTextTones.warning : statusTextTones.danger;
   const groups = useCompletenessGroups(missing);
   return (
@@ -26,7 +27,7 @@ export default function PropertyCompletenessCard({ percentage, missing, labels }
               <ul className="flex flex-wrap gap-1">
                 {issues.map((issue) => (
                   <li key={issue.key}>
-                    <a href={`#section-${section}`} className="inline-flex rounded-md bg-background px-2 py-1 text-label text-tone-attention">
+                    <a href={`${baseHref}#section-${section}`} className="inline-flex rounded-md bg-background px-2 py-1 text-label text-tone-attention">
                       {labels.items[issue.key] ?? issue.key}
                     </a>
                   </li>

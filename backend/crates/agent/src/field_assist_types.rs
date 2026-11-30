@@ -1,0 +1,34 @@
+use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
+
+pub const MODE_TRANSLATE: &str = "translate";
+pub const MODE_PREFILL: &str = "prefill";
+pub const WRITABLE_FIELDS: [&str; 6] = ["nameEn", "nameFr", "descriptionEn", "descriptionFr", "houseRulesEn", "houseRulesFr"];
+pub const CONTEXT_FIELDS: [&str; 8] = ["nameEn", "nameFr", "descriptionEn", "descriptionFr", "houseRulesEn", "houseRulesFr", "neighborhood", "addressLine"];
+pub const TEXT_LIMIT: usize = 4000;
+
+#[derive(Debug, Clone, Deserialize, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentFieldValue {
+    pub field: String,
+    pub value: String,
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentFieldAssistInput {
+    pub owner_id: String,
+    pub mode: String,
+    pub fields: Vec<String>,
+    pub source_text: Option<String>,
+    #[serde(default)]
+    pub known: Vec<AgentFieldValue>,
+    pub draft_id: Option<String>,
+    pub property_id: Option<String>,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentFieldAssistView {
+    pub values: Vec<AgentFieldValue>,
+}

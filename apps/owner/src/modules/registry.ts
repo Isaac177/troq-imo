@@ -1,4 +1,4 @@
-import { Coins, Sparkles, BarChart3, BadgePercent, Bell, Megaphone, Layers, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, ReceiptText, Settings, Star, Users, Wallet } from 'lucide-react';
+import { Coins, FilePen, Sparkles, BarChart3, BadgePercent, Bell, Megaphone, Layers, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, ReceiptText, Settings, Star, Users, Wallet } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import PropertyRoutes from '@/views/properties/PropertyRoutes';
@@ -15,6 +15,7 @@ import SettingsView from '@/views/settings/SettingsView';
 import TasksView from '@/views/tasks/TasksView';
 import TemplatesView from '@/views/templates/TemplatesView';
 import PostRoutes from '@/views/posts/PostRoutes';
+import DraftsView from '@/views/drafts/DraftsView';
 import AssistantRoutes from '@/views/assistant/AssistantRoutes';
 import AssistantCreditsPage from '@/views/assistant/CreditsView';
 import PlanView from '@/views/plans/PlanView';
@@ -42,6 +43,14 @@ export const moduleRegistry: ModuleDefinition[] = [
     route: '/properties',
     icon: Building2,
     permission: 'properties.read',
+  },
+  {
+    id: 'drafts', component: DraftsView,
+    labelKey: 'navDrafts',
+    section: 'sectionWorkspace',
+    route: '/drafts',
+    icon: FilePen,
+    permission: 'offers.read',
   },
   {
     id: 'posts', component: PostRoutes,

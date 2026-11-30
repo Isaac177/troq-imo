@@ -36,6 +36,11 @@ pub const AGENT_ADJUST_REASON_REQUIRED: ErrorCode = ErrorCode::new("AGENT_ADJUST
 pub const AGENT_ADJUST_EXCEEDS_BALANCE: ErrorCode = ErrorCode::new("AGENT_ADJUST_EXCEEDS_BALANCE");
 pub const AGENT_PACK_EXISTS: ErrorCode = ErrorCode::new("AGENT_PACK_EXISTS");
 pub const AGENT_PACK_INVALID: ErrorCode = ErrorCode::new("AGENT_PACK_INVALID");
+pub const AGENT_FIELD_ASSIST_INVALID: ErrorCode = ErrorCode::new("AGENT_FIELD_ASSIST_INVALID");
+pub const AGENT_PROVIDER_UNAVAILABLE: ErrorCode = ErrorCode::new("AGENT_PROVIDER_UNAVAILABLE");
+pub const AGENT_OUTPUT_INVALID: ErrorCode = ErrorCode::new("AGENT_OUTPUT_INVALID");
+pub const AGENT_DRAFT_INVALID: ErrorCode = ErrorCode::new("AGENT_DRAFT_INVALID");
+pub const AGENT_DRAFT_NOT_FOUND: ErrorCode = ErrorCode::new("AGENT_DRAFT_NOT_FOUND");
 pub const AGENT_SORT_INVALID: ErrorCode = ErrorCode::new("AGENT_SORT_INVALID");
 
 pub const PROVIDER_UNAVAILABLE: &str = "AGENT_PROVIDER_UNAVAILABLE";

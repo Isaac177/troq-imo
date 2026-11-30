@@ -18,7 +18,7 @@ impl FormatTime for GmtPlusThree {
 }
 
 pub fn init() {
-    let filter = std::env::var("RUST_LOG").unwrap_or_else(|_| "trace".to_string());
+    let filter = std::env::var("RUST_LOG").unwrap_or_else(|_| "info,sqlx=warn".to_string());
     tracing_subscriber::fmt()
         .with_env_filter(filter)
         .with_timer(GmtPlusThree)

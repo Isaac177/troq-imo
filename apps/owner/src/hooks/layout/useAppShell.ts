@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
+import { useDraftCount } from '@/hooks/drafts/useDraftCount';
 import { useProduct } from '@/hooks/layout/useProduct';
 import { moduleRegistry } from '@/modules/registry';
 
@@ -41,6 +42,7 @@ export const useAppShell = () => {
     setUsageTick((value) => value + 1);
   }, [location.pathname]);
   const usage = useAssistantUsage(can('offers.read') ? ownerId : '', usageTick);
+  const draftCount = useDraftCount(can('offers.read'));
 
   const modules = moduleRegistry.filter((module) => {
     if (module.requires === 'stays' && !stays) return false;
@@ -52,6 +54,7 @@ export const useAppShell = () => {
   return {
     usage, showUsage: can('offers.read') && Boolean(ownerId),
     modules,
+    counts: { drafts: draftCount },
     activePath: location.pathname,
     menuOpen,
     toggleMenu: () => setMenuOpen((value) => !value),

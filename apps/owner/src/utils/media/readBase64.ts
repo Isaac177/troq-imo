@@ -1,4 +1,4 @@
-export const readBase64 = (file: File) => new Promise<string>((resolve, reject) => {
+export const readBase64 = (file: Blob) => new Promise<string>((resolve, reject) => {
   const reader = new FileReader();
   reader.onload = () => {
     const value = typeof reader.result === 'string' ? reader.result : '';

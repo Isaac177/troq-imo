@@ -6,7 +6,7 @@ use super::{ensure_known, list_active_amenities, list_active_groups, list_amenit
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("../../migrations");
 
 async fn seed(pool: &PgPool) {
-    sqlx::raw_sql(include_str!("../../../../../seeds/properties/01-amenities.sql"))
+    sqlx::raw_sql(include_str!("fixtures/catalog.sql"))
         .execute(pool)
         .await
         .unwrap();

@@ -1,9 +1,12 @@
 import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
-import { Archive, ArrowLeft, CheckCircle2, History, Image, PauseCircle, Pencil, Sparkles } from 'lucide-react';
+import { Archive, ArrowLeft, CheckCircle2, History, PauseCircle, Pencil, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button, ConfirmDialog, Section, Skeleton } from '@mungini/ui-web';
 import EvidenceList from '@/components/assistant/EvidenceList';
+import PropertyContent from '@/components/properties/PropertyContent';
+import PropertyAmenities from '@/components/properties/PropertyAmenities';
+import PropertyPhotos from '@/components/properties/PropertyPhotos';
 import PropertyCompletenessCard from '@/components/properties/PropertyCompletenessCard';
 import PropertyPosts from '@/components/properties/PropertyPosts';
 import PropertyRevisions from '@/components/properties/PropertyRevisions';
@@ -19,7 +22,7 @@ export default function PropertyDetailView() {
       {view.error ? <p role="alert" className="text-body text-destructive">{view.error}</p> : null}
       {!view.loading && !view.item ? <Button variant="outline" size="sm" onClick={() => void view.refresh()} className="self-start">{view.labels.retry}</Button> : null}
       {view.item ? <>
-        <Section title={view.name} description={view.labels.details} actions={<div className="flex gap-2"><Button asChild variant="outline" size="sm"><Link to={view.editHref} aria-label={view.labels.edit} title={view.labels.edit}><Pencil aria-hidden="true" /><span className="hidden sm:inline">{view.labels.edit}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.assistantHref} aria-label={view.labels.askAi} title={view.labels.askAi}><Sparkles aria-hidden="true" /><span className="hidden sm:inline">{view.labels.askAi}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.activityHref} aria-label={view.labels.activity} title={view.labels.activity}><History aria-hidden="true" /><span className="hidden sm:inline">{view.labels.activity}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.mediaHref} aria-label={view.labels.photos} title={view.labels.photos}><Image aria-hidden="true" /><span className="hidden sm:inline">{view.labels.photos}</span></Link></Button></div>}>
+        <Section title={view.name} description={view.labels.details} actions={<div className="flex gap-2"><Button asChild variant="outline" size="sm"><Link to={view.editHref} aria-label={view.labels.edit} title={view.labels.edit}><Pencil aria-hidden="true" /><span className="hidden sm:inline">{view.labels.edit}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.assistantHref} aria-label={view.labels.askAi} title={view.labels.askAi}><Sparkles aria-hidden="true" /><span className="hidden sm:inline">{view.labels.askAi}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.activityHref} aria-label={view.labels.activity} title={view.labels.activity}><History aria-hidden="true" /><span className="hidden sm:inline">{view.labels.activity}</span></Link></Button></div>}>
           <dl className="grid grid-cols-2 gap-4 text-body md:grid-cols-4">
             <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd className="font-medium">{view.status}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd className={textTones.place}>{view.item.city}</dd></div>
@@ -31,7 +34,7 @@ export default function PropertyDetailView() {
             {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.openReservations}</dt><dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.item.openReservations} /></dd></div> : null}
             {view.stays ? <div><dt className="text-label text-muted-foreground">{view.labels.pendingRequests}</dt><dd className="tabular-nums"><Num value={view.item.pendingRequests} /></dd></div> : null}
           </dl>
-          <PropertyCompletenessCard percentage={view.completeness.percentage} missing={view.completeness.missing} labels={{ title: view.labels.completeness, missing: view.labels.completenessMissing, sections: view.labels.completenessSections, items: view.labels.completenessItems }} />
+          <PropertyCompletenessCard baseHref={view.editHref} percentage={view.completeness.percentage} missing={view.completeness.missing} labels={{ title: view.labels.completeness, missing: view.labels.completenessMissing, sections: view.labels.completenessSections, items: view.labels.completenessItems }} />
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
             {view.factRows.map(([key, value]) => (
               <div key={String(key)}>
@@ -40,10 +43,8 @@ export default function PropertyDetailView() {
               </div>
             ))}
           </dl>
-          <div>
-            <p className="text-label text-muted-foreground">{view.labels.amenities}</p>
-            <ul className="mt-1 flex flex-wrap gap-1">{view.amenityCodes.map((code) => <li key={code} className="rounded-md bg-muted px-2 py-1 text-label text-foreground">{view.amenityNames[code] ?? code}</li>)}</ul>
-          </div>
+          <PropertyContent descriptions={view.content.descriptions} rules={view.content.rules} policies={view.content.policies} />
+          <PropertyAmenities title={view.labels.amenities} items={view.amenities} />
           <div><p className="text-label text-muted-foreground">{view.labels.guestContact}</p><p className="text-body">{view.item.effectiveGuestContactEmail}</p><p className="text-body tabular-nums">{view.item.effectiveGuestContactPhone}</p></div>
           {view.blockerLabels.length > 0 ? <div><p className="text-label text-muted-foreground">{view.labels.blockers}</p><ul className="list-inside list-disc text-body">{view.blockerLabels.map((label) => <li key={label}>{label}</li>)}</ul></div> : null}
           <div className="flex flex-wrap gap-2">
@@ -52,6 +53,7 @@ export default function PropertyDetailView() {
             {view.canArchive ? <Button size="sm" variant="outlineDanger" icon={<Archive />} onClick={() => view.openLifecycle('ARCHIVE')}>{view.labels.archive}</Button> : null}
           </div>
         </Section>
+        <Section title={view.labels.photos} description={view.name}><PropertyPhotos propertyId={view.propertyId} onChanged={() => void view.refresh()} /></Section>
         <EvidenceList recordType="property" recordId={view.propertyId} />
         <PropertyPosts ownerId={view.item.ownerId} propertyId={view.propertyId} />
         {view.stays ? <PropertyUnits propertyId={view.propertyId} onChanged={() => void view.refresh()} /> : null}

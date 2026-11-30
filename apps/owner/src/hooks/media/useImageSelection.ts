@@ -5,7 +5,10 @@ export const useImageSelection = (items: PhotoItem[]) => {
   const [selected, setSelected] = useState<string[]>([]);
 
   useEffect(() => {
-    setSelected((current) => current.filter((key) => items.some((item) => item.key === key)));
+    setSelected((current) => {
+      const next = current.filter((key) => items.some((item) => item.key === key));
+      return next.length === current.length ? current : next;
+    });
   }, [items]);
 
   const toggle = useCallback((key: string) => {

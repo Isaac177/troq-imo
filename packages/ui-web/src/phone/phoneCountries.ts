@@ -12,41 +12,6 @@ export const PHONE_COUNTRIES: PhoneCountry[] = COUNTRY_DATA.split(',').map((entr
 
 const DIAL_LENGTHS = Array.from(new Set(PHONE_COUNTRIES.map((country) => country.dial.length))).sort((a, b) => b - a);
 
-const TIMEZONE_COUNTRIES: Record<string, string> = {
-  'Africa/Kinshasa': 'CD',
-  'Africa/Lubumbashi': 'CD',
-  'Africa/Brazzaville': 'CG',
-  'Africa/Kigali': 'RW',
-  'Africa/Bujumbura': 'BI',
-  'Africa/Kampala': 'UG',
-  'Africa/Dar_es_Salaam': 'TZ',
-  'Africa/Nairobi': 'KE',
-  'Africa/Luanda': 'AO',
-  'Africa/Lusaka': 'ZM',
-  'Africa/Johannesburg': 'ZA',
-  'Africa/Lagos': 'NG',
-  'Africa/Accra': 'GH',
-  'Africa/Abidjan': 'CI',
-  'Africa/Dakar': 'SN',
-  'Africa/Douala': 'CM',
-  'Africa/Libreville': 'GA',
-  'Africa/Addis_Ababa': 'ET',
-  'Africa/Cairo': 'EG',
-  'Africa/Casablanca': 'MA',
-  'Africa/Algiers': 'DZ',
-  'Africa/Tunis': 'TN',
-  'Europe/Paris': 'FR',
-  'Europe/Brussels': 'BE',
-  'Europe/Zurich': 'CH',
-  'Europe/London': 'GB',
-  'Europe/Berlin': 'DE',
-  'America/Toronto': 'CA',
-  'America/Montreal': 'CA',
-  'America/New_York': 'US',
-  'America/Chicago': 'US',
-  'America/Los_Angeles': 'US',
-};
-
 export const flagOf = (code: string): string =>
   String.fromCodePoint(...code.split('').map((letter) => 0x1f1e6 + letter.charCodeAt(0) - 65));
 
@@ -58,21 +23,6 @@ export const countryFromDigits = (digits: string): PhoneCountry | null => {
     if (match) return match;
   }
   return null;
-};
-
-export const detectCountryCode = (fallback: string): string => {
-  try {
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const fromZone = TIMEZONE_COUNTRIES[zone];
-    if (fromZone) return fromZone;
-    for (const language of navigator.languages ?? []) {
-      const region = new Intl.Locale(language).region;
-      if (region && PHONE_COUNTRIES.some((country) => country.code === region)) return region;
-    }
-  } catch {
-    return fallback;
-  }
-  return fallback;
 };
 
 export const digitsOf = (value: string): string => value.replace(/\D/g, '');

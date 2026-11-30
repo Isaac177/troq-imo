@@ -43,6 +43,7 @@ export const admin = {
   navDashboard: 'Dashboard',
   navApplications: 'Owner applications',
   navOwners: 'Owners',
+  navUsers: 'Users',
   navProperties: 'Properties',
   navGuests: 'Guests',
   navReservations: 'Reservations',

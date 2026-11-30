@@ -3,6 +3,7 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useFieldEvidence } from '@/hooks/assistant/useFieldEvidence';
 import { useProduct } from '@/hooks/layout/useProduct';
+import { useFormAssist } from '@/hooks/properties/useFormAssist';
 import { usePropertyTypeFields } from '@/hooks/properties/usePropertyTypeFields';
 import { usePropertyProfileFields, profileFrom } from '@/hooks/properties/usePropertyProfileFields';
 import { useAmenities } from '@/hooks/properties/useAmenities';
@@ -26,6 +27,15 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
   const [nameFr, setNameFr] = useState('');
   const [descriptionEn, setDescriptionEn] = useState('');
   const [descriptionFr, setDescriptionFr] = useState('');
+  const assist = useFormAssist({
+    values: { nameEn, nameFr, descriptionEn, descriptionFr, houseRulesEn: profile.values.houseRulesEn, houseRulesFr: profile.values.houseRulesFr },
+    apply: (field, value) => {
+      const setters: Record<string, (next: string) => void> = { nameEn: setNameEn, nameFr: setNameFr, descriptionEn: setDescriptionEn, descriptionFr: setDescriptionFr, houseRulesEn: profile.set('houseRulesEn'), houseRulesFr: profile.set('houseRulesFr') };
+      setters[field]?.(value);
+    },
+    propertyId,
+    hasPhotos: true,
+  });
   const [checkInFrom, setCheckInFrom] = useState('');
   const [checkInUntil, setCheckInUntil] = useState('');
   const [checkOutBy, setCheckOutBy] = useState('');
@@ -107,7 +117,7 @@ export const useRevisionEditor = (propertyId: string | null, revision: Revision 
 
   return {
     typeFields, profile, amenities, city, stays, badges,
-    nameEn, setNameEn, nameFr, setNameFr, descriptionEn, setDescriptionEn, descriptionFr, setDescriptionFr,
+    assist, nameEn, setNameEn, nameFr, setNameFr, descriptionEn, setDescriptionEn, descriptionFr, setDescriptionFr,
     checkInFrom, setCheckInFrom, checkInUntil, setCheckInUntil, checkOutBy, setCheckOutBy,
     busy, error, blockers, notice, saveDraft, saveAndSubmit,
     blockerLabels: blockers.map((code) => {

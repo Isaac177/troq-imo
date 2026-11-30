@@ -1,4 +1,5 @@
 import { Input, Textarea } from '@mungini/ui-web';
+import PropertyCreateField from '@/components/properties/PropertyCreateField';
 import AmenityPicker from '@/components/properties/AmenityPicker';
 import PropertyContactSection from '@/components/properties/PropertyContactSection';
 import PropertyFormNav from '@/components/properties/PropertyFormNav';
@@ -19,6 +20,7 @@ export default function RevisionEditorForm({ view }: Props) {
   ];
   return (
     <div className="flex flex-col gap-4">
+      {view.assist.message ? <p role="alert" className="text-label text-destructive">{view.assist.message}</p> : null}
       {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
       {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
       {view.blockerLabels.length > 0 ? (
@@ -34,34 +36,30 @@ export default function RevisionEditorForm({ view }: Props) {
             <h2 className="text-body font-semibold">{labels.sectionFacts}</h2>
             <PropertyTypeFields view={view.typeFields} badges={view.badges} />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="flex flex-col gap-1 text-label text-muted-foreground">
-                {view.labels.nameEn}
+              <PropertyCreateField label={view.labels.nameEn} hint={view.assist.hintFor('nameEn')}>
                 <Input value={view.nameEn} onChange={(event) => view.setNameEn(event.target.value)} aria-label={view.labels.nameEn} />
-              </label>
-              <label className="flex flex-col gap-1 text-label text-muted-foreground">
-                {view.labels.nameFr}
+              </PropertyCreateField>
+              <PropertyCreateField label={view.labels.nameFr} hint={view.assist.hintFor('nameFr')}>
                 <Input value={view.nameFr} onChange={(event) => view.setNameFr(event.target.value)} aria-label={view.labels.nameFr} />
-              </label>
+              </PropertyCreateField>
             </div>
           </section>
-          <section id="section-location" className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5">
+          <section id="section-location" className="flex scroll-mt-20 flex-col gap-3">
             <h2 className="text-body font-semibold">{labels.sectionLocation}</h2>
             <PropertyLocationSection profile={view.profile} city={view.city ?? ''} labels={{ city: labels.city, neighborhood: labels.neighborhood, addressLine: labels.addressLine, locationPrivacy: labels.locationPrivacy, approximateMap: labels.approximateMap, mapHint: labels.mapHint, useCurrentLocation: labels.useCurrentLocation, locationDenied: labels.locationDenied, latitude: labels.latitude, longitude: labels.longitude }} />
           </section>
-          <section id="section-amenities" className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5">
+          <section id="section-amenities" className="flex scroll-mt-20 flex-col gap-3">
             <h2 className="text-body font-semibold">{labels.sectionAmenities}</h2>
             <AmenityPicker view={view.amenities} value={view.profile.values.amenities} />
           </section>
-          <section id="section-descriptions" className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5">
+          <section id="section-descriptions" className="flex scroll-mt-20 flex-col gap-3">
             <h2 className="text-body font-semibold">{labels.sectionDescriptions}</h2>
-            <label className="flex flex-col gap-1 text-label text-muted-foreground">
-              {view.labels.descriptionEn}
+            <PropertyCreateField label={view.labels.descriptionEn} hint={view.assist.hintFor('descriptionEn')}>
               <Textarea rows={3} value={view.descriptionEn} onChange={(event) => view.setDescriptionEn(event.target.value)} aria-label={view.labels.descriptionEn} />
-            </label>
-            <label className="flex flex-col gap-1 text-label text-muted-foreground">
-              {view.labels.descriptionFr}
+            </PropertyCreateField>
+            <PropertyCreateField label={view.labels.descriptionFr} hint={view.assist.hintFor('descriptionFr')}>
               <Textarea rows={3} value={view.descriptionFr} onChange={(event) => view.setDescriptionFr(event.target.value)} aria-label={view.labels.descriptionFr} />
-            </label>
+            </PropertyCreateField>
             {view.stays ? (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <label className="flex flex-col gap-1 text-label text-muted-foreground">
@@ -79,9 +77,9 @@ export default function RevisionEditorForm({ view }: Props) {
               </div>
             ) : null}
           </section>
-          <section id="section-contact" className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5">
+          <section id="section-contact" className="flex scroll-mt-20 flex-col gap-3">
             <h2 className="text-body font-semibold">{labels.sectionContact}</h2>
-            <PropertyContactSection profile={view.profile} labels={{ contactPrivacy: labels.contactPrivacy, guestContactPhone: labels.guestContactPhone, guestContactEmail: labels.guestContactEmail, invalidEmail: labels.invalidEmail, houseRulesEn: labels.houseRulesEn, houseRulesFr: labels.houseRulesFr, petsPolicy: labels.petsPolicy, smokingPolicy: labels.smokingPolicy }} petsOptions={labels.petsOptions} smokingOptions={labels.smokingOptions} />
+            <PropertyContactSection profile={view.profile} labels={{ contactPrivacy: labels.contactPrivacy, guestContactPhone: labels.guestContactPhone, guestContactEmail: labels.guestContactEmail, invalidEmail: labels.invalidEmail, houseRulesEn: labels.houseRulesEn, houseRulesFr: labels.houseRulesFr, petsPolicy: labels.petsPolicy, smokingPolicy: labels.smokingPolicy }} hints={{ houseRulesEn: view.assist.hintFor('houseRulesEn'), houseRulesFr: view.assist.hintFor('houseRulesFr') }} petsOptions={labels.petsOptions} smokingOptions={labels.smokingOptions} />
           </section>
         </div>
       </div>

@@ -206,6 +206,8 @@ export const ownerAssistant = {
     AGENT_PROVIDER_UNAVAILABLE: 'The assistant service did not respond.',
     AGENT_OUTPUT_INVALID: 'The assistant produced an unusable answer.',
     AGENT_STEP_LIMIT: 'The assistant stopped before finishing. Try a smaller request.',
+    AGENT_FIELD_ASSIST_INVALID: 'Add a photo or fill in some fields first.',
+    AGENT_DRAFT_INVALID: 'The draft is invalid.',
     AGENT_BUDGET_REACHED: 'You have no assistant credits left. Buy credits to continue.',
     AGENT_DISABLED: 'The assistant is turned off for this business.',
     AGENT_TASK_BUDGET: 'This task used more than its allowance and was stopped. Try a smaller request.',

@@ -1,8 +1,9 @@
-import { Activity, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
+import { Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
 import OwnersView from '@/views/owners/OwnersView';
+import UsersView from '@/views/users/UsersView';
 import GuestsView from '@/views/guests/GuestsView';
 import ReservationsView from '@/views/reservations/ReservationsView';
 import CalendarView from '@/views/calendar/CalendarView';
@@ -85,6 +86,11 @@ export const moduleRegistry: ModuleDefinition[] = [
     route: '/applications',
     icon: ClipboardList,
     permission: 'owners.review_applications',
+  },
+  {
+    id: 'users', component: UsersView, labelKey: 'navUsers',
+    section: 'sectionOperations', route: '/users', icon: UserCog,
+    permission: 'users.manage',
   },
   {
     id: 'owners',

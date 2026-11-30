@@ -27,6 +27,11 @@ const BASE_COLUMNS: &str = r#"p.id, p."operatorId" AS operator_id, p.city_id AS 
     p.available_from::text AS available_from, p.deposit_months, p.minimum_lease_months,
     p."createdAt" AS created_at, p."updatedAt" AS updated_at"#;
 
+fn with_completeness(mut view: PropertyView) -> PropertyView {
+    crate::properties::completeness::attach(&mut view);
+    view
+}
+
 pub fn columns() -> String {
     format!("{BASE_COLUMNS}, {}", property_facts_sql("p"))
 }
@@ -45,7 +50,8 @@ pub async fn find(pool: &PgPool, property_id: &str) -> Result<Option<PropertyVie
     Ok(sqlx::query_as::<_, PropertyView>(&sql)
         .bind(property_id)
         .fetch_optional(pool)
-        .await?)
+        .await?
+        .map(with_completeness))
 }
 
 pub async fn lock(conn: &mut PgConnection, property_id: &str) -> Result<Option<PropertyView>> {
@@ -56,7 +62,8 @@ pub async fn lock(conn: &mut PgConnection, property_id: &str) -> Result<Option<P
     Ok(sqlx::query_as::<_, PropertyView>(&sql)
         .bind(property_id)
         .fetch_optional(&mut *conn)
-        .await?)
+        .await?
+        .map(with_completeness))
 }
 
 pub async fn list(
@@ -84,7 +91,10 @@ pub async fn list(
     let rows = items
         .build_query_as::<PropertyView>()
         .fetch_all(pool)
-        .await?;
+        .await?
+        .into_iter()
+        .map(with_completeness)
+        .collect();
     Ok(Page::new(rows, total, page))
 }
 

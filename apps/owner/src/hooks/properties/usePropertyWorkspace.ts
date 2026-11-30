@@ -23,7 +23,7 @@ export const usePropertyWorkspace = () => {
   const [action, setAction] = useState<'PUBLISH' | 'PAUSE' | 'ARCHIVE' | null>(null);
   const [busy, setBusy] = useState(false);
   const [blockers, setBlockers] = useState<string[]>([]);
-  const [amenityNames, setAmenityNames] = useState<Record<string, string>>({});
+  const [catalog, setCatalog] = useState<Record<string, { name: string; icon: string }>>({});
 
   const refresh = useCallback(async () => {
     if (!propertyId) return;
@@ -40,7 +40,7 @@ export const usePropertyWorkspace = () => {
   useEffect(() => {
     let active = true;
     void listAmenities(client, i18n.language).then((result) => {
-      if (active) setAmenityNames(Object.fromEntries((result.data ?? []).map((item) => [item.code, item.name])));
+      if (active) setCatalog(Object.fromEntries((result.data ?? []).map((item) => [item.code, { name: item.name, icon: item.icon }])));
     }).catch(() => undefined);
     setItem(null);
     setLoading(true);
@@ -103,7 +103,18 @@ export const usePropertyWorkspace = () => {
     canPause: item?.status === 'PUBLISHED',
     canArchive: Boolean(item && item.status !== 'ARCHIVED'),
     status: item ? translate(`propertyStatuses.${item.status}`) : '',
-    amenityNames, amenityCodes: codes, factRows,
+    content: item ? {
+      descriptions: [{ label: postsText('descriptionEn'), value: item.descriptionEn }, { label: postsText('descriptionFr'), value: item.descriptionFr }],
+      rules: [{ label: postsText('houseRulesEn'), value: item.houseRulesEn }, { label: postsText('houseRulesFr'), value: item.houseRulesFr }],
+      policies: [
+        { label: postsText('neighborhood'), value: item.neighborhood },
+        { label: postsText('petsPolicy'), value: item.petsPolicy ? translate(`policies.${item.petsPolicy}`) : '' },
+        { label: postsText('smokingPolicy'), value: item.smokingPolicy ? translate(`policies.${item.smokingPolicy}`) : '' },
+        { label: postsText('latitude'), value: item.latitude !== null && item.latitude !== undefined ? String(item.latitude) : '' },
+        { label: postsText('longitude'), value: item.longitude !== null && item.longitude !== undefined ? String(item.longitude) : '' },
+      ],
+    } : { descriptions: [], rules: [], policies: [] },
+    amenities: codes.map((code) => ({ code, name: catalog[code]?.name ?? code.replace(/_/g, ' ').toLowerCase().replace(/^./, (letter) => letter.toUpperCase()), icon: catalog[code]?.icon ?? '' })), factRows,
     factValue: (key: string, value: unknown) => {
       if (typeof value === 'number') return null;
       if (typeof value === 'boolean') return value ? postsText('yes') : postsText('no');

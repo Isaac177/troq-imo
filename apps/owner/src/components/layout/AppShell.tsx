@@ -26,7 +26,7 @@ export default function AppShell() {
           </Button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <SidebarNav modules={shell.modules} label={shell.owner} onNavigate={shell.closeMenu} />
+          <SidebarNav modules={shell.modules} label={shell.owner} counts={shell.counts} onNavigate={shell.closeMenu} />
         </div>
         {shell.showUsage ? <div className="shrink-0 p-3"><UsageCard view={shell.usage} onNavigate={shell.closeMenu} /></div> : null}
       </aside>

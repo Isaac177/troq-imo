@@ -28,7 +28,7 @@ pub async fn find_by_key(pool: &PgPool, owner_id: &str, key: &str) -> Result<Opt
 
 pub async fn list(pool: &PgPool, city: &str, user_id: &str, status: Option<&str>, page: PageRequest) -> Result<(Vec<TaskRow>, i64)> {
     let total: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM agent_tasks WHERE city_id = $1 AND user_id = $2 AND forgotten_at IS NULL AND ($3::text IS NULL OR status = $3)",
+        "SELECT COUNT(*) FROM agent_tasks WHERE city_id = $1 AND user_id = $2 AND kind = 'CHAT' AND forgotten_at IS NULL AND ($3::text IS NULL OR status = $3)",
     )
     .bind(city)
     .bind(user_id)
@@ -36,7 +36,7 @@ pub async fn list(pool: &PgPool, city: &str, user_id: &str, status: Option<&str>
     .fetch_one(pool)
     .await?;
     let sql = format!(
-        "SELECT {TASK_COLUMNS} FROM agent_tasks WHERE city_id = $1 AND user_id = $2 AND forgotten_at IS NULL AND ($3::text IS NULL OR status = $3)
+        "SELECT {TASK_COLUMNS} FROM agent_tasks WHERE city_id = $1 AND user_id = $2 AND kind = 'CHAT' AND forgotten_at IS NULL AND ($3::text IS NULL OR status = $3)
          ORDER BY updated_at DESC, id LIMIT $4 OFFSET $5"
     );
     let rows = sqlx::query_as::<_, TaskRow>(&sql)

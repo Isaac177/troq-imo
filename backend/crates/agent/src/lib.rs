@@ -3,10 +3,14 @@ mod budget;
 mod config;
 mod credit_admin;
 mod credits;
+mod drafts;
 mod evidence;
 #[cfg(test)]
 mod evidence_cases_tests;
+mod field_assist;
+mod field_assist_types;
 mod handler;
+mod handler_assist;
 mod http;
 mod links;
 mod messages;
@@ -36,7 +40,7 @@ pub use messages::*;
 const CREATE_BODY_LIMIT: usize = 40 * 1024 * 1024;
 
 #[derive(OpenApi)]
-#[openapi(paths(handler::status, handler::list, handler::create, handler::get, handler::answer, handler::cancel, handler::retry, handler::evidence, handler::confirm, handler::reject, handler::usage, handler::forget, handler::batch, purchases::handler_owner::packs, purchases::handler_owner::list, purchases::handler_owner::create, purchases::handler_owner::cancel, purchases::handler_admin::packs, credit_admin::handler_pricing::pricing, credit_admin::handler_pricing::set_pricing, credit_admin::handler_pricing::terms, credit_admin::handler_pricing::set_terms, credit_admin::handler_pricing::adjust, credit_admin::handler_packs::create_pack, credit_admin::handler_packs::update_pack, credit_admin::handler_packs::order_packs, credit_admin::handler_consumption::summary, credit_admin::handler_consumption::owners, credit_admin::handler_consumption::ledger, credit_admin::handler_consumption::tasks, credit_admin::handler_owner::ledger, purchases::handler_admin::list, purchases::handler_admin::decide))]
+#[openapi(paths(handler::status, handler::list, handler::create, handler::get, handler::answer, handler::cancel, handler::retry, handler::evidence, handler::confirm, handler::reject, handler::usage, handler::forget, handler::batch, handler_assist::field_assist, drafts::handler::list, drafts::handler::create, drafts::handler::get, drafts::handler::save, drafts::handler::discard, drafts::handler::add_photo, drafts::handler::remove_photo, drafts::handler::attach, purchases::handler_owner::packs, purchases::handler_owner::list, purchases::handler_owner::create, purchases::handler_owner::cancel, purchases::handler_admin::packs, credit_admin::handler_pricing::pricing, credit_admin::handler_pricing::set_pricing, credit_admin::handler_pricing::terms, credit_admin::handler_pricing::set_terms, credit_admin::handler_pricing::adjust, credit_admin::handler_packs::create_pack, credit_admin::handler_packs::update_pack, credit_admin::handler_packs::order_packs, credit_admin::handler_consumption::summary, credit_admin::handler_consumption::owners, credit_admin::handler_consumption::ledger, credit_admin::handler_consumption::tasks, credit_admin::handler_owner::ledger, purchases::handler_admin::list, purchases::handler_admin::decide))]
 struct AgentDoc;
 
 pub fn openapi() -> utoipa::openapi::OpenApi {
@@ -51,6 +55,12 @@ where
         .route("/agent/status", get(handler::status::<S>))
         .route("/agent/tasks", get(handler::list::<S>).post(handler::create::<S>).layer(DefaultBodyLimit::max(CREATE_BODY_LIMIT)))
         .route("/agent/usage", get(handler::usage::<S>))
+        .route("/property-drafts", get(drafts::handler::list::<S>).post(drafts::handler::create::<S>))
+        .route("/property-drafts/:draft_id", get(drafts::handler::get::<S>).put(drafts::handler::save::<S>).delete(drafts::handler::discard::<S>))
+        .route("/property-drafts/:draft_id/photos", post(drafts::handler::add_photo::<S>).layer(DefaultBodyLimit::max(CREATE_BODY_LIMIT)))
+        .route("/property-drafts/:draft_id/attach", post(drafts::handler::attach::<S>))
+        .route("/property-draft-photos/:photo_id", axum::routing::delete(drafts::handler::remove_photo::<S>))
+        .route("/agent/field-assist", post(handler_assist::field_assist::<S>).layer(DefaultBodyLimit::max(CREATE_BODY_LIMIT)))
         .route("/agent/tasks/batch", post(handler::batch::<S>).layer(DefaultBodyLimit::max(CREATE_BODY_LIMIT)))
         .route("/agent/tasks/:task_id", get(handler::get::<S>).delete(handler::forget::<S>))
         .route("/agent/tasks/:task_id/answers", post(handler::answer::<S>))

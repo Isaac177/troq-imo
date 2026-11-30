@@ -14,6 +14,7 @@ use super::handlers_public as public;
 use super::handlers_session as session;
 use super::handlers_contact as contact;
 use super::handlers_admin_identity as admin;
+use super::admin_users::{handler as admin_users, types as admin_user_types};
 use super::contact_change::{ContactChangeInput, ContactOtpInput, PasswordChangeInput};
 use super::agreements::{AgreementInput, AgreementView, OwnerAgreementView};
 use super::transfers::{CreateTransfer, TransferView};
@@ -81,6 +82,9 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/agreements", get(admin::list::<S>).post(admin::create::<S>))
         .route("/agreements/:agreement_id/publish", post(admin::publish::<S>))
         .route("/agreements/:agreement_id/retire", post(admin::retire::<S>))
+        .route("/users", get(admin_users::list::<S>))
+        .route("/users/:user_id", get(admin_users::get::<S>))
+        .route("/users/:user_id/platform-permissions", put(admin_users::set_platform_permissions::<S>))
 }
 
 #[derive(OpenApi)]
@@ -94,7 +98,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
         owner::my_owners, owner::get_contact, owner::update_contact, owner::list_owner_members, owner::set_permissions,
         owner::remove, owner::set_override, owner::clear_override, owner::list_property_access, owner::set_property_access,
         owner::get_agreement, owner::accept_agreement, owner::list_transfers, owner::create_transfer, owner::accept_transfer, owner::cancel_transfer,
-        admin::list, admin::create, admin::publish, admin::retire
+        admin::list, admin::create, admin::publish, admin::retire,
+        admin_users::list, admin_users::get, admin_users::set_platform_permissions
     ),
     components(schemas(
         TokenResponse, ProofResponse, OtpChannelResponse, IssueOtpInput, VerifyOtpInput, RegisterRequest,
@@ -103,7 +108,9 @@ where S: KernelState + Clone + Send + Sync + 'static {
         OwnerContact, UpdateOwnerContact, MemberView, MemberOverride, SetMemberPermissions, OwnerOverride,
         SetOwnerOverride, OverrideEffect, CreateInvitation, InvitationView, MyInvitationView,
         session::ProfileInput, ContactOtpInput, ContactChangeInput, PasswordChangeInput,
-        PropertyGrantView, SetPropertyGrants, AgreementView, OwnerAgreementView, AgreementInput, TransferView, CreateTransfer
+        PropertyGrantView, SetPropertyGrants, AgreementView, OwnerAgreementView, AgreementInput, TransferView, CreateTransfer,
+        admin_user_types::AdminUserSummary, admin_user_types::AdminUserCounts, admin_user_types::AdminUserList, admin_user_types::AdminUserOwner,
+        admin_user_types::AdminUserOverride, admin_user_types::AdminUserDetail, admin_user_types::SetPlatformPermissions
     ))
 )]
 struct Doc;

@@ -18,6 +18,7 @@ export const ownerNav = {
   navAssistant: 'Assistant',
   navAssistantCredits: 'Acheter des crédits',
   navPosts: 'Annonces',
+  navDrafts: 'Brouillons',
   navPlan: 'Forfait et quota',
   navMessages: 'Messages',
 };

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useUiCopy } from '../copy/useUiCopy';
 import type { CommandOption } from '../overlay/Command';
-import { PHONE_COUNTRIES, countryFromDigits, detectCountryCode, digitsOf, findCountry, flagOf, nationalOf, toE164 } from './phoneCountries';
+import { PHONE_COUNTRIES, countryFromDigits, digitsOf, findCountry, flagOf, nationalOf, toE164 } from './phoneCountries';
 
 type Options = {
   value: string;
@@ -28,7 +28,7 @@ export const usePhoneField = ({ value, onChange, fallbackCountry, fixedCountry, 
 
   useEffect(() => {
     if (initial.current.value) return;
-    const fallbackCountry = findCountry(initial.current.fixedCountry ?? detectCountryCode(initial.current.fallbackCountry));
+    const fallbackCountry = findCountry(initial.current.fixedCountry ?? initial.current.fallbackCountry);
     const fallback = toE164(fallbackCountry.dial);
     if (!currentValue.current) {
       setSelectedCode(fallbackCountry.code);

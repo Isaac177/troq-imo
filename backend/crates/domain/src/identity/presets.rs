@@ -47,6 +47,7 @@ pub const PLATFORM_ONLY: &[&str] = &[
     names::BILLING_SETTLEMENTS,
     names::BILLING_APPROVE_PAYOUTS,
     names::OWNERS_REVIEW_APPLICATIONS,
+    names::USERS_MANAGE,
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

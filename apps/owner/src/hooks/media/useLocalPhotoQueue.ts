@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { readBase64 } from '@/utils/media/readBase64';
+import { toSupportedImage } from '@/utils/media/supportedImage';
 import {
   UPLOAD_CONCURRENCY,
   firstCover,
@@ -48,8 +49,13 @@ export const useLocalPhotoQueue = ({ maxFiles, initialCount, autoStart, messages
       return;
     }
     try {
-      const contentBase64 = await readBase64(file);
-      const result = await upload({ fileName: item.fileName, mimeType: file.type, contentBase64, altEn: item.altEn, altFr: item.altFr });
+      const prepared = await toSupportedImage(file);
+      if (!prepared) {
+        commit((current) => patchItem(current, item.key, { status: 'failed', error: messages.unreadable }));
+        return;
+      }
+      const contentBase64 = await readBase64(prepared.blob);
+      const result = await upload({ fileName: item.fileName, mimeType: prepared.mimeType, contentBase64, altEn: item.altEn, altFr: item.altFr });
       if (result.error) {
         commit((current) => patchItem(current, item.key, { status: 'failed', error: result.error ?? messages.unreadable }));
         return;

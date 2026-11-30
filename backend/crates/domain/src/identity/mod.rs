@@ -1,3 +1,4 @@
+mod admin_users;
 mod directory;
 mod messages;
 mod overrides;

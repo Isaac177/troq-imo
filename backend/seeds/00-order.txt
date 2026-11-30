@@ -9,7 +9,7 @@ identity/08-team.sql
 identity/09-owner-onboarding.sql
 identity/10-invitees.sql
 identity/11-agreements-transfers.sql
-properties/01-amenities.sql
+identity/12-platform-staff.sql
 offer-catalog/01-property-types.sql
 billing/01-owners-rates.sql
 properties/02-properties.sql
@@ -82,5 +82,6 @@ agent/05-rich-reply-and-forgotten.sql
 agent/06-credits.sql
 agent/07-credit-purchases.sql
 agent/08-credit-admin.sql
+agent/09-property-drafts.sql
 announcements/18-owner-decisions.sql
 properties/19-complete-properties.sql

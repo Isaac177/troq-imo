@@ -70,18 +70,6 @@ const NUMERIC: [&str; 13] = [
     "depositMonths",
     "minimumLeaseMonths",
 ];
-const LOOSE_OWNER: [&str; 10] = [
-    "furnishedState",
-    "buildingCondition",
-    "waterSupply",
-    "electricitySupply",
-    "hasGuard",
-    "hasFence",
-    "hasCamera",
-    "fencedPlot",
-    "roadAccess",
-    "availableFrom",
-];
 const SOURCES: [&str; 4] = ["owner_request", "owner_answer", "photo", "existing_record"];
 
 #[derive(Debug, Clone, Deserialize)]

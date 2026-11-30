@@ -4,7 +4,7 @@ mod inherited;
 mod moderation;
 mod context;
 mod definitions;
-mod photos;
+pub(crate) mod photos;
 mod read;
 mod write;
 
