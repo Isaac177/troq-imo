@@ -59,3 +59,4 @@ export { adminBulk } from './adminBulk';
 export { guestAuth } from './guestAuth';
 export { guestSeller } from './guestSeller';
 export { guestAccount } from './guestAccount';
+export { chat } from './chat';

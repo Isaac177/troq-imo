@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 import { LogIn, LogOut, Plus, User } from 'lucide-react';
-import { Button } from '@mungini/ui-web';
+import { Avatar, Button } from '@mungini/ui-web';
+import MessagesLink from '@/components/messages/MessagesLink';
 import { NotificationsLink } from '@/components/notifications/NotificationsLink';
 
 type Props = {
   status: string;
   name: string;
+  avatarUrl?: string | null;
   ownerUrl: string;
   labels: { account: string; signIn: string; register: string; signOut: string; postListing: string };
   logout: () => void;
@@ -15,15 +17,16 @@ type Props = {
   openRegister: () => void;
 };
 
-export default function AccountLinks({ status, name, ownerUrl, labels, logout, openLogin, openRegister }: Props) {
+export default function AccountLinks({ status, name, avatarUrl, ownerUrl, labels, logout, openLogin, openRegister }: Props) {
   return (
     <div className="flex items-center gap-1">
       {status === 'authenticated' ? (
         <>
+          <MessagesLink />
           <NotificationsLink />
           <Button asChild variant="ghost" size="icon" aria-label={name || labels.account} title={name || labels.account} className="sm:w-auto sm:px-2">
             <Link href="/account">
-              <User aria-hidden="true" />
+              {avatarUrl ? <Avatar name={name || labels.account} src={avatarUrl} size="sm" /> : <User aria-hidden="true" />}
               <span className="hidden max-w-[120px] truncate sm:inline">{name || labels.account}</span>
             </Link>
           </Button>

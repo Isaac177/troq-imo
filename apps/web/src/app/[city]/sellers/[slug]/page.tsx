@@ -56,6 +56,7 @@ export default async function SellerPage({ params, searchParams }: Props) {
           followers={seller.followers}
           followersLabel={t('followers')}
           contactMask={seller.contactMask}
+          logoUrl={seller.logoUrl}
         />
       }
     />

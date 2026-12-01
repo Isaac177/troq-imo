@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useChatUnread } from '@mungini/hooks';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
 import { useDraftCount } from '@/hooks/drafts/useDraftCount';
 import { useProduct } from '@/hooks/layout/useProduct';
 import { moduleRegistry } from '@/modules/registry';
+import { ownerChatApi } from '@/services/chat/chat.api';
 
 export const useAppShell = () => {
   const { i18n } = useTranslation();
@@ -43,6 +45,8 @@ export const useAppShell = () => {
   }, [location.pathname]);
   const usage = useAssistantUsage(can('offers.read') ? ownerId : '', usageTick);
   const draftCount = useDraftCount(can('offers.read'));
+  const chatApi = useMemo(() => ownerChatApi(client, ownerId), [client, ownerId]);
+  const chatUnread = useChatUnread(chatApi, can('messages.write') && Boolean(ownerId));
 
   const modules = moduleRegistry.filter((module) => {
     if (module.requires === 'stays' && !stays) return false;
@@ -54,7 +58,7 @@ export const useAppShell = () => {
   return {
     usage, showUsage: can('offers.read') && Boolean(ownerId),
     modules,
-    counts: { drafts: draftCount },
+    counts: { drafts: draftCount, messages: chatUnread.count },
     activePath: location.pathname,
     menuOpen,
     toggleMenu: () => setMenuOpen((value) => !value),

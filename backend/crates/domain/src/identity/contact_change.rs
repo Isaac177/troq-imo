@@ -89,12 +89,12 @@ pub async fn change_contact(pool: &PgPool, config: &kernel::config::Config, user
         return Err(Error::bad_request(OTP_INVALID));
     }
     let updated = match channel {
-        RegistrationChannel::Email => sqlx::query("UPDATE identity_users SET email = $2, email_verified_at = now(), updated_at = now() WHERE id = $1 AND status = 'ACTIVE'")
+        RegistrationChannel::Email => sqlx::query("UPDATE identity_users SET email = $2, email_verified_at = now()  WHERE id = $1 AND status = 'ACTIVE'")
             .bind(user_id)
             .bind(&contact)
             .execute(&mut *tx)
             .await?,
-        RegistrationChannel::Whatsapp => sqlx::query("UPDATE identity_users SET phone = $2, phone_verified_at = now(), updated_at = now() WHERE id = $1 AND status = 'ACTIVE'")
+        RegistrationChannel::Whatsapp => sqlx::query("UPDATE identity_users SET phone = $2, phone_verified_at = now()  WHERE id = $1 AND status = 'ACTIVE'")
             .bind(user_id)
             .bind(&contact)
             .execute(&mut *tx)
@@ -135,7 +135,7 @@ pub async fn change_password(pool: &PgPool, user_id: &str, input: PasswordChange
         return Err(Error::bad_request(PASSWORD_INVALID));
     }
     let hash = hash_password(&next)?;
-    let updated = sqlx::query("UPDATE identity_users SET password_hash = $2, updated_at = now() WHERE id = $1 AND status = 'ACTIVE'")
+    let updated = sqlx::query("UPDATE identity_users SET password_hash = $2  WHERE id = $1 AND status = 'ACTIVE'")
         .bind(user_id)
         .bind(hash)
         .execute(pool)

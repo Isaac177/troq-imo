@@ -29,6 +29,7 @@ export default function AccountView() {
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-4 px-3 pb-12 pt-4 md:gap-6 md:px-6 md:pt-6">
       <AccountHeader
         name={view.name}
+        avatarUrl={view.avatarUrl}
         contact={view.contact}
         since={view.since}
         sinceLabel={view.labels.memberSince}

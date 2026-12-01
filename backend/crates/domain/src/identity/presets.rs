@@ -48,6 +48,8 @@ pub const PLATFORM_ONLY: &[&str] = &[
     names::BILLING_APPROVE_PAYOUTS,
     names::OWNERS_REVIEW_APPLICATIONS,
     names::USERS_MANAGE,
+    names::CHAT_SUPPORT,
+    names::CHAT_INITIATE,
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

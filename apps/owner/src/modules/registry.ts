@@ -126,7 +126,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.read',
   },
   {
-    id: 'messages', requires: 'stays', component: MessagesView,
+    id: 'messages', component: MessagesView,
     labelKey: 'navMessages',
     section: 'sectionWorkspace',
     route: '/messages',

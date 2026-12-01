@@ -2,6 +2,7 @@ import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Button, Dialog, Input, Section, Select, Skeleton, Switch } from '@mungini/ui-web';
 import { useOwnerSettings } from '@/hooks/settings/useOwnerSettings';
+import { ProfileImagesSection } from '@/components/settings/ProfileImagesSection';
 import { AccountSecuritySection } from '@/components/settings/AccountSecuritySection';
 import { OwnerContactSection } from '@/components/settings/OwnerContactSection';
 import { PayoutAccountSection } from '@/components/settings/PayoutAccountSection';
@@ -35,6 +36,8 @@ export default function SettingsView() {
           </div>
         </dl>
       </Section>
+
+      <ProfileImagesSection />
 
       <AccountSecuritySection />
 

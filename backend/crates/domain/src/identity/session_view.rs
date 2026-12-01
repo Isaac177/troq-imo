@@ -16,6 +16,7 @@ pub struct SessionUser {
     pub role: String,
     pub city: String,
     pub preferred_language: String,
+    pub avatar_url: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -33,6 +34,7 @@ pub struct SessionOwner {
     pub owner_id: String,
     pub display_name: String,
     pub is_primary: bool,
+    pub logo_url: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -77,7 +79,7 @@ pub async fn session_view(pool: &PgPool, actor: &Actor) -> Result<SessionView> {
     .fetch_all(pool)
     .await?
     .into_iter()
-    .map(|(owner_id, display_name, is_primary)| SessionOwner { owner_id, display_name, is_primary })
+    .map(|(owner_id, display_name, is_primary)| SessionOwner { owner_id, display_name, is_primary, logo_url: None })
     .collect();
     let property_owners: std::collections::HashMap<String, String> = sqlx::query_as::<_, (String, String)>(
         "SELECT scope_id, owner_id FROM identity_grants WHERE user_id = $1 AND scope_type = 'PROPERTY' AND owner_id IS NOT NULL",
@@ -113,6 +115,7 @@ pub async fn session_view(pool: &PgPool, actor: &Actor) -> Result<SessionView> {
             role: role.unwrap_or_else(|| "guest".into()),
             city: actor.city.code().to_string(),
             preferred_language,
+            avatar_url: None,
         },
         permissions,
         owners,

@@ -607,6 +607,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/chat/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_chat_list"];
+        put?: never;
+        post: operations["admin_chat_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/chat/conversations/{conversationId}/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_chat_assign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/chat/conversations/{conversationId}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_chat_messages"];
+        put?: never;
+        post: operations["admin_chat_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/chat/conversations/{conversationId}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_chat_read"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/chat/conversations/{conversationId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_chat_status"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/chat/unread": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_chat_unread"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/claims": {
         parameters: {
             query?: never;
@@ -2383,6 +2479,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/guest/chat/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guest_chat_list"];
+        put?: never;
+        post: operations["guest_chat_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/chat/conversations/{conversationId}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guest_chat_messages"];
+        put?: never;
+        post: operations["guest_chat_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/chat/conversations/{conversationId}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guest_chat_read"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/chat/unread": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guest_chat_unread"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/guest/devices/{deviceId}/link": {
         parameters: {
             query?: never;
@@ -2653,6 +2813,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["auth_profile_update"];
+        trace?: never;
+    };
+    "/api/guest/profile/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["guest_avatar_set"];
+        post?: never;
+        delete: operations["guest_avatar_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/guest/profile/contact": {
@@ -3711,6 +3887,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/chat/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_chat_list"];
+        put?: never;
+        post: operations["owner_chat_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/chat/conversations/{conversationId}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_chat_messages"];
+        put?: never;
+        post: operations["owner_chat_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/chat/conversations/{conversationId}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_chat_read"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/chat/unread": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_chat_unread"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/commission-settlements": {
         parameters: {
             query?: never;
@@ -4074,6 +4314,22 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["owner_invitation_revoke"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["owner_logo_set"];
+        post?: never;
+        delete: operations["owner_logo_remove"];
         options?: never;
         head?: never;
         patch?: never;
@@ -6253,6 +6509,7 @@ export interface components {
             rateBps: number;
         };
         AccountView: {
+            avatarUrl?: string | null;
             city: string;
             email?: string | null;
             emailVerified: boolean;
@@ -7102,6 +7359,9 @@ export interface components {
             assigneeUserId?: string | null;
             expectedVersion: number;
         };
+        AssignStaff: {
+            assigned: boolean;
+        };
         AssignUnitInput: {
             physicalUnitId: string;
             reservationItemId: string;
@@ -7320,6 +7580,37 @@ export interface components {
             difficulty: number;
             token: string;
         };
+        ChatConversationView: {
+            assignedStaffId?: string | null;
+            createdAt: string;
+            id: string;
+            kind: string;
+            lastAt: string;
+            lastBody?: string | null;
+            lastSide?: string | null;
+            ownerId?: string | null;
+            ownerLogoUrl?: string | null;
+            ownerName?: string | null;
+            recordNumber: string;
+            status: string;
+            subjectId?: string | null;
+            subjectTitleEn?: string | null;
+            subjectTitleFr?: string | null;
+            subjectType?: string | null;
+            unreadCount: number;
+            userAvatarUrl?: string | null;
+            userId?: string | null;
+            userName?: string | null;
+        };
+        ChatMessageView: {
+            body: string;
+            createdAt: string;
+            id: string;
+            kind: string;
+            senderAvatarUrl?: string | null;
+            senderName?: string | null;
+            senderSide: string;
+        };
         CityFigures: components["schemas"]["DashboardFigures"] & {
             city: string;
         };
@@ -7402,6 +7693,10 @@ export interface components {
             channel: string;
             contact: string;
             language?: string | null;
+        };
+        ConversationMessages: {
+            conversation: components["schemas"]["ChatConversationView"];
+            messages: components["schemas"]["Page_ChatMessageView"];
         };
         ConversationView: {
             lastAt: string;
@@ -7819,6 +8114,7 @@ export interface components {
         };
         Envelope_AccountView: {
             data: {
+                avatarUrl?: string | null;
                 city: string;
                 email?: string | null;
                 emailVerified: boolean;
@@ -8409,6 +8705,45 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_ChatConversationView: {
+            data: {
+                assignedStaffId?: string | null;
+                createdAt: string;
+                id: string;
+                kind: string;
+                lastAt: string;
+                lastBody?: string | null;
+                lastSide?: string | null;
+                ownerId?: string | null;
+                ownerLogoUrl?: string | null;
+                ownerName?: string | null;
+                recordNumber: string;
+                status: string;
+                subjectId?: string | null;
+                subjectTitleEn?: string | null;
+                subjectTitleFr?: string | null;
+                subjectType?: string | null;
+                unreadCount: number;
+                userAvatarUrl?: string | null;
+                userId?: string | null;
+                userName?: string | null;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_ChatMessageView: {
+            data: {
+                body: string;
+                createdAt: string;
+                id: string;
+                kind: string;
+                senderAvatarUrl?: string | null;
+                senderName?: string | null;
+                senderSide: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_CityView: {
             data: {
                 code: string;
@@ -8445,6 +8780,14 @@ export interface components {
                 payoutPending: string;
                 total: number;
                 undecided: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_ConversationMessages: {
+            data: {
+                conversation: components["schemas"]["ChatConversationView"];
+                messages: components["schemas"]["Page_ChatMessageView"];
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -8648,6 +8991,13 @@ export interface components {
                 status?: string | null;
                 totalSpent: string;
                 userId: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_ImageView: {
+            data: {
+                url?: string | null;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -9826,6 +10176,37 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_ChatConversationView: {
+            data: {
+                items: {
+                    assignedStaffId?: string | null;
+                    createdAt: string;
+                    id: string;
+                    kind: string;
+                    lastAt: string;
+                    lastBody?: string | null;
+                    lastSide?: string | null;
+                    ownerId?: string | null;
+                    ownerLogoUrl?: string | null;
+                    ownerName?: string | null;
+                    recordNumber: string;
+                    status: string;
+                    subjectId?: string | null;
+                    subjectTitleEn?: string | null;
+                    subjectTitleFr?: string | null;
+                    subjectType?: string | null;
+                    unreadCount: number;
+                    userAvatarUrl?: string | null;
+                    userId?: string | null;
+                    userName?: string | null;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_ClaimRow: {
             data: {
                 items: {
@@ -10765,6 +11146,7 @@ export interface components {
                     id: string;
                     kind: string;
                     liveOffers: number;
+                    logoUrl?: string | null;
                     memberSince: string;
                     verified: boolean;
                 }[];
@@ -11340,6 +11722,13 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_ReadView: {
+            data: {
+                marked: boolean;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_ReadinessView: {
             data: {
                 blockers: string[];
@@ -11488,6 +11877,7 @@ export interface components {
                 id: string;
                 kind: string;
                 liveOffers: number;
+                logoUrl?: string | null;
                 memberSince: string;
                 verified: boolean;
             };
@@ -11666,6 +12056,13 @@ export interface components {
         Envelope_UnreadCount: {
             data: {
                 unread: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_UnreadView: {
+            data: {
+                unreadConversations: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -12113,10 +12510,7 @@ export interface components {
             specialRequest?: string | null;
         };
         ImageView: {
-            alt: string;
-            id: string;
-            isCover: boolean;
-            url: string;
+            url?: string | null;
         };
         InventoryCalendarView: {
             blocks: components["schemas"]["CalendarBlock"][];
@@ -12840,6 +13234,20 @@ export interface components {
             pageSize: number;
             total: number;
         };
+        Page_ChatMessageView: {
+            items: {
+                body: string;
+                createdAt: string;
+                id: string;
+                kind: string;
+                senderAvatarUrl?: string | null;
+                senderName?: string | null;
+                senderSide: string;
+            }[];
+            page: number;
+            pageSize: number;
+            total: number;
+        };
         Page_Guest: {
             items: {
                 contactEmail?: string | null;
@@ -13455,6 +13863,9 @@ export interface components {
         ReadMessagesResult: {
             marked: boolean;
         };
+        ReadView: {
+            marked: boolean;
+        };
         ReadinessView: {
             blockers: string[];
             ready: boolean;
@@ -13744,8 +14155,12 @@ export interface components {
             id: string;
             kind: string;
             liveOffers: number;
+            logoUrl?: string | null;
             memberSince: string;
             verified: boolean;
+        };
+        SendMessage: {
+            body: string;
         };
         SendMessageInput: {
             body: string;
@@ -13756,9 +14171,11 @@ export interface components {
         SessionOwner: {
             displayName: string;
             isPrimary: boolean;
+            logoUrl?: string | null;
             ownerId: string;
         };
         SessionUser: {
+            avatarUrl?: string | null;
             city: string;
             email?: string | null;
             firstName?: string | null;
@@ -13773,6 +14190,10 @@ export interface components {
             permissions: components["schemas"]["PermissionGrantView"][];
             user: components["schemas"]["SessionUser"];
         };
+        SetImageInput: {
+            content: string;
+            mimeType: string;
+        };
         SetMemberPermissions: {
             permissions: string[];
         };
@@ -13786,6 +14207,9 @@ export interface components {
         SetPropertyGrants: {
             permissions: string[];
             propertyId: string;
+        };
+        SetStatus: {
+            status: string;
         };
         SettingView: {
             changed: boolean;
@@ -13836,6 +14260,13 @@ export interface components {
         SpecialRequestDecisionInput: {
             decision: string;
             expectedVersion: number;
+        };
+        StartConversation: {
+            body?: string | null;
+            kind: string;
+            ownerId?: string | null;
+            subjectId?: string | null;
+            userId?: string | null;
         };
         StatementInput: {
             body: string;
@@ -14009,6 +14440,9 @@ export interface components {
         };
         UnreadCount: {
             unread: number;
+        };
+        UnreadView: {
+            unreadConversations: number;
         };
         UpdateMediaInput: {
             altEn?: string | null;
@@ -16212,6 +16646,325 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_chat_list: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+                kind?: string;
+                status?: string;
+                unread?: boolean;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_ChatConversationView"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_chat_start: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartConversation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ChatConversationView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_chat_assign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignStaff"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ChatConversationView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_chat_messages: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+                afterId?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ConversationMessages"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_chat_send: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendMessage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ChatMessageView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_chat_read: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ReadView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_chat_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetStatus"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ChatConversationView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_chat_unread: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_UnreadView"];
+                };
+            };
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21208,6 +21961,251 @@ export interface operations {
             };
         };
     };
+    guest_chat_list: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+                kind?: string;
+                status?: string;
+                unread?: boolean;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_ChatConversationView"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_chat_start: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartConversation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ChatConversationView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_chat_messages: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+                afterId?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ConversationMessages"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_chat_send: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendMessage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ChatMessageView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_chat_read: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ReadView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_chat_unread: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_UnreadView"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     guest_device_link: {
         parameters: {
             query?: never;
@@ -21836,6 +22834,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_avatar_set: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetImageInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ImageView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_avatar_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ImageView"];
                 };
             };
             401: {
@@ -25102,6 +26166,251 @@ export interface operations {
             };
         };
     };
+    owner_chat_list: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+                kind?: string;
+                status?: string;
+                unread?: boolean;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_ChatConversationView"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_chat_start: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartConversation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ChatConversationView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_chat_messages: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+                afterId?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ConversationMessages"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_chat_send: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendMessage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ChatMessageView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_chat_read: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ReadView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_chat_unread: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_UnreadView"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_commission_settlements_list: {
         parameters: {
             query?: {
@@ -26048,6 +27357,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_logo_set: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetImageInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ImageView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_logo_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ImageView"];
                 };
             };
             404: {

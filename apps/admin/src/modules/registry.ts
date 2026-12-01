@@ -1,4 +1,4 @@
-import { Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
+import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -12,6 +12,7 @@ import CasesView from '@/views/cases/CasesView';
 import ListingReviewsView from '@/views/listings/ListingReviewsView';
 import ClaimsView from '@/views/claims/ClaimsView';
 import PropertyRoutes from '@/views/properties/PropertyRoutes';
+import ChatView from '@/views/chat/ChatView';
 import NotificationsView from '@/views/notifications/NotificationsView';
 import TasksView from '@/views/tasks/TasksView';
 import CreditsView from '@/views/credits/CreditsView';
@@ -183,6 +184,11 @@ export const moduleRegistry: ModuleDefinition[] = [
     id: 'claims', requires: 'stays', component: ClaimsView, labelKey: 'navClaims',
     section: 'sectionOperations', route: '/claims', icon: ShieldAlert,
     permission: 'properties.moderate',
+  },
+  {
+    id: 'chat', component: ChatView, labelKey: 'navChat',
+    section: 'sectionOperations', route: '/messages', icon: MessageSquare,
+    permission: 'chat.support',
   },
   {
     id: 'notifications', component: NotificationsView, labelKey: 'navNotifications',

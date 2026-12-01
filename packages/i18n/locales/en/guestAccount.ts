@@ -5,6 +5,15 @@ export const guestAccount = {
   tabsLabel: 'Account sections',
   tabs: { profile: 'Profile', security: 'Security', following: 'Following', invitations: 'Invitations', privacy: 'Privacy' },
   quickLinks: { favorites: 'Saved posts', trips: 'Trips', notifications: 'Notifications' },
+  photo: {
+    title: 'Profile photo',
+    change: 'Change photo',
+    remove: 'Remove photo',
+    hint: 'A square photo works best. JPEG, PNG, WebP or GIF.',
+    unreadable: 'This file is not a readable image.',
+    large: 'This image is too large. Choose one under 15 MB.',
+    failed: 'Could not save the photo. Try again.',
+  },
   data: {
     title: 'Your data',
     hint: 'This is everything we hold about you.',

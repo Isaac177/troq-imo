@@ -52,7 +52,7 @@ pub async fn delete_account(pool: &PgPool, user_id: &str, input: DeleteAccountIn
     }
     let mut tx = pool.begin().await?;
     let updated: Option<(DateTime<Utc>, DateTime<Utc>)> = sqlx::query_as(
-        "UPDATE identity_users SET status = 'DELETED', deleted_at = now(), revoked_before = GREATEST(COALESCE(revoked_before, 0), FLOOR(EXTRACT(EPOCH FROM now()))::bigint + 1), updated_at = now() WHERE id = $1 AND status = 'ACTIVE' RETURNING deleted_at, deleted_at + make_interval(months => $2)",
+        "UPDATE identity_users SET status = 'DELETED', deleted_at = now(), revoked_before = GREATEST(COALESCE(revoked_before, 0), FLOOR(EXTRACT(EPOCH FROM now()))::bigint + 1)  WHERE id = $1 AND status = 'ACTIVE' RETURNING deleted_at, deleted_at + make_interval(months => $2)",
     )
     .bind(user_id)
     .bind(RETENTION_MONTHS)
@@ -96,7 +96,11 @@ pub async fn purge_deleted_accounts(pool: &PgPool, limit: i64) -> Result<u64> {
     if ids.is_empty() {
         return Ok(0);
     }
-    sqlx::query("UPDATE identity_users SET email = NULL, phone = NULL, first_name = NULL, last_name = NULL, password_hash = NULL, email_verified_at = NULL, phone_verified_at = NULL, anonymized_at = now(), updated_at = now() WHERE id = ANY($1)")
+    sqlx::query("UPDATE identity_users SET email = NULL, phone = NULL, first_name = NULL, last_name = NULL, password_hash = NULL, email_verified_at = NULL, phone_verified_at = NULL, anonymized_at = now()  WHERE id = ANY($1)")
+        .bind(&ids)
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query("UPDATE chat_messages SET body = '-' WHERE sender_user_id = ANY($1)")
         .bind(&ids)
         .execute(&mut *tx)
         .await?;

@@ -12,7 +12,7 @@ const SELLER_SELECT: &str = r#"SELECT h.id, h.display_name, h.kind, h.city_id AS
     EXISTS (SELECT 1 FROM stay_properties p WHERE p."operatorId" = h.id AND p."verificationStatus" = 'VERIFIED') AS verified,
     (SELECT COUNT(*) FROM offers o WHERE o.owner_id = h.id AND o.city_id = h.city_id AND o.status = 'LIVE') AS live_offers,
     (SELECT COUNT(*) FROM owner_followers f WHERE f.owner_id = h.id) AS followers,
-    h.whatsapp_number AS whatsapp"#;
+    h.whatsapp_number AS whatsapp, h.logo_key AS logo_key"#;
 
 pub async fn profile(pool: &PgPool, city: City, owner_id: &str) -> Result<Option<SellerRow>> {
     let sql = format!("{SELLER_SELECT} FROM owners h WHERE h.id = $1 AND h.city_id = $2 AND h.status = 'ACTIVE'");

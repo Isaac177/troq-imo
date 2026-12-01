@@ -2,6 +2,7 @@ fn guest(entity_type: &str, id: &str) -> String {
     match entity_type {
         "reservation" | "stay" => format!("/trips?reservation={id}"),
         "offer" => format!("/offers/{id}"),
+        "chat" => format!("/messages?conversation={id}"),
         _ => "/notifications".to_string(),
     }
 }
@@ -11,6 +12,7 @@ fn owner(entity_type: &str, id: &str) -> String {
         "reservation" => format!("/reservations?reservation={id}"),
         "property" => format!("/properties/{id}"),
         "offer" => format!("/posts/{id}"),
+        "chat" => format!("/messages?conversation={id}"),
         "plan_payment" | "plan_subscription" => "/plan".to_string(),
         "case" => format!("/cases?case={id}"),
         "task" => format!("/tasks?task={id}"),
@@ -19,10 +21,11 @@ fn owner(entity_type: &str, id: &str) -> String {
     }
 }
 
-fn admin(entity_type: &str, _id: &str) -> String {
+fn admin(entity_type: &str, id: &str) -> String {
     match entity_type {
         "property" | "revision" | "case" => "/audit".to_string(),
         "offer" => "/posts".to_string(),
+        "chat" => format!("/messages?conversation={id}"),
         "offer_report" => "/post-reports".to_string(),
         "plan_payment" => "/plan-payments".to_string(),
         _ => "/notifications".to_string(),

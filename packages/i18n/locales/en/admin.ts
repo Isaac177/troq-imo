@@ -66,6 +66,7 @@ export const admin = {
   navAssistantConsumption: 'Assistant consumption',
   navPlanPayments: 'Plan payments',
   navNotifications: 'Notifications',
+  navChat: 'Messages',
   sectionPlatform: 'Platform',
   sectionOperations: 'Operations',
   dashboardTitle: 'Dashboard',

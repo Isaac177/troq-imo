@@ -18,6 +18,7 @@ struct AccountRow {
     member_since: DateTime<Utc>,
     last_login_at: Option<DateTime<Utc>>,
     following: i64,
+    avatar_key: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -37,6 +38,7 @@ pub struct AccountView {
     pub following: i64,
     pub primary_owners: Vec<String>,
     pub retention_months: i32,
+    pub avatar_url: Option<String>,
 }
 
 pub const RETENTION_MONTHS: i32 = 6;
@@ -50,13 +52,14 @@ pub async fn primary_owner_names(pool: &PgPool, user_id: &str) -> Result<Vec<Str
     .await?)
 }
 
-pub async fn account_view(pool: &PgPool, user_id: &str) -> Result<AccountView> {
+pub async fn account_view(pool: &PgPool, user_id: &str) -> Result<(AccountView, Option<String>)> {
     let row = sqlx::query_as::<_, AccountRow>(
         r#"SELECT u.id, u.first_name, u.last_name, u.email, u.phone,
             (u.email_verified_at IS NOT NULL) AS email_verified,
             (u.phone_verified_at IS NOT NULL) AS phone_verified,
             u.home_city_id AS city, u.preferred_language, u.created_at AS member_since, u.last_login_at,
-            (SELECT COUNT(*) FROM owner_followers f WHERE f.user_id = u.id) AS following
+            (SELECT COUNT(*) FROM owner_followers f WHERE f.user_id = u.id) AS following,
+            u.avatar_key
            FROM identity_users u WHERE u.id = $1 AND u.status = 'ACTIVE'"#,
     )
     .bind(user_id)
@@ -64,7 +67,8 @@ pub async fn account_view(pool: &PgPool, user_id: &str) -> Result<AccountView> {
     .await?
     .ok_or_else(|| Error::unauthorized(codes::AUTH_REQUIRED))?;
     let primary_owners = primary_owner_names(pool, user_id).await?;
-    Ok(AccountView {
+    let avatar_key = row.avatar_key.clone();
+    Ok((AccountView {
         id: row.id,
         first_name: row.first_name,
         last_name: row.last_name,
@@ -79,5 +83,6 @@ pub async fn account_view(pool: &PgPool, user_id: &str) -> Result<AccountView> {
         following: row.following,
         primary_owners,
         retention_months: RETENTION_MONTHS,
-    })
+        avatar_url: None,
+    }, avatar_key))
 }

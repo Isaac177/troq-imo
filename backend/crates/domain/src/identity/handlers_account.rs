@@ -14,7 +14,9 @@ use super::account_view::{account_view, AccountView};
 )]
 pub async fn get<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId) -> Result<Json<Envelope<AccountView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(account_view(state.kernel().db.pool(), actor.user_id().as_str()).await?, id)))
+    let (mut view, key) = account_view(state.kernel().db.pool(), actor.user_id().as_str()).await?;
+    view.avatar_url = crate::profile_images::url(&state.kernel().storage, key.as_deref()).await;
+    Ok(Json(Envelope::ok(view, id)))
 }
 
 #[utoipa::path(

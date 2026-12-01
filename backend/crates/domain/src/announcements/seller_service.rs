@@ -8,15 +8,23 @@ use kernel::paging::{Page, PageRequest};
 use serde_json::json;
 
 use super::messages::{OFFER_WHATSAPP_MISSING, SELLER_NOT_FOUND};
+use crate::profile_images;
 use super::owner_view::OfferWhatsappView;
 use super::seller_query;
 use super::seller_view::{FollowState, SellerProfile};
 
 pub async fn profile(kernel: &Kernel, city: City, owner_id: &str) -> Result<SellerProfile> {
-    seller_query::profile(kernel.db.pool(), city, owner_id)
+    let row = seller_query::profile(kernel.db.pool(), city, owner_id)
         .await?
-        .map(SellerProfile::from)
-        .ok_or_else(|| Error::not_found(SELLER_NOT_FOUND))
+        .ok_or_else(|| Error::not_found(SELLER_NOT_FOUND))?;
+    Ok(with_logo(kernel, row).await)
+}
+
+async fn with_logo(kernel: &Kernel, row: super::seller_view::SellerRow) -> SellerProfile {
+    let key = row.logo_key.clone();
+    let mut profile = SellerProfile::from(row);
+    profile.logo_url = profile_images::url(&kernel.storage, key.as_deref()).await;
+    profile
 }
 
 async fn ensure_seller(kernel: &Kernel, city: City, owner_id: &str) -> Result<()> {
@@ -74,6 +82,9 @@ pub async fn reveal_contact(kernel: &Kernel, actor: &Actor, owner_id: &str) -> R
 
 pub async fn following(kernel: &Kernel, user_id: &str, page: PageRequest) -> Result<Page<SellerProfile>> {
     let (rows, total) = seller_query::following(kernel.db.pool(), user_id, page).await?;
-    let items = rows.into_iter().map(SellerProfile::from).collect();
+    let mut items = Vec::with_capacity(rows.len());
+    for row in rows {
+        items.push(with_logo(kernel, row).await);
+    }
     Ok(Page::new(items, total, page))
 }

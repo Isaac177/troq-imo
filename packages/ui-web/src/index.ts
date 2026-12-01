@@ -16,3 +16,5 @@ export * from './toast';
 export { ThemeToggle } from './theme/ThemeToggle';
 export { ShellHeader } from './shell/ShellHeader';
 export { Breadcrumb } from './shell/Breadcrumb';
+export * from './chat';
+export * from './avatar';

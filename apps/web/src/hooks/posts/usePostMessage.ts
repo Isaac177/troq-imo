@@ -1,46 +1,37 @@
 import { useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
-import { useSession } from '@mungini/session';
 import { toast } from '@mungini/ui-web';
+import { useChatCopy } from '@/hooks/messages/useChatCopy';
+import { useGuestChatApi } from '@/hooks/messages/useGuestChatApi';
 import { useRequireSignIn } from '@/hooks/posts/useRequireSignIn';
-import { sendOfferMessage } from '@/services/guest/offerActions.api';
 
 export const usePostMessage = (offerId: string) => {
-  const { client } = useSession();
+  const api = useGuestChatApi();
+  const chat = useChatCopy();
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(i18n.language, 'guestPost') as unknown as (key: string) => string;
-  const posts = i18n.getFixedT(i18n.language, 'guestPosts') as unknown as (key: string) => string;
   const gate = useRequireSignIn('message');
   const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [conversationId, setConversationId] = useState<string | null>(null);
 
-  const send = async () => {
-    setBusy(true);
+  const start = async () => {
     try {
-      if (await sendOfferMessage(client, offerId, message.trim())) {
-        setMessage('');
-        setOpen(false);
-        toast({ title: posts('messageSent'), tone: 'success' });
-      } else toast({ title: t('actionFailed'), tone: 'danger' });
-    } catch {
-      toast({ title: t('actionFailed'), tone: 'danger' });
-    } finally {
-      setBusy(false);
+      const conversation = await api.start({ kind: 'POST', subjectId: offerId });
+      setConversationId(conversation.id);
+      setOpen(true);
+    } catch (failure) {
+      const code = failure instanceof Error ? failure.message : '';
+      toast({ title: chat(`errors.${code}`, { defaultValue: chat('startFailed') }), tone: 'danger' });
     }
   };
 
   return {
     open,
+    conversationId,
     setOpen: (next: boolean) => {
-      if (next) gate.require(() => setOpen(true));
+      if (next) gate.require(() => void start());
       else setOpen(false);
     },
-    message,
-    setMessage,
-    busy,
-    send,
-    canSend: message.trim().length > 0,
-    labels: { open: t('messageOwner'), title: t('messageTitle'), hint: t('messageHint'), placeholder: posts('messagePlaceholder'), send: posts('sendMessage') },
+    labels: { open: t('messageOwner'), title: t('messageTitle'), hint: t('messageHint') },
   };
 };

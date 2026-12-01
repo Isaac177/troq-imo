@@ -28,6 +28,8 @@ pub fn guest(product: &Product) -> Router<Kernel> {
         .merge(domain::owners::guest_routes::<Kernel>())
         .merge(domain::announcements::guest_routes::<Kernel>())
         .merge(domain::devices::guest_routes::<Kernel>())
+        .merge(domain::chat::guest_routes::<Kernel>())
+        .merge(domain::profile_images::guest_routes::<Kernel>())
         .merge(domain::notifications::guest_routes::<Kernel>());
     if product.nightly() {
         router
@@ -50,6 +52,8 @@ pub fn owner(product: &Product) -> Router<Kernel> {
         .merge(domain::announcements::owner_routes::<Kernel>())
         .merge(domain::plans::owner_routes::<Kernel>())
         .merge(domain::properties::owner_routes::<Kernel>())
+        .merge(domain::chat::owner_routes::<Kernel>())
+        .merge(domain::profile_images::owner_routes::<Kernel>())
         .merge(domain::notifications::owner_routes::<Kernel>())
         .merge(agent::owner_routes::<Kernel>());
     if product.nightly() {
@@ -73,6 +77,7 @@ pub fn admin(product: &Product) -> Router<Kernel> {
         .merge(domain::announcements::admin_routes::<Kernel>())
         .merge(domain::plans::admin_routes::<Kernel>())
         .merge(domain::properties::admin_routes::<Kernel>())
+        .merge(domain::chat::admin_routes::<Kernel>())
         .merge(domain::notifications::admin_routes::<Kernel>())
         .merge(agent::admin_routes::<Kernel>());
     if product.nightly() {
@@ -94,6 +99,8 @@ pub fn documents(product: &Product) -> Vec<OpenApi> {
         domain::notifications::openapi(),
         domain::announcements::openapi(),
         domain::devices::openapi(),
+        domain::chat::openapi(),
+        domain::profile_images::openapi(),
         domain::plans::openapi(),
         domain::properties::openapi(),
         domain::identity::openapi(),

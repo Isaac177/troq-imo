@@ -15,6 +15,7 @@ pub struct SellerRow {
     pub live_offers: i64,
     pub followers: i64,
     pub whatsapp: Option<String>,
+    pub logo_key: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, ToSchema)]
@@ -29,6 +30,7 @@ pub struct SellerProfile {
     pub live_offers: i64,
     pub followers: i64,
     pub contact_mask: Option<String>,
+    pub logo_url: Option<String>,
 }
 
 impl From<SellerRow> for SellerProfile {
@@ -43,6 +45,7 @@ impl From<SellerRow> for SellerProfile {
             live_offers: row.live_offers,
             followers: row.followers,
             contact_mask: row.whatsapp.as_deref().and_then(mask_number),
+            logo_url: None,
         }
     }
 }

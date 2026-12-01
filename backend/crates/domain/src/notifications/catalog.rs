@@ -25,6 +25,23 @@ const fn def(
     }
 }
 
+const fn chat_def(
+    key: &'static str,
+    audience: &'static str,
+    priority: &'static str,
+    db_type: &'static str,
+    default_email: bool,
+) -> EventDef {
+    EventDef {
+        key,
+        category: "chat",
+        audience,
+        priority,
+        db_type,
+        default_email,
+    }
+}
+
 const fn plan_def(
     key: &'static str,
     audience: &'static str,
@@ -68,6 +85,9 @@ pub const OFFER_MESSAGE_BUYER: &str = "offer.message.buyer";
 pub const OFFER_EXPIRING_OWNER: &str = "offer.expiring.owner";
 pub const OFFER_EXPIRED_OWNER: &str = "offer.expired.owner";
 pub const OFFER_NEW_FROM_FOLLOWED: &str = "offer.new.followed";
+pub const CHAT_MESSAGE_USER: &str = "chat.message.user";
+pub const CHAT_MESSAGE_OWNER: &str = "chat.message.owner";
+pub const CHAT_MESSAGE_STAFF: &str = "chat.message.staff";
 pub const OFFER_REPORT_ADMIN: &str = "offer.report.admin";
 pub const OFFER_REVISION_SUBMITTED_ADMIN: &str = "offer.revision_submitted.admin";
 pub const OFFER_REVISION_APPROVED_OWNER: &str = "offer.revision_approved.owner";
@@ -161,6 +181,9 @@ pub static EVENTS: &[EventDef] = &[
     offer_def(OFFER_EXPIRING_OWNER, "owner", "NORMAL", "REMINDER", false),
     offer_def(OFFER_EXPIRED_OWNER, "owner", "NORMAL", "ALERT", true),
     offer_def(OFFER_NEW_FROM_FOLLOWED, "guest", "NORMAL", "INFO", false),
+    chat_def(CHAT_MESSAGE_USER, "guest", "NORMAL", "MESSAGE", false),
+    chat_def(CHAT_MESSAGE_OWNER, "owner", "NORMAL", "MESSAGE", false),
+    chat_def(CHAT_MESSAGE_STAFF, "admin", "NORMAL", "MESSAGE", false),
     offer_def(OFFER_REPORT_ADMIN, "admin", "HIGH", "ALERT", false),
     offer_def(
         OFFER_REVISION_SUBMITTED_ADMIN,
@@ -218,6 +241,7 @@ mod tests {
             assert!(
                 event.key.starts_with("stay.")
                     || event.key.starts_with("offer.")
+                    || event.key.starts_with("chat.")
                     || event.key.starts_with("plan.")
             );
             assert!(EVENTS
@@ -225,7 +249,7 @@ mod tests {
                 .skip(index + 1)
                 .all(|other| other.key != event.key));
         }
-        assert_eq!(EVENTS.len(), 40);
+        assert_eq!(EVENTS.len(), 43);
     }
 
     #[test]

@@ -15,10 +15,11 @@ pub enum NumberScope {
     Amendment,
     LedgerEntry,
     OperationsTask,
+    Conversation,
 }
 
 impl NumberScope {
-    pub const ALL: [NumberScope; 15] = [
+    pub const ALL: [NumberScope; 16] = [
         NumberScope::Reservation,
         NumberScope::Post,
         NumberScope::Property,
@@ -34,6 +35,7 @@ impl NumberScope {
         NumberScope::Amendment,
         NumberScope::LedgerEntry,
         NumberScope::OperationsTask,
+        NumberScope::Conversation,
     ];
 
     pub const fn code(self) -> &'static str {
@@ -53,6 +55,7 @@ impl NumberScope {
             NumberScope::Amendment => "AMENDMENT",
             NumberScope::LedgerEntry => "LEDGER_ENTRY",
             NumberScope::OperationsTask => "OPERATIONS_TASK",
+            NumberScope::Conversation => "CONVERSATION",
         }
     }
 
@@ -73,6 +76,7 @@ impl NumberScope {
             NumberScope::Amendment => 'M',
             NumberScope::LedgerEntry => 'L',
             NumberScope::OperationsTask => 'Q',
+            NumberScope::Conversation => 'H',
         }
     }
 }

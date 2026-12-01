@@ -3,6 +3,7 @@ use serde_json::json;
 use sqlx::{PgConnection, Postgres, Transaction};
 
 use super::deliveries::{self, Channel, NewDelivery};
+use super::chat_events::chat_notices;
 use super::dispatch::{send, EventContext};
 use super::documents::DocumentKind;
 use super::offer_events::offer_notices;
@@ -10,7 +11,7 @@ use super::plan_events::plan_notices;
 use super::property_events::{case_notices, owner_notices, property_notices};
 use super::reservation_events::notices;
 
-const FAMILIES: [&str; 6] = ["reservation.", "property.", "case.", "owner.", "offer.", "plan."];
+const FAMILIES: [&str; 7] = ["reservation.", "property.", "case.", "owner.", "offer.", "plan.", "chat."];
 
 pub fn accepts(event_type: &str) -> bool {
     event_type == "identity.invitation.created" || FAMILIES.iter().any(|family| event_type.starts_with(family))
@@ -52,6 +53,7 @@ pub async fn handle_event(tx: &mut Transaction<'_, Postgres>, ctx: &EventContext
         "owner" => owner_notices(ctx.event_type, ctx.data),
         "offer" => offer_notices(ctx.event_type, ctx.data),
         "plan" => plan_notices(ctx.event_type, ctx.data),
+        "chat" => chat_notices(ctx.event_type, ctx.data),
         _ => Vec::new(),
     };
     for notice in found {
@@ -72,6 +74,7 @@ mod tests {
         assert!(accepts("owner.transfer_requested"));
         assert!(accepts("offer.submitted"));
         assert!(accepts("plan.payment_approved"));
+        assert!(accepts("chat.message_sent"));
         assert!(accepts("identity.invitation.created"));
         assert!(!accepts("identity.invitation.revoked"));
         assert!(!accepts("operations.task.created"));

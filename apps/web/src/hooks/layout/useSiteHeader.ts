@@ -22,6 +22,7 @@ export const useSiteHeader = () => {
   return {
     status,
     name,
+    avatarUrl: session?.user.avatarUrl ?? null,
     language: i18n.language,
     labels: {
       appName: common('appName'),

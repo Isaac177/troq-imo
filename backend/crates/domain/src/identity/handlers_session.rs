@@ -29,7 +29,12 @@ pub struct ProfileInput {
 )]
 pub async fn session<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId) -> Result<Json<Envelope<SessionView>>>
 where S: KernelState + Clone + Send + Sync + 'static {
-    Ok(Json(Envelope::ok(session_view(state.kernel().db.pool(), &actor).await?, id)))
+    let mut view = session_view(state.kernel().db.pool(), &actor).await?;
+    view.user.avatar_url = crate::profile_images::user_avatar_url(state.kernel(), &view.user.id).await;
+    for owner in view.owners.iter_mut() {
+        owner.logo_url = crate::profile_images::owner_logo_url(state.kernel(), &owner.owner_id).await;
+    }
+    Ok(Json(Envelope::ok(view, id)))
 }
 
 #[utoipa::path(

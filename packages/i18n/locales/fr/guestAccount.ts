@@ -7,6 +7,15 @@ export const guestAccount: GuestAccountLocale = {
   tabsLabel: 'Sections du compte',
   tabs: { profile: 'Profil', security: 'Sécurité', following: 'Abonnements', invitations: 'Invitations', privacy: 'Confidentialité' },
   quickLinks: { favorites: 'Annonces enregistrées', trips: 'Voyages', notifications: 'Notifications' },
+  photo: {
+    title: 'Photo de profil',
+    change: 'Changer la photo',
+    remove: 'Supprimer la photo',
+    hint: 'Une photo carrée donne le meilleur résultat. JPEG, PNG, WebP ou GIF.',
+    unreadable: 'Ce fichier n’est pas une image lisible.',
+    large: 'Cette image est trop volumineuse. Choisissez-en une de moins de 15 Mo.',
+    failed: 'Impossible d’enregistrer la photo. Réessayez.',
+  },
   data: {
     title: 'Vos données',
     hint: 'Voici tout ce que nous détenons sur vous.',

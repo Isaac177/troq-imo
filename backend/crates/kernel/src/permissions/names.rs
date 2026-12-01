@@ -42,6 +42,8 @@ pub const OWNERS_REVIEW_APPLICATIONS: &str = "owners.review_applications";
 pub const AUDIT_READ: &str = "audit.read";
 pub const AGENT_CONSUMPTION_READ: &str = "agent.consumption.read";
 pub const USERS_MANAGE: &str = "users.manage";
+pub const CHAT_SUPPORT: &str = "chat.support";
+pub const CHAT_INITIATE: &str = "chat.initiate";
 
 pub const ALL: &[&str] = &[
     PROPERTIES_READ,
@@ -88,6 +90,8 @@ pub const ALL: &[&str] = &[
     OWNERS_REVIEW_APPLICATIONS,
     AUDIT_READ,
     USERS_MANAGE,
+    CHAT_SUPPORT,
+    CHAT_INITIATE,
 ];
 
 pub const LEGACY: &[(&str, &str)] = &[

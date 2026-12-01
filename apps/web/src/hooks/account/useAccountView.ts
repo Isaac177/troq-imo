@@ -36,6 +36,7 @@ export const useAccountView = () => {
     refresh: data.refresh,
     tab,
     name,
+    avatarUrl: data.account?.avatarUrl ?? user?.avatarUrl ?? null,
     contact: user?.email || user?.phone || '',
     since: data.account ? postDay(data.account.memberSince, data.account.city) : '',
     setTab: (value: string) => router.replace(`${pathname}?tab=${value}`, { scroll: false }),

@@ -6,6 +6,7 @@ import { Avatar, Button } from '@mungini/ui-web';
 
 type Props = {
   name: string;
+  avatarUrl?: string | null;
   contact: string;
   since: string;
   sinceLabel: string;
@@ -16,11 +17,11 @@ type Props = {
 
 const icons = [Heart, Plane, Bell];
 
-export default function AccountHeader({ name, contact, since, sinceLabel, signOutLabel, signOut, links }: Props) {
+export default function AccountHeader({ name, avatarUrl, contact, since, sinceLabel, signOutLabel, signOut, links }: Props) {
   return (
     <header className="flex flex-col gap-4 rounded-card bg-muted p-4 md:flex-row md:items-center md:justify-between md:p-6">
       <div className="flex min-w-0 items-center gap-3 md:gap-4">
-        <Avatar name={name} className="size-14 text-title md:size-16" />
+        <Avatar name={name} src={avatarUrl} className="size-14 text-title md:size-16" />
         <div className="flex min-w-0 flex-col">
           <h1 className="truncate text-title font-bold md:text-[22px]">{name}</h1>
           {contact && contact !== name ? <p className="truncate text-body text-muted-foreground">{contact}</p> : null}
