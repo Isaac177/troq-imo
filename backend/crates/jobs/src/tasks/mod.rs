@@ -18,6 +18,8 @@ const GUEST_RETENTION_BATCH: usize = 100;
 const SEARCH_EVENT_PURGE_BATCH: usize = 1000;
 const REGISTRATION_OTP_PURGE_BATCH: usize = 1000;
 const INVITATION_EXPIRY_BATCH: usize = 100;
+const ACCOUNT_RETENTION_INTERVAL: Duration = Duration::from_secs(3600);
+const ACCOUNT_RETENTION_BATCH: usize = 200;
 const OFFER_EXPIRY_INTERVAL: Duration = Duration::from_secs(3600);
 const OFFER_EXPIRY_BATCH: usize = 100;
 const OFFER_REMINDER_BATCH: usize = 100;
@@ -79,6 +81,18 @@ pub fn spawn(tasks: &mut JoinSet<()>, kernel: &Kernel, stop: &Stop) {
         |kernel| async move {
             domain::identity::purge_expired_registration_challenges(
                 kernel.db.pool(), REGISTRATION_OTP_PURGE_BATCH as i64,
+            ).await.map(|count| count as usize)
+        },
+    ));
+    tasks.spawn(every(
+        "account_retention",
+        ACCOUNT_RETENTION_INTERVAL,
+        ACCOUNT_RETENTION_BATCH,
+        kernel.clone(),
+        stop.clone(),
+        |kernel| async move {
+            domain::identity::purge_deleted_accounts(
+                kernel.db.pool(), ACCOUNT_RETENTION_BATCH as i64,
             ).await.map(|count| count as usize)
         },
     ));

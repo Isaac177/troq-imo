@@ -47,6 +47,14 @@ impl From<SellerRow> for SellerProfile {
     }
 }
 
+#[derive(Debug, serde::Deserialize, utoipa::IntoParams)]
+#[serde(rename_all = "camelCase")]
+#[into_params(parameter_in = Query)]
+pub struct FollowingQuery {
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+}
+
 #[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct FollowState {

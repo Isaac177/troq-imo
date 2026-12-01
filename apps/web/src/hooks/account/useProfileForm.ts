@@ -5,7 +5,7 @@ import { useSession } from '@mungini/session';
 import { useRouter } from 'next/navigation';
 import { getLanguages, updateProfile } from '@/services/account/profile.api';
 
-export const useProfileForm = () => {
+export const useProfileForm = (onSaved?: () => Promise<void> | void) => {
   const { i18n } = useTranslation();
   const router = useRouter();
   const t = i18n.getFixedT(i18n.language, 'guest') as unknown as (key: string) => string;
@@ -54,6 +54,7 @@ export const useProfileForm = () => {
       const preferredLanguage = languages.includes(language) ? language : undefined;
       await updateProfile(client, { firstName: first || undefined, lastName: last || undefined, preferredLanguage });
       await reload();
+      await onSaved?.();
       if (preferredLanguage) {
         await i18n.changeLanguage(preferredLanguage);
         document.documentElement.lang = preferredLanguage;

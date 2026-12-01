@@ -58,3 +58,4 @@ export { guestPost } from './guestPost';
 export { adminBulk } from './adminBulk';
 export { guestAuth } from './guestAuth';
 export { guestSeller } from './guestSeller';
+export { guestAccount } from './guestAccount';

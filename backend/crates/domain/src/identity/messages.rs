@@ -5,6 +5,7 @@ pub const INVALID_CREDENTIALS: ErrorCode = ErrorCode::new("INVALID_CREDENTIALS")
 pub const ACCOUNT_BLOCKED: ErrorCode = ErrorCode::new("ACCOUNT_BLOCKED");
 pub const RATE_LIMITED: ErrorCode = ErrorCode::new("AUTH_RATE_LIMITED");
 pub const BOT_CHECK_FAILED: ErrorCode = ErrorCode::new("AUTH_BOT_CHECK_FAILED");
+pub const ACCOUNT_OWNER_PRIMARY: ErrorCode = ErrorCode::new("ACCOUNT_OWNER_PRIMARY");
 pub const OTP_INVALID: ErrorCode = ErrorCode::new("REGISTRATION_OTP_INVALID");
 pub const OTP_RATE_LIMITED: ErrorCode = ErrorCode::new("REGISTRATION_OTP_RATE_LIMITED");
 pub const CONTACT_INVALID: ErrorCode = ErrorCode::new("REGISTRATION_CONTACT_INVALID");

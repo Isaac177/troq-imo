@@ -32,6 +32,10 @@ mod registration_otp;
 pub use registration_otp::{consume_verification, issue_registration_otp, purge_expired_registration_challenges, verify_registration_otp, RegistrationChannel};
 
 mod account;
+mod account_view;
+mod account_delete;
+mod handlers_account;
+pub use account_delete::purge_deleted_accounts;
 pub use account::{register, update_profile, ProfileLanguage, RegisterInput, UpdateProfileInput};
 
 mod contact_change;

@@ -47,6 +47,7 @@ where
                 .put(seller_handler::follow::<S>)
                 .delete(seller_handler::unfollow::<S>),
         )
+        .route("/sellers/following", get(seller_handler::following::<S>))
         .route("/sellers/:owner_id/contact", post(seller_handler::contact::<S>))
         .route("/offers/:offer_id/threads", post(handler_guest::start::<S>))
         .route("/offers/:offer_id/thread", get(handler_guest::thread::<S>))

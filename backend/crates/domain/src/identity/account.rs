@@ -148,12 +148,12 @@ pub async fn register(
     if !verified {
         return Err(Error::bad_request(super::messages::OTP_INVALID));
     }
-    let (email, phone, email_verified_at) = match input.channel {
-        RegistrationChannel::Email => (Some(contact.as_str()), None, Some(verified_at)),
-        RegistrationChannel::Whatsapp => (None, Some(contact.as_str()), None),
+    let (email, phone, email_verified_at, phone_verified_at) = match input.channel {
+        RegistrationChannel::Email => (Some(contact.as_str()), None, Some(verified_at), None),
+        RegistrationChannel::Whatsapp => (None, Some(contact.as_str()), None, Some(verified_at)),
     };
     sqlx::query(
-        "INSERT INTO identity_users (id, home_city_id, status, role, email, phone, preferred_language, password_hash, first_name, last_name, email_verified_at) VALUES ($1, $2, 'ACTIVE', 'guest', $3, $4, $5, $6, $7, $8, $9)",
+        "INSERT INTO identity_users (id, home_city_id, status, role, email, phone, preferred_language, password_hash, first_name, last_name, email_verified_at, phone_verified_at) VALUES ($1, $2, 'ACTIVE', 'guest', $3, $4, $5, $6, $7, $8, $9, $10)",
     )
     .bind(&user_id)
     .bind(input.city.code())
@@ -164,6 +164,7 @@ pub async fn register(
     .bind(&first_name)
     .bind(&last_name)
     .bind(email_verified_at)
+    .bind(phone_verified_at)
     .execute(&mut *tx)
     .await?;
     let tokens = session_tokens::sign(&user_id, input.city.code(), Role::Guest, &config.jwt_secret, &config.jwt_refresh_secret)?;

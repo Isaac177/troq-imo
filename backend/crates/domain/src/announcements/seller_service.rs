@@ -3,6 +3,7 @@ use kernel::auth::Actor;
 use kernel::city::City;
 use kernel::error::{Error, Result};
 use kernel::kernel::Kernel;
+use kernel::paging::{Page, PageRequest};
 
 use serde_json::json;
 
@@ -69,4 +70,10 @@ pub async fn reveal_contact(kernel: &Kernel, actor: &Actor, owner_id: &str) -> R
     .await?;
     tx.commit().await?;
     Ok(OfferWhatsappView { whatsapp_number: whatsapp })
+}
+
+pub async fn following(kernel: &Kernel, user_id: &str, page: PageRequest) -> Result<Page<SellerProfile>> {
+    let (rows, total) = seller_query::following(kernel.db.pool(), user_id, page).await?;
+    let items = rows.into_iter().map(SellerProfile::from).collect();
+    Ok(Page::new(items, total, page))
 }

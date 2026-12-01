@@ -1,13 +1,17 @@
-use axum::extract::{Path, State};
+use axum::extract::rejection::QueryRejection;
+use axum::extract::{Path, Query, State};
 use axum::Json;
 use kernel::auth::{Actor, RequestCity, RequestId};
 use kernel::envelope::Envelope;
 use kernel::error::{ErrorBody, Result};
 use kernel::kernel::KernelState;
+use kernel::paging::Page;
+
+use super::extract;
 
 use super::owner_view::OfferWhatsappView;
 use super::seller_service;
-use super::seller_view::{FollowState, SellerProfile};
+use super::seller_view::{FollowState, FollowingQuery, SellerProfile};
 
 #[utoipa::path(
     get, path = "/api/public/sellers/{ownerId}", operation_id = "public_seller_get", tag = "announcements",
@@ -99,5 +103,25 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let data = seller_service::reveal_contact(state.kernel(), &actor, &owner_id).await?;
+    Ok(Json(Envelope::ok(data, request_id)))
+}
+
+#[utoipa::path(
+    get, path = "/api/guest/sellers/following", operation_id = "guest_sellers_following", tag = "announcements",
+    params(FollowingQuery),
+    responses((status = 200, body = Envelope<Page<SellerProfile>>), (status = 401, body = ErrorBody))
+)]
+pub async fn following<S>(
+    State(state): State<S>,
+    actor: Actor,
+    RequestId(request_id): RequestId,
+    query: std::result::Result<Query<FollowingQuery>, QueryRejection>,
+) -> Result<Json<Envelope<Page<SellerProfile>>>>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    let query = extract::query(query)?;
+    let page = extract::paging(query.page, query.page_size)?;
+    let data = seller_service::following(state.kernel(), actor.user_id().as_str(), page).await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }

@@ -94,7 +94,7 @@ pub async fn change_contact(pool: &PgPool, config: &kernel::config::Config, user
             .bind(&contact)
             .execute(&mut *tx)
             .await?,
-        RegistrationChannel::Whatsapp => sqlx::query("UPDATE identity_users SET phone = $2, updated_at = now() WHERE id = $1 AND status = 'ACTIVE'")
+        RegistrationChannel::Whatsapp => sqlx::query("UPDATE identity_users SET phone = $2, phone_verified_at = now(), updated_at = now() WHERE id = $1 AND status = 'ACTIVE'")
             .bind(user_id)
             .bind(&contact)
             .execute(&mut *tx)

@@ -1,22 +1,20 @@
 'use client';
 
-import Link from 'next/link';
 import SignInPrompt from '@/components/auth/SignInPrompt';
-import { Button } from '@mungini/ui-web';
-import { useTranslation } from '@mungini/i18n';
-import { ContactEditor } from '@/components/account/ContactEditor';
+import { UnderlineTabs, FadeIn } from '@mungini/ui-web';
+import AccountHeader from '@/components/account/AccountHeader';
+import FollowingTab from '@/components/account/FollowingTab';
 import { Invitations } from '@/components/account/Invitations';
-import { PasswordEditor } from '@/components/account/PasswordEditor';
-import { ProfileForm } from '@/components/account/ProfileForm';
+import PrivacyTab from '@/components/account/PrivacyTab';
+import ProfileTab from '@/components/account/ProfileTab';
+import SecurityTab from '@/components/account/SecurityTab';
 import { useAccountView } from '@/hooks/account/useAccountView';
 
 export default function AccountView() {
   const view = useAccountView();
-  const { i18n } = useTranslation();
-  const loading = i18n.getFixedT(i18n.language, 'common')('loading') as string;
 
   if (view.status === 'loading') {
-    return <main className="mx-auto w-full max-w-3xl px-3 py-8 text-body text-muted-foreground md:px-6">{loading}</main>;
+    return <main className="mx-auto w-full max-w-4xl px-3 py-8 text-body text-muted-foreground md:px-6">{view.labels.loading}</main>;
   }
 
   if (view.status !== 'authenticated' || !view.session) {
@@ -28,22 +26,28 @@ export default function AccountView() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 py-8 md:px-6">
-      <div className="flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <h1 className="text-title font-semibold">{view.labels.title}</h1>
-          <p className="text-label text-muted-foreground">{view.labels.city}: {view.session.user.city}</p>
-        </div>
-        <Button variant="outline" size="sm" onClick={view.signOut}>
-          {view.labels.signOut}
-        </Button>
-      </div>
-      <ProfileForm />
-      <ContactEditor />
-      <PasswordEditor />
-      <Link href="/favorites" className="text-body text-primary underline-offset-4 hover:underline">{view.labels.favorites}</Link>
-      <Link href="/trips" className="text-body text-primary underline-offset-4 hover:underline">{view.labels.trips}</Link>
-      <Invitations />
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-4 px-3 pb-12 pt-4 md:gap-6 md:px-6 md:pt-6">
+      <AccountHeader
+        name={view.name}
+        contact={view.contact}
+        since={view.since}
+        sinceLabel={view.labels.memberSince}
+        signOutLabel={view.labels.signOut}
+        signOut={() => void view.signOut()}
+        links={[
+          { href: '/favorites', label: view.labels.favorites },
+          { href: '/trips', label: view.labels.trips },
+          { href: '/notifications', label: view.labels.notifications },
+        ]}
+      />
+      <UnderlineTabs items={view.tabs} value={view.tab} onChange={view.setTab} ariaLabel={view.labels.tabs} />
+      <FadeIn swapKey={view.tab}>
+        {view.tab === 'profile' ? <ProfileTab account={view.account} refresh={view.refresh} /> : null}
+        {view.tab === 'security' ? <SecurityTab /> : null}
+        {view.tab === 'following' ? <FollowingTab refresh={view.refresh} /> : null}
+        {view.tab === 'invitations' ? <Invitations /> : null}
+        {view.tab === 'privacy' ? <PrivacyTab account={view.account} /> : null}
+      </FadeIn>
     </main>
   );
 }

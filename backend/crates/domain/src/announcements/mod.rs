@@ -125,6 +125,7 @@ where
         seller_handler::follow,
         seller_handler::unfollow,
         seller_handler::contact,
+        seller_handler::following,
         facets::handler::get,
         search::handler::get,
         engagement::handler::record,

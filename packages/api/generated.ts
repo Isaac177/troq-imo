@@ -2223,6 +2223,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/guest/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guest_account_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/account/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guest_account_delete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/guest/amendments/{amendmentId}/accept": {
         parameters: {
             query?: never;
@@ -2890,6 +2922,22 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["guests_saved_searches_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/sellers/following": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guest_sellers_following"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -6204,6 +6252,22 @@ export interface components {
             ownerName: string;
             rateBps: number;
         };
+        AccountView: {
+            city: string;
+            email?: string | null;
+            emailVerified: boolean;
+            firstName?: string | null;
+            following: number;
+            id: string;
+            lastLoginAt?: string | null;
+            lastName?: string | null;
+            memberSince: string;
+            phone?: string | null;
+            phoneVerified: boolean;
+            preferredLanguage: string;
+            primaryOwners: string[];
+            retentionMonths: number;
+        };
         ActivityView: {
             action: string;
             byYou: boolean;
@@ -7635,6 +7699,13 @@ export interface components {
             payoutUpdatedAt?: string | null;
             reasonCode: string;
         };
+        DeleteAccountInput: {
+            password: string;
+        };
+        DeletionView: {
+            deletedAt: string;
+            purgeAfter: string;
+        };
         DestinationView: {
             city: string;
             propertyCount: number;
@@ -7728,6 +7799,26 @@ export interface components {
         };
         EngagementRecorded: {
             recorded: number;
+        };
+        Envelope_AccountView: {
+            data: {
+                city: string;
+                email?: string | null;
+                emailVerified: boolean;
+                firstName?: string | null;
+                following: number;
+                id: string;
+                lastLoginAt?: string | null;
+                lastName?: string | null;
+                memberSince: string;
+                phone?: string | null;
+                phoneVerified: boolean;
+                preferredLanguage: string;
+                primaryOwners: string[];
+                retentionMonths: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
         };
         Envelope_AdminCaseDetail: {
             data: {
@@ -8397,6 +8488,14 @@ export interface components {
                 series: components["schemas"]["DashboardDay"][];
                 to: string;
                 totals: components["schemas"]["DashboardFigures"];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_DeletionView: {
+            data: {
+                deletedAt: string;
+                purgeAfter: string;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -10602,6 +10701,26 @@ export interface components {
                     createdAt: string;
                     id: string;
                     parameters: unknown;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_SellerProfile: {
+            data: {
+                items: {
+                    city: string;
+                    contactMask?: string | null;
+                    displayName: string;
+                    followers: number;
+                    id: string;
+                    kind: string;
+                    liveOffers: number;
+                    memberSince: string;
+                    verified: boolean;
                 }[];
                 page: number;
                 pageSize: number;
@@ -20667,6 +20786,88 @@ export interface operations {
             };
         };
     };
+    guest_account_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AccountView"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_account_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccountInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_DeletionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     amendments_accept: {
         parameters: {
             query?: never;
@@ -22257,6 +22458,36 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_sellers_following: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_SellerProfile"];
+                };
+            };
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
