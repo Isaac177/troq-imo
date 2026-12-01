@@ -15,4 +15,7 @@ pub const CHAT_BLOCK_NOT_ALLOWED: ErrorCode = ErrorCode::new("CHAT_BLOCK_NOT_ALL
 pub const CHAT_REPORT_REASON_INVALID: ErrorCode = ErrorCode::new("CHAT_REPORT_REASON_INVALID");
 pub const CHAT_REPORT_EXISTS: ErrorCode = ErrorCode::new("CHAT_REPORT_EXISTS");
 pub const CHAT_REPORT_NOT_FOUND: ErrorCode = ErrorCode::new("CHAT_REPORT_NOT_FOUND");
+pub const CHAT_IMAGE_INVALID: ErrorCode = ErrorCode::new("CHAT_IMAGE_INVALID");
+pub const CHAT_IMAGE_TOO_LARGE: ErrorCode = ErrorCode::new("CHAT_IMAGE_TOO_LARGE");
+pub const CHAT_IMAGE_UNSUPPORTED: ErrorCode = ErrorCode::new("CHAT_IMAGE_UNSUPPORTED");
 pub const CHAT_STATUS_INVALID: ErrorCode = ErrorCode::new("CHAT_STATUS_INVALID");

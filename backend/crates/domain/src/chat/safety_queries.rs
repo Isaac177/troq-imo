@@ -99,7 +99,7 @@ pub async fn resolve_report(pool: &PgPool, id: &str, status: &str, staff: &str) 
 
 pub async fn recent_messages(pool: &PgPool, conversation_id: &str, limit: i64) -> Result<Vec<ChatMessageView>> {
     let mut rows = sqlx::query_as::<_, ChatMessageView>(
-        "SELECT m.id, m.sender_side, NULLIF(trim(u.first_name), '') AS sender_name, m.body, m.kind, m.created_at, u.avatar_key AS sender_avatar_key
+        "SELECT m.id, m.sender_side, NULLIF(trim(u.first_name), '') AS sender_name, m.body, m.kind, m.created_at, u.avatar_key AS sender_avatar_key, m.image_key
          FROM chat_messages m LEFT JOIN identity_users u ON u.id = m.sender_user_id
          WHERE m.conversation_id = $1 ORDER BY m.created_at DESC, m.id DESC LIMIT $2",
     )

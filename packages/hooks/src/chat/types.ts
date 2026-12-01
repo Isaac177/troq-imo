@@ -16,6 +16,7 @@ export type ChatConversation = {
   ownerId?: string | null;
   ownerName?: string | null;
   assignedStaffId?: string | null;
+  blockedSide?: string | null;
   lastBody?: string | null;
   lastAt: string;
   lastSide?: string | null;
@@ -33,7 +34,10 @@ export type ChatMessage = {
   kind: string;
   createdAt: string;
   senderAvatarUrl?: string | null;
+  imageUrl?: string | null;
 };
+
+export type ChatImageUpload = { mimeType: string; content: string };
 
 export type ChatPage<T> = { items: T[]; total: number; page: number; pageSize: number };
 
@@ -57,8 +61,11 @@ export type ChatStartInput = {
 export type ChatApi = {
   list: (query: ChatListQuery) => Promise<ChatPage<ChatConversation>>;
   messages: (id: string, query: { afterId?: string; page?: number; pageSize?: number }) => Promise<{ conversation: ChatConversation; messages: ChatPage<ChatMessage> }>;
-  send: (id: string, body: string) => Promise<ChatMessage>;
+  send: (id: string, body: string, image?: ChatImageUpload) => Promise<ChatMessage>;
   markRead: (id: string) => Promise<void>;
   unread: () => Promise<number>;
   start: (input: ChatStartInput) => Promise<ChatConversation>;
+  block?: (id: string) => Promise<void>;
+  unblock?: (id: string) => Promise<void>;
+  report?: (id: string, input: { reasonCode: string; note?: string }) => Promise<void>;
 };

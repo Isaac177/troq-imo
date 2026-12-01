@@ -37,7 +37,12 @@ pub async fn list(kernel: &Kernel, actor: &Actor, audience: Audience, query: Lis
 }
 
 pub async fn unread(kernel: &Kernel, actor: &Actor, audience: Audience) -> Result<UnreadCount> {
-    Ok(UnreadCount { unread: inbox_read::unread_count(kernel.db.pool(), actor.user_id().as_str(), audience.as_str()).await? })
+    let pool = kernel.db.pool();
+    let user = actor.user_id().as_str();
+    Ok(UnreadCount {
+        unread: inbox_read::unread_count(pool, user, audience.as_str()).await?,
+        by_section: inbox_read::unread_by_section(pool, user, audience.as_str()).await?,
+    })
 }
 
 pub async fn read_one(kernel: &Kernel, actor: &Actor, audience: Audience, id: &str) -> Result<MarkedCount> {

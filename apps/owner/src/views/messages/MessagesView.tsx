@@ -1,5 +1,5 @@
 import { ChevronLeft, Search } from 'lucide-react';
-import { Button, ChatThread, ConversationList, EmptyState, Input, SupportIcon, SegmentedControl, Section, Select, cn } from '@mungini/ui-web';
+import { Button, ChatSafetyMenu, ChatThread, ConversationList, EmptyState, Input, SupportIcon, SegmentedControl, Section, Select, cn } from '@mungini/ui-web';
 import { useOwnerChat } from '@/hooks/chat/useOwnerChat';
 import { useCityTimezone } from '@/hooks/cases/useCityTimezone';
 
@@ -41,6 +41,8 @@ export default function MessagesView() {
                   loading={view.thread.loading}
                   sending={view.thread.sending}
                   closed={view.closed}
+                  blocked={view.blocked}
+                  header={<ChatSafetyMenu state={view.safety} labels={view.safetyLabels} />}
                   error={view.thread.error}
                   hasEarlier={view.thread.hasEarlier}
                   onEarlier={() => void view.thread.earlier()}

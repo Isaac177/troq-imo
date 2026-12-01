@@ -29,3 +29,20 @@ export const prepareSquareImage = async (file: File, size = 512): Promise<Prepar
   const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
   return { mimeType: 'image/jpeg', content: dataUrl.slice(dataUrl.indexOf(',') + 1) };
 };
+
+export const prepareFitImage = async (file: File, maxSide = 1600): Promise<PreparedImage> => {
+  const image = await loadImage(file);
+  const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+  const width = Math.max(1, Math.round(image.naturalWidth * scale));
+  const height = Math.max(1, Math.round(image.naturalHeight * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('IMAGE_UNREADABLE');
+  context.fillStyle = '#ffffff';
+  context.fillRect(0, 0, width, height);
+  context.drawImage(image, 0, 0, width, height);
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+  return { mimeType: 'image/jpeg', content: dataUrl.slice(dataUrl.indexOf(',') + 1) };
+};

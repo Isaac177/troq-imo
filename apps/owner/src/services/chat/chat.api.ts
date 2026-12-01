@@ -15,8 +15,8 @@ export const ownerChatApi = (client: SessionClient, ownerId: string): ChatApi =>
     if (error || !data) throw failure(error);
     return data.data;
   },
-  send: async (id, body) => {
-    const { data, error } = await client.api.POST('/api/owner/chat/conversations/{conversationId}/messages', { params: { path: { conversationId: id }, query: { ownerId } }, body: { body } });
+  send: async (id, body, image) => {
+    const { data, error } = await client.api.POST('/api/owner/chat/conversations/{conversationId}/messages', { params: { path: { conversationId: id }, query: { ownerId } }, body: { body, image } });
     if (error || !data) throw failure(error);
     return data.data;
   },
@@ -31,5 +31,17 @@ export const ownerChatApi = (client: SessionClient, ownerId: string): ChatApi =>
     const { data, error } = await client.api.POST('/api/owner/chat/conversations', { params: { query: { ownerId } }, body: input });
     if (error || !data) throw failure(error);
     return data.data;
+  },
+  block: async (id) => {
+    const { error } = await client.api.POST('/api/owner/chat/conversations/{conversationId}/block', { params: { path: { conversationId: id }, query: { ownerId } } });
+    if (error) throw failure(error);
+  },
+  unblock: async (id) => {
+    const { error } = await client.api.POST('/api/owner/chat/conversations/{conversationId}/unblock', { params: { path: { conversationId: id }, query: { ownerId } } });
+    if (error) throw failure(error);
+  },
+  report: async (id, input) => {
+    const { error } = await client.api.POST('/api/owner/chat/conversations/{conversationId}/report', { params: { path: { conversationId: id }, query: { ownerId } }, body: { reasonCode: input.reasonCode, note: input.note } });
+    if (error) throw failure(error);
   },
 });

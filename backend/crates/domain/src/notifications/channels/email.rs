@@ -55,6 +55,10 @@ pub async fn send(
     html_body: Option<&str>,
     attachments: &[Attachment],
 ) -> Result<()> {
+    if config.resend_api_key.is_empty() {
+        tracing::warn!(subject = %subject, "notifications.email.skipped_without_provider_key");
+        return Ok(());
+    }
     let payload = WireMessage {
         from: config.email_from.clone(),
         to: vec![to.to_string()],
@@ -64,8 +68,8 @@ pub async fn send(
         attachments: wire_attachments(attachments),
     };
     let response = reqwest::Client::new()
-        .post(&config.shipmail_api_url)
-        .bearer_auth(&config.shipmail_api_key)
+        .post(&config.resend_api_url)
+        .bearer_auth(&config.resend_api_key)
         .json(&payload)
         .send()
         .await?;
@@ -73,7 +77,7 @@ pub async fn send(
         let status = response.status();
         let body = response.text().await.unwrap_or_default();
         tracing::warn!(status = %status, "notifications.email.request_rejected");
-        bail!("shipmail send failed with status {status}: {body}");
+        bail!("resend send failed with status {status}: {body}");
     }
     Ok(())
 }

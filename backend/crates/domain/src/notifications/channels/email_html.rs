@@ -1,9 +1,12 @@
-fn escape(value: &str) -> String {
-    value.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
-}
+use chrono::Datelike;
+use handlebars::Handlebars;
+use serde_json::json;
+
+const TEMPLATE: &str = include_str!("../templates/emails/notification.html");
 
 pub struct NotificationMail<'a> {
     pub brand: &'a str,
+    pub logo_url: &'a str,
     pub title_fr: &'a str,
     pub title_en: &'a str,
     pub body_fr: &'a str,
@@ -17,23 +20,26 @@ impl NotificationMail<'_> {
     }
 
     pub fn text(&self) -> String {
-        format!("{}\n\n{}", self.body_fr, self.body_en)
+        let link = self.action_url.map(|url| format!("\n\n{url}")).unwrap_or_default();
+        format!("{}\n\n{}{}", self.body_fr, self.body_en, link)
     }
 
     pub fn html(&self) -> String {
-        let action = self
-            .action_url
-            .map(|url| format!("<p><a href=\"{}\">{}</a></p>", escape(url), escape(self.title_en)))
-            .unwrap_or_default();
-        format!(
-            "<!doctype html><html><body style=\"font-family:Arial,sans-serif;color:#18181b;line-height:1.5\"><h1 style=\"font-size:18px\">{}</h1><p>{}</p><hr><h2 style=\"font-size:15px\">{}</h2><p>{}</p>{}<p style=\"color:#71717a;font-size:12px\">{}</p></body></html>",
-            escape(self.title_fr),
-            escape(self.body_fr),
-            escape(self.title_en),
-            escape(self.body_en),
-            action,
-            escape(self.brand),
-        )
+        let data = json!({
+            "brand": self.brand,
+            "logoUrl": self.logo_url,
+            "titleFr": self.title_fr,
+            "titleEn": self.title_en,
+            "bodyFr": self.body_fr,
+            "bodyEn": self.body_en,
+            "actionUrl": self.action_url,
+            "openFr": "Ouvrir",
+            "openEn": "Open",
+            "footerFr": "Ce message est automatique, merci de ne pas y répondre.",
+            "footerEn": "This is an automated message, please do not reply.",
+            "year": chrono::Utc::now().year(),
+        });
+        Handlebars::new().render_template(TEMPLATE, &data).unwrap_or_else(|_| self.text())
     }
 }
 
@@ -44,25 +50,36 @@ mod tests {
     fn mail() -> NotificationMail<'static> {
         NotificationMail {
             brand: "Mungini",
+            logo_url: "https://app.example/brand/mungini-logo.png",
             title_fr: "Réservation acceptée",
             title_en: "Reservation accepted",
             body_fr: "Votre séjour <b>a été</b> accepté.",
             body_en: "Your stay was accepted.",
-            action_url: Some("https://app.example/fr/trips?reservation=r1&x=1"),
+            action_url: Some("https://app.example/trips?reservation=r1&x=1"),
         }
     }
 
     #[test]
-    fn subject_is_bilingual_and_text_has_both_bodies() {
+    fn subject_is_bilingual_and_text_has_both_bodies_and_the_link() {
         assert_eq!(mail().subject(), "Réservation acceptée / Reservation accepted");
-        assert!(mail().text().contains("Your stay was accepted."));
+        let text = mail().text();
+        assert!(text.contains("Your stay was accepted."));
+        assert!(text.contains("https://app.example/trips"));
     }
 
     #[test]
-    fn html_escapes_content_and_links_the_action() {
+    fn html_escapes_content_shows_the_logo_and_links_the_action() {
         let html = mail().html();
         assert!(html.contains("&lt;b&gt;"));
         assert!(html.contains("reservation=r1&amp;x=1"));
-        assert!(html.contains("Mungini"));
+        assert!(html.contains("mungini-logo.png"));
+        assert!(html.contains("Ouvrir / Open"));
+    }
+
+    #[test]
+    fn html_omits_the_button_without_an_action() {
+        let mut plain = mail();
+        plain.action_url = None;
+        assert!(!plain.html().contains("Ouvrir / Open"));
     }
 }

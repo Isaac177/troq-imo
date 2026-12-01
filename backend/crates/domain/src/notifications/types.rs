@@ -28,6 +28,14 @@ pub struct NotificationView {
 #[serde(rename_all = "camelCase")]
 pub struct UnreadCount {
     pub unread: i64,
+    pub by_section: Vec<SectionCount>,
+}
+
+#[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SectionCount {
+    pub path: String,
+    pub count: i64,
 }
 
 #[derive(Debug, Clone, Serialize, ToSchema)]

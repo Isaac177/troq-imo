@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useChatUnread } from '@mungini/hooks';
+import { useChatUnread, useSectionCounts } from '@mungini/hooks';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
@@ -8,6 +8,7 @@ import { useDraftCount } from '@/hooks/drafts/useDraftCount';
 import { useProduct } from '@/hooks/layout/useProduct';
 import { moduleRegistry } from '@/modules/registry';
 import { ownerChatApi } from '@/services/chat/chat.api';
+import { loadSectionCounts } from '@/services/notifications/sectionCounts.api';
 
 export const useAppShell = () => {
   const { i18n } = useTranslation();
@@ -48,6 +49,9 @@ export const useAppShell = () => {
   const chatApi = useMemo(() => ownerChatApi(client, ownerId), [client, ownerId]);
   const chatUnread = useChatUnread(chatApi, can('messages.write') && Boolean(ownerId), { source: realtime, rooms: ownerId ? [`owner:${ownerId}`] : [] });
 
+  const loadSections = useCallback(() => loadSectionCounts(client), [client]);
+  const sectionCounts = useSectionCounts(loadSections, Boolean(session), { source: realtime, rooms: [] });
+
   const modules = moduleRegistry.filter((module) => {
     if (module.requires === 'stays' && !stays) return false;
     if (module.permissions?.length) return module.permissions.some((permission) => can(permission));
@@ -58,7 +62,11 @@ export const useAppShell = () => {
   return {
     usage, showUsage: can('offers.read') && Boolean(ownerId),
     modules,
-    counts: { drafts: draftCount, messages: chatUnread.count },
+    counts: {
+      ...Object.fromEntries(modules.filter((module) => module.route !== '/' && module.route !== '/messages').map((module) => [module.id, sectionCounts[module.route] ?? 0])),
+      drafts: draftCount,
+      messages: chatUnread.count,
+    },
     activePath: location.pathname,
     menuOpen,
     toggleMenu: () => setMenuOpen((value) => !value),

@@ -61,6 +61,7 @@ export const useAdminChat = (timezone: string) => {
         mine: message.senderSide === 'STAFF',
         system: message.kind === 'SYSTEM',
         avatarUrl: message.senderAvatarUrl,
+        imageUrl: message.imageUrl,
         name: message.senderName,
         body: message.body,
         time: formatDateTime(message.createdAt, timezone),
@@ -134,6 +135,9 @@ export const useAdminChat = (timezone: string) => {
         closed: t('closed'),
         error: thread.error && thread.error !== 'load' ? t(`errors.${thread.error}`, { defaultValue: t('errors.generic') }) : t('threadError'),
         retry: t('retry'),
+        attach: t('attachImage'),
+        removeImage: t('removeImage'),
+        imageFailed: t('imageFailed'),
       },
     },
   };

@@ -1,5 +1,6 @@
 export type {
   ChatApi,
+  ChatImageUpload,
   ChatConversation,
   ChatKind,
   ChatListQuery,
@@ -19,3 +20,6 @@ export { internalLink } from './src/notifications/deepLink';
 export { playNotificationSound } from './src/notifications/sound';
 export { useNotificationFeed } from './src/notifications/useNotificationFeed';
 export { useNotificationBellModel } from './src/notifications/useNotificationBellModel';
+export { useChatSafety } from './src/chat/useChatSafety';
+export { useSectionCounts } from './src/notifications/useSectionCounts';
+export type { SectionCount } from './src/notifications/useSectionCounts';

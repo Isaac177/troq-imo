@@ -1,5 +1,6 @@
 mod access;
 mod handler_admin;
+mod images;
 mod viewing;
 mod handler_safety;
 mod safety_queries;
@@ -14,10 +15,13 @@ mod support;
 mod types;
 mod validators;
 
+use axum::extract::DefaultBodyLimit;
 use axum::routing::{get, post};
 use axum::Router;
 use kernel::KernelState;
 use utoipa::OpenApi;
+
+const IMAGE_BODY_LIMIT: usize = 4 * 1024 * 1024;
 
 pub fn guest_routes<S>() -> Router<S>
 where
@@ -31,6 +35,7 @@ where
         .route("/chat/conversations/:conversation_id/block", post(handler_safety::guest_block::<S>))
         .route("/chat/conversations/:conversation_id/unblock", post(handler_safety::guest_unblock::<S>))
         .route("/chat/conversations/:conversation_id/report", post(handler_safety::guest_report::<S>))
+        .layer(DefaultBodyLimit::max(IMAGE_BODY_LIMIT))
 }
 
 pub fn owner_routes<S>() -> Router<S>
@@ -45,6 +50,7 @@ where
         .route("/chat/conversations/:conversation_id/block", post(handler_safety::owner_block::<S>))
         .route("/chat/conversations/:conversation_id/unblock", post(handler_safety::owner_unblock::<S>))
         .route("/chat/conversations/:conversation_id/report", post(handler_safety::owner_report::<S>))
+        .layer(DefaultBodyLimit::max(IMAGE_BODY_LIMIT))
 }
 
 pub fn admin_routes<S>() -> Router<S>
@@ -61,6 +67,7 @@ where
         .route("/chat/reports", get(handler_safety::admin_reports::<S>))
         .route("/chat/reports/:report_id", get(handler_safety::admin_report_detail::<S>))
         .route("/chat/reports/:report_id/resolve", post(handler_safety::admin_report_resolve::<S>))
+        .layer(DefaultBodyLimit::max(IMAGE_BODY_LIMIT))
 }
 
 #[derive(OpenApi)]

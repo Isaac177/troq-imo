@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useChatThread, useConversations, type ChatConversation, type ChatMessage } from '@mungini/hooks';
+import { useChatSafety, useChatThread, useConversations, type ChatConversation, type ChatMessage } from '@mungini/hooks';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import type { ChatBubbleModel, ChatListItem } from '@mungini/ui-web';
-import { useDebouncedValue } from '@mungini/ui-web';
+import { buildChatSafetyLabels, toast, useDebouncedValue } from '@mungini/ui-web';
 import { formatDateTime } from '@mungini/utils';
 import { ownerChatApi } from '@/services/chat/chat.api';
 
@@ -31,6 +31,14 @@ export const useOwnerChat = (timezone: string) => {
     { source: realtime, rooms: ownerId ? [`owner:${ownerId}`] : [] },
   );
   const thread = useChatThread(api, selected, 'OWNER', list.reload, realtime);
+  const safety = useChatSafety(api, thread.conversation, 'OWNER', thread.reload);
+  const { reported, dismissReported } = safety;
+
+  useEffect(() => {
+    if (!reported) return;
+    toast({ title: t('safety.reported'), tone: 'success' });
+    dismissReported();
+  }, [reported, dismissReported, t]);
 
   const update = (values: Record<string, string | null>) => {
     const next = new URLSearchParams(params);
@@ -66,6 +74,7 @@ export const useOwnerChat = (timezone: string) => {
         mine: message.senderSide === 'OWNER',
         system: message.kind === 'SYSTEM',
         avatarUrl: message.senderAvatarUrl,
+        imageUrl: message.imageUrl,
         support: message.senderSide === 'STAFF',
         name: message.senderSide === 'STAFF' ? t('support') : message.senderName,
         body: message.body,
@@ -96,6 +105,9 @@ export const useOwnerChat = (timezone: string) => {
     thread,
     bubbles,
     closed: thread.conversation?.status === 'CLOSED',
+    safety,
+    safetyLabels: buildChatSafetyLabels(t),
+    blocked: safety.blockedByMe ? ('me' as const) : safety.blockedByOther ? ('other' as const) : null,
     filter,
     setFilter,
     search,
@@ -127,6 +139,11 @@ export const useOwnerChat = (timezone: string) => {
         closed: t('closed'),
         error: thread.error && thread.error !== 'load' ? t(`errors.${thread.error}`, { defaultValue: t('errors.generic') }) : t('threadError'),
         retry: t('retry'),
+        attach: t('attachImage'),
+        removeImage: t('removeImage'),
+        imageFailed: t('imageFailed'),
+        blockedByYou: t('safety.blockedByYou'),
+        blockedByOther: t('safety.blockedByOther'),
       },
     },
   };

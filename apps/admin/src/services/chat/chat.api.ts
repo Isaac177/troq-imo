@@ -15,8 +15,8 @@ export const adminChatApi = (client: SessionClient): ChatApi => ({
     if (error || !data) throw failure(error);
     return data.data;
   },
-  send: async (id, body) => {
-    const { data, error } = await client.api.POST('/api/admin/chat/conversations/{conversationId}/messages', { params: { path: { conversationId: id } }, body: { body } });
+  send: async (id, body, image) => {
+    const { data, error } = await client.api.POST('/api/admin/chat/conversations/{conversationId}/messages', { params: { path: { conversationId: id } }, body: { body, image } });
     if (error || !data) throw failure(error);
     return data.data;
   },

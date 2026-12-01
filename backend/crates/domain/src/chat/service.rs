@@ -14,9 +14,10 @@ use super::messages::{
     CHAT_CLOSED, CHAT_KIND_INVALID, CHAT_NOT_FOUND, CHAT_OWN_CONTACT, CHAT_RATE_LIMITED, CHAT_STATUS_INVALID,
     CHAT_SUBJECT_NOT_FOUND, CHAT_SUBJECT_REQUIRED, CHAT_TARGET_INVALID, CHAT_TARGET_NOT_FOUND,
 };
+use super::images;
 use super::queries::{self, ListFilters, NewConversation};
 use super::types::{
-    ChatMessageView, ConversationQuery, ChatConversationView, MessageQuery, ReadView, StartConversation, UnreadView,
+    ChatImageInput, ChatMessageView, ConversationQuery, ChatConversationView, MessageQuery, ReadView, StartConversation, UnreadView,
     SEND_LIMIT_PER_MINUTE,
 };
 use super::validators::{self, CLOSED, DIRECT, OPEN, POST, RESERVATION, SUPPORT};
@@ -32,6 +33,7 @@ async fn hydrate_conversations(kernel: &Kernel, items: &mut [ChatConversationVie
 async fn hydrate_messages(kernel: &Kernel, items: &mut [ChatMessageView]) {
     for item in items.iter_mut() {
         item.sender_avatar_url = profile_images::url(&kernel.storage, item.sender_avatar_key.as_deref()).await;
+        item.image_url = profile_images::url(&kernel.storage, item.image_key.as_deref()).await;
     }
 }
 
@@ -75,13 +77,13 @@ pub async fn mark_read(kernel: &Kernel, viewer: &Viewer, id: &str) -> Result<Rea
     Ok(ReadView { marked: true })
 }
 
-async fn post_message(kernel: &Kernel, viewer: &Viewer, conversation: &ChatConversationView, body: &str) -> Result<ChatMessageView> {
+async fn post_message(kernel: &Kernel, viewer: &Viewer, conversation: &ChatConversationView, body: &str, image_key: Option<&str>) -> Result<ChatMessageView> {
     let pool = kernel.db.pool();
     if queries::recent_sends(pool, &viewer.me).await? >= SEND_LIMIT_PER_MINUTE {
         return Err(Error::too_many_requests(CHAT_RATE_LIMITED));
     }
     let mut tx = pool.begin().await?;
-    let message = queries::insert_message(&mut tx, &new_id("cmsg"), &conversation.id, &viewer.me, viewer.side, body).await?;
+    let message = queries::insert_message(&mut tx, &new_id("cmsg"), &conversation.id, &viewer.me, viewer.side, body, image_key).await?;
     if viewer.side == Side::Staff {
         queries::assign_if_free(&mut tx, &conversation.id, &viewer.me).await?;
     }
@@ -96,7 +98,7 @@ async fn post_message(kernel: &Kernel, viewer: &Viewer, conversation: &ChatConve
         "recordNumber": conversation.record_number,
         "senderSide": viewer.side.code(),
         "senderName": message.sender_name,
-        "body": message.body,
+        "body": if message.body.is_empty() { "Photo" } else { message.body.as_str() },
         "userId": conversation.user_id,
         "ownerId": conversation.owner_id,
         "ownerUserId": owner_user,
@@ -108,8 +110,8 @@ async fn post_message(kernel: &Kernel, viewer: &Viewer, conversation: &ChatConve
     Ok(message)
 }
 
-pub async fn send(kernel: &Kernel, viewer: &Viewer, id: &str, body: &str) -> Result<ChatMessageView> {
-    let body = validators::body(body)?;
+pub async fn send(kernel: &Kernel, viewer: &Viewer, id: &str, body: &str, image: Option<ChatImageInput>) -> Result<ChatMessageView> {
+    let body = if image.is_some() { validators::optional_body(body)? } else { validators::body(body)? };
     let conversation = conversation(kernel, viewer, id).await?;
     if conversation.status != OPEN {
         return Err(Error::conflict(CHAT_CLOSED).with_params(json!({ "status": conversation.status })));
@@ -117,7 +119,11 @@ pub async fn send(kernel: &Kernel, viewer: &Viewer, id: &str, body: &str) -> Res
     if conversation.blocked_side.is_some() {
         return Err(Error::forbidden(super::messages::CHAT_BLOCKED));
     }
-    post_message(kernel, viewer, &conversation, &body).await
+    let image_key = match image {
+        Some(input) => Some(images::store(kernel, viewer, &input).await?),
+        None => None,
+    };
+    post_message(kernel, viewer, &conversation, &body, image_key.as_deref()).await
 }
 
 struct Target {
@@ -241,7 +247,7 @@ pub async fn start(kernel: &Kernel, actor: &Actor, viewer: &Viewer, input: Start
     let created = conversation(kernel, viewer, &id).await?;
     match first {
         Some(body) if created.status == OPEN => {
-            post_message(kernel, viewer, &created, &body).await?;
+            post_message(kernel, viewer, &created, &body, None).await?;
         }
         _ => {}
     }

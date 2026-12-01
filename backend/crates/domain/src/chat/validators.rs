@@ -19,6 +19,14 @@ pub fn body(value: &str) -> Result<String> {
     Ok(text)
 }
 
+pub fn optional_body(value: &str) -> Result<String> {
+    let text = value.trim().to_string();
+    if text.chars().count() > BODY_LIMIT {
+        return Err(Error::bad_request(CHAT_BODY_INVALID).with_params(json!({ "max": BODY_LIMIT })));
+    }
+    Ok(text)
+}
+
 pub fn kind(value: &str) -> Result<&'static str> {
     match value.trim().to_ascii_uppercase().as_str() {
         "POST" => Ok(POST),

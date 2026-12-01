@@ -12,6 +12,7 @@ pub enum ImageFolder {
     Agent,
     Avatar,
     Logo,
+    Chat,
 }
 
 impl ImageFolder {
@@ -23,6 +24,7 @@ impl ImageFolder {
             Self::Agent => "agent/attachments",
             Self::Avatar => "avatars",
             Self::Logo => "logos",
+            Self::Chat => "chat",
         }
     }
 }

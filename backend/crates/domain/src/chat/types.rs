@@ -48,7 +48,16 @@ pub struct StartConversation {
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SendMessage {
+    #[serde(default)]
     pub body: String,
+    pub image: Option<ChatImageInput>,
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatImageInput {
+    pub mime_type: String,
+    pub content: String,
 }
 
 #[derive(Debug, Deserialize, ToSchema)]
@@ -108,6 +117,10 @@ pub struct ChatMessageView {
     pub sender_avatar_key: Option<String>,
     #[sqlx(skip)]
     pub sender_avatar_url: Option<String>,
+    #[serde(skip)]
+    pub image_key: Option<String>,
+    #[sqlx(skip)]
+    pub image_url: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]

@@ -17,7 +17,7 @@ Sources: `backend/crates/domain/src/notifications`, migration `00009_notificatio
 |---|---|
 | In-app | always written for an event the user has not switched off |
 | Push | Firebase (`FCM_SERVER_KEY`), device tokens in `fcm_tokens` (`ANDROID`, `IOS`, `WEB`, `DESKTOP`), attempts logged |
-| Email | sent through a contact directory the host application supplies, from `EMAIL_FROM`; skipped when no directory is configured |
+| Email | sent through Resend (`RESEND_API_KEY`, `RESEND_API_URL`) from `EMAIL_FROM` with the Mungini logo (`EMAIL_LOGO_URL`, default `{GUEST_BASE_URL}/brand/mungini-logo.png`); skipped with a warning when no key is set |
 | WhatsApp | code present, but the delivery loop skips it as unsupported |
 | Document | issues a PDF (below) |
 

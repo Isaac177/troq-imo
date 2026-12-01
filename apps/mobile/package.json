@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@mungini/api": "workspace:*",
+    "@mungini/hooks": "workspace:*",
     "@mungini/i18n": "workspace:*",
     "@mungini/session": "workspace:*",
     "@mungini/ui-native": "workspace:*",

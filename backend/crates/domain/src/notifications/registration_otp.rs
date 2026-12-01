@@ -22,8 +22,12 @@ pub async fn send_registration_otp(
     let send = async {
         match channel {
             RegistrationChannel::Email => {
-                if config.shipmail_api_key.is_empty() {
-                    return Err(Error::internal("OTP email provider is not configured"));
+                if config.resend_api_key.is_empty() {
+                    if std::env::var("APP_ENV").as_deref() == Ok("production") {
+                        return Err(Error::internal("OTP email provider is not configured"));
+                    }
+                    tracing::warn!(destination = %destination, code = %code, "email provider not configured, OTP logged for local testing");
+                    return Ok(());
                 }
                 email::send(config, destination, subject, &body, None, &[])
                     .await.map_err(|_| Error::internal("OTP email delivery failed"))

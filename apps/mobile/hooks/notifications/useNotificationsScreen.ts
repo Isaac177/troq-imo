@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { LayoutAnimation } from 'react-native';
+import { useRealtimeRefresh } from '@mungini/hooks';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { formatDateTime, formatNumber } from '@mungini/utils';
 import { useCities } from '@/hooks/cities/useCities';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
+import { resolveShellTarget } from '@/utils/notifications/deepLink';
+import { requestShellTarget } from '@/utils/notifications/shellNavigation';
 import {
   getUnreadCount,
   listNotifications,
@@ -44,7 +47,7 @@ const priorityKeys: Record<string, string> = {
 };
 
 export const useNotificationsScreen = () => {
-  const { client, status, city } = useSession();
+  const { client, status, city, realtime } = useSession();
   const { t: raw, i18n } = useTranslation('guestNotifications');
   const { t: tCommon } = useTranslation('common');
   const t = raw as unknown as (key: string) => string;
@@ -59,6 +62,8 @@ export const useNotificationsScreen = () => {
   const [error, setError] = useState(false);
   const [actionError, setActionError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
+
+  useRealtimeRefresh({ source: realtime, rooms: [] }, ['notification'], () => setRefreshKey((value) => value + 1));
 
   useEffect(() => {
     if (status !== 'authenticated') return;
@@ -166,7 +171,11 @@ export const useNotificationsScreen = () => {
     read: item.read,
     statusColor: item.read ? colors.mutedForeground : colors.primary,
     last: index === (data?.items.length ?? 0) - 1,
-    onPress: () => markRead(item),
+    onPress: () => {
+      markRead(item);
+      const target = resolveShellTarget(item.deepLink);
+      if (target) requestShellTarget(target);
+    },
   }));
 
   const changeFilter = (value: string) => {

@@ -23,8 +23,11 @@ fn owner(entity_type: &str, id: &str) -> String {
 
 fn admin(entity_type: &str, id: &str) -> String {
     match entity_type {
-        "property" | "revision" | "case" => "/audit".to_string(),
-        "offer" => "/posts".to_string(),
+        "property" | "revision" => format!("/properties/{id}"),
+        "case" => "/cases".to_string(),
+        "reservation" => "/reservations".to_string(),
+        "owner" => "/owners".to_string(),
+        "offer" => format!("/posts/{id}"),
         "chat" => format!("/messages?conversation={id}"),
         "offer_report" => "/post-reports".to_string(),
         "plan_payment" => "/plan-payments".to_string(),
@@ -65,13 +68,13 @@ mod tests {
     }
 
     #[test]
-    fn admin_property_events_go_to_the_audit_view() {
-        assert_eq!(deep_link("admin", Some("revision"), Some("p1")), "/audit");
+    fn admin_property_events_go_to_the_property() {
+        assert_eq!(deep_link("admin", Some("revision"), Some("p1")), "/properties/p1");
     }
 
     #[test]
-    fn admin_offer_events_go_to_the_review_queue() {
-        assert_eq!(deep_link("admin", Some("offer"), Some("o1")), "/posts");
+    fn admin_offer_events_go_to_the_post() {
+        assert_eq!(deep_link("admin", Some("offer"), Some("o1")), "/posts/o1");
     }
 
     #[test]

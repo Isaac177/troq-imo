@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { LogIn, LogOut, Plus, User } from 'lucide-react';
 import { Avatar, Button } from '@mungini/ui-web';
 import MessagesLink from '@/components/messages/MessagesLink';
-import { NotificationsLink } from '@/components/notifications/NotificationsLink';
+import NotificationBellMenu from '@/components/notifications/NotificationBellMenu';
 
 type Props = {
   status: string;
@@ -23,7 +23,7 @@ export default function AccountLinks({ status, name, avatarUrl, ownerUrl, labels
       {status === 'authenticated' ? (
         <>
           <MessagesLink />
-          <NotificationsLink />
+          <NotificationBellMenu />
           <Button asChild variant="ghost" size="icon" aria-label={name || labels.account} title={name || labels.account} className="sm:w-auto sm:px-2">
             <Link href="/account">
               {avatarUrl ? <Avatar name={name || labels.account} src={avatarUrl} size="sm" /> : <User aria-hidden="true" />}

@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useChatUnread, useSectionCounts } from '@mungini/hooks';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useProduct } from '@/hooks/layout/useProduct';
 import { moduleRegistry } from '@/modules/registry';
+import { adminChatApi } from '@/services/chat/chat.api';
+import { loadSectionCounts } from '@/services/notifications/sectionCounts.api';
 
 export const useAppShell = () => {
   const { i18n } = useTranslation();
-  const { session, city, setCity, logout, client, can } = useSession();
+  const { session, city, setCity, logout, client, can, realtime } = useSession();
   const location = useLocation();
   const { stays } = useProduct();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -30,11 +33,22 @@ export const useAppShell = () => {
     setMenuOpen(false);
   }, [location.pathname]);
 
+  const loadSections = useCallback(() => loadSectionCounts(client), [client]);
+  const sectionCounts = useSectionCounts(loadSections, Boolean(session), { source: realtime, rooms: [] });
+  const chatApi = useMemo(() => adminChatApi(client), [client]);
+  const chatUnread = useChatUnread(chatApi, can('chat.support'), { source: realtime, rooms: ['staff'] });
+
   const modules = moduleRegistry.filter((module) => (module.requires !== 'stays' || stays) && (!module.permission || can(module.permission)));
   const name = [session?.user.firstName, session?.user.lastName].filter(Boolean).join(' ') || '';
 
+  const counts = {
+    ...Object.fromEntries(modules.filter((module) => module.route !== '/' && module.route !== '/messages').map((module) => [module.id, sectionCounts[module.route] ?? 0])),
+    chat: chatUnread.count,
+  };
+
   return {
     modules,
+    counts,
     activePath: location.pathname,
     menuOpen,
     toggleMenu: () => setMenuOpen((value) => !value),

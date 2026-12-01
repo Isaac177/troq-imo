@@ -1,7 +1,8 @@
 import { Outlet } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { Button, Select, ThemeToggle, cn } from '@mungini/ui-web';
+import { Button, Select, ThemeToggle, ToastViewport, cn } from '@mungini/ui-web';
 import { SidebarNav } from './SidebarNav';
+import NotificationBellMenu from '@/components/notifications/NotificationBellMenu';
 import { AccountMenu } from './AccountMenu';
 import AssistantShortcut from './AssistantShortcut';
 import UsageBadge from './UsageBadge';
@@ -20,7 +21,7 @@ export default function AppShell() {
         )}
       >
         <div className="flex h-[52px] items-center justify-between px-4">
-          <span className="text-title font-semibold">{shell.common('appName')}</span>
+          <img src="/brand/mungini-logo.svg" alt={shell.common('appName')} className="h-7 w-auto" />
           <Button variant="ghost" size="icon" onClick={shell.closeMenu} aria-label={shell.common('closeMenu')} title={shell.common('closeMenu')} className="lg:hidden">
             <X aria-hidden="true" />
           </Button>
@@ -55,6 +56,7 @@ export default function AppShell() {
               ariaLabel={shell.common('language')}
             />
           </div>
+          <NotificationBellMenu />
           <ThemeToggle lightLabel={shell.common('switchToLight')} darkLabel={shell.common('switchToDark')} />
           <AccountMenu name={shell.name} email={shell.email} common={shell.common} logout={shell.logout} language={shell.language} changeLanguage={shell.changeLanguage} />
         </header>
@@ -64,6 +66,7 @@ export default function AppShell() {
           </div>
         </main>
       </div>
+      <ToastViewport />
     </div>
   );
 }

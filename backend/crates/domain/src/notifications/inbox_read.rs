@@ -89,6 +89,17 @@ pub async fn unread_count(pool: &PgPool, user_id: &str, audience: &str) -> Resul
     Ok(count)
 }
 
+pub async fn unread_by_section(pool: &PgPool, user_id: &str, audience: &str) -> Result<Vec<super::types::SectionCount>> {
+    let rows = sqlx::query_as::<_, super::types::SectionCount>(
+        "SELECT '/' || split_part(regexp_replace(deep_link, '\\?.*$', ''), '/', 2) AS path, COUNT(*) AS count FROM notifications WHERE user_id = $1 AND audience = $2 AND read_at IS NULL AND deleted_at IS NULL AND deep_link LIKE '/_%' AND (expires_at IS NULL OR expires_at > now()) GROUP BY 1 ORDER BY 1",
+    )
+    .bind(user_id)
+    .bind(audience)
+    .fetch_all(pool)
+    .await?;
+    Ok(rows)
+}
+
 pub async fn mark_read(pool: &PgPool, user_id: &str, audience: &str, id: &str) -> Result<()> {
     let updated = sqlx::query(
         "UPDATE notifications SET read_at = COALESCE(read_at, now()), seen_at = COALESCE(seen_at, now()), status = 'READ', updated_at = now() WHERE id = $1 AND user_id = $2 AND audience = $3 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now())",

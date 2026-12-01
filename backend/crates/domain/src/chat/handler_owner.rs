@@ -115,7 +115,7 @@ where
     actor.ensure_writable()?;
     let viewer = access::owner(&actor, query.owner_id.as_deref())?;
     let input = body(input)?;
-    Ok(Json(Envelope::ok(service::send(state.kernel(), &viewer, &conversation_id, &input.body).await?, request_id)))
+    Ok(Json(Envelope::ok(service::send(state.kernel(), &viewer, &conversation_id, &input.body, input.image).await?, request_id)))
 }
 
 #[utoipa::path(

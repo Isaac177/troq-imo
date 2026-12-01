@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
-import { useChatThread, type ChatMessage } from '@mungini/hooks';
-import type { ChatBubbleModel, ChatThreadLabels } from '@mungini/ui-web';
+import { useEffect, useMemo } from 'react';
+import { useChatSafety, useChatThread, type ChatMessage } from '@mungini/hooks';
+import { buildChatSafetyLabels, toast, type ChatBubbleModel, type ChatThreadLabels } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
 import { useChatCopy } from '@/hooks/messages/useChatCopy';
@@ -13,6 +13,14 @@ export const useThreadPane = (conversationId: string | null, onActivity?: () => 
   const { city, realtime } = useSession();
   const thread = useChatThread(api, conversationId, 'USER', onActivity, realtime);
   const zone = cityTimeZone(city);
+  const safety = useChatSafety(api, thread.conversation, 'USER', thread.reload);
+  const { reported, dismissReported } = safety;
+
+  useEffect(() => {
+    if (!reported) return;
+    toast({ title: t('safety.reported'), tone: 'success' });
+    dismissReported();
+  }, [reported, dismissReported, t]);
 
   const bubbles = useMemo<ChatBubbleModel[]>(
     () =>
@@ -21,6 +29,7 @@ export const useThreadPane = (conversationId: string | null, onActivity?: () => 
         mine: message.senderSide === 'USER',
         system: message.kind === 'SYSTEM',
         avatarUrl: message.senderAvatarUrl,
+        imageUrl: message.imageUrl,
         support: message.senderSide === 'STAFF',
         name: message.senderSide === 'STAFF' ? t('support') : message.senderName,
         body: message.body,
@@ -37,7 +46,14 @@ export const useThreadPane = (conversationId: string | null, onActivity?: () => 
     closed: t('closed'),
     error: thread.error && thread.error !== 'load' ? t(`errors.${thread.error}`, { defaultValue: t('errors.generic') }) : t('threadError'),
     retry: t('retry'),
+    attach: t('attachImage'),
+    removeImage: t('removeImage'),
+    imageFailed: t('imageFailed'),
+    blockedByYou: t('safety.blockedByYou'),
+    blockedByOther: t('safety.blockedByOther'),
   };
 
-  return { thread, bubbles, labels, closed: thread.conversation?.status === 'CLOSED' };
+  const blocked = safety.blockedByMe ? ('me' as const) : safety.blockedByOther ? ('other' as const) : null;
+
+  return { thread, bubbles, labels, safety, safetyLabels: buildChatSafetyLabels(t), blocked, closed: thread.conversation?.status === 'CLOSED' };
 };

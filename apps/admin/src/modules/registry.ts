@@ -13,6 +13,7 @@ import ListingReviewsView from '@/views/listings/ListingReviewsView';
 import ClaimsView from '@/views/claims/ClaimsView';
 import PropertyRoutes from '@/views/properties/PropertyRoutes';
 import ChatView from '@/views/chat/ChatView';
+import ChatReportsView from '@/views/chat/ChatReportsView';
 import NotificationsView from '@/views/notifications/NotificationsView';
 import TasksView from '@/views/tasks/TasksView';
 import CreditsView from '@/views/credits/CreditsView';
@@ -188,6 +189,11 @@ export const moduleRegistry: ModuleDefinition[] = [
   {
     id: 'chat', component: ChatView, labelKey: 'navChat',
     section: 'sectionOperations', route: '/messages', icon: MessageSquare,
+    permission: 'chat.support',
+  },
+  {
+    id: 'chatReports', component: ChatReportsView, labelKey: 'navChatReports',
+    section: 'sectionOperations', route: '/message-reports', icon: Flag,
     permission: 'chat.support',
   },
   {

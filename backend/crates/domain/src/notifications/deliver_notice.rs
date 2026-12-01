@@ -16,12 +16,11 @@ fn failure(error: impl std::fmt::Display) -> Error {
     Error::internal(error.to_string())
 }
 
-pub fn action_url(config: &NotificationsConfig, audience: &str, deep_link: &str, language: &str) -> Option<String> {
-    if deep_link.is_empty() {
+pub fn action_url(config: &NotificationsConfig, audience: &str, deep_link: &str) -> Option<String> {
+    if !deep_link.starts_with('/') || deep_link.starts_with("//") {
         return None;
     }
-    let lang = if language.to_ascii_lowercase().starts_with("en") { "en" } else { "fr" };
-    Some(format!("{}/{}{}", config.base_url(audience).trim_end_matches('/'), lang, deep_link))
+    Some(format!("{}{}", config.base_url(audience).trim_end_matches('/'), deep_link))
 }
 
 pub async fn run_push(kernel: &Kernel, config: &NotificationsConfig, delivery: &Delivery, language: &str) -> Result<()> {
@@ -63,10 +62,12 @@ pub async fn run_email(
         .unwrap_or_default();
     let language = if contact.language.is_empty() { "fr" } else { contact.language.as_str() };
     let payload = &delivery.payload;
-    let url = action_url(config, text(payload, "audience"), text(payload, "deepLink"), language);
+    let url = action_url(config, text(payload, "audience"), text(payload, "deepLink"));
     if whatsapp::has_deliverable_email(&contact.email) {
+        let logo = config.logo_url();
         let mail = NotificationMail {
             brand: &config.product_name,
+            logo_url: &logo,
             title_fr: text(payload, "titleFr"),
             title_en: text(payload, "titleEn"),
             body_fr: text(payload, "bodyFr"),
@@ -113,14 +114,14 @@ mod tests {
     }
 
     #[test]
-    fn action_url_prefixes_the_language_and_trims_the_base() {
+    fn action_url_joins_the_base_and_rejects_foreign_links() {
         let mut config = NotificationsConfig::from_env();
         config.owner_base_url = "https://owner.example/".into();
         assert_eq!(
-            action_url(&config, "owner", "/reservations?reservation=r1", "en-GB").as_deref(),
-            Some("https://owner.example/en/reservations?reservation=r1")
+            action_url(&config, "owner", "/reservations?reservation=r1").as_deref(),
+            Some("https://owner.example/reservations?reservation=r1")
         );
-        assert_eq!(action_url(&config, "owner", "/x", "sw").as_deref(), Some("https://owner.example/fr/x"));
-        assert!(action_url(&config, "owner", "", "en").is_none());
+        assert!(action_url(&config, "owner", "").is_none());
+        assert!(action_url(&config, "owner", "//evil.example").is_none());
     }
 }

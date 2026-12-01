@@ -5,8 +5,9 @@ use std::path::PathBuf;
 pub struct NotificationsConfig {
     pub product_name: String,
     pub email_from: String,
-    pub shipmail_api_key: String,
-    pub shipmail_api_url: String,
+    pub resend_api_key: String,
+    pub resend_api_url: String,
+    pub email_logo_url: String,
     pub whatsapp_access_token: String,
     pub fcm_server_key: String,
     pub fcm_send_endpoint: String,
@@ -39,8 +40,9 @@ impl NotificationsConfig {
         Self {
             product_name: text("PRODUCT_NAME", "Mungini"),
             email_from: text("EMAIL_FROM", "Mungini <no-reply@mungini.local>"),
-            shipmail_api_key: text("SHIPMAIL_API_KEY", ""),
-            shipmail_api_url: text("SHIPMAIL_API_URL", "https://shipmail.to/api/v1/messages"),
+            resend_api_key: text("RESEND_API_KEY", ""),
+            resend_api_url: text("RESEND_API_URL", "https://api.resend.com/emails"),
+            email_logo_url: text("EMAIL_LOGO_URL", ""),
             whatsapp_access_token: text("WHATSAPP_ACCESS_TOKEN", ""),
             fcm_server_key: text("FCM_SERVER_KEY", ""),
             fcm_send_endpoint: text("FCM_SEND_ENDPOINT", "https://fcm.googleapis.com/fcm/send"),
@@ -53,6 +55,14 @@ impl NotificationsConfig {
             recycle_after: number("DOCUMENT_RECYCLE_AFTER", 200),
             render_timeout_secs: number("DOCUMENT_RENDER_TIMEOUT_SECS", 30),
             assets_dir: assets_dir(),
+        }
+    }
+
+    pub fn logo_url(&self) -> String {
+        if self.email_logo_url.is_empty() {
+            format!("{}/brand/mungini-logo.png", self.guest_base_url.trim_end_matches('/'))
+        } else {
+            self.email_logo_url.clone()
         }
     }
 

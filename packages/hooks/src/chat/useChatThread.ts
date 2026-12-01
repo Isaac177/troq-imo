@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ChatApi, ChatConversation, ChatMessage } from './types';
+import type { ChatApi, ChatConversation, ChatImageUpload, ChatMessage } from './types';
 import type { RealtimeFrame, RealtimeSource } from '../realtime/types';
 import { useRealtimeRefresh } from '../realtime/useRealtimeRefresh';
 import { usePolling } from './usePolling';
@@ -82,12 +82,12 @@ export const useChatThread = (api: ChatApi, conversationId: string | null, viewe
   }, [api, conversationId, oldestPage]);
 
   const send = useCallback(
-    async (body: string): Promise<boolean> => {
+    async (body: string, image?: ChatImageUpload): Promise<boolean> => {
       if (!conversationId) return false;
       setSending(true);
       setError(null);
       try {
-        const message = await api.send(conversationId, body);
+        const message = await api.send(conversationId, body, image);
         setMessages((current) => (current.some((item) => item.id === message.id) ? current : [...current, message]));
         activity.current?.();
         return true;

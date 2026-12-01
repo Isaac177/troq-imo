@@ -87,6 +87,7 @@ pub async fn report_detail(kernel: &Kernel, actor: &Actor, id: &str) -> Result<C
     let mut messages = safety_queries::recent_messages(pool, &report.conversation_id, 40).await?;
     for message in messages.iter_mut() {
         message.sender_avatar_url = profile_images::url(&kernel.storage, message.sender_avatar_key.as_deref()).await;
+        message.image_url = profile_images::url(&kernel.storage, message.image_key.as_deref()).await;
     }
     Ok(ChatReportDetail { report, messages })
 }

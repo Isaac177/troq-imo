@@ -32,7 +32,7 @@ fn inner(scope: &str) -> String {
             END AS subject_title_fr,
             c.user_id, COALESCE(NULLIF(trim(concat_ws(' ', u.first_name, u.last_name)), ''), u.email, u.phone) AS user_name,
             c.owner_id, h.display_name AS owner_name, c.assigned_staff_id, c.blocked_side,
-            lm.body AS last_body, c.last_message_at AS last_at, lm.sender_side AS last_side,
+            COALESCE(NULLIF(lm.body, ''), 'Photo') AS last_body, c.last_message_at AS last_at, lm.sender_side AS last_side,
             (SELECT COUNT(*) FROM chat_messages m WHERE m.conversation_id = c.id AND m.sender_side <> $2
                 AND m.created_at > COALESCE((SELECT rd.last_read_at FROM chat_reads rd WHERE rd.conversation_id = c.id AND rd.user_id = $3), 'epoch'::timestamptz)) AS unread_count,
             c.created_at, u.avatar_key AS user_avatar_key, h.logo_key AS owner_logo_key
@@ -114,7 +114,7 @@ pub async fn messages(
         .fetch_one(pool)
         .await?;
     let items = sqlx::query_as::<_, ChatMessageView>(&format!(
-        "SELECT m.id, m.sender_side, NULLIF(trim(u.first_name), '') AS sender_name, m.body, m.kind, m.created_at, u.avatar_key AS sender_avatar_key
+        "SELECT m.id, m.sender_side, NULLIF(trim(u.first_name), '') AS sender_name, m.body, m.kind, m.created_at, u.avatar_key AS sender_avatar_key, m.image_key
          FROM chat_messages m LEFT JOIN identity_users u ON u.id = m.sender_user_id
          WHERE {filter} ORDER BY m.created_at, m.id LIMIT $3 OFFSET $4"
     ))
@@ -141,16 +141,18 @@ pub async fn insert_message(
     sender: &str,
     side: Side,
     body: &str,
+    image_key: Option<&str>,
 ) -> Result<ChatMessageView> {
     let message = sqlx::query_as::<_, ChatMessageView>(
-        "WITH inserted AS (INSERT INTO chat_messages (id, conversation_id, sender_user_id, sender_side, body) VALUES ($1, $2, $3, $4, $5) RETURNING id, sender_side, body, kind, created_at)
-         SELECT i.id, i.sender_side, NULLIF(trim(u.first_name), '') AS sender_name, i.body, i.kind, i.created_at, u.avatar_key AS sender_avatar_key FROM inserted i LEFT JOIN identity_users u ON u.id = $3",
+        "WITH inserted AS (INSERT INTO chat_messages (id, conversation_id, sender_user_id, sender_side, body, image_key) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, sender_side, body, kind, created_at, image_key)
+         SELECT i.id, i.sender_side, NULLIF(trim(u.first_name), '') AS sender_name, i.body, i.kind, i.created_at, u.avatar_key AS sender_avatar_key, i.image_key FROM inserted i LEFT JOIN identity_users u ON u.id = $3",
     )
     .bind(id)
     .bind(conversation_id)
     .bind(sender)
     .bind(side.code())
     .bind(body)
+    .bind(image_key)
     .fetch_one(&mut **tx)
     .await?;
     sqlx::query("UPDATE chat_conversations SET last_message_at = $2 WHERE id = $1")

@@ -15,8 +15,8 @@ export const guestChatApi = (client: SessionClient): ChatApi => ({
     if (error || !data) throw failure(error);
     return data.data;
   },
-  send: async (id, body) => {
-    const { data, error } = await client.api.POST('/api/guest/chat/conversations/{conversationId}/messages', { params: { path: { conversationId: id } }, body: { body } });
+  send: async (id, body, image) => {
+    const { data, error } = await client.api.POST('/api/guest/chat/conversations/{conversationId}/messages', { params: { path: { conversationId: id } }, body: { body, image } });
     if (error || !data) throw failure(error);
     return data.data;
   },
@@ -31,5 +31,17 @@ export const guestChatApi = (client: SessionClient): ChatApi => ({
     const { data, error } = await client.api.POST('/api/guest/chat/conversations', { body: input });
     if (error || !data) throw failure(error);
     return data.data;
+  },
+  block: async (id) => {
+    const { error } = await client.api.POST('/api/guest/chat/conversations/{conversationId}/block', { params: { path: { conversationId: id } } });
+    if (error) throw failure(error);
+  },
+  unblock: async (id) => {
+    const { error } = await client.api.POST('/api/guest/chat/conversations/{conversationId}/unblock', { params: { path: { conversationId: id } } });
+    if (error) throw failure(error);
+  },
+  report: async (id, input) => {
+    const { error } = await client.api.POST('/api/guest/chat/conversations/{conversationId}/report', { params: { path: { conversationId: id } }, body: { reasonCode: input.reasonCode, note: input.note } });
+    if (error) throw failure(error);
   },
 });

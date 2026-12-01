@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import type { PreparedImage } from '../avatar/resizeImage';
 import { Button } from '../button/Button';
 import { EmptyState } from '../display/EmptyState';
 import { Skeleton } from '../display/Skeleton';
@@ -13,17 +15,20 @@ type Props = {
   sending: boolean;
   closed: boolean;
   error: string | null;
+  blocked?: 'me' | 'other' | null;
+  header?: ReactNode;
   hasEarlier: boolean;
   onEarlier: () => void;
   onRetry: () => void;
-  onSend: (body: string) => Promise<boolean>;
+  onSend: (body: string, image?: PreparedImage) => Promise<boolean>;
 };
 
-export const ChatThread = ({ bubbles, labels, loading, sending, closed, error, hasEarlier, onEarlier, onRetry, onSend }: Props) => {
+export const ChatThread = ({ bubbles, labels, loading, sending, closed, error, blocked, header, hasEarlier, onEarlier, onRetry, onSend }: Props) => {
   const stick = useStickToBottom(bubbles.at(-1)?.id ?? bubbles.length);
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
+      {header ? <div className="flex shrink-0 justify-end">{header}</div> : null}
       <div ref={stick.container} onScroll={stick.onScroll} className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-1" aria-live="polite">
         {hasEarlier ? (
           <Button variant="ghost" size="sm" className="self-center" onClick={onEarlier}>
@@ -46,8 +51,10 @@ export const ChatThread = ({ bubbles, labels, loading, sending, closed, error, h
       ) : null}
       {closed ? (
         <p className="text-center text-label text-muted-foreground">{labels.closed}</p>
+      ) : blocked ? (
+        <p className="text-center text-label text-muted-foreground">{blocked === 'me' ? labels.blockedByYou : labels.blockedByOther}</p>
       ) : (
-        <ChatComposer onSend={onSend} sending={sending} placeholder={labels.placeholder} sendLabel={labels.send} />
+        <ChatComposer onSend={onSend} sending={sending} placeholder={labels.placeholder} sendLabel={labels.send} attachLabel={labels.attach} removeLabel={labels.removeImage} imageFailedLabel={labels.imageFailed} />
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LayoutAnimation, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from '@mungini/i18n';
@@ -10,6 +10,7 @@ import LoginScreen from '@/screens/login/LoginScreen';
 import NotificationsScreen from '@/screens/notifications/NotificationsScreen';
 import TripsScreen from '@/screens/trips/TripsScreen';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
+import { subscribeShellNavigation } from '@/utils/notifications/shellNavigation';
 
 const tabs = [
   { value: 'trips', label: 'tabs.trips' },
@@ -25,6 +26,8 @@ export default function AppShell() {
   const { t } = useTranslation('mobile');
   const colors = useThemeColors();
   const [tab, setTab] = useState<ShellTab>('trips');
+
+  useEffect(() => subscribeShellNavigation((target) => setTab(target.tab)), []);
 
   if (status === 'loading') return <BootScreen />;
   if (status !== 'authenticated') return <LoginScreen />;
