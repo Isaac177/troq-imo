@@ -20,8 +20,9 @@ export const Dialog = ({ open, onOpenChange, title, description, children, foote
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className={modalScrimClasses} />
       <DialogPrimitive.Content
+        onOpenAutoFocus={(event) => event.preventDefault()}
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 flex max-h-[92dvh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-card data-[state=open]:animate-dialog-in data-[state=closed]:animate-dialog-out',
+          'fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] w-full flex-col rounded-b-none rounded-t-card pb-[env(safe-area-inset-bottom)] data-[state=open]:animate-sheet-in data-[state=closed]:animate-sheet-out md:inset-x-auto md:bottom-auto md:left-1/2 md:top-1/2 md:w-[calc(100%-2rem)] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-card md:pb-0 md:data-[state=open]:animate-dialog-in md:data-[state=closed]:animate-dialog-out',
           surfaceClasses,
           dialogSizes[size],
           className,

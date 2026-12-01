@@ -7,6 +7,9 @@ pub struct IssueOtpInput {
     pub channel: String,
     pub contact: String,
     pub language: Option<String>,
+    pub bot_token: Option<String>,
+    pub bot_solution: Option<String>,
+    pub website: Option<String>,
 }
 
 #[derive(Debug, Deserialize, ToSchema)]
@@ -29,6 +32,9 @@ pub struct RegisterRequest {
     pub city_code: String,
     pub preferred_language: Option<String>,
     pub language: Option<String>,
+    pub bot_token: Option<String>,
+    pub bot_solution: Option<String>,
+    pub website: Option<String>,
 }
 
 #[derive(Debug, Deserialize, ToSchema)]
@@ -55,6 +61,13 @@ pub struct TokenResponse {
 #[serde(rename_all = "camelCase")]
 pub struct ProofResponse {
     pub proof: String,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ChallengeResponse {
+    pub token: String,
+    pub difficulty: u32,
 }
 
 #[derive(Debug, Serialize, ToSchema)]

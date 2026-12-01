@@ -1,7 +1,7 @@
 export const guestPosts = {
   navPosts: 'Buy and rent',
   title: 'Properties for sale and rent',
-  subtitle: 'Houses, apartments and land in Goma and Kinshasa.',
+  subtitle: 'Houses, apartments and land for sale and rent.',
   searchPlaceholder: 'Search by title or neighbourhood',
   search: 'Search',
   city: 'City',

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import SignInPrompt from '@/components/auth/SignInPrompt';
 import { Button, Pagination, Select, StatusDot, UnderlineTabs, Num } from '@mungini/ui-web';
 import { useTrips } from '@/hooks/trips/useTrips';
 
@@ -13,7 +14,7 @@ export const TripsView = () => {
         {view.data ? <p className="text-label text-muted-foreground">{view.labels.tripCount}: <Num value={view.data.total} /></p> : null}
       </div>
       {view.status === 'loading' && <p className="text-body">{view.labels.loading}</p>}
-      {view.status === 'anonymous' && <p className="text-body">{view.labels.signInPrompt} <Link className="text-primary hover:underline" href="/login">{view.labels.signIn}</Link></p>}
+      {view.status === 'anonymous' && <SignInPrompt kind="page" auto />}
       {view.status === 'authenticated' && <>
         <Select options={view.cityOptions} value={view.city} onValueChange={view.changeCity} ariaLabel={view.labels.city} />
         <UnderlineTabs items={view.tabOptions} value={view.tab || 'all'} onChange={view.changeTab} ariaLabel={view.labels.filter} />

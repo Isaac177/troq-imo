@@ -62,7 +62,7 @@ async fn run() -> anyhow::Result<()> {
         .layer(cors)
         .layer(axum::middleware::from_fn(logging::request))
         .layer(axum::middleware::from_fn(request_id::propagate));
-    let result = axum::serve(listener, app)
+    let result = axum::serve(listener, app.into_make_service_with_connect_info::<std::net::SocketAddr>())
         .with_graceful_shutdown(shutdown_signal())
         .await;
     let _ = stop.send(true);

@@ -1,17 +1,13 @@
-import { useRouter } from 'next/navigation';
 import { useSession } from '@mungini/session';
+import type { AuthIntentKind } from '@/types/auth/auth';
+import { useAuthGate } from '@/hooks/auth/useAuthGate';
 
-export const useRequireSignIn = () => {
-  const router = useRouter();
+export const useRequireSignIn = (kind: AuthIntentKind = 'generic') => {
   const { status } = useSession();
-  const signedIn = status === 'authenticated';
+  const gate = useAuthGate();
 
   return {
-    signedIn,
-    require: () => {
-      if (signedIn) return true;
-      router.push('/login');
-      return false;
-    },
+    signedIn: status === 'authenticated',
+    require: (action?: () => void) => gate.require({ kind, action }),
   };
 };

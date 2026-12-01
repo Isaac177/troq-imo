@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import SignInPrompt from '@/components/auth/SignInPrompt';
 import { Button, Checkbox, DateRangePicker, Input, Select, Textarea } from '@mungini/ui-web';
 import { useBooking } from '@/hooks/booking/useBooking';
 import type { StayOption } from '@/types/booking/booking';
@@ -13,7 +14,7 @@ export const BookingPanel = ({ propertyId, city, stays }: Props) => {
     <h2 className="text-title font-semibold">{view.t('title')}</h2>
     {view.error && <p role="alert" className="text-label text-destructive">{view.error}</p>}
     {view.status === 'loading' && <p className="text-label">{view.t('loading')}</p>}
-    {view.status === 'anonymous' && <Link href="/login" className="text-body text-primary hover:underline">{view.t('signIn')}</Link>}
+    {view.status === 'anonymous' && <SignInPrompt kind="booking" />}
     {view.status === 'authenticated' && view.homeCity !== view.propertyCity && <p className="text-label text-muted-foreground">{view.t('cityMismatch')}</p>}
     {view.status === 'authenticated' && view.homeCity === view.propertyCity && view.city !== view.propertyCity && <Button size="sm" variant="outline" disabled={view.busy} onClick={() => void view.switchCity()}>{view.t('switchCity')}</Button>}
     {view.status === 'authenticated' && view.homeCity === view.propertyCity && view.city === view.propertyCity && !view.success && <>

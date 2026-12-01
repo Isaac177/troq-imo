@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import SignInPrompt from '@/components/auth/SignInPrompt';
 import { Button, Select } from '@mungini/ui-web';
 import { useSaveFavorite } from '@/hooks/favorites/useSaveFavorite';
 
@@ -12,7 +13,7 @@ export const SaveFavorite = ({ propertyId, city }: Props) => {
     <h2 className="text-title font-semibold">{view.labels.title}</h2>
     {view.error && <p role="alert" className="text-label text-destructive">{view.labels.error}</p>}
     {view.status === 'loading' && <p className="text-label">{view.labels.loading}</p>}
-    {view.status === 'anonymous' && <Link href="/login" className="text-body text-primary hover:underline">{view.labels.signIn}</Link>}
+    {view.status === 'anonymous' && <SignInPrompt kind="favorite" />}
     {view.status === 'authenticated' && view.city !== view.propertyCity && <Button size="sm" variant="outline" disabled={view.busy} onClick={() => void view.switchCity()}>{view.labels.switchCity}: {view.propertyCity}</Button>}
     {view.status === 'authenticated' && view.city === view.propertyCity && <>
       {view.loading && <p className="text-label text-muted-foreground">{view.labels.loading}</p>}

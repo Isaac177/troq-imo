@@ -8,7 +8,8 @@
   --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-html, body { min-height: 100%; margin: 0; }
+html { min-height: 100%; margin: 0; }
+body { min-height: 100dvh; margin: 0; }
 html { scroll-behavior: smooth; }
 
 .smooth-resize {

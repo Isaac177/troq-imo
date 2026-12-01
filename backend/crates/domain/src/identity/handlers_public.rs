@@ -1,6 +1,6 @@
 use axum::extract::rejection::JsonRejection;
 use axum::extract::{Json, State};
-use kernel::auth::{RequestCity, RequestId};
+use kernel::auth::{ClientIp, RequestCity, RequestId};
 use kernel::city::City;
 use kernel::config::OtpChannel;
 use kernel::envelope::Envelope;
@@ -9,8 +9,10 @@ use kernel::{Kernel, KernelState};
 use kernel::permissions::names;
 
 use super::account::{self, ProfileLanguage, RegisterInput};
+use super::auth_guard;
+use super::bot_challenge::{self, BotFields};
 use super::api_types::{
-    CatalogView, CityView, IssueOtpInput, LoginRequest, OtpChannelResponse, PermissionView, PresetView,
+    CatalogView, ChallengeResponse, CityView, IssueOtpInput, LoginRequest, OtpChannelResponse, PermissionView, PresetView,
     ProofResponse, RefreshRequest, RegisterRequest, TokenResponse, VerifyOtpInput,
 };
 use super::password_login::password_login;
@@ -45,6 +47,16 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[utoipa::path(
+    get, path = "/api/public/auth/challenge", operation_id = "auth_challenge",
+    responses((status = 200, body = Envelope<ChallengeResponse>))
+)]
+pub async fn challenge<S>(State(state): State<S>, RequestId(id): RequestId) -> Result<Json<Envelope<ChallengeResponse>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    let issued = bot_challenge::issue(state.kernel().config.otp_signing_key.as_bytes())?;
+    Ok(Json(Envelope::ok(ChallengeResponse { token: issued.token, difficulty: issued.difficulty }, id)))
+}
+
+#[utoipa::path(
     post, path = "/api/public/auth/register/otp", operation_id = "auth_register_otp",
     request_body = IssueOtpInput,
     responses((status = 200, body = Envelope<OtpChannelResponse>), (status = 400, body = ErrorBody), (status = 409, body = ErrorBody))
@@ -52,11 +64,14 @@ where S: KernelState + Clone + Send + Sync + 'static {
 pub async fn issue_otp<S>(
     State(state): State<S>,
     RequestId(id): RequestId,
+    ClientIp(ip): ClientIp,
     input: std::result::Result<Json<IssueOtpInput>, JsonRejection>,
 ) -> Result<Json<Envelope<OtpChannelResponse>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let input = body(input)?;
     let channel = channel(&input.channel)?;
+    let bot = BotFields { token: input.bot_token.clone(), solution: input.bot_solution.clone(), honeypot: input.website.clone() };
+    auth_guard::before_otp(state.kernel().db.pool(), state.kernel().config.otp_signing_key.as_bytes(), &ip, &input.contact, &bot).await?;
     let config = NotificationsConfig::from_env();
     registration_otp::issue_registration_otp(
         state.kernel().db.pool(),
@@ -85,11 +100,13 @@ fn channel_name(channel: RegistrationChannel) -> &'static str {
 pub async fn verify_otp<S>(
     State(state): State<S>,
     RequestId(id): RequestId,
+    ClientIp(ip): ClientIp,
     input: std::result::Result<Json<VerifyOtpInput>, JsonRejection>,
 ) -> Result<Json<Envelope<ProofResponse>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let input = body(input)?;
     let channel = channel(&input.channel)?;
+    auth_guard::before_verify(state.kernel().db.pool(), &ip).await?;
     let proof = registration_otp::verify_registration_otp(
         state.kernel().db.pool(),
         state.kernel().config.otp_signing_key.as_bytes(),
@@ -127,11 +144,14 @@ fn register_input(kernel: &Kernel, input: RegisterRequest) -> Result<RegisterInp
 pub async fn register<S>(
     State(state): State<S>,
     RequestId(id): RequestId,
+    ClientIp(ip): ClientIp,
     input: std::result::Result<Json<RegisterRequest>, JsonRejection>,
 ) -> Result<Json<Envelope<TokenResponse>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let kernel = state.kernel();
     let input = body(input)?;
+    let bot = BotFields { token: input.bot_token.clone(), solution: input.bot_solution.clone(), honeypot: input.website.clone() };
+    auth_guard::before_register(kernel.db.pool(), kernel.config.otp_signing_key.as_bytes(), &ip, &bot).await?;
     let tokens = account::register(
         kernel.db.pool(),
         &kernel.config,
@@ -150,10 +170,12 @@ where S: KernelState + Clone + Send + Sync + 'static {
 pub async fn login<S>(
     State(state): State<S>,
     RequestId(id): RequestId,
+    ClientIp(ip): ClientIp,
     input: std::result::Result<Json<LoginRequest>, JsonRejection>,
 ) -> Result<Json<Envelope<TokenResponse>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let input = body(input)?;
+    auth_guard::before_login(state.kernel().db.pool(), &ip, &input.identifier).await?;
     let tokens = password_login(state.kernel().db.pool(), &state.kernel().config, &input.identifier, &input.password).await?;
     Ok(Json(Envelope::ok(TokenResponse { access_token: tokens.access_token, refresh_token: tokens.refresh_token }, id)))
 }

@@ -10,12 +10,11 @@ export const usePostReveal = (offerId: string, mask: string | null | undefined, 
   const { client } = useSession();
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(i18n.language, 'guestPost') as unknown as (key: string, options?: Record<string, string>) => string;
-  const gate = useRequireSignIn();
+  const gate = useRequireSignIn('reveal');
   const [number, setNumber] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const reveal = async () => {
-    if (!gate.require()) return;
+  const run = async () => {
     setBusy(true);
     try {
       const value = await revealWhatsapp(client, offerId);
@@ -26,6 +25,10 @@ export const usePostReveal = (offerId: string, mask: string | null | undefined, 
     } finally {
       setBusy(false);
     }
+  };
+
+  const reveal = () => {
+    gate.require(() => void run());
   };
 
   return {

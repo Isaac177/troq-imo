@@ -14,7 +14,7 @@ export const guestShell: GuestShellLocale = {
   languages: { en: 'English', fr: 'Français' },
   emptyHome: 'Aucune annonce dans cette ville pour le moment.',
   menu: 'Menu',
-  footerTagline: 'Trouvez, louez et achetez un bien à Goma et à Kinshasa.',
+  footerTagline: 'Trouvez, louez et achetez un bien dans votre ville.',
   footerExplore: 'Explorer',
   footerCategories: 'Catégories',
   footerCities: 'Villes',

@@ -1,6 +1,6 @@
 export const guest = {
   homeTitle: 'Trouvez un h\u00e9bergement',
-  homeSubtitle: 'Maisons d\u2019h\u00f4tes, appartements et chambres \u00e0 Goma et Kinshasa.',
+  homeSubtitle: 'Maisons d\u2019h\u00f4tes, appartements et chambres dans votre ville.',
   searchPlaceholder: 'Rechercher une ville ou un quartier',
   search: 'Rechercher',
   noStays: 'Aucun h\u00e9bergement ne correspond pour le moment.',

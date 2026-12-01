@@ -12,7 +12,7 @@ export const guestShell = {
   languages: { en: 'English', fr: 'Français' },
   emptyHome: 'No listing in this city yet.',
   menu: 'Menu',
-  footerTagline: 'Find, rent and buy property in Goma and Kinshasa.',
+  footerTagline: 'Find, rent and buy property in your city.',
   footerExplore: 'Explore',
   footerCategories: 'Categories',
   footerCities: 'Cities',

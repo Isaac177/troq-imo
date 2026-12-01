@@ -5551,6 +5551,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/auth/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["auth_challenge"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/auth/login": {
         parameters: {
             query?: never;
@@ -7174,6 +7190,10 @@ export interface components {
             unitTypeCount: number;
             updatedAt: string;
         };
+        ChallengeResponse: {
+            difficulty: number;
+            token: string;
+        };
         CityFigures: components["schemas"]["DashboardFigures"] & {
             city: string;
         };
@@ -8214,6 +8234,14 @@ export interface components {
                 sortOrder: number;
                 unitTypeCount: number;
                 updatedAt: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_ChallengeResponse: {
+            data: {
+                difficulty: number;
+                token: string;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -11876,9 +11904,12 @@ export interface components {
             status: string;
         };
         IssueOtpInput: {
+            botSolution?: string | null;
+            botToken?: string | null;
             channel: string;
             contact: string;
             language?: string | null;
+            website?: string | null;
         };
         KindAvailability: {
             available: boolean;
@@ -13187,6 +13218,8 @@ export interface components {
             timezone?: string | null;
         };
         RegisterRequest: {
+            botSolution?: string | null;
+            botToken?: string | null;
             channel: string;
             cityCode: string;
             contact: string;
@@ -13196,6 +13229,7 @@ export interface components {
             password: string;
             preferredLanguage?: string | null;
             proof: string;
+            website?: string | null;
         };
         RemoveBlockInput: {
             expectedVersion: number;
@@ -30774,6 +30808,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    auth_challenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ChallengeResponse"];
                 };
             };
         };

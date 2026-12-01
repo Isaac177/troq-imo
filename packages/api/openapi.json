@@ -4793,6 +4793,23 @@
         ],
         "type": "object"
       },
+      "ChallengeResponse": {
+        "properties": {
+          "difficulty": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "difficulty"
+        ],
+        "type": "object"
+      },
       "CityFigures": {
         "allOf": [
           {
@@ -9516,6 +9533,39 @@
               "revision",
               "unitTypeCount",
               "updatedAt"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_ChallengeResponse": {
+        "properties": {
+          "data": {
+            "properties": {
+              "difficulty": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "token": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "token",
+              "difficulty"
             ],
             "type": "object"
           },
@@ -26624,6 +26674,18 @@
       },
       "IssueOtpInput": {
         "properties": {
+          "botSolution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "botToken": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "channel": {
             "type": "string"
           },
@@ -26631,6 +26693,12 @@
             "type": "string"
           },
           "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
             "type": [
               "string",
               "null"
@@ -32880,6 +32948,18 @@
       },
       "RegisterRequest": {
         "properties": {
+          "botSolution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "botToken": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "channel": {
             "type": "string"
           },
@@ -32918,6 +32998,12 @@
           },
           "proof": {
             "type": "string"
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -65021,6 +65107,26 @@
         },
         "tags": [
           "crate::amenities"
+        ]
+      }
+    },
+    "/api/public/auth/challenge": {
+      "get": {
+        "operationId": "auth_challenge",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_ChallengeResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "public"
         ]
       }
     },

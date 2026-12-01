@@ -3,7 +3,7 @@ import type { GuestPostsLocale } from '../en/guestPosts';
 export const guestPosts: GuestPostsLocale = {
   navPosts: 'Acheter et louer',
   title: 'Biens à vendre et à louer',
-  subtitle: 'Maisons, appartements et terrains à Goma et Kinshasa.',
+  subtitle: 'Maisons, appartements et terrains à vendre et à louer.',
   searchPlaceholder: 'Rechercher par titre ou quartier',
   search: 'Rechercher',
   city: 'Ville',

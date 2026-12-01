@@ -102,11 +102,16 @@ export const useSessionProvider = (client: SessionClient): SessionContextValue =
 
   const logout = useCallback(async () => {
     setBusy(true);
-    await client.api.POST('/api/guest/session/logout');
-    client.clear();
-    setSession(null);
-    setStatus('anonymous');
-    setBusy(false);
+    try {
+      await client.api.POST('/api/guest/session/logout');
+    } catch {
+      setError('NETWORK_ERROR');
+    } finally {
+      client.clear();
+      setSession(null);
+      setStatus('anonymous');
+      setBusy(false);
+    }
   }, [client]);
 
   const setCity = useCallback(

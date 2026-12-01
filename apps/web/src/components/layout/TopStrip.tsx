@@ -30,7 +30,7 @@ export default function TopStrip({ data }: Props) {
       <div className="flex-1" />
       <LanguagePicker languages={data.languages} change={header.changeLanguage} />
       <ThemeToggle lightLabel={header.labels.light} darkLabel={header.labels.dark} />
-      <AccountLinks status={header.status} name={header.name} ownerUrl={data.ownerUrl} labels={header.labels} logout={header.logout} />
+      <AccountLinks status={header.status} name={header.name} ownerUrl={data.ownerUrl} labels={header.labels} logout={header.logout} openLogin={header.openLogin} openRegister={header.openRegister} />
     </div>
   );
 }

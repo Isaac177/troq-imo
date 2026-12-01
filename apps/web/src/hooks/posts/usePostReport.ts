@@ -12,7 +12,7 @@ export const usePostReport = (offerId: string) => {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(i18n.language, 'guestPost') as unknown as (key: string) => string;
   const posts = i18n.getFixedT(i18n.language, 'guestPosts') as unknown as (key: string) => string;
-  const gate = useRequireSignIn();
+  const gate = useRequireSignIn('report');
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('SPAM');
   const [note, setNote] = useState('');
@@ -36,8 +36,8 @@ export const usePostReport = (offerId: string) => {
   return {
     open,
     setOpen: (next: boolean) => {
-      if (next && !gate.require()) return;
-      setOpen(next);
+      if (next) gate.require(() => setOpen(true));
+      else setOpen(false);
     },
     reason,
     setReason,

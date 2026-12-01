@@ -141,7 +141,7 @@ pub async fn purge_expired_registration_challenges(pool: &PgPool, limit: i64) ->
     let result = sqlx::query(
         "DELETE FROM identity_registration_otp WHERE id IN (SELECT id FROM identity_registration_otp WHERE COALESCE(verified_until, expires_at) <= now() ORDER BY COALESCE(verified_until, expires_at) LIMIT $1 FOR UPDATE SKIP LOCKED)",
     ).bind(limit).execute(pool).await?;
-    Ok(result.rows_affected())
+    Ok(result.rows_affected() + super::throttle::purge(pool, limit).await?)
 }
 
 #[cfg(test)]

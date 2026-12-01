@@ -28,8 +28,14 @@ pub async fn send_registration_otp(
                 email::send(config, destination, subject, &body, None, &[])
                     .await.map_err(|_| Error::internal("OTP email delivery failed"))
             }
-            RegistrationChannel::Whatsapp => whatsapp::send_message(config, destination, &body)
-                .await.map_err(|_| Error::internal("OTP WhatsApp delivery failed")),
+            RegistrationChannel::Whatsapp => {
+                if config.whatsapp_access_token.is_empty() && std::env::var("APP_ENV").as_deref() != Ok("production") {
+                    tracing::warn!(destination = %destination, code = %code, "WhatsApp provider not configured, OTP logged for local testing");
+                    return Ok(());
+                }
+                whatsapp::send_message(config, destination, &body)
+                    .await.map_err(|_| Error::internal("OTP WhatsApp delivery failed"))
+            }
         }
     };
     tokio::time::timeout(std::time::Duration::from_secs(8), send)

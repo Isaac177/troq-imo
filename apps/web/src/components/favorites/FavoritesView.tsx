@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import SignInPrompt from '@/components/auth/SignInPrompt';
 import { Button, Input, Pagination, Select } from '@mungini/ui-web';
 import { useFavorites } from '@/hooks/favorites/useFavorites';
 
@@ -9,7 +10,7 @@ export const FavoritesView = () => {
   return <main className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 py-8 md:px-6">
     <h1 className="text-title font-semibold">{view.labels.title}</h1>
     {view.status === 'loading' && <p className="text-body">{view.labels.loading}</p>}
-    {view.status === 'anonymous' && <p className="text-body">{view.labels.signInSubtitle} <Link className="text-primary hover:underline" href="/login">{view.labels.signIn}</Link></p>}
+    {view.status === 'anonymous' && <SignInPrompt kind="page" auto />}
     {view.status === 'authenticated' && <>
       <Select options={view.cities.map((city) => ({ value: city.code, label: city.name }))} value={view.city} onValueChange={view.changeCity} ariaLabel={view.labels.city} />
       {view.error && <p role="alert" className="text-label text-destructive">{view.labels.error}</p>}

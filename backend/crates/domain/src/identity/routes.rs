@@ -4,7 +4,7 @@ use kernel::KernelState;
 use utoipa::OpenApi;
 
 use super::api_types::{
-    CatalogView, CityView, OwnerReferenceView, IssueOtpInput, LoginRequest, MessageResponse,
+    CatalogView, CityView, OwnerReferenceView, ChallengeResponse, IssueOtpInput, LoginRequest, MessageResponse,
     OtpChannelResponse, PermissionView, PresetView, ProofResponse, RefreshRequest, RegisterRequest,
     TokenResponse, VerifyOtpInput,
 };
@@ -30,6 +30,7 @@ pub fn public_routes<S>() -> Router<S>
 where S: KernelState + Clone + Send + Sync + 'static {
     Router::new()
         .route("/auth/otp-channel", get(public::otp_channel::<S>))
+        .route("/auth/challenge", get(public::challenge::<S>))
         .route("/auth/register/otp", post(public::issue_otp::<S>))
         .route("/auth/register/verify", post(public::verify_otp::<S>))
         .route("/auth/register", post(public::register::<S>))
@@ -90,7 +91,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 #[derive(OpenApi)]
 #[openapi(
     paths(
-        public::otp_channel, public::issue_otp, public::verify_otp, public::register, public::login,
+        public::otp_channel, public::challenge, public::issue_otp, public::verify_otp, public::register, public::login,
         public::refresh, public::cities, public::languages, public::city_context, public::permission_catalog, public::owner_reference,
         session::session, session::logout, session::update_me,
         contact::contact_otp, contact::update_contact, contact::change_password,
@@ -102,7 +103,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
         admin_users::list, admin_users::get, admin_users::set_platform_permissions
     ),
     components(schemas(
-        TokenResponse, ProofResponse, OtpChannelResponse, IssueOtpInput, VerifyOtpInput, RegisterRequest,
+        TokenResponse, ProofResponse, OtpChannelResponse, ChallengeResponse, IssueOtpInput, VerifyOtpInput, RegisterRequest,
         LoginRequest, RefreshRequest, CityView, PermissionView, PresetView, CatalogView, OwnerReferenceView,
         MessageResponse, SessionView, SessionUser, PermissionGrantView, SessionOwner, OwnerMembership,
         OwnerContact, UpdateOwnerContact, MemberView, MemberOverride, SetMemberPermissions, OwnerOverride,

@@ -34,7 +34,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
         <AppProviders language={language}>
           <SiteHeader data={data} appName={appName} />
-          {children}
+          <div className="flex flex-1 flex-col">{children}</div>
           <SiteFooter data={footer} />
         </AppProviders>
       </body>

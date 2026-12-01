@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import SignInPrompt from '@/components/auth/SignInPrompt';
 import { Button } from '@mungini/ui-web';
 import { useTranslation } from '@mungini/i18n';
 import { ContactEditor } from '@/components/account/ContactEditor';
@@ -21,10 +22,7 @@ export default function AccountView() {
   if (view.status !== 'authenticated' || !view.session) {
     return (
       <main className="mx-auto flex w-full max-w-[420px] flex-col gap-3 px-3 py-8 md:px-6">
-        <p className="text-body text-muted-foreground">{view.labels.noSession}</p>
-        <Link href="/login" className="text-primary underline-offset-4 hover:underline">
-          {view.labels.signIn}
-        </Link>
+        <SignInPrompt kind="account" auto />
       </main>
     );
   }

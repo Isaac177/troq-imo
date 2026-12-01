@@ -43,16 +43,21 @@ export const createSessionClient = (options: { baseUrl: string; store: TokenStor
     const current = store.read();
     if (!current.refreshToken) return Promise.resolve(null);
     refreshing = (async () => {
-      const response = await fetch(`${options.baseUrl.replace(/\/$/, '')}/api/public/auth/refresh`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-city': current.city ?? 'GOMA' },
-        body: JSON.stringify({ refreshToken: current.refreshToken }),
-      });
-      if (!response.ok) {
-        store.clear();
+      let response: Response;
+      try {
+        response = await fetch(`${options.baseUrl.replace(/\/$/, '')}/api/public/auth/refresh`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-city': current.city ?? 'GOMA' },
+          body: JSON.stringify({ refreshToken: current.refreshToken }),
+        });
+      } catch {
         return null;
       }
-      const body = (await response.json()) as { data?: TokenPair };
+      if (!response.ok) {
+        if (response.status === 400 || response.status === 401 || response.status === 403) store.clear();
+        return null;
+      }
+      const body = (await response.json().catch(() => ({}))) as { data?: TokenPair };
       if (!body.data?.accessToken || !body.data.refreshToken) {
         store.clear();
         return null;

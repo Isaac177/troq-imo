@@ -25,6 +25,9 @@ mod session_tests;
 mod password_login;
 pub use password_login::password_login;
 
+mod throttle;
+mod bot_challenge;
+mod auth_guard;
 mod registration_otp;
 pub use registration_otp::{consume_verification, issue_registration_otp, purge_expired_registration_challenges, verify_registration_otp, RegistrationChannel};
 

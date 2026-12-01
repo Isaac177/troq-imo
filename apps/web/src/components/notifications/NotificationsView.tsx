@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import SignInPrompt from '@/components/auth/SignInPrompt';
 import { BellOff, CheckCheck } from 'lucide-react';
 import { Button, EmptyState, FadeIn, Pagination, Skeleton, UnderlineTabs } from '@mungini/ui-web';
 import { NotificationRow } from '@/components/notifications/NotificationRow';
@@ -35,12 +36,7 @@ export const NotificationsView = () => {
 
       {view.status === 'loading' ? <p className="text-body text-muted-foreground">{view.labels.loading}</p> : null}
 
-      {view.status === 'anonymous' ? (
-        <p className="text-body">
-          {view.labels.signInPrompt}{' '}
-          <Link className="text-primary hover:underline" href="/login">{view.labels.signIn}</Link>
-        </p>
-      ) : null}
+      {view.status === 'anonymous' ? <SignInPrompt kind="page" auto /> : null}
 
       {view.status === 'authenticated' ? (
         <>

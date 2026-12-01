@@ -1,12 +1,17 @@
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { unlinkDevice } from '@/services/device/device.api';
+import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { readDeviceId } from '@/utils/device/deviceStore';
+
+const PROTECTED = ['/account', '/favorites', '/trips', '/notifications'];
 
 export const useSiteHeader = () => {
   const { i18n } = useTranslation();
   const router = useRouter();
+  const pathname = usePathname();
+  const gate = useAuthGate();
   const { client, session, status, logout } = useSession();
   const t = i18n.getFixedT(i18n.language, 'guest') as unknown as (key: string) => string;
   const common = i18n.getFixedT(i18n.language, 'common') as unknown as (key: string) => string;
@@ -41,6 +46,9 @@ export const useSiteHeader = () => {
       const deviceId = readDeviceId();
       if (deviceId) await unlinkDevice(client, deviceId).catch(() => undefined);
       await logout();
+      if (PROTECTED.some((prefix) => pathname.startsWith(prefix))) router.replace('/');
     },
+    openLogin: () => gate.open({ kind: 'generic', tab: 'login' }),
+    openRegister: () => gate.open({ kind: 'generic', tab: 'register' }),
   };
 };

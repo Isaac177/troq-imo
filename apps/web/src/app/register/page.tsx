@@ -1,5 +1,8 @@
-import RegisterView from '@/views/auth/RegisterView';
+import LoginView from '@/views/auth/LoginView';
 
-export default function Page() {
-  return <RegisterView />;
+type Props = { searchParams: Promise<{ returnTo?: string }> };
+
+export default async function Page({ searchParams }: Props) {
+  const { returnTo } = await searchParams;
+  return <LoginView returnTo={returnTo} tab="register" />;
 }

@@ -1,5 +1,6 @@
 'use client';
 import { cn, Num } from '@mungini/ui-web';
+import SignInPrompt from '@/components/auth/SignInPrompt';
 import { textTones } from '@mungini/theme/tones';
 
 import Link from 'next/link';
@@ -16,7 +17,7 @@ export const TripDetailView = ({ reservationId }: Props) => {
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 py-8 md:px-6">
       <Link href="/trips" className="text-body text-primary hover:underline">{view.labels.back}</Link>
       <h1 className="text-title font-semibold">{view.labels.title}</h1>
-      {view.status === 'anonymous' && <p className="text-body">{view.labels.signInPrompt} <Link href="/login" className="text-primary hover:underline">{view.labels.signIn}</Link></p>}
+      {view.status === 'anonymous' && <SignInPrompt kind="page" auto />}
       {(view.status === 'loading' || view.loading) && <p className="text-body">{view.labels.loading}</p>}
       {view.error && <div role="alert" className="flex gap-3 text-body"><span>{view.labels.error}</span><Button size="sm" variant="outline" onClick={view.retry}>{view.labels.retry}</Button></div>}
       {view.photo ? <TripGallery photo={view.photo} hasMultiplePhotos={view.hasMultiplePhotos} previous={view.previousPhoto} next={view.nextPhoto} previousLabel={view.labels.previousPhoto} nextLabel={view.labels.nextPhoto} /> : null}

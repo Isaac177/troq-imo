@@ -11,9 +11,11 @@ type Props = {
   ownerUrl: string;
   labels: { account: string; signIn: string; register: string; signOut: string; postListing: string };
   logout: () => void;
+  openLogin: () => void;
+  openRegister: () => void;
 };
 
-export default function AccountLinks({ status, name, ownerUrl, labels, logout }: Props) {
+export default function AccountLinks({ status, name, ownerUrl, labels, logout, openLogin, openRegister }: Props) {
   return (
     <div className="flex items-center gap-1">
       {status === 'authenticated' ? (
@@ -29,14 +31,12 @@ export default function AccountLinks({ status, name, ownerUrl, labels, logout }:
         </>
       ) : (
         <>
-          <Button asChild variant="ghost" size="icon" aria-label={labels.signIn} title={labels.signIn} className="sm:w-auto sm:px-2">
-            <Link href="/login">
-              <LogIn aria-hidden="true" />
-              <span className="hidden sm:inline">{labels.signIn}</span>
-            </Link>
+          <Button variant="ghost" size="icon" aria-label={labels.signIn} title={labels.signIn} className="sm:w-auto sm:px-2" onClick={openLogin}>
+            <LogIn aria-hidden="true" />
+            <span className="hidden sm:inline">{labels.signIn}</span>
           </Button>
-          <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
-            <Link href="/register">{labels.register}</Link>
+          <Button variant="ghost" size="sm" className="hidden md:inline-flex" onClick={openRegister}>
+            {labels.register}
           </Button>
         </>
       )}
