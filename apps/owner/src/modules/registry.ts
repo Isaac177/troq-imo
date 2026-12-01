@@ -1,4 +1,4 @@
-import { Coins, FilePen, Sparkles, BarChart3, BadgePercent, Bell, Megaphone, Layers, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, ReceiptText, Settings, Star, Users, Wallet } from 'lucide-react';
+import { Activity, Coins, FilePen, Sparkles, BarChart3, BadgePercent, Bell, Megaphone, Layers, Building2, CalendarDays, CalendarRange, ClipboardCheck, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, MessageSquare, ReceiptText, Settings, Star, Users, Wallet } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import PropertyRoutes from '@/views/properties/PropertyRoutes';
@@ -19,11 +19,20 @@ import DraftsView from '@/views/drafts/DraftsView';
 import AssistantRoutes from '@/views/assistant/AssistantRoutes';
 import AssistantCreditsPage from '@/views/assistant/CreditsView';
 import PlanView from '@/views/plans/PlanView';
+import StatsView from '@/views/stats/StatsView';
 import CasesView from '@/views/cases/CasesView';
 import SettlementsView from '@/views/settlements/SettlementsView';
 import type { ModuleDefinition } from '@/types/modules/module';
 
 export const moduleRegistry: ModuleDefinition[] = [
+  {
+    id: 'stats', component: StatsView,
+    labelKey: 'navStats',
+    section: 'sectionWorkspace',
+    route: '/stats',
+    icon: Activity,
+    permission: 'analytics.read',
+  },
   {
     id: 'dashboard', requires: 'stays', component: DashboardView,
     labelKey: 'navDashboard',

@@ -34,7 +34,7 @@ export const ownerPosts = {
   previewSubtitle: 'How buyers will see this post.',
   previewFacts: 'Details',
   previewDescription: 'Description',
-  activity: 'Activity',
+  activity: 'Activity and analytics',
   activityTitle: 'Property activity',
   activityEmpty: 'No activity yet.',
   activityByYou: 'You',

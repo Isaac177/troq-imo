@@ -35,7 +35,7 @@ export const ownerPosts: OwnerPostsLocale = {
   previewSubtitle: 'Comment les acheteurs verront cette annonce.',
   previewFacts: 'Détails',
   previewDescription: 'Description',
-  activity: 'Activité',
+  activity: 'Activité et statistiques',
   activityTitle: 'Activité de la propriété',
   activityEmpty: 'Aucune activité pour le moment.',
   activityByYou: 'Vous',

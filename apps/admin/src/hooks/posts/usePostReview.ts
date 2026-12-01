@@ -3,15 +3,16 @@ import { useSession } from '@mungini/session';
 import { formatCdf, formatNumber } from '@mungini/utils';
 import { decidePost, decideRevision, getPost, getRevision } from '@/services/posts/posts.api';
 import type { PostDetail, Revision } from '@/types/posts/posts';
+import { usePostContent } from '@/hooks/posts/usePostContent';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 
 const DECISIONS = ['APPROVED', 'CHANGES_REQUESTED', 'REJECTED'];
 const REVISION_DECISIONS = ['APPROVED', 'REJECTED'];
 const REASONS = ['CONTENT_INCOMPLETE', 'MEDIA_UNSUITABLE', 'PRICE_UNREALISTIC', 'WRONG_CATEGORY', 'DUPLICATE', 'PROHIBITED_ITEM', 'OTHER'];
 
-type Props = { offerId: string | null; onChanged: () => void; onClose: () => void };
+type Props = { offerId: string | null };
 
-export const usePostReview = ({ offerId, onChanged, onClose }: Props) => {
+export const usePostReview = ({ offerId }: Props) => {
   const labels = usePostLabels();
   const { client } = useSession();
   const [post, setPost] = useState<PostDetail | null>(null);
@@ -22,6 +23,8 @@ export const usePostReview = ({ offerId, onChanged, onClose }: Props) => {
   const [reason, setReason] = useState('');
   const [guidance, setGuidance] = useState('');
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     setPost(null);
@@ -48,8 +51,9 @@ export const usePostReview = ({ offerId, onChanged, onClose }: Props) => {
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [client, offerId]);
+  }, [client, offerId, reloadKey]);
 
+  const content = usePostContent(post);
   const isRevision = Boolean(revision);
   const needsReason = decision === 'REJECTED' || (!isRevision && decision === 'CHANGES_REQUESTED');
   const canDecide = isRevision || post?.status === 'PENDING';
@@ -73,8 +77,11 @@ export const usePostReview = ({ offerId, onChanged, onClose }: Props) => {
       setError(labels.error(result.error));
       return;
     }
-    onChanged();
-    onClose();
+    setNotice(labels.t('decided'));
+    setDecision('');
+    setReason('');
+    setGuidance('');
+    setReloadKey((value) => value + 1);
   };
 
   const number = (value: number | null | undefined) => (value === null || value === undefined ? '' : formatNumber(value, labels.language, value % 1 === 0 ? 0 : 2));
@@ -100,8 +107,8 @@ export const usePostReview = ({ offerId, onChanged, onClose }: Props) => {
   ] : [];
 
   return {
-    labels, post, revision, revisionRows, isRevision,
-    loading, error, decision,
+    labels, post, content, revision, revisionRows, isRevision,
+    loading, error, notice, decision,
     setDecision: (value: string) => {
       setDecision(value);
       setReason('');

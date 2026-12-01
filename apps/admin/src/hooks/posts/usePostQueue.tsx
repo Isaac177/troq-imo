@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn, Num } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
-import { getPostsSummary, listCities, listPosts } from '@/services/posts/posts.api';
+import { getPostsSummary, listPosts } from '@/services/posts/posts.api';
 import type { PostItem, PostSummary } from '@/types/posts/posts';
+import { useCityTimezone } from '@/hooks/posts/useCityTimezone';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 
 const PAGE_SIZE = 10;
@@ -15,6 +17,7 @@ export const postTone = (status: string) => TONES[status as keyof typeof TONES] 
 
 export const usePostQueue = () => {
   const labels = usePostLabels();
+  const navigate = useNavigate();
   const { client, city } = useSession();
   const [status, setStatus] = useState('PENDING');
   const [offerKind, setOfferKind] = useState('all');
@@ -26,25 +29,11 @@ export const usePostQueue = () => {
   const [summary, setSummary] = useState<PostSummary | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [timezone, setTimezone] = useState('UTC');
-  const [reload, setReload] = useState(0);
+  const timezone = useCityTimezone();
 
   useEffect(() => {
     setPage(1);
   }, [status, offerKind, q, city]);
-
-  useEffect(() => {
-    let active = true;
-    void listCities(client).then(({ data }) => {
-      const match = data?.data.find((item) => item.code === city);
-      if (active && match) setTimezone(match.timezone);
-    }).catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, [client, city]);
 
   useEffect(() => {
     let active = true;
@@ -69,12 +58,7 @@ export const usePostQueue = () => {
     return () => {
       active = false;
     };
-  }, [client, city, status, offerKind, q, page, reload]);
-
-  const onChanged = useCallback(() => {
-    setNotice(labels.t('decided'));
-    setReload((value) => value + 1);
-  }, [labels]);
+  }, [client, city, status, offerKind, q, page]);
 
   const count = (code: string) => summary?.byStatus.find((item) => item.status === code)?.total ?? 0;
 
@@ -124,11 +108,8 @@ export const usePostQueue = () => {
     pageSize: PAGE_SIZE,
     loading,
     error,
-    notice,
     columns,
-    selected,
-    setSelected,
-    onChanged,
+    open: (row: PostItem) => navigate(`/posts/${encodeURIComponent(row.id)}`),
     pending: count('PENDING'),
     live: count('LIVE'),
     openReports: summary?.reportsOpen ?? 0,

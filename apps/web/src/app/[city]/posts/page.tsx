@@ -58,6 +58,8 @@ export default async function PostsPage({ params, searchParams }: Props) {
           {items.map((post) => (
             <PostCard
               key={post.id}
+              offerId={post.id}
+              city={city}
               href={`/${segmentFromCity(city)}/posts/${postSlug(slugTitle(post), post.id)}`}
               title={postTitle(post, language)}
               price={postPrice(post, language, t('perMonth'), t('priceOnRequest'))}

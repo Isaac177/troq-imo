@@ -10,6 +10,7 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit"
   },
   "dependencies": {
+    "@mungini/analytics": "workspace:*",
     "@mungini/api": "workspace:*",
     "@mungini/i18n": "workspace:*",
     "@mungini/session": "workspace:*",

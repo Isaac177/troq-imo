@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { createServerI18n } from '@mungini/i18n/server';
 import PostContact from '@/components/posts/PostContact';
+import PostEngagement from '@/components/posts/PostEngagement';
 import { getOffer, getPublicProduct } from '@/services/guest/offers.server';
 import { cityFromSegment, segmentFromCity } from '@/utils/posts/city';
 import { detailFacts, pick, postDescription, postPrice, postTitle, slugTitle } from '@/utils/posts/format';
@@ -74,6 +75,7 @@ export default async function PostPage({ params }: Props) {
           {photos.slice(0, 5).map((photo, index) => (
             <img
               key={photo.id}
+              data-post-photo=""
               src={photo.url}
               alt={pick(language, photo.altFr, photo.altEn) || title}
               className={index === 0 ? 'col-span-2 h-[220px] w-full rounded-card object-cover md:h-[300px]' : 'h-[160px] w-full rounded-card object-cover md:h-[146px]'}
@@ -133,6 +135,7 @@ export default async function PostPage({ params }: Props) {
         </section>
       ) : null}
       <PostContact offerId={post.id} />
+      <PostEngagement offerId={post.id} city={city} />
     </main>
   );
 }

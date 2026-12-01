@@ -19,7 +19,7 @@ pub async fn list(pool: &PgPool, city: City, query: &AdminPropertyQuery, page: P
     let mut total = QueryBuilder::<Postgres>::new(
         r#"SELECT COUNT(*) FROM stay_properties p JOIN owners h ON h.id = p."operatorId" WHERE TRUE"#,
     );
-    push_filters(&mut total, city, query.status.as_deref(), search.as_deref());
+    push_filters(&mut total, city, query.status.as_deref(), query.owner_id.as_deref(), search.as_deref());
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
     let mut items = QueryBuilder::<Postgres>::new(format!(
         r#"SELECT p.id, p."nameEn" AS name_en, p."nameFr" AS name_fr, p."operatorId" AS owner_id,
@@ -31,7 +31,7 @@ pub async fn list(pool: &PgPool, city: City, query: &AdminPropertyQuery, page: P
            FROM stay_properties p JOIN owners h ON h.id = p."operatorId" WHERE TRUE"#,
         property_facts_sql("p")
     ));
-    push_filters(&mut items, city, query.status.as_deref(), search.as_deref());
+    push_filters(&mut items, city, query.status.as_deref(), query.owner_id.as_deref(), search.as_deref());
     items
         .push(r#" ORDER BY p."updatedAt" DESC, p.id LIMIT "#)
         .push_bind(page.limit())
@@ -41,10 +41,13 @@ pub async fn list(pool: &PgPool, city: City, query: &AdminPropertyQuery, page: P
     Ok(Page::new(rows, total, page))
 }
 
-fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, status: Option<&str>, search: Option<&str>) {
+fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, status: Option<&str>, owner_id: Option<&str>, search: Option<&str>) {
     builder.push(" AND p.city_id = ").push_bind(city.code().to_string());
     if let Some(status) = status {
         builder.push(" AND p.status = ").push_bind(status.to_string());
+    }
+    if let Some(owner_id) = owner_id {
+        builder.push(r#" AND p."operatorId" = "#).push_bind(owner_id.to_string());
     }
     if let Some(search) = search {
         builder

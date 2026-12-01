@@ -14,6 +14,7 @@
       "name": "@mungini/admin",
       "version": "0.1.0",
       "dependencies": {
+        "@mungini/analytics": "workspace:*",
         "@mungini/api": "workspace:*",
         "@mungini/i18n": "workspace:*",
         "@mungini/session": "workspace:*",
@@ -63,6 +64,7 @@
       "name": "@mungini/owner",
       "version": "0.1.0",
       "dependencies": {
+        "@mungini/analytics": "workspace:*",
         "@mungini/api": "workspace:*",
         "@mungini/i18n": "workspace:*",
         "@mungini/session": "workspace:*",
@@ -106,6 +108,27 @@
         "@types/react-dom": "~19.2.3",
         "tailwindcss": "^4.3.5",
         "typescript": "~5.9.3",
+      },
+    },
+    "packages/analytics": {
+      "name": "@mungini/analytics",
+      "version": "0.1.0",
+      "dependencies": {
+        "@mungini/api": "workspace:*",
+        "@mungini/i18n": "workspace:*",
+        "@mungini/session": "workspace:*",
+        "@mungini/theme": "workspace:*",
+        "@mungini/ui-web": "workspace:*",
+        "@mungini/utils": "workspace:*",
+        "lucide-react": "^0.475.0",
+        "react-router-dom": "^7.18.7",
+      },
+      "devDependencies": {
+        "@types/react": "~19.2.18",
+        "typescript": "~5.9.3",
+      },
+      "peerDependencies": {
+        "react": ">=19.0.0 <20.0.0",
       },
     },
     "packages/api": {
@@ -740,6 +763,8 @@
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
     "@mungini/admin": ["@mungini/admin@workspace:apps/admin"],
+
+    "@mungini/analytics": ["@mungini/analytics@workspace:packages/analytics"],
 
     "@mungini/api": ["@mungini/api@workspace:packages/api"],
 

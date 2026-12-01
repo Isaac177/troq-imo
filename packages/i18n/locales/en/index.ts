@@ -4,6 +4,7 @@ export { owner } from './owner';
 export { ownerReservations } from './ownerReservations';
 export { ownerCalendar } from './ownerCalendar';
 export { ownerCredits } from './ownerCredits';
+export { analytics } from './analytics';
 export { ownerPlans } from './ownerPlans';
 export { ownerPosts } from './ownerPosts';
 export { ownerPostEditor } from './ownerPostEditor';

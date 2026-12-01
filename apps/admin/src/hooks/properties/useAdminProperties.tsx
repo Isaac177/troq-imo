@@ -2,6 +2,7 @@ import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { Thumbnail, useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
@@ -15,6 +16,7 @@ export const useAdminProperties = () => {
   const { t, i18n } = useTranslation('adminProperties');
   const translate = t as unknown as (key: string) => string;
   const { client, city } = useSession();
+  const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const term = useDebouncedValue(search, 250);
   const [status, setStatus] = useState('all');
@@ -24,8 +26,6 @@ export const useAdminProperties = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [refreshToken, setRefreshToken] = useState(0);
   const french = i18n.language.startsWith('fr');
   const thumb = usePropertyThumbs(rows);
 
@@ -52,7 +52,7 @@ export const useAdminProperties = () => {
     return () => {
       active = false;
     };
-  }, [client, city, status, term, page, refreshToken, translate]);
+  }, [client, city, status, term, page, translate]);
 
   const name = (row: AdminProperty) => (french ? row.nameFr : row.nameEn) || row.nameEn || row.nameFr;
   const statusLabel = (value: string) => {
@@ -88,8 +88,7 @@ export const useAdminProperties = () => {
 
   return {
     search, setSearch, status, setStatus, page, setPage, pageSize: PAGE_SIZE, rows, total, loading, error, notice, columns,
-    selected, setSelected,
-    onChanged: () => setRefreshToken((value) => value + 1),
+    open: (row: AdminProperty) => navigate(`/properties/${encodeURIComponent(row.id)}`),
     statusLabel,
     name,
     statusOptions: [

@@ -7,7 +7,7 @@ import type {
 
 const fail = <T>(error: unknown): RequestResult<T> => ({ data: null, error: apiErrorCode(error) });
 
-export type PostFilters = { status: string; offerKind: string; q: string; page: number; pageSize: number };
+export type PostFilters = { status: string; offerKind: string; q: string; page: number; pageSize: number; propertyId?: string };
 
 export const listPosts = async (client: SessionClient, filters: PostFilters): Promise<RequestResult<PostPage>> => {
   const query = {
@@ -16,6 +16,7 @@ export const listPosts = async (client: SessionClient, filters: PostFilters): Pr
     ...(filters.status ? { status: filters.status } : {}),
     ...(filters.offerKind ? { offerKind: filters.offerKind } : {}),
     ...(filters.q ? { q: filters.q } : {}),
+    ...(filters.propertyId ? { propertyId: filters.propertyId } : {}),
   };
   const response = await client.api.GET('/api/admin/offers', { params: { query } });
   if (response.error || !response.data) return fail(response.error);

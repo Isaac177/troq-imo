@@ -100,6 +100,7 @@ pub struct PublicOfferQuery {
 #[serde(rename_all = "camelCase")]
 #[into_params(parameter_in = Query)]
 pub struct AdminOfferQuery {
+    pub property_id: Option<String>,
     pub status: Option<String>,
     pub offer_kind: Option<String>,
     pub owner: Option<String>,

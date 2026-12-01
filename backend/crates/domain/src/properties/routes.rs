@@ -3,6 +3,7 @@ use axum::Router;
 use kernel::KernelState;
 
 use super::activity::handler as activity;
+use super::analytics::handler as analytics;
 use super::property::handler;
 use super::revisions::handler as revisions;
 use super::{offer_kinds, property_types};
@@ -46,6 +47,12 @@ where
             get(activity::list::<S>),
         )
         .route(
+            "/properties/:property_id/analytics",
+            get(analytics::get::<S>),
+        )
+        .route("/owners/:owner_id/analytics", get(analytics::owner::<S>))
+        .route("/offers/:offer_id/analytics", get(analytics::offer::<S>))
+        .route(
             "/properties/:property_id/lifecycle",
             axum::routing::post(revisions::lifecycle::<S>),
         )
@@ -77,6 +84,7 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
+        .route("/analytics", get(analytics::platform::<S>))
         .route(
             "/offer-kinds",
             get(offer_kinds::handler::admin_list::<S>)

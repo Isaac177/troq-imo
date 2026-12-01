@@ -1,6 +1,6 @@
 import type { SessionClient } from '@mungini/session';
 import { apiErrorCode } from '@mungini/session';
-import type { AdminProperty, AdminPropertyDetail, RequestResult } from '@/types/properties/properties';
+import type { AdminProperty, AdminPropertyDetail, PropertyRevision, RequestResult } from '@/types/properties/properties';
 
 export type PagedResult<T> = { items: T[]; total: number; page: number; pageSize: number };
 
@@ -34,4 +34,10 @@ export const reinstateProperty = async (client: SessionClient, propertyId: strin
   return { data: detail.data, error: detail.error };
 };
 
-export const listAmenities = (client: SessionClient) => client.api.GET('/api/public/amenities', { params: { query: { page: 1, pageSize: 100 } } });
+export const listAmenities = (client: SessionClient, locale: string) => client.api.GET('/api/public/amenities', { params: { query: { locale, page: 1, pageSize: 100 } } });
+
+export const listPropertyRevisions = async (client: SessionClient, propertyId: string, page: number, pageSize: number): Promise<RequestResult<PagedResult<PropertyRevision>>> => {
+  const response = await client.api.GET('/api/admin/properties/{propertyId}/revisions', { params: { path: { propertyId }, query: { page, pageSize } } });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};

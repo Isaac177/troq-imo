@@ -1,5 +1,6 @@
 mod admin_view;
 mod clear_fields;
+mod engagement;
 mod events;
 mod extract;
 mod features;
@@ -109,6 +110,7 @@ where
     paths(
         handler_public::list,
         handler_public::detail,
+        engagement::handler::record,
         handler_owner::list,
         handler_owner::create,
         handler_owner::get,

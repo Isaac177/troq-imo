@@ -6,7 +6,9 @@ import type { AdminPropertyDetail } from '@/types/properties/properties';
 
 const KNOWN_ERRORS = ['PROPERTY_NOT_FOUND', 'LISTING_STATUS_INVALID', 'LISTING_VERSION_CONFLICT', 'REASON_CODE_REQUIRED', 'REASON_CODE_UNKNOWN', 'FORBIDDEN'];
 
-export const useAdminPropertyDetail = (propertyId: string | null, onChanged: () => void) => {
+const pretty = (code: string) => code.replace(/_/g, ' ').toLowerCase().replace(/^./, (letter) => letter.toUpperCase());
+
+export const useAdminPropertyDetail = (propertyId: string | null) => {
   const { t, i18n } = useTranslation('adminProperties');
   const translate = t as unknown as (key: string) => string;
   const { client, city } = useSession();
@@ -18,7 +20,7 @@ export const useAdminPropertyDetail = (propertyId: string | null, onChanged: () 
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const [amenityNames, setAmenityNames] = useState<Record<string, string>>({});
+  const [amenityCatalog, setAmenityCatalog] = useState<Record<string, { name: string; icon: string }>>({});
 
   const message = (code: string | null) => (code && KNOWN_ERRORS.includes(code) ? translate(`errors.${code}`) : translate('errors.generic'));
 
@@ -58,7 +60,6 @@ export const useAdminPropertyDetail = (propertyId: string | null, onChanged: () 
     setDetail(result.data);
     setSuspendOpen(false);
     setNotice(translate('saved'));
-    onChanged();
   };
 
   const reinstate = async () => {
@@ -73,26 +74,31 @@ export const useAdminPropertyDetail = (propertyId: string | null, onChanged: () 
     }
     setDetail(result.data);
     setNotice(translate('saved'));
-    onChanged();
   };
 
   useEffect(() => {
     let active = true;
-    void listAmenities(client).then(({ data }) => {
+    void listAmenities(client, i18n.language.startsWith('fr') ? 'fr' : 'en').then(({ data }) => {
       if (!active || !data) return;
-      setAmenityNames(Object.fromEntries(data.data.items.map((item) => [item.code, item.name])));
+      setAmenityCatalog(Object.fromEntries(data.data.items.map((item) => [item.code, { name: item.name, icon: item.icon }])));
     }).catch(() => undefined);
     return () => {
       active = false;
     };
-  }, [client]);
+  }, [client, i18n.language]);
 
   const statusLabel = (value: string) => {
     const key = `statuses.${value}`;
     const label = translate(key);
     return label === key ? value : label;
   };
-  const amenities = detail ? (Array.isArray(detail.amenities) ? detail.amenities.map((code) => amenityNames[String(code)] ?? String(code)).join(', ') : '') : '';
+  const policy = (value: string | null | undefined) => {
+    if (!value) return '—';
+    const key = `options.policy.${value}`;
+    const text = translate(key);
+    return text === key ? value : text;
+  };
+  const amenities = detail && Array.isArray(detail.amenities) ? detail.amenities.map((code) => ({ code: String(code), name: amenityCatalog[String(code)]?.name ?? pretty(String(code)), icon: amenityCatalog[String(code)]?.icon ?? '' })) : [];
   const canSuspend = Boolean(detail && ['APPROVED', 'PUBLISHED', 'PAUSED'].includes(detail.status));
   const canReinstate = detail?.status === 'SUSPENDED';
 
@@ -100,7 +106,7 @@ export const useAdminPropertyDetail = (propertyId: string | null, onChanged: () 
     detail, loading, error, notice, suspendOpen, setSuspendOpen, reason, setReason, busy, formError, submitSuspend, reinstate,
     canSuspend, canReinstate,
     name: detail ? (i18n.language.startsWith('fr') ? detail.nameFr : detail.nameEn) || detail.nameEn || detail.nameFr : '',
-    statusLabel, amenities,
+    statusLabel, amenities, policy,
     reasonOptions: ['SAFETY_CONCERN', 'POLICY_VIOLATION', 'OPERATOR_REQUEST', 'OTHER'].map((value) => ({ value, label: translate(`reasons.${value}`) })),
     labels: {
       property: translate('property'), owner: translate('owner'), ownerStatus: translate('ownerStatus'), city: translate('city'),
@@ -111,7 +117,7 @@ export const useAdminPropertyDetail = (propertyId: string | null, onChanged: () 
       smoking: translate('smoking'), houseRulesEn: translate('houseRulesEn'), houseRulesFr: translate('houseRulesFr'), amenities: translate('amenities'),
       suspend: translate('suspend'), reinstate: translate('reinstate'), suspendTitle: translate('suspendTitle'), suspendBody: translate('suspendBody'),
       reason: translate('reason'), chooseReason: translate('chooseReason'), save: translate('save'), close: translate('close'),
-      loading: translate('detailLoading'), error: translate('error'), status: translate('status'),
+      noAmenities: translate('noAmenities'), back: translate('backToProperties'), openOwners: translate('openOwners'), loading: translate('detailLoading'), error: translate('error'), status: translate('status'),
     },
   };
 };

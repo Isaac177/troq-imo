@@ -1,30 +1,26 @@
-import { cn } from '@mungini/ui-web';
-import { textTones } from '@mungini/theme/tones';
 import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Button, EmptyState, Pagination, Section, Skeleton } from '@mungini/ui-web';
+import { Link, useParams } from 'react-router-dom';
+import { Button, Section, UnderlineTabs } from '@mungini/ui-web';
+import { AnalyticsOverview, AnalyticsSections, useAnalytics } from '@mungini/analytics';
+import PropertyChangeLog from '@/components/properties/PropertyChangeLog';
+import { usePropertyAnalyticsTabs } from '@/hooks/analytics/usePropertyAnalyticsTabs';
 import { usePropertyActivity } from '@/hooks/properties/usePropertyActivity';
 
 export default function PropertyActivityView() {
-  const view = usePropertyActivity();
+  const tabs = usePropertyAnalyticsTabs();
+  const { propertyId = '' } = useParams();
+  const analytics = useAnalytics({ kind: 'property', propertyId });
+  const activity = usePropertyActivity();
   return (
     <div className="flex flex-col gap-4 md:gap-6">
-      <Button asChild variant="ghost" size="sm" className="self-start"><Link to={view.propertyHref}><ArrowLeft aria-hidden="true" />{view.labels.back}</Link></Button>
-      <Section title={view.labels.title}>
-        {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
-        {view.loading ? <Skeleton shape="block" /> : null}
-        {!view.loading && view.items.length === 0 && !view.error ? <EmptyState title={view.labels.empty} /> : null}
-        <ul className="flex flex-col divide-y divide-border">
-          {view.items.map((item) => (
-            <li key={item.id} className="flex flex-col gap-0.5 py-2">
-              <p className={cn(textTones.identity, 'text-body font-medium')}>{view.actionLabel(item.action)}</p>
-              <p className="text-label tabular-nums text-muted-foreground">{view.time(item.createdAt)} - {view.actor(item)}</p>
-              {item.reason ? <p className="text-label text-muted-foreground">{view.labels.reason}: {item.reason}</p> : null}
-            </li>
-          ))}
-        </ul>
-        {view.total > view.pageSize ? <Pagination page={view.page} pageSize={view.pageSize} total={view.total} onPageChange={view.setPage} /> : null}
+      <Button asChild variant="ghost" size="sm" className="self-start"><Link to={activity.propertyHref}><ArrowLeft aria-hidden="true" />{activity.labels.back}</Link></Button>
+      <Section title={tabs.labels.title}>
+        <div className="flex flex-col gap-4">
+          <UnderlineTabs items={tabs.items} value={tabs.tab} onChange={tabs.choose} ariaLabel={tabs.labels.tabs} />
+          {tabs.tab === 'analytics' ? <div className="animate-rise"><AnalyticsOverview view={analytics} /></div> : <PropertyChangeLog />}
+        </div>
       </Section>
+      {tabs.tab === 'analytics' ? <AnalyticsSections view={analytics} /> : null}
     </div>
   );
 }

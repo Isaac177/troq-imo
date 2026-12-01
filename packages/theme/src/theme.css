@@ -4,6 +4,7 @@
 
 @source "./";
 @source "../../ui-web/src";
+@source "../../analytics/src";
 
 @theme inline {
   --font-sans: var(--font-sans-stack);

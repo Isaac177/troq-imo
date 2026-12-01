@@ -51,6 +51,7 @@ pub struct QueueQuery {
 #[into_params(parameter_in = Query)]
 pub struct AdminPropertyQuery {
     pub status: Option<String>,
+    pub owner_id: Option<String>,
     pub search: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,

@@ -3,6 +3,7 @@ use axum::routing::{get, patch, post};
 use axum::Router;
 use kernel::KernelState;
 
+use super::engagement;
 use super::handler_admin::{self, summary};
 use super::handler_admin_reports;
 use super::handler_guest;
@@ -22,6 +23,10 @@ where
     Router::new()
         .route("/offers", get(handler_public::list::<S>))
         .route("/offers/:offer_id", get(handler_public::detail::<S>))
+        .route(
+            "/offers/:offer_id/engagement",
+            post(engagement::handler::record::<S>),
+        )
 }
 
 pub fn guest_routes<S>() -> Router<S>

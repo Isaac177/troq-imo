@@ -1,12 +1,14 @@
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import Link from 'next/link';
+import PostImpression from '@/components/posts/PostImpression';
 
-type Props = { href: string; title: string; price: string; place: string; kind: string; facts: string; coverUrl: string | null | undefined; noPhoto: string };
+type Props = { offerId: string; city: string; href: string; title: string; price: string; place: string; kind: string; facts: string; coverUrl: string | null | undefined; noPhoto: string };
 
-export default function PostCard({ href, title, price, place, kind, facts, coverUrl, noPhoto }: Props) {
+export default function PostCard({ offerId, city, href, title, price, place, kind, facts, coverUrl, noPhoto }: Props) {
   return (
-    <Link href={href} className="group flex flex-col overflow-hidden rounded-card border border-border bg-card transition-colors duration-200 ease-in-out hover:bg-muted/40">
+    <Link href={href} className="group relative flex flex-col overflow-hidden rounded-card border border-border bg-card transition-colors duration-200 ease-in-out hover:bg-muted/40">
+      <PostImpression offerId={offerId} city={city} />
       {coverUrl ? (
         <img src={coverUrl} alt={title} className="h-[160px] w-full object-cover" loading="lazy" />
       ) : (

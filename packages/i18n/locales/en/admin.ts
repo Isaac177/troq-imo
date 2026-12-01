@@ -57,6 +57,7 @@ export const admin = {
   navCases: 'Cases',
   navListings: 'Listing reviews',
   navClaims: 'Claims',
+  navStats: 'Statistics',
   navPosts: 'Posts',
   navPostReports: 'Post reports',
   navPlans: 'Plans',

@@ -86,3 +86,4 @@ agent/09-property-drafts.sql
 announcements/18-owner-decisions.sql
 properties/19-complete-properties.sql
 announcements/19-standalone-posts.sql
+analytics/01-offer-engagement.sql

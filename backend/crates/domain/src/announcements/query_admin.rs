@@ -70,6 +70,11 @@ fn push_filters(
             .push_bind(status.to_string())
             .push(" = 'PENDING'))");
     }
+    if let Some(property_id) = query.property_id.as_deref() {
+        builder
+            .push(" AND o.property_id = ")
+            .push_bind(property_id.to_string());
+    }
     if let Some(kind) = query.offer_kind.as_deref() {
         builder
             .push(" AND o.offer_kind = ")

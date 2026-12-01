@@ -1598,14 +1598,16 @@
           "answer": {
             "type": "string"
           },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerItem"
+            },
+            "type": "array"
+          },
           "questionId": {
             "type": "string"
           }
         },
-        "required": [
-          "questionId",
-          "answer"
-        ],
         "type": "object"
       },
       "AgentAttachmentInput": {
@@ -2568,6 +2570,21 @@
         ],
         "type": "object"
       },
+      "AgentQuestionOption": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "type": "object"
+      },
       "AgentQuestionView": {
         "properties": {
           "answer": {
@@ -2596,17 +2613,34 @@
           "id": {
             "type": "string"
           },
+          "inputKind": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/AgentQuestionOption"
+            },
+            "type": "array"
+          },
           "prompt": {
             "type": "string"
           },
           "status": {
             "type": "string"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "id",
           "prompt",
           "status",
+          "inputKind",
+          "options",
           "createdAt"
         ],
         "type": "object"
@@ -3176,6 +3210,196 @@
         ],
         "type": "object"
       },
+      "AnalyticsBucket": {
+        "properties": {
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "count"
+        ],
+        "type": "object"
+      },
+      "AnalyticsDay": {
+        "properties": {
+          "contacts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "day": {
+            "type": "string"
+          },
+          "impressions": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "inquiries": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "views": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day",
+          "impressions",
+          "views",
+          "contacts",
+          "inquiries"
+        ],
+        "type": "object"
+      },
+      "AnalyticsOwner": {
+        "properties": {
+          "contacts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "impressions": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "inquiries": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "posts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "views": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ownerId",
+          "displayName",
+          "posts",
+          "impressions",
+          "views",
+          "contacts",
+          "inquiries"
+        ],
+        "type": "object"
+      },
+      "AnalyticsPost": {
+        "properties": {
+          "avgDwellSeconds": {
+            "format": "double",
+            "type": "number"
+          },
+          "contacts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "impressions": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "inquiries": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "offerId": {
+            "type": "string"
+          },
+          "offerKind": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "titleEn": {
+            "type": "string"
+          },
+          "titleFr": {
+            "type": "string"
+          },
+          "views": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "visitors": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "offerId",
+          "titleEn",
+          "titleFr",
+          "offerKind",
+          "status",
+          "impressions",
+          "views",
+          "visitors",
+          "avgDwellSeconds",
+          "contacts",
+          "inquiries"
+        ],
+        "type": "object"
+      },
+      "AnalyticsProperty": {
+        "properties": {
+          "contacts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "impressions": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "inquiries": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameFr": {
+            "type": "string"
+          },
+          "posts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "propertyId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "views": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "nameEn",
+          "nameFr",
+          "posts",
+          "impressions",
+          "views",
+          "contacts",
+          "inquiries"
+        ],
+        "type": "object"
+      },
       "AnalyticsSummary": {
         "properties": {
           "approvedReviews": {
@@ -3230,6 +3454,232 @@
           "noShow",
           "grossRevenue",
           "approvedReviews"
+        ],
+        "type": "object"
+      },
+      "AnalyticsTip": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string"
+          },
+          "value": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "code",
+          "tone",
+          "value"
+        ],
+        "type": "object"
+      },
+      "AnalyticsTotals": {
+        "properties": {
+          "avgDwellSeconds": {
+            "format": "double",
+            "type": "number"
+          },
+          "avgPhotosSeen": {
+            "format": "double",
+            "type": "number"
+          },
+          "avgScrollDepth": {
+            "format": "double",
+            "type": "number"
+          },
+          "bounced": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "clicked": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "contacts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "engaged": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "impressions": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "inquiries": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "returningVisitors": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "shares": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "views": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "visitors": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "impressions",
+          "views",
+          "clicked",
+          "visitors",
+          "returningVisitors",
+          "engaged",
+          "bounced",
+          "avgDwellSeconds",
+          "avgScrollDepth",
+          "avgPhotosSeen",
+          "shares",
+          "contacts",
+          "inquiries"
+        ],
+        "type": "object"
+      },
+      "AnalyticsView": {
+        "properties": {
+          "current": {
+            "$ref": "#/components/schemas/AnalyticsTotals"
+          },
+          "days": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsBucket"
+            },
+            "type": "array"
+          },
+          "from": {
+            "type": "string"
+          },
+          "hours": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsBucket"
+            },
+            "type": "array"
+          },
+          "offerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ownerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsOwner"
+            },
+            "type": "array"
+          },
+          "posts": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsPost"
+            },
+            "type": "array"
+          },
+          "previous": {
+            "$ref": "#/components/schemas/AnalyticsTotals"
+          },
+          "properties": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsProperty"
+            },
+            "type": "array"
+          },
+          "propertyId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsDay"
+            },
+            "type": "array"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsBucket"
+            },
+            "type": "array"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "tips": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsTip"
+            },
+            "type": "array"
+          },
+          "to": {
+            "type": "string"
+          },
+          "weekdays": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsBucket"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "days",
+          "timezone",
+          "from",
+          "to",
+          "owners",
+          "properties",
+          "posts",
+          "current",
+          "previous",
+          "series",
+          "sources",
+          "devices",
+          "hours",
+          "weekdays",
+          "tips"
+        ],
+        "type": "object"
+      },
+      "AnswerItem": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "questionId": {
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "questionId"
         ],
         "type": "object"
       },
@@ -6360,6 +6810,37 @@
         ],
         "type": "object"
       },
+      "EngagementEventInput": {
+        "properties": {
+          "eventType": {
+            "type": "string"
+          },
+          "value": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "eventType"
+        ],
+        "type": "object"
+      },
+      "EngagementRecorded": {
+        "properties": {
+          "recorded": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "recorded"
+        ],
+        "type": "object"
+      },
       "Envelope_AdminCaseDetail": {
         "properties": {
           "data": {
@@ -7951,6 +8432,136 @@
         ],
         "type": "object"
       },
+      "Envelope_AnalyticsView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "current": {
+                "$ref": "#/components/schemas/AnalyticsTotals"
+              },
+              "days": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "devices": {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticsBucket"
+                },
+                "type": "array"
+              },
+              "from": {
+                "type": "string"
+              },
+              "hours": {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticsBucket"
+                },
+                "type": "array"
+              },
+              "offerId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ownerId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "owners": {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticsOwner"
+                },
+                "type": "array"
+              },
+              "posts": {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticsPost"
+                },
+                "type": "array"
+              },
+              "previous": {
+                "$ref": "#/components/schemas/AnalyticsTotals"
+              },
+              "properties": {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticsProperty"
+                },
+                "type": "array"
+              },
+              "propertyId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "series": {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticsDay"
+                },
+                "type": "array"
+              },
+              "sources": {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticsBucket"
+                },
+                "type": "array"
+              },
+              "timezone": {
+                "type": "string"
+              },
+              "tips": {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticsTip"
+                },
+                "type": "array"
+              },
+              "to": {
+                "type": "string"
+              },
+              "weekdays": {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticsBucket"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "days",
+              "timezone",
+              "from",
+              "to",
+              "owners",
+              "properties",
+              "posts",
+              "current",
+              "previous",
+              "series",
+              "sources",
+              "devices",
+              "hours",
+              "weekdays",
+              "tips"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_ApplicationView": {
         "properties": {
           "data": {
@@ -9313,6 +9924,35 @@
             },
             "required": [
               "id"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_EngagementRecorded": {
+        "properties": {
+          "data": {
+            "properties": {
+              "recorded": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "recorded"
             ],
             "type": "object"
           },
@@ -10872,6 +11512,15 @@
         "properties": {
           "data": {
             "properties": {
+              "addressLine": {
+                "type": "string"
+              },
+              "amenities": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
               "areaSqm": {
                 "format": "double",
                 "type": [
@@ -10934,7 +11583,30 @@
                   "null"
                 ]
               },
+              "houseRulesEn": {
+                "type": "string"
+              },
+              "houseRulesFr": {
+                "type": "string"
+              },
               "id": {
+                "type": "string"
+              },
+              "latitude": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "longitude": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "neighborhood": {
                 "type": "string"
               },
               "offerId": {
@@ -10942,6 +11614,12 @@
               },
               "offerKind": {
                 "type": "string"
+              },
+              "petsPolicy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "photos": {
                 "items": {
@@ -10974,6 +11652,12 @@
                   "null"
                 ]
               },
+              "propertyType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "proposedByUserId": {
                 "type": "string"
               },
@@ -10981,6 +11665,12 @@
                 "format": "int32",
                 "type": [
                   "integer",
+                  "null"
+                ]
+              },
+              "smokingPolicy": {
+                "type": [
+                  "string",
                   "null"
                 ]
               },
@@ -11013,6 +11703,11 @@
               "id",
               "offerId",
               "offerKind",
+              "neighborhood",
+              "addressLine",
+              "amenities",
+              "houseRulesEn",
+              "houseRulesFr",
               "status",
               "titleEn",
               "titleFr",
@@ -27060,6 +27755,15 @@
       },
       "OfferRevisionView": {
         "properties": {
+          "addressLine": {
+            "type": "string"
+          },
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "areaSqm": {
             "format": "double",
             "type": [
@@ -27122,7 +27826,30 @@
               "null"
             ]
           },
+          "houseRulesEn": {
+            "type": "string"
+          },
+          "houseRulesFr": {
+            "type": "string"
+          },
           "id": {
+            "type": "string"
+          },
+          "latitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "neighborhood": {
             "type": "string"
           },
           "offerId": {
@@ -27130,6 +27857,12 @@
           },
           "offerKind": {
             "type": "string"
+          },
+          "petsPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "photos": {
             "items": {
@@ -27162,6 +27895,12 @@
               "null"
             ]
           },
+          "propertyType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "proposedByUserId": {
             "type": "string"
           },
@@ -27169,6 +27908,12 @@
             "format": "int32",
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "smokingPolicy": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -27201,6 +27946,11 @@
           "id",
           "offerId",
           "offerKind",
+          "neighborhood",
+          "addressLine",
+          "amenities",
+          "houseRulesEn",
+          "houseRulesFr",
           "status",
           "titleEn",
           "titleFr",
@@ -30968,6 +31718,40 @@
         ],
         "type": "object"
       },
+      "RecordEngagementInput": {
+        "properties": {
+          "device": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EngagementEventInput"
+            },
+            "type": "array"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visitorId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "visitorId",
+          "sessionId",
+          "events"
+        ],
+        "type": "object"
+      },
       "RefreshRequest": {
         "properties": {
           "refreshToken": {
@@ -33565,6 +34349,21 @@
       },
       "UpdateOfferRevisionInput": {
         "properties": {
+          "addressLine": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "areaSqm": {
             "format": "double",
             "type": [
@@ -33614,6 +34413,50 @@
             "format": "int32",
             "type": "integer"
           },
+          "houseRulesEn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "houseRulesFr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "neighborhood": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offerKind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "petsPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "plotAreaSqm": {
             "format": "double",
             "type": [
@@ -33633,10 +34476,22 @@
               "null"
             ]
           },
+          "propertyType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "rooms": {
             "format": "int32",
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "smokingPolicy": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -36603,6 +37458,97 @@
         ],
         "tags": [
           "amenities"
+        ]
+      }
+    },
+    "/api/admin/analytics": {
+      "get": {
+        "operationId": "admin_analytics",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ownerId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "propertyId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offerId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AnalyticsView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "analytics"
         ]
       }
     },
@@ -40334,6 +41280,14 @@
         "parameters": [
           {
             "in": "query",
+            "name": "propertyId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "status",
             "required": false,
             "schema": {
@@ -41635,6 +42589,14 @@
           {
             "in": "query",
             "name": "status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ownerId",
             "required": false,
             "schema": {
               "type": "string"
@@ -52877,6 +53839,81 @@
         ]
       }
     },
+    "/api/owner/offers/{offerId}/analytics": {
+      "get": {
+        "operationId": "owner_offer_analytics",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AnalyticsView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "analytics"
+        ]
+      }
+    },
     "/api/owner/owners": {
       "get": {
         "operationId": "owner_owners_list",
@@ -53060,6 +54097,97 @@
         ],
         "tags": [
           "owner"
+        ]
+      }
+    },
+    "/api/owner/owners/{ownerId}/analytics": {
+      "get": {
+        "operationId": "owner_analytics",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "propertyId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offerId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AnalyticsView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "analytics"
         ]
       }
     },
@@ -57842,6 +58970,89 @@
         ],
         "tags": [
           "activity"
+        ]
+      }
+    },
+    "/api/owner/properties/{propertyId}/analytics": {
+      "get": {
+        "operationId": "owner_property_analytics",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propertyId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offerId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AnalyticsView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "analytics"
         ]
       }
     },
@@ -63186,6 +64397,56 @@
             "description": ""
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/public/offers/{offerId}/engagement": {
+      "post": {
+        "operationId": "public_offer_engagement_record",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordEngagementInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_EngagementRecorded"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
             "content": {
               "application/json": {
                 "schema": {

@@ -7,7 +7,7 @@ export default function PostDecisionForm({ view }: Props) {
   const t = view.labels.t;
   if (!view.canDecide) return <p className="text-label text-muted-foreground">{t('alreadyDecided')}</p>;
   return (
-    <div className="flex flex-col gap-3 border-t border-border pt-3">
+    <div className="flex flex-col gap-3 pb-4">
       <p className="text-body font-semibold text-foreground">{t('decisionTitle')}</p>
       <div className="flex flex-col gap-1 text-label text-muted-foreground">
         {t('decision')}

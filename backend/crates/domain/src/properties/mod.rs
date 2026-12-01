@@ -4,6 +4,7 @@ pub mod offer_kinds;
 pub mod property_types;
 
 mod activity;
+mod analytics;
 pub mod completeness;
 mod catalog_docs;
 mod catalog_routes;

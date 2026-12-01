@@ -11,7 +11,7 @@ import ReviewsView from '@/views/reviews/ReviewsView';
 import CasesView from '@/views/cases/CasesView';
 import ListingReviewsView from '@/views/listings/ListingReviewsView';
 import ClaimsView from '@/views/claims/ClaimsView';
-import PropertiesView from '@/views/properties/PropertiesView';
+import PropertyRoutes from '@/views/properties/PropertyRoutes';
 import NotificationsView from '@/views/notifications/NotificationsView';
 import TasksView from '@/views/tasks/TasksView';
 import CreditsView from '@/views/credits/CreditsView';
@@ -19,16 +19,25 @@ import AmenitiesView from '@/views/amenities/AmenitiesView';
 import CatalogView from '@/views/catalog/CatalogView';
 import AgreementsView from '@/views/agreements/AgreementsView';
 import SettlementsView from '@/views/settlements/SettlementsView';
-import PostsView from '@/views/posts/PostsView';
+import PostRoutes from '@/views/posts/PostRoutes';
 import PostReportsView from '@/views/postReports/PostReportsView';
 import PlansView from '@/views/plans/PlansView';
 import PlanPaymentsView from '@/views/planPayments/PlanPaymentsView';
+import StatsView from '@/views/stats/StatsView';
 import AssistantCreditsView from '@/views/assistantCredits/AssistantCreditsView';
 import AssistantPricingView from '@/views/assistantPricing/AssistantPricingView';
 import AssistantConsumptionView from '@/views/assistantConsumption/AssistantConsumptionView';
 import type { ModuleDefinition } from '@/types/modules/module';
 
 export const moduleRegistry: ModuleDefinition[] = [
+  {
+    id: 'stats', component: StatsView,
+    labelKey: 'navStats',
+    section: 'sectionPlatform',
+    route: '/stats',
+    icon: Activity,
+    permission: 'offers.moderate',
+  },
   {
     id: 'dashboard', requires: 'stays',
     component: DashboardView,
@@ -44,7 +53,12 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.moderate',
   },
   {
-    id: 'posts', component: PostsView, labelKey: 'navPosts',
+    id: 'properties', component: PropertyRoutes, labelKey: 'navProperties',
+    section: 'sectionOperations', route: '/properties', icon: Building2,
+    permission: 'properties.moderate',
+  },
+  {
+    id: 'posts', component: PostRoutes, labelKey: 'navPosts',
     section: 'sectionOperations', route: '/posts', icon: Megaphone,
     permission: 'offers.moderate',
   },
@@ -168,11 +182,6 @@ export const moduleRegistry: ModuleDefinition[] = [
   {
     id: 'claims', requires: 'stays', component: ClaimsView, labelKey: 'navClaims',
     section: 'sectionOperations', route: '/claims', icon: ShieldAlert,
-    permission: 'properties.moderate',
-  },
-  {
-    id: 'properties', component: PropertiesView, labelKey: 'navProperties',
-    section: 'sectionOperations', route: '/properties', icon: Building2,
     permission: 'properties.moderate',
   },
   {

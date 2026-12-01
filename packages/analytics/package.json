@@ -1,0 +1,28 @@
+{
+  "name": "@mungini/analytics",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.ts",
+  "types": "index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mungini/api": "workspace:*",
+    "@mungini/i18n": "workspace:*",
+    "@mungini/session": "workspace:*",
+    "@mungini/theme": "workspace:*",
+    "@mungini/ui-web": "workspace:*",
+    "@mungini/utils": "workspace:*",
+    "lucide-react": "^0.475.0",
+    "react-router-dom": "^7.18.7"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0 <20.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.18",
+    "typescript": "~5.9.3"
+  }
+}

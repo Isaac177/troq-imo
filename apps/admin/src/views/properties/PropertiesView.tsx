@@ -1,6 +1,5 @@
 import { Search } from 'lucide-react';
 import { EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
-import AdminPropertyDrawer from '@/components/properties/AdminPropertyDrawer';
 import { useAdminProperties } from '@/hooks/properties/useAdminProperties';
 
 export default function PropertiesView() {
@@ -32,11 +31,10 @@ export default function PropertiesView() {
           onPageChange={view.setPage}
           ariaLabel={view.labels.title}
           loading={view.loading}
-          onRowClick={(row) => view.setSelected(row.id)}
+          onRowClick={view.open}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
       </Section>
-      <AdminPropertyDrawer propertyId={view.selected} onClose={() => view.setSelected(null)} onChanged={view.onChanged} />
     </>
   );
 }
