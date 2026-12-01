@@ -8,7 +8,7 @@ export const ChatBubble = ({ model }: { model: ChatBubbleModel }) => {
   }
   return (
     <div className={cn('flex w-full items-end gap-2', model.mine ? 'flex-row-reverse' : 'flex-row')}>
-      <Avatar name={model.name || '?'} src={model.avatarUrl} size="sm" className="mb-5 shrink-0" />
+      <Avatar name={model.name || '?'} src={model.avatarUrl} support={model.support} size="sm" className="mb-5 shrink-0" />
       <div className={cn('flex min-w-0 flex-1 flex-col gap-0.5', model.mine ? 'items-end' : 'items-start')}>
       {model.name && !model.mine ? <span className="px-1 text-micro text-muted-foreground">{model.name}</span> : null}
       <p

@@ -13,7 +13,7 @@ type Copy = (key: string, options?: Record<string, string | number>) => string;
 export const useAdminChat = (timezone: string) => {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(i18n.language, 'chat') as unknown as Copy;
-  const { client, session } = useSession();
+  const { client, session, realtime } = useSession();
   const [params, setParams] = useSearchParams();
   const selected = params.get('conversation');
   const [status, setStatus] = useState('OPEN');
@@ -27,8 +27,8 @@ export const useAdminChat = (timezone: string) => {
     unread: filter === 'unread',
     kind: filter === 'SUPPORT' || filter === 'DIRECT' ? filter : undefined,
     search: term.trim() || undefined,
-  });
-  const thread = useChatThread(api, selected, 'STAFF', list.reload);
+  }, true, { source: realtime, rooms: ['staff'] });
+  const thread = useChatThread(api, selected, 'STAFF', list.reload, realtime);
   const me = session?.user.id ?? '';
 
   const select = (id: string | null) => {

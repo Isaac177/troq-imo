@@ -29,7 +29,7 @@ export const ConversationList = ({ items, selectedId, onSelect, loading, empty }
               selectedId === item.id && 'bg-muted',
             )}
           >
-            <Avatar name={item.title} src={item.avatarUrl} size="lg" className="size-10" />
+            <Avatar name={item.title} src={item.avatarUrl} support={item.support} size="lg" className="size-10" />
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="flex items-center justify-between gap-2">
               <span className={cn('truncate text-body', item.unread > 0 ? 'font-semibold' : 'font-medium')}>{item.title}</span>

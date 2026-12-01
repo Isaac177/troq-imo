@@ -13,6 +13,7 @@ export type SessionClient = {
   clear: () => void;
   city: () => string | null;
   setCity: (city: string | null) => void;
+  realtimeUrl: () => Promise<string | null>;
 };
 
 const decodeExpiry = (token: string): number | null => {
@@ -99,6 +100,15 @@ export const createSessionClient = (options: { baseUrl: string; store: TokenStor
     setCity: (city) => store.writeCity(city),
     storeTokens: (tokens) => store.writeTokens(tokens),
     clear: () => store.clear(),
+    async realtimeUrl() {
+      const current = store.read();
+      let token: string | null = current.accessToken;
+      if (token && expiring(token)) token = await refresh();
+      if (!token) return null;
+      const origin = options.baseUrl.replace(/\/$/, '').replace(/^http/, 'ws');
+      const city = store.read().city ?? 'GOMA';
+      return `${origin}/api/realtime?token=${encodeURIComponent(token)}&city=${encodeURIComponent(city)}`;
+    },
     async login(identifier, password) {
       const { data, error } = await api.POST('/api/public/auth/login', {
         body: { identifier, password },

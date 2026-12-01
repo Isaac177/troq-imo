@@ -1,5 +1,6 @@
 mod access;
 mod handler_admin;
+mod viewing;
 mod handler_safety;
 mod safety_queries;
 mod safety_service;
@@ -84,3 +85,5 @@ struct Doc;
 pub fn openapi() -> utoipa::openapi::OpenApi {
     Doc::openapi()
 }
+
+pub use viewing::can_view;

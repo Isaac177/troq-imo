@@ -60,3 +60,4 @@ export { guestAuth } from './guestAuth';
 export { guestSeller } from './guestSeller';
 export { guestAccount } from './guestAccount';
 export { chat } from './chat';
+export { notificationBell } from './notificationBell';

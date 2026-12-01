@@ -1,11 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChatApi, ChatConversation, ChatMessage } from './types';
+import type { RealtimeFrame, RealtimeSource } from '../realtime/types';
+import { useRealtimeRefresh } from '../realtime/useRealtimeRefresh';
 import { usePolling } from './usePolling';
 
 const PAGE_SIZE = 50;
 const INTERVAL_MS = 8_000;
+const LIVE_INTERVAL_MS = 120_000;
+const EVENTS = ['chat.message', 'chat.conversation'];
 
-export const useChatThread = (api: ChatApi, conversationId: string | null, viewerSide: string, onActivity?: () => void) => {
+export const useChatThread = (api: ChatApi, conversationId: string | null, viewerSide: string, onActivity?: () => void, source?: RealtimeSource) => {
   const [conversation, setConversation] = useState<ChatConversation | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [oldestPage, setOldestPage] = useState(1);
@@ -64,7 +68,10 @@ export const useChatThread = (api: ChatApi, conversationId: string | null, viewe
     }
   }, [api, conversationId, loading, viewerSide]);
 
-  usePolling(poll, INTERVAL_MS, Boolean(conversationId));
+  const scope = useMemo(() => (source && conversationId ? { source, rooms: [`conversation:${conversationId}`] } : undefined), [source, conversationId]);
+  const accept = useCallback((frame: RealtimeFrame) => frame.event === 'chat.conversation' || frame.data.conversationId === conversationId, [conversationId]);
+  const listening = useRealtimeRefresh(scope, EVENTS, () => void poll(), accept);
+  usePolling(poll, listening ? LIVE_INTERVAL_MS : INTERVAL_MS, Boolean(conversationId));
 
   const earlier = useCallback(async () => {
     if (!conversationId || oldestPage <= 1) return;

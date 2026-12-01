@@ -17,6 +17,12 @@ fn public_core() -> Router<Kernel> {
         .route("/amenities", get(amenities::amenities))
 }
 
+fn realtime_route() -> Router<Kernel> {
+    Router::new()
+        .route("/api/realtime", get(domain::realtime::connect::<Kernel>))
+        .layer(axum::middleware::from_fn(crate::realtime_token::promote))
+}
+
 pub fn router(kernel: Kernel) -> Router {
     let product = kernel.config.product.clone();
     let checks: Arc<dyn QuoteChecks> = Arc::new(DomainQuoteChecks::new(kernel.clone()));
@@ -26,6 +32,7 @@ pub fn router(kernel: Kernel) -> Router {
         .nest(Audience::Owner.prefix(), registry::owner(&product))
         .nest(Audience::Admin.prefix(), registry::admin(&product))
         .route("/api/openapi.json", get(spec::serve))
+        .merge(realtime_route())
         .layer(Extension(checks))
         .with_state(kernel)
 }

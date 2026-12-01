@@ -13,7 +13,7 @@ export const useAppShell = () => {
   const { i18n } = useTranslation();
   const owner = i18n.getFixedT(i18n.language, 'owner') as unknown as (key: string) => string;
   const common = i18n.getFixedT(i18n.language, 'common') as unknown as (key: string) => string;
-  const { session, city, setCity, logout, client, can } = useSession();
+  const { session, city, setCity, logout, client, can, realtime } = useSession();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const { stays } = useProduct();
@@ -46,7 +46,7 @@ export const useAppShell = () => {
   const usage = useAssistantUsage(can('offers.read') ? ownerId : '', usageTick);
   const draftCount = useDraftCount(can('offers.read'));
   const chatApi = useMemo(() => ownerChatApi(client, ownerId), [client, ownerId]);
-  const chatUnread = useChatUnread(chatApi, can('messages.write') && Boolean(ownerId));
+  const chatUnread = useChatUnread(chatApi, can('messages.write') && Boolean(ownerId), { source: realtime, rooms: ownerId ? [`owner:${ownerId}`] : [] });
 
   const modules = moduleRegistry.filter((module) => {
     if (module.requires === 'stays' && !stays) return false;

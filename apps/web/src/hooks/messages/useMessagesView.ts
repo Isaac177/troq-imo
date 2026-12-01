@@ -17,13 +17,13 @@ export const useMessagesView = () => {
   const pathname = usePathname();
   const params = useSearchParams();
   const { i18n } = useTranslation();
-  const { status, city } = useSession();
+  const { status, city, realtime } = useSession();
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [starting, setStarting] = useState(false);
   const debounced = useDebouncedValue(search, 300);
   const selected = params.get('conversation');
-  const list = useConversations(api, { unread: filter === 'unread', search: debounced.trim() || undefined }, status === 'authenticated');
+  const list = useConversations(api, { unread: filter === 'unread', search: debounced.trim() || undefined }, status === 'authenticated', { source: realtime, rooms: [] });
   const zone = cityTimeZone(city);
 
   const select = (id: string | null) => router.replace(id ? `${pathname}?conversation=${id}` : pathname, { scroll: false });
@@ -43,6 +43,7 @@ export const useMessagesView = () => {
           closed: item.status === 'CLOSED',
           badge: item.status === 'CLOSED' ? t('closedBadge') : undefined,
           avatarUrl: support ? null : item.ownerLogoUrl,
+          support,
         };
       }),
     [list.items, i18n.language, zone, t],

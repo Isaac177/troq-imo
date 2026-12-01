@@ -9,6 +9,7 @@ mod logging;
 mod product;
 mod registry;
 mod quote_checks;
+mod realtime_token;
 mod request_id;
 mod spec;
 
@@ -43,6 +44,7 @@ async fn run() -> anyhow::Result<()> {
     kernel::migrations::apply_on_start(kernel.db.pool()).await?;
     let directory = Arc::new(domain::identity::IdentityDirectory::new(kernel.db.pool().clone()));
     let kernel = kernel.with_directory(directory);
+    tokio::spawn(kernel::realtime::listen(kernel.db.pool().clone(), kernel.hub.clone()));
     let listener = tokio::net::TcpListener::bind(address).await?;
     tracing::info!(address = %listener.local_addr()?, jobs_enabled = kernel.config.jobs_enabled, "server listening");
     let (stop, mut stopped) = tokio::sync::watch::channel(false);

@@ -10,8 +10,8 @@ import { cityTimeZone } from '@/utils/posts/dates';
 export const useThreadPane = (conversationId: string | null, onActivity?: () => void) => {
   const api = useGuestChatApi();
   const t = useChatCopy();
-  const { city } = useSession();
-  const thread = useChatThread(api, conversationId, 'USER', onActivity);
+  const { city, realtime } = useSession();
+  const thread = useChatThread(api, conversationId, 'USER', onActivity, realtime);
   const zone = cityTimeZone(city);
 
   const bubbles = useMemo<ChatBubbleModel[]>(
@@ -21,6 +21,7 @@ export const useThreadPane = (conversationId: string | null, onActivity?: () => 
         mine: message.senderSide === 'USER',
         system: message.kind === 'SYSTEM',
         avatarUrl: message.senderAvatarUrl,
+        support: message.senderSide === 'STAFF',
         name: message.senderSide === 'STAFF' ? t('support') : message.senderName,
         body: message.body,
         time: formatDateTime(message.createdAt, zone),

@@ -5,6 +5,7 @@ use anyhow::Result;
 use crate::auth::{AccessDirectory, TokenVerifier};
 use crate::config::Config;
 use crate::db::Db;
+use crate::realtime::Hub;
 use crate::storage::Storage;
 
 #[derive(Clone)]
@@ -14,6 +15,7 @@ pub struct Kernel {
     pub storage: Storage,
     pub tokens: TokenVerifier,
     pub directory: Arc<dyn AccessDirectory>,
+    pub hub: Hub,
 }
 
 impl Kernel {
@@ -27,6 +29,7 @@ impl Kernel {
             storage,
             tokens,
             directory,
+            hub: Hub::new(),
         })
     }
 

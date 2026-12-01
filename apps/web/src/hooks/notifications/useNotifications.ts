@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useRealtimeRefresh } from '@mungini/hooks';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
@@ -41,7 +42,7 @@ const readSearchState = () => {
 };
 
 export const useNotifications = () => {
-  const { client, status, city } = useSession();
+  const { client, status, city, realtime } = useSession();
   const { t: raw, i18n } = useTranslation('guestNotifications');
   const router = useRouter();
   const t = raw as unknown as (key: string) => string;
@@ -56,6 +57,7 @@ export const useNotifications = () => {
   const [actionError, setActionError] = useState('');
   const [refresh, setRefresh] = useState(0);
   const [urlReady, setUrlReady] = useState(false);
+  useRealtimeRefresh({ source: realtime, rooms: [] }, ['notification'], () => setRefresh((value) => value + 1));
 
   useEffect(() => {
     const search = readSearchState();

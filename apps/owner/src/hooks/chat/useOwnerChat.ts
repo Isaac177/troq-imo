@@ -13,7 +13,7 @@ type Copy = (key: string, options?: Record<string, string | number>) => string;
 export const useOwnerChat = (timezone: string) => {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(i18n.language, 'chat') as unknown as Copy;
-  const { client, session, can } = useSession();
+  const { client, session, can, realtime } = useSession();
   const [params, setParams] = useSearchParams();
   const owners = (session?.owners ?? []).filter((owner) => can('messages.write', owner.ownerId));
   const requested = params.get('owner') ?? '';
@@ -28,8 +28,9 @@ export const useOwnerChat = (timezone: string) => {
     api,
     { unread: filter === 'unread', kind: ['POST', 'RESERVATION', 'SUPPORT'].includes(filter) ? filter : undefined, search: term.trim() || undefined },
     Boolean(ownerId),
+    { source: realtime, rooms: ownerId ? [`owner:${ownerId}`] : [] },
   );
-  const thread = useChatThread(api, selected, 'OWNER', list.reload);
+  const thread = useChatThread(api, selected, 'OWNER', list.reload, realtime);
 
   const update = (values: Record<string, string | null>) => {
     const next = new URLSearchParams(params);
@@ -52,6 +53,7 @@ export const useOwnerChat = (timezone: string) => {
           closed: item.status === 'CLOSED',
           badge: item.status === 'CLOSED' ? t('closedBadge') : t(`kinds.${item.kind}`),
           avatarUrl: support ? null : item.userAvatarUrl,
+          support,
         };
       }),
     [list.items, i18n.language, timezone, t],
@@ -64,6 +66,7 @@ export const useOwnerChat = (timezone: string) => {
         mine: message.senderSide === 'OWNER',
         system: message.kind === 'SYSTEM',
         avatarUrl: message.senderAvatarUrl,
+        support: message.senderSide === 'STAFF',
         name: message.senderSide === 'STAFF' ? t('support') : message.senderName,
         body: message.body,
         time: formatDateTime(message.createdAt, timezone),

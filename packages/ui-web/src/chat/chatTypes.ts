@@ -3,6 +3,7 @@ export type ChatBubbleModel = {
   mine: boolean;
   system: boolean;
   avatarUrl?: string | null;
+  support?: boolean;
   name?: string | null;
   body: string;
   time: string;
@@ -18,6 +19,7 @@ export type ChatListItem = {
   closed: boolean;
   badge?: string;
   avatarUrl?: string | null;
+  support?: boolean;
 };
 
 export type ChatThreadLabels = {

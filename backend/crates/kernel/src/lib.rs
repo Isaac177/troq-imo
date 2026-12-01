@@ -16,6 +16,7 @@ pub mod outbox;
 pub mod paging;
 pub mod permissions;
 pub mod product;
+pub mod realtime;
 pub mod storage;
 pub mod timezone;
 

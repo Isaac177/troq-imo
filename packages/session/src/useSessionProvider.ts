@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createRealtime } from './realtime';
 import { apiErrorCode } from './errors';
 import type { RegisterInput, SessionContextValue, SessionStatus } from './context';
 import type { SessionClient } from './client';
@@ -13,6 +14,13 @@ export const useSessionProvider = (client: SessionClient): SessionContextValue =
   const [busy, setBusy] = useState(false);
   const [city, setCityState] = useState(() => client.city() ?? DEFAULT_CITY);
   const mounted = useRef(true);
+  const realtime = useMemo(() => createRealtime({ url: () => client.realtimeUrl() }), [client]);
+
+  useEffect(() => {
+    if (status === 'authenticated') realtime.start();
+    else realtime.stop();
+    return () => realtime.stop();
+  }, [realtime, status, city]);
 
   useEffect(() => {
     mounted.current = true;
@@ -145,6 +153,7 @@ export const useSessionProvider = (client: SessionClient): SessionContextValue =
     status,
     session,
     client,
+    realtime,
     error,
     busy,
     login,

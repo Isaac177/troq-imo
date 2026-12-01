@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useRealtimeRefresh } from '@mungini/hooks';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import type { StatusTone } from '@mungini/theme/tones';
@@ -24,7 +25,7 @@ const priorityTone = (priority: string): StatusTone => {
 export const useAdminNotifications = () => {
   const { t, i18n } = useTranslation('adminNotifications');
   const translate = t as unknown as (key: string, options?: Record<string, unknown>) => string;
-  const { client, city } = useSession();
+  const { client, city, realtime } = useSession();
   const navigate = useNavigate();
   const [filter, setFilter] = useState<NotificationFilter>('all');
   const [page, setPage] = useState(1);
@@ -37,6 +38,7 @@ export const useAdminNotifications = () => {
   const [actionError, setActionError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  useRealtimeRefresh({ source: realtime, rooms: [] }, ['notification'], () => setRefreshKey((value) => value + 1));
   const [timezone, setTimezone] = useState('UTC');
   const locale = i18n.language.startsWith('fr') ? 'fr' : 'en';
 

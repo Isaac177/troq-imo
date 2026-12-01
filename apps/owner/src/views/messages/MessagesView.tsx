@@ -1,5 +1,5 @@
-import { ChevronLeft, LifeBuoy, Search } from 'lucide-react';
-import { Button, ChatThread, ConversationList, EmptyState, Input, SegmentedControl, Section, Select, cn } from '@mungini/ui-web';
+import { ChevronLeft, Search } from 'lucide-react';
+import { Button, ChatThread, ConversationList, EmptyState, Input, SupportIcon, SegmentedControl, Section, Select, cn } from '@mungini/ui-web';
 import { useOwnerChat } from '@/hooks/chat/useOwnerChat';
 import { useCityTimezone } from '@/hooks/cases/useCityTimezone';
 
@@ -14,7 +14,7 @@ export default function MessagesView() {
       actions={
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
           {view.owners.length > 1 ? <Select options={view.owners} value={view.ownerId} onValueChange={view.setOwnerId} ariaLabel={view.labels.owner} /> : null}
-          <Button variant="outline" size="sm" collapseLabel icon={<LifeBuoy />} loading={view.starting} aria-label={view.labels.support} title={view.labels.support} onClick={() => void view.contactSupport()}>
+          <Button variant="outline" size="sm" collapseLabel icon={<SupportIcon />} loading={view.starting} aria-label={view.labels.support} title={view.labels.support} onClick={() => void view.contactSupport()}>
             {view.labels.support}
           </Button>
         </div>

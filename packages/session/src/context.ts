@@ -1,5 +1,6 @@
 import type { components } from '@mungini/api';
 import type { SessionClient } from './client';
+import type { Realtime } from './realtime';
 import type { SessionView } from './types';
 
 export type RegisterInput = components['schemas']['RegisterRequest'];
@@ -10,6 +11,7 @@ export type SessionContextValue = {
   status: SessionStatus;
   session: SessionView | null;
   client: SessionClient;
+  realtime: Realtime;
   error: string | null;
   busy: boolean;
   login: (identifier: string, password: string) => Promise<string | null>;

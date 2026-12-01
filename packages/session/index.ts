@@ -2,6 +2,8 @@ export { browserTokenStore } from './src/tokenStore';
 export type { TokenStore, StoredTokens } from './src/tokenStore';
 export { createSessionClient } from './src/client';
 export type { SessionClient } from './src/client';
+export { createRealtime } from './src/realtime';
+export type { Realtime, RealtimeEvent } from './src/realtime';
 export { SessionProvider } from './src/SessionProvider';
 export { useSession } from './src/useSession';
 export { apiErrorCode } from './src/errors';

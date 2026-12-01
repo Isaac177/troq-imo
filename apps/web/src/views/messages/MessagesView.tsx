@@ -1,7 +1,7 @@
 'use client';
 
-import { ChevronLeft, LifeBuoy, Search } from 'lucide-react';
-import { Button, ConversationList, EmptyState, Input, SegmentedControl, cn } from '@mungini/ui-web';
+import { ChevronLeft, Search } from 'lucide-react';
+import { Button, ConversationList, EmptyState, Input, SupportIcon, SegmentedControl, cn } from '@mungini/ui-web';
 import SignInPrompt from '@/components/auth/SignInPrompt';
 import ThreadPane from '@/components/messages/ThreadPane';
 import { useMessagesView } from '@/hooks/messages/useMessagesView';
@@ -24,7 +24,7 @@ export default function MessagesView() {
           <h1 className="text-title font-semibold md:text-[22px]">{view.labels.title}</h1>
           <p className="text-label text-muted-foreground">{view.labels.subtitle}</p>
         </div>
-        <Button variant="outline" size="sm" collapseLabel icon={<LifeBuoy />} loading={view.starting} aria-label={view.labels.support} title={view.labels.support} onClick={() => void view.contactSupport()}>
+        <Button variant="outline" size="sm" collapseLabel icon={<SupportIcon />} loading={view.starting} aria-label={view.labels.support} title={view.labels.support} onClick={() => void view.contactSupport()}>
           {view.labels.support}
         </Button>
       </header>

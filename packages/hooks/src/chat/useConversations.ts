@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ChatApi, ChatConversation, ChatListQuery } from './types';
+import type { RealtimeScope } from '../realtime/types';
+import { useRealtimeRefresh } from '../realtime/useRealtimeRefresh';
 import { usePolling } from './usePolling';
 
 const INTERVAL_MS = 20_000;
+const LIVE_INTERVAL_MS = 120_000;
+const EVENTS = ['chat.message', 'chat.conversation'];
 const PAGE_SIZE = 20;
 
-export const useConversations = (api: ChatApi, filters: Omit<ChatListQuery, 'page' | 'pageSize'>, enabled = true) => {
+export const useConversations = (api: ChatApi, filters: Omit<ChatListQuery, 'page' | 'pageSize'>, enabled = true, live?: RealtimeScope) => {
   const [page, setPage] = useState(1);
   const [items, setItems] = useState<ChatConversation[]>([]);
   const [total, setTotal] = useState(0);
@@ -38,7 +42,8 @@ export const useConversations = (api: ChatApi, filters: Omit<ChatListQuery, 'pag
     if (enabled) void load(false);
   }, [enabled, load]);
 
-  usePolling(() => load(true), INTERVAL_MS, enabled);
+  const listening = useRealtimeRefresh(enabled ? live : undefined, EVENTS, () => void load(true));
+  usePolling(() => load(true), listening ? LIVE_INTERVAL_MS : INTERVAL_MS, enabled);
 
   return { items, total, page, pageSize: PAGE_SIZE, setPage, loading, error, reload: () => load(false) };
 };
