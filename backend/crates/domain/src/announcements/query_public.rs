@@ -221,9 +221,9 @@ pub async fn amenities(
         r#"SELECT a.code, a."nameEn" AS name_en, a."nameFr" AS name_fr, g.code AS group_code,
                   g."nameEn" AS group_name_en, g."nameFr" AS group_name_fr, a.icon
            FROM property_amenities a
-           JOIN property_amenity_groups g ON g.id = a."groupId"
+           JOIN property_amenity_groups g ON g.id = a.group_id
            WHERE a.code = ANY($1)
-           ORDER BY g."sortOrder", a."sortOrder", a.code"#,
+           ORDER BY g.sort_order, a.sort_order, a.code"#,
     )
     .bind(codes.to_vec())
     .fetch_all(pool)

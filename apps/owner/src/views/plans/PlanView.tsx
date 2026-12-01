@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
 import { CalendarClock, Layers, ListChecks, Ticket } from 'lucide-react';
-import { Button, EmptyState, PagedTable, Section, Select, StatCard } from '@mungini/ui-web';
+import { Button, EmptyState, PagedTable, Section, Select, StatCard, UnderlineTabs } from '@mungini/ui-web';
+import PlanCardGrid from '@/components/plans/PlanCardGrid';
 import PlanPendingNotice from '@/components/plans/PlanPendingNotice';
 import PlanRequestDialog from '@/components/plans/PlanRequestDialog';
 import { useOwnerPlan } from '@/hooks/plans/useOwnerPlan';
+import { usePlanTabs } from '@/hooks/plans/usePlanTabs';
 
 export default function PlanView() {
   const view = useOwnerPlan();
+  const tabs = usePlanTabs(view.translate);
 
   if (!view.hasOwner) {
     return (
@@ -35,45 +38,36 @@ export default function PlanView() {
         {view.quota ? (
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <StatCard label={view.labels.currentPlan} value={view.currentName} tone="identity" icon={<Layers />} />
-              <StatCard label={view.labels.postsUsed} value={view.usage} tone="count" icon={<ListChecks />} />
-              <StatCard label={view.labels.postsRemaining} value={view.remaining} tone="positive" icon={<Ticket />} />
-              <StatCard label={view.labels.endsOn} value={view.endsOn} tone="attention" icon={<CalendarClock />} />
+              <StatCard label={view.labels.currentPlan} value={view.currentName} tone="identity" className="border-0 bg-muted/50" icon={<Layers />} />
+              <StatCard label={view.labels.postsUsed} value={view.usage} tone="count" className="border-0 bg-muted/50" icon={<ListChecks />} />
+              <StatCard label={view.labels.postsRemaining} value={view.remaining} tone="positive" className="border-0 bg-muted/50" icon={<Ticket />} />
+              <StatCard label={view.labels.endsOn} value={view.endsOn} tone="attention" className="border-0 bg-muted/50" icon={<CalendarClock />} />
             </div>
             <PlanPendingNotice view={view} />
           </div>
         ) : null}
+        <div className="flex flex-col gap-4">
+          <UnderlineTabs items={tabs.items} value={tabs.tab} onChange={tabs.choose} ariaLabel={tabs.label} />
+          {tabs.tab === 'plans' ? <div className="animate-rise"><PlanCardGrid view={view} /></div> : null}
+          {tabs.tab === 'history' ? (
+            <div className="animate-rise">
+              <PagedTable
+                rows={view.payments}
+                columns={view.paymentColumns}
+                getRowId={(row) => row.id}
+                page={view.paymentsPage}
+                pageSize={view.pageSize}
+                total={view.paymentsTotal}
+                onPageChange={view.setPaymentsPage}
+                ariaLabel={view.labels.history}
+                loading={view.loading}
+                emptyState={<EmptyState title={view.labels.empty} />}
+              />
+            </div>
+          ) : null}
+        </div>
       </Section>
 
-      <Section title={view.labels.availablePlans}>
-        <PagedTable
-          rows={view.plans}
-          columns={view.planColumns}
-          getRowId={(row) => row.id}
-          page={view.plansPage}
-          pageSize={view.pageSize}
-          total={view.plansTotal}
-          onPageChange={view.setPlansPage}
-          ariaLabel={view.labels.availablePlans}
-          loading={view.loading}
-          emptyState={<EmptyState title={view.labels.emptyPlans} />}
-        />
-      </Section>
-
-      <Section title={view.labels.history}>
-        <PagedTable
-          rows={view.payments}
-          columns={view.paymentColumns}
-          getRowId={(row) => row.id}
-          page={view.paymentsPage}
-          pageSize={view.pageSize}
-          total={view.paymentsTotal}
-          onPageChange={view.setPaymentsPage}
-          ariaLabel={view.labels.history}
-          loading={view.loading}
-          emptyState={<EmptyState title={view.labels.empty} />}
-        />
-      </Section>
       <PlanRequestDialog view={view} />
     </div>
   );

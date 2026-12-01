@@ -12,7 +12,7 @@ const base = apiBaseUrl.replace(/\/$/, '');
 
 const load = async <T>(path: string, city: string): Promise<T | null> => {
   try {
-    const response = await fetch(`${base}${path}`, { headers: { 'x-city': city }, next: { revalidate: 60 } });
+    const response = await fetch(`${base}${path}`, { headers: { 'x-city': city }, cache: 'no-store' });
     if (!response.ok) return null;
     const body = (await response.json()) as { data?: T };
     return body.data ?? null;

@@ -10,6 +10,7 @@ import { listCities } from '@/services/credits/credits.api';
 import type { PlanPayment, PlanSummary, QuotaSummary } from '@/types/plans/plans';
 
 const PAGE_SIZE = 10;
+const PLANS_LIMIT = 24;
 const TONES = { PENDING: 'warning', APPROVED: 'success', REJECTED: 'danger', CANCELLED: 'muted' } as const;
 
 export type OwnerPlanView = ReturnType<typeof useOwnerPlan>;
@@ -68,7 +69,7 @@ export const useOwnerPlan = () => {
     setError(null);
     void Promise.all([
       getQuota(client, ownerId),
-      listPlans(client, ownerId, plansPage, PAGE_SIZE),
+      listPlans(client, ownerId, 1, PLANS_LIMIT),
       listPayments(client, ownerId, paymentsPage, PAGE_SIZE),
     ]).then(([quotaResult, plansResult, paymentsResult]) => {
       if (!active) return;
@@ -142,36 +143,6 @@ export const useOwnerPlan = () => {
     return text === key ? code : text;
   };
 
-  const planColumns: TableColumn<PlanSummary>[] = [
-    {
-      key: 'name',
-      header: translate('planName'),
-      cell: (row) => (
-        <div className="min-w-0">
-          <p className={cn(textTones.identity, 'font-medium')}>{planName(row)}</p>
-          <p className="text-label text-muted-foreground sm:hidden"><Num value={row.activeOfferLimit} /> {translate('postLimit').toLowerCase()}</p>
-        </div>
-      ),
-    },
-    { key: 'limit', header: translate('postLimit'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.activeOfferLimit} /></span> },
-    { key: 'period', header: translate('period'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums">{row.periodDays ? `${formatNumber(row.periodDays, i18n.language)} ${translate('days')}` : '-'}</span> },
-    { key: 'price', header: translate('price'), align: 'right', cell: (row) => <span className="tabular-nums">{row.isFree ? translate('free') : money(row.priceCdf)}</span> },
-    {
-      key: 'action',
-      header: '',
-      headerHidden: true,
-      align: 'right',
-      cell: (row) => {
-        const isCurrent = quota?.plan.id === row.id;
-        return row.isFree || isCurrent ? (
-          <span className="text-label text-muted-foreground">{isCurrent ? translate('current') : ''}</span>
-        ) : (
-          <Button size="sm" variant="outline" disabled={Boolean(quota?.pendingPayment)} onClick={() => openRequest(row)}>{translate('choose')}</Button>
-        );
-      },
-    },
-  ];
-
   const paymentColumns: TableColumn<PlanPayment>[] = [
     {
       key: 'date',
@@ -216,7 +187,22 @@ export const useOwnerPlan = () => {
     paymentsPage,
     setPaymentsPage,
     pageSize: PAGE_SIZE,
-    planColumns,
+    planCards: plans.map((row) => ({
+      id: row.id,
+      code: row.code,
+      plan: row,
+      name: planName(row),
+      limit: formatNumber(row.activeOfferLimit, i18n.language),
+      period: row.periodDays ? `${formatNumber(row.periodDays, i18n.language)} ${translate('days')}` : '',
+      price: row.isFree ? translate('free') : money(row.priceCdf),
+      monthly: !row.isFree && (row.periodDays ?? 0) > 30 ? money(Math.round(row.priceCdf / ((row.periodDays ?? 30) / 30))) : '',
+      isCurrent: quota?.plan.id === row.id,
+      canChoose: !row.isFree && quota?.plan.id !== row.id,
+    })),
+    translate,
+    planCardLabels: { limit: translate('postLimit'), current: translate('current'), choose: translate('choose'), perMonth: translate('perMonth'), popular: translate('popular') },
+    pendingBlocksChoice: Boolean(quota?.pendingPayment),
+    openRequest,
     paymentColumns,
     statusTone: (status: string) => TONES[status as keyof typeof TONES] ?? 'muted',
     statusLabel,

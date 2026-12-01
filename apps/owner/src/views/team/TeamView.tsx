@@ -1,14 +1,16 @@
 import { Plus } from 'lucide-react';
-import { Button, Checkbox, Dialog, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
+import { Button, Checkbox, Dialog, EmptyState, Input, PagedTable, Section, Select, UnderlineTabs } from '@mungini/ui-web';
 import TeamAgreementPanel from '@/components/team/TeamAgreementPanel';
 import TeamPropertyAccessDialog from '@/components/team/TeamPropertyAccessDialog';
 import TeamTransfersPanel from '@/components/team/TeamTransfersPanel';
 import { useTeam } from '@/hooks/team/useTeam';
 import { useTeamColumns } from '@/hooks/team/useTeamColumns';
+import { useTeamTabs } from '@/hooks/team/useTeamTabs';
 
 export default function TeamView() {
   const view = useTeam();
   const { memberColumns, invitationColumns } = useTeamColumns(view);
+  const tabs = useTeamTabs(view, view.labels.title);
 
   return (
     <div className="flex flex-col gap-4 md:gap-6">
@@ -35,37 +37,45 @@ export default function TeamView() {
       >
         {view.error ? <p className="text-label text-destructive">{view.error}</p> : null}
         {view.notice ? <p className="text-label text-muted-foreground">{view.notice}</p> : null}
-        <PagedTable
-          rows={view.members}
-          columns={memberColumns}
-          getRowId={(row) => row.userId}
-          page={view.memberPage}
-          pageSize={view.pageSize}
-          total={view.memberTotal}
-          onPageChange={view.setMemberPage}
-          ariaLabel={view.labels.members}
-          loading={view.loading}
-          emptyState={<EmptyState title={view.labels.membersEmpty} />}
-        />
+        <div className="flex flex-col gap-4">
+          <UnderlineTabs items={tabs.items} value={tabs.tab} onChange={tabs.choose} ariaLabel={tabs.label} />
+          {tabs.tab === 'members' ? (
+            <div className="animate-rise">
+              <PagedTable
+                rows={view.members}
+                columns={memberColumns}
+                getRowId={(row) => row.userId}
+                page={view.memberPage}
+                pageSize={view.pageSize}
+                total={view.memberTotal}
+                onPageChange={view.setMemberPage}
+                ariaLabel={view.labels.members}
+                loading={view.loading}
+                emptyState={<EmptyState title={view.labels.membersEmpty} />}
+              />
+            </div>
+          ) : null}
+          {tabs.tab === 'invitations' ? (
+            <div className="animate-rise">
+              <PagedTable
+                rows={view.invitations}
+                columns={invitationColumns}
+                getRowId={(row) => row.id}
+                page={view.invitationPage}
+                pageSize={view.pageSize}
+                total={view.invitationTotal}
+                onPageChange={view.setInvitationPage}
+                ariaLabel={view.labels.invitations}
+                loading={view.loading}
+                emptyState={<EmptyState title={view.labels.inviteEmpty} />}
+              />
+            </div>
+          ) : null}
+        </div>
       </Section>
 
-      <Section title={view.labels.invitations}>
-        <PagedTable
-          rows={view.invitations}
-          columns={invitationColumns}
-          getRowId={(row) => row.id}
-          page={view.invitationPage}
-          pageSize={view.pageSize}
-          total={view.invitationTotal}
-          onPageChange={view.setInvitationPage}
-          ariaLabel={view.labels.invitations}
-          loading={view.loading}
-          emptyState={<EmptyState title={view.labels.inviteEmpty} />}
-        />
-      </Section>
-
-      <TeamAgreementPanel view={view.agreement} />
-      <TeamTransfersPanel view={view.transfers} />
+      {tabs.tab === 'agreement' ? <TeamAgreementPanel view={view.agreement} /> : null}
+      {tabs.tab === 'transfers' ? <TeamTransfersPanel view={view.transfers} /> : null}
 
       <Dialog
         open={view.editing !== null}

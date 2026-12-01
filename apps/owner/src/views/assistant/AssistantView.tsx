@@ -8,7 +8,7 @@ export default function AssistantView() {
   const view = useAssistantHome();
   return (
     <div className="relative flex min-h-full w-full flex-col">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] mg-fire-glow opacity-60" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-16 h-[45%] mg-fire-glow opacity-30" />
       <div className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 pb-6 pt-2 md:gap-10 md:pt-8">
         <AssistantHero greeting={view.greeting} subtitle={view.subtitle} />
         <FeatureShowcase items={view.suggestions} onPick={view.applySuggestion} />
