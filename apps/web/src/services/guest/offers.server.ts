@@ -1,13 +1,12 @@
 import { cache } from 'react';
 import type { components } from '@mungini/api';
 import { apiBaseUrl } from '@/env';
+import type { OfferFacets } from '@/types/filters/filters';
 
 export type PublicOfferItem = components['schemas']['PublicOfferItem'];
 export type PublicOfferDetail = components['schemas']['PublicOfferDetail'];
 export type PublicOfferPage = components['schemas']['Envelope_Page_PublicOfferItem']['data'];
 export type PublicProduct = components['schemas']['ProductView'];
-
-export type OfferFilters = { page: number; pageSize: number; offerKind: string; propertyType: string; q: string; bedroomsMin: string; furnished: string; parkingMin: string; minPrice: string; maxPrice: string; amenities: string };
 
 const base = apiBaseUrl.replace(/\/$/, '');
 
@@ -22,19 +21,12 @@ const load = async <T>(path: string, city: string): Promise<T | null> => {
   }
 };
 
-export const listOffers = (city: string, filters: OfferFilters) => {
-  const query = new URLSearchParams({ page: String(filters.page), pageSize: String(filters.pageSize) });
-  if (filters.offerKind) query.set('offerKind', filters.offerKind);
-  if (filters.propertyType) query.set('propertyType', filters.propertyType);
-  if (filters.q.trim()) query.set('q', filters.q.trim());
-  if (filters.bedroomsMin) query.set('bedroomsMin', filters.bedroomsMin);
-  if (filters.furnished) query.set('furnished', filters.furnished);
-  if (filters.parkingMin) query.set('parkingMin', filters.parkingMin);
-  if (filters.minPrice) query.set('minPrice', filters.minPrice);
-  if (filters.maxPrice) query.set('maxPrice', filters.maxPrice);
-  if (filters.amenities) query.set('amenities', filters.amenities);
-  return load<PublicOfferPage>(`/api/public/offers?${query.toString()}`, city);
-};
+const queryOf = (params: Record<string, string>, extra: Record<string, string> = {}) => new URLSearchParams({ ...params, ...extra }).toString();
+
+export const listOffers = (city: string, params: Record<string, string>, page: number, pageSize: number) =>
+  load<PublicOfferPage>(`/api/public/offers?${queryOf(params, { page: String(page), pageSize: String(pageSize) })}`, city);
+
+export const getFacets = (city: string, params: Record<string, string>) => load<OfferFacets>(`/api/public/offers/facets?${queryOf(params)}`, city);
 
 export const getOffer = (city: string, offerId: string) => load<PublicOfferDetail>(`/api/public/offers/${encodeURIComponent(offerId)}`, city);
 

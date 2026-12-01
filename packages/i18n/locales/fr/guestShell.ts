@@ -21,5 +21,9 @@ export const guestShell: GuestShellLocale = {
   footerFollow: 'Suivez-nous',
   footerRights: 'Tous droits réservés',
   emptyCategory: 'Aucune annonce dans cette catégorie pour le moment.',
+  suggestOffers: 'Annonces',
+  suggestPlaces: 'Quartiers',
+  suggestTypes: 'Types de bien',
+  searchFor: 'Rechercher',
   noPhoto: 'Pas de photo',
 };

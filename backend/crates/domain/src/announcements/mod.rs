@@ -3,6 +3,7 @@ mod clear_fields;
 mod engagement;
 mod events;
 mod extract;
+mod facets;
 mod features;
 mod handler_admin;
 mod handler_admin_reports;
@@ -40,6 +41,7 @@ mod report_service;
 mod revision_inputs;
 mod revisions;
 mod routes;
+mod search;
 mod service;
 mod service_admin;
 mod service_create;
@@ -110,6 +112,8 @@ where
     paths(
         handler_public::list,
         handler_public::detail,
+        facets::handler::get,
+        search::handler::get,
         engagement::handler::record,
         handler_owner::list,
         handler_owner::create,
@@ -163,6 +167,17 @@ where
         public_view::PublicOfferDetail,
         public_view::OfferPhotoView,
         public_view::PublicAmenityView,
+        facets::types::OfferFacets,
+        search::types::OfferSuggestions,
+        search::types::SuggestOffer,
+        search::types::SuggestNeighborhood,
+        search::types::SuggestType,
+        facets::types::FacetOption,
+        facets::types::FacetThreshold,
+        facets::types::FacetBucket,
+        facets::types::FacetRange,
+        facets::types::FacetFlag,
+        facets::types::FacetAmenity,
         owner_view::OfferOwnerView,
         owner_view::OfferThreadView,
         owner_view::OfferMessageView,

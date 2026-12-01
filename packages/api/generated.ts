@@ -5743,6 +5743,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/offers/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_offers_facets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/offers/suggest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_offers_suggest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/offers/{offerId}": {
         parameters: {
             query?: never;
@@ -8325,6 +8357,34 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_OfferFacets: {
+            data: {
+                amenities: components["schemas"]["FacetAmenity"][];
+                area: components["schemas"]["FacetRange"];
+                bathrooms: components["schemas"]["FacetThreshold"][];
+                bedrooms: components["schemas"]["FacetThreshold"][];
+                condition: components["schemas"]["FacetOption"][];
+                documentType: components["schemas"]["FacetOption"][];
+                electricity: components["schemas"]["FacetOption"][];
+                flags: components["schemas"]["FacetFlag"][];
+                furnished: components["schemas"]["FacetOption"][];
+                neighborhood: components["schemas"]["FacetOption"][];
+                offerKind: components["schemas"]["FacetOption"][];
+                parking: components["schemas"]["FacetThreshold"][];
+                pets: components["schemas"]["FacetOption"][];
+                plotArea: components["schemas"]["FacetRange"];
+                postedWithin: components["schemas"]["FacetThreshold"][];
+                price: components["schemas"]["FacetRange"];
+                propertyType: components["schemas"]["FacetOption"][];
+                roadAccess: components["schemas"]["FacetOption"][];
+                rooms: components["schemas"]["FacetThreshold"][];
+                smoking: components["schemas"]["FacetOption"][];
+                total: number;
+                water: components["schemas"]["FacetOption"][];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_OfferKindView: {
             data: {
                 active: boolean;
@@ -8525,6 +8585,15 @@ export interface components {
                 titleFr: string;
                 updatedAt: string;
                 version: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_OfferSuggestions: {
+            data: {
+                neighborhoods: components["schemas"]["SuggestNeighborhood"][];
+                offers: components["schemas"]["SuggestOffer"][];
+                propertyTypes: components["schemas"]["SuggestType"][];
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -11383,6 +11452,44 @@ export interface components {
             mimeType: string;
             sizeBytes: number;
         };
+        FacetAmenity: {
+            code: string;
+            count: number;
+            groupCode: string;
+            groupNameEn: string;
+            groupNameFr: string;
+            icon: string;
+            nameEn: string;
+            nameFr: string;
+            selected: boolean;
+        };
+        FacetBucket: {
+            count: number;
+            from: number;
+            to: number;
+        };
+        FacetFlag: {
+            code: string;
+            count: number;
+            selected: boolean;
+        };
+        FacetOption: {
+            count: number;
+            selected: boolean;
+            value: string;
+        };
+        FacetRange: {
+            buckets: components["schemas"]["FacetBucket"][];
+            max?: number | null;
+            min?: number | null;
+            selectedMax?: number | null;
+            selectedMin?: number | null;
+        };
+        FacetThreshold: {
+            count: number;
+            selected: boolean;
+            value: number;
+        };
         FacetValue: {
             count: number;
             value: string;
@@ -11766,6 +11873,30 @@ export interface components {
             guidance?: string | null;
             reasonCode?: string | null;
         };
+        OfferFacets: {
+            amenities: components["schemas"]["FacetAmenity"][];
+            area: components["schemas"]["FacetRange"];
+            bathrooms: components["schemas"]["FacetThreshold"][];
+            bedrooms: components["schemas"]["FacetThreshold"][];
+            condition: components["schemas"]["FacetOption"][];
+            documentType: components["schemas"]["FacetOption"][];
+            electricity: components["schemas"]["FacetOption"][];
+            flags: components["schemas"]["FacetFlag"][];
+            furnished: components["schemas"]["FacetOption"][];
+            neighborhood: components["schemas"]["FacetOption"][];
+            offerKind: components["schemas"]["FacetOption"][];
+            parking: components["schemas"]["FacetThreshold"][];
+            pets: components["schemas"]["FacetOption"][];
+            plotArea: components["schemas"]["FacetRange"];
+            postedWithin: components["schemas"]["FacetThreshold"][];
+            price: components["schemas"]["FacetRange"];
+            propertyType: components["schemas"]["FacetOption"][];
+            roadAccess: components["schemas"]["FacetOption"][];
+            rooms: components["schemas"]["FacetThreshold"][];
+            smoking: components["schemas"]["FacetOption"][];
+            total: number;
+            water: components["schemas"]["FacetOption"][];
+        };
         OfferKindInput: {
             active?: boolean | null;
             icon: string;
@@ -11970,6 +12101,11 @@ export interface components {
             titleFr: string;
             updatedAt: string;
             version: number;
+        };
+        OfferSuggestions: {
+            neighborhoods: components["schemas"]["SuggestNeighborhood"][];
+            offers: components["schemas"]["SuggestOffer"][];
+            propertyTypes: components["schemas"]["SuggestType"][];
         };
         OfferThreadMessages: {
             messages: components["schemas"]["Page_OfferMessageView"];
@@ -13158,6 +13294,22 @@ export interface components {
             priceCdf: number;
             status: string;
             version: number;
+        };
+        SuggestNeighborhood: {
+            count: number;
+            value: string;
+        };
+        SuggestOffer: {
+            id: string;
+            neighborhood: string;
+            titleEn: string;
+            titleFr: string;
+        };
+        SuggestType: {
+            code: string;
+            count: number;
+            nameEn: string;
+            nameFr: string;
         };
         TaskView: {
             assigneeUserId?: string | null;
@@ -30643,6 +30795,22 @@ export interface operations {
                 areaMax?: number;
                 plotAreaMin?: number;
                 documentType?: string;
+                plotAreaMax?: number;
+                bathroomsMin?: number;
+                roomsMin?: number;
+                condition?: string;
+                water?: string;
+                electricity?: string;
+                roadAccess?: string;
+                pets?: string;
+                smoking?: string;
+                neighborhood?: string;
+                guard?: boolean;
+                fence?: boolean;
+                camera?: boolean;
+                fencedPlot?: boolean;
+                verifiedOwner?: boolean;
+                postedWithin?: number;
                 sort?: string;
                 page?: number;
                 pageSize?: number;
@@ -30659,6 +30827,95 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_Page_PublicOfferItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    public_offers_facets: {
+        parameters: {
+            query?: {
+                offerKind?: string;
+                propertyType?: string;
+                q?: string;
+                minPrice?: string;
+                maxPrice?: string;
+                bedroomsMin?: number;
+                furnished?: string;
+                parkingMin?: number;
+                amenities?: string;
+                areaMin?: number;
+                areaMax?: number;
+                plotAreaMin?: number;
+                documentType?: string;
+                plotAreaMax?: number;
+                bathroomsMin?: number;
+                roomsMin?: number;
+                condition?: string;
+                water?: string;
+                electricity?: string;
+                roadAccess?: string;
+                pets?: string;
+                smoking?: string;
+                neighborhood?: string;
+                guard?: boolean;
+                fence?: boolean;
+                camera?: boolean;
+                fencedPlot?: boolean;
+                verifiedOwner?: boolean;
+                postedWithin?: number;
+                sort?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferFacets"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    public_offers_suggest: {
+        parameters: {
+            query?: {
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferSuggestions"];
                 };
             };
             400: {

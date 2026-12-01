@@ -4,6 +4,7 @@ use axum::Router;
 use kernel::KernelState;
 
 use super::engagement;
+use super::facets;
 use super::handler_admin::{self, summary};
 use super::handler_admin_reports;
 use super::handler_guest;
@@ -13,6 +14,7 @@ use super::handler_owner_media;
 use super::handler_owner_threads;
 use super::handler_public;
 use super::revisions;
+use super::search;
 
 const MEDIA_BODY_LIMIT: usize = 8 * 1024 * 1024;
 
@@ -22,6 +24,8 @@ where
 {
     Router::new()
         .route("/offers", get(handler_public::list::<S>))
+        .route("/offers/facets", get(facets::handler::get::<S>))
+        .route("/offers/suggest", get(search::handler::get::<S>))
         .route("/offers/:offer_id", get(handler_public::detail::<S>))
         .route(
             "/offers/:offer_id/engagement",

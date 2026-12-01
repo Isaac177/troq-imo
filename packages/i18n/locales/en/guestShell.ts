@@ -19,6 +19,10 @@ export const guestShell = {
   footerFollow: 'Follow us',
   footerRights: 'All rights reserved',
   emptyCategory: 'No listing in this category yet.',
+  suggestOffers: 'Listings',
+  suggestPlaces: 'Neighbourhoods',
+  suggestTypes: 'Property types',
+  searchFor: 'Search for',
   noPhoto: 'No photo',
 };
 

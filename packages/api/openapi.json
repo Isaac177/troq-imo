@@ -10750,6 +10750,172 @@
         ],
         "type": "object"
       },
+      "Envelope_OfferFacets": {
+        "properties": {
+          "data": {
+            "properties": {
+              "amenities": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetAmenity"
+                },
+                "type": "array"
+              },
+              "area": {
+                "$ref": "#/components/schemas/FacetRange"
+              },
+              "bathrooms": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetThreshold"
+                },
+                "type": "array"
+              },
+              "bedrooms": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetThreshold"
+                },
+                "type": "array"
+              },
+              "condition": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "documentType": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "electricity": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "flags": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetFlag"
+                },
+                "type": "array"
+              },
+              "furnished": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "neighborhood": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "offerKind": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "parking": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetThreshold"
+                },
+                "type": "array"
+              },
+              "pets": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "plotArea": {
+                "$ref": "#/components/schemas/FacetRange"
+              },
+              "postedWithin": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetThreshold"
+                },
+                "type": "array"
+              },
+              "price": {
+                "$ref": "#/components/schemas/FacetRange"
+              },
+              "propertyType": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "roadAccess": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "rooms": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetThreshold"
+                },
+                "type": "array"
+              },
+              "smoking": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "water": {
+                "items": {
+                  "$ref": "#/components/schemas/FacetOption"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "total",
+              "offerKind",
+              "propertyType",
+              "furnished",
+              "condition",
+              "water",
+              "electricity",
+              "roadAccess",
+              "documentType",
+              "pets",
+              "smoking",
+              "neighborhood",
+              "bedrooms",
+              "bathrooms",
+              "rooms",
+              "parking",
+              "postedWithin",
+              "price",
+              "area",
+              "plotArea",
+              "flags",
+              "amenities"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_OfferKindView": {
         "properties": {
           "data": {
@@ -11720,6 +11886,50 @@
               "createdAt",
               "updatedAt",
               "photos"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_OfferSuggestions": {
+        "properties": {
+          "data": {
+            "properties": {
+              "neighborhoods": {
+                "items": {
+                  "$ref": "#/components/schemas/SuggestNeighborhood"
+                },
+                "type": "array"
+              },
+              "offers": {
+                "items": {
+                  "$ref": "#/components/schemas/SuggestOffer"
+                },
+                "type": "array"
+              },
+              "propertyTypes": {
+                "items": {
+                  "$ref": "#/components/schemas/SuggestType"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "offers",
+              "neighborhoods",
+              "propertyTypes"
             ],
             "type": "object"
           },
@@ -25164,6 +25374,175 @@
         ],
         "type": "object"
       },
+      "FacetAmenity": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "groupCode": {
+            "type": "string"
+          },
+          "groupNameEn": {
+            "type": "string"
+          },
+          "groupNameFr": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameFr": {
+            "type": "string"
+          },
+          "selected": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "nameEn",
+          "nameFr",
+          "groupCode",
+          "groupNameEn",
+          "groupNameFr",
+          "icon",
+          "count",
+          "selected"
+        ],
+        "type": "object"
+      },
+      "FacetBucket": {
+        "properties": {
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "from": {
+            "format": "double",
+            "type": "number"
+          },
+          "to": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "count"
+        ],
+        "type": "object"
+      },
+      "FacetFlag": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "selected": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "count",
+          "selected"
+        ],
+        "type": "object"
+      },
+      "FacetOption": {
+        "properties": {
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "selected": {
+            "type": "boolean"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "count",
+          "selected"
+        ],
+        "type": "object"
+      },
+      "FacetRange": {
+        "properties": {
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/FacetBucket"
+            },
+            "type": "array"
+          },
+          "max": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "min": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "selectedMax": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "selectedMin": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "buckets"
+        ],
+        "type": "object"
+      },
+      "FacetThreshold": {
+        "properties": {
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "selected": {
+            "type": "boolean"
+          },
+          "value": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value",
+          "count",
+          "selected"
+        ],
+        "type": "object"
+      },
       "FacetValue": {
         "properties": {
           "count": {
@@ -26950,6 +27329,156 @@
         ],
         "type": "object"
       },
+      "OfferFacets": {
+        "properties": {
+          "amenities": {
+            "items": {
+              "$ref": "#/components/schemas/FacetAmenity"
+            },
+            "type": "array"
+          },
+          "area": {
+            "$ref": "#/components/schemas/FacetRange"
+          },
+          "bathrooms": {
+            "items": {
+              "$ref": "#/components/schemas/FacetThreshold"
+            },
+            "type": "array"
+          },
+          "bedrooms": {
+            "items": {
+              "$ref": "#/components/schemas/FacetThreshold"
+            },
+            "type": "array"
+          },
+          "condition": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "documentType": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "electricity": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "flags": {
+            "items": {
+              "$ref": "#/components/schemas/FacetFlag"
+            },
+            "type": "array"
+          },
+          "furnished": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "neighborhood": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "offerKind": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "parking": {
+            "items": {
+              "$ref": "#/components/schemas/FacetThreshold"
+            },
+            "type": "array"
+          },
+          "pets": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "plotArea": {
+            "$ref": "#/components/schemas/FacetRange"
+          },
+          "postedWithin": {
+            "items": {
+              "$ref": "#/components/schemas/FacetThreshold"
+            },
+            "type": "array"
+          },
+          "price": {
+            "$ref": "#/components/schemas/FacetRange"
+          },
+          "propertyType": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "roadAccess": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "rooms": {
+            "items": {
+              "$ref": "#/components/schemas/FacetThreshold"
+            },
+            "type": "array"
+          },
+          "smoking": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "water": {
+            "items": {
+              "$ref": "#/components/schemas/FacetOption"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "total",
+          "offerKind",
+          "propertyType",
+          "furnished",
+          "condition",
+          "water",
+          "electricity",
+          "roadAccess",
+          "documentType",
+          "pets",
+          "smoking",
+          "neighborhood",
+          "bedrooms",
+          "bathrooms",
+          "rooms",
+          "parking",
+          "postedWithin",
+          "price",
+          "area",
+          "plotArea",
+          "flags",
+          "amenities"
+        ],
+        "type": "object"
+      },
       "OfferKindInput": {
         "properties": {
           "active": {
@@ -27963,6 +28492,34 @@
           "createdAt",
           "updatedAt",
           "photos"
+        ],
+        "type": "object"
+      },
+      "OfferSuggestions": {
+        "properties": {
+          "neighborhoods": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestNeighborhood"
+            },
+            "type": "array"
+          },
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestOffer"
+            },
+            "type": "array"
+          },
+          "propertyTypes": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestType"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "offers",
+          "neighborhoods",
+          "propertyTypes"
         ],
         "type": "object"
       },
@@ -33577,6 +34134,69 @@
           "status",
           "version",
           "createdAt"
+        ],
+        "type": "object"
+      },
+      "SuggestNeighborhood": {
+        "properties": {
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "count"
+        ],
+        "type": "object"
+      },
+      "SuggestOffer": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "neighborhood": {
+            "type": "string"
+          },
+          "titleEn": {
+            "type": "string"
+          },
+          "titleFr": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "titleEn",
+          "titleFr",
+          "neighborhood"
+        ],
+        "type": "object"
+      },
+      "SuggestType": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameFr": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "nameEn",
+          "nameFr",
+          "count"
         ],
         "type": "object"
       },
@@ -64318,6 +64938,138 @@
           },
           {
             "in": "query",
+            "name": "plotAreaMax",
+            "required": false,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "bathroomsMin",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "roomsMin",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "condition",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "water",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "electricity",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "roadAccess",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pets",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "smoking",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "neighborhood",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "guard",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "fence",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "camera",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "fencedPlot",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "verifiedOwner",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "postedWithin",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
             "name": "sort",
             "required": false,
             "schema": {
@@ -64351,6 +65103,347 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Envelope_Page_PublicOfferItem"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/public/offers/facets": {
+      "get": {
+        "operationId": "public_offers_facets",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offerKind",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "propertyType",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "minPrice",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "maxPrice",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "bedroomsMin",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "furnished",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "parkingMin",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "amenities",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "areaMin",
+            "required": false,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "areaMax",
+            "required": false,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "plotAreaMin",
+            "required": false,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "documentType",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "plotAreaMax",
+            "required": false,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "bathroomsMin",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "roomsMin",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "condition",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "water",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "electricity",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "roadAccess",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pets",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "smoking",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "neighborhood",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "guard",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "fence",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "camera",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "fencedPlot",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "verifiedOwner",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "postedWithin",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferFacets"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/public/offers/suggest": {
+      "get": {
+        "operationId": "public_offers_suggest",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferSuggestions"
                 }
               }
             },

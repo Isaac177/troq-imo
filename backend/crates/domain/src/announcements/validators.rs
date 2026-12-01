@@ -23,6 +23,7 @@ pub const DOCUMENT_TYPE_LIMIT: usize = 40;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Sort {
     Newest,
+    Relevance,
     PriceAsc,
     PriceDesc,
 }
@@ -30,7 +31,7 @@ pub enum Sort {
 impl Sort {
     pub fn order_by(self) -> &'static str {
         match self {
-            Self::Newest => "o.published_at DESC NULLS LAST, o.id",
+            Self::Newest | Self::Relevance => "o.published_at DESC NULLS LAST, o.id",
             Self::PriceAsc => "o.price_cdf ASC NULLS LAST, o.id",
             Self::PriceDesc => "o.price_cdf DESC NULLS LAST, o.id",
         }
@@ -116,10 +117,11 @@ pub fn optional_status(value: Option<&str>) -> Result<Option<&str>> {
 pub fn sort(value: Option<&str>) -> Result<Sort> {
     match value.map(str::trim).filter(|text| !text.is_empty()) {
         None | Some("newest") => Ok(Sort::Newest),
+        Some("relevance") => Ok(Sort::Relevance),
         Some("price_asc") => Ok(Sort::PriceAsc),
         Some("price_desc") => Ok(Sort::PriceDesc),
         Some(_) => Err(Error::bad_request(OFFER_INVALID_SORT)
-            .with_params(json!({ "allowed": ["newest", "price_asc", "price_desc"] }))),
+            .with_params(json!({ "allowed": ["newest", "relevance", "price_asc", "price_desc"] }))),
     }
 }
 
