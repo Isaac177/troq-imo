@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import type { components } from '@mungini/api';
 import { apiBaseUrl } from '@/env';
 
@@ -37,7 +38,7 @@ export const listOffers = (city: string, filters: OfferFilters) => {
 
 export const getOffer = (city: string, offerId: string) => load<PublicOfferDetail>(`/api/public/offers/${encodeURIComponent(offerId)}`, city);
 
-export const getPublicProduct = (city: string) => load<PublicProduct>('/api/public/product', city);
+export const getPublicProduct = cache((city: string) => load<PublicProduct>('/api/public/product', city));
 
 
 export type PublicAmenity = { code: string; name: string; groupCode: string; icon: string };

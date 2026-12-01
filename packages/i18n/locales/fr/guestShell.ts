@@ -1,0 +1,25 @@
+import type { GuestShellLocale } from '../en/guestShell';
+
+export const guestShell: GuestShellLocale = {
+  homeHeading: 'Biens à vendre et à louer',
+  allCategories: 'Toutes les catégories',
+  offerKinds: 'Offres',
+  propertyTypes: 'Types de bien',
+  searchPlaceholder: 'Rechercher par titre ou quartier',
+  find: 'Chercher',
+  chooseCity: 'Choisir une ville',
+  chooseLanguage: 'Choisir une langue',
+  postListing: 'Publier une annonce',
+  favorites: 'Favoris',
+  languages: { en: 'English', fr: 'Français' },
+  emptyHome: 'Aucune annonce dans cette ville pour le moment.',
+  menu: 'Menu',
+  footerTagline: 'Trouvez, louez et achetez un bien à Goma et à Kinshasa.',
+  footerExplore: 'Explorer',
+  footerCategories: 'Catégories',
+  footerCities: 'Villes',
+  footerFollow: 'Suivez-nous',
+  footerRights: 'Tous droits réservés',
+  emptyCategory: 'Aucune annonce dans cette catégorie pour le moment.',
+  noPhoto: 'Pas de photo',
+};

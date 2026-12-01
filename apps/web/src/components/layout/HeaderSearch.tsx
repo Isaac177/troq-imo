@@ -1,0 +1,29 @@
+'use client';
+
+import { Search } from 'lucide-react';
+import { Input } from '@mungini/ui-web';
+import { useHeaderSearch } from '@/hooks/layout/useHeaderSearch';
+
+type Props = { city: string };
+
+export default function HeaderSearch({ city }: Props) {
+  const view = useHeaderSearch(city);
+
+  return (
+    <form onSubmit={view.submit} role="search" className="flex h-9 min-w-0 flex-1 items-center overflow-hidden rounded-xl border-2 border-primary bg-background transition-shadow duration-200 ease-in-out focus-within:shadow-[0_0_0_3px_hsl(var(--primary)/0.15)] md:h-10">
+      <Search className="ml-3 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <Input
+        type="search"
+        value={view.term}
+        onChange={(event) => view.setTerm(event.target.value)}
+        placeholder={view.labels.placeholder}
+        aria-label={view.labels.placeholder}
+        className="h-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-2 focus-visible:ring-0"
+      />
+      <button type="submit" aria-label={view.labels.find} title={view.labels.find} className="flex h-full shrink-0 items-center gap-1 bg-primary px-3 text-body font-medium text-primary-foreground transition-colors duration-200 ease-in-out hover:bg-primary-hover md:px-5">
+        <span className="hidden sm:inline">{view.labels.find}</span>
+        <Search className="size-4 sm:hidden" aria-hidden="true" />
+      </button>
+    </form>
+  );
+}

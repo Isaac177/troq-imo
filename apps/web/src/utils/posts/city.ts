@@ -8,3 +8,5 @@ export const cityFromSegment = (segment: string): CityCode | null => {
 };
 
 export const segmentFromCity = (city: string) => (city === 'KIN' ? 'kin' : 'goma');
+
+export const CITY_COOKIE = 'mungini-city';

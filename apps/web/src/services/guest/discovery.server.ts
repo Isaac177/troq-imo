@@ -36,3 +36,8 @@ export const servedCities = async (): Promise<{ code: string; name: string }[]> 
     { code: 'KIN', name: 'Kinshasa' },
   ];
 };
+
+export const servedLanguages = async (): Promise<string[]> => {
+  const data = await load<string[]>('/api/public/languages', 'GOMA');
+  return data && data.length > 0 ? data : ['en', 'fr'];
+};

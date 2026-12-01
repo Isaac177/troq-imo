@@ -1,4 +1,78 @@
 @import '@mungini/theme/theme.css';
 @source "./src";
 
+:root {
+  interpolate-size: allow-keywords;
+  --motion-fast: 200ms;
+  --motion-base: 300ms;
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 html, body { min-height: 100%; margin: 0; }
+html { scroll-behavior: smooth; }
+
+.smooth-resize {
+  transition-property: width, height, min-height, max-height, padding, margin, gap, flex-basis, grid-template-columns, grid-template-rows, opacity, transform;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease);
+}
+
+.smooth-grid {
+  transition-property: grid-template-columns, grid-template-rows, gap, padding;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease);
+}
+
+.smooth-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-property: grid-template-rows, opacity;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease);
+}
+
+.smooth-collapse[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.smooth-collapse > * { min-height: 0; overflow: hidden; }
+
+.stagger-in > * {
+  animation: rise-in var(--motion-base) var(--motion-ease) both;
+}
+.stagger-in > *:nth-child(6n + 2) { animation-delay: 40ms; }
+.stagger-in > *:nth-child(6n + 3) { animation-delay: 80ms; }
+.stagger-in > *:nth-child(6n + 4) { animation-delay: 120ms; }
+.stagger-in > *:nth-child(6n + 5) { animation-delay: 160ms; }
+.stagger-in > *:nth-child(6n + 6) { animation-delay: 200ms; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .stagger-in > * { animation: none; }
+  .smooth-resize, .smooth-grid, .smooth-collapse { transition-duration: 1ms; }
+}
+
+.social-glyph > :not([stroke='none']) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.group:hover .social-glyph > :not([stroke='none']) {
+  animation: redraw 700ms var(--motion-ease);
+}
+
+@keyframes redraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .social-glyph > * { animation: none; }
+}

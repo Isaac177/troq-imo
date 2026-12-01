@@ -1,0 +1,25 @@
+export const guestShell = {
+  homeHeading: 'Properties for sale and rent',
+  allCategories: 'All categories',
+  offerKinds: 'Offers',
+  propertyTypes: 'Property types',
+  searchPlaceholder: 'Search by title or neighbourhood',
+  find: 'Find',
+  chooseCity: 'Choose a city',
+  chooseLanguage: 'Choose a language',
+  postListing: 'Post a listing',
+  favorites: 'Favourites',
+  languages: { en: 'English', fr: 'Français' },
+  emptyHome: 'No listing in this city yet.',
+  menu: 'Menu',
+  footerTagline: 'Find, rent and buy property in Goma and Kinshasa.',
+  footerExplore: 'Explore',
+  footerCategories: 'Categories',
+  footerCities: 'Cities',
+  footerFollow: 'Follow us',
+  footerRights: 'All rights reserved',
+  emptyCategory: 'No listing in this category yet.',
+  noPhoto: 'No photo',
+};
+
+export type GuestShellLocale = typeof guestShell;

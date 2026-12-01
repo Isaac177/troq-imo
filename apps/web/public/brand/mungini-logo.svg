@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 140" width="376" height="140" role="img" aria-label="Mungini">
+  <defs>
+    <linearGradient id="indigo" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="376" y2="124">
+      <stop offset="0" stop-color="#7A71F5"/>
+      <stop offset="0.5" stop-color="#5148D8"/>
+      <stop offset="1" stop-color="#3730B5"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD27A"/>
+      <stop offset="1" stop-color="#F2A93B"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .line { fill: none; stroke: url(#indigo); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) var(--d) forwards; }
+      .roof { stroke-width: 8; animation-duration: 0.9s; }
+      .big { animation-duration: 1s; }
+      .dot { fill: url(#amber); filter: url(#glow); opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) forwards, twinkle 4.5s ease-in-out calc(var(--d) + 1.5s) infinite; }
+      .logo { transform-box: fill-box; transform-origin: center bottom; animation: float 6s ease-in-out 3.2s infinite; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      @keyframes pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+      @keyframes twinkle { 0%, 100% { opacity: 1; } 45%, 55% { opacity: 0.4; } }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .line { animation: none; stroke-dashoffset: 0; }
+        .dot { animation: none; opacity: 1; transform: none; }
+        .logo { animation: none; }
+      }
+    </style>
+  </defs>
+  <g class="logo">
+    <path class="line roof" pathLength="1" style="--d: 0.1s" d="M8 53 L51 14 L94 53"/>
+    <path class="line big" pathLength="1" style="--d: 0.5s" d="M22 98 V58 L51 85 L80 58 V98"/>
+    <path class="line" pathLength="1" style="--d: 1.2s" d="M118 54 V82 A16 16 0 0 0 150 82"/>
+    <path class="line" pathLength="1" style="--d: 1.4s" d="M150 54 V98"/>
+    <path class="line" pathLength="1" style="--d: 1.6s" d="M170 54 V98"/>
+    <path class="line" pathLength="1" style="--d: 1.75s" d="M170 70 A16 16 0 0 1 202 70 V98"/>
+    <ellipse class="line" pathLength="1" style="--d: 1.95s" cx="238" cy="76" rx="17" ry="22"/>
+    <path class="line" pathLength="1" style="--d: 2.15s" d="M255 54 V102 Q255 120 236 120 Q226 120 220 114"/>
+    <path class="line" pathLength="1" style="--d: 2.3s" d="M278 54 V98"/>
+    <circle class="dot" cx="278" cy="31" r="6.5" style="--d: 2.6s"/>
+    <path class="line" pathLength="1" style="--d: 2.4s" d="M298 54 V98"/>
+    <path class="line" pathLength="1" style="--d: 2.5s" d="M298 70 A16 16 0 0 1 330 70 V98"/>
+    <path class="line" pathLength="1" style="--d: 2.6s" d="M358 54 V98"/>
+    <circle class="dot" cx="358" cy="31" r="6.5" style="--d: 2.9s"/>
+  </g>
+</svg>
