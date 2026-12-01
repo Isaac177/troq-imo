@@ -16,6 +16,7 @@ export const useOwners = () => {
   const term = useDebouncedValue(search, 250);
   const [page, setPage] = useState(1);
   const [items, setItems] = useState<AdminOwnerView[]>([]);
+  const [reloadKey, setReloadKey] = useState(0);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -46,7 +47,7 @@ export const useOwners = () => {
     return () => {
       active = false;
     };
-  }, [api, status, term, page, t]);
+  }, [api, status, term, page, t, reloadKey]);
 
   useEffect(() => {
     void api.reference().then((result) => {
@@ -78,6 +79,9 @@ export const useOwners = () => {
   };
 
   return {
+    reload: () => setReloadKey((value) => value + 1),
+    errorText: () => t('error'),
+    bulkReasons: { suspend: reference?.suspendReasons ?? [], reinstate: reference?.reinstateReasons ?? [] },
     status,
     setStatus,
     search,

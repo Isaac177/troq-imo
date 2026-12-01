@@ -1,7 +1,7 @@
 import type { SessionClient } from '@mungini/session';
 import { apiErrorCode } from '@mungini/session';
 import type {
-  PostActionResult, PostDecisionBody, PostDetail, PostPage, PostSummary, ReportDecisionBody, ReportDecisionResult, ReportPage, RequestResult,
+  PostActionResult, PostBulkBody, PostBulkResult, PostDecisionBody, PostDetail, PostPage, PostSummary, ReportDecisionBody, ReportDecisionResult, ReportPage, RequestResult,
   Revision, RevisionDecisionBody,
 } from '@/types/posts/posts';
 
@@ -37,6 +37,12 @@ export const getPost = async (client: SessionClient, offerId: string): Promise<R
 
 export const decidePost = async (client: SessionClient, offerId: string, body: PostDecisionBody): Promise<RequestResult<PostActionResult>> => {
   const response = await client.api.POST('/api/admin/offers/{offerId}/decide', { params: { path: { offerId } }, body });
+  if (response.error || !response.data) return fail(response.error);
+  return { data: response.data.data, error: null };
+};
+
+export const bulkDecidePosts = async (client: SessionClient, body: PostBulkBody): Promise<RequestResult<PostBulkResult>> => {
+  const response = await client.api.POST('/api/admin/offers/bulk-decision', { body });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };

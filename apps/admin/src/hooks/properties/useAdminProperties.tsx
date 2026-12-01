@@ -22,6 +22,7 @@ export const useAdminProperties = () => {
   const [status, setStatus] = useState('all');
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<AdminProperty[]>([]);
+  const [reloadKey, setReloadKey] = useState(0);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +53,7 @@ export const useAdminProperties = () => {
     return () => {
       active = false;
     };
-  }, [client, city, status, term, page, translate]);
+  }, [client, city, status, term, page, translate, reloadKey]);
 
   const name = (row: AdminProperty) => (french ? row.nameFr : row.nameEn) || row.nameEn || row.nameFr;
   const statusLabel = (value: string) => {
@@ -87,6 +88,9 @@ export const useAdminProperties = () => {
   ];
 
   return {
+    reload: () => setReloadKey((value) => value + 1),
+    errorText: () => translate('error'),
+    reasonOptions: ['SAFETY_CONCERN', 'POLICY_VIOLATION', 'OPERATOR_REQUEST', 'OTHER'].map((value) => ({ value, label: translate(`reasons.${value}`) })),
     search, setSearch, status, setStatus, page, setPage, pageSize: PAGE_SIZE, rows, total, loading, error, notice, columns,
     open: (row: AdminProperty) => navigate(`/properties/${encodeURIComponent(row.id)}`),
     statusLabel,

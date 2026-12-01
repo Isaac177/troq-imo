@@ -14,3 +14,5 @@ export type RequestResult<T> = { data: T | null; error: string | null };
 
 export type Revision = components['schemas']['OfferRevisionView'];
 export type RevisionDecisionBody = components['schemas']['OfferRevisionDecisionInput'];
+export type PostBulkBody = components['schemas']['BulkDecisionInput'];
+export type PostBulkResult = components['schemas']['BulkDecisionResult'];

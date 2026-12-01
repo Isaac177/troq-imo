@@ -152,6 +152,7 @@ pub struct PublicOfferDetail {
     pub deposit_months: Option<i16>,
     pub minimum_lease_months: Option<i16>,
     pub photos: Vec<OfferPhotoView>,
+    pub contact_mask: Option<String>,
 }
 
 impl PublicOfferRow {
@@ -247,6 +248,7 @@ impl PublicOfferRow {
             deposit_months: self.deposit_months,
             minimum_lease_months: self.minimum_lease_months,
             photos,
+            contact_mask: None,
         }
     }
 }

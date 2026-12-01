@@ -4082,6 +4082,115 @@
         ],
         "type": "object"
       },
+      "BulkDecisionInput": {
+        "properties": {
+          "decision": {
+            "type": "string"
+          },
+          "guidance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/BulkOfferTarget"
+            },
+            "type": "array"
+          },
+          "reasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "decision",
+          "offers"
+        ],
+        "type": "object"
+      },
+      "BulkDecisionItem": {
+        "properties": {
+          "errorCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "ok"
+        ],
+        "type": "object"
+      },
+      "BulkDecisionResult": {
+        "properties": {
+          "failed": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BulkDecisionItem"
+            },
+            "type": "array"
+          },
+          "requested": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "succeeded": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requested",
+          "succeeded",
+          "failed",
+          "items"
+        ],
+        "type": "object"
+      },
+      "BulkOfferTarget": {
+        "properties": {
+          "expectedVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "expectedVersion"
+        ],
+        "type": "object"
+      },
       "BulkRestrictionInput": {
         "properties": {
           "idempotencyKey": {
@@ -8917,6 +9026,51 @@
               "origin",
               "version",
               "createdAt"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_BulkDecisionResult": {
+        "properties": {
+          "data": {
+            "properties": {
+              "failed": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "items": {
+                "items": {
+                  "$ref": "#/components/schemas/BulkDecisionItem"
+                },
+                "type": "array"
+              },
+              "requested": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "succeeded": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "requested",
+              "succeeded",
+              "failed",
+              "items"
             ],
             "type": "object"
           },
@@ -22507,6 +22661,12 @@
               "city": {
                 "type": "string"
               },
+              "contactMask": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "depositMonths": {
                 "format": "int32",
                 "type": [
@@ -31827,6 +31987,12 @@
           },
           "city": {
             "type": "string"
+          },
+          "contactMask": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "depositMonths": {
             "format": "int32",
@@ -42373,6 +42539,61 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Envelope_Page_AdminOfferItem"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/admin/offers/bulk-decision": {
+      "post": {
+        "operationId": "admin_offers_bulk_decide",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkDecisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_BulkDecisionResult"
                 }
               }
             },

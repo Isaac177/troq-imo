@@ -151,3 +151,13 @@ pub async fn amenities(
     .fetch_all(pool)
     .await?)
 }
+
+pub async fn owner_whatsapp(pool: &PgPool, offer_id: &str) -> Result<Option<String>> {
+    Ok(sqlx::query_scalar::<_, Option<String>>(
+        "SELECT h.whatsapp_number FROM offers o JOIN owners h ON h.id = o.owner_id WHERE o.id = $1",
+    )
+    .bind(offer_id)
+    .fetch_optional(pool)
+    .await?
+    .flatten())
+}

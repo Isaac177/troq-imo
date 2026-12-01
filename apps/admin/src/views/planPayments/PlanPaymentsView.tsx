@@ -1,9 +1,12 @@
+import BulkLayer from '@/components/bulk/BulkLayer';
+import { usePaymentsBulk } from '@/hooks/bulk/usePaymentsBulk';
 import { EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
 import PaymentDialog from '@/components/plans/PaymentDialog';
 import { usePayments } from '@/hooks/plans/usePayments';
 
 export default function PlanPaymentsView() {
   const view = usePayments();
+  const bulk = usePaymentsBulk(view);
   const t = view.labels.t;
   return (
     <>
@@ -15,6 +18,7 @@ export default function PlanPaymentsView() {
           <Select options={view.statusOptions} value={view.status} onValueChange={view.setStatus} ariaLabel={t('status')} />
         </div>
         <PagedTable
+          selection={bulk.selection}
           rows={view.rows}
           columns={view.columns}
           getRowId={(row) => row.id}
@@ -27,6 +31,7 @@ export default function PlanPaymentsView() {
           loading={view.loading}
           emptyState={<EmptyState title={t('paymentsEmpty')} />}
         />
+        <BulkLayer layer={bulk.layer} />
       </Section>
       <PaymentDialog view={view} />
     </>

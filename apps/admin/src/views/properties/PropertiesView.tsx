@@ -1,9 +1,12 @@
+import BulkLayer from '@/components/bulk/BulkLayer';
+import { usePropertiesBulk } from '@/hooks/bulk/usePropertiesBulk';
 import { Search } from 'lucide-react';
 import { EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
 import { useAdminProperties } from '@/hooks/properties/useAdminProperties';
 
 export default function PropertiesView() {
   const view = useAdminProperties();
+  const bulk = usePropertiesBulk(view);
   return (
     <>
       <Section
@@ -22,6 +25,7 @@ export default function PropertiesView() {
       >
         {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
         <PagedTable
+          selection={bulk.selection}
           rows={view.rows}
           columns={view.columns}
           getRowId={(row) => row.id}
@@ -34,6 +38,7 @@ export default function PropertiesView() {
           onRowClick={view.open}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
+        <BulkLayer layer={bulk.layer} />
       </Section>
     </>
   );

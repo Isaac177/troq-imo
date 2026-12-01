@@ -29,6 +29,7 @@ export const usePostQueue = () => {
   const [summary, setSummary] = useState<PostSummary | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const timezone = useCityTimezone();
 
   useEffect(() => {
@@ -58,7 +59,7 @@ export const usePostQueue = () => {
     return () => {
       active = false;
     };
-  }, [client, city, status, offerKind, q, page]);
+  }, [client, city, status, offerKind, q, page, reloadKey]);
 
   const count = (code: string) => summary?.byStatus.find((item) => item.status === code)?.total ?? 0;
 
@@ -110,6 +111,8 @@ export const usePostQueue = () => {
     error,
     columns,
     open: (row: PostItem) => navigate(`/posts/${encodeURIComponent(row.id)}`),
+    reload: () => setReloadKey((value) => value + 1),
+    query: { status: status === 'all' ? '' : status, offerKind: offerKind === 'all' ? '' : offerKind, q },
     pending: count('PENDING'),
     live: count('LIVE'),
     openReports: summary?.reportsOpen ?? 0,

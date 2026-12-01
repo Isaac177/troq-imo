@@ -118,6 +118,8 @@ export const useCreditPurchases = () => {
   ];
 
   return {
+    reload: () => setReload((value) => value + 1),
+    errorText: labels.error,
     labels, t, status, setStatus, search, setSearch, rows, total, page, setPage, pageSize: PAGE_SIZE, loading, error, notice, columns,
     statusOptions: [{ value: 'all', label: t('allStatuses') }, ...STATUSES.map((value) => ({ value, label: labels.status(value) }))],
     selected,

@@ -1,9 +1,12 @@
+import BulkLayer from '@/components/bulk/BulkLayer';
+import { useNotificationsBulk } from '@/hooks/bulk/useNotificationsBulk';
 import { BellOff, CheckCheck } from 'lucide-react';
 import { Badge, Button, EmptyState, PagedTable, Section, SegmentedControl, Num } from '@mungini/ui-web';
 import { useAdminNotifications } from '@/hooks/notifications/useAdminNotifications';
 
 export default function NotificationsView() {
   const view = useAdminNotifications();
+  const bulk = useNotificationsBulk(view);
   return (
     <Section
       title={view.labels.title}
@@ -34,6 +37,7 @@ export default function NotificationsView() {
       {view.actionError ? <p role="alert" className="text-label text-destructive">{view.actionError}</p> : null}
       {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
       <PagedTable
+          selection={bulk.selection}
         rows={view.rows}
         columns={view.columns}
         getRowId={(row) => row.id}
@@ -47,6 +51,7 @@ export default function NotificationsView() {
         onRowClick={view.open}
         emptyState={<EmptyState title={view.emptyTitle} description={view.emptyHint} icon={<BellOff />} />}
       />
-    </Section>
+      <BulkLayer layer={bulk.layer} />
+      </Section>
   );
 }

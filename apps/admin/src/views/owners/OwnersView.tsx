@@ -1,3 +1,5 @@
+import BulkLayer from '@/components/bulk/BulkLayer';
+import { useOwnersBulk } from '@/hooks/bulk/useOwnersBulk';
 import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
@@ -7,6 +9,7 @@ import type { AdminOwnerView } from '@/services/admin/admin.api';
 
 export default function OwnersView() {
   const view = useOwners();
+  const bulk = useOwnersBulk(view);
 
   const columns: TableColumn<AdminOwnerView>[] = [
     {
@@ -84,6 +87,7 @@ export default function OwnersView() {
       >
         {view.error ? <p className="text-label text-destructive">{view.error}</p> : null}
         <PagedTable
+          selection={bulk.selection}
           rows={view.items}
           columns={columns}
           getRowId={(row) => row.id}
@@ -96,6 +100,7 @@ export default function OwnersView() {
           onRowClick={(row) => view.open(row)}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
+        <BulkLayer layer={bulk.layer} />
       </Section>
 
       <Dialog

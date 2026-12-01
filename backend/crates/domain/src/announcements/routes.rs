@@ -6,6 +6,7 @@ use kernel::KernelState;
 use super::engagement;
 use super::facets;
 use super::handler_admin::{self, summary};
+use super::handler_admin_bulk;
 use super::handler_admin_reports;
 use super::handler_guest;
 use super::handler_owner;
@@ -170,6 +171,7 @@ where
     Router::new()
         .route("/offers", get(handler_admin::list::<S>))
         .route("/offers/summary", get(summary::<S>))
+        .route("/offers/bulk-decision", post(handler_admin_bulk::bulk_decide::<S>))
         .route("/offers/:offer_id", get(handler_admin::detail::<S>))
         .route("/offers/:offer_id/decide", post(handler_admin::decide::<S>))
         .route(

@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { I18nextProvider, createI18n } from '@mungini/i18n';
+import { ToastViewport } from '@mungini/ui-web';
 import { SessionProvider } from '@mungini/session';
 import { sessionClient } from '@/services/session/sessionClient';
 import DeviceProvider from '@/components/app/DeviceProvider';
@@ -20,6 +21,7 @@ export default function AppProviders({ children, language }: AppProvidersProps) 
       <UiCopyBridge>
         <SessionProvider client={sessionClient}>
           <DeviceProvider>{children}</DeviceProvider>
+          <ToastViewport />
         </SessionProvider>
       </UiCopyBridge>
     </I18nextProvider>

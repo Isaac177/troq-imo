@@ -90,6 +90,8 @@ export const useListingQueue = () => {
   ];
 
   return {
+    reasonOptions: ['CONTENT_INCOMPLETE', 'MEDIA_UNSUITABLE', 'DESCRIPTION_MISLEADING', 'LOCATION_UNCLEAR', 'POLICY_MISSING', 'OTHER'].map((value) => ({ value, label: translate(`reasonCodes.${value}`) })),
+    errorText: (code: string | null) => { const key = `errors.${code ?? ''}`; const text = translate(key); return text === key ? translate('error') : text; },
     status, setStatus,
     page, setPage, pageSize: PAGE_SIZE, rows, total, loading, error, notice, columns,
     selected, setSelected,

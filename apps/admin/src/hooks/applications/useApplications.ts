@@ -11,11 +11,12 @@ export const useApplications = () => {
   const translate = t as unknown as (key: string) => string;
   const { client } = useSession();
   const api = useMemo(() => adminApi(client), [client]);
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState('PENDING_REVIEW');
   const [search, setSearch] = useState('');
   const term = useDebouncedValue(search, 250);
   const [page, setPage] = useState(1);
   const [items, setItems] = useState<AdminApplicationView[]>([]);
+  const [reloadKey, setReloadKey] = useState(0);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,7 +48,7 @@ export const useApplications = () => {
     return () => {
       active = false;
     };
-  }, [api, status, term, page, t]);
+  }, [api, status, term, page, t, reloadKey]);
 
   useEffect(() => {
     void api.reference().then((result) => {
@@ -99,6 +100,9 @@ export const useApplications = () => {
   const reasons = decision === 'APPROVE' ? reference?.approveReasons ?? [] : decision === 'REJECT' ? reference?.rejectReasons ?? [] : [];
 
   return {
+    reload: () => setReloadKey((value) => value + 1),
+    errorText: () => t('error'),
+    bulkReasons: { approve: reference?.approveReasons ?? [], reject: reference?.rejectReasons ?? [] },
     status,
     setStatus,
     search,

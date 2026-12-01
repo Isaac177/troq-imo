@@ -124,6 +124,8 @@ export const usePayments = () => {
   ];
 
   return {
+    reload: () => setReload((value) => value + 1),
+    errorText: labels.error,
     labels,
     status,
     setStatus,

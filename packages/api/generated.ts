@@ -1279,6 +1279,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/offers/bulk-decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_offers_bulk_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/offers/summary": {
         parameters: {
             query?: never;
@@ -7004,6 +7020,29 @@ export interface components {
             unitTypeId?: string | null;
             version: number;
         };
+        BulkDecisionInput: {
+            decision: string;
+            guidance?: string | null;
+            offers: components["schemas"]["BulkOfferTarget"][];
+            reasonCode?: string | null;
+        };
+        BulkDecisionItem: {
+            errorCode?: string | null;
+            id: string;
+            ok: boolean;
+            status?: string | null;
+            version?: number | null;
+        };
+        BulkDecisionResult: {
+            failed: number;
+            items: components["schemas"]["BulkDecisionItem"][];
+            requested: number;
+            succeeded: number;
+        };
+        BulkOfferTarget: {
+            expectedVersion: number;
+            id: string;
+        };
         BulkRestrictionInput: {
             idempotencyKey?: string | null;
             operations: components["schemas"]["RestrictionOperation"][];
@@ -8063,6 +8102,16 @@ export interface components {
                 startDate: string;
                 unitTypeId?: string | null;
                 version: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_BulkDecisionResult: {
+            data: {
+                failed: number;
+                items: components["schemas"]["BulkDecisionItem"][];
+                requested: number;
+                succeeded: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -10947,6 +10996,7 @@ export interface components {
                 bedrooms?: number | null;
                 buildingCondition?: string | null;
                 city: string;
+                contactMask?: string | null;
                 depositMonths?: number | null;
                 descriptionEn: string;
                 descriptionFr: string;
@@ -12953,6 +13003,7 @@ export interface components {
             bedrooms?: number | null;
             buildingCondition?: string | null;
             city: string;
+            contactMask?: string | null;
             depositMonths?: number | null;
             descriptionEn: string;
             descriptionFr: string;
@@ -17521,6 +17572,45 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_Page_AdminOfferItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_offers_bulk_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkDecisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_BulkDecisionResult"];
                 };
             };
             400: {

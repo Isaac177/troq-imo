@@ -54,3 +54,5 @@ export { adminAssistantPricing } from './adminAssistantPricing';
 export { adminAssistantConsumption } from './adminAssistantConsumption';
 export { guestShell } from './guestShell';
 export { guestFilters } from './guestFilters';
+export { guestPost } from './guestPost';
+export { adminBulk } from './adminBulk';

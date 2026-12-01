@@ -1,0 +1,8 @@
+export const MODERATION_REASONS = ['CONTENT_INCOMPLETE', 'MEDIA_UNSUITABLE', 'PRICE_UNREALISTIC', 'WRONG_CATEGORY', 'DUPLICATE', 'PROHIBITED_ITEM', 'OTHER'];
+
+export const BULK_ACTIONS = ['APPROVED', 'CHANGES_REQUESTED', 'REJECTED'] as const;
+
+export type BulkAction = (typeof BULK_ACTIONS)[number];
+
+export const BULK_CHUNK = 200;
+export const SELECT_ALL_LIMIT = 1000;

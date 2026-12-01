@@ -1,11 +1,14 @@
 mod admin_view;
+mod bulk_types;
 mod clear_fields;
+mod contact_mask;
 mod engagement;
 mod events;
 mod extract;
 mod facets;
 mod features;
 mod handler_admin;
+mod handler_admin_bulk;
 mod handler_admin_reports;
 mod handler_guest;
 mod handler_owner;
@@ -44,6 +47,7 @@ mod routes;
 mod search;
 mod service;
 mod service_admin;
+mod service_bulk;
 mod service_create;
 mod service_lifecycle;
 mod service_public;
@@ -159,6 +163,7 @@ where
         handler_admin::summary,
         handler_admin::detail,
         handler_admin::decide,
+        handler_admin_bulk::bulk_decide,
         handler_admin_reports::list,
         handler_admin_reports::decide
     ),
@@ -192,6 +197,10 @@ where
         admin_view::AdminKindSummary,
         admin_view::AdminStatusCount,
         admin_view::AdminOffersSummary,
+        bulk_types::BulkOfferTarget,
+        bulk_types::BulkDecisionInput,
+        bulk_types::BulkDecisionItem,
+        bulk_types::BulkDecisionResult,
         admin_view::AdminReportItem,
         admin_view::OfferReportCreated,
         admin_view::OfferReportDecision,

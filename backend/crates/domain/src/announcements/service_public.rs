@@ -6,6 +6,7 @@ use kernel::paging::{Page, PageRequest};
 use super::media_service;
 use super::messages::OFFER_NOT_FOUND;
 use super::public_view::{OfferPhotoView, PublicOfferDetail, PublicOfferItem};
+use super::contact_mask::mask_number;
 use super::facets::FilterSet;
 use super::query_public;
 use super::types::PublicOfferQuery;
@@ -51,5 +52,9 @@ pub async fn detail(kernel: &Kernel, city: City, offer_id: &str) -> Result<Publi
     }
     let codes: Vec<String> = serde_json::from_value(row.amenities.clone()).unwrap_or_default();
     let amenities = query_public::amenities(kernel.db.pool(), &codes).await?;
-    Ok(row.into_detail(views, amenities))
+    let mut detail = row.into_detail(views, amenities);
+    detail.contact_mask = query_public::owner_whatsapp(kernel.db.pool(), offer_id)
+        .await?
+        .and_then(|number| mask_number(&number));
+    Ok(detail)
 }

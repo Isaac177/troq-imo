@@ -1,10 +1,25 @@
 import { Clock, Flag, Megaphone } from 'lucide-react';
 import { EmptyState, Input, PagedTable, Section, Select, StatCard } from '@mungini/ui-web';
+import PostBulkBar from '@/components/posts/PostBulkBar';
+import PostBulkDialog from '@/components/posts/PostBulkDialog';
+import PostSelectAll from '@/components/posts/PostSelectAll';
+import { usePostBulk } from '@/hooks/posts/usePostBulk';
 import { usePostQueue } from '@/hooks/posts/usePostQueue';
+import { usePostSelection } from '@/hooks/posts/usePostSelection';
 
 export default function PostsView() {
   const view = usePostQueue();
+  const picks = usePostSelection(view.rows, view.total, view.query, view.status === 'PENDING');
+  const bulk = usePostBulk({
+    chosen: picks.chosen,
+    onSettled: (succeeded) => {
+      picks.remove(succeeded);
+      view.reload();
+    },
+  });
   const t = view.labels.t;
+  const formatted = view.labels.format(view.total);
+
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <Section title={t('title')} description={t('subtitle')}>
@@ -19,11 +34,13 @@ export default function PostsView() {
           <Select options={view.statusOptions} value={view.status} onValueChange={view.setStatus} ariaLabel={t('status')} />
           <Select options={view.kindOptions} value={view.offerKind} onValueChange={view.setOfferKind} ariaLabel={t('kind')} />
         </div>
+        {picks.canSelectAll ? <PostSelectAll label={t('bulkSelectAll', { total: formatted })} note={t('bulkSelectedPage')} busyLabel={t('bulkGathering')} busy={picks.gathering} onSelect={() => void picks.selectAllMatching()} /> : null}
         <PagedTable
           rows={view.rows}
           columns={view.columns}
           getRowId={(row) => row.id}
           onRowClick={view.open}
+          selection={picks.selection}
           page={view.page}
           pageSize={view.pageSize}
           total={view.total}
@@ -32,7 +49,9 @@ export default function PostsView() {
           loading={view.loading}
           emptyState={<EmptyState title={t('empty')} />}
         />
+        <PostBulkBar count={picks.count} onClear={picks.clear} onAction={bulk.open} labels={{ approve: t('bulkApprove'), changes: t('bulkRequestChanges'), reject: t('bulkReject') }} />
       </Section>
+      <PostBulkDialog view={bulk} />
     </div>
   );
 }

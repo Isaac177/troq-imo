@@ -5,10 +5,11 @@ import { decidePost, decideRevision, getPost, getRevision } from '@/services/pos
 import type { PostDetail, Revision } from '@/types/posts/posts';
 import { usePostContent } from '@/hooks/posts/usePostContent';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
+import { MODERATION_REASONS } from '@/utils/posts/moderation';
 
 const DECISIONS = ['APPROVED', 'CHANGES_REQUESTED', 'REJECTED'];
 const REVISION_DECISIONS = ['APPROVED', 'REJECTED'];
-const REASONS = ['CONTENT_INCOMPLETE', 'MEDIA_UNSUITABLE', 'PRICE_UNREALISTIC', 'WRONG_CATEGORY', 'DUPLICATE', 'PROHIBITED_ITEM', 'OTHER'];
+const REASONS = MODERATION_REASONS;
 
 type Props = { offerId: string | null };
 

@@ -1,9 +1,9 @@
 import { useTranslation } from '@mungini/i18n';
-import { formatCdf } from '@mungini/utils';
+import { formatCdf, formatNumber } from '@mungini/utils';
 
 export const usePostLabels = () => {
   const { t, i18n } = useTranslation('adminPosts');
-  const translate = t as unknown as (key: string) => string;
+  const translate = t as unknown as (key: string, options?: Record<string, string>) => string;
   const lookup = (prefix: string, code: string | null | undefined) => {
     if (!code) return '';
     const key = `${prefix}.${code}`;
@@ -13,6 +13,7 @@ export const usePostLabels = () => {
   return {
     t: translate,
     language: i18n.language,
+    format: (value: number) => formatNumber(value, i18n.language),
     status: (code: string) => lookup('statuses', code),
     reportStatus: (code: string) => lookup('reportStatuses', code),
     kind: (code: string) => lookup('kinds', code),

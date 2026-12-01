@@ -1,3 +1,5 @@
+import BulkLayer from '@/components/bulk/BulkLayer';
+import { useApplicationsBulk } from '@/hooks/bulk/useApplicationsBulk';
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
@@ -7,6 +9,7 @@ import { useApplicationColumns } from '@/hooks/applications/useApplicationColumn
 
 export default function ApplicationsView() {
   const view = useApplications();
+  const bulk = useApplicationsBulk(view);
 
   const columns = useApplicationColumns(view);
 
@@ -46,6 +49,7 @@ export default function ApplicationsView() {
       >
         {view.error ? <p className="text-label text-destructive">{view.error}</p> : null}
         <PagedTable
+          selection={bulk.selection}
           rows={view.items}
           columns={columns}
           getRowId={(row) => row.id}
@@ -58,6 +62,7 @@ export default function ApplicationsView() {
           onRowClick={(row) => void view.open(row)}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
+        <BulkLayer layer={bulk.layer} />
       </Section>
 
       <Dialog

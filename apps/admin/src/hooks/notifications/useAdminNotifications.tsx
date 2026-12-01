@@ -203,6 +203,8 @@ export const useAdminNotifications = () => {
   ];
 
   return {
+    reload: () => setRefreshKey((value) => value + 1),
+    errorText: () => translate('error'),
     rows,
     columns,
     filter,

@@ -1,9 +1,12 @@
+import BulkLayer from '@/components/bulk/BulkLayer';
+import { useReportsBulk } from '@/hooks/bulk/useReportsBulk';
 import { EmptyState, PagedTable, Section, Select } from '@mungini/ui-web';
 import ReportDialog from '@/components/posts/ReportDialog';
 import { useReportQueue } from '@/hooks/posts/useReportQueue';
 
 export default function PostReportsView() {
   const view = useReportQueue();
+  const bulk = useReportsBulk(view);
   const t = view.labels.t;
   return (
     <>
@@ -15,6 +18,7 @@ export default function PostReportsView() {
           <Select options={view.reasonOptions} value={view.reasonCode} onValueChange={view.setReasonCode} ariaLabel={t('reportReason')} />
         </div>
         <PagedTable
+          selection={bulk.selection}
           rows={view.rows}
           columns={view.columns}
           getRowId={(row) => row.id}
@@ -27,6 +31,7 @@ export default function PostReportsView() {
           loading={view.loading}
           emptyState={<EmptyState title={t('reportsEmpty')} />}
         />
+        <BulkLayer layer={bulk.layer} />
       </Section>
       <ReportDialog view={view} />
     </>
