@@ -4,7 +4,7 @@ use kernel::{City, Kernel, Page, Result};
 use sqlx::{Postgres, QueryBuilder};
 
 use super::reasons::ensure_status;
-use super::types::{ClaimFilter, ClaimRow, ClaimSummary};
+use super::types::{ClaimDbRow, ClaimFilter, ClaimRow, ClaimSummary};
 use crate::reservations::support::{escape_like, paging};
 
 const FROM_SQL: &str = r#" FROM stay_cases c
@@ -14,7 +14,8 @@ const FROM_SQL: &str = r#" FROM stay_cases c
    LEFT JOIN stay_claim_decisions d ON d."caseId" = c.id
    WHERE c."caseType" = 'DAMAGE_CLAIM'"#;
 
-const SELECT_SQL: &str = r#"SELECT c.id AS case_id, r.reference AS reservation_reference, c."operatorId" AS operator_id,
+const SELECT_SQL: &str = r#"SELECT c.id AS case_id, c.city_id, c.record_number, r.record_number AS reservation_record_number,
+        c."operatorId" AS operator_id,
         o.display_name AS operator_name, p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr,
         (SELECT g."fullName" FROM stay_reservation_items i
            JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
@@ -50,7 +51,7 @@ fn push<'a>(builder: &mut QueryBuilder<'a, Postgres>, city: City, filter: &'a Cl
     if let Some(search) = filter.search.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
         let pattern = format!("%{}%", escape_like(search));
         builder
-            .push(" AND (r.reference ILIKE ")
+            .push(" AND ('R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') ILIKE ")
             .push_bind(pattern.clone())
             .push(r#" ESCAPE '\' OR o.display_name ILIKE "#)
             .push_bind(pattern)
@@ -73,8 +74,8 @@ pub async fn list(kernel: &Kernel, actor: &Actor, filter: ClaimFilter) -> Result
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let items = builder.build_query_as::<ClaimRow>().fetch_all(pool).await?;
-    Ok(Page::new(items, total, page))
+    let items = builder.build_query_as::<ClaimDbRow>().fetch_all(pool).await?;
+    Ok(Page::new(items.into_iter().map(ClaimRow::from).collect(), total, page))
 }
 
 pub async fn summary(kernel: &Kernel, actor: &Actor, filter: ClaimFilter) -> Result<ClaimSummary> {

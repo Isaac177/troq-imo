@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Upload } from 'lucide-react';
 import { Button, EmptyState, Input, Section, Select } from '@mungini/ui-web';
@@ -18,6 +18,7 @@ export default function OnboardingView() {
               <div>
                 <p className={cn(textTones.identity, 'text-body font-medium')}>{view.application.displayName}</p>
                 <p className="text-label text-muted-foreground">{view.labels.status(view.application.status)}</p>
+                <RecordNumber value={view.application.recordNumber} />
               </div>
               <div className="flex gap-2">
                 {view.application.status === 'PENDING_REVIEW' ? (

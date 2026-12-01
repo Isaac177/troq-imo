@@ -4,7 +4,7 @@ import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
+import { RecordNumber, useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { formatCdf, formatDateTime } from '@mungini/utils';
 import { listCities, listCases } from '@/services/cases/cases.api';
 import type { AdminCase } from '@/types/cases/cases';
@@ -73,7 +73,8 @@ export const useAdminCases = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{translate(`types.${row.caseType}`)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.operatorName}{row.reservationReference ? ` · ${row.reservationReference}` : ''}</p>
+          <p className="truncate text-label text-muted-foreground">{row.operatorName}{row.reservationRecordNumber ? ` · ${row.reservationRecordNumber}` : ''}</p>
+          <RecordNumber value={row.recordNumber} />
           <p className="truncate text-label text-muted-foreground sm:hidden">{translate(`states.${row.state}`)}</p>
         </div>
       ),

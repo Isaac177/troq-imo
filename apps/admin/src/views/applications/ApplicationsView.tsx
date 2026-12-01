@@ -1,6 +1,6 @@
 import BulkLayer from '@/components/bulk/BulkLayer';
 import { useApplicationsBulk } from '@/hooks/bulk/useApplicationsBulk';
-import { cn } from '@mungini/ui-web';
+import { cn, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
 import { Button, Dialog, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
@@ -104,6 +104,7 @@ export default function ApplicationsView() {
         }
       >
         <div className="flex flex-col gap-4">
+          {view.selected ? <RecordNumber value={view.selected.recordNumber} /> : null}
           <div>
             <p className="text-label text-muted-foreground">{view.labels.documents}</p>
             {view.selected && view.selected.documents.length > 0 ? (

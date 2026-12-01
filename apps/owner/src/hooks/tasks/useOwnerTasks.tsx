@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { textTones, type StatusTone } from '@mungini/theme/tones';
-import { cn, StatusDot, type SelectOption, type TableColumn } from '@mungini/ui-web';
+import { cn, RecordNumber, StatusDot, type SelectOption, type TableColumn } from '@mungini/ui-web';
 import { formatDateTime } from '@mungini/utils';
 import TaskRowActions from '@/components/tasks/TaskRowActions';
 import { useTaskCreate } from '@/hooks/tasks/useTaskCreate';
@@ -196,7 +196,12 @@ export const useOwnerTasks = () => {
     {
       key: 'task',
       header: translate('colTask'),
-      cell: (row) => <span className={cn(textTones.identity, 'font-medium')}>{typeLabel(row.taskType)}</span>,
+      cell: (row) => (
+        <div className="min-w-0">
+          <span className={cn(textTones.identity, 'block font-medium')}>{typeLabel(row.taskType)}</span>
+          <RecordNumber value={row.recordNumber} />
+        </div>
+      ),
     },
     {
       key: 'state',

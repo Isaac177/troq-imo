@@ -32,6 +32,7 @@ type AdminRow = (
     Option<DateTime<Utc>>,
     Option<String>,
     DateTime<Utc>,
+    String,
 );
 
 pub(super) fn request(filter: &ApplicationFilter) -> Result<PageRequest> {
@@ -58,7 +59,7 @@ pub async fn list_applications(
     push_filters(&mut count, status, search.as_deref());
     let total: i64 = count.build_query_scalar().fetch_one(pool).await?;
     let mut query = QueryBuilder::<Postgres>::new(
-        r#"SELECT a.id, a.applicant_user_id, u.first_name, u.last_name, COALESCE(u.email, u.phone, ''), a.city_id, a.display_name, a.kind, a.status, a.reason_code, a.submitted_at, a.decided_at, a.owner_id, a.created_at FROM owner_applications a JOIN identity_users u ON u.id = a.applicant_user_id WHERE a.city_id = "#,
+        r#"SELECT a.id, a.applicant_user_id, u.first_name, u.last_name, COALESCE(u.email, u.phone, ''), a.city_id, a.display_name, a.kind, a.status, a.reason_code, a.submitted_at, a.decided_at, a.owner_id, a.created_at, 'J' || CASE a.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(a.record_number::text, 5, '0') AS record_number FROM owner_applications a JOIN identity_users u ON u.id = a.applicant_user_id WHERE a.city_id = "#,
     );
     query.push_bind(actor.city.code());
     push_filters(&mut query, status, search.as_deref());
@@ -75,6 +76,7 @@ pub async fn list_applications(
                 .join(" ");
             AdminApplicationView {
                 id: row.0,
+                record_number: row.14,
                 applicant_user_id: row.1,
                 applicant_name: (!name.is_empty()).then_some(name),
                 applicant_email: (!row.4.is_empty()).then_some(row.4),
@@ -148,11 +150,13 @@ pub async fn decide(pool: &PgPool, actor: &Actor, id: &str, input: OwnerDecision
     let owner_id = if approve {
         pending_documents(&mut tx, id).await?;
         let owner_id = new_id("owner");
-        sqlx::query("INSERT INTO owners (id, city_id, display_name, kind, status) VALUES ($1, $2, $3, $4, 'ACTIVE')")
+        let issued = kernel::numbering::issue(&mut tx, kernel::numbering::NumberScope::Owner, actor.city).await?;
+        sqlx::query("INSERT INTO owners (id, city_id, display_name, kind, status, record_number) VALUES ($1, $2, $3, $4, 'ACTIVE', $5)")
             .bind(&owner_id)
             .bind(actor.city.code())
             .bind(&row.1)
             .bind(&row.2)
+            .bind(issued.value)
             .execute(&mut *tx)
             .await?;
         sqlx::query("INSERT INTO owner_members (id, owner_id, user_id, is_primary, status) VALUES ($1, $2, $3, true, 'ACTIVE')")

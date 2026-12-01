@@ -1,5 +1,5 @@
 'use client';
-import { cn, Num } from '@mungini/ui-web';
+import { cn, Num, RecordNumber } from '@mungini/ui-web';
 import SignInPrompt from '@/components/auth/SignInPrompt';
 import { textTones } from '@mungini/theme/tones';
 
@@ -28,7 +28,7 @@ export const TripDetailView = ({ reservationId }: Props) => {
             {view.stateInfo ? <p className="text-label text-muted-foreground">{view.stateInfo}</p> : null}
           </div>
           <dl className="grid grid-cols-1 gap-4 rounded-card border border-border bg-card p-4 text-body sm:grid-cols-2">
-            <div><dt className="text-muted-foreground">{view.labels.reference}</dt><dd className={textTones.identity}>{view.trip.reference}</dd></div>
+            <div><dt className="text-muted-foreground">{view.labels.reference}</dt><dd><RecordNumber value={view.trip.recordNumber} /></dd></div>
             <div><dt className="text-muted-foreground">{view.labels.status}</dt><dd>{view.state}</dd></div>
             <div><dt className="text-muted-foreground">{view.labels.checkIn}</dt><dd className="text-muted-foreground">{view.checkIn}</dd></div>
             <div><dt className="text-muted-foreground">{view.labels.checkOut}</dt><dd className="text-muted-foreground">{view.checkOut}</dd></div>

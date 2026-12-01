@@ -2,6 +2,7 @@ use chrono::{Duration, Utc};
 use kernel::audit::{self, AuditEntry};
 use kernel::auth::Actor;
 use kernel::ids::new_id;
+use kernel::numbering::{self, NumberScope};
 use kernel::permissions::names::RESERVATIONS_WRITE;
 use kernel::{Error, Kernel, Result};
 use serde_json::json;
@@ -138,10 +139,12 @@ async fn create_proposal(kernel: &Kernel, actor: &Actor, reservation: Reservatio
         return Err(Error::conflict(AMENDMENT_RESERVATION_CHANGED));
     }
     queries::close_stale_amendments(&mut tx, &reservation.id, reservation.version).await?;
+    let issued = numbering::issue(&mut tx, NumberScope::Amendment, city).await?;
     let inserted = queries::insert_amendment(
         &mut tx,
         &NewAmendment {
             id: &amendment_id,
+            record_number: issued.value,
             city,
             reservation_id: &reservation.id,
             original_version: reservation.version,
@@ -181,6 +184,7 @@ async fn create_proposal(kernel: &Kernel, actor: &Actor, reservation: Reservatio
     tx.commit().await?;
     Ok(AmendmentProposal {
         id: amendment_id,
+        record_number: issued.display,
         reservation_id: reservation.id,
         state: "PROPOSED".into(),
         check_in: input.check_in,

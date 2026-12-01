@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
+import { Button, RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { X } from 'lucide-react';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
@@ -124,6 +124,7 @@ export const useAssistantCredits = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className="tabular-nums">{number.format(row.credits)}</p>
+          <RecordNumber value={row.recordNumber} />
           <div className="text-label sm:hidden"><StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} /></div>
         </div>
       ),

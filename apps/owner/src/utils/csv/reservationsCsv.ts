@@ -46,7 +46,7 @@ export const buildReservationsCsv = (rows: OwnerReservation[], context: Reservat
     context.headings.net,
   ]);
   const body = rows.map((row) => line([
-    row.reference,
+    row.recordNumber,
     row.propertyName,
     row.unitTypeName,
     row.guest?.fullName ?? '',

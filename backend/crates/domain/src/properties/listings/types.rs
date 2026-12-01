@@ -129,6 +129,10 @@ pub struct AdminPropertyItem {
     pub published_revision: i32,
     pub open_revisions: i64,
     pub updated_at: DateTime<Utc>,
+    #[serde(skip)]
+    pub record_seq: i64,
+    #[sqlx(skip)]
+    pub record_number: String,
     #[sqlx(flatten)]
     #[serde(flatten)]
     pub facts: PropertyFacts,

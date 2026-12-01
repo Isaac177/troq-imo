@@ -1,5 +1,5 @@
 import { Ban, Banknote, Check } from 'lucide-react';
-import { Button, Drawer, Skeleton, StatusDot } from '@mungini/ui-web';
+import { Button, Drawer, RecordNumber, Skeleton, StatusDot } from '@mungini/ui-web';
 import PayoutAccountBlock from '@/components/settlements/PayoutAccountBlock';
 import SettlementFacts from '@/components/settlements/SettlementFacts';
 import SettlementItemsTable from '@/components/settlements/SettlementItemsTable';
@@ -14,7 +14,6 @@ export default function SettlementDetailDrawer({ open, detail, actions, onClose,
       open={open}
       onOpenChange={onOpenChange}
       title={detail.labels.title}
-      description={detail.reference}
       footer={
         <>
           <Button variant="outline" onClick={onClose}>{detail.labels.close}</Button>
@@ -35,7 +34,10 @@ export default function SettlementDetailDrawer({ open, detail, actions, onClose,
         {detail.error ? <p role="alert" className="text-label text-destructive">{detail.error}</p> : null}
         {detail.detail ? (
           <>
-            <StatusDot tone={detail.stateTone} label={detail.stateLabel} />
+            <div className="flex flex-wrap items-center gap-2">
+              <RecordNumber value={detail.recordNumber} />
+              <StatusDot tone={detail.stateTone} label={detail.stateLabel} />
+            </div>
             <SettlementFacts facts={detail.facts} />
             <div className="border-t border-border pt-3">
               <SettlementItemsTable

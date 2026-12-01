@@ -1,4 +1,4 @@
-import { cn, Num } from '@mungini/ui-web';
+import { cn, Num, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Ban, CalendarClock, Check, LogIn, LogOut, UserX, X } from 'lucide-react';
 import { Button, ConfirmDialog, DateRangePicker, Dialog, Drawer, Skeleton, Textarea } from '@mungini/ui-web';
@@ -18,7 +18,6 @@ export default function ReservationDrawer({ reservationId, onClose, onChanged }:
         open={reservationId !== null}
         onOpenChange={(open) => (open ? undefined : onClose())}
         title={view.labels.title}
-        description={detail?.reference}
         footer={<Button variant="outline" onClick={onClose}>{view.labels.close}</Button>}
       >
         {view.loading && !detail ? <div className="space-y-2"><Skeleton shape="line" /><Skeleton shape="line" /><Skeleton shape="block" /></div> : null}
@@ -28,7 +27,7 @@ export default function ReservationDrawer({ reservationId, onClose, onChanged }:
             {view.actionError ? <p role="alert" className="text-label text-destructive">{view.actionError}</p> : null}
             {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
-              <div><dt className="text-label text-muted-foreground">{view.labels.reference}</dt><dd className={cn(textTones.identity, 'font-medium')}>{detail.reference}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.recordNumber}</dt><dd><RecordNumber value={detail.recordNumber} /></dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd>{view.stateLabel(detail.state)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd className={textTones.identity}>{detail.propertyName}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.unit}</dt><dd className={textTones.identity}>{detail.unitTypeName}</dd>{view.unitPhotos.length ? <ul className="mt-2 flex gap-2 overflow-x-auto pb-1">{view.unitPhotos.map((photo) => <li key={photo.id} className="size-16 shrink-0 overflow-hidden rounded-md bg-muted"><img src={photo.url} alt={photo.alt} loading="lazy" className="size-full object-cover" /></li>)}</ul> : null}</div>

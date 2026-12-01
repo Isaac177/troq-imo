@@ -7,34 +7,34 @@
   --card-foreground: 215 25% 27%;
   --popover: 0 0% 100%;
   --popover-foreground: 215 25% 27%;
-  --primary: 244 55% 46%;
-  --primary-hover: 244 55% 39%;
+  --primary: 152 62% 30%;
+  --primary-hover: 152 62% 24%;
   --primary-foreground: 0 0% 100%;
   --secondary: 217 14% 96%;
   --secondary-foreground: 215 25% 27%;
   --muted: 217 14% 96%;
   --muted-foreground: 215 14% 42%;
-  --accent: 244 45% 94%;
+  --accent: 152 40% 94%;
   --accent-foreground: 215 25% 27%;
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
   --border: 220 13% 91%;
   --input: 220 13% 88%;
-  --ring: 244 55% 46%;
+  --ring: 152 62% 30%;
   --scrim: 215 25% 10%;
 
   --success: 142 76% 36%;
   --warning: 38 92% 50%;
   --info: 199 89% 48%;
 
-  --tone-identity: 244 55% 46%;
+  --tone-identity: 152 62% 30%;
   --tone-place: 200 98% 39%;
-  --tone-count: 262 83% 58%;
+  --tone-count: 158 70% 27%;
   --tone-people: 175 84% 32%;
   --tone-attention: 32 95% 44%;
   --tone-problem: 0 72% 51%;
 
-  --chart-1: 244 55% 50%;
+  --chart-1: 152 55% 36%;
   --chart-2: 217 91% 50%;
   --chart-3: 38 92% 45%;
   --chart-4: 0 84% 55%;
@@ -58,34 +58,34 @@ html.dark {
   --card-foreground: 0 0% 98%;
   --popover: 0 0% 8%;
   --popover-foreground: 0 0% 98%;
-  --primary: 244 55% 48%;
-  --primary-hover: 244 55% 56%;
+  --primary: 152 55% 36%;
+  --primary-hover: 152 55% 44%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 15%;
   --secondary-foreground: 0 0% 98%;
   --muted: 0 0% 15%;
   --muted-foreground: 0 0% 68%;
-  --accent: 244 28% 20%;
+  --accent: 152 30% 17%;
   --accent-foreground: 0 0% 98%;
   --destructive: 0 90% 60%;
   --destructive-foreground: 0 0% 100%;
   --border: 0 0% 20%;
   --input: 0 0% 26%;
-  --ring: 244 75% 72%;
+  --ring: 152 60% 60%;
   --scrim: 0 0% 0%;
 
   --success: 142 76% 46%;
   --warning: 43 96% 56%;
   --info: 199 89% 60%;
 
-  --tone-identity: 244 75% 76%;
+  --tone-identity: 152 55% 62%;
   --tone-place: 199 89% 60%;
-  --tone-count: 255 92% 76%;
+  --tone-count: 158 60% 58%;
   --tone-people: 172 66% 50%;
   --tone-attention: 43 96% 56%;
   --tone-problem: 0 90% 60%;
 
-  --chart-1: 244 65% 68%;
+  --chart-1: 152 50% 55%;
   --chart-2: 217 91% 65%;
   --chart-3: 38 92% 58%;
   --chart-4: 0 90% 65%;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StatusDot, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { statusToneFor, textTones } from '@mungini/theme/tones';
 import { createNumberFormat, formatCdf, formatDateTime } from '@mungini/utils';
@@ -64,6 +64,7 @@ export const useOwnerHistory = (owner: AssistantConsumptionOwner | null, timezon
           <p className="font-medium">{labels.reason(row.reason)}</p>
           <p className="text-label tabular-nums text-muted-foreground">{formatDateTime(row.createdAt, timezone)}</p>
           {row.note ? <p className="truncate text-label text-muted-foreground">{row.note}</p> : null}
+          <RecordNumber value={row.recordNumber} />
         </div>
       ),
     },

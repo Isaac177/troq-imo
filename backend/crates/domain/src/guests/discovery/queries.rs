@@ -16,6 +16,7 @@ pub struct PropertyRow {
     pub timezone: String,
     pub verification_status: String,
     pub owner_name: String,
+    pub record_number: i64,
 }
 
 #[derive(Debug, Clone, FromRow)]
@@ -85,7 +86,7 @@ pub async fn published_property(
 ) -> Result<Option<PropertyRow>> {
     let sql = format!(
         r#"SELECT p.id, {name} AS name, {description} AS description, p.timezone,
-                  p."verificationStatus" AS verification_status, h.display_name AS owner_name
+                  p."verificationStatus" AS verification_status, h.display_name AS owner_name, p.record_number
            FROM stay_properties p JOIN owners h ON h.id = p."operatorId"
            WHERE p.id = $1 AND p.city_id = $2 AND {listed}"#,
         name = property_name("p", "$3"),

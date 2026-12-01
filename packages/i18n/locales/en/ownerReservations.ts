@@ -28,7 +28,7 @@ export const ownerReservations = {
   colTotal: 'Total',
   colStatus: 'Status',
   detailTitle: 'Reservation',
-  reference: 'Booking reference',
+  recordNumber: 'Number',
   property: 'Property',
   unit: 'Unit',
   assignedUnit: 'Assigned unit',

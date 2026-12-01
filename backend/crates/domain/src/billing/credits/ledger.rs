@@ -80,10 +80,11 @@ pub async fn apply(tx: &mut Transaction<'_, Postgres>, entry: NewEntry<'_>) -> R
     .bind(next)
     .execute(&mut **tx)
     .await?;
+    let issued = kernel::numbering::issue(tx, kernel::numbering::NumberScope::LedgerEntry, entry.city).await?;
     sqlx::query(
         r#"INSERT INTO stay_credit_entries (id, city_id, "operatorId", "entryType", amount, "balanceAfter", "reservationId",
-                                            "reasonCode", "paymentRef", note, "createdByUserId")
-           VALUES ($1, $2, $3, $4, $5::bigint::numeric / 100, $6::bigint::numeric / 100, $7, $8, $9, $10, $11)"#,
+                                            "reasonCode", "paymentRef", note, "createdByUserId", record_number)
+           VALUES ($1, $2, $3, $4, $5::bigint::numeric / 100, $6::bigint::numeric / 100, $7, $8, $9, $10, $11, $12)"#,
     )
     .bind(new_id("credit"))
     .bind(entry.city.code())
@@ -96,6 +97,7 @@ pub async fn apply(tx: &mut Transaction<'_, Postgres>, entry: NewEntry<'_>) -> R
     .bind(entry.payment_ref)
     .bind(entry.note)
     .bind(entry.created_by)
+    .bind(issued.value)
     .execute(&mut **tx)
     .await?;
     Ok(next)

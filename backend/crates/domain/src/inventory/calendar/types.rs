@@ -53,7 +53,7 @@ pub struct CalendarUnit {
 #[serde(rename_all = "camelCase")]
 pub struct CalendarReservation {
     pub id: String,
-    pub reference: String,
+    pub record_number: String,
     pub state: String,
     pub version: i32,
     pub total: String,

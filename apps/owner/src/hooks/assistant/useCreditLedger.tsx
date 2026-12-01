@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { TableColumn } from '@mungini/ui-web';
+import { RecordNumber, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { createNumberFormat, formatCdf, formatDateTime } from '@mungini/utils';
 import { textTones } from '@mungini/theme/tones';
@@ -56,6 +56,7 @@ export const useCreditLedger = (ownerId: string, reloadToken: number) => {
       cell: (row) => (
         <div className="min-w-0">
           <p className="font-medium">{t(`ledgerReasons.${row.reason}`)}</p>
+          <RecordNumber value={row.recordNumber} />
           <p className="text-label tabular-nums text-muted-foreground">{formatDateTime(row.createdAt, timezone)}</p>
           {row.note ? <p className="truncate text-label text-muted-foreground">{row.note}</p> : null}
         </div>

@@ -24,12 +24,14 @@ type ApplicationRow = (
     Option<DateTime<Utc>>,
     Option<String>,
     DateTime<Utc>,
+    String,
 );
 
 fn view(row: ApplicationRow, documents: Vec<super::types::OwnerDocumentView>) -> ApplicationView {
-    let (id, applicant_user_id, city_id, display_name, kind, status, reason_code, submitted_at, decided_at, owner_id, created_at) = row;
+    let (id, applicant_user_id, city_id, display_name, kind, status, reason_code, submitted_at, decided_at, owner_id, created_at, record_number) = row;
     ApplicationView {
         id,
+        record_number,
         applicant_user_id,
         city_id,
         display_name,
@@ -44,7 +46,7 @@ fn view(row: ApplicationRow, documents: Vec<super::types::OwnerDocumentView>) ->
     }
 }
 
-const SELECT: &str = "SELECT id, applicant_user_id, city_id, display_name, kind, status, reason_code, submitted_at, decided_at, owner_id, created_at FROM owner_applications";
+const SELECT: &str = "SELECT id, applicant_user_id, city_id, display_name, kind, status, reason_code, submitted_at, decided_at, owner_id, created_at, 'J' || CASE city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(record_number::text, 5, '0') AS record_number FROM owner_applications";
 
 pub async fn create_or_update_draft(pool: &PgPool, actor: &Actor, input: ApplicationInput) -> Result<ApplicationView> {
     actor.ensure_writable()?;
@@ -82,14 +84,16 @@ pub async fn create_or_update_draft(pool: &PgPool, actor: &Actor, input: Applica
         }
         None => {
             let id = new_id("application");
+            let issued = kernel::numbering::issue(&mut tx, kernel::numbering::NumberScope::Application, actor.city).await?;
             sqlx::query(
-                "INSERT INTO owner_applications (id, applicant_user_id, city_id, display_name, kind) VALUES ($1, $2, $3, $4, $5)",
+                "INSERT INTO owner_applications (id, applicant_user_id, city_id, display_name, kind, record_number) VALUES ($1, $2, $3, $4, $5, $6)",
             )
             .bind(&id)
             .bind(actor.user_id().as_str())
             .bind(actor.city.code())
             .bind(display_name)
             .bind(kind)
+            .bind(issued.value)
             .execute(&mut *tx)
             .await?;
             id

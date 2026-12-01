@@ -4,6 +4,7 @@ use kernel::city::City;
 use kernel::error::{Error, Result};
 use kernel::ids::new_id;
 use kernel::kernel::Kernel;
+use kernel::numbering::{self, NumberScope};
 use kernel::outbox;
 use kernel::paging::{Page, PageRequest};
 use kernel::permissions::names::{PLANS_PURCHASE, PLANS_READ};
@@ -76,8 +77,9 @@ pub async fn request_payment(
         return Err(Error::conflict(PLAN_NOT_AVAILABLE));
     }
     let id = new_id("payment");
+    let number = numbering::issue(&mut tx, NumberScope::PlanPayment, city).await?;
     let inserted = sqlx::query(
-        "INSERT INTO plan_payments (id, city_id, owner_id, plan_id, amount_cdf, status, method, payment_ref, note, requested_by) VALUES ($1, $2, $3, $4, $5, 'PENDING', 'MANUAL', $6, $7, $8)",
+        "INSERT INTO plan_payments (id, city_id, owner_id, plan_id, amount_cdf, status, method, payment_ref, note, requested_by, record_number) VALUES ($1, $2, $3, $4, $5, 'PENDING', 'MANUAL', $6, $7, $8, $9)",
     )
     .bind(&id)
     .bind(city.code())
@@ -87,6 +89,7 @@ pub async fn request_payment(
     .bind(&payment_ref)
     .bind(note.as_deref())
     .bind(actor.user_id().as_str())
+    .bind(number.value)
     .execute(&mut *tx)
     .await;
     if let Err(error) = inserted {

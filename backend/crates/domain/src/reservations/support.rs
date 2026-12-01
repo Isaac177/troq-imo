@@ -56,9 +56,8 @@ pub fn system_actor(city: kernel::City, name: &str) -> kernel::audit::AuditActor
     }
 }
 
-pub fn new_reference(city: kernel::City) -> String {
-    let token = kernel::ids::new_id("ref");
-    format!("STY-{}-{}", city.code(), token[4..12].to_uppercase())
+pub fn record_number(scope: kernel::numbering::NumberScope, city_code: &str, value: i64) -> String {
+    kernel::numbering::format_for_city_code(scope, city_code, value).unwrap_or_default()
 }
 
 pub fn retain_until(check_out: NaiveDate, retention_days: Option<i64>) -> NaiveDate {

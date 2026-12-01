@@ -3,6 +3,7 @@ use kernel::auth::Actor;
 use kernel::error::{Error, Result};
 use kernel::ids::new_id;
 use kernel::kernel::Kernel;
+use kernel::numbering::NumberScope;
 use kernel::outbox;
 use kernel::permissions::names::OFFERS_WRITE;
 use serde_json::json;
@@ -76,12 +77,13 @@ pub async fn create(
     let document_type = validators::document_type(input.document_type.as_deref())?;
     let offer_id = new_id("offer");
     let mut tx = pool.begin().await?;
+    let issued = kernel::numbering::issue(&mut tx, NumberScope::Post, actor.city).await?;
     sqlx::query(
         r#"INSERT INTO offers (id, city_id, owner_id, property_id, offer_kind, status, title_en, title_fr,
            description_en, description_fr, price_cdf, price_on_request, price_period, area_sqm, plot_area_sqm, bedrooms, bathrooms, rooms, document_type,
-           property_type, neighborhood, address_line, latitude, longitude, amenities, house_rules_en, house_rules_fr, pets_policy, smoking_policy)
+           property_type, neighborhood, address_line, latitude, longitude, amenities, house_rules_en, house_rules_fr, pets_policy, smoking_policy, record_number)
            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14::float8, $15::float8, $16::smallint, $17::smallint, $18::smallint, $19,
-           $20, $21, $22, $23::float8, $24::float8, $25, $26, $27, $28, $29)"#,
+           $20, $21, $22, $23::float8, $24::float8, $25, $26, $27, $28, $29, $30)"#,
     )
     .bind(&offer_id)
     .bind(actor.city.code())
@@ -112,6 +114,7 @@ pub async fn create(
     .bind(&features.house_rules_fr)
     .bind(features.pets_policy.as_deref())
     .bind(features.smoking_policy.as_deref())
+    .bind(issued.value)
     .execute(&mut *tx)
     .await?;
     audit::record(

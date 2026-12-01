@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { statusToneFor } from '@mungini/theme/tones';
@@ -107,6 +107,7 @@ export const useCreditPurchases = () => {
         <div className="min-w-0">
           <p className="truncate font-medium">{row.ownerName}</p>
           <p className="truncate text-label text-muted-foreground">{labels.provider(row.provider)} - {row.phone}</p>
+          <RecordNumber value={row.recordNumber} />
           <div className="text-label sm:hidden"><StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} /></div>
         </div>
       ),

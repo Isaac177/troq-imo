@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { CheckCircle2, FileText, TriangleAlert } from 'lucide-react';
 import { Button, Dialog, Drawer, Skeleton, Textarea } from '@mungini/ui-web';
@@ -15,16 +15,17 @@ export default function CaseDetailDrawer({ caseId, onClose, onChanged }: Props) 
 
   return (
     <>
-      <Drawer open={caseId !== null} onOpenChange={(open) => (open ? undefined : onClose())} title={item ? view.typeLabel(item.caseType) : view.labels.loading} description={item?.reservationReference ?? ''} footer={<Button variant="outline" onClick={onClose}>{view.labels.close}</Button>}>
+      <Drawer open={caseId !== null} onOpenChange={(open) => (open ? undefined : onClose())} title={item ? view.typeLabel(item.caseType) : view.labels.loading} description={item?.reservationRecordNumber ?? ''} footer={<Button variant="outline" onClick={onClose}>{view.labels.close}</Button>}>
         {view.loading && !item ? <div className="space-y-2"><Skeleton shape="line" /><Skeleton shape="line" /><Skeleton shape="block" /></div> : null}
         {view.error ? <p role="alert" className="text-label text-destructive">{view.labels.error}</p> : null}
         {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
         {item ? (
           <div className="flex flex-col gap-4">
+            <RecordNumber value={item.recordNumber} />
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div><dt className="text-label text-muted-foreground">{view.labels.state}</dt><dd>{view.stateLabel(item.state)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.operator}</dt><dd>{item.operatorName}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.reservation}</dt><dd>{item.reservationReference ?? '—'}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.reservation}</dt><dd>{item.reservationRecordNumber ?? '—'}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.claimAmount}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.claimAmount)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.createdAt}</dt><dd className="tabular-nums text-muted-foreground">{view.time(item.createdAt)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.deadline}</dt><dd className={item.isOverdue ? 'tabular-nums text-destructive' : 'tabular-nums'}>{view.time(item.deadlineAt)}</dd></div>

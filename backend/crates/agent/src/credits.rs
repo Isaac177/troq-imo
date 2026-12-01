@@ -1,7 +1,9 @@
 use std::future::Future;
 
+use kernel::city::City;
 use kernel::error::{Error, Result as KernelResult};
 use kernel::ids::new_id;
+use kernel::numbering::{self, NumberScope};
 use sqlx::PgPool;
 
 use crate::messages::{AGENT_BUDGET_REACHED, AGENT_DISABLED, BUDGET, OUTPUT_INVALID};
@@ -61,13 +63,16 @@ async fn reserve(pool: &PgPool, task: &TaskRow, terms: Terms) -> Result<String, 
     if balance < terms.cdf_per_credit {
         return Err(BUDGET);
     }
+    let city = City::from_code(&task.city_id).map_err(|_| OUTPUT_INVALID)?;
+    let number = numbering::issue(&mut tx, NumberScope::LedgerEntry, city).await.map_err(|_| OUTPUT_INVALID)?;
     let id = new_id("agent-led");
-    sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, task_id) VALUES ($1, $2, $3, 'RESERVE', $4, $5)")
+    sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, task_id, record_number) VALUES ($1, $2, $3, 'RESERVE', $4, $5, $6)")
         .bind(&id)
         .bind(&task.city_id)
         .bind(&task.owner_id)
         .bind(-terms.cdf_per_credit)
         .bind(&task.id)
+        .bind(number.value)
         .execute(&mut *tx)
         .await
         .map_err(|_| OUTPUT_INVALID)?;
@@ -85,14 +90,19 @@ async fn settle(pool: &PgPool, task: &TaskRow, terms: Terms, reserve_id: &str, c
     let credits = credits_for(completion.input_tokens + completion.output_tokens, terms.tokens_per_credit);
     let cost = credits * terms.cdf_per_credit;
     let mut tx = pool.begin().await.map_err(|_| OUTPUT_INVALID)?;
-    sqlx::query("DELETE FROM agent_credit_ledger WHERE id = $1").bind(reserve_id).execute(&mut *tx).await.map_err(|_| OUTPUT_INVALID)?;
-    sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, task_id, credits) VALUES ($1, $2, $3, 'CHARGE', $4, $5, $6)")
+    let number: i64 = sqlx::query_scalar("DELETE FROM agent_credit_ledger WHERE id = $1 RETURNING record_number")
+        .bind(reserve_id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(|_| OUTPUT_INVALID)?;
+    sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, task_id, credits, record_number) VALUES ($1, $2, $3, 'CHARGE', $4, $5, $6, $7)")
         .bind(new_id("agent-led"))
         .bind(&task.city_id)
         .bind(&task.owner_id)
         .bind(-cost)
         .bind(&task.id)
         .bind(credits as i32)
+        .bind(number)
         .execute(&mut *tx)
         .await
         .map_err(|_| OUTPUT_INVALID)?;

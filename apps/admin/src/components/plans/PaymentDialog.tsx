@@ -1,6 +1,6 @@
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
-import { Button, Dialog, Select } from '@mungini/ui-web';
+import { Button, Dialog, RecordNumber, Select } from '@mungini/ui-web';
 import type { PaymentsView } from '@/hooks/plans/usePayments';
 
 type Props = { view: PaymentsView };
@@ -23,6 +23,7 @@ export default function PaymentDialog({ view }: Props) {
       {payment ? (
         <div className="flex flex-col gap-3">
           {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
+          <RecordNumber value={payment.recordNumber} />
           <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div><dt className="text-label text-muted-foreground">{t('amount')}</dt><dd className={cn(textTones.count, 'text-title tabular-nums text-foreground')}>{view.selectedAmount}</dd></div>
             <div><dt className="text-label text-muted-foreground">{t('reference')}</dt><dd className={cn(textTones.identity, 'break-all text-body text-foreground')}>{payment.paymentRef}</dd></div>

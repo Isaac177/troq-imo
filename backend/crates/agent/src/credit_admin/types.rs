@@ -76,6 +76,7 @@ pub struct AgentAdjustmentInput {
 #[serde(rename_all = "camelCase")]
 pub struct AgentAdjustmentView {
     pub ledger_id: String,
+    pub record_number: String,
     pub owner_id: String,
     pub credits: i64,
     pub amount_cdf: i64,

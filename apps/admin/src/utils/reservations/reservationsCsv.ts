@@ -4,7 +4,7 @@ import type { ReservationRow } from '@/types/reservations/reservations';
 const BOM = '\uFEFF';
 
 export type ReservationCsvHeaders = {
-  reference: string;
+  recordNumber: string;
   property: string;
   owner: string;
   guest: string;
@@ -38,7 +38,7 @@ export const reservationsCsvFilename = (): string => `mungini-admin-reservations
 export const buildReservationsCsv = (rows: ReservationRow[], options: ReservationCsvOptions): string => {
   const { headers, locale, propertyName, stateLabel } = options;
   const header = line([
-    headers.reference,
+    headers.recordNumber,
     headers.property,
     headers.owner,
     headers.guest,
@@ -50,7 +50,7 @@ export const buildReservationsCsv = (rows: ReservationRow[], options: Reservatio
   ]);
   const body = rows.map((row) =>
     line([
-      row.reference,
+      row.recordNumber,
       propertyName(row),
       row.operatorName,
       row.guestName ?? '',

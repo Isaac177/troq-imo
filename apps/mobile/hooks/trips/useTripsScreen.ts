@@ -102,7 +102,7 @@ export const useTripsScreen = () => {
     unit: unit(item),
     status: stateLabel(item.state),
     statusColor: statusTone(colors, stateToneFor(item.state)),
-    reference: `${t('reference')}: ${item.reference}`,
+    recordNumber: item.recordNumber,
     stay: `${t('nights')}: ${formatNumber(item.nights.length, language)} · ${t('guests')}: ${formatNumber(item.adultCount, language)} + ${formatNumber(item.childCount, language)}`,
     dates: `${t('checkIn')}: ${formatIsoDay(item.checkIn)} · ${t('checkOut')}: ${formatIsoDay(item.checkOut)}`,
     total: `${t('total')}: ${formatCdf(item.total, language)}`,

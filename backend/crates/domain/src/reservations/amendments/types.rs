@@ -15,6 +15,7 @@ pub struct ProposeInput {
 #[serde(rename_all = "camelCase")]
 pub struct AmendmentProposal {
     pub id: String,
+    pub record_number: String,
     pub reservation_id: String,
     pub state: String,
     pub check_in: NaiveDate,
@@ -29,6 +30,7 @@ pub struct AmendmentProposal {
 #[serde(rename_all = "camelCase")]
 pub struct AmendmentListItem {
     pub id: String,
+    pub record_number: String,
     pub state: String,
     pub check_in: String,
     pub check_out: String,

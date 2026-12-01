@@ -1,6 +1,6 @@
 export type Conversation = {
   reservationId: string;
-  reference: string;
+  recordNumber: string;
   propertyNameEn: string;
   propertyNameFr: string;
   timezone: string;

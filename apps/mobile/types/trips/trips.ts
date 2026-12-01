@@ -14,7 +14,7 @@ export type TripRowModel = {
   unit: string;
   status: string;
   statusColor: string;
-  reference: string;
+  recordNumber: string;
   stay: string;
   dates: string;
   total: string;

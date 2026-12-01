@@ -4,7 +4,7 @@ use sqlx::{PgPool, postgres::PgRow, FromRow};
 use super::reservation_detail_types::{Amendment, Case, Core, Guest, Item, Timeline};
 
 pub async fn core(pool: &PgPool, city: &str, id: &str) -> Result<Option<Core>> {
-    Ok(sqlx::query_as::<_, Core>(r#"SELECT r.id, r.reference, r.state, r."bookingMode" AS booking_mode, r.source, r.city_id AS city, r.version,
+    Ok(sqlx::query_as::<_, Core>(r#"SELECT r.id, 'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') AS record_number, r.state, r."bookingMode" AS booking_mode, r.source, r.city_id AS city, r.version,
         r."operatorId" AS operator_id, h.display_name AS operator_name, r."propertyId" AS property_id,
         p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr, r."totalAmount"::text AS total_amount,
         r."commissionRateBps" AS commission_rate_bps, r."commissionAmount"::text AS commission_amount,
@@ -54,12 +54,12 @@ pub async fn timeline(pool: &PgPool, id: &str, city: &str, request: PageRequest)
 pub async fn amendments(pool: &PgPool, id: &str, city: &str, request: PageRequest) -> Result<Page<Amendment>> {
     page(pool, id, city, request,
         r#"SELECT COUNT(*) FROM stay_amendments WHERE "reservationId" = $1 AND EXISTS (SELECT 1 FROM stay_reservations scoped_reservation WHERE scoped_reservation.id = $1 AND scoped_reservation.city_id = $2)"#,
-        r#"SELECT id, state, "deltaAmount"::text AS delta_amount, "expiresAt" AS expires_at, "createdAt" AS created_at, "respondedAt" AS responded_at
+        r#"SELECT id, 'M' || CASE city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(record_number::text, 5, '0') AS record_number, state, "deltaAmount"::text AS delta_amount, "expiresAt" AS expires_at, "createdAt" AS created_at, "respondedAt" AS responded_at
            FROM stay_amendments WHERE "reservationId" = $1 AND EXISTS (SELECT 1 FROM stay_reservations scoped_reservation WHERE scoped_reservation.id = $1 AND scoped_reservation.city_id = $2) ORDER BY "createdAt" DESC, id LIMIT $3 OFFSET $4"#).await
 }
 
 pub async fn cases(pool: &PgPool, id: &str, city: &str, request: PageRequest) -> Result<Page<Case>> {
     page(pool, id, city, request,
         r#"SELECT COUNT(*) FROM stay_cases WHERE "reservationId" = $1 AND EXISTS (SELECT 1 FROM stay_reservations scoped_reservation WHERE scoped_reservation.id = $1 AND scoped_reservation.city_id = $2)"#,
-        r#"SELECT id, "caseType" AS case_type, state, "deadlineAt" AS deadline_at FROM stay_cases WHERE "reservationId" = $1 AND EXISTS (SELECT 1 FROM stay_reservations scoped_reservation WHERE scoped_reservation.id = $1 AND scoped_reservation.city_id = $2) ORDER BY "createdAt" DESC, id LIMIT $3 OFFSET $4"#).await
+        r#"SELECT id, 'C' || CASE city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(record_number::text, 5, '0') AS record_number, "caseType" AS case_type, state, "deadlineAt" AS deadline_at FROM stay_cases WHERE "reservationId" = $1 AND EXISTS (SELECT 1 FROM stay_reservations scoped_reservation WHERE scoped_reservation.id = $1 AND scoped_reservation.city_id = $2) ORDER BY "createdAt" DESC, id LIMIT $3 OFFSET $4"#).await
 }

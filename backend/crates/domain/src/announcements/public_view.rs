@@ -1,4 +1,5 @@
 use chrono::{DateTime, Utc};
+use kernel::numbering::{format_for_city_code, NumberScope};
 use serde::Serialize;
 use utoipa::ToSchema;
 
@@ -7,6 +8,7 @@ use super::types::cdf_optional;
 #[derive(Debug, sqlx::FromRow)]
 pub struct PublicOfferRow {
     pub id: String,
+    pub record_number: i64,
     pub offer_kind: String,
     pub property_type: Option<String>,
     pub title_en: String,
@@ -74,6 +76,7 @@ pub struct PublicAmenityView {
 #[serde(rename_all = "camelCase")]
 pub struct PublicOfferItem {
     pub id: String,
+    pub record_number: String,
     pub offer_kind: String,
     pub property_type: Option<String>,
     pub title_en: String,
@@ -104,6 +107,7 @@ pub struct PublicOfferItem {
 #[serde(rename_all = "camelCase")]
 pub struct PublicOfferDetail {
     pub id: String,
+    pub record_number: String,
     pub offer_kind: String,
     pub property_type: Option<String>,
     pub title_en: String,
@@ -164,8 +168,10 @@ impl PublicOfferRow {
         amenities: Vec<PublicAmenityView>,
     ) -> PublicOfferItem {
         let (latitude, longitude) = approximate_point(self.latitude, self.longitude);
+        let record_number = format_for_city_code(NumberScope::Post, &self.city, self.record_number).unwrap_or_default();
         PublicOfferItem {
             id: self.id,
+            record_number,
             offer_kind: self.offer_kind,
             property_type: self.property_type,
             title_en: self.title_en,
@@ -199,8 +205,10 @@ impl PublicOfferRow {
         amenities: Vec<PublicAmenityView>,
     ) -> PublicOfferDetail {
         let (latitude, longitude) = approximate_point(self.latitude, self.longitude);
+        let record_number = format_for_city_code(NumberScope::Post, &self.city, self.record_number).unwrap_or_default();
         PublicOfferDetail {
             id: self.id,
+            record_number,
             offer_kind: self.offer_kind,
             property_type: self.property_type,
             title_en: self.title_en,

@@ -107,18 +107,19 @@ async fn only_one_pending_payment_is_allowed_per_owner(pool: PgPool) {
         .execute(&pool)
         .await
         .unwrap();
-    let insert = |id: &'static str| {
+    let insert = |id: &'static str, number: i64| {
         let pool = pool.clone();
         async move {
-            sqlx::query("INSERT INTO plan_payments (id, city_id, owner_id, plan_id, amount_cdf, status, payment_ref, requested_by) VALUES ($1, 'GOMA', $2, 'seed-plan-test-three', 1000, 'PENDING', 'ref', 'seed-user')")
+            sqlx::query("INSERT INTO plan_payments (id, city_id, owner_id, plan_id, amount_cdf, status, payment_ref, requested_by, record_number) VALUES ($1, 'GOMA', $2, 'seed-plan-test-three', 1000, 'PENDING', 'ref', 'seed-user', $3)")
                 .bind(id)
                 .bind(OWNER)
+                .bind(number)
                 .execute(&pool)
                 .await
         }
     };
-    assert!(insert("seed-pay-test-1").await.is_ok());
-    assert!(insert("seed-pay-test-2").await.is_err());
+    assert!(insert("seed-pay-test-1", 1).await.is_ok());
+    assert!(insert("seed-pay-test-2", 2).await.is_err());
 }
 
 #[sqlx::test(migrator = "MIGRATOR")]
@@ -153,7 +154,7 @@ async fn an_approved_payment_needs_a_reference_and_decider(pool: PgPool) {
         .execute(&pool)
         .await
         .unwrap();
-    let bad = sqlx::query("INSERT INTO plan_payments (id, city_id, owner_id, plan_id, amount_cdf, status, requested_by) VALUES ('seed-pay-test-bad', 'GOMA', $1, 'seed-plan-test-three', 1000, 'APPROVED', 'seed-user')")
+    let bad = sqlx::query("INSERT INTO plan_payments (id, city_id, owner_id, plan_id, amount_cdf, status, requested_by, record_number) VALUES ('seed-pay-test-bad', 'GOMA', $1, 'seed-plan-test-three', 1000, 'APPROVED', 'seed-user', 1)")
         .bind(OWNER)
         .execute(&pool)
         .await;

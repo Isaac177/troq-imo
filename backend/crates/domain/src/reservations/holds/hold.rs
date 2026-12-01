@@ -1,6 +1,7 @@
 use chrono::Utc;
 use kernel::audit::{self, AuditEntry};
 use kernel::ids::new_id;
+use kernel::numbering::{self, NumberScope};
 use kernel::{Error, Kernel, Result};
 use kernel::auth::Actor;
 use serde_json::json;
@@ -14,7 +15,7 @@ use crate::reservations::lifecycle::view::require_view;
 use crate::reservations::events::{self, types::HELD};
 use crate::reservations::links::inventory::{insert_allocation, take_night};
 use crate::reservations::links::{billing, pricing, properties};
-use crate::reservations::support::{new_reference, retain_until, trimmed, unique_violation};
+use crate::reservations::support::{retain_until, trimmed, unique_violation};
 
 pub async fn create_hold(kernel: &Kernel, actor: &Actor, input: HoldRequest) -> Result<ReservationView> {
     let pool = kernel.db.pool();
@@ -28,7 +29,6 @@ pub async fn create_hold(kernel: &Kernel, actor: &Actor, input: HoldRequest) -> 
         None => ("RESERVATION", None),
     };
     let reservation_id = new_id("res");
-    let reference = new_reference(city);
     let nights_json = serde_json::to_value(&stored.nights).map_err(|error| Error::internal(error.to_string()))?;
     let contract = json!({
         "quoteId": quote.id,
@@ -46,11 +46,13 @@ pub async fn create_hold(kernel: &Kernel, actor: &Actor, input: HoldRequest) -> 
     if let Some(discount) = stored.discount.as_ref() {
         pricing::lock_budget(&mut tx, &discount.promotion_id).await?;
     }
+    let issued = numbering::issue(&mut tx, NumberScope::Reservation, city).await?;
     let inserted = queries::insert_reservation(
         &mut tx,
         &NewReservation {
             id: &reservation_id,
-            reference: &reference,
+            reference: &issued.display,
+            record_number: issued.value,
             city,
             property_id: &quote.property_id,
             operator_id: &context.owner_id,

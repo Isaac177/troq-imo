@@ -37,7 +37,7 @@ pub fn filters<'a>(
         builder.push(")");
     }
     if let Some(search) = &parsed.search {
-        builder.push(" AND (r.reference ILIKE ").push_bind(search.clone())
+        builder.push(" AND ('R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') ILIKE ").push_bind(search.clone())
             .push(r#" ESCAPE '\' OR EXISTS (SELECT 1 FROM stay_reservation_items i JOIN stay_reservation_guests g ON g."reservationItemId" = i.id WHERE i."reservationId" = r.id AND (g."fullName" ILIKE "#)
             .push_bind(search.clone()).push(r#" ESCAPE '\' OR g."contactEmail" ILIKE "#)
             .push_bind(search.clone()).push(r#" ESCAPE '\' OR g."contactPhone" ILIKE "#)
@@ -45,7 +45,7 @@ pub fn filters<'a>(
     }
 }
 
-pub const SELECT: &str = r#"SELECT r.id, r.reference, r.state, r."bookingMode" AS booking_mode, r.source,
+pub const SELECT: &str = r#"SELECT r.id, 'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') AS record_number, r.state, r."bookingMode" AS booking_mode, r.source,
     r.city_id AS city, r."operatorId" AS operator_id, h.display_name AS operator_name,
     r."propertyId" AS property_id, p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr,
     (SELECT i."unitTypeId" FROM stay_reservation_items i WHERE i."reservationId" = r.id ORDER BY i.id LIMIT 1) AS unit_type_id,

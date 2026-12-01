@@ -76,6 +76,7 @@ export const useSettlementDetail = (settlementId: string | null, ownerId: string
     updatedText: detail ? formatDateTime(detail.updatedAt, timezone) : '',
     labels: {
       detailTitle: translate('detailTitle'),
+      recordNumber: translate('recordNumber'),
       state: translate('state'),
       period: translate('period'),
       reservationCount: translate('reservationCount'),

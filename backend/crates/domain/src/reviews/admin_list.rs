@@ -50,7 +50,7 @@ pub struct AdminReviewItem {
 
 const SELECT_SQL: &str = r#"SELECT v.id, v."propertyId" AS property_id, p."nameEn" AS property_name_en,
     p."nameFr" AS property_name_fr, h.display_name AS operator_name, v.city_id AS city,
-    r.reference AS reservation_reference,
+    'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') AS reservation_reference,
     (SELECT g."fullName" FROM stay_reservation_items i
        JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
       WHERE i."reservationId" = v."reservationId" LIMIT 1) AS guest_name,
@@ -130,7 +130,7 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, query: &AdminReviewQue
             .push_bind(pattern.clone())
             .push(r#" ESCAPE '\' OR h.display_name ILIKE "#)
             .push_bind(pattern.clone())
-            .push(r#" ESCAPE '\' OR r.reference ILIKE "#)
+            .push(r#" ESCAPE '\' OR 'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') ILIKE "#)
             .push_bind(pattern.clone())
             .push(r#" ESCAPE '\' OR v.comment ILIKE "#)
             .push_bind(pattern)

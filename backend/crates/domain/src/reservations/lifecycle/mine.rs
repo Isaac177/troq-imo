@@ -1,5 +1,6 @@
 use chrono::{DateTime, NaiveDate, Utc};
 use kernel::auth::Actor;
+use kernel::numbering::NumberScope;
 use kernel::{City, Error, Kernel, Page, PageRequest, Result};
 use serde_json::{json, Value};
 use sqlx::{FromRow, PgPool};
@@ -9,12 +10,13 @@ use super::mine_counts::{self, MyReservationsPage};
 use crate::reservations::codes::RESERVATION_TAB_UNKNOWN;
 use crate::reservations::contract::{discount_from, nights_from};
 use crate::reservations::links::properties;
-use crate::reservations::support::paging;
+use crate::reservations::support::{paging, record_number};
 
 #[derive(Debug, FromRow)]
 struct MineRow {
     id: String,
-    reference: String,
+    city_id: String,
+    record_number: i64,
     state: String,
     property_id: String,
     unit_type_id: String,
@@ -26,6 +28,7 @@ struct MineRow {
     currency: String,
     version: i32,
     amendment_id: Option<String>,
+    amendment_record_number: Option<i64>,
     amendment_check_in: Option<String>,
     amendment_check_out: Option<String>,
     amendment_total: Option<String>,
@@ -97,10 +100,11 @@ pub async fn list(
     );
     let total: i64 = sqlx::query_scalar(&count_sql).bind(guest).bind(city.code()).fetch_one(pool).await?;
     let list_sql = format!(
-        r#"SELECT r.id, r.reference, r.state, r."propertyId" AS property_id, i."unitTypeId" AS unit_type_id,
+        r#"SELECT r.id, r.city_id, r.record_number, r.state, r."propertyId" AS property_id, i."unitTypeId" AS unit_type_id,
                   i."checkIn" AS check_in, i."checkOut" AS check_out, i."adultCount" AS adult_count,
                   i."childCount" AS child_count, r."totalAmount"::text AS total, r.currency, r.version,
-                  am.id AS amendment_id, am.check_in AS amendment_check_in, am.check_out AS amendment_check_out,
+                  am.id AS amendment_id, am.record_number AS amendment_record_number,
+                  am.check_in AS amendment_check_in, am.check_out AS amendment_check_out,
                   am.total AS amendment_total, am.delta AS amendment_delta, am.expires_at AS amendment_expires_at,
                   am.nights AS amendment_nights, am.discount AS amendment_discount,
                   r."contractSnapshot"->'discount' AS discount, i."nightlyCharges" AS nightly_charges,
@@ -112,7 +116,7 @@ pub async fn list(
            JOIN stay_properties p ON p.id = r."propertyId"
            JOIN stay_unit_types ut ON ut.id = i."unitTypeId"
            LEFT JOIN LATERAL (
-               SELECT a.id, a."proposedContract"->>'checkIn' AS check_in, a."proposedContract"->>'checkOut' AS check_out,
+               SELECT a.id, a.record_number, a."proposedContract"->>'checkIn' AS check_in, a."proposedContract"->>'checkOut' AS check_out,
                       a."proposedContract"->>'total' AS total, a."deltaAmount"::text AS delta, a."expiresAt" AS expires_at,
                       a."proposedContract"->'nights' AS nights, a."proposedContract"->'discount' AS discount
                FROM stay_amendments a
@@ -138,6 +142,7 @@ fn into_view(row: MineRow) -> Result<MyReservationView> {
     let pending_amendment = match row.amendment_id {
         Some(id) => Some(PendingAmendmentView {
             id,
+            record_number: record_number(NumberScope::Amendment, &row.city_id, row.amendment_record_number.unwrap_or_default()),
             check_in: row.amendment_check_in.unwrap_or_default(),
             check_out: row.amendment_check_out.unwrap_or_default(),
             total: row.amendment_total.unwrap_or_default(),
@@ -152,8 +157,8 @@ fn into_view(row: MineRow) -> Result<MyReservationView> {
         nights: nights_from(row.nightly_charges)?,
         discount: discount_from(row.discount)?,
         pending_amendment,
+        record_number: record_number(NumberScope::Reservation, &row.city_id, row.record_number),
         id: row.id,
-        reference: row.reference,
         state: row.state,
         property_id: row.property_id,
         unit_type_id: row.unit_type_id,

@@ -1,10 +1,10 @@
 import { BadgeCheck, MapPin } from 'lucide-react';
 import { textTones } from '@mungini/theme/tones';
-import { cn } from '@mungini/ui-web';
+import { cn, RecordNumber } from '@mungini/ui-web';
 
-type Props = { kind: string; title: string; price: string; place: string; posted: string; postedLabel: string; expires: string; expiresLabel: string; verified: boolean; verifiedLabel: string };
+type Props = { kind: string; title: string; price: string; place: string; posted: string; postedLabel: string; expires: string; expiresLabel: string; verified: boolean; verifiedLabel: string; recordNumber: string; recordNumberLabel: string };
 
-export default function PostSummary({ kind, title, price, place, posted, postedLabel, expires, expiresLabel, verified, verifiedLabel }: Props) {
+export default function PostSummary({ kind, title, price, place, posted, postedLabel, expires, expiresLabel, verified, verifiedLabel, recordNumber, recordNumberLabel }: Props) {
   return (
     <header className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
@@ -26,6 +26,10 @@ export default function PostSummary({ kind, title, price, place, posted, postedL
       ) : null}
       {posted ? <p className="text-label tabular-nums text-muted-foreground">{postedLabel} {posted}</p> : null}
       {expires ? <p className="text-label tabular-nums text-muted-foreground">{expiresLabel} {expires}</p> : null}
+      <div className="flex flex-wrap items-center gap-2 text-label text-muted-foreground">
+        <span>{recordNumberLabel}</span>
+        <RecordNumber value={recordNumber} />
+      </div>
     </header>
   );
 }

@@ -17,18 +17,26 @@ VALUES
     ('seed-agent-task-hist-k3', 'KIN', 'seed-owner-kin-river', 'seed-user-kin-owner', 'owner', 'FAILED', 'Create a sale post for the house', 'en', false, NULL, 'AGENT_PROVIDER_UNAVAILABLE', 'provider', 1, 'anthropic/claude-haiku-5.5', 'openrouter', 0, 0, 0, 0, now() - interval '1 day', now() - interval '1 day')
 ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, task_id, credits, note, created_by, created_at)
+INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, task_id, credits, note, created_by, created_at, record_number)
 VALUES
-    ('seed-credit-charge-hist-g1', 'GOMA', 'seed-owner-goma-lake', 'CHARGE', -400, 'seed-agent-task-hist-g1', 8, NULL, NULL, now() - interval '12 days'),
-    ('seed-credit-charge-hist-g2', 'GOMA', 'seed-owner-goma-lake', 'CHARGE', -700, 'seed-agent-task-hist-g2', 14, NULL, NULL, now() - interval '9 days'),
-    ('seed-credit-charge-hist-g4', 'GOMA', 'seed-owner-goma-lake', 'CHARGE', -200, 'seed-agent-task-hist-g4', 4, NULL, NULL, now() - interval '7 days'),
-    ('seed-credit-charge-hist-g5', 'GOMA', 'seed-owner-goma-lake', 'CHARGE', -1000, 'seed-agent-task-hist-g5', 20, NULL, NULL, now() - interval '2 days'),
-    ('seed-credit-grant-goma-1', 'GOMA', 'seed-owner-goma-lake', 'ADJUSTMENT', 5000, NULL, 100, 'Welcome gift for early adopters', 'seed-user-platform-admin', now() - interval '14 days'),
-    ('seed-credit-remove-goma-1', 'GOMA', 'seed-owner-goma-lake', 'ADJUSTMENT', -1000, NULL, -20, 'Reversal of a mistaken grant', 'seed-user-platform-admin', now() - interval '13 days'),
-    ('seed-credit-charge-hist-k1', 'KIN', 'seed-owner-kin-river', 'CHARGE', -400, 'seed-agent-task-hist-k1', 10, NULL, NULL, now() - interval '15 days'),
-    ('seed-credit-charge-hist-k2', 'KIN', 'seed-owner-kin-river', 'CHARGE', -240, 'seed-agent-task-hist-k2', 6, NULL, NULL, now() - interval '6 days'),
-    ('seed-credit-grant-kin-1', 'KIN', 'seed-owner-kin-river', 'ADJUSTMENT', 1600, NULL, 40, 'Support goodwill after a failed task', 'seed-user-platform-kin', now() - interval '1 day')
+    ('seed-credit-charge-hist-g1', 'GOMA', 'seed-owner-goma-lake', 'CHARGE', -400, 'seed-agent-task-hist-g1', 8, NULL, NULL, now() - interval '12 days', 4),
+    ('seed-credit-charge-hist-g2', 'GOMA', 'seed-owner-goma-lake', 'CHARGE', -700, 'seed-agent-task-hist-g2', 14, NULL, NULL, now() - interval '9 days', 5),
+    ('seed-credit-charge-hist-g4', 'GOMA', 'seed-owner-goma-lake', 'CHARGE', -200, 'seed-agent-task-hist-g4', 4, NULL, NULL, now() - interval '7 days', 6),
+    ('seed-credit-charge-hist-g5', 'GOMA', 'seed-owner-goma-lake', 'CHARGE', -1000, 'seed-agent-task-hist-g5', 20, NULL, NULL, now() - interval '2 days', 9),
+    ('seed-credit-grant-goma-1', 'GOMA', 'seed-owner-goma-lake', 'ADJUSTMENT', 5000, NULL, 100, 'Welcome gift for early adopters', 'seed-user-platform-admin', now() - interval '14 days', 2),
+    ('seed-credit-remove-goma-1', 'GOMA', 'seed-owner-goma-lake', 'ADJUSTMENT', -1000, NULL, -20, 'Reversal of a mistaken grant', 'seed-user-platform-admin', now() - interval '13 days', 3),
+    ('seed-credit-charge-hist-k1', 'KIN', 'seed-owner-kin-river', 'CHARGE', -400, 'seed-agent-task-hist-k1', 10, NULL, NULL, now() - interval '15 days', 1),
+    ('seed-credit-charge-hist-k2', 'KIN', 'seed-owner-kin-river', 'CHARGE', -240, 'seed-agent-task-hist-k2', 6, NULL, NULL, now() - interval '6 days', 3),
+    ('seed-credit-grant-kin-1', 'KIN', 'seed-owner-kin-river', 'ADJUSTMENT', 1600, NULL, 40, 'Support goodwill after a failed task', 'seed-user-platform-kin', now() - interval '1 day', 5)
 ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO kernel_number_counters (scope, city_id, last_value)
+SELECT 'LEDGER_ENTRY', city_id, MAX(record_number) FROM (
+    SELECT city_id, record_number FROM agent_credit_ledger
+    UNION ALL
+    SELECT city_id, record_number FROM stay_credit_entries
+) all_entries GROUP BY city_id
+ON CONFLICT (scope, city_id) DO UPDATE SET last_value = GREATEST(kernel_number_counters.last_value, EXCLUDED.last_value);
 
 INSERT INTO agent_owner_terms (owner_id, cdf_per_credit, assistant_enabled)
 VALUES ('seed-owner-kin-ngaliema', NULL, false)

@@ -1,4 +1,4 @@
-import { Button, ConfirmDialog } from '@mungini/ui-web';
+import { Button, ConfirmDialog, RecordNumber } from '@mungini/ui-web';
 import { GitCompare } from 'lucide-react';
 import RevisionCompareDialog from '@/components/posts/RevisionCompareDialog';
 import type { useRevisionCompare } from '@/hooks/posts/useRevisionCompare';
@@ -12,6 +12,7 @@ export default function RevisionBanner({ view }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="text-body font-medium text-tone-attention">{view.revision?.submittedAt ? view.labels.pending : view.labels.draft}</p>
+          {view.revision ? <RecordNumber value={view.revision.recordNumber} /> : null}
           {view.revision?.decisionGuidance ? <p className="text-label text-tone-problem">{view.labels.feedback}: {view.revision.decisionGuidance}</p> : null}
         </div>
         <div className="flex gap-2">

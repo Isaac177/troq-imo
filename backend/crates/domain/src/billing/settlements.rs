@@ -28,7 +28,7 @@ pub struct SettlementQuery {
 #[serde(rename_all = "camelCase")]
 pub struct SettlementView {
     pub id: String,
-    pub reference: String,
+    pub record_number: String,
     pub period_from: NaiveDate,
     pub period_to: NaiveDate,
     pub reservation_count: i32,
@@ -61,7 +61,7 @@ pub struct SettlementDetailView {
     pub items: Vec<SettlementItemView>,
 }
 
-pub(crate) const SETTLEMENT_COLUMNS: &str = r#"id, reference, "periodFrom" AS period_from, "periodTo" AS period_to,
+pub(crate) const SETTLEMENT_COLUMNS: &str = r#"id, 'S' || CASE city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(record_number::text, 5, '0') AS record_number, "periodFrom" AS period_from, "periodTo" AS period_to,
     "reservationCount" AS reservation_count, "commissionTotal"::text AS commission_total, state,
     "paymentRef" AS payment_ref, "reasonCode" AS reason_code, version, "createdAt" AS created_at, "updatedAt" AS updated_at"#;
 
@@ -108,7 +108,7 @@ pub(crate) async fn detail(pool: &PgPool, city: kernel::City, owner_id: &str, ba
         .await?
         .ok_or_else(|| Error::not_found(super::messages::SETTLEMENT_NOT_FOUND))?;
     let items = sqlx::query_as::<_, SettlementItemView>(
-        r#"SELECT i.id, i."reservationId" AS reservation_id, r.reference AS reservation_reference,
+        r#"SELECT i.id, i."reservationId" AS reservation_id, 'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') AS reservation_reference,
                   i."rateBps" AS rate_bps, i."baseAmount"::text AS base_amount,
                   i."commissionAmount"::text AS commission_amount, i."earnedAt" AS earned_at
            FROM stay_commission_batch_items i
@@ -199,4 +199,15 @@ pub async fn admin_settlement<S>(State(state): State<S>, actor: Actor, RequestId
 where S: KernelState + Clone + Send + Sync + 'static {
     let Query(query) = query.map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))?;
     Ok(Json(Envelope::ok(admin_get(state.kernel(), &actor, &settlement_id, &query.owner_id).await?, id)))
+}
+
+#[cfg(test)]
+mod number_tests {
+    use super::SETTLEMENT_COLUMNS;
+    use kernel::numbering::{sql_display, NumberScope};
+
+    #[test]
+    fn settlement_columns_use_the_kernel_display_format() {
+        assert!(SETTLEMENT_COLUMNS.contains(&sql_display(NumberScope::Settlement, "city_id", "record_number")));
+    }
 }

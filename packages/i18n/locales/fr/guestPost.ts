@@ -35,6 +35,7 @@ export const guestPost: GuestPostLocale = {
   postedOn: 'Publiée le',
   validUntil: 'Valable jusqu’au',
   reference: 'Référence',
+  recordNumber: 'Numéro de l’annonce',
   overview: 'Aperçu',
   seller: 'Vendeur',
   memberSince: 'Membre depuis',

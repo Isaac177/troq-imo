@@ -1,4 +1,4 @@
-import { cn, Num } from '@mungini/ui-web';
+import { cn, Num, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Banknote, Gavel } from 'lucide-react';
 import { AmountInput, Button, Dialog, Drawer, Input, Select, Skeleton, Textarea } from '@mungini/ui-web';
@@ -11,17 +11,18 @@ export default function ClaimDetailDrawer({ caseId, onClose, onChanged }: Props)
   const item = view.detail;
   return (
     <>
-      <Drawer open={caseId !== null} onOpenChange={(open) => (open ? undefined : onClose())} title={view.labels.decide} description={item?.reservationReference ?? ''} footer={<Button variant="outline" onClick={onClose}>{view.labels.close}</Button>}>
+      <Drawer open={caseId !== null} onOpenChange={(open) => (open ? undefined : onClose())} title={view.labels.decide} description={item?.reservationRecordNumber ?? ''} footer={<Button variant="outline" onClick={onClose}>{view.labels.close}</Button>}>
         {view.loading && !item ? <div className="space-y-2"><Skeleton shape="line" /><Skeleton shape="line" /><Skeleton shape="block" /></div> : null}
         {view.error ? <p role="alert" className="text-label text-destructive">{view.labels.error}</p> : null}
         {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
         {item ? (
           <div className="flex flex-col gap-4">
+            <RecordNumber value={item.recordNumber} />
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd className={textTones.identity}>{view.propertyName}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd className={textTones.people}>{item.operatorName}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.guest}</dt><dd className={textTones.people}>{item.guestName ?? '—'}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.reference}</dt><dd className={textTones.identity}>{item.reservationReference ?? '—'}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.reference}</dt><dd className={textTones.identity}>{item.reservationRecordNumber ?? '—'}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.claimAmount}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.claimAmount)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.stayTotal}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.stayTotal)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.checkIn} / {view.labels.checkOut}</dt><dd className="tabular-nums text-muted-foreground">{item.checkIn ?? '—'} / {item.checkOut ?? '—'}</dd></div>
@@ -57,6 +58,7 @@ export default function ClaimDetailDrawer({ caseId, onClose, onChanged }: Props)
                   <li key={statement.id} className="py-2 text-body">
                     <p className="whitespace-pre-wrap break-words">{statement.body}</p>
                     <p className="text-label text-muted-foreground">{view.partyLabel(statement.party)} · <span className="tabular-nums">{view.time(statement.createdAt)}</span></p>
+                    <RecordNumber value={statement.recordNumber} />
                   </li>
                 ))}
               </ul>

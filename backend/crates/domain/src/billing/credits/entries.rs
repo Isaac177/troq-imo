@@ -22,9 +22,9 @@ pub async fn ledger_page(
     .fetch_one(pool)
     .await?;
     let items = sqlx::query_as::<_, LedgerRecord>(
-        r#"SELECT e.id, e."entryType" AS entry_type, (e.amount * 100)::bigint AS amount_minor,
+        r#"SELECT e.id, 'L' || CASE e.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(e.record_number::text, 5, '0') AS record_number, e."entryType" AS entry_type, (e.amount * 100)::bigint AS amount_minor,
                   (e."balanceAfter" * 100)::bigint AS balance_after_minor,
-                  e."reservationId" AS reservation_id, r.reference AS reservation_reference,
+                  e."reservationId" AS reservation_id, 'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') AS reservation_reference,
                   e."reasonCode" AS reason_code, e."paymentRef" AS payment_ref, e.note,
                   e."createdByUserId" AS created_by_user_id, e."createdAt" AS created_at
              FROM stay_credit_entries e

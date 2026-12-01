@@ -2,6 +2,7 @@ use chrono::{DateTime, Utc};
 use kernel::audit::{self, AuditEntry};
 use kernel::auth::Actor;
 use kernel::ids::new_id;
+use kernel::numbering::NumberScope;
 use kernel::permissions::names::PROPERTIES_MODERATE;
 use kernel::{City, Error, Kernel, Page, Result};
 use serde::{Deserialize, Serialize};
@@ -17,7 +18,7 @@ use crate::reservations::codes::{
     TASK_TYPE_UNKNOWN, TASK_VERSION_CONFLICT,
 };
 use crate::reservations::events::{self, types::{TASK_CREATED, TASK_UPDATED}};
-use crate::reservations::support::{escape_like, paging};
+use crate::reservations::support::{escape_like, paging, record_number};
 
 #[derive(Debug, Default, Deserialize, IntoParams)]
 #[serde(rename_all = "camelCase", default)]
@@ -34,17 +35,40 @@ pub struct AdminTaskQuery {
     pub page_size: Option<u32>,
 }
 
-#[derive(Debug, Serialize, FromRow, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct AdminTaskItem {
+#[derive(Debug, FromRow)]
+pub struct AdminTaskRow {
     pub id: String,
+    pub city_id: String,
+    pub record_number: i64,
     pub property_id: String,
     pub property_name_en: String,
     pub property_name_fr: String,
     pub operator_id: String,
     pub operator_name: String,
     pub unit_code: Option<String>,
-    pub reservation_reference: Option<String>,
+    pub reservation_record_number: Option<i64>,
+    pub task_type: String,
+    pub assignee_user_id: Option<String>,
+    pub state: String,
+    pub priority: String,
+    pub checklist: Value,
+    pub version: i32,
+    pub created_at: DateTime<Utc>,
+    pub completed_at: Option<DateTime<Utc>>,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdminTaskItem {
+    pub id: String,
+    pub record_number: String,
+    pub property_id: String,
+    pub property_name_en: String,
+    pub property_name_fr: String,
+    pub operator_id: String,
+    pub operator_name: String,
+    pub unit_code: Option<String>,
+    pub reservation_record_number: Option<String>,
     pub task_type: String,
     pub assignee_user_id: Option<String>,
     pub state: String,
@@ -56,9 +80,35 @@ pub struct AdminTaskItem {
     pub completed_at: Option<DateTime<Utc>>,
 }
 
-const SELECT_SQL: &str = r#"SELECT t.id, t."propertyId" AS property_id, p."nameEn" AS property_name_en,
+impl From<AdminTaskRow> for AdminTaskItem {
+    fn from(row: AdminTaskRow) -> Self {
+        Self {
+            record_number: record_number(NumberScope::OperationsTask, &row.city_id, row.record_number),
+            reservation_record_number: row
+                .reservation_record_number
+                .map(|value| record_number(NumberScope::Reservation, &row.city_id, value)),
+            id: row.id,
+            property_id: row.property_id,
+            property_name_en: row.property_name_en,
+            property_name_fr: row.property_name_fr,
+            operator_id: row.operator_id,
+            operator_name: row.operator_name,
+            unit_code: row.unit_code,
+            task_type: row.task_type,
+            assignee_user_id: row.assignee_user_id,
+            state: row.state,
+            priority: row.priority,
+            checklist: row.checklist,
+            version: row.version,
+            created_at: row.created_at,
+            completed_at: row.completed_at,
+        }
+    }
+}
+
+const SELECT_SQL: &str = r#"SELECT t.id, t.city_id, t.record_number, t."propertyId" AS property_id, p."nameEn" AS property_name_en,
        p."nameFr" AS property_name_fr, p."operatorId" AS operator_id, o.display_name AS operator_name,
-       u."localCode" AS unit_code, r.reference AS reservation_reference, t."taskType" AS task_type,
+       u."localCode" AS unit_code, r.record_number AS reservation_record_number, t."taskType" AS task_type,
        t."assigneeUserId" AS assignee_user_id, t.state, t.priority, t.checklist, t.version,
        t."createdAt" AS created_at, t."completedAt" AS completed_at"#;
 
@@ -91,8 +141,8 @@ pub async fn list_tasks(kernel: &Kernel, actor: &Actor, query: AdminTaskQuery) -
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let items = items_builder.build_query_as::<AdminTaskItem>().fetch_all(pool).await?;
-    Ok(Page::new(items, total, page))
+    let items = items_builder.build_query_as::<AdminTaskRow>().fetch_all(pool).await?;
+    Ok(Page::new(items.into_iter().map(AdminTaskItem::from).collect(), total, page))
 }
 
 fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, query: &AdminTaskQuery) {
@@ -135,11 +185,12 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, query: &Ad
 }
 
 async fn find_item(pool: &PgPool, city: City, task_id: &str) -> Result<AdminTaskItem> {
-    sqlx::query_as::<_, AdminTaskItem>(&format!("{SELECT_SQL}{FROM_SQL} AND t.id = $1 AND t.city_id = $2"))
+    sqlx::query_as::<_, AdminTaskRow>(&format!("{SELECT_SQL}{FROM_SQL} AND t.id = $1 AND t.city_id = $2"))
         .bind(task_id)
         .bind(city.code())
         .fetch_optional(pool)
         .await?
+        .map(AdminTaskItem::from)
         .ok_or_else(|| Error::not_found(TASK_NOT_FOUND))
 }
 

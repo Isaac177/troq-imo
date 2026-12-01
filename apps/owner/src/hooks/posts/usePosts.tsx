@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn, Num } from '@mungini/ui-web';
+import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn, Num, RecordNumber } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
 import { listPosts } from '@/services/posts/posts.api';
@@ -86,6 +86,7 @@ export const usePosts = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
+          <RecordNumber value={row.recordNumber} />
           <p className="truncate text-label text-muted-foreground">{labels.propertyName(row)} - {labels.kind(row.offerKind)}</p>
           {row.pendingRevisionId ? <p className="truncate text-label text-tone-attention">{t('pendingRevision')}</p> : null}
           <p className="text-label text-muted-foreground sm:hidden"><StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={labels.status(row.status)} /></p>

@@ -76,6 +76,7 @@ export const guest = {
   memberSince: 'Member since',
   stays: 'Stays',
   detailAbout: 'About this stay',
+  propertyNumber: 'Property number',
   amenities: 'Amenities',
   checkIn: 'Check-in',
   checkOut: 'Check-out',

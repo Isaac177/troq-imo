@@ -22,7 +22,7 @@ pub async fn list(pool: &PgPool, city: City, query: &AdminPropertyQuery, page: P
     push_filters(&mut total, city, query.status.as_deref(), query.owner_id.as_deref(), search.as_deref());
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
     let mut items = QueryBuilder::<Postgres>::new(format!(
-        r#"SELECT p.id, p."nameEn" AS name_en, p."nameFr" AS name_fr, p."operatorId" AS owner_id,
+        r#"SELECT p.id, p.record_number AS record_seq, p."nameEn" AS name_en, p."nameFr" AS name_fr, p."operatorId" AS owner_id,
                   h.display_name AS owner_name, p.city_id AS city, p.neighborhood, p."addressLine" AS address_line,
                   h.status AS owner_status, p."publishedRevision" AS published_revision, p.status, p.version,
                   (SELECT COUNT(*) FROM stay_property_revisions r
@@ -37,7 +37,10 @@ pub async fn list(pool: &PgPool, city: City, query: &AdminPropertyQuery, page: P
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let rows = items.build_query_as::<AdminPropertyItem>().fetch_all(pool).await?;
+    let mut rows = items.build_query_as::<AdminPropertyItem>().fetch_all(pool).await?;
+    for row in &mut rows {
+        row.record_number = kernel::numbering::format_for_city_code(kernel::numbering::NumberScope::Property, &row.city, row.record_seq).unwrap_or_default();
+    }
     Ok(Page::new(rows, total, page))
 }
 

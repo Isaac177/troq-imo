@@ -1,3 +1,4 @@
+import { RecordNumber } from '@mungini/ui-web';
 import type { PostReviewView } from '@/hooks/posts/usePostReview';
 
 type Props = { view: PostReviewView };
@@ -5,7 +6,10 @@ type Props = { view: PostReviewView };
 export default function PostRevisionDiff({ view }: Props) {
   return (
     <div className="flex flex-col gap-2 border-t border-border pt-3">
-      <p className="text-body font-semibold text-foreground">{view.labels.t('revisionTitle')}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-body font-semibold text-foreground">{view.labels.t('revisionTitle')}</p>
+        {view.revision ? <RecordNumber value={view.revision.recordNumber} /> : null}
+      </div>
       <div className="hidden grid-cols-[minmax(0,140px)_1fr_1fr] gap-3 sm:grid">
         <span />
         <span className="text-label text-muted-foreground">{view.labels.t('compareLive')}</span>

@@ -1,14 +1,15 @@
 use chrono::{DateTime, NaiveDate, Utc};
+use kernel::numbering::{self, NumberScope};
 use kernel::{City, PageRequest, Result};
 use serde_json::Value;
 use sqlx::{FromRow, PgPool, Postgres, QueryBuilder, Transaction};
 
-use super::types::CaseView;
+use super::types::{CaseRow, CaseView};
 
 const CASE_COLUMNS: &str = r#"id, "operatorId" AS operator_id, "reservationId" AS reservation_id,
     "caseType" AS case_type, reason, parties, state, "deadlineAt" AS deadline_at, resolution,
-    version, "createdAt" AS created_at, "closedAt" AS closed_at,
-    (SELECT r.reference FROM stay_reservations r WHERE r.id = stay_cases."reservationId") AS reservation_reference"#;
+    version, "createdAt" AS created_at, "closedAt" AS closed_at, city_id, record_number,
+    (SELECT r.record_number FROM stay_reservations r WHERE r.id = stay_cases."reservationId") AS reservation_record_number"#;
 
 #[derive(Debug, FromRow)]
 pub struct ReservationForCase {
@@ -49,12 +50,14 @@ pub struct NewCase<'a> {
 }
 
 pub async fn insert_case(tx: &mut Transaction<'_, Postgres>, new: &NewCase<'_>) -> Result<()> {
+    let issued = numbering::issue(tx, NumberScope::Case, new.city).await?;
     sqlx::query(
-        r#"INSERT INTO stay_cases (id, city_id, "operatorId", "reservationId", "caseType", reason, parties, state, "deadlineAt")
-           VALUES ($1, $2, $3, $4, $5, $6, $7, 'OPEN', $8)"#,
+        r#"INSERT INTO stay_cases (id, city_id, record_number, "operatorId", "reservationId", "caseType", reason, parties, state, "deadlineAt")
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'OPEN', $9)"#,
     )
     .bind(new.id)
     .bind(new.city.code())
+    .bind(issued.value)
     .bind(new.operator_id)
     .bind(new.reservation_id)
     .bind(new.case_type)
@@ -68,8 +71,8 @@ pub async fn insert_case(tx: &mut Transaction<'_, Postgres>, new: &NewCase<'_>) 
 
 pub async fn find_case(pool: &PgPool, city: City, case_id: &str) -> Result<Option<CaseView>> {
     let sql = format!("SELECT {CASE_COLUMNS} FROM stay_cases WHERE id = $1 AND city_id = $2");
-    let row = sqlx::query_as::<_, CaseView>(&sql).bind(case_id).bind(city.code()).fetch_optional(pool).await?;
-    Ok(row)
+    let row = sqlx::query_as::<_, CaseRow>(&sql).bind(case_id).bind(city.code()).fetch_optional(pool).await?;
+    Ok(row.map(CaseView::from))
 }
 
 fn push_owner_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, owner_id: &str, state: Option<&str>) {
@@ -97,8 +100,8 @@ pub async fn list_for_owner(
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let rows = items.build_query_as::<CaseView>().fetch_all(pool).await?;
-    Ok((rows, total))
+    let rows = items.build_query_as::<CaseRow>().fetch_all(pool).await?;
+    Ok((rows.into_iter().map(CaseView::from).collect(), total))
 }
 
 pub async fn list_for_guest(
@@ -122,7 +125,7 @@ pub async fn list_for_guest(
            WHERE city_id = $5 AND parties->>'guestUserId' = $1 AND ($4::text IS NULL OR state = $4)
            ORDER BY "createdAt" DESC, id LIMIT $2 OFFSET $3"#
     );
-    let rows = sqlx::query_as::<_, CaseView>(&sql)
+    let rows = sqlx::query_as::<_, CaseRow>(&sql)
         .bind(guest_user_id)
         .bind(page.limit())
         .bind(page.offset())
@@ -130,7 +133,7 @@ pub async fn list_for_guest(
         .bind(city.code())
         .fetch_all(pool)
         .await?;
-    Ok((rows, total))
+    Ok((rows.into_iter().map(CaseView::from).collect(), total))
 }
 
 pub async fn close_if_version(tx: &mut Transaction<'_, Postgres>, case_id: &str, expected_version: i32, resolution: &str) -> Result<bool> {

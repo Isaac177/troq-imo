@@ -97,15 +97,17 @@ pub async fn insert(
 ) -> Result<String> {
     let id = new_id("orev");
     let features = standalone_queries::stored_features(tx, &offer.id).await?;
+    let city = kernel::city::City::from_code(&offer.city_id)?;
+    let issued = kernel::numbering::issue(tx, kernel::numbering::NumberScope::PostRevision, city).await?;
     sqlx::query(
-        r#"INSERT INTO offer_revisions (id, owner_id, offer_id, status, title_en, title_fr,
+        r#"INSERT INTO offer_revisions (id, city_id, owner_id, offer_id, status, title_en, title_fr,
            description_en, description_fr, price_cdf, price_on_request, price_period, area_sqm, plot_area_sqm,
            bedrooms, bathrooms, rooms, document_type, proposed_by_user_id,
            offer_kind, property_type, neighborhood, address_line, latitude, longitude, amenities,
-           house_rules_en, house_rules_fr, pets_policy, smoking_policy)
+           house_rules_en, house_rules_fr, pets_policy, smoking_policy, record_number)
            VALUES ($1, $2, $3, $4, 'PENDING', $5, $6, $7, $8, $9, $10, $11, $12::float8, $13::float8,
                    $14::smallint, $15::smallint, $16::smallint, $17, $18,
-                   $19, $20, $21, $22, $23::float8, $24::float8, $25, $26, $27, $28, $29)"#,
+                   $19, $20, $21, $22, $23::float8, $24::float8, $25, $26, $27, $28, $29, $30)"#,
     )
     .bind(&id)
     .bind(&offer.city_id)
@@ -136,6 +138,7 @@ pub async fn insert(
     .bind(&features.house_rules_fr)
     .bind(features.pets_policy.as_deref())
     .bind(features.smoking_policy.as_deref())
+    .bind(issued.value)
     .execute(&mut **tx)
     .await?;
     Ok(id)

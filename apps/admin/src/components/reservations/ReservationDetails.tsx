@@ -1,4 +1,4 @@
-import { cn, Num } from '@mungini/ui-web';
+import { cn, Num, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Button, Drawer, Pagination } from '@mungini/ui-web';
 import { useReservationDetails } from '@/hooks/reservations/useReservationDetails';
@@ -8,11 +8,12 @@ type Props = { id: string | null; onClose: () => void };
 export default function ReservationDetails({ id, onClose }: Props) {
   const view = useReservationDetails(id);
   return (
-    <Drawer open={id !== null} onOpenChange={(open) => { if (!open) onClose(); }} title={view.labels.title} description={view.detail?.reference}>
+    <Drawer open={id !== null} onOpenChange={(open) => { if (!open) onClose(); }} title={view.labels.title}>
       {view.loading ? <p className="text-body text-muted-foreground">{view.labels.loading}</p> : null}
       {view.error ? <p className="text-body text-destructive">{view.labels.error}</p> : null}
       {view.detail ? (
         <div className="space-y-5">
+          <RecordNumber value={view.detail.recordNumber} />
           <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
             <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd className={textTones.identity}>{view.french ? view.detail.propertyNameFr || view.detail.propertyNameEn : view.detail.propertyNameEn || view.detail.propertyNameFr}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd className={textTones.people}>{view.detail.operatorName}</dd></div>
@@ -58,7 +59,7 @@ export default function ReservationDetails({ id, onClose }: Props) {
               <ul className="divide-y divide-border">
                 {view.detail.cases.items.map((item) => (
                   <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-body">
-                    <span>{view.caseType(item.caseType)}</span>
+                    <span className="flex flex-wrap items-center gap-2">{view.caseType(item.caseType)}<RecordNumber value={item.recordNumber} /></span>
                     <span className="text-label text-muted-foreground">{view.caseState(item.state)} · {view.labels.caseDeadline}: <span className="tabular-nums">{view.datetime(item.deadlineAt)}</span></span>
                   </li>
                 ))}
@@ -72,7 +73,7 @@ export default function ReservationDetails({ id, onClose }: Props) {
               <ul className="divide-y divide-border">
                 {view.detail.amendments.items.map((item) => (
                   <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-body">
-                    <span className="tabular-nums">{view.labels.amendmentDelta}: {view.money(item.deltaAmount)}</span>
+                    <span className="flex flex-wrap items-center gap-2 tabular-nums">{view.labels.amendmentDelta}: {view.money(item.deltaAmount)}<RecordNumber value={item.recordNumber} /></span>
                     <span className="text-label text-muted-foreground">{view.amendmentState(item.state)} · {view.labels.amendmentExpires}: <span className="tabular-nums">{view.datetime(item.expiresAt)}</span></span>
                   </li>
                 ))}

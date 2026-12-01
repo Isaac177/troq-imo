@@ -6326,6 +6326,7 @@ export interface components {
             kind: string;
             ownerId?: string | null;
             reasonCode?: string | null;
+            recordNumber: string;
             status: string;
             submittedAt?: string | null;
         };
@@ -6349,8 +6350,9 @@ export interface components {
             operatorName: string;
             parties: Record<string, never>;
             reason: string;
+            recordNumber: string;
             reservationId?: string | null;
-            reservationReference?: string | null;
+            reservationRecordNumber?: string | null;
             resolution?: Record<string, never> | null;
             state: string;
             version: number;
@@ -6382,6 +6384,7 @@ export interface components {
             note?: string | null;
             paymentRef?: string | null;
             reasonCode?: string | null;
+            recordNumber: string;
             reservationId?: string | null;
             reservationReference?: string | null;
         };
@@ -6414,6 +6417,7 @@ export interface components {
             propertyNameFr: string;
             propertyType?: string | null;
             publishedAt?: string | null;
+            recordNumber: string;
             status: string;
             titleEn: string;
             titleFr: string;
@@ -6447,6 +6451,7 @@ export interface components {
             kind: string;
             memberCount: number;
             propertyCount: number;
+            recordNumber: string;
             status: string;
         };
         AdminPromotionView: components["schemas"]["PromotionView"] & {
@@ -6468,6 +6473,7 @@ export interface components {
             ownerName: string;
             ownerStatus: string;
             publishedRevision: number;
+            recordNumber: string;
             status: string;
             updatedAt: string;
             version: number;
@@ -6532,7 +6538,8 @@ export interface components {
             propertyId: string;
             propertyNameEn: string;
             propertyNameFr: string;
-            reservationReference?: string | null;
+            recordNumber: string;
+            reservationRecordNumber?: string | null;
             state: string;
             taskType: string;
             unitCode?: string | null;
@@ -6600,6 +6607,7 @@ export interface components {
             credits: number;
             ledgerId: string;
             ownerId: string;
+            recordNumber: string;
         };
         AgentAdminPackView: {
             active: boolean;
@@ -6738,6 +6746,7 @@ export interface components {
             id: string;
             note?: string | null;
             reason: string;
+            recordNumber: string;
             taskId?: string | null;
         };
         AgentLinkView: {
@@ -6818,6 +6827,7 @@ export interface components {
             phone: string;
             provider: string;
             reason?: string | null;
+            recordNumber: string;
             status: string;
             version: number;
         };
@@ -6919,6 +6929,7 @@ export interface components {
             expiresAt: string;
             id: string;
             nights: components["schemas"]["NightLine"][];
+            recordNumber: string;
             respondedAt?: string | null;
             state: string;
             total: string;
@@ -6930,6 +6941,7 @@ export interface components {
             expiresAt: string;
             id: string;
             nights: components["schemas"]["NightLine"][];
+            recordNumber: string;
             reservationId: string;
             state: string;
             total: string;
@@ -7082,6 +7094,7 @@ export interface components {
             kind: string;
             ownerId?: string | null;
             reasonCode?: string | null;
+            recordNumber: string;
             status: string;
             submittedAt?: string | null;
         };
@@ -7209,7 +7222,7 @@ export interface components {
             id: string;
             pendingAmendment?: unknown;
             physicalUnitId?: string | null;
-            reference: string;
+            recordNumber: string;
             state: string;
             total: string;
             unitTypeCoverUrl?: string | null;
@@ -7274,8 +7287,9 @@ export interface components {
             operatorId: string;
             parties: Record<string, never>;
             reason: string;
+            recordNumber: string;
             reservationId?: string | null;
-            reservationReference?: string | null;
+            reservationRecordNumber?: string | null;
             resolution?: Record<string, never> | null;
             state: string;
             version: number;
@@ -7328,8 +7342,9 @@ export interface components {
             propertyNameEn?: string | null;
             propertyNameFr?: string | null;
             reason: string;
+            recordNumber: string;
             reservationId?: string | null;
-            reservationReference?: string | null;
+            reservationRecordNumber?: string | null;
             stayTotal?: string | null;
             version: number;
         };
@@ -7359,7 +7374,8 @@ export interface components {
             payoutState?: string | null;
             propertyNameEn?: string | null;
             propertyNameFr?: string | null;
-            reservationReference?: string | null;
+            recordNumber: string;
+            reservationRecordNumber?: string | null;
         };
         ClaimSummary: {
             approved: string;
@@ -7392,7 +7408,7 @@ export interface components {
             lastBody: string;
             propertyNameEn: string;
             propertyNameFr: string;
-            reference: string;
+            recordNumber: string;
             reservationId: string;
             timezone: string;
             unreadCount: number;
@@ -7418,7 +7434,7 @@ export interface components {
             propertyId: string;
             propertyNameEn: string;
             propertyNameFr: string;
-            reference: string;
+            recordNumber: string;
             source: string;
             specialRequest?: string | null;
             state: string;
@@ -7766,6 +7782,7 @@ export interface components {
             kind: string;
             locale: string;
             pageCount: number;
+            recordNumber: string;
             sha256Prefix: string;
         };
         DraftAttachedView: {
@@ -7845,8 +7862,9 @@ export interface components {
                 operatorName: string;
                 parties: Record<string, never>;
                 reason: string;
+                recordNumber: string;
                 reservationId?: string | null;
-                reservationReference?: string | null;
+                reservationRecordNumber?: string | null;
                 resolution?: Record<string, never> | null;
                 state: string;
                 version: number;
@@ -7916,7 +7934,8 @@ export interface components {
                 propertyId: string;
                 propertyNameEn: string;
                 propertyNameFr: string;
-                reservationReference?: string | null;
+                recordNumber: string;
+                reservationRecordNumber?: string | null;
                 state: string;
                 taskType: string;
                 unitCode?: string | null;
@@ -7955,6 +7974,7 @@ export interface components {
                 credits: number;
                 ledgerId: string;
                 ownerId: string;
+                recordNumber: string;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -8061,6 +8081,7 @@ export interface components {
                 phone: string;
                 provider: string;
                 reason?: string | null;
+                recordNumber: string;
                 status: string;
                 version: number;
             };
@@ -8150,6 +8171,7 @@ export interface components {
                 expiresAt: string;
                 id: string;
                 nights: components["schemas"]["NightLine"][];
+                recordNumber: string;
                 reservationId: string;
                 state: string;
                 total: string;
@@ -8209,6 +8231,7 @@ export interface components {
                 kind: string;
                 ownerId?: string | null;
                 reasonCode?: string | null;
+                recordNumber: string;
                 status: string;
                 submittedAt?: string | null;
             };
@@ -8345,8 +8368,9 @@ export interface components {
                 operatorId: string;
                 parties: Record<string, never>;
                 reason: string;
+                recordNumber: string;
                 reservationId?: string | null;
-                reservationReference?: string | null;
+                reservationRecordNumber?: string | null;
                 resolution?: Record<string, never> | null;
                 state: string;
                 version: number;
@@ -8890,6 +8914,7 @@ export interface components {
                 propertyNameFr?: string | null;
                 propertyType?: string | null;
                 publishedAt?: string | null;
+                recordNumber: string;
                 reminderSentAt?: string | null;
                 removedAt?: string | null;
                 rooms?: number | null;
@@ -8982,6 +9007,7 @@ export interface components {
                 propertyId?: string | null;
                 propertyType?: string | null;
                 proposedByUserId: string;
+                recordNumber: string;
                 rooms?: number | null;
                 smokingPolicy?: string | null;
                 status: string;
@@ -9078,7 +9104,7 @@ export interface components {
                 nights: components["schemas"]["NightLine"][];
                 propertyId: string;
                 propertyName: string;
-                reference: string;
+                recordNumber: string;
                 specialRequest?: string | null;
                 specialRequestState: string;
                 state: string;
@@ -9228,6 +9254,7 @@ export interface components {
                     kind: string;
                     ownerId?: string | null;
                     reasonCode?: string | null;
+                    recordNumber: string;
                     status: string;
                     submittedAt?: string | null;
                 }[];
@@ -9256,8 +9283,9 @@ export interface components {
                     operatorName: string;
                     parties: Record<string, never>;
                     reason: string;
+                    recordNumber: string;
                     reservationId?: string | null;
-                    reservationReference?: string | null;
+                    reservationRecordNumber?: string | null;
                     resolution?: Record<string, never> | null;
                     state: string;
                     version: number;
@@ -9281,6 +9309,7 @@ export interface components {
                     note?: string | null;
                     paymentRef?: string | null;
                     reasonCode?: string | null;
+                    recordNumber: string;
                     reservationId?: string | null;
                     reservationReference?: string | null;
                 }[];
@@ -9318,6 +9347,7 @@ export interface components {
                     propertyNameFr: string;
                     propertyType?: string | null;
                     publishedAt?: string | null;
+                    recordNumber: string;
                     status: string;
                     titleEn: string;
                     titleFr: string;
@@ -9343,6 +9373,7 @@ export interface components {
                     kind: string;
                     memberCount: number;
                     propertyCount: number;
+                    recordNumber: string;
                     status: string;
                 }[];
                 page: number;
@@ -9378,6 +9409,7 @@ export interface components {
                     ownerName: string;
                     ownerStatus: string;
                     publishedRevision: number;
+                    recordNumber: string;
                     status: string;
                     updatedAt: string;
                     version: number;
@@ -9461,7 +9493,8 @@ export interface components {
                     propertyId: string;
                     propertyNameEn: string;
                     propertyNameFr: string;
-                    reservationReference?: string | null;
+                    recordNumber: string;
+                    reservationRecordNumber?: string | null;
                     state: string;
                     taskType: string;
                     unitCode?: string | null;
@@ -9526,6 +9559,7 @@ export interface components {
                     id: string;
                     note?: string | null;
                     reason: string;
+                    recordNumber: string;
                     taskId?: string | null;
                 }[];
                 page: number;
@@ -9566,6 +9600,7 @@ export interface components {
                     phone: string;
                     provider: string;
                     reason?: string | null;
+                    recordNumber: string;
                     status: string;
                     version: number;
                 }[];
@@ -9638,6 +9673,7 @@ export interface components {
                     expiresAt: string;
                     id: string;
                     nights: components["schemas"]["NightLine"][];
+                    recordNumber: string;
                     respondedAt?: string | null;
                     state: string;
                     total: string;
@@ -9699,6 +9735,7 @@ export interface components {
                     kind: string;
                     ownerId?: string | null;
                     reasonCode?: string | null;
+                    recordNumber: string;
                     status: string;
                     submittedAt?: string | null;
                 }[];
@@ -9755,8 +9792,9 @@ export interface components {
                     operatorId: string;
                     parties: Record<string, never>;
                     reason: string;
+                    recordNumber: string;
                     reservationId?: string | null;
-                    reservationReference?: string | null;
+                    reservationRecordNumber?: string | null;
                     resolution?: Record<string, never> | null;
                     state: string;
                     version: number;
@@ -9805,7 +9843,8 @@ export interface components {
                     payoutState?: string | null;
                     propertyNameEn?: string | null;
                     propertyNameFr?: string | null;
-                    reservationReference?: string | null;
+                    recordNumber: string;
+                    reservationRecordNumber?: string | null;
                 }[];
                 page: number;
                 pageSize: number;
@@ -9821,7 +9860,7 @@ export interface components {
                     lastBody: string;
                     propertyNameEn: string;
                     propertyNameFr: string;
-                    reference: string;
+                    recordNumber: string;
                     reservationId: string;
                     timezone: string;
                     unreadCount: number;
@@ -9865,6 +9904,7 @@ export interface components {
                     kind: string;
                     locale: string;
                     pageCount: number;
+                    recordNumber: string;
                     sha256Prefix: string;
                 }[];
                 page: number;
@@ -9921,7 +9961,7 @@ export interface components {
                     operatorName: string;
                     propertyNameEn: string;
                     propertyNameFr: string;
-                    reference: string;
+                    recordNumber: string;
                     state: string;
                     totalAmount: string;
                 }[];
@@ -10018,6 +10058,7 @@ export interface components {
                     note?: string | null;
                     paymentRef?: string | null;
                     reasonCode?: string | null;
+                    recordNumber: string;
                     reservationId?: string | null;
                     reservationReference?: string | null;
                 }[];
@@ -10162,6 +10203,7 @@ export interface components {
                     propertyNameFr?: string | null;
                     propertyType?: string | null;
                     publishedAt?: string | null;
+                    recordNumber: string;
                     reminderSentAt?: string | null;
                     removedAt?: string | null;
                     rooms?: number | null;
@@ -10195,6 +10237,7 @@ export interface components {
                     priceOnRequest: boolean;
                     pricePeriod: string;
                     proposedByUserId: string;
+                    recordNumber: string;
                     status: string;
                     submittedAt?: string | null;
                     titleEn: string;
@@ -10252,7 +10295,7 @@ export interface components {
                     nights: components["schemas"]["NightLine"][];
                     propertyId: string;
                     propertyName: string;
-                    reference: string;
+                    recordNumber: string;
                     specialRequest?: string | null;
                     specialRequestState: string;
                     state: string;
@@ -10326,6 +10369,7 @@ export interface components {
                     planNameEn: string;
                     planNameFr: string;
                     reasonCode?: string | null;
+                    recordNumber: string;
                     status: string;
                     version: number;
                 }[];
@@ -10474,6 +10518,7 @@ export interface components {
                     plotAreaSqm?: number | null;
                     propertyType?: string | null;
                     publishedRevision: number;
+                    recordNumber: string;
                     roadAccess?: string | null;
                     rooms?: number | null;
                     smokingPolicy?: string | null;
@@ -10521,6 +10566,7 @@ export interface components {
                     propertyNameFr: string;
                     propertyType?: string | null;
                     publishedAt?: string | null;
+                    recordNumber: string;
                     titleEn: string;
                     titleFr: string;
                 }[];
@@ -10591,7 +10637,7 @@ export interface components {
                     propertyId: string;
                     propertyNameEn: string;
                     propertyNameFr: string;
-                    reference: string;
+                    recordNumber: string;
                     source: string;
                     state: string;
                     totalAmount: string;
@@ -10739,7 +10785,7 @@ export interface components {
                     periodFrom: string;
                     periodTo: string;
                     reasonCode?: string | null;
-                    reference: string;
+                    recordNumber: string;
                     reservationCount: number;
                     state: string;
                     updatedAt: string;
@@ -10786,6 +10832,7 @@ export interface components {
                     physicalUnitId?: string | null;
                     priority: string;
                     propertyId: string;
+                    recordNumber: string;
                     reservationItemId?: string | null;
                     state: string;
                     taskType: string;
@@ -10940,6 +10987,7 @@ export interface components {
                 planNameEn: string;
                 planNameFr: string;
                 reasonCode?: string | null;
+                recordNumber: string;
                 status: string;
                 version: number;
             };
@@ -11049,6 +11097,7 @@ export interface components {
                 name: string;
                 ownerName?: string | null;
                 ratePlans: components["schemas"]["RatePlanView"][];
+                recordNumber: string;
                 timezone: string;
                 unitTypes: components["schemas"]["UnitTypeView"][];
                 verificationStatus: string;
@@ -11173,6 +11222,7 @@ export interface components {
                 plotAreaSqm?: number | null;
                 propertyType?: string | null;
                 publishedRevision: number;
+                recordNumber: string;
                 roadAccess?: string | null;
                 rooms?: number | null;
                 smokingPolicy?: string | null;
@@ -11236,6 +11286,7 @@ export interface components {
                 propertyNameFr: string;
                 propertyType?: string | null;
                 publishedAt?: string | null;
+                recordNumber: string;
                 roadAccess?: string | null;
                 rooms?: number | null;
                 smokingPolicy?: string | null;
@@ -11334,7 +11385,7 @@ export interface components {
                 paymentRequired: boolean;
                 propertyId: string;
                 ratePlanId: string;
-                reference: string;
+                recordNumber: string;
                 specialRequest?: string | null;
                 specialRequestState: string;
                 state: string;
@@ -11476,7 +11527,7 @@ export interface components {
                 periodFrom: string;
                 periodTo: string;
                 reasonCode?: string | null;
-                reference: string;
+                recordNumber: string;
                 reservationCount: number;
                 state: string;
                 updatedAt: string;
@@ -11491,6 +11542,7 @@ export interface components {
                 createdAt: string;
                 id: string;
                 party: string;
+                recordNumber: string;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -11523,6 +11575,7 @@ export interface components {
                 physicalUnitId?: string | null;
                 priority: string;
                 propertyId: string;
+                recordNumber: string;
                 reservationItemId?: string | null;
                 state: string;
                 taskType: string;
@@ -12014,7 +12067,7 @@ export interface components {
             operatorName: string;
             propertyNameEn: string;
             propertyNameFr: string;
-            reference: string;
+            recordNumber: string;
             state: string;
             totalAmount: string;
         };
@@ -12238,6 +12291,7 @@ export interface components {
             note?: string | null;
             paymentRef?: string | null;
             reasonCode?: string | null;
+            recordNumber: string;
             reservationId?: string | null;
             reservationReference?: string | null;
         };
@@ -12286,7 +12340,7 @@ export interface components {
             propertyId: string;
             propertyNameEn: string;
             propertyNameFr: string;
-            reference: string;
+            recordNumber: string;
             state: string;
             total: string;
             unitNameEn: string;
@@ -12472,6 +12526,7 @@ export interface components {
             propertyNameFr?: string | null;
             propertyType?: string | null;
             publishedAt?: string | null;
+            recordNumber: string;
             reminderSentAt?: string | null;
             removedAt?: string | null;
             rooms?: number | null;
@@ -12540,6 +12595,7 @@ export interface components {
             priceOnRequest: boolean;
             pricePeriod: string;
             proposedByUserId: string;
+            recordNumber: string;
             status: string;
             submittedAt?: string | null;
             titleEn: string;
@@ -12578,6 +12634,7 @@ export interface components {
             propertyId?: string | null;
             propertyType?: string | null;
             proposedByUserId: string;
+            recordNumber: string;
             rooms?: number | null;
             smokingPolicy?: string | null;
             status: string;
@@ -12676,7 +12733,7 @@ export interface components {
             nights: components["schemas"]["NightLine"][];
             propertyId: string;
             propertyName: string;
-            reference: string;
+            recordNumber: string;
             specialRequest?: string | null;
             specialRequestState: string;
             state: string;
@@ -12763,6 +12820,7 @@ export interface components {
                 deltaAmount: string;
                 expiresAt?: string | null;
                 id: string;
+                recordNumber: string;
                 respondedAt?: string | null;
                 state: string;
             }[];
@@ -12775,6 +12833,7 @@ export interface components {
                 caseType: string;
                 deadlineAt: string;
                 id: string;
+                recordNumber: string;
                 state: string;
             }[];
             page: number;
@@ -12892,6 +12951,7 @@ export interface components {
             expiresAt: string;
             id: string;
             nights: components["schemas"]["NightLine"][];
+            recordNumber: string;
             total: string;
         };
         PermissionGrantView: {
@@ -12933,6 +12993,7 @@ export interface components {
             planNameEn: string;
             planNameFr: string;
             reasonCode?: string | null;
+            recordNumber: string;
             status: string;
             version: number;
         };
@@ -13058,6 +13119,7 @@ export interface components {
             name: string;
             ownerName?: string | null;
             ratePlans: components["schemas"]["RatePlanView"][];
+            recordNumber: string;
             timezone: string;
             unitTypes: components["schemas"]["UnitTypeView"][];
             verificationStatus: string;
@@ -13194,6 +13256,7 @@ export interface components {
             plotAreaSqm?: number | null;
             propertyType?: string | null;
             publishedRevision: number;
+            recordNumber: string;
             roadAccess?: string | null;
             rooms?: number | null;
             smokingPolicy?: string | null;
@@ -13266,6 +13329,7 @@ export interface components {
             propertyNameFr: string;
             propertyType?: string | null;
             publishedAt?: string | null;
+            recordNumber: string;
             roadAccess?: string | null;
             rooms?: number | null;
             smokingPolicy?: string | null;
@@ -13299,6 +13363,7 @@ export interface components {
             propertyNameFr: string;
             propertyType?: string | null;
             publishedAt?: string | null;
+            recordNumber: string;
             titleEn: string;
             titleFr: string;
         };
@@ -13473,7 +13538,7 @@ export interface components {
             propertyId: string;
             propertyNameEn: string;
             propertyNameFr: string;
-            reference: string;
+            recordNumber: string;
             source: string;
             state: string;
             totalAmount: string;
@@ -13507,7 +13572,7 @@ export interface components {
             paymentRequired: boolean;
             propertyId: string;
             ratePlanId: string;
-            reference: string;
+            recordNumber: string;
             specialRequest?: string | null;
             specialRequestState: string;
             state: string;
@@ -13762,7 +13827,7 @@ export interface components {
             periodFrom: string;
             periodTo: string;
             reasonCode?: string | null;
-            reference: string;
+            recordNumber: string;
             reservationCount: number;
             state: string;
             updatedAt: string;
@@ -13781,6 +13846,7 @@ export interface components {
             createdAt: string;
             id: string;
             party: string;
+            recordNumber: string;
         };
         Stats: {
             distance?: null | components["schemas"]["DistanceStats"];
@@ -13833,6 +13899,7 @@ export interface components {
             physicalUnitId?: string | null;
             priority: string;
             propertyId: string;
+            recordNumber: string;
             reservationItemId?: string | null;
             state: string;
             taskType: string;

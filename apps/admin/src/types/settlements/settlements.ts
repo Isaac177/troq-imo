@@ -24,7 +24,7 @@ export type FailReasonCode = (typeof FAIL_REASON_CODES)[number];
 
 export type Settlement = {
   id: string;
-  reference: string;
+  recordNumber: string;
   periodFrom: string;
   periodTo: string;
   reservationCount: number;

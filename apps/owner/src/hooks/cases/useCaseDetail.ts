@@ -142,6 +142,7 @@ export const useCaseDetail = (caseId: string | null, canWrite: boolean, onChange
     stateLabel: (value: string) => translate(`states.${value}`),
     typeLabel: (value: string) => translate(`types.${value}`),
     labels: {
+      recordNumber: translate('recordNumber'),
       close: translate('close'),
       closeCase: translate('closeCase'),
       closeTitle: translate('closeTitle'),

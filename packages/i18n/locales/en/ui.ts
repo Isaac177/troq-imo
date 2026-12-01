@@ -41,6 +41,11 @@ export const ui = {
   countryEmpty: 'No country found',
   dismiss: 'Dismiss',
   placeholder: 'Write here',
+  recordNumber: {
+    label: 'Number',
+    copy: 'Copy number',
+    copied: 'Copied',
+  },
 };
 
 export type UiLocale = typeof ui;

@@ -1,5 +1,6 @@
 use kernel::city::City;
 use kernel::error::Result;
+use kernel::numbering::NumberScope;
 use kernel::paging::{Page, PageRequest};
 use sqlx::{PgConnection, PgPool, Postgres, QueryBuilder, Transaction};
 
@@ -8,7 +9,7 @@ use super::validation::ValidatedProperty;
 use crate::properties::facts::property_facts_sql;
 use crate::properties::http::like_pattern;
 
-const BASE_COLUMNS: &str = r#"p.id, p."operatorId" AS operator_id, p.city_id AS city, p.timezone, p.status,
+const BASE_COLUMNS: &str = r#"p.id, p.record_number AS record_seq, p."operatorId" AS operator_id, p.city_id AS city, p.timezone, p.status,
     p."publishedRevision" AS published_revision, p."nameEn" AS name_en, p."nameFr" AS name_fr,
     p."descriptionEn" AS description_en, p."descriptionFr" AS description_fr, p."addressLine" AS address_line,
     p.latitude::float8 AS latitude, p.longitude::float8 AS longitude, p.neighborhood,
@@ -27,7 +28,9 @@ const BASE_COLUMNS: &str = r#"p.id, p."operatorId" AS operator_id, p.city_id AS 
     p.available_from::text AS available_from, p.deposit_months, p.minimum_lease_months,
     p."createdAt" AS created_at, p."updatedAt" AS updated_at"#;
 
-fn with_completeness(mut view: PropertyView) -> PropertyView {
+fn finish(mut view: PropertyView) -> PropertyView {
+    view.record_number = kernel::numbering::format_for_city_code(NumberScope::Property, &view.city, view.record_seq)
+        .unwrap_or_default();
     crate::properties::completeness::attach(&mut view);
     view
 }
@@ -51,7 +54,7 @@ pub async fn find(pool: &PgPool, property_id: &str) -> Result<Option<PropertyVie
         .bind(property_id)
         .fetch_optional(pool)
         .await?
-        .map(with_completeness))
+        .map(finish))
 }
 
 pub async fn lock(conn: &mut PgConnection, property_id: &str) -> Result<Option<PropertyView>> {
@@ -63,7 +66,7 @@ pub async fn lock(conn: &mut PgConnection, property_id: &str) -> Result<Option<P
         .bind(property_id)
         .fetch_optional(&mut *conn)
         .await?
-        .map(with_completeness))
+        .map(finish))
 }
 
 pub async fn list(
@@ -93,7 +96,7 @@ pub async fn list(
         .fetch_all(pool)
         .await?
         .into_iter()
-        .map(with_completeness)
+        .map(finish)
         .collect();
     Ok(Page::new(rows, total, page))
 }
@@ -156,6 +159,7 @@ pub async fn insert(
         Some((lat, lng)) => (Some(lat), Some(lng)),
         None => (None, None),
     };
+    let issued = kernel::numbering::issue(tx, NumberScope::Property, city).await?;
     sqlx::query(
         r#"INSERT INTO stay_properties
            (id, city_id, "operatorId", timezone, status, "nameEn", "nameFr", "descriptionEn", "descriptionFr",
@@ -164,11 +168,11 @@ pub async fn insert(
             property_type, area_sqm, plot_area_sqm, bedrooms, bathrooms, rooms, document_type,
             furnished_state, parking_spaces, floor_number, total_floors, year_built, building_condition,
             water_supply, electricity_supply, has_guard, has_fence, has_camera, fenced_plot, road_access,
-            distance_to_main_road_m, available_from, deposit_months, minimum_lease_months)
+            distance_to_main_road_m, available_from, deposit_months, minimum_lease_months, record_number)
            VALUES ($1, $2, $3, $4, 'DRAFT', $5, $6, $7, $8, $9, $10::float8::numeric, $11::float8::numeric,
             $12, $13::jsonb, $14, $15, $16, $17, $18, $19, $20, $21::float8::numeric, $22::float8::numeric,
             $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40,
-            $41::text::date, $42, $43)"#,
+            $41::text::date, $42, $43, $44)"#,
     )
     .bind(property_id)
     .bind(city.code())
@@ -213,6 +217,7 @@ pub async fn insert(
     .bind(&input.fields.available_from)
     .bind(input.fields.deposit_months)
     .bind(input.fields.minimum_lease_months)
+    .bind(issued.value)
     .execute(&mut **tx)
     .await?;
     Ok(())

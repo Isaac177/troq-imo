@@ -20,7 +20,7 @@ pub struct ReservationFilter {
 #[serde(rename_all = "camelCase")]
 pub struct ReservationRow {
     pub id: String,
-    pub reference: String,
+    pub record_number: String,
     pub state: String,
     pub booking_mode: String,
     pub source: String,

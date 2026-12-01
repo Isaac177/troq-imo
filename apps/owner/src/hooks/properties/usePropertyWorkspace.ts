@@ -130,7 +130,7 @@ export const usePropertyWorkspace = () => {
       return label === key ? code : label;
     }),
     labels: {
-      properties: translate('propertiesTitle'), details: translate('propertyDetails'), status: translate('propertyStatus'),
+      properties: translate('propertiesTitle'), details: translate('propertyDetails'), status: translate('propertyStatus'), recordNumber: translate('recordNumber'),
       city: translate('propertyCity'), address: translate('propertyAddress'), photos: translate('propertyMedia'),
       unitTypes: translate('unitTypes'), units: translate('units'), publishedRevision: translate('publishedRevision'),
       openReservations: translate('openReservations'), pendingRequests: translate('pendingRequestCount'),

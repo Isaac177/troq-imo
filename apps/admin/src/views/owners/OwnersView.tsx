@@ -1,6 +1,6 @@
 import BulkLayer from '@/components/bulk/BulkLayer';
 import { useOwnersBulk } from '@/hooks/bulk/useOwnersBulk';
-import { cn, Num } from '@mungini/ui-web';
+import { cn, Num, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
 import { Button, Dialog, EmptyState, Input, PagedTable, Section, Select, StatusDot, type TableColumn } from '@mungini/ui-web';
@@ -19,6 +19,7 @@ export default function OwnersView() {
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{row.displayName}</p>
           <p className="truncate text-label text-muted-foreground">{row.cityId}</p>
+          <RecordNumber value={row.recordNumber} />
         </div>
       ),
     },
@@ -119,28 +120,31 @@ export default function OwnersView() {
           </div>
         }
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <div className="flex-1">
-            <Select
-              options={[
-                { value: 'SUSPEND', label: view.labels.suspend },
-                { value: 'REINSTATE', label: view.labels.reinstate },
-              ]}
-              value={view.action}
-              onValueChange={view.setAction}
-              placeholder={view.labels.status}
-              ariaLabel={view.labels.status}
-            />
-          </div>
-          <div className="flex-1">
-            <Select
-              options={view.reasons.map((value) => ({ value, label: view.labels.reasonLabel(value) }))}
-              value={view.reason}
-              onValueChange={view.setReason}
-              placeholder={view.labels.chooseReason}
-              ariaLabel={view.labels.reason}
-              disabled={!view.action}
-            />
+        <div className="flex flex-col gap-3">
+          {view.selected ? <RecordNumber value={view.selected.recordNumber} /> : null}
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex-1">
+              <Select
+                options={[
+                  { value: 'SUSPEND', label: view.labels.suspend },
+                  { value: 'REINSTATE', label: view.labels.reinstate },
+                ]}
+                value={view.action}
+                onValueChange={view.setAction}
+                placeholder={view.labels.status}
+                ariaLabel={view.labels.status}
+              />
+            </div>
+            <div className="flex-1">
+              <Select
+                options={view.reasons.map((value) => ({ value, label: view.labels.reasonLabel(value) }))}
+                value={view.reason}
+                onValueChange={view.setReason}
+                placeholder={view.labels.chooseReason}
+                ariaLabel={view.labels.reason}
+                disabled={!view.action}
+              />
+            </div>
           </div>
         </div>
       </Dialog>

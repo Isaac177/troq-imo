@@ -33,7 +33,7 @@ export const trips = {
   held: 'On hold',
   detailTitle: 'Trip details',
   backToTrips: 'Back to trips',
-  reference: 'Booking reference',
+  reference: 'Booking number',
   guest: 'Guest',
   adults: 'Adults',
   children: 'Children',

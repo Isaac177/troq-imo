@@ -20,7 +20,7 @@ pub struct GuestBookingsQuery {
 #[serde(rename_all = "camelCase")]
 pub struct GuestBooking {
     pub id: String,
-    pub reference: String,
+    pub record_number: String,
     pub state: String,
     pub city: String,
     pub operator_name: String,
@@ -61,7 +61,7 @@ pub async fn list(
         "SELECT COUNT(*) FROM stay_reservations r JOIN owners h ON h.id = r.\"operatorId\" AND h.city_id = r.city_id JOIN stay_properties p ON p.id = r.\"propertyId\" AND p.city_id = r.city_id WHERE r.city_id = $1 AND r.\"guestUserId\" = $2",
     ).bind(city.code()).bind(user_id).fetch_one(pool).await?;
     let items = sqlx::query_as::<_, GuestBooking>(r#"
-        SELECT r.id, r.reference, r.state, r.city_id AS city, h.display_name AS operator_name,
+        SELECT r.id, 'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') AS record_number, r.state, r.city_id AS city, h.display_name AS operator_name,
                p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr,
                dates.check_in, dates.check_out,
                (dates.check_out - dates.check_in)::int AS nights,

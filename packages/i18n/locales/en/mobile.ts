@@ -35,6 +35,11 @@ export const mobile = {
     signedOut: 'Sign in to manage your account.',
     notSet: 'Not set',
   },
+  recordNumber: {
+    label: 'Reference',
+    copy: 'Copy',
+    copied: 'Copied',
+  },
 };
 
 export type MobileLocale = typeof mobile;

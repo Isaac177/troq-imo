@@ -86,6 +86,7 @@ pub struct OwnerDocumentView {
 #[serde(rename_all = "camelCase")]
 pub struct ApplicationView {
     pub id: String,
+    pub record_number: String,
     pub applicant_user_id: String,
     pub city_id: String,
     pub display_name: String,
@@ -103,6 +104,7 @@ pub struct ApplicationView {
 #[serde(rename_all = "camelCase")]
 pub struct AdminApplicationView {
     pub id: String,
+    pub record_number: String,
     pub applicant_user_id: String,
     pub applicant_name: Option<String>,
     pub applicant_email: Option<String>,
@@ -121,6 +123,7 @@ pub struct AdminApplicationView {
 #[serde(rename_all = "camelCase")]
 pub struct AdminOwnerView {
     pub id: String,
+    pub record_number: String,
     pub city_id: String,
     pub display_name: String,
     pub kind: String,

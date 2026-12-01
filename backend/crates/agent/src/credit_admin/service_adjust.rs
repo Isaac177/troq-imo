@@ -3,6 +3,7 @@ use kernel::auth::Actor;
 use kernel::error::{Error, Result};
 use kernel::ids::new_id;
 use kernel::kernel::Kernel;
+use kernel::numbering::{self, NumberScope};
 use kernel::permissions::names::PLANS_APPROVE;
 use serde_json::json;
 
@@ -33,7 +34,8 @@ pub async fn adjust(kernel: &Kernel, actor: &Actor, input: AgentAdjustmentInput)
     }
     let sign = if adjustment.remove { -1 } else { 1 };
     let ledger_id = new_id("agent-led");
-    sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, credits, note, created_by) VALUES ($1, $2, $3, 'ADJUSTMENT', $4, $5, $6, $7)")
+    let number = numbering::issue(&mut tx, NumberScope::LedgerEntry, actor.city).await?;
+    sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, credits, note, created_by, record_number) VALUES ($1, $2, $3, 'ADJUSTMENT', $4, $5, $6, $7, $8)")
         .bind(&ledger_id)
         .bind(city)
         .bind(&input.owner_id)
@@ -41,6 +43,7 @@ pub async fn adjust(kernel: &Kernel, actor: &Actor, input: AgentAdjustmentInput)
         .bind((sign * adjustment.credits) as i32)
         .bind(&adjustment.reason)
         .bind(actor.user_id().as_str())
+        .bind(number.value)
         .execute(&mut *tx)
         .await?;
     audit::record(&mut tx, &actor.audit(), AuditEntry {
@@ -54,6 +57,7 @@ pub async fn adjust(kernel: &Kernel, actor: &Actor, input: AgentAdjustmentInput)
     tx.commit().await?;
     Ok(AgentAdjustmentView {
         ledger_id,
+        record_number: number.display,
         owner_id: input.owner_id,
         credits: sign * adjustment.credits,
         amount_cdf: sign * adjustment.amount_cdf,

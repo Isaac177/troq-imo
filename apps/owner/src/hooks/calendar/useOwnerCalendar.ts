@@ -159,7 +159,7 @@ export const useOwnerCalendar = () => {
     setSelected,
     refresh: () => setReloadToken((value) => value + 1),
     unitName,
-    reservations: (calendar?.reservations ?? []).map((item) => ({ id: item.id, reference: item.reference, guest: item.guestName ?? '', unit: unitName(item.unitTypeId), checkIn: formatIsoDay(item.checkIn), checkOut: formatIsoDay(item.checkOut), total: formatCdf(item.total, i18n.language), state: item.state })),
+    reservations: (calendar?.reservations ?? []).map((item) => ({ id: item.id, recordNumber: item.recordNumber, guest: item.guestName ?? '', unit: unitName(item.unitTypeId), checkIn: formatIsoDay(item.checkIn), checkOut: formatIsoDay(item.checkOut), total: formatCdf(item.total, i18n.language), state: item.state })),
     blocks: (calendar?.blocks ?? []).map((item) => ({ id: item.id, reason: item.reason, unit: item.unitTypeId ? unitName(item.unitTypeId) : translate('allUnits'), start: formatIsoDay(item.startDate), end: formatIsoDay(item.endDate), version: item.version })),
     restrictions: (calendar?.restrictions ?? []).map((item) => ({ id: item.id, name: RESTRICTION_KINDS.includes(item.kind) ? translate(`restrictionKinds.${item.kind}`) : translate('restrictions'), value: item.value, start: item.startDate ? formatIsoDay(item.startDate) : '', end: item.endDate ? formatIsoDay(item.endDate) : '' })),
     labels: {

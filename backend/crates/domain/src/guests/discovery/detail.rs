@@ -85,6 +85,7 @@ pub async fn property_detail(
     let today = Utc::now().date_naive();
     Ok(PropertyDetailView {
         id: property.id.clone(),
+        record_number: kernel::numbering::format_number(kernel::numbering::NumberScope::Property, city, property.record_number),
         city: city.code().to_string(),
         timezone: property.timezone,
         name: property.name,

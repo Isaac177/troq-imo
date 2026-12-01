@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button, Section, StatusDot } from '@mungini/ui-web';
+import { Button, RecordNumber, Section, StatusDot } from '@mungini/ui-web';
 import PostAdminSidebar from '@/components/posts/PostAdminSidebar';
 import PostReviewBody from '@/components/posts/PostReviewBody';
 import { usePostDetailPage } from '@/hooks/posts/usePostDetailPage';
@@ -16,7 +16,7 @@ export default function PostDetailView() {
       <Section
         title={page.title || t('title')}
         description={post ? review.labels.kind(post.offerKind) : undefined}
-        actions={post ? <StatusDot tone={postTone(post.status)} label={review.labels.status(post.status)} /> : undefined}
+        actions={post ? <div className="flex flex-wrap items-center gap-2"><RecordNumber value={post.recordNumber} /><StatusDot tone={postTone(post.status)} label={review.labels.status(post.status)} /></div> : undefined}
       >
         {review.notice ? <p role="status" className="text-label text-muted-foreground">{review.notice}</p> : null}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

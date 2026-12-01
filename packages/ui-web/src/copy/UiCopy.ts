@@ -58,4 +58,9 @@ export type UiCopy = {
   richText: {
     placeholder: string;
   };
+  recordNumber: {
+    label: string;
+    copy: string;
+    copied: string;
+  };
 };

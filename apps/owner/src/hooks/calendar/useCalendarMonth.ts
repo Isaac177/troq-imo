@@ -101,7 +101,7 @@ export const useCalendarMonth = (calendar: CalendarData | null, range: Range, on
       .filter((item) => item.checkIn <= selectedDay && item.checkOut > selectedDay)
       .map((item) => ({
         id: item.id,
-        reference: item.reference,
+        recordNumber: item.recordNumber,
         guest: item.guestName ?? '',
         unit: unitNames.get(item.unitTypeId) ?? '',
         checkIn: formatIsoDay(item.checkIn),

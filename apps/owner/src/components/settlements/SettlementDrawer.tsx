@@ -1,4 +1,4 @@
-import { cn, Num } from '@mungini/ui-web';
+import { cn, Num, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Button, Drawer, Skeleton, StatusDot } from '@mungini/ui-web';
 import SettlementItemList from '@/components/settlements/SettlementItemList';
@@ -19,7 +19,6 @@ export default function SettlementDrawer({ settlementId, ownerId, onClose }: Pro
       open={settlementId !== null}
       onOpenChange={(open) => (open ? undefined : onClose())}
       title={view.labels.detailTitle}
-      description={detail?.reference}
       footer={<Button variant="outline" size="sm" onClick={onClose}>{view.labels.close}</Button>}
     >
       {view.loading && !detail ? (
@@ -29,6 +28,10 @@ export default function SettlementDrawer({ settlementId, ownerId, onClose }: Pro
       {detail ? (
         <div className="flex flex-col gap-4">
           <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
+            <div>
+              <dt className="text-label text-muted-foreground">{view.labels.recordNumber}</dt>
+              <dd><RecordNumber value={detail.recordNumber} /></dd>
+            </div>
             <div>
               <dt className="text-label text-muted-foreground">{view.labels.state}</dt>
               <dd><StatusDot tone={view.stateTone} label={view.stateLabel} /></dd>

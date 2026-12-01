@@ -18,6 +18,7 @@ pub struct MineSummary {
 #[derive(Debug, FromRow)]
 pub struct LedgerRecord {
     pub id: String,
+    pub record_number: String,
     pub entry_type: String,
     pub amount_minor: i64,
     pub balance_after_minor: i64,
@@ -34,6 +35,7 @@ pub struct LedgerRecord {
 #[serde(rename_all = "camelCase")]
 pub struct MineLedgerRow {
     pub id: String,
+    pub record_number: String,
     pub entry_type: String,
     pub amount: String,
     pub balance_after: String,
@@ -49,6 +51,7 @@ impl From<LedgerRecord> for MineLedgerRow {
     fn from(record: LedgerRecord) -> Self {
         Self {
             id: record.id,
+            record_number: record.record_number,
             entry_type: record.entry_type,
             amount: wire(record.amount_minor),
             balance_after: wire(record.balance_after_minor),

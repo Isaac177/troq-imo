@@ -7,7 +7,7 @@ use super::types::PaymentRow;
 
 const SELECT_SQL: &str = r#"SELECT y.id, y.owner_id, o.display_name AS owner_name, y.plan_id, p.code AS plan_code,
     p.name_en AS plan_name_en, p.name_fr AS plan_name_fr, y.amount_cdf, y.status, y.payment_ref, y.note,
-    y.reason_code, y.decided_at, y.version, y.created_at"#;
+    y.reason_code, y.decided_at, y.version, y.created_at, y.city_id, y.record_number"#;
 const FROM_SQL: &str = " FROM plan_payments y JOIN owners o ON o.id = y.owner_id JOIN plans p ON p.id = y.plan_id WHERE y.city_id = ";
 
 fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, owner_id: Option<&str>, status: Option<&str>, search: Option<&str>) {

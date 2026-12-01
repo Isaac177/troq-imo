@@ -3,7 +3,7 @@ import { textTones } from '@mungini/theme/tones';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, Thumbnail, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
 import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { ownerApi, type PropertyView } from '@/services/owner/owner.api';
 import { propertyLifecycle } from '@/services/properties/properties.api';
@@ -110,6 +110,7 @@ export const useProperties = () => {
         return (
           <div className="min-w-0">
             <p className={cn(textTones.identity, 'truncate font-medium')}>{name || secondary}</p>
+            <RecordNumber value={row.recordNumber} />
             <p className="truncate text-label text-muted-foreground">{row.addressLine}</p>
             <p className="text-label text-muted-foreground sm:hidden">{statusLabel(row.status)}</p>
           </div>

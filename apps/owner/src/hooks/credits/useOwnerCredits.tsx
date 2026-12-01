@@ -1,4 +1,4 @@
-import { cn } from '@mungini/ui-web';
+import { cn, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
@@ -80,6 +80,7 @@ export const useOwnerCredits = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'font-medium')}>{typeLabel(row.entryType)}</p>
+          <RecordNumber value={row.recordNumber} />
           <p className="truncate text-label text-muted-foreground">{row.note || row.reservationReference || row.paymentRef || ''}</p>
           <p className="text-label tabular-nums text-muted-foreground sm:hidden">{formatDateTime(row.createdAt, timezone)}</p>
         </div>

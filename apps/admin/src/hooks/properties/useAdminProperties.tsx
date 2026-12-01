@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { Thumbnail, useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
+import { RecordNumber, Thumbnail, useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { listProperties } from '@/services/properties/properties.api';
 import type { AdminProperty } from '@/types/properties/properties';
@@ -77,6 +77,7 @@ export const useAdminProperties = () => {
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{name(row)}</p>
           <p className="truncate text-label text-muted-foreground">{row.ownerName} · {row.neighborhood}</p>
+          <RecordNumber value={row.recordNumber} />
           <p className="text-label text-muted-foreground sm:hidden">{statusLabel(row.status)}</p>
         </div>
       ),

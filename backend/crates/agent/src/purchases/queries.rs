@@ -2,9 +2,9 @@ use kernel::error::Result;
 use kernel::paging::PageRequest;
 use sqlx::{PgConnection, PgPool, Postgres, QueryBuilder};
 
-use super::types::{AgentAdminPackView, AgentPurchaseView};
+use super::types::{AgentAdminPackView, AgentPurchaseRow, AgentPurchaseView};
 
-const SELECT_SQL: &str = "SELECT p.id, p.owner_id, o.display_name AS owner_name, p.credits, p.cdf_per_credit, p.amount_cdf, p.provider, p.phone, p.status, p.payment_ref, p.reason, p.decided_at, p.version, p.created_at";
+const SELECT_SQL: &str = "SELECT p.id, p.owner_id, o.display_name AS owner_name, p.city_id, p.record_number, p.credits, p.cdf_per_credit, p.amount_cdf, p.provider, p.phone, p.status, p.payment_ref, p.reason, p.decided_at, p.version, p.created_at";
 const FROM_SQL: &str = " FROM agent_credit_purchases p JOIN owners o ON o.id = p.owner_id WHERE p.city_id = ";
 
 pub async fn active_packs(pool: &PgPool) -> Result<Vec<i32>> {
@@ -25,7 +25,7 @@ pub async fn by_key(pool: &PgPool, owner_id: &str, key: &str) -> Result<Option<S
 
 pub async fn one(pool: &PgPool, id: &str) -> Result<Option<AgentPurchaseView>> {
     let sql = format!("{SELECT_SQL} FROM agent_credit_purchases p JOIN owners o ON o.id = p.owner_id WHERE p.id = $1");
-    Ok(sqlx::query_as::<_, AgentPurchaseView>(&sql).bind(id).fetch_optional(pool).await?)
+    Ok(sqlx::query_as::<_, AgentPurchaseRow>(&sql).bind(id).fetch_optional(pool).await?.map(AgentPurchaseView::from))
 }
 
 pub async fn owner_of(pool: &PgPool, id: &str) -> Result<Option<(String, String)>> {
@@ -58,6 +58,6 @@ pub async fn list(pool: &PgPool, city: &str, owner_id: Option<&str>, status: Opt
     items.push_bind(city.to_string());
     filters(&mut items, owner_id, status, search);
     items.push(" ORDER BY CASE WHEN p.status = 'PENDING' THEN 0 ELSE 1 END, p.created_at DESC, p.id LIMIT ").push_bind(page.limit()).push(" OFFSET ").push_bind(page.offset());
-    let rows = items.build_query_as::<AgentPurchaseView>().fetch_all(pool).await?;
-    Ok((rows, total))
+    let rows = items.build_query_as::<AgentPurchaseRow>().fetch_all(pool).await?;
+    Ok((rows.into_iter().map(AgentPurchaseView::from).collect(), total))
 }

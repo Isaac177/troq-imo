@@ -2,7 +2,7 @@ export const ownerSettlements = {
   title: 'Règlements de commission',
   subtitle: 'Les lots de commission clôturés sur les réservations que vous avez honorées.',
   owner: 'Propriétaire',
-  colReference: 'Lot',
+  recordNumber: 'Numéro',
   colPeriod: 'Période',
   colReservations: 'Réservations',
   colCommission: 'Commission',

@@ -42,7 +42,8 @@ mod tests {
             version: 1,
             created_at: Utc::now(),
             closed_at: None,
-            reservation_reference: None,
+            record_number: "CG00001".into(),
+            reservation_record_number: None,
         }
     }
 

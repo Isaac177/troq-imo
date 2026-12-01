@@ -145,6 +145,10 @@ pub struct PropertyView {
     pub photo_count: i64,
     pub open_reservations: i64,
     pub pending_requests: i64,
+    #[serde(skip)]
+    pub record_seq: i64,
+    #[sqlx(skip)]
+    pub record_number: String,
     #[sqlx(skip)]
     pub completeness: crate::properties::completeness::PropertyCompleteness,
 }

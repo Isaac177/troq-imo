@@ -82,7 +82,7 @@ export const listReservationChoices = async (client: SessionClient, ownerId: str
     params: { query: { ownerId, page: 1, pageSize: 100, locale } },
   });
   if (response.error || !response.data) return fail(response.error);
-  return { data: response.data.data.items.map((item) => ({ value: item.id, label: item.reference })), error: null };
+  return { data: response.data.data.items.map((item) => ({ value: item.id, label: item.recordNumber })), error: null };
 };
 
 export const listCities = (client: SessionClient) => client.api.GET('/api/public/cities');

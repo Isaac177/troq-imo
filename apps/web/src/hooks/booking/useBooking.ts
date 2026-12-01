@@ -32,6 +32,7 @@ export const useBooking = (propertyId: string, propertyCity: string, stays: Stay
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  const [recordNumber, setRecordNumber] = useState('');
   const [now, setNow] = useState(Date.now());
   const policies = useMemo(() => quote ? parsePolicies(quote.policies) : null, [quote]);
   const cancellation = policies?.find((p) => p.kind === 'CANCELLATION');
@@ -67,9 +68,9 @@ export const useBooking = (propertyId: string, propertyCity: string, stays: Stay
     if (!quote || !policies || !paymentSupported || !accepted || busy || expired) return;
     if (!name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setError(t('emailRequired')); return; }
     setBusy(true); setError('');
-    try { await createBooking(client, { quoteId: quote.id, acceptedPolicyVersionIds: policies.map((p) => p.id), guest: { fullName: name.trim(), contactEmail: email.trim() }, specialRequest: request.trim() || null }); setSuccess(true); setQuote(null); }
+    try { const reservation = await createBooking(client, { quoteId: quote.id, acceptedPolicyVersionIds: policies.map((p) => p.id), guest: { fullName: name.trim(), contactEmail: email.trim() }, specialRequest: request.trim() || null }); setRecordNumber(reservation.recordNumber); setSuccess(true); setQuote(null); }
     catch { setError(t('error')); } finally { setBusy(false); }
   };
   const switchCity = async () => { setBusy(true); try { await setCity(propertyCity); setError(''); } catch { setError(t('error')); } finally { setBusy(false); } };
-  return { t, status, city, propertyCity, homeCity: session?.user.city, range, updateRange, adults, updateAdults, children, updateChildren, options, selected, setSelected: (id: string) => { setSelected(id); setQuote(null); setAccepted(false); }, quote, name, setName, email, setEmail, request, setRequest, accepted, setAccepted, busy, error, success, expired, policies, cancellation, payment, paymentSupported, availability, loadQuote, book, switchCity, optionsForSelect: (options ?? []).map((o) => ({ value: o.ratePlanId, label: `${stays.find((s) => s.id === o.unitTypeId)?.name ?? ''} · ${o.bookingMode === 'INSTANT' ? t('instant') : t('request')} · ${mealName(o.mealPlan)}${o.total ? ` · ${formatCdf(o.total, i18n.language)}` : ''}` })), money: (value: string) => formatCdf(value, i18n.language) };
+  return { t, status, city, propertyCity, homeCity: session?.user.city, range, updateRange, adults, updateAdults, children, updateChildren, options, selected, setSelected: (id: string) => { setSelected(id); setQuote(null); setAccepted(false); }, quote, name, setName, email, setEmail, request, setRequest, accepted, setAccepted, busy, error, success, recordNumber, expired, policies, cancellation, payment, paymentSupported, availability, loadQuote, book, switchCity, optionsForSelect: (options ?? []).map((o) => ({ value: o.ratePlanId, label: `${stays.find((s) => s.id === o.unitTypeId)?.name ?? ''} · ${o.bookingMode === 'INSTANT' ? t('instant') : t('request')} · ${mealName(o.mealPlan)}${o.total ? ` · ${formatCdf(o.total, i18n.language)}` : ''}` })), money: (value: string) => formatCdf(value, i18n.language) };
 };

@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { textTones } from '@mungini/theme/tones';
-import { StatusDot, cn, type SelectOption, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, cn, type SelectOption, type TableColumn } from '@mungini/ui-web';
 import { formatDateTime, formatDay } from '@mungini/utils';
 import { useCityTimezone } from '@/hooks/cases/useCityTimezone';
 import { listCases } from '@/services/cases/cases.api';
@@ -91,7 +91,8 @@ export const useOwnerCases = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{typeLabel(row.caseType)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.reservationReference ?? translate('noReservation')}</p>
+          <RecordNumber value={row.recordNumber} />
+          <p className="truncate text-label text-muted-foreground">{row.reservationRecordNumber ?? translate('noReservation')}</p>
           <p className="mt-1 sm:hidden"><StatusDot tone={CASE_STATE_TONES[row.state] ?? 'neutral'} label={stateLabel(row.state)} /></p>
           <p className={cn('text-label sm:hidden', textTones.attention)}>{formatDateTime(row.deadlineAt, timezone)}</p>
         </div>

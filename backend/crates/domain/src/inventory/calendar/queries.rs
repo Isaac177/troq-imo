@@ -89,7 +89,7 @@ pub async fn reservations(
     today: NaiveDate,
 ) -> Result<Vec<CalendarReservation>> {
     let rows = sqlx::query_as::<_, CalendarReservation>(
-        r#"SELECT r.id, r.reference, r.state, r.version, r."totalAmount"::text AS total,
+        r#"SELECT r.id, 'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') AS record_number, r.state, r.version, r."totalAmount"::text AS total,
                   i."adultCount" AS adult_count, i."childCount" AS child_count, i."unitTypeId" AS unit_type_id,
                   COALESCE((SELECT a."physicalUnitId" FROM stay_unit_assignments a
                             WHERE a."reservationItemId" = i.id AND a."releasedAt" IS NULL

@@ -1,4 +1,4 @@
-import { cn, Num } from '@mungini/ui-web';
+import { cn, Num, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useCallback, useEffect, useState } from 'react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
@@ -156,6 +156,7 @@ export const useOwnerPlan = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'font-medium')}>{paymentPlanName(row)}</p>
+          <RecordNumber value={row.recordNumber} />
           <p className="truncate text-label text-muted-foreground">{row.reasonCode ? reasonLabel(row.reasonCode) : row.paymentRef ?? ''}</p>
           <p className="text-label tabular-nums text-muted-foreground sm:hidden">{formatDateTime(row.createdAt, timezone)}</p>
         </div>

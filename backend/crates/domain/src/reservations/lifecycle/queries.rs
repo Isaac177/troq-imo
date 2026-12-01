@@ -8,6 +8,7 @@ use crate::reservations::contract::CommissionSnap;
 pub struct NewReservation<'a> {
     pub id: &'a str,
     pub reference: &'a str,
+    pub record_number: i64,
     pub city: City,
     pub property_id: &'a str,
     pub operator_id: &'a str,
@@ -23,14 +24,15 @@ pub struct NewReservation<'a> {
 
 pub async fn insert_reservation(tx: &mut Transaction<'_, Postgres>, new: &NewReservation<'_>) -> std::result::Result<(), sqlx::Error> {
     sqlx::query(
-        r#"INSERT INTO stay_reservations (id, reference, city_id, "propertyId", "operatorId", "guestUserId",
+        r#"INSERT INTO stay_reservations (id, reference, record_number, city_id, "propertyId", "operatorId", "guestUserId",
                state, source, "bookingMode", "quoteId", currency, "totalAmount", "contractSnapshot",
                "approvalDeadlineAt", "commissionRateBps", "commissionAmount", "operatorNetAmount")
-           VALUES ($1, $2, $3, $4, $5, $6, $7, 'DIRECT', $8, $9, 'CDF', $10::text::numeric, $11, $12,
-               $13, $14::text::numeric, $15::text::numeric)"#,
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'DIRECT', $9, $10, 'CDF', $11::text::numeric, $12, $13, $14,
+               $15::text::numeric, $16::text::numeric)"#,
     )
     .bind(new.id)
     .bind(new.reference)
+    .bind(new.record_number)
     .bind(new.city.code())
     .bind(new.property_id)
     .bind(new.operator_id)

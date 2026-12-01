@@ -1,4 +1,5 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
+import RecordNumber from '@/components/common/RecordNumber';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
 import type { TripRowModel } from '@/types/trips/trips';
 
@@ -19,7 +20,7 @@ export default function TripRow({ row }: Props) {
         <Text style={[styles.name, { color: colors.foreground }]}>{row.name}</Text>
         <Text style={[styles.status, { color: row.statusColor }]}>{row.status}</Text>
         <Text style={[styles.unit, { color: colors.mutedForeground }]}>{row.unit}</Text>
-        <Text style={[styles.meta, { color: colors.mutedForeground }]}>{row.reference}</Text>
+        <RecordNumber value={row.recordNumber} />
         <Text style={[styles.meta, { color: colors.mutedForeground }]}>{row.stay}</Text>
         <Text style={[styles.meta, { color: colors.mutedForeground }]}>{row.dates}</Text>
         <Text style={[styles.total, { color: colors.foreground }]}>{row.total}</Text>

@@ -1,5 +1,6 @@
 use chrono::Utc;
 use kernel::auth::Actor;
+use kernel::numbering::NumberScope;
 use kernel::permissions::names::{OPERATIONS_CHECKIN, RESERVATIONS_GUEST_DETAILS, RESERVATIONS_WRITE};
 use kernel::Result;
 
@@ -7,6 +8,7 @@ use super::operator_queries::OperatorReservationRow;
 use super::state::{CHECKED_IN, CONFIRMED, REQUESTED};
 use super::types::{GuestView, OperatorReservationView};
 use crate::reservations::contract::nights_from;
+use crate::reservations::support::record_number;
 
 fn can(actor: &Actor, permission: &str, row: &OperatorReservationRow) -> bool {
     actor
@@ -70,8 +72,8 @@ pub fn build(actor: &Actor, row: OperatorReservationRow, french: bool) -> Result
         (row.property_name_en, row.unit_type_name_en)
     };
     Ok(OperatorReservationView {
+        record_number: record_number(NumberScope::Reservation, &row.city_id, row.record_number),
         id: row.id,
-        reference: row.reference,
         state: row.state,
         property_id: row.property_id,
         property_name,

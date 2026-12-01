@@ -84,6 +84,7 @@ pub async fn close_stale_amendments(tx: &mut Transaction<'_, Postgres>, reservat
 
 pub struct NewAmendment<'a> {
     pub id: &'a str,
+    pub record_number: i64,
     pub city: City,
     pub reservation_id: &'a str,
     pub original_version: i32,
@@ -94,12 +95,13 @@ pub struct NewAmendment<'a> {
 
 pub async fn insert_amendment(tx: &mut Transaction<'_, Postgres>, new: &NewAmendment<'_>) -> std::result::Result<(), sqlx::Error> {
     sqlx::query(
-        r#"INSERT INTO stay_amendments (id, city_id, "reservationId", "originalVersion", "proposedContract",
+        r#"INSERT INTO stay_amendments (id, city_id, record_number, "reservationId", "originalVersion", "proposedContract",
                "deltaAmount", state, "expiresAt")
-           VALUES ($1, $2, $3, $4, $5, $6::text::numeric, 'PROPOSED', $7)"#,
+           VALUES ($1, $2, $3, $4, $5, $6, $7::text::numeric, 'PROPOSED', $8)"#,
     )
     .bind(new.id)
     .bind(new.city.code())
+    .bind(new.record_number)
     .bind(new.reservation_id)
     .bind(new.original_version)
     .bind(new.contract)

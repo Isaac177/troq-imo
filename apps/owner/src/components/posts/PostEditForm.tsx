@@ -1,4 +1,4 @@
-import { Button, ConfirmDialog } from '@mungini/ui-web';
+import { Button, ConfirmDialog, RecordNumber } from '@mungini/ui-web';
 import PhotoManager from '@/components/media/PhotoManager';
 import PostEditDraftSections from '@/components/posts/PostEditDraftSections';
 import { usePostEditForm } from '@/hooks/posts/usePostEditForm';
@@ -17,6 +17,7 @@ export default function PostEditForm({ post, record }: Props) {
   };
   return (
     <div className="flex flex-col gap-4">
+      <RecordNumber value={post.recordNumber} />
       {view.isLive ? (
         <div className="rounded-lg bg-muted px-3 py-2">
           <p className="text-body font-medium text-foreground">{t('revisionModeTitle')}</p>

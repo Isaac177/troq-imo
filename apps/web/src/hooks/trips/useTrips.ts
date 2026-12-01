@@ -5,6 +5,7 @@ import type { StatusTone } from '@mungini/theme/tones';
 import { formatCdf, formatDateTime, formatIsoDay } from '@mungini/utils';
 import { listCities, listTrips } from '@/services/trips/trips.api';
 import type { City, Trip, TripCounts, TripPageWithCounts } from '@/types/trips/trips';
+import { sameRecordNumber } from '@/utils/trips/recordNumber';
 
 const stateKeys: Record<string, string> = {
   REQUESTED: 'requested', PENDING_PAYMENT: 'pendingPayment', CONFIRMED: 'confirmed',
@@ -31,12 +32,14 @@ export const useTrips = () => {
   const [error, setError] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [reference, setReference] = useState<string | null>(null);
+  const [reservationId, setReservationId] = useState<string | null>(null);
 
   useEffect(() => {
     const syncLocation = () => {
       const params = new URLSearchParams(window.location.search);
       const selected = params.get('tab') ?? '';
       setReference(params.get('reference'));
+      setReservationId(params.get('reservation'));
       setTab(['pending', 'upcoming', 'active', 'past', 'cancelled'].includes(selected) ? selected : '');
       setPage(1);
     };
@@ -75,8 +78,8 @@ export const useTrips = () => {
     reference: t('reference'), nights: t('nights'), guests: t('guests'), tripCount: t('tripCount'), explore: t('explore'), approvalDue: t('approvalDue'),
   };
   const timezone = cities.find((item) => item.code === city)?.timezone ?? 'UTC';
-  const isHighlighted = (item: Trip) => Boolean(reference && item.reference === reference);
-  const referenceMissing = reference && data && !data.items.some((item) => item.reference === reference)
+  const isHighlighted = (item: Trip) => item.id === reservationId || sameRecordNumber(item.recordNumber, reference);
+  const referenceMissing = reference && data && !data.items.some((item) => sameRecordNumber(item.recordNumber, reference))
     ? t('referenceMissing').replace('{reference}', reference)
     : '';
   return {

@@ -17,8 +17,8 @@ export const useTripDetail = (reservationId: string) => {
   const [error, setError] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
-  const photos = (trip?.unitTypeImages ?? []).map((photo) => ({ id: photo.id, url: photo.url, alt: (i18n.language.startsWith('fr') ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || trip?.reference || '' }));
-  if (!photos.length && trip?.unitTypeCoverUrl) photos.push({ id: 'cover', url: trip.unitTypeCoverUrl, alt: trip.reference });
+  const photos = (trip?.unitTypeImages ?? []).map((photo) => ({ id: photo.id, url: photo.url, alt: (i18n.language.startsWith('fr') ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || trip?.recordNumber || '' }));
+  if (!photos.length && trip?.unitTypeCoverUrl) photos.push({ id: 'cover', url: trip.unitTypeCoverUrl, alt: trip.recordNumber });
   const photo = photos[photoIndex] ?? photos[0];
   const previousPhoto = () => setPhotoIndex((index) => (index + photos.length - 1) % photos.length);
   const nextPhoto = () => setPhotoIndex((index) => (index + 1) % photos.length);

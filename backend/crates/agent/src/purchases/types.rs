@@ -1,4 +1,5 @@
 use chrono::{DateTime, Utc};
+use kernel::numbering::{format_for_city_code, NumberScope};
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 
@@ -82,10 +83,31 @@ pub struct AgentPurchaseAdminQuery {
     pub page_size: Option<u32>,
 }
 
-#[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct AgentPurchaseRow {
+    pub id: String,
+    pub owner_id: String,
+    pub owner_name: String,
+    pub city_id: String,
+    pub record_number: i64,
+    pub credits: i32,
+    pub cdf_per_credit: i32,
+    pub amount_cdf: i64,
+    pub provider: String,
+    pub phone: String,
+    pub status: String,
+    pub payment_ref: Option<String>,
+    pub reason: Option<String>,
+    pub decided_at: Option<DateTime<Utc>>,
+    pub version: i32,
+    pub created_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AgentPurchaseView {
     pub id: String,
+    pub record_number: String,
     pub owner_id: String,
     pub owner_name: String,
     pub credits: i32,
@@ -99,6 +121,28 @@ pub struct AgentPurchaseView {
     pub decided_at: Option<DateTime<Utc>>,
     pub version: i32,
     pub created_at: DateTime<Utc>,
+}
+
+impl From<AgentPurchaseRow> for AgentPurchaseView {
+    fn from(row: AgentPurchaseRow) -> Self {
+        Self {
+            record_number: format_for_city_code(NumberScope::CreditPurchase, &row.city_id, row.record_number).unwrap_or_default(),
+            id: row.id,
+            owner_id: row.owner_id,
+            owner_name: row.owner_name,
+            credits: row.credits,
+            cdf_per_credit: row.cdf_per_credit,
+            amount_cdf: row.amount_cdf,
+            provider: row.provider,
+            phone: row.phone,
+            status: row.status,
+            payment_ref: row.payment_ref,
+            reason: row.reason,
+            decided_at: row.decided_at,
+            version: row.version,
+            created_at: row.created_at,
+        }
+    }
 }
 
 #[derive(Debug, Deserialize, ToSchema)]

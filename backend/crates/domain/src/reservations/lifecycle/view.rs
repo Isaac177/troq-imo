@@ -1,4 +1,5 @@
 use chrono::{DateTime, NaiveDate, Utc};
+use kernel::numbering::NumberScope;
 use kernel::{City, Error, Kernel, Result};
 use serde_json::Value;
 use sqlx::FromRow;
@@ -6,11 +7,12 @@ use sqlx::FromRow;
 use super::types::{GuestView, ReservationView, TripImageView};
 use crate::reservations::contract::{discount_from, nights_from};
 use crate::reservations::links::properties::images_for_unit_types;
+use crate::reservations::support::record_number;
 
 #[derive(Debug, FromRow)]
 struct ReservationRow {
     id: String,
-    reference: String,
+    record_number: i64,
     state: String,
     property_id: String,
     total: String,
@@ -39,7 +41,7 @@ struct ItemRow {
 pub async fn view(kernel: &Kernel, city: City, reservation_id: &str) -> Result<Option<ReservationView>> {
     let pool = kernel.db.pool();
     let reservation = sqlx::query_as::<_, ReservationRow>(
-        r#"SELECT id, reference, state, "propertyId" AS property_id, "totalAmount"::text AS total, "contractSnapshot"->'discount' AS discount, currency,
+        r#"SELECT id, record_number, state, "propertyId" AS property_id, "totalAmount"::text AS total, "contractSnapshot"->'discount' AS discount, currency,
                   "approvalDeadlineAt" AS approval_deadline_at, version,
                   "specialRequest" AS special_request, "specialRequestState" AS special_request_state
            FROM stay_reservations WHERE id = $1 AND city_id = $2"#,
@@ -82,7 +84,7 @@ pub async fn view(kernel: &Kernel, city: City, reservation_id: &str) -> Result<O
     let payment_required = reservation.state == super::state::PENDING_PAYMENT;
     Ok(Some(ReservationView {
         id: reservation.id,
-        reference: reservation.reference,
+        record_number: record_number(NumberScope::Reservation, city.code(), reservation.record_number),
         state: reservation.state,
         property_id: reservation.property_id,
         unit_type_cover_url,

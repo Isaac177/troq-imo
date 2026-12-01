@@ -1,4 +1,5 @@
 export const ownerCases = {
+  recordNumber: 'Number',
   title: 'Cases',
   subtitle: 'Complaints, damage claims and disputes for your properties.',
   owner: 'Owner',

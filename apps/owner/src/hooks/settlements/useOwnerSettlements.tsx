@@ -1,10 +1,9 @@
-import { cn, Num } from '@mungini/ui-web';
-import { textTones } from '@mungini/theme/tones';
+import { Num } from '@mungini/ui-web';
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { StatusDot, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { formatCdf, formatDateTime, formatIsoDay } from '@mungini/utils';
 import { useCityTimezone } from '@/hooks/cases/useCityTimezone';
 import { listSettlements } from '@/services/settlements/settlements.api';
@@ -80,10 +79,10 @@ export const useOwnerSettlements = () => {
   const columns: TableColumn<Settlement>[] = [
     {
       key: 'reference',
-      header: translate('colReference'),
+      header: translate('recordNumber'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className={cn(textTones.identity, 'truncate font-medium')}>{row.reference}</p>
+          <RecordNumber value={row.recordNumber} />
           <p className="text-label whitespace-nowrap tabular-nums text-muted-foreground sm:hidden">{periodText(row)}</p>
         </div>
       ),

@@ -1,4 +1,5 @@
 use chrono::{DateTime, Utc};
+use kernel::numbering::{format_for_city_code, NumberScope};
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use utoipa::{IntoParams, ToSchema};
@@ -134,12 +135,15 @@ pub struct PaymentRow {
     pub decided_at: Option<DateTime<Utc>>,
     pub version: i32,
     pub created_at: DateTime<Utc>,
+    pub city_id: String,
+    pub record_number: i64,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct PlanPaymentView {
     pub id: String,
+    pub record_number: String,
     pub owner_id: String,
     pub owner_name: String,
     pub plan_id: String,
@@ -159,6 +163,7 @@ pub struct PlanPaymentView {
 impl From<PaymentRow> for PlanPaymentView {
     fn from(row: PaymentRow) -> Self {
         Self {
+            record_number: format_for_city_code(NumberScope::PlanPayment, &row.city_id, row.record_number).unwrap_or_default(),
             id: row.id,
             owner_id: row.owner_id,
             owner_name: row.owner_name,

@@ -194,6 +194,8 @@ mod tests {
             photo_count: 2,
             open_reservations: 0,
             pending_requests: 0,
+            record_seq: 0,
+            record_number: String::new(),
             completeness: PropertyCompleteness::default(),
         }
     }

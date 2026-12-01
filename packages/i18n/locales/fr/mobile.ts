@@ -37,4 +37,9 @@ export const mobile = {
     signedOut: 'Connectez-vous pour gérer votre compte.',
     notSet: 'Non renseigné',
   },
+  recordNumber: {
+    label: 'Référence',
+    copy: 'Copier',
+    copied: 'Copié',
+  },
 } satisfies MobileLocale;

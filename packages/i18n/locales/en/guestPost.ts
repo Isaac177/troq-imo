@@ -33,6 +33,7 @@ export const guestPost = {
   postedOn: 'Posted on',
   validUntil: 'Valid until',
   reference: 'Reference',
+  recordNumber: 'Post number',
   overview: 'Overview',
   seller: 'Seller',
   memberSince: 'Member since',

@@ -65,7 +65,7 @@ export default async function PostPage({ params }: Props) {
           <PostGallery photos={view.photos} empty={page('noPhotos')} />
         </div>
         <aside className="no-scrollbar flex flex-col gap-5 lg:sticky lg:top-[88px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mx-3 lg:max-h-[calc(100dvh-104px)] lg:self-start lg:overflow-y-auto lg:px-3">
-          <PostSummary kind={view.kindName} title={view.title} price={view.price} place={view.place} posted={view.posted} postedLabel={page('postedOn')} expires={view.expires} expiresLabel={page('validUntil')} verified={post.ownerVerified} verifiedLabel={posts('verified')} />
+          <PostSummary kind={view.kindName} title={view.title} price={view.price} place={view.place} posted={view.posted} postedLabel={page('postedOn')} expires={view.expires} expiresLabel={page('validUntil')} verified={post.ownerVerified} verifiedLabel={posts('verified')} recordNumber={post.recordNumber} recordNumberLabel={page('recordNumber')} />
           <PostActions offerId={post.id} city={city} path={view.path} title={view.title} contactMask={post.contactMask} />
           <PostSeller title={page('seller')} name={post.ownerDisplayName} since={view.ownerSince} sinceLabel={page('memberSince')} verified={post.ownerVerified} verifiedLabel={posts('verified')} href={`/${segmentFromCity(city)}/sellers/${postSlug(post.ownerDisplayName, post.ownerId)}`} actionLabel={translator('guestSeller')('viewProfile')} />
         </aside>

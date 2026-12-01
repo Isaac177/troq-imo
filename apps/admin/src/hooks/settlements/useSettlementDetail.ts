@@ -105,7 +105,7 @@ export const useSettlementDetail = ({ ownerId, settlementId, timezone, language,
     items,
     stateTone: SETTLEMENT_STATE_TONES[state as SettlementState] ?? 'neutral',
     stateLabel: settlementStateLabel(translate, state),
-    reference: detail?.reference ?? '',
+    recordNumber: detail?.recordNumber ?? '',
     payout: {
       account: payout,
       lines: payoutLines,

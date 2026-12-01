@@ -44,7 +44,7 @@ pub struct TripImageView {
 #[serde(rename_all = "camelCase")]
 pub struct ReservationView {
     pub id: String,
-    pub reference: String,
+    pub record_number: String,
     pub state: String,
     pub property_id: String,
     pub unit_type_id: String,
@@ -139,6 +139,7 @@ pub struct PlatformCancelInput {
 #[serde(rename_all = "camelCase")]
 pub struct PendingAmendmentView {
     pub id: String,
+    pub record_number: String,
     pub check_in: String,
     pub check_out: String,
     pub total: String,
@@ -160,7 +161,7 @@ pub struct MineCover {
 #[serde(rename_all = "camelCase")]
 pub struct MyReservationView {
     pub id: String,
-    pub reference: String,
+    pub record_number: String,
     pub state: String,
     pub property_id: String,
     pub unit_type_id: String,
@@ -237,7 +238,7 @@ pub struct OperatorReservationCounts {
 #[serde(rename_all = "camelCase")]
 pub struct OperatorReservationView {
     pub id: String,
-    pub reference: String,
+    pub record_number: String,
     pub state: String,
     pub property_id: String,
     pub property_name: String,

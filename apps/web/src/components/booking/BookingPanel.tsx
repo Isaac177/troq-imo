@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import SignInPrompt from '@/components/auth/SignInPrompt';
-import { Button, Checkbox, DateRangePicker, Input, Select, Textarea } from '@mungini/ui-web';
+import { Button, Checkbox, DateRangePicker, Input, RecordNumber, Select, Textarea } from '@mungini/ui-web';
 import { useBooking } from '@/hooks/booking/useBooking';
 import type { StayOption } from '@/types/booking/booking';
 
@@ -46,6 +46,6 @@ export const BookingPanel = ({ propertyId, city, stays }: Props) => {
         </>}
       </div>}
     </>}
-    {view.success && <div className="flex flex-col gap-2"><p role="status" className="text-body">{view.t('success')}</p><Link href="/trips" className="text-body text-primary hover:underline">{view.t('trips')}</Link></div>}
+    {view.success && <div className="flex flex-col gap-2"><p role="status" className="text-body">{view.t('success')}</p><div className="flex flex-wrap items-center gap-2 text-label text-muted-foreground"><span>{view.t('recordNumber')}</span><RecordNumber value={view.recordNumber} /></div><Link href="/trips" className="text-body text-primary hover:underline">{view.t('trips')}</Link></div>}
   </section>;
 };

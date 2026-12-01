@@ -1,5 +1,5 @@
 import { CheckCircle2 } from 'lucide-react';
-import { Button, Drawer, Skeleton, StatusDot } from '@mungini/ui-web';
+import { Button, Drawer, RecordNumber, Skeleton, StatusDot } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import CaseCloseDialog from '@/components/cases/CaseCloseDialog';
 import CaseEvidenceList from '@/components/cases/CaseEvidenceList';
@@ -26,7 +26,7 @@ export default function CaseDetailDrawer({ caseId, canWrite, onClose, onChanged 
         open={caseId !== null}
         onOpenChange={(open) => (open ? undefined : onClose())}
         title={item ? detail.typeLabel(item.caseType) : detail.labels.loading}
-        description={item ? item.reservationReference ?? detail.labels.noReservation : undefined}
+        description={item ? item.reservationRecordNumber ?? detail.labels.noReservation : undefined}
         footer={
           <div className="flex justify-end gap-2">
             <Button variant="outline" size="sm" onClick={onClose}>{detail.labels.close}</Button>
@@ -41,12 +41,16 @@ export default function CaseDetailDrawer({ caseId, canWrite, onClose, onChanged 
           <div className="flex flex-col gap-4">
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div>
+                <dt className="text-label text-muted-foreground">{detail.labels.recordNumber}</dt>
+                <dd><RecordNumber value={item.recordNumber} /></dd>
+              </div>
+              <div>
                 <dt className="text-label text-muted-foreground">{detail.labels.state}</dt>
                 <dd><StatusDot tone={CASE_STATE_TONES[item.state] ?? 'neutral'} label={detail.stateLabel(item.state)} /></dd>
               </div>
               <div>
                 <dt className="text-label text-muted-foreground">{detail.labels.reservation}</dt>
-                <dd>{item.reservationReference ?? detail.labels.noReservation}</dd>
+                <dd>{item.reservationRecordNumber ?? detail.labels.noReservation}</dd>
               </div>
               <div>
                 <dt className="text-label text-muted-foreground">{detail.labels.opened}</dt>

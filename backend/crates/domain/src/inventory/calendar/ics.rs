@@ -20,9 +20,9 @@ pub fn build(
     ];
     for reservation in reservations {
         let (summary, status) = match reservation.state.as_str() {
-            "REQUESTED" | "PENDING_PAYMENT" => (format!("Request {}", reservation.reference), "TENTATIVE"),
-            "CHECKED_OUT" => (format!("Stayed {}", reservation.reference), "CONFIRMED"),
-            _ => (format!("Stay {}", reservation.reference), "CONFIRMED"),
+            "REQUESTED" | "PENDING_PAYMENT" => (format!("Request {}", reservation.record_number), "TENTATIVE"),
+            "CHECKED_OUT" => (format!("Stayed {}", reservation.record_number), "CONFIRMED"),
+            _ => (format!("Stay {}", reservation.record_number), "CONFIRMED"),
         };
         lines.extend(event(
             &format!("{}@{UID_DOMAIN}", reservation.id),
@@ -83,7 +83,7 @@ mod tests {
     fn builds_a_valid_envelope_with_date_only_events() {
         let reservation = CalendarReservation {
             id: "res-1".into(),
-            reference: "STY-GOMA-0001".into(),
+            record_number: "RG00001".into(),
             state: "CONFIRMED".into(),
             version: 1,
             total: "0.00".into(),

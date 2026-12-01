@@ -31,7 +31,7 @@ impl DocumentScope<'_> {
     }
 }
 
-type Row = (String, String, String, String, String, Option<String>, String, String, i32, i32, DateTime<Utc>);
+type Row = (String, String, String, String, String, Option<String>, String, String, i32, i32, DateTime<Utc>, String);
 
 pub async fn list(
     pool: &PgPool,
@@ -45,7 +45,7 @@ pub async fn list(
         return Err(Error::bad_request(DOCUMENT_KIND_INVALID));
     }
     let rows = sqlx::query_as::<_, Row>(
-        "SELECT id, kind, locale, entity_type, entity_id, document_number, file_name, sha256, page_count, bytes, created_at FROM messaging_document WHERE ($1::text IS NULL OR guest_user_id = $1) AND ($2::text[] IS NULL OR owner_id = ANY($2)) AND ($3::text IS NULL OR kind = $3) AND ($4::text IS NULL OR entity_id = $4) ORDER BY created_at DESC, id LIMIT $5 OFFSET $6",
+        "SELECT id, kind, locale, entity_type, entity_id, document_number, file_name, sha256, page_count, bytes, created_at, 'D' || CASE city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(record_number::text, 5, '0') AS record_number FROM messaging_document WHERE ($1::text IS NULL OR guest_user_id = $1) AND ($2::text[] IS NULL OR owner_id = ANY($2)) AND ($3::text IS NULL OR kind = $3) AND ($4::text IS NULL OR entity_id = $4) ORDER BY created_at DESC, id LIMIT $5 OFFSET $6",
     )
     .bind(scope.guest())
     .bind(scope.owners())
@@ -72,6 +72,7 @@ pub async fn list(
             page_count: row.8,
             bytes: row.9,
             created_at: row.10,
+            record_number: row.11,
         })
         .collect();
     Ok(Page::new(items, total, page))

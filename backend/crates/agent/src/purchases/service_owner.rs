@@ -3,6 +3,7 @@ use kernel::auth::Actor;
 use kernel::error::{Error, Result};
 use kernel::ids::new_id;
 use kernel::kernel::Kernel;
+use kernel::numbering::{self, NumberScope};
 use kernel::paging::{Page, PageRequest};
 use kernel::permissions::names::{PLANS_PURCHASE, PLANS_READ};
 use serde_json::json;
@@ -56,9 +57,10 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentPurchaseInput) -
     let amount = i64::from(input.credits) * price;
     let id = new_id("agent-buy");
     let mut tx = pool.begin().await?;
+    let number = numbering::issue(&mut tx, NumberScope::CreditPurchase, actor.city).await?;
     sqlx::query(
-        "INSERT INTO agent_credit_purchases (id, city_id, owner_id, user_id, credits, cdf_per_credit, amount_cdf, provider, phone, idempotency_key)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
+        "INSERT INTO agent_credit_purchases (id, city_id, owner_id, user_id, credits, cdf_per_credit, amount_cdf, provider, phone, idempotency_key, record_number)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
     )
     .bind(&id)
     .bind(actor.city.code())
@@ -70,6 +72,7 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentPurchaseInput) -
     .bind(provider)
     .bind(&phone)
     .bind(input.idempotency_key.as_deref())
+    .bind(number.value)
     .execute(&mut *tx)
     .await?;
     audit::record(&mut tx, &actor.audit(), AuditEntry {

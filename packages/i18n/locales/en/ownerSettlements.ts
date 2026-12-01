@@ -2,7 +2,7 @@ export const ownerSettlements = {
   title: 'Commission settlements',
   subtitle: 'Commission batches closed on the reservations you completed.',
   owner: 'Owner',
-  colReference: 'Batch',
+  recordNumber: 'Number',
   colPeriod: 'Period',
   colReservations: 'Reservations',
   colCommission: 'Commission',

@@ -1,6 +1,7 @@
 import { ownerNav } from './ownerNav';
 
 export const owner = {
+  recordNumber: 'Number',
   ...ownerNav,
   accessDenied: 'You do not have access to this page.',
   sectionWorkspace: 'Workspace',

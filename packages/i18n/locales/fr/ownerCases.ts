@@ -1,6 +1,7 @@
 import type { OwnerCasesLocale } from '../en/ownerCases';
 
 export const ownerCases = {
+  recordNumber: 'Numéro',
   title: 'Dossiers',
   subtitle: 'Réclamations, dégâts et litiges de vos biens.',
   owner: 'Propriétaire',

@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
-import { Button, Section, Skeleton, StatusDot } from '@mungini/ui-web';
+import { Button, RecordNumber, Section, Skeleton, StatusDot } from '@mungini/ui-web';
 import { statusToneFor } from '@mungini/theme/tones';
 import AdminPropertyPhotos from '@/components/properties/AdminPropertyPhotos';
 import PropertyAmenitiesList from '@/components/properties/PropertyAmenitiesList';
@@ -23,7 +23,7 @@ export default function PropertyDetailView() {
       {view.loading && !item ? <div aria-label={view.labels.loading} className="space-y-2"><Skeleton shape="line" /><Skeleton shape="line" /><Skeleton shape="block" /></div> : null}
       {view.error ? <p role="alert" className="text-label text-destructive">{view.labels.error}</p> : null}
       {item ? (
-        <Section title={view.name} description={view.labels.property} actions={<StatusDot tone={statusToneFor(item.status)} label={view.statusLabel(item.status)} />}>
+        <Section title={view.name} description={view.labels.property} actions={<div className="flex flex-wrap items-center gap-2"><RecordNumber value={item.recordNumber} /><StatusDot tone={statusToneFor(item.status)} label={view.statusLabel(item.status)} /></div>}>
           {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
           {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
           <PropertyAdminActions view={view} />

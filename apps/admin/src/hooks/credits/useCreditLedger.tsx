@@ -3,7 +3,7 @@ import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, type TableColumn } from '@mungini/ui-web';
 import { formatCdf, formatDateTime } from '@mungini/utils';
 import { getCreditLedger } from '@/services/credits/credits.api';
 import type { CreditLedgerRow } from '@/types/credits/credits';
@@ -64,6 +64,7 @@ export const useCreditLedger = (ownerId: string | null, reloadToken: number, tim
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{typeLabel(row.entryType)}</p>
           {row.note || row.reservationReference ? <p className="truncate text-label text-muted-foreground">{row.note || row.reservationReference}</p> : null}
+          <RecordNumber value={row.recordNumber} />
           <p className="text-label tabular-nums text-muted-foreground sm:hidden">{formatDateTime(row.createdAt, timezone)}</p>
         </div>
       ),

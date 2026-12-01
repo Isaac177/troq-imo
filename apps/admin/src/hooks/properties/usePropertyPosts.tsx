@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
-import { StatusDot, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { postTone } from '@/hooks/posts/usePostQueue';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 import { listPosts } from '@/services/posts/posts.api';
@@ -42,6 +42,7 @@ export const usePropertyPosts = (propertyId: string, timezone: string) => {
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
           <p className="truncate text-label text-muted-foreground">{labels.kind(row.offerKind)}</p>
+          <RecordNumber value={row.recordNumber} />
           <div className="text-label sm:hidden"><StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /></div>
         </div>
       ),

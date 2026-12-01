@@ -1,10 +1,9 @@
-import { cn, Num } from '@mungini/ui-web';
-import { textTones } from '@mungini/theme/tones';
+import { Num } from '@mungini/ui-web';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
+import { useDebouncedValue, type TableColumn, RecordNumber, StatusDot } from '@mungini/ui-web';
 import { formatCdf, formatIsoDay } from '@mungini/utils';
 import { ownerApi } from '@/services/owner/owner.api';
 import { listReservations } from '@/services/reservations/reservations.api';
@@ -139,7 +138,7 @@ export const useOwnerReservations = () => {
       header: translate('colReservation'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className={cn(textTones.identity, 'truncate font-medium')}>{row.reference}</p>
+          <RecordNumber value={row.recordNumber} />
           <p className="truncate text-label text-muted-foreground">{row.propertyName}</p>
           <p className="text-label text-muted-foreground sm:hidden">{stateLabel(row.state)}</p>
         </div>

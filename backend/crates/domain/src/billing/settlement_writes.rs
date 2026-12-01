@@ -97,9 +97,10 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: CreateSettlementInput
     let id = new_id("batch");
     let reference = format!("CB-{}", id.chars().skip(6).take(12).collect::<String>());
     let mut tx = pool.begin().await?;
+    let issued = kernel::numbering::issue(&mut tx, kernel::numbering::NumberScope::Settlement, actor.city).await?;
     sqlx::query(
         r#"INSERT INTO stay_commission_batches (id, city_id, reference, "operatorId", "periodFrom", "periodTo",
-             "reservationCount", "commissionTotal", state, "createdByUserId") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'PENDING', $9)"#,
+             "reservationCount", "commissionTotal", state, "createdByUserId", record_number) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'PENDING', $9, $10)"#,
     )
     .bind(&id)
     .bind(actor.city.code())
@@ -110,6 +111,7 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: CreateSettlementInput
     .bind(rows.len() as i32)
     .bind(&total_text)
     .bind(actor.user_id().as_str())
+    .bind(issued.value)
     .execute(&mut *tx)
     .await?;
     for row in &rows {

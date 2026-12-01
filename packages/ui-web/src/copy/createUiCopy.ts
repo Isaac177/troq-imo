@@ -60,4 +60,9 @@ export const createUiCopy = (translate: (key: string) => string, locale: string)
   richText: {
     placeholder: translate('placeholder'),
   },
+  recordNumber: {
+    label: translate('recordNumber.label'),
+    copy: translate('recordNumber.copy'),
+    copied: translate('recordNumber.copied'),
+  },
 });

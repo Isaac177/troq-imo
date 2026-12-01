@@ -7,7 +7,7 @@ use super::owner_view::OfferOwnerRow;
 use super::types::OwnerOfferQuery;
 use super::validators::{clean_search, escape_like};
 
-pub const COLUMNS: &str = r#"o.id, o.city_id, o.owner_id, o.property_id, o.offer_kind, o.status,
+pub const COLUMNS: &str = r#"o.id, o.record_number, o.city_id, o.owner_id, o.property_id, o.offer_kind, o.status,
     o.title_en, o.title_fr, o.description_en, o.description_fr, o.price_cdf, o.price_on_request, o.price_period,
     o.area_sqm::float8 AS area_sqm, o.plot_area_sqm::float8 AS plot_area_sqm,
     o.bedrooms, o.bathrooms, o.rooms, o.document_type, o.expires_at, o.published_at, o.paused_at,

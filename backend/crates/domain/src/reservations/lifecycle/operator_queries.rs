@@ -9,7 +9,8 @@ use crate::reservations::support::escape_like;
 #[derive(Debug, FromRow)]
 pub struct OperatorReservationRow {
     pub id: String,
-    pub reference: String,
+    pub city_id: String,
+    pub record_number: i64,
     pub state: String,
     pub operator_id: String,
     pub property_id: String,
@@ -43,7 +44,7 @@ pub struct OperatorReservationRow {
     pub nightly_charges: Value,
 }
 
-const ROW_BASE: &str = r#"SELECT r.id, r.reference, r.state, r."operatorId" AS operator_id, r."propertyId" AS property_id,
+const ROW_BASE: &str = r#"SELECT r.id, r.city_id, r.record_number, r.state, r."operatorId" AS operator_id, r."propertyId" AS property_id,
     i."unitTypeId" AS unit_type_id, i."checkIn" AS check_in, i."checkOut" AS check_out,
     i."adultCount" AS adult_count, i."childCount" AS child_count,
     r."totalAmount"::text AS total, r."commissionRateBps" AS commission_rate_bps,
@@ -97,7 +98,7 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, filter: &ListFilter<'_
     if let Some(search) = filter.search {
         let pattern = format!("%{}%", escape_like(search));
         builder
-            .push(" AND (r.reference ILIKE ")
+            .push(" AND ('R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') ILIKE ")
             .push_bind(pattern.clone())
             .push(r#" OR g."fullName" ILIKE "#)
             .push_bind(pattern)

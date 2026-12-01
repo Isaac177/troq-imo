@@ -2,7 +2,7 @@ import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
+import { useDebouncedValue, type TableColumn, RecordNumber, StatusDot } from '@mungini/ui-web';
 import { formatCdf, formatIsoDay } from '@mungini/utils';
 import { listReservations, listReservationsExport } from '@/services/reservations/reservations.api';
 import { buildReservationsCsv, downloadCsv, reservationsCsvFilename } from '@/utils/reservations/reservationsCsv';
@@ -59,7 +59,7 @@ export const useReservations = () => {
   const stateLabel = (value: string) => stateOptions.find(option => option.value === value)?.label ?? tr('other');
   const propertyName = (row: ReservationRow) => (i18n.language.startsWith('fr') ? row.propertyNameFr || row.propertyNameEn : row.propertyNameEn || row.propertyNameFr);
   const columns: TableColumn<ReservationRow>[] = [
-    { key: 'property', header: labels.property, cell: row => <div className="min-w-0"><p className="truncate font-medium">{propertyName(row)}</p><p className="truncate text-label text-muted-foreground">{row.reference}</p></div> },
+    { key: 'property', header: labels.property, cell: row => <div className="min-w-0"><p className="truncate font-medium">{propertyName(row)}</p><RecordNumber value={row.recordNumber} /></div> },
     { key: 'status', header: tr('status'), cell: row => <StatusDot tone={statusToneFor(row.state)} label={stateLabel(row.state)} />, hideBelow: 'sm' },
     { key: 'guest', header: labels.guest, cell: row => row.guestName || '', hideBelow: 'sm' },
     { key: 'dates', header: labels.dates, cell: row => <span className="tabular-nums">{formatIsoDay(row.checkIn)} – {formatIsoDay(row.checkOut)}</span>, hideBelow: 'sm' },
@@ -87,7 +87,7 @@ export const useReservations = () => {
       }
       const csv = buildReservationsCsv(collected, {
         headers: {
-          reference: tr('reference'), property: tr('property'), owner: tr('owner'), guest: tr('guest'),
+          recordNumber: tr('recordNumber'), property: tr('property'), owner: tr('owner'), guest: tr('guest'),
           checkIn: tr('checkIn'), checkOut: tr('checkOut'), state: tr('status'), total: tr('amount'), commission: tr('commission'),
         },
         locale: i18n.language,

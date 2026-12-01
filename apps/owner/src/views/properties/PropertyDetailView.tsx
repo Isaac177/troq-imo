@@ -1,4 +1,4 @@
-import { cn, Num } from '@mungini/ui-web';
+import { cn, Num, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Archive, ArrowLeft, CheckCircle2, History, PauseCircle, Pencil, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -24,6 +24,7 @@ export default function PropertyDetailView() {
       {view.item ? <>
         <Section title={view.name} description={view.labels.details} actions={<div className="flex gap-2"><Button asChild variant="outline" size="sm"><Link to={view.editHref} aria-label={view.labels.edit} title={view.labels.edit}><Pencil aria-hidden="true" /><span className="hidden sm:inline">{view.labels.edit}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.assistantHref} aria-label={view.labels.askAi} title={view.labels.askAi}><Sparkles aria-hidden="true" /><span className="hidden sm:inline">{view.labels.askAi}</span></Link></Button><Button asChild variant="outline" size="sm"><Link to={view.activityHref} aria-label={view.labels.activity} title={view.labels.activity}><History aria-hidden="true" /><span className="hidden sm:inline">{view.labels.activity}</span></Link></Button></div>}>
           <dl className="grid grid-cols-2 gap-4 text-body md:grid-cols-4">
+            <div><dt className="text-label text-muted-foreground">{view.labels.recordNumber}</dt><dd><RecordNumber value={view.item.recordNumber} /></dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.status}</dt><dd className="font-medium">{view.status}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd className={textTones.place}>{view.item.city}</dd></div>
             <div className="col-span-2"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd className={textTones.place}>{view.item.addressLine}</dd></div>

@@ -16,7 +16,7 @@ pub(super) const FROM_SQL: &str = r#" FROM offers o
     JOIN city_offer_kinds ck ON ck.offer_kind = o.offer_kind AND ck.city_id = o.city_id
     WHERE o.city_id = "#;
 
-const SELECT_SQL: &str = r#"SELECT o.id, o.offer_kind, o.title_en, o.title_fr, o.description_en, o.description_fr,
+const SELECT_SQL: &str = r#"SELECT o.id, o.record_number, o.offer_kind, o.title_en, o.title_fr, o.description_en, o.description_fr,
     o.price_cdf, o.price_on_request, o.price_period,
     COALESCE(o.area_sqm::float8, p.area_sqm::float8) AS area_sqm,
     COALESCE(o.plot_area_sqm::float8, p.plot_area_sqm::float8) AS plot_area_sqm,

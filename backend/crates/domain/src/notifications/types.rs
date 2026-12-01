@@ -70,6 +70,7 @@ pub struct PushTokenRemoval {
 #[serde(rename_all = "camelCase")]
 pub struct DocumentView {
     pub id: String,
+    pub record_number: String,
     pub kind: String,
     pub locale: String,
     pub entity_type: String,

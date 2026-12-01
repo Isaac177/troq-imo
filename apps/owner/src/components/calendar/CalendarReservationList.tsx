@@ -1,6 +1,6 @@
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
-type Row = { id: string; reference: string; guest: string; unit: string; checkIn: string; checkOut: string; total: string };
+type Row = { id: string; recordNumber: string; guest: string; unit: string; checkIn: string; checkOut: string; total: string };
 
 type Props = {
   rows: Row[];
@@ -21,7 +21,7 @@ export default function CalendarReservationList({ rows, empty, guestLabel, onOpe
             className="flex w-full flex-wrap items-center justify-between gap-2 py-2 text-left text-body transition-colors duration-200 ease-in-out hover:bg-muted/40"
           >
             <span className="min-w-0">
-              <span className={cn(textTones.identity, 'block truncate font-medium')}>{row.reference}</span>
+              <span className={cn(textTones.identity, 'block truncate font-medium')}>{row.recordNumber}</span>
               <span className="block truncate text-label text-muted-foreground">{row.unit} · {row.guest || guestLabel}</span>
             </span>
             <span className="flex flex-col items-end text-label tabular-nums text-muted-foreground">

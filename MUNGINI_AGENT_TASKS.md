@@ -108,6 +108,7 @@ Add a row before you start. Mark it done with what was checked and what was not.
 
 | Task | Claimed by | Status | Files |
 |---|---|---|---|
+| Record numbering refactor | lead | in progress: kernel numbering, migration 00073 with backfill, backend wiring per module, seeds, copy UI in all clients; see docs/numbering.md | backend/crates/kernel/src/numbering/**, backend/migrations/00073_record_numbers.sql, docs/numbering.md, apps/*/**, packages/ui-web/**, packages/i18n/**, backend/seeds/** |
 | F0 UI foundation | F0 agent | done except shell rows (open in ledger, owner P0-6 and lead). D11 default followed (TROQ stays look). `bunx tsc --noEmit` clean in `packages/theme` and `packages/ui-web`. Nothing rendered, no 375px check. | `packages/theme`, `packages/ui-web`, `docs/parity/F0-ui-foundation.md` |
 | P0-2 | kernel agent | done: public surface and bodies written, ledger closed (D1, D2, D5 defaults, kept behind `AccessDirectory` and `Scope::Host`). Read-checked only, no cargo run. Ported tests not run. No migrations or seeds added, schema contract is in the ledger for B12 | backend/crates/kernel/**, docs/parity/P0-2-kernel.md |
 | P0-6 Client shells | agent P0-6 | done (tsc clean in all 10 workspaces, no builds, nothing rendered or run) | apps/*, packages/*/package.json+tsconfig+index.ts, packages/i18n, root package.json, docs/parity/P0-6-shells.md |

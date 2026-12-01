@@ -16,7 +16,7 @@ const FROM_SQL: &str = r#" FROM offers o
     ) pending ON true
     WHERE o.city_id = "#;
 
-const SELECT_SQL: &str = r#"SELECT o.id, o.city_id, o.owner_id, o.property_id, o.offer_kind, o.status,
+const SELECT_SQL: &str = r#"SELECT o.id, o.record_number, o.city_id, o.owner_id, o.property_id, o.offer_kind, o.status,
     o.title_en, o.title_fr, o.price_cdf, o.price_on_request, o.price_period,
     COALESCE(p."nameEn", '') AS property_name_en, COALESCE(p."nameFr", '') AS property_name_fr,
     COALESCE(o.property_type, p.property_type) AS property_type,

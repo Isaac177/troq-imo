@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import SignInPrompt from '@/components/auth/SignInPrompt';
-import { Button, Pagination, Select, StatusDot, UnderlineTabs, Num } from '@mungini/ui-web';
+import { Button, Pagination, RecordNumber, Select, StatusDot, UnderlineTabs, Num } from '@mungini/ui-web';
 import { useTrips } from '@/hooks/trips/useTrips';
 
 export const TripsView = () => {
@@ -41,7 +41,7 @@ export const TripsView = () => {
                     <StatusDot tone={view.stateTone(item)} label={view.state(item)} className="shrink-0 text-label" />
                   </div>
                   {view.isHighlighted(item) ? <p className="text-label text-muted-foreground">{view.referenceMatch}</p> : null}
-                  <p className="text-label tabular-nums text-muted-foreground">{view.labels.reference}: {item.reference}</p>
+                  <div className="flex flex-wrap items-center gap-2 text-label text-muted-foreground"><span>{view.labels.reference}</span><RecordNumber value={item.recordNumber} /></div>
                   <p className="text-label text-muted-foreground">{view.unit(item)} · {view.labels.nights}: <Num value={view.nights(item)} /> · {view.labels.guests}: {view.guests(item)}</p>
                   <p className="text-label text-muted-foreground">{view.labels.checkIn}: {view.date(item.checkIn)} · {view.labels.checkOut}: {view.date(item.checkOut)}</p>
                   {approval ? <p className="text-label tabular-nums text-muted-foreground">{view.labels.approvalDue}: {approval}</p> : null}

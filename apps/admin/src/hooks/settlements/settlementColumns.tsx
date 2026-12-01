@@ -1,6 +1,4 @@
-import { cn, Num } from '@mungini/ui-web';
-import { textTones } from '@mungini/theme/tones';
-import { StatusDot, type TableColumn } from '@mungini/ui-web';
+import { Num, RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { settlementClock, settlementMoney, settlementPeriod, settlementStateLabel } from '@/hooks/settlements/settlementFormat';
 import type { SettlementTranslate } from '@/hooks/settlements/useSettlementCopy';
 import { SETTLEMENT_STATE_TONES, type Settlement, type SettlementState } from '@/types/settlements/settlements';
@@ -16,7 +14,7 @@ export const buildSettlementColumns = ({ translate, language, timezone }: Args):
       header: translate('colReference'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className={cn(textTones.identity, 'truncate font-medium')}>{row.reference}</p>
+          <RecordNumber value={row.recordNumber} />
           <p className="mt-0.5 text-label whitespace-nowrap tabular-nums text-muted-foreground sm:hidden">{settlementPeriod(row.periodFrom, row.periodTo)}</p>
           <div className="mt-0.5 sm:hidden">
             <StatusDot tone={toneOf(row.state)} label={settlementStateLabel(translate, row.state)} />

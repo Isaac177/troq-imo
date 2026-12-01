@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 use kernel::audit::{self, AuditEntry};
 use kernel::auth::Actor;
+use kernel::numbering::NumberScope;
 use kernel::permissions::names::PROPERTIES_MODERATE;
 use kernel::{City, Error, Kernel, Page, PageRequest, Result};
 use serde::{Deserialize, Serialize};
@@ -15,7 +16,7 @@ use super::rules::{ensure_closable, validate_reason, CASE_TYPES};
 use super::types::CloseCaseInput;
 use crate::reservations::codes::{CASE_NOT_FOUND, CASE_TYPE_UNKNOWN, CASE_VERSION_CONFLICT};
 use crate::reservations::events::{self, types::CASE_CLOSED};
-use crate::reservations::support::{escape_like, paging};
+use crate::reservations::support::{escape_like, paging, record_number};
 
 #[derive(Debug, Default, Deserialize, IntoParams)]
 #[serde(rename_all = "camelCase", default)]
@@ -32,14 +33,41 @@ pub struct AdminCaseQuery {
     pub page_size: Option<u32>,
 }
 
-#[derive(Debug, Serialize, FromRow, ToSchema)]
+#[derive(Debug, FromRow)]
+pub struct AdminCaseRow {
+    pub id: String,
+    pub operator_id: String,
+    pub operator_name: String,
+    pub reservation_id: Option<String>,
+    pub reservation_record_number: Option<i64>,
+    pub case_type: String,
+    pub reason: String,
+    pub parties: Value,
+    pub state: String,
+    pub deadline_at: DateTime<Utc>,
+    pub is_overdue: bool,
+    pub resolution: Option<Value>,
+    pub claim_amount: Option<String>,
+    pub assigned_to_user_id: Option<String>,
+    pub assigned_at: Option<DateTime<Utc>>,
+    pub escalated_at: Option<DateTime<Utc>>,
+    pub escalation_reason: Option<String>,
+    pub version: i32,
+    pub created_at: DateTime<Utc>,
+    pub closed_at: Option<DateTime<Utc>>,
+    pub city_id: String,
+    pub record_number: i64,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AdminCaseItem {
     pub id: String,
     pub operator_id: String,
     pub operator_name: String,
     pub reservation_id: Option<String>,
-    pub reservation_reference: Option<String>,
+    pub reservation_record_number: Option<String>,
+    pub record_number: String,
     pub case_type: String,
     pub reason: String,
     #[schema(value_type = Object)]
@@ -59,6 +87,37 @@ pub struct AdminCaseItem {
     pub closed_at: Option<DateTime<Utc>>,
 }
 
+impl From<AdminCaseRow> for AdminCaseItem {
+    fn from(row: AdminCaseRow) -> Self {
+        let reservation_number = row
+            .reservation_record_number
+            .map(|value| record_number(NumberScope::Reservation, &row.city_id, value));
+        Self {
+            id: row.id,
+            operator_id: row.operator_id,
+            operator_name: row.operator_name,
+            reservation_id: row.reservation_id,
+            reservation_record_number: reservation_number,
+            record_number: record_number(NumberScope::Case, &row.city_id, row.record_number),
+            case_type: row.case_type,
+            reason: row.reason,
+            parties: row.parties,
+            state: row.state,
+            deadline_at: row.deadline_at,
+            is_overdue: row.is_overdue,
+            resolution: row.resolution,
+            claim_amount: row.claim_amount,
+            assigned_to_user_id: row.assigned_to_user_id,
+            assigned_at: row.assigned_at,
+            escalated_at: row.escalated_at,
+            escalation_reason: row.escalation_reason,
+            version: row.version,
+            created_at: row.created_at,
+            closed_at: row.closed_at,
+        }
+    }
+}
+
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AdminCaseDetail {
@@ -67,7 +126,7 @@ pub struct AdminCaseDetail {
 }
 
 const SELECT_SQL: &str = r#"SELECT c.id, c."operatorId" AS operator_id, o.display_name AS operator_name,
-       c."reservationId" AS reservation_id, r.reference AS reservation_reference,
+       c."reservationId" AS reservation_id, r.record_number AS reservation_record_number, c.city_id, c.record_number,
        c."caseType" AS case_type, c.reason, c.parties, c.state, c."deadlineAt" AS deadline_at,
        (c.state IN ('OPEN', 'AWAITING_RESPONSE') AND c."deadlineAt" < now()) AS is_overdue,
        c.resolution, c."claimAmount"::text AS claim_amount,
@@ -106,8 +165,8 @@ async fn fetch(pool: &PgPool, city: City, query: &AdminCaseQuery, page: PageRequ
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let items = items_builder.build_query_as::<AdminCaseItem>().fetch_all(pool).await?;
-    Ok((items, total))
+    let items = items_builder.build_query_as::<AdminCaseRow>().fetch_all(pool).await?;
+    Ok((items.into_iter().map(AdminCaseItem::from).collect(), total))
 }
 
 fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, query: &AdminCaseQuery) {
@@ -141,18 +200,19 @@ fn push_filters(builder: &mut QueryBuilder<'_, Postgres>, city: City, query: &Ad
             .push_bind(pattern.clone())
             .push(r#" ESCAPE '\' OR o.display_name ILIKE "#)
             .push_bind(pattern.clone())
-            .push(r#" ESCAPE '\' OR r.reference ILIKE "#)
+            .push(r#" ESCAPE '\' OR 'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') ILIKE "#)
             .push_bind(pattern)
             .push(r#" ESCAPE '\')"#);
     }
 }
 
 pub async fn find_item(pool: &PgPool, city: City, case_id: &str) -> Result<AdminCaseItem> {
-    sqlx::query_as::<_, AdminCaseItem>(&format!("{SELECT_SQL}{FROM_SQL} AND c.id = $1 AND c.city_id = $2"))
+    sqlx::query_as::<_, AdminCaseRow>(&format!("{SELECT_SQL}{FROM_SQL} AND c.id = $1 AND c.city_id = $2"))
         .bind(case_id)
         .bind(city.code())
         .fetch_optional(pool)
         .await?
+        .map(AdminCaseItem::from)
         .ok_or_else(|| Error::not_found(CASE_NOT_FOUND))
 }
 

@@ -89,6 +89,7 @@ pub struct RatePlanView {
 #[serde(rename_all = "camelCase")]
 pub struct PropertyDetailView {
     pub id: String,
+    pub record_number: String,
     pub city: String,
     pub timezone: String,
     pub name: String,

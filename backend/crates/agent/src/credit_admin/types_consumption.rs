@@ -1,4 +1,5 @@
 use chrono::{DateTime, NaiveDate, Utc};
+use kernel::numbering::{format_for_city_code, NumberScope};
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 
@@ -55,9 +56,8 @@ pub struct AgentConsumptionSummaryView {
     pub days: Vec<AgentConsumptionDayView>,
 }
 
-#[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct AgentLedgerRowView {
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct AgentLedgerRow {
     pub id: String,
     pub reason: String,
     pub amount_cdf: i64,
@@ -65,6 +65,36 @@ pub struct AgentLedgerRowView {
     pub note: Option<String>,
     pub task_id: Option<String>,
     pub created_at: DateTime<Utc>,
+    pub city_id: String,
+    pub record_number: i64,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentLedgerRowView {
+    pub id: String,
+    pub record_number: String,
+    pub reason: String,
+    pub amount_cdf: i64,
+    pub credits: Option<i32>,
+    pub note: Option<String>,
+    pub task_id: Option<String>,
+    pub created_at: DateTime<Utc>,
+}
+
+impl From<AgentLedgerRow> for AgentLedgerRowView {
+    fn from(row: AgentLedgerRow) -> Self {
+        Self {
+            record_number: format_for_city_code(NumberScope::LedgerEntry, &row.city_id, row.record_number).unwrap_or_default(),
+            id: row.id,
+            reason: row.reason,
+            amount_cdf: row.amount_cdf,
+            credits: row.credits,
+            note: row.note,
+            task_id: row.task_id,
+            created_at: row.created_at,
+        }
+    }
 }
 
 #[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]

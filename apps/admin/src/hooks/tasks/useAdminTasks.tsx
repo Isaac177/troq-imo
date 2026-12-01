@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { textTones, type StatusTone } from '@mungini/theme/tones';
-import { StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
 import { formatDateTime } from '@mungini/utils';
 import TaskActionsCell from '@/components/tasks/TaskActionsCell';
 import { createTask, listAdminOwners, listAdminProperties, listCities, listTasks, transitionTask } from '@/services/tasks/tasks.api';
@@ -213,6 +213,7 @@ export const useAdminTasks = () => {
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{taskPropertyName(row)}</p>
           <p className="truncate text-label text-muted-foreground">{row.operatorName}</p>
+          <RecordNumber value={row.recordNumber} />
         </div>
       ),
     },
@@ -221,7 +222,7 @@ export const useAdminTasks = () => {
       key: 'reference',
       header: translate('columns.reference'),
       hideBelow: 'sm',
-      cell: (row) => <span className="tabular-nums">{row.unitCode || row.reservationReference || '—'}</span>,
+      cell: (row) => <span className="tabular-nums">{row.unitCode || row.reservationRecordNumber || '—'}</span>,
     },
     { key: 'state', header: translate('columns.state'), cell: (row) => <StatusDot tone={stateTones[row.state] ?? 'neutral'} label={label('states', row.state)} /> },
     { key: 'priority', header: translate('columns.priority'), cell: (row) => <span className={priorityClasses[row.priority] ?? 'text-foreground'}>{label('priorities', row.priority)}</span> },

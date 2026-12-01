@@ -1,13 +1,14 @@
+use kernel::numbering::{self, NumberScope};
 use kernel::{City, PageRequest, Result};
 use serde_json::Value;
 use sqlx::{PgPool, Postgres, QueryBuilder, Transaction};
 
-use super::types::TaskView;
+use super::types::{TaskRow, TaskView};
 
 const TASK_COLUMNS: &str = r#"id, "propertyId" AS property_id, "physicalUnitId" AS physical_unit_id,
     "reservationItemId" AS reservation_item_id, "taskType" AS task_type, "assigneeUserId" AS assignee_user_id,
     state, priority, checklist, version, "createdAt" AS created_at, "updatedAt" AS updated_at,
-    "completedAt" AS completed_at"#;
+    "completedAt" AS completed_at, city_id, record_number"#;
 
 pub async fn property_owner(pool: &PgPool, city: City, property_id: &str) -> Result<Option<String>> {
     Ok(sqlx::query_scalar::<_, String>(r#"SELECT "operatorId" FROM stay_properties WHERE id = $1 AND city_id = $2"#)
@@ -47,13 +48,15 @@ pub struct NewTask<'a> {
 }
 
 pub async fn insert_task(tx: &mut Transaction<'_, Postgres>, new: &NewTask<'_>) -> Result<()> {
+    let issued = numbering::issue(tx, NumberScope::OperationsTask, new.city).await?;
     sqlx::query(
-        r#"INSERT INTO stay_operations_tasks (id, city_id, "propertyId", "physicalUnitId", "reservationItemId",
+        r#"INSERT INTO stay_operations_tasks (id, city_id, record_number, "propertyId", "physicalUnitId", "reservationItemId",
                "taskType", state, priority, checklist)
-           VALUES ($1, $2, $3, $4, $5, $6, 'OPEN', $7, $8)"#,
+           VALUES ($1, $2, $3, $4, $5, $6, $7, 'OPEN', $8, $9)"#,
     )
     .bind(new.id)
     .bind(new.city.code())
+    .bind(issued.value)
     .bind(new.property_id)
     .bind(new.physical_unit_id)
     .bind(new.reservation_item_id)
@@ -67,7 +70,8 @@ pub async fn insert_task(tx: &mut Transaction<'_, Postgres>, new: &NewTask<'_>) 
 
 pub async fn find_task(pool: &PgPool, city: City, task_id: &str) -> Result<Option<TaskView>> {
     let sql = format!("SELECT {TASK_COLUMNS} FROM stay_operations_tasks WHERE id = $1 AND city_id = $2");
-    Ok(sqlx::query_as::<_, TaskView>(&sql).bind(task_id).bind(city.code()).fetch_optional(pool).await?)
+    let row = sqlx::query_as::<_, TaskRow>(&sql).bind(task_id).bind(city.code()).fetch_optional(pool).await?;
+    Ok(row.map(TaskView::from))
 }
 
 pub struct TaskFilter<'a> {
@@ -107,8 +111,8 @@ pub async fn list_tasks(pool: &PgPool, filter: &TaskFilter<'_>, page: PageReques
         .push_bind(page.limit())
         .push(" OFFSET ")
         .push_bind(page.offset());
-    let rows = items.build_query_as::<TaskView>().fetch_all(pool).await?;
-    Ok((rows, total))
+    let rows = items.build_query_as::<TaskRow>().fetch_all(pool).await?;
+    Ok((rows.into_iter().map(TaskView::from).collect(), total))
 }
 
 pub async fn update_if_version(

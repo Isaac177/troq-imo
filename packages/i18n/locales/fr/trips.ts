@@ -35,7 +35,7 @@ export const trips = {
   held: 'En réservation',
   detailTitle: 'Détails du séjour',
   backToTrips: 'Retour aux séjours',
-  reference: 'Référence de réservation',
+  reference: 'Numéro de réservation',
   guest: 'Voyageur',
   adults: 'Adultes',
   children: 'Enfants',

@@ -1,6 +1,6 @@
 import { Eye, Pencil, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button, StatusDot } from '@mungini/ui-web';
+import { Button, RecordNumber, StatusDot } from '@mungini/ui-web';
 import EvidenceList from '@/components/assistant/EvidenceList';
 import PostActions from '@/components/posts/PostActions';
 import PostContent from '@/components/posts/PostContent';
@@ -25,6 +25,7 @@ export default function PostDetailBody({ post, record }: Props) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
+          <RecordNumber value={post.recordNumber} />
           <StatusDot tone={view.statusTone} label={view.statusLabel} />
           <span className="text-label text-muted-foreground">{view.kindLabel}</span>
           {record.propertyHref ? <Button asChild variant="link" size="sm"><Link to={record.propertyHref}>{record.labels.propertyName(post)}</Link></Button> : <span className="text-label text-foreground">{record.labels.propertyName(post)}</span>}

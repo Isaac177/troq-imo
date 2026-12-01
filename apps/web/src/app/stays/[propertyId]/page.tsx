@@ -1,5 +1,5 @@
 import { formatNumber } from '@mungini/utils';
-import { cn } from '@mungini/ui-web';
+import { cn, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import Link from 'next/link';
 import { SaveFavorite } from '@/components/favorites/SaveFavorite';
@@ -36,6 +36,10 @@ export default async function StayPage({ params, searchParams }: StayProps) {
           {stay.city}
           {stay.ownerName ? ` · ${stay.ownerName}` : ''}
         </p>
+        <div className="flex flex-wrap items-center gap-2 text-label text-muted-foreground">
+          <span>{t('propertyNumber')}</span>
+          <RecordNumber value={stay.recordNumber} />
+        </div>
       </header>
 
       {stay.media.length > 0 ? (

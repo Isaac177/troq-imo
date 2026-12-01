@@ -1,8 +1,11 @@
 use chrono::{DateTime, Utc};
+use kernel::numbering::NumberScope;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sqlx::FromRow;
 use utoipa::{IntoParams, ToSchema};
+
+use crate::reservations::support::record_number;
 
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -40,7 +43,26 @@ pub struct CloseCaseInput {
     pub expected_version: i32,
 }
 
-#[derive(Debug, Clone, Serialize, FromRow, ToSchema)]
+#[derive(Debug, FromRow)]
+pub struct CaseRow {
+    pub id: String,
+    pub operator_id: String,
+    pub reservation_id: Option<String>,
+    pub case_type: String,
+    pub reason: String,
+    pub parties: Value,
+    pub state: String,
+    pub deadline_at: DateTime<Utc>,
+    pub resolution: Option<Value>,
+    pub version: i32,
+    pub created_at: DateTime<Utc>,
+    pub closed_at: Option<DateTime<Utc>>,
+    pub city_id: String,
+    pub record_number: i64,
+    pub reservation_record_number: Option<i64>,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CaseView {
     pub id: String,
@@ -57,5 +79,31 @@ pub struct CaseView {
     pub version: i32,
     pub created_at: DateTime<Utc>,
     pub closed_at: Option<DateTime<Utc>>,
-    pub reservation_reference: Option<String>,
+    pub record_number: String,
+    pub reservation_record_number: Option<String>,
+}
+
+impl From<CaseRow> for CaseView {
+    fn from(row: CaseRow) -> Self {
+        let number = record_number(NumberScope::Case, &row.city_id, row.record_number);
+        let reservation_number = row
+            .reservation_record_number
+            .map(|value| record_number(NumberScope::Reservation, &row.city_id, value));
+        Self {
+            id: row.id,
+            operator_id: row.operator_id,
+            reservation_id: row.reservation_id,
+            case_type: row.case_type,
+            reason: row.reason,
+            parties: row.parties,
+            state: row.state,
+            deadline_at: row.deadline_at,
+            resolution: row.resolution,
+            version: row.version,
+            created_at: row.created_at,
+            closed_at: row.closed_at,
+            record_number: number,
+            reservation_record_number: reservation_number,
+        }
+    }
 }

@@ -1,4 +1,5 @@
 use chrono::{DateTime, Utc};
+use kernel::numbering::{format_for_city_code, NumberScope};
 use serde::Serialize;
 use utoipa::ToSchema;
 
@@ -9,6 +10,7 @@ use super::types::cdf_optional;
 #[derive(Debug, sqlx::FromRow)]
 pub struct AdminOfferRow {
     pub id: String,
+    pub record_number: i64,
     pub city_id: String,
     pub owner_id: String,
     pub property_id: Option<String>,
@@ -42,6 +44,7 @@ pub struct AdminOfferRow {
 #[serde(rename_all = "camelCase")]
 pub struct AdminOfferItem {
     pub id: String,
+    pub record_number: String,
     pub city: String,
     pub owner_id: String,
     pub property_id: Option<String>,
@@ -74,8 +77,10 @@ pub struct AdminOfferItem {
 
 impl From<AdminOfferRow> for AdminOfferItem {
     fn from(row: AdminOfferRow) -> Self {
+        let record_number = format_for_city_code(NumberScope::Post, &row.city_id, row.record_number).unwrap_or_default();
         Self {
             id: row.id,
+            record_number,
             city: row.city_id,
             owner_id: row.owner_id,
             property_id: row.property_id,

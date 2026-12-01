@@ -1,4 +1,5 @@
 use chrono::{DateTime, Utc};
+use kernel::numbering::{format_for_city_code, NumberScope};
 use serde::Serialize;
 use utoipa::ToSchema;
 
@@ -7,6 +8,7 @@ use super::types::cdf_optional;
 #[derive(Debug, sqlx::FromRow)]
 pub struct OfferOwnerRow {
     pub id: String,
+    pub record_number: i64,
     pub city_id: String,
     pub owner_id: String,
     pub property_id: Option<String>,
@@ -67,6 +69,7 @@ pub struct OfferOwnerRow {
 #[serde(rename_all = "camelCase")]
 pub struct OfferOwnerView {
     pub id: String,
+    pub record_number: String,
     pub city: String,
     pub owner_id: String,
     pub property_id: Option<String>,
@@ -129,10 +132,12 @@ impl OfferOwnerRow {
     pub fn into_view(self) -> OfferOwnerView {
         let standalone = self.property_id.is_none();
         let amenities = serde_json::from_value(self.amenities).unwrap_or_default();
+        let record_number = format_for_city_code(NumberScope::Post, &self.city_id, self.record_number).unwrap_or_default();
         OfferOwnerView {
             standalone,
             amenities,
             id: self.id,
+            record_number,
             city: self.city_id,
             owner_id: self.owner_id,
             property_id: self.property_id,

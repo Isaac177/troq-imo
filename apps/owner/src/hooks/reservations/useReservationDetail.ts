@@ -205,7 +205,7 @@ export const useReservationDetail = (reservationId: string | null, onChanged: ()
     labels: {
       title: translate('detailTitle'),
       status: translate('colStatus'),
-      reference: translate('reference'),
+      recordNumber: translate('recordNumber'),
       property: translate('property'),
       unit: translate('unit'),
       assignedUnit: translate('assignedUnit'),

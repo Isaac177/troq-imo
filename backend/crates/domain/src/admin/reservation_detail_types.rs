@@ -12,7 +12,7 @@ pub struct DetailPage { pub page: Option<u32>, pub page_size: Option<u32> }
 #[derive(Debug, Serialize, sqlx::FromRow, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Core {
-    pub id: String, pub reference: String, pub state: String, pub booking_mode: String,
+    pub id: String, pub record_number: String, pub state: String, pub booking_mode: String,
     pub source: String, pub city: String, pub version: i32, pub operator_id: String,
     pub operator_name: String, pub property_id: String, pub property_name_en: String,
     pub property_name_fr: String, pub total_amount: String, pub commission_rate_bps: i32,
@@ -44,11 +44,11 @@ pub struct Timeline { pub id: String, pub action: String, pub reason: Option<Str
 
 #[derive(Debug, Serialize, sqlx::FromRow, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct Amendment { pub id: String, pub state: String, pub delta_amount: String, pub expires_at: Option<DateTime<Utc>>, pub created_at: DateTime<Utc>, pub responded_at: Option<DateTime<Utc>> }
+pub struct Amendment { pub id: String, pub record_number: String, pub state: String, pub delta_amount: String, pub expires_at: Option<DateTime<Utc>>, pub created_at: DateTime<Utc>, pub responded_at: Option<DateTime<Utc>> }
 
 #[derive(Debug, Serialize, sqlx::FromRow, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct Case { pub id: String, pub case_type: String, pub state: String, pub deadline_at: DateTime<Utc> }
+pub struct Case { pub id: String, pub record_number: String, pub case_type: String, pub state: String, pub deadline_at: DateTime<Utc> }
 
 #[derive(Debug, Serialize, sqlx::FromRow, ToSchema)]
 #[serde(rename_all = "camelCase")]

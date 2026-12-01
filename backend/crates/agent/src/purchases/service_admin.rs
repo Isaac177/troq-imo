@@ -3,6 +3,7 @@ use kernel::auth::Actor;
 use kernel::error::{Error, Result};
 use kernel::ids::new_id;
 use kernel::kernel::Kernel;
+use kernel::numbering::{self, NumberScope};
 use kernel::paging::{Page, PageRequest};
 use kernel::permissions::names::{PLANS_APPROVE, PLANS_MANAGE};
 use serde_json::json;
@@ -40,7 +41,17 @@ pub async fn decide(kernel: &Kernel, actor: &Actor, purchase_id: &str, input: Ag
     let next = if decision == Decision::Complete { COMPLETED } else { FAILED };
     let ledger_id = if decision == Decision::Complete { Some(new_id("agent-led")) } else { None };
     if let Some(id) = ledger_id.as_deref() {
-        sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, credits, created_by) VALUES ($1, $2, $3, 'TOPUP', $4, $5, $6)").bind(id).bind(&city).bind(&owner_id).bind(amount).bind(credits).bind(actor.user_id().as_str()).execute(&mut *tx).await?;
+        let number = numbering::issue(&mut tx, NumberScope::LedgerEntry, actor.city).await?;
+        sqlx::query("INSERT INTO agent_credit_ledger (id, city_id, owner_id, reason, amount_cdf, credits, created_by, record_number) VALUES ($1, $2, $3, 'TOPUP', $4, $5, $6, $7)")
+            .bind(id)
+            .bind(&city)
+            .bind(&owner_id)
+            .bind(amount)
+            .bind(credits)
+            .bind(actor.user_id().as_str())
+            .bind(number.value)
+            .execute(&mut *tx)
+            .await?;
     }
     sqlx::query(
         "UPDATE agent_credit_purchases SET status = $2, payment_ref = COALESCE($3, payment_ref), reason = $4, ledger_id = $5, decided_by = $6, decided_at = now(), version = version + 1, updated_at = now() WHERE id = $1",

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn, Num } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, Thumbnail, useDebouncedValue, type TableColumn, Num } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
 import { getPostsSummary, listPosts } from '@/services/posts/posts.api';
@@ -80,6 +80,7 @@ export const usePostQueue = () => {
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
           <p className="truncate text-label text-muted-foreground">{row.ownerName} - {labels.kind(row.offerKind)}</p>
+          <RecordNumber value={row.recordNumber} />
           {row.pendingRevisionId ? <p className="truncate text-label text-tone-attention">{labels.t('revisionOfLive')}</p> : null}
           <p className="text-label tabular-nums sm:hidden">{labels.price(row)}</p>
           <div className="text-label sm:hidden"><StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /></div>

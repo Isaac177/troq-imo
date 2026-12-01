@@ -102,6 +102,7 @@ pub struct BalanceView {
 #[serde(rename_all = "camelCase")]
 pub struct AdminLedgerRow {
     pub id: String,
+    pub record_number: String,
     pub entry_type: String,
     pub amount: String,
     pub balance_after: String,
@@ -118,6 +119,7 @@ impl From<LedgerRecord> for AdminLedgerRow {
     fn from(record: LedgerRecord) -> Self {
         Self {
             id: record.id,
+            record_number: record.record_number,
             entry_type: record.entry_type,
             amount: wire(record.amount_minor),
             balance_after: wire(record.balance_after_minor),

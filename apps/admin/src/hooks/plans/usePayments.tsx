@@ -1,7 +1,7 @@
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useCallback, useEffect, useState } from 'react';
-import { StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDateTime } from '@mungini/utils';
 import { decidePayment, listPayments } from '@/services/plans/plans.api';
@@ -114,6 +114,7 @@ export const usePayments = () => {
         <div className="min-w-0">
           <p className={cn(textTones.people, 'truncate font-medium')}>{row.ownerName}</p>
           <p className="truncate text-label text-muted-foreground">{planName(row)} - {row.paymentRef ?? ''}</p>
+          <RecordNumber value={row.recordNumber} />
           <div className="text-label sm:hidden"><StatusDot tone={tone(row.status)} label={labels.paymentStatus(row.status)} /></div>
         </div>
       ),

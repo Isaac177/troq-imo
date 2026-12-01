@@ -1,5 +1,6 @@
 use chrono::{DateTime, Utc};
 use kernel::auth::Actor;
+use kernel::numbering::NumberScope;
 use kernel::{Error, Kernel, Page, PageRequest, Result};
 use serde_json::Value;
 use sqlx::{FromRow, PgPool};
@@ -8,11 +9,13 @@ use super::types::{AmendmentListItem, AmendmentListQuery};
 use crate::reservations::codes::RESERVATION_NOT_FOUND;
 use crate::reservations::contract::nights_from;
 use crate::reservations::lifecycle::queries::reservation_owner;
-use crate::reservations::support::paging;
+use crate::reservations::support::{paging, record_number};
 
 #[derive(Debug, FromRow)]
 struct AmendmentRow {
     id: String,
+    city_id: String,
+    record_number: i64,
     state: String,
     proposed_contract: Value,
     delta_amount: String,
@@ -38,7 +41,7 @@ pub(crate) async fn list(pool: &PgPool, reservation_id: &str, page: PageRequest)
         .fetch_one(pool)
         .await?;
     let rows = sqlx::query_as::<_, AmendmentRow>(
-        r#"SELECT id, state, "proposedContract" AS proposed_contract, "deltaAmount"::text AS delta_amount,
+        r#"SELECT id, city_id, record_number, state, "proposedContract" AS proposed_contract, "deltaAmount"::text AS delta_amount,
                   "expiresAt" AS expires_at, "createdAt" AS created_at, "respondedAt" AS responded_at
            FROM stay_amendments WHERE "reservationId" = $1
            ORDER BY "createdAt" DESC, id
@@ -58,6 +61,7 @@ fn into_item(row: AmendmentRow) -> Result<AmendmentListItem> {
     let text = |key: &str| contract.get(key).and_then(Value::as_str).unwrap_or_default().to_string();
     let nights = nights_from(contract.get("nights").cloned().unwrap_or(Value::Null))?;
     Ok(AmendmentListItem {
+        record_number: record_number(NumberScope::Amendment, &row.city_id, row.record_number),
         id: row.id,
         state: row.state,
         check_in: text("checkIn"),
