@@ -199,13 +199,16 @@ pub async fn decide(
     )
     .await?;
     let owner_user = events::owner_user(&mut tx, &offer.owner_id).await?;
-    let base = events::offer_data(
+    let mut base = events::offer_data(
         offer_id,
         &offer.owner_id,
         owner_user,
         &offer.title_en,
         &offer.title_fr,
     );
+    if decision == Decision::Approve {
+        super::seller_query::attach_followers(&mut tx, &offer.owner_id, &mut base).await?;
+    }
     outbox::enqueue(
         &mut tx,
         actor.city,

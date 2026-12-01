@@ -10,7 +10,7 @@ export type PublicProduct = components['schemas']['ProductView'];
 
 const base = apiBaseUrl.replace(/\/$/, '');
 
-const load = async <T>(path: string, city: string): Promise<T | null> => {
+export const load = async <T>(path: string, city: string): Promise<T | null> => {
   try {
     const response = await fetch(`${base}${path}`, { headers: { 'x-city': city }, cache: 'no-store' });
     if (!response.ok) return null;

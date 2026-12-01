@@ -59,7 +59,10 @@ export const useAuthGateState = () => {
 
   const require = useCallback(
     (intent?: AuthIntent) => {
-      if (statusRef.current === 'authenticated') return true;
+      if (statusRef.current === 'authenticated') {
+        intent?.action?.();
+        return true;
+      }
       open(intent);
       return false;
     },

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { EmptyState } from '@mungini/ui-web';
 import { Home } from 'lucide-react';
 import ActiveFilters from '@/components/filters/ActiveFilters';
@@ -9,9 +10,9 @@ import DiscoveryPagination from '@/components/pagination/DiscoveryPagination';
 import PostGrid from '@/components/posts/PostGrid';
 import type { loadListing } from '@/services/guest/listing.server';
 
-type Props = { view: NonNullable<Awaited<ReturnType<typeof loadListing>>> };
+type Props = { view: NonNullable<Awaited<ReturnType<typeof loadListing>>>; header?: ReactNode };
 
-export default function ListingView({ view }: Props) {
+export default function ListingView({ view, header }: Props) {
   const { facets, categories, hidden } = view;
   const { q = '', ...rest } = view.filters;
 
@@ -20,7 +21,7 @@ export default function ListingView({ view }: Props) {
       <main className="mx-auto flex w-full max-w-[1280px] gap-6 px-3 pb-10 pt-2 md:px-6">
         {facets ? <FiltersSidebar facets={facets} categories={categories} hidden={hidden} /> : null}
         <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <h1 className="text-title font-semibold md:text-[24px]">{view.title}</h1>
+          {header ?? <h1 className="text-title font-semibold md:text-[24px]">{view.title}</h1>}
           <ResultsFrame>
             {facets ? <ResultsToolbar facets={facets} categories={categories} hidden={hidden} total={view.total} /> : null}
             {facets ? <ActiveFilters facets={facets} categories={categories} hidden={hidden} /> : null}

@@ -10,3 +10,4 @@ export { FadeIn } from './FadeIn';
 export { Thumbnail } from './Thumbnail';
 export { Num } from './Num';
 export { useFormatNumber } from './useFormatNumber';
+export { WavePattern } from './WavePattern';

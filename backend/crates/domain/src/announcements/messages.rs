@@ -1,6 +1,7 @@
 use kernel::error::ErrorCode;
 
 pub const OFFER_NOT_FOUND: ErrorCode = ErrorCode::new("OFFER_NOT_FOUND");
+pub const SELLER_NOT_FOUND: ErrorCode = ErrorCode::new("SELLER_NOT_FOUND");
 pub const OFFER_INVALID_STATUS: ErrorCode = ErrorCode::new("OFFER_INVALID_STATUS");
 pub const OFFER_INVALID_KIND: ErrorCode = ErrorCode::new("OFFER_INVALID_KIND");
 pub const OFFER_INVALID_SORT: ErrorCode = ErrorCode::new("OFFER_INVALID_SORT");

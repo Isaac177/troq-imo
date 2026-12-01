@@ -2895,6 +2895,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/guest/sellers/{ownerId}/contact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guest_seller_contact"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/sellers/{ownerId}/follow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guest_seller_follow_get"];
+        put: operations["guest_seller_follow"];
+        post?: never;
+        delete: operations["guest_seller_unfollow"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/guest/session": {
         parameters: {
             query?: never;
@@ -6143,6 +6175,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/sellers/{ownerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_seller_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -8451,6 +8499,14 @@ export interface components {
             data: {
                 revoked: boolean;
                 tokenId: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_FollowState: {
+            data: {
+                followers: number;
+                following: boolean;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -11047,6 +11103,7 @@ export interface components {
                 neighborhood: string;
                 offerKind: string;
                 ownerDisplayName: string;
+                ownerId: string;
                 ownerSince?: string | null;
                 ownerVerified: boolean;
                 parkingSpaces?: number | null;
@@ -11248,6 +11305,21 @@ export interface components {
                 query: components["schemas"]["SearchQuery"];
                 stats: components["schemas"]["Stats"];
                 total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_SellerProfile: {
+            data: {
+                city: string;
+                contactMask?: string | null;
+                displayName: string;
+                followers: number;
+                id: string;
+                kind: string;
+                liveOffers: number;
+                memberSince: string;
+                verified: boolean;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -11799,6 +11871,10 @@ export interface components {
         FeedTokenView: {
             createdAt: string;
             id: string;
+        };
+        FollowState: {
+            followers: number;
+            following: boolean;
         };
         FundingInput: {
             fundedBy: string;
@@ -13057,6 +13133,7 @@ export interface components {
             neighborhood: string;
             offerKind: string;
             ownerDisplayName: string;
+            ownerId: string;
             ownerSince?: string | null;
             ownerVerified: boolean;
             parkingSpaces?: number | null;
@@ -13474,6 +13551,17 @@ export interface components {
             query: components["schemas"]["SearchQuery"];
             stats: components["schemas"]["Stats"];
             total: number;
+        };
+        SellerProfile: {
+            city: string;
+            contactMask?: string | null;
+            displayName: string;
+            followers: number;
+            id: string;
+            kind: string;
+            liveOffers: number;
+            memberSince: string;
+            verified: boolean;
         };
         SendMessageInput: {
             body: string;
@@ -22166,6 +22254,154 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_SavedSearchRemoved"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_seller_contact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferWhatsappView"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_seller_follow_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FollowState"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_seller_follow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FollowState"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_seller_unfollow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FollowState"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
             404: {
@@ -31498,6 +31734,7 @@ export interface operations {
     public_offers_list: {
         parameters: {
             query?: {
+                seller?: string;
                 offerKind?: string;
                 propertyType?: string;
                 q?: string;
@@ -31558,6 +31795,7 @@ export interface operations {
     public_offers_facets: {
         parameters: {
             query?: {
+                seller?: string;
                 offerKind?: string;
                 propertyType?: string;
                 q?: string;
@@ -32016,6 +32254,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_Value"];
+                };
+            };
+        };
+    };
+    public_seller_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SellerProfile"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
         };

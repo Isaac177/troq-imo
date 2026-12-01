@@ -60,16 +60,16 @@ export default async function PostPage({ params }: Props) {
     <main className="mx-auto flex w-full max-w-[1280px] flex-col gap-4 px-3 pb-12 pt-2 md:gap-6 md:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: view.jsonLd }} />
       <PostBreadcrumb label={page('breadcrumb')} items={view.crumbs} />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
-        <PostGallery photos={view.photos} empty={page('noPhotos')} />
-        <aside className="flex flex-col gap-5 lg:sticky lg:top-[88px] lg:self-start">
-          <PostSummary kind={view.kindName} title={view.title} price={view.price} place={view.place} posted={view.posted} postedLabel={page('postedOn')} verified={post.ownerVerified} verifiedLabel={posts('verified')} />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-x-8">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <PostGallery photos={view.photos} empty={page('noPhotos')} />
+        </div>
+        <aside className="no-scrollbar flex flex-col gap-5 lg:sticky lg:top-[88px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mx-3 lg:max-h-[calc(100dvh-104px)] lg:self-start lg:overflow-y-auto lg:px-3">
+          <PostSummary kind={view.kindName} title={view.title} price={view.price} place={view.place} posted={view.posted} postedLabel={page('postedOn')} expires={view.expires} expiresLabel={page('validUntil')} verified={post.ownerVerified} verifiedLabel={posts('verified')} />
           <PostActions offerId={post.id} city={city} path={view.path} title={view.title} contactMask={post.contactMask} />
-          <PostSeller title={page('seller')} name={post.ownerDisplayName} since={view.ownerSince} sinceLabel={page('memberSince')} verified={post.ownerVerified} verifiedLabel={posts('verified')} />
+          <PostSeller title={page('seller')} name={post.ownerDisplayName} since={view.ownerSince} sinceLabel={page('memberSince')} verified={post.ownerVerified} verifiedLabel={posts('verified')} href={`/${segmentFromCity(city)}/sellers/${postSlug(post.ownerDisplayName, post.ownerId)}`} actionLabel={translator('guestSeller')('viewProfile')} />
         </aside>
-      </div>
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
-        <div className="flex min-w-0 flex-col divide-y divide-border">
+        <div className="flex min-w-0 flex-col divide-y divide-border lg:col-start-1 lg:row-start-2">
           {view.description ? (
             <PostSection title={posts('description')}>
               <p className="whitespace-pre-line text-body leading-relaxed text-muted-foreground">{view.description}</p>

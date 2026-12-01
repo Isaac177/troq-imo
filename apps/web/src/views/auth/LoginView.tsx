@@ -1,7 +1,7 @@
 'use client';
 
+import { WavePattern } from '@mungini/ui-web';
 import AuthPanel from '@/components/auth/AuthPanel';
-import AuthPattern from '@/components/auth/AuthPattern';
 import type { AuthTab } from '@/types/auth/auth';
 import { useAuthPage } from '@/hooks/auth/useAuthPage';
 
@@ -13,9 +13,10 @@ export default function LoginView({ returnTo, tab }: Props) {
   if (page.authenticated) return null;
 
   return (
-    <main className="relative isolate flex w-full flex-1 justify-center overflow-hidden px-3 py-8 md:px-6 md:py-14">
-      <AuthPattern />
-      <div className="w-full md:w-[420px]">
+    <main className="relative isolate flex w-full flex-1 items-center justify-center overflow-hidden px-3 py-8 md:px-6 md:py-14">
+      <WavePattern />
+      <div className="w-full rounded-card bg-card p-4 md:w-[440px] md:p-8">
+        <img src="/brand/mungini-logo.svg" alt="" className="mb-5 h-10 w-auto" />
         <AuthPanel onSuccess={page.onSuccess} heading />
       </div>
     </main>

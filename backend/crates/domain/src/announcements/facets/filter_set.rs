@@ -24,6 +24,7 @@ const SMOKING: [&str; 2] = ["NOT_ALLOWED", "ALLOWED"];
 
 #[derive(Debug, Clone)]
 pub struct FilterSet {
+    pub seller: Option<String>,
     pub offer_kind: Vec<String>,
     pub property_type: Vec<String>,
     pub furnished: Vec<String>,
@@ -138,6 +139,7 @@ impl FilterSet {
         }
         let search = SearchTerms::parse(query.q.as_deref());
         Ok(Self {
+            seller: values("seller", query.seller.as_deref(), None)?.into_iter().next(),
             offer_kind,
             property_type,
             furnished: values("furnished", query.furnished.as_deref(), Some(&FURNISHED[..]))?,

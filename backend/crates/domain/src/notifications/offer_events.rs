@@ -137,7 +137,27 @@ pub fn offer_notices(event: &str, data: &Value) -> Vec<Notice> {
         ),
         _ => None,
     };
-    found.into_iter().collect()
+    let mut notices: Vec<Notice> = found.into_iter().collect();
+    if event == "offer.approved" {
+        notices.extend(follower_notices(data, &offer_id));
+    }
+    notices
+}
+
+fn follower_notices(data: &Value, offer_id: &str) -> Vec<Notice> {
+    let Some(followers) = data.get("followerUserIds").and_then(Value::as_array) else {
+        return Vec::new();
+    };
+    followers
+        .iter()
+        .filter_map(Value::as_str)
+        .filter(|user| !user.is_empty())
+        .map(|user| {
+            offer_entity(titled(Notice::user(events::OFFER_NEW_FROM_FOLLOWED, user), data), data)
+                .param("sellerName", text(data, "ownerName"))
+                .dedupe(format!("offer.followed:{offer_id}:{user}"))
+        })
+        .collect()
 }
 
 #[cfg(test)]

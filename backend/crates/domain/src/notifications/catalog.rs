@@ -67,6 +67,7 @@ pub const OFFER_MESSAGE_OWNER: &str = "offer.message.owner";
 pub const OFFER_MESSAGE_BUYER: &str = "offer.message.buyer";
 pub const OFFER_EXPIRING_OWNER: &str = "offer.expiring.owner";
 pub const OFFER_EXPIRED_OWNER: &str = "offer.expired.owner";
+pub const OFFER_NEW_FROM_FOLLOWED: &str = "offer.new.followed";
 pub const OFFER_REPORT_ADMIN: &str = "offer.report.admin";
 pub const OFFER_REVISION_SUBMITTED_ADMIN: &str = "offer.revision_submitted.admin";
 pub const OFFER_REVISION_APPROVED_OWNER: &str = "offer.revision_approved.owner";
@@ -159,6 +160,7 @@ pub static EVENTS: &[EventDef] = &[
     offer_def(OFFER_MESSAGE_BUYER, "guest", "NORMAL", "MESSAGE", false),
     offer_def(OFFER_EXPIRING_OWNER, "owner", "NORMAL", "REMINDER", false),
     offer_def(OFFER_EXPIRED_OWNER, "owner", "NORMAL", "ALERT", true),
+    offer_def(OFFER_NEW_FROM_FOLLOWED, "guest", "NORMAL", "INFO", false),
     offer_def(OFFER_REPORT_ADMIN, "admin", "HIGH", "ALERT", false),
     offer_def(
         OFFER_REVISION_SUBMITTED_ADMIN,
@@ -223,7 +225,7 @@ mod tests {
                 .skip(index + 1)
                 .all(|other| other.key != event.key));
         }
-        assert_eq!(EVENTS.len(), 39);
+        assert_eq!(EVENTS.len(), 40);
     }
 
     #[test]

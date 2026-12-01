@@ -15,6 +15,7 @@ export const guestAuth: GuestAuthLocale = {
     report: 'Connectez-vous pour signaler cette annonce.',
     favorite: 'Connectez-vous pour enregistrer cette annonce.',
     booking: 'Connectez-vous pour réserver ce séjour.',
+    follow: 'Connectez-vous pour suivre ce vendeur.',
     account: 'Connectez-vous pour gérer votre compte.',
   },
   fields: {

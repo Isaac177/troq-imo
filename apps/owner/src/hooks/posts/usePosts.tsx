@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { StatusDot, Thumbnail, useDebouncedValue, type TableColumn, Num } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
-import { formatDay } from '@mungini/utils';
+import { formatDateTime } from '@mungini/utils';
 import { listPosts } from '@/services/posts/posts.api';
 import { listCities } from '@/services/credits/credits.api';
 import type { Post } from '@/types/posts/posts';
@@ -100,7 +100,7 @@ export const usePosts = () => {
     },
     { key: 'status', header: t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={labels.status(row.status)} /> },
     { key: 'contacts', header: t('contacts'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.contactCount} /></span> },
-    { key: 'expires', header: t('expires'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{row.expiresAt ? formatDay(row.expiresAt, timezone) : ''}</span> },
+    { key: 'expires', header: t('expires'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{row.expiresAt ? formatDateTime(row.expiresAt, timezone) : ''}</span> },
   ];
 
   return {

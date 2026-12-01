@@ -57,3 +57,4 @@ export { guestFilters } from './guestFilters';
 export { guestPost } from './guestPost';
 export { adminBulk } from './adminBulk';
 export { guestAuth } from './guestAuth';
+export { guestSeller } from './guestSeller';

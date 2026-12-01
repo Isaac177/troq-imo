@@ -52,6 +52,9 @@ pub fn push_search(builder: &mut QueryBuilder<'_, Postgres>, terms: &SearchTerms
 pub fn push(builder: &mut QueryBuilder<'_, Postgres>, filters: &FilterSet, skip: Option<Dim>) {
     let on = |dim: Dim| skip != Some(dim);
     builder.push(VISIBLE_SQL);
+    if let Some(seller) = filters.seller.as_ref() {
+        builder.push(" AND o.owner_id = ").push_bind(seller.clone());
+    }
     if let Some(terms) = filters.search.as_ref() {
         push_search(builder, terms);
     }

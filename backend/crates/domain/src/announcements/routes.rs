@@ -1,5 +1,6 @@
 use axum::extract::DefaultBodyLimit;
 use axum::routing::{get, patch, post};
+use super::seller_handler;
 use axum::Router;
 use kernel::KernelState;
 
@@ -28,6 +29,7 @@ where
         .route("/offers/facets", get(facets::handler::get::<S>))
         .route("/offers/suggest", get(search::handler::get::<S>))
         .route("/offers/:offer_id", get(handler_public::detail::<S>))
+        .route("/sellers/:owner_id", get(seller_handler::profile::<S>))
         .route(
             "/offers/:offer_id/engagement",
             post(engagement::handler::record::<S>),
@@ -39,6 +41,13 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
+        .route(
+            "/sellers/:owner_id/follow",
+            get(seller_handler::follow_get::<S>)
+                .put(seller_handler::follow::<S>)
+                .delete(seller_handler::unfollow::<S>),
+        )
+        .route("/sellers/:owner_id/contact", post(seller_handler::contact::<S>))
         .route("/offers/:offer_id/threads", post(handler_guest::start::<S>))
         .route("/offers/:offer_id/thread", get(handler_guest::thread::<S>))
         .route(

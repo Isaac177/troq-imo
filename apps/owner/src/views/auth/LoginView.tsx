@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom';
-import { Button, Input } from '@mungini/ui-web';
+import { Button, Input, WavePattern } from '@mungini/ui-web';
 import { useLoginView } from '@/hooks/auth/useLoginView';
 
 export default function LoginView() {
@@ -8,9 +8,11 @@ export default function LoginView() {
   if (view.authenticated) return <Navigate to="/" replace />;
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-muted px-4 py-8">
-      <section className="w-full max-w-[420px] rounded-card border border-border bg-card p-5 md:p-6">
-        <h1 className="text-title font-semibold">{view.labels.title}</h1>
+    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-muted px-4 py-8">
+      <WavePattern />
+      <section className="w-full rounded-card bg-card p-5 md:w-[420px] md:p-8">
+        <img src="/brand/mungini-logo.svg" alt="" className="mb-5 h-10 w-auto" />
+        <h1 className="text-title font-semibold md:text-[22px]">{view.labels.title}</h1>
         <p className="mt-1 text-label text-muted-foreground">{view.labels.subtitle}</p>
         {view.loading ? (
           <p className="mt-6 text-body text-muted-foreground">{view.labels.loading}</p>
@@ -37,8 +39,8 @@ export default function LoginView() {
                 required
               />
             </label>
-            {view.error ? <p className="text-label text-destructive">{view.error}</p> : null}
-            <Button type="submit" variant="primary" disabled={view.busy} className="mt-1">
+            {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
+            <Button type="submit" variant="primary" disabled={view.busy} className="mt-1 w-full">
               {view.busy ? view.labels.signingIn : view.labels.submit}
             </Button>
             <p className="text-micro text-muted-foreground">{view.labels.demoHint}</p>

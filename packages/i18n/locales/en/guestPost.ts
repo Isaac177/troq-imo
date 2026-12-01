@@ -31,6 +31,7 @@ export const guestPost = {
   reportTitle: 'Report this listing',
   actionFailed: 'Something went wrong. Try again.',
   postedOn: 'Posted on',
+  validUntil: 'Valid until',
   reference: 'Reference',
   overview: 'Overview',
   seller: 'Seller',

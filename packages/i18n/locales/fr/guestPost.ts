@@ -33,6 +33,7 @@ export const guestPost: GuestPostLocale = {
   reportTitle: 'Signaler cette annonce',
   actionFailed: 'Une erreur est survenue. Réessayez.',
   postedOn: 'Publiée le',
+  validUntil: 'Valable jusqu’au',
   reference: 'Référence',
   overview: 'Aperçu',
   seller: 'Vendeur',

@@ -6,4 +6,5 @@ export type PostCardData = {
   place: string;
   facts: string;
   coverUrl: string | null;
+  posted: string;
 };

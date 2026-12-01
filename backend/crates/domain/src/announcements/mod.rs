@@ -53,6 +53,10 @@ mod service_lifecycle;
 mod service_public;
 mod service_scope;
 mod service_update;
+mod seller_handler;
+mod seller_query;
+mod seller_service;
+mod seller_view;
 mod sql;
 mod standalone_catalog;
 mod standalone_queries;
@@ -116,6 +120,11 @@ where
     paths(
         handler_public::list,
         handler_public::detail,
+        seller_handler::profile,
+        seller_handler::follow_get,
+        seller_handler::follow,
+        seller_handler::unfollow,
+        seller_handler::contact,
         facets::handler::get,
         search::handler::get,
         engagement::handler::record,
@@ -169,6 +178,8 @@ where
     ),
     components(schemas(
         public_view::PublicOfferItem,
+        seller_view::SellerProfile,
+        seller_view::FollowState,
         public_view::PublicOfferDetail,
         public_view::OfferPhotoView,
         public_view::PublicAmenityView,

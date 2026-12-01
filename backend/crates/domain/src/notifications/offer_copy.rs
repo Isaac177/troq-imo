@@ -16,6 +16,13 @@ pub static OFFER_TEMPLATES: &[Template] = &[
         "Votre annonce {offerTitleFr} est en ligne.",
     ),
     tpl(
+        "offer.new.followed",
+        "New post from {sellerName}",
+        "{sellerName} posted {offerTitle}.",
+        "Nouvelle annonce de {sellerName}",
+        "{sellerName} a publié {offerTitleFr}.",
+    ),
+    tpl(
         "offer.rejected.owner",
         "Post rejected",
         "Your post {offerTitle} was rejected. Open the app to see the reason.",

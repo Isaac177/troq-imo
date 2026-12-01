@@ -53,6 +53,7 @@ pub struct PublicOfferRow {
     pub deposit_months: Option<i16>,
     pub minimum_lease_months: Option<i16>,
     pub verification_status: String,
+    pub owner_id: String,
     pub owner_display_name: String,
     pub owner_since: Option<DateTime<Utc>>,
 }
@@ -123,6 +124,7 @@ pub struct PublicOfferDetail {
     pub property_name_en: String,
     pub property_name_fr: String,
     pub neighborhood: String,
+    pub owner_id: String,
     pub owner_display_name: String,
     pub owner_since: Option<DateTime<Utc>>,
     pub owner_verified: bool,
@@ -219,6 +221,7 @@ impl PublicOfferRow {
             property_name_en: self.property_name_en,
             property_name_fr: self.property_name_fr,
             neighborhood: self.neighborhood,
+            owner_id: self.owner_id,
             owner_display_name: self.owner_display_name,
             owner_since: self.owner_since,
             owner_verified: self.verification_status == "VERIFIED",

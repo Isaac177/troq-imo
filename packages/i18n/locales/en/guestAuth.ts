@@ -13,6 +13,7 @@ export const guestAuth = {
     report: 'Sign in to report this listing.',
     favorite: 'Sign in to save this listing.',
     booking: 'Sign in to book this stay.',
+    follow: 'Sign in to follow this seller.',
     account: 'Sign in to manage your account.',
   },
   fields: {

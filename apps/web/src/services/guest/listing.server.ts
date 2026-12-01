@@ -8,7 +8,7 @@ import { cityFromSegment } from '@/utils/posts/city';
 
 const PAGE_SIZE = 20;
 
-type Input = { segment: string; raw: RawParams; slug?: string };
+type Input = { segment: string; raw: RawParams; slug?: string; seller?: { id: string; name: string; path: string } };
 
 export const categoryMeta = async (segment: string, slug: string) => {
   const city = cityFromSegment(segment);
@@ -18,7 +18,7 @@ export const categoryMeta = async (segment: string, slug: string) => {
   return category ? { name: category.name, path: `/${segment}/${categorySlug(category.code)}` } : null;
 };
 
-export const loadListing = async ({ segment, raw, slug }: Input) => {
+export const loadListing = async ({ segment, raw, slug, seller }: Input) => {
   const city = cityFromSegment(segment);
   if (!city) return null;
   const language = await currentLanguage();
@@ -27,7 +27,8 @@ export const loadListing = async ({ segment, raw, slug }: Input) => {
   if (slug && !category) return null;
   const filters = pickFilters(raw);
   const page = pageOf(raw);
-  const params = category ? { ...filters, [category.param]: category.code } : filters;
+  const scoped = category ? { ...filters, [category.param]: category.code } : filters;
+  const params = seller ? { ...scoped, seller: seller.id } : scoped;
   const [result, facets] = await Promise.all([listOffers(city, params, page, PAGE_SIZE), getFacets(city, params)]);
   const i18n = createServerI18n(language);
   const posts = i18n.getFixedT(language, 'guestPosts') as unknown as (key: string) => string;
@@ -43,8 +44,8 @@ export const loadListing = async ({ segment, raw, slug }: Input) => {
     facets,
     categories,
     hidden: category ? [category.param] : [],
-    path: category ? `/${segment}/${categorySlug(category.code)}` : `/${segment}/posts`,
-    title: category ? category.name : posts('title'),
+    path: seller ? seller.path : category ? `/${segment}/${categorySlug(category.code)}` : `/${segment}/posts`,
+    title: seller ? seller.name : category ? category.name : posts('title'),
     cards: toPostCards(result?.items ?? [], city, language, posts),
     labels: { noPhoto: shell('noPhoto'), empty: filterText('noResults') },
   };

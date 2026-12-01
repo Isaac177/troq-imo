@@ -10469,6 +10469,38 @@
         ],
         "type": "object"
       },
+      "Envelope_FollowState": {
+        "properties": {
+          "data": {
+            "properties": {
+              "followers": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "following": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "following",
+              "followers"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_GuestItem": {
         "properties": {
           "data": {
@@ -22832,6 +22864,9 @@
               "ownerDisplayName": {
                 "type": "string"
               },
+              "ownerId": {
+                "type": "string"
+              },
               "ownerSince": {
                 "format": "date-time",
                 "type": [
@@ -22957,6 +22992,7 @@
               "propertyNameEn",
               "propertyNameFr",
               "neighborhood",
+              "ownerId",
               "ownerDisplayName",
               "ownerVerified",
               "city",
@@ -23776,6 +23812,70 @@
               "facets",
               "stats",
               "meta"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_SellerProfile": {
+        "properties": {
+          "data": {
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "contactMask": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "followers": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "liveOffers": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "memberSince": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "displayName",
+              "kind",
+              "city",
+              "verified",
+              "memberSince",
+              "liveOffers",
+              "followers"
             ],
             "type": "object"
           },
@@ -26201,6 +26301,22 @@
         "required": [
           "id",
           "createdAt"
+        ],
+        "type": "object"
+      },
+      "FollowState": {
+        "properties": {
+          "followers": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "following": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "following",
+          "followers"
         ],
         "type": "object"
       },
@@ -32177,6 +32293,9 @@
           "ownerDisplayName": {
             "type": "string"
           },
+          "ownerId": {
+            "type": "string"
+          },
           "ownerSince": {
             "format": "date-time",
             "type": [
@@ -32302,6 +32421,7 @@
           "propertyNameEn",
           "propertyNameFr",
           "neighborhood",
+          "ownerId",
           "ownerDisplayName",
           "ownerVerified",
           "city",
@@ -34202,6 +34322,54 @@
           "facets",
           "stats",
           "meta"
+        ],
+        "type": "object"
+      },
+      "SellerProfile": {
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "contactMask": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "followers": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "liveOffers": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memberSince": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "kind",
+          "city",
+          "verified",
+          "memberSince",
+          "liveOffers",
+          "followers"
         ],
         "type": "object"
       },
@@ -50482,6 +50650,222 @@
         ]
       }
     },
+    "/api/guest/sellers/{ownerId}/contact": {
+      "post": {
+        "operationId": "guest_seller_contact",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OfferWhatsappView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/guest/sellers/{ownerId}/follow": {
+      "delete": {
+        "operationId": "guest_seller_unfollow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_FollowState"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      },
+      "get": {
+        "operationId": "guest_seller_follow_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_FollowState"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      },
+      "put": {
+        "operationId": "guest_seller_follow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_FollowState"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
     "/api/guest/session": {
       "get": {
         "operationId": "auth_session",
@@ -66096,6 +66480,14 @@
         "parameters": [
           {
             "in": "query",
+            "name": "seller",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "offerKind",
             "required": false,
             "schema": {
@@ -66395,6 +66787,14 @@
       "get": {
         "operationId": "public_offers_facets",
         "parameters": [
+          {
+            "in": "query",
+            "name": "seller",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "in": "query",
             "name": "offerKind",
@@ -67494,6 +67894,46 @@
         },
         "tags": [
           "guests"
+        ]
+      }
+    },
+    "/api/public/sellers/{ownerId}": {
+      "get": {
+        "operationId": "public_seller_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ownerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_SellerProfile"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "announcements"
         ]
       }
     }

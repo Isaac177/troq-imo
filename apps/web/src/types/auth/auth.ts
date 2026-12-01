@@ -2,7 +2,7 @@ export type AuthTab = 'login' | 'register';
 
 export type AuthChannel = 'email' | 'whatsapp';
 
-export type AuthIntentKind = 'generic' | 'page' | 'reveal' | 'message' | 'report' | 'favorite' | 'booking' | 'account';
+export type AuthIntentKind = 'generic' | 'page' | 'reveal' | 'message' | 'report' | 'favorite' | 'booking' | 'account' | 'follow';
 
 export type AuthIntent = {
   kind?: AuthIntentKind;

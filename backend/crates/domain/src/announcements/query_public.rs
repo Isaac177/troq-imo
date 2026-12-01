@@ -39,7 +39,7 @@ const SELECT_SQL: &str = r#"SELECT o.id, o.offer_kind, o.title_en, o.title_fr, o
     p.has_camera, p.fenced_plot, p.road_access, p.distance_to_main_road_m,
     p.available_from::text AS available_from, p.deposit_months, p.minimum_lease_months,
     COALESCE(p."verificationStatus", 'UNVERIFIED') AS verification_status, h.display_name AS owner_display_name,
-    h.created_at AS owner_since"#;
+    o.owner_id AS owner_id, h.created_at AS owner_since"#;
 
 pub(super) const VISIBLE_SQL: &str = " AND o.status = 'LIVE' AND o.offer_kind IN ('sale', 'rent_long') AND k.active AND ck.enabled AND h.status = 'ACTIVE' AND (o.property_id IS NULL OR p.id IS NOT NULL) AND (p.status IS NULL OR p.status NOT IN ('SUSPENDED', 'ARCHIVED'))";
 

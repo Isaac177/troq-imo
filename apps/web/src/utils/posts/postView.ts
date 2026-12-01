@@ -1,6 +1,6 @@
 import type { PublicOfferDetail, PublicProduct } from '@/services/guest/offers.server';
 import { siteUrl } from '@/env';
-import { cityTimeZone, postDay } from '@/utils/posts/dates';
+import { cityTimeZone, postDateTime, postDay } from '@/utils/posts/dates';
 import { detailFacts, pick, postDescription, postPrice, postTitle, slugTitle } from '@/utils/posts/format';
 import { segmentFromCity } from '@/utils/posts/city';
 import { categorySlug } from '@/utils/layout/categories';
@@ -54,7 +54,8 @@ export const buildPostView = ({ post, product, language, city, posts, filters, p
     place: [pick(language, post.propertyNameFr, post.propertyNameEn), post.neighborhood].filter(Boolean).join(' - '),
     locationName: [post.neighborhood, post.city].filter(Boolean).join(', '),
     description: postDescription(post, language),
-    posted: postDay(post.publishedAt, city),
+    posted: postDateTime(post.publishedAt, city),
+    expires: postDateTime(post.expiresAt, city),
     ownerSince: postDay(post.ownerSince, city),
     timeZone: cityTimeZone(city),
     crumbs,
