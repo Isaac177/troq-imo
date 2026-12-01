@@ -23,6 +23,8 @@ export const guestShell = {
   suggestPlaces: 'Neighbourhoods',
   suggestTypes: 'Property types',
   searchFor: 'Search for',
+  favoriteAdd: 'Add to favourites',
+  favoriteRemove: 'Remove from favourites',
   noPhoto: 'No photo',
 };
 

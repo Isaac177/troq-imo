@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { I18nextProvider, createI18n } from '@mungini/i18n';
 import { SessionProvider } from '@mungini/session';
 import { sessionClient } from '@/services/session/sessionClient';
+import DeviceProvider from '@/components/app/DeviceProvider';
 import UiCopyBridge from '@/components/app/UiCopyBridge';
 
 type AppProvidersProps = {
@@ -17,7 +18,9 @@ export default function AppProviders({ children, language }: AppProvidersProps) 
   return (
     <I18nextProvider i18n={i18n}>
       <UiCopyBridge>
-        <SessionProvider client={sessionClient}>{children}</SessionProvider>
+        <SessionProvider client={sessionClient}>
+          <DeviceProvider>{children}</DeviceProvider>
+        </SessionProvider>
       </UiCopyBridge>
     </I18nextProvider>
   );

@@ -1,4 +1,5 @@
 import type { DeviceKind, TrafficSource } from '@/types/posts/engagement';
+import { readDeviceId } from '@/utils/device/deviceStore';
 
 const VISITOR_KEY = 'mungini-visitor';
 const SESSION_KEY = 'mungini-session';
@@ -23,7 +24,7 @@ const stored = (storage: Storage, key: string) => {
 
 export const trackingAllowed = () => typeof window !== 'undefined' && navigator.doNotTrack !== '1';
 
-export const visitorId = () => stored(window.localStorage, VISITOR_KEY);
+export const visitorId = () => readDeviceId() ?? stored(window.localStorage, VISITOR_KEY);
 
 export const sessionId = () => stored(window.sessionStorage, SESSION_KEY);
 

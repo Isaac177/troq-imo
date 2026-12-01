@@ -25,5 +25,7 @@ export const guestShell: GuestShellLocale = {
   suggestPlaces: 'Quartiers',
   suggestTypes: 'Types de bien',
   searchFor: 'Rechercher',
+  favoriteAdd: 'Ajouter aux favoris',
+  favoriteRemove: 'Retirer des favoris',
   noPhoto: 'Pas de photo',
 };

@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { createServerI18n } from '@mungini/i18n/server';
 import PostContact from '@/components/posts/PostContact';
 import PostEngagement from '@/components/posts/PostEngagement';
+import PostView from '@/components/posts/PostView';
 import { getOffer, getPublicProduct } from '@/services/guest/offers.server';
 import { cityFromSegment, segmentFromCity } from '@/utils/posts/city';
 import { detailFacts, pick, postDescription, postPrice, postTitle, slugTitle } from '@/utils/posts/format';
@@ -136,6 +137,7 @@ export default async function PostPage({ params }: Props) {
       ) : null}
       <PostContact offerId={post.id} />
       <PostEngagement offerId={post.id} city={city} />
+      <PostView offerId={post.id} />
     </main>
   );
 }

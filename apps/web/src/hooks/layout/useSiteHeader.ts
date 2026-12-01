@@ -1,11 +1,13 @@
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useRouter } from 'next/navigation';
+import { unlinkDevice } from '@/services/device/device.api';
+import { readDeviceId } from '@/utils/device/deviceStore';
 
 export const useSiteHeader = () => {
   const { i18n } = useTranslation();
   const router = useRouter();
-  const { session, status, logout } = useSession();
+  const { client, session, status, logout } = useSession();
   const t = i18n.getFixedT(i18n.language, 'guest') as unknown as (key: string) => string;
   const common = i18n.getFixedT(i18n.language, 'common') as unknown as (key: string) => string;
   const posts = i18n.getFixedT(i18n.language, 'guestPosts') as unknown as (key: string) => string;
@@ -35,8 +37,10 @@ export const useSiteHeader = () => {
       document.cookie = `mungini-language=${language}; path=/; max-age=31536000; samesite=lax`;
       router.refresh();
     },
-    logout: () => {
-      void logout();
+    logout: async () => {
+      const deviceId = readDeviceId();
+      if (deviceId) await unlinkDevice(client, deviceId).catch(() => undefined);
+      await logout();
     },
   };
 };

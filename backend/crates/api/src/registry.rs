@@ -8,6 +8,7 @@ pub fn public(product: &Product) -> Router<Kernel> {
         .merge(domain::identity::public_routes::<Kernel>())
         .merge(domain::owners::public_routes::<Kernel>())
         .merge(domain::announcements::public_routes::<Kernel>())
+        .merge(domain::devices::public_routes::<Kernel>())
         .merge(domain::properties::public_routes::<Kernel>())
         .merge(domain::notifications::public_routes::<Kernel>());
     if product.nightly() {
@@ -26,6 +27,7 @@ pub fn guest(product: &Product) -> Router<Kernel> {
         .merge(domain::identity::guest_routes::<Kernel>())
         .merge(domain::owners::guest_routes::<Kernel>())
         .merge(domain::announcements::guest_routes::<Kernel>())
+        .merge(domain::devices::guest_routes::<Kernel>())
         .merge(domain::notifications::guest_routes::<Kernel>());
     if product.nightly() {
         router
@@ -91,6 +93,7 @@ pub fn documents(product: &Product) -> Vec<OpenApi> {
     let mut documents = vec![
         domain::notifications::openapi(),
         domain::announcements::openapi(),
+        domain::devices::openapi(),
         domain::plans::openapi(),
         domain::properties::openapi(),
         domain::identity::openapi(),
