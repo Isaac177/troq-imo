@@ -7,9 +7,12 @@ use kernel::permissions::names::OFFERS_WRITE;
 use serde_json::json;
 use sqlx::{Postgres, Transaction};
 
-use super::media_service::{to_view, MAX_MEDIA_PER_OFFER};
+use super::media_derivatives::{public_key_stem, PROCESSING};
+use super::media_job;
+use super::media_limits::{ensure_room, photo_limit};
+use super::media_service::to_view;
 use super::media_view::OfferMediaView;
-use super::messages::{OFFER_MEDIA_LIMIT_REACHED, OFFER_MEDIA_NOT_FOUND, OFFER_VERSION_CONFLICT};
+use super::messages::{OFFER_MEDIA_NOT_FOUND, OFFER_VERSION_CONFLICT};
 use super::query_media;
 use super::service_scope::{ensure_media_editable, locked_offer};
 use super::types::AttachPropertyMediaInput;
@@ -54,7 +57,7 @@ async fn already_attached(
     storage_key: &str,
 ) -> Result<bool> {
     Ok(sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM offer_media WHERE offer_id = $1 AND storage_key = $2)",
+        "SELECT EXISTS (SELECT 1 FROM listing_media WHERE listing_id = $1 AND storage_key = $2)",
     )
     .bind(offer_id)
     .bind(storage_key)
@@ -84,6 +87,7 @@ pub async fn attach_property_media(
     let mut tx = pool.begin().await?;
     let offer = locked_offer(&mut tx, actor, owner_id, offer_id, OFFERS_WRITE).await?;
     ensure_media_editable(&offer)?;
+    let max = photo_limit(pool, offer.category_id.as_deref()).await?;
     let photos = property_photos(&mut tx, offer.property_id.as_deref(), &requested).await?;
     if photos.len() != requested.len() {
         return Err(Error::not_found(OFFER_MEDIA_NOT_FOUND));
@@ -95,10 +99,7 @@ pub async fn attach_property_media(
         if already_attached(&mut tx, offer_id, &photo.storage_key).await? {
             continue;
         }
-        if count >= MAX_MEDIA_PER_OFFER {
-            return Err(Error::conflict(OFFER_MEDIA_LIMIT_REACHED)
-                .with_params(json!({ "max": MAX_MEDIA_PER_OFFER })));
-        }
+        ensure_room(count, 1, max)?;
         let media_id = new_id("omed");
         let position = query_media::next_position(&mut tx, offer_id).await?;
         query_media::insert(
@@ -115,10 +116,16 @@ pub async fn attach_property_media(
                 size_bytes: photo.size_bytes,
                 storage_key: Some(&photo.storage_key),
                 status: "READY",
+                public_key: public_key_stem(&photo.storage_key, offer_id).as_deref(),
+                width: None,
+                height: None,
+                derivatives: &json!({}),
+                processing_status: PROCESSING,
+                content_hash: None,
             },
         )
         .await?;
-        sqlx::query("UPDATE offer_media SET source_property_media_id = $2 WHERE id = $1")
+        sqlx::query("UPDATE listing_media SET source_property_media_id = $2 WHERE id = $1")
             .bind(&media_id)
             .bind(&photo.id)
             .execute(&mut *tx)
@@ -143,6 +150,9 @@ pub async fn attach_property_media(
     )
     .await?;
     tx.commit().await?;
+    if !added.is_empty() {
+        media_job::process_listing(kernel, offer_id).await;
+    }
     let mut views = Vec::with_capacity(added.len());
     for media_id in &added {
         if let Some(row) = query_media::find(pool, offer_id, media_id).await? {

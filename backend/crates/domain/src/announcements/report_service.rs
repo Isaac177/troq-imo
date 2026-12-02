@@ -7,6 +7,7 @@ use kernel::permissions::names::{REPORTS_DECIDE, REPORTS_READ};
 use serde_json::json;
 
 use super::admin_view::{AdminReportItem, OfferReportDecision};
+use super::category_scope::{ensure_moderator, ModerationScope};
 use super::messages::{OFFER_REPORT_NOT_FOUND, OFFER_REPORT_STATUS_INVALID};
 use super::query_report;
 use super::types::{AdminReportQuery, DecideReportInput, DISMISSED, OPEN, REVIEWED};
@@ -18,10 +19,15 @@ pub async fn list(
     query: AdminReportQuery,
     page: PageRequest,
 ) -> Result<Page<AdminReportItem>> {
-    actor.require_platform(REPORTS_READ)?;
+    let scope = ModerationScope::of(actor, REPORTS_READ);
+    if scope.is_empty() {
+        return Err(Error::permission_missing(REPORTS_READ));
+    }
     validators::optional_report_status(query.status.as_deref()).map(|_| ())?;
-    validators::optional_report_reason(query.reason_code.as_deref()).map(|_| ())?;
-    let (rows, total) = query_report::list(kernel.db.pool(), actor.city, &query, page).await?;
+    if let Some(code) = query.reason_code.as_deref() {
+        crate::moderation::ensure_report_reason_exists(kernel.db.pool(), code).await?;
+    }
+    let (rows, total) = query_report::list(kernel.db.pool(), actor.city, &query, page, &scope).await?;
     let mut ids: Vec<String> = rows.iter().map(|row| row.offer_id.clone()).collect();
     ids.sort();
     ids.dedup();
@@ -44,7 +50,6 @@ pub async fn decide(
     input: DecideReportInput,
 ) -> Result<OfferReportDecision> {
     actor.ensure_writable()?;
-    actor.require_platform(REPORTS_DECIDE)?;
     let status = validators::report_status(&input.status)?;
     if !matches!(status, REVIEWED | DISMISSED) {
         return Err(Error::bad_request(OFFER_REPORT_STATUS_INVALID)
@@ -52,9 +57,12 @@ pub async fn decide(
     }
     let note = validators::report_note(input.note.as_deref().unwrap_or_default())?;
     let pool = kernel.db.pool();
-    let current = query_report::status(pool, actor.city, report_id)
+    let (current, category_id) = query_report::status_and_category(pool, actor.city, report_id)
         .await?
         .ok_or_else(|| Error::not_found(OFFER_REPORT_NOT_FOUND))?;
+    let mut conn = pool.acquire().await?;
+    ensure_moderator(&mut conn, actor, REPORTS_DECIDE, category_id.as_deref()).await?;
+    drop(conn);
     if current != OPEN {
         return Err(Error::conflict(OFFER_REPORT_STATUS_INVALID)
             .with_params(json!({ "status": current, "allowed": [OPEN] })));

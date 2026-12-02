@@ -262,7 +262,7 @@ pub async fn reorder(
 
 pub async fn key_in_use(pool: &PgPool, key: &str) -> Result<bool> {
     Ok(sqlx::query_scalar(
-        r#"SELECT EXISTS (SELECT 1 FROM offer_media WHERE storage_key = $1)
+        r#"SELECT EXISTS (SELECT 1 FROM listing_media WHERE storage_key = $1)
               OR EXISTS (SELECT 1 FROM stay_property_media WHERE "storageKey" = $1 AND status <> 'REMOVED')
               OR EXISTS (SELECT 1 FROM agent_attachments WHERE storage_key = $1)"#,
     )

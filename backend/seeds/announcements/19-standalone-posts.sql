@@ -1,4 +1,4 @@
-INSERT INTO offers
+INSERT INTO listings
     (id, city_id, owner_id, property_id, offer_kind, status, title_en, title_fr,
      description_en, description_fr, price_cdf, price_on_request, price_period, area_sqm, plot_area_sqm,
      bedrooms, bathrooms, rooms, document_type, property_type, neighborhood, address_line, latitude, longitude,
@@ -42,8 +42,8 @@ VALUES
      '[]'::jsonb, '', '', NULL, NULL,
      NULL, NULL, 1, now() - interval '1 day', now() - interval '1 day');
 
-INSERT INTO offer_media
-    (id, offer_id, position, is_cover, alt_en, alt_fr, storage_key, file_name, mime_type, size_bytes, status, created_at)
+INSERT INTO listing_media
+    (id, listing_id, position, is_cover, alt_en, alt_fr, storage_key, file_name, mime_type, size_bytes, status, created_at)
 VALUES
     ('seed-omedia-goma-standalone-plot-1', 'seed-offer-goma-standalone-plot-sale', 1, TRUE,
      'Green hills behind the plot', 'Collines vertes derrière le terrain',

@@ -16,7 +16,7 @@ pub async fn offer_photo_sources(
     owned_offer(kernel.db.pool(), actor, owner_id, offer_id, OFFERS_READ).await?;
     Ok(sqlx::query_as::<_, PhotoSource>(
         "SELECT id, alt_en, alt_fr, file_name, mime_type, storage_key
-         FROM offer_media WHERE offer_id = $1 AND status = 'READY' AND storage_key IS NOT NULL
+         FROM listing_media WHERE listing_id = $1 AND status = 'READY' AND storage_key IS NOT NULL
          ORDER BY is_cover DESC, position, created_at, id LIMIT $2",
     )
     .bind(offer_id)

@@ -2,24 +2,17 @@ use kernel::audit::{self, AuditEntry};
 use kernel::auth::Actor;
 use kernel::error::{Error, Result};
 use kernel::kernel::Kernel;
-use kernel::outbox;
 use kernel::paging::{Page, PageRequest};
 use kernel::permissions::names::{OFFERS_READ, OFFERS_WRITE};
 use serde_json::json;
 
 use super::media_queries;
 use super::queries;
-use super::scope::{self, RevisionScope};
+use super::live;
 use super::view::{OfferRevisionSummaryView, OfferRevisionView};
-use crate::announcements::events;
 use crate::announcements::media_service;
-use crate::announcements::messages::{
-    OFFER_NOT_LIVE, OFFER_PROPERTY_FEATURES_INHERITED, OFFER_REVISION_NOT_FOUND, OFFER_REVISION_NOT_PENDING,
-};
-use crate::announcements::service_create::linked_property;
-use crate::announcements::standalone_catalog;
+use crate::announcements::messages::{OFFER_NOT_LIVE, OFFER_REVISION_NOT_FOUND, OFFER_REVISION_NOT_PENDING};
 use crate::announcements::owner_view::OfferOwnerRow;
-use crate::announcements::proposal;
 use crate::announcements::service_scope::{locked_offer, owned_offer};
 use crate::announcements::types::{
     CreateOfferRevisionInput, UpdateOfferRevisionInput, LIVE, PENDING,
@@ -92,8 +85,7 @@ pub async fn create(
         tx.rollback().await?;
         return to_view(kernel, existing, &offer).await;
     }
-    let content = proposal::OfferContent::from_row(&offer);
-    let revision_id = queries::insert(&mut tx, &offer, &content, actor.user_id().as_str()).await?;
+    let revision_id = queries::insert(&mut tx, &offer, actor.user_id().as_str()).await?;
     queries::copy_live_media(&mut tx, &revision_id, offer_id).await?;
     audit::record(
         &mut tx,
@@ -125,23 +117,6 @@ pub async fn update(
     actor.ensure_writable()?;
     let pool = kernel.db.pool();
     let offer_input = input.into_offer_input();
-    let change = scope::parse_change(&offer_input)?;
-    let expected_version = offer_input.expected_version;
-    let patch = proposal::OfferPatch {
-        title_en: offer_input.title_en,
-        title_fr: offer_input.title_fr,
-        description_en: offer_input.description_en,
-        description_fr: offer_input.description_fr,
-        price: offer_input.price,
-        price_on_request: offer_input.price_on_request,
-        area_sqm: offer_input.area_sqm,
-        plot_area_sqm: offer_input.plot_area_sqm,
-        bedrooms: offer_input.bedrooms,
-        bathrooms: offer_input.bathrooms,
-        rooms: offer_input.rooms,
-        document_type: offer_input.document_type,
-        clear_fields: offer_input.clear_fields,
-    };
     let mut tx = pool.begin().await?;
     let offer = locked_offer(&mut tx, actor, owner_id, offer_id, OFFERS_WRITE).await?;
     let revision = queries::lock(&mut tx, offer_id, revision_id).await?;
@@ -149,58 +124,14 @@ pub async fn update(
         return Err(Error::conflict(OFFER_REVISION_NOT_PENDING)
             .with_params(json!({ "status": revision.status })));
     }
-    if revision.version != expected_version {
+    if revision.version != offer_input.expected_version {
         return Err(Error::conflict(
             crate::announcements::messages::OFFER_REVISION_VERSION_CONFLICT,
         )
-        .with_params(json!({ "expected": expected_version, "actual": revision.version })));
+        .with_params(json!({ "expected": offer_input.expected_version, "actual": revision.version })));
     }
-    let scope_before = RevisionScope::from_row(&revision);
-    let scope_after = scope_before.clone().with_change(change);
-    if offer.property_id.is_some() && scope_after.features != scope_before.features {
-        return Err(Error::conflict(OFFER_PROPERTY_FEATURES_INHERITED));
-    }
-    if offer.property_id.is_none() {
-        standalone_catalog::ensure_catalog(pool, &scope_after.features, &scope_after.offer_kind, true).await?;
-    } else if scope_after.offer_kind != scope_before.offer_kind {
-        if let Some(property_id) = offer.property_id.as_deref() {
-            linked_property(pool, actor, owner_id, &scope_after.offer_kind, property_id, offer_id).await?;
-        }
-    }
-    let current = proposal::OfferContent {
-        title_en: revision.title_en.clone(),
-        title_fr: revision.title_fr.clone(),
-        description_en: revision.description_en.clone(),
-        description_fr: revision.description_fr.clone(),
-        price_cdf: revision.price_cdf,
-        price_on_request: revision.price_on_request,
-        area_sqm: revision.area_sqm,
-        plot_area_sqm: revision.plot_area_sqm,
-        bedrooms: revision.bedrooms,
-        bathrooms: revision.bathrooms,
-        rooms: revision.rooms,
-        document_type: revision.document_type.clone(),
-    };
-    let content = proposal::apply(current, patch)?;
-    queries::update_content(&mut tx, revision_id, revision.version, &content, &scope_after).await?;
-    if queries::mark_submitted(&mut tx, revision_id).await? {
-        let owner_user = events::owner_user(&mut tx, owner_id).await?;
-        outbox::enqueue(
-            &mut tx,
-            actor.city,
-            "offer",
-            offer_id,
-            "offer.revision_submitted",
-            events::offer_data(
-                offer_id,
-                owner_id,
-                owner_user,
-                &offer.title_en,
-                &offer.title_fr,
-            ),
-        )
-        .await?;
-    }
+    live::patch_revision(pool, &mut tx, actor, &offer, revision_id, revision.version, &offer_input).await?;
+    live::announce_submission(&mut tx, actor, &offer, revision_id).await?;
     audit::record(
         &mut tx,
         &actor.audit(),

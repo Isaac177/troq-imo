@@ -12,7 +12,7 @@ use super::report_service;
 use super::types::{AdminReportQuery, DecideReportInput};
 
 #[utoipa::path(
-    get, path = "/api/admin/offer-reports", operation_id = "admin_offer_reports_list", tag = "announcements",
+    get, path = "/api/admin/listing-reports", operation_id = "admin_offer_reports_list", tag = "announcements",
     params(AdminReportQuery),
     responses((status = 200, body = Envelope<Page<AdminReportItem>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
 )]
@@ -32,7 +32,7 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/admin/offer-reports/{reportId}/decide", operation_id = "admin_offer_reports_decide", tag = "announcements",
+    post, path = "/api/admin/listing-reports/{reportId}/decide", operation_id = "admin_offer_reports_decide", tag = "announcements",
     params(("reportId" = String, Path)), request_body = DecideReportInput,
     responses((status = 200, body = Envelope<OfferReportDecision>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]

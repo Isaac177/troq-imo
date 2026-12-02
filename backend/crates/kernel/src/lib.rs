@@ -1,6 +1,7 @@
 pub mod audit;
 pub mod auth;
 pub mod city;
+pub mod city_registry;
 pub mod config;
 pub mod db;
 pub mod envelope;

@@ -14,8 +14,8 @@ use super::thread_service;
 use super::types::{MessageQuery, SendOfferMessageInput, ThreadQuery};
 
 #[utoipa::path(
-    get, path = "/api/owner/owners/{ownerId}/offers/{offerId}/threads", operation_id = "owner_offer_threads_list", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path), ThreadQuery),
+    get, path = "/api/owner/owners/{ownerId}/listings/{listingId}/threads", operation_id = "owner_offer_threads_list", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path), ThreadQuery),
     responses((status = 200, body = Envelope<Page<OfferThreadView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn list<S>(
@@ -36,8 +36,8 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/owner/owners/{ownerId}/offers/{offerId}/threads/{threadId}", operation_id = "owner_offer_thread_get", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path), ("threadId" = String, Path), MessageQuery),
+    get, path = "/api/owner/owners/{ownerId}/listings/{listingId}/threads/{threadId}", operation_id = "owner_offer_thread_get", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path), ("threadId" = String, Path), MessageQuery),
     responses((status = 200, body = Envelope<OfferThreadMessages>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn messages<S>(
@@ -68,8 +68,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/threads/{threadId}/messages", operation_id = "owner_offer_thread_send", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path), ("threadId" = String, Path)), request_body = SendOfferMessageInput,
+    post, path = "/api/owner/owners/{ownerId}/listings/{listingId}/threads/{threadId}/messages", operation_id = "owner_offer_thread_send", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path), ("threadId" = String, Path)), request_body = SendOfferMessageInput,
     responses((status = 200, body = Envelope<OfferMessageView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn send<S>(
@@ -95,8 +95,8 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/owner/owners/{ownerId}/offers/{offerId}/contact-count", operation_id = "owner_offer_contact_count", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)),
+    get, path = "/api/owner/owners/{ownerId}/listings/{listingId}/contact-count", operation_id = "owner_offer_contact_count", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)),
     responses((status = 200, body = Envelope<OfferContactCountView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn contact_count<S>(

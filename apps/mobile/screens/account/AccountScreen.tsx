@@ -1,13 +1,16 @@
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Column, ScrollView, Text } from '@expo/ui';
 import AccountFactRow from '@/components/account/AccountFactRow';
 import AppButton from '@/components/common/AppButton';
 import ChipRow from '@/components/common/ChipRow';
+import Panel from '@/components/common/Panel';
+import StateBlock from '@/components/common/StateBlock';
 import TextInputField from '@/components/common/TextInputField';
+import KeyboardAwareScreen from '@/components/layout/KeyboardAwareScreen';
+import AppScreen from '@/components/layout/AppScreen';
 import AppHeader from '@/components/navigation/AppHeader';
 import { useAccountScreen } from '@/hooks/account/useAccountScreen';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
-import { styles } from './AccountScreen.styles';
+import { plusJakartaSans } from '@/theme/typography';
 
 export default function AccountScreen() {
   const view = useAccountScreen();
@@ -15,36 +18,35 @@ export default function AccountScreen() {
 
   if (!view.user) {
     return (
-      <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
+      <AppScreen>
         <AppHeader />
-        <View style={styles.centered}>
-          <Text style={[styles.message, { color: colors.mutedForeground }]}>{view.labels.signedOut}</Text>
-        </View>
-      </SafeAreaView>
+        <StateBlock>
+          <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>{view.labels.signedOut}</Text>
+        </StateBlock>
+      </AppScreen>
     );
   }
 
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
+    <KeyboardAwareScreen>
       <AppHeader />
-      <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={[styles.title, { color: colors.foreground }]}>{view.labels.title}</Text>
-          <View style={[styles.panel, { borderColor: colors.border, backgroundColor: colors.card }]}>
+      <ScrollView>
+        <Column spacing={12} style={{ padding: 16, paddingBottom: 32 }}>
+          <Text textStyle={{ color: colors.foreground, fontSize: 15, fontFamily: plusJakartaSans['600'] }}>{view.labels.title}</Text>
+          <Panel>
             {view.facts.map((fact) => (
               <AccountFactRow key={fact.key} fact={fact} />
             ))}
-          </View>
-          <View style={[styles.panel, { borderColor: colors.border, backgroundColor: colors.card }]}>
-            <View style={styles.form}>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>{view.labels.personalInfo}</Text>
+          </Panel>
+          <Panel>
+            <Column spacing={12} style={{ padding: 12 }}>
+              <Text textStyle={{ color: colors.foreground, fontSize: 12, fontFamily: plusJakartaSans['600'] }}>{view.labels.personalInfo}</Text>
               <TextInputField
                 label={view.labels.firstName}
                 value={view.firstName}
                 onChangeText={view.changeFirstName}
                 autoCapitalize="words"
                 autoComplete="given-name"
-                textContentType="givenName"
               />
               <TextInputField
                 label={view.labels.lastName}
@@ -52,36 +54,22 @@ export default function AccountScreen() {
                 onChangeText={view.changeLastName}
                 autoCapitalize="words"
                 autoComplete="family-name"
-                textContentType="familyName"
               />
-              <View>
-                <Text style={[styles.sectionTitle, { color: colors.mutedForeground }]}>{view.labels.language}</Text>
-                <ChipRow
-                  options={view.languageOptions}
-                  value={view.language}
-                  onChange={view.changeLanguage}
-                  accessibilityLabel={view.labels.language}
-                />
-              </View>
+              <Column spacing={6}>
+                <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{view.labels.language}</Text>
+                <ChipRow options={view.languageOptions} value={view.language} onChange={view.changeLanguage} />
+              </Column>
               {view.languagesError ? (
-                <Text style={[styles.inlineError, { color: colors.destructive }]}>{view.labels.languagesError}</Text>
+                <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.labels.languagesError}</Text>
               ) : null}
-              {view.error ? (
-                <Text style={[styles.inlineError, { color: colors.destructive }]}>{view.error}</Text>
-              ) : null}
-              {view.saved ? (
-                <Text style={[styles.saved, { color: colors.mutedForeground }]}>{view.savedLabel}</Text>
-              ) : null}
-              <AppButton
-                label={view.busy ? view.labels.saving : view.labels.save}
-                busy={view.busy}
-                onPress={view.save}
-              />
-            </View>
-          </View>
+              {view.error ? <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.error}</Text> : null}
+              {view.saved ? <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{view.savedLabel}</Text> : null}
+              <AppButton label={view.busy ? view.labels.saving : view.labels.save} busy={view.busy} onPress={view.save} />
+            </Column>
+          </Panel>
           <AppButton label={view.labels.signOut} variant="outline" onPress={view.signOut} />
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        </Column>
+      </ScrollView>
+    </KeyboardAwareScreen>
   );
 }

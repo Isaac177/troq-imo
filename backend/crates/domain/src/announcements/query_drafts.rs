@@ -4,7 +4,7 @@ use kernel::paging::PageRequest;
 use sqlx::PgPool;
 
 use super::owner_view::OfferOwnerRow;
-use super::query_owner::{COLUMNS, CONFLICT_JOIN};
+use super::query_owner::{conflict_join, COLUMNS, JOINS};
 
 pub async fn list(
     pool: &PgPool,
@@ -13,14 +13,15 @@ pub async fn list(
     page: PageRequest,
 ) -> Result<(Vec<OfferOwnerRow>, i64)> {
     let total: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM offers o WHERE o.city_id = $1 AND o.status = 'DRAFT' AND o.owner_id = ANY($2)",
+        "SELECT COUNT(*) FROM listings o WHERE o.city_id = $1 AND o.status = 'DRAFT' AND o.owner_id = ANY($2)",
     )
     .bind(city.code())
     .bind(owner_ids)
     .fetch_one(pool)
     .await?;
+    let conflict = conflict_join();
     let sql = format!(
-        "SELECT {COLUMNS} FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} \
+        "SELECT {COLUMNS} FROM listings o {JOINS}{conflict} \
          WHERE o.city_id = $1 AND o.status = 'DRAFT' AND o.owner_id = ANY($2) \
          ORDER BY o.updated_at DESC, o.id LIMIT $3 OFFSET $4"
     );

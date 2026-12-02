@@ -22,14 +22,16 @@ pub struct StorageConfig {
 
 impl StorageConfig {
     pub fn from_env() -> StorageResult<Self> {
+        let bucket_private = need("STORAGE_BUCKET_PRIVATE")?;
+        let bucket_public = optional("STORAGE_BUCKET_PUBLIC").unwrap_or_else(|| bucket_private.clone());
         Ok(Self {
             endpoint: need("STORAGE_S3_ENDPOINT")?,
             signing_endpoint: optional("STORAGE_SIGNING_ENDPOINT"),
             region: optional("STORAGE_S3_REGION").unwrap_or_else(|| "auto".to_string()),
             access_key_id: need("STORAGE_S3_ACCESS_KEY_ID")?,
             secret_access_key: need("STORAGE_S3_SECRET_ACCESS_KEY")?,
-            bucket_public: need("STORAGE_BUCKET_PUBLIC")?,
-            bucket_private: need("STORAGE_BUCKET_PRIVATE")?,
+            bucket_public,
+            bucket_private,
             public_base_url: need("STORAGE_PUBLIC_BASE_URL")?
                 .trim_end_matches('/')
                 .to_string(),

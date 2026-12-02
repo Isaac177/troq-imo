@@ -1154,6 +1154,7 @@ dependencies = [
  "kernel",
  "lopdf",
  "rand 0.8.8",
+ "regex",
  "reqwest",
  "serde",
  "serde_json",

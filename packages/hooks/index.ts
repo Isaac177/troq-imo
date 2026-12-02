@@ -23,3 +23,10 @@ export { useNotificationBellModel } from './src/notifications/useNotificationBel
 export { useChatSafety } from './src/chat/useChatSafety';
 export { useSectionCounts } from './src/notifications/useSectionCounts';
 export type { SectionCount } from './src/notifications/useSectionCounts';
+export type { FetchCategorySchema, FetchCategoryTree, FetchOptions, OptionQuery } from './src/catalog/types';
+export { useCategoryTree } from './src/catalog/useCategoryTree';
+export { useCategorySchema } from './src/catalog/useCategorySchema';
+export { useOptionSearch } from './src/catalog/useOptionSearch';
+export { useSchemaForm } from './src/catalog/useSchemaForm';
+export { useListingFilters } from './src/catalog/useListingFilters';
+export { usePriceModelForm } from './src/catalog/usePriceModelForm';

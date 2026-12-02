@@ -1,19 +1,19 @@
-import { ActivityIndicator, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTranslation } from '@mungini/i18n';
-import { useThemeColors } from '@/hooks/theme/useThemeColors';
-import { styles } from './BootScreen.styles';
+import { Text } from '@expo/ui';
+import AppScreen from '@/components/layout/AppScreen';
+import LoadingSpinner from '@/components/common/LoadingSpinner';
+import StateBlock from '@/components/common/StateBlock';
+import { useBootScreen } from '@/hooks/session/useBootScreen';
+import { plusJakartaSans } from '@/theme/typography';
 
 export default function BootScreen() {
-  const { t } = useTranslation('common');
-  const colors = useThemeColors();
+  const view = useBootScreen();
 
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
-      <View style={styles.content}>
-        <ActivityIndicator color={colors.primary} />
-        <Text style={[styles.label, { color: colors.mutedForeground }]}>{t('loading')}</Text>
-      </View>
-    </SafeAreaView>
+    <AppScreen>
+      <StateBlock>
+        <LoadingSpinner color={view.spinnerColor} />
+        <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: view.labelColor, fontSize: 12 }}>{view.label}</Text>
+      </StateBlock>
+    </AppScreen>
   );
 }

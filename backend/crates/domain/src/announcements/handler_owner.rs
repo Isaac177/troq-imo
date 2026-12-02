@@ -14,7 +14,7 @@ use super::service;
 use super::types::{CreateOfferInput, KindAvailabilityQuery, OwnerOfferQuery, UpdateOfferInput};
 
 #[utoipa::path(
-    get, path = "/api/owner/owners/{ownerId}/offers", operation_id = "owner_offers_list", tag = "announcements",
+    get, path = "/api/owner/owners/{ownerId}/listings", operation_id = "owner_offers_list", tag = "announcements",
     params(("ownerId" = String, Path), OwnerOfferQuery),
     responses((status = 200, body = Envelope<Page<OfferOwnerView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
@@ -35,7 +35,7 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers", operation_id = "owner_offers_create", tag = "announcements",
+    post, path = "/api/owner/owners/{ownerId}/listings", operation_id = "owner_offers_create", tag = "announcements",
     params(("ownerId" = String, Path)), request_body = CreateOfferInput,
     responses((status = 200, body = Envelope<OfferOwnerView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
@@ -54,8 +54,8 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/owner/owners/{ownerId}/offers/{offerId}", operation_id = "owner_offers_get", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)),
+    get, path = "/api/owner/owners/{ownerId}/listings/{listingId}", operation_id = "owner_offers_get", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)),
     responses((status = 200, body = Envelope<OfferOwnerView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn get<S>(
@@ -72,8 +72,8 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/owner/offers/{offerId}", operation_id = "owner_offer_get", tag = "announcements",
-    params(("offerId" = String, Path)),
+    get, path = "/api/owner/listings/{listingId}", operation_id = "owner_offer_get", tag = "announcements",
+    params(("listingId" = String, Path)),
     responses((status = 200, body = Envelope<OfferOwnerView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn get_by_offer<S>(
@@ -118,8 +118,8 @@ where
 }
 
 #[utoipa::path(
-    patch, path = "/api/owner/owners/{ownerId}/offers/{offerId}", operation_id = "owner_offers_update", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = UpdateOfferInput,
+    patch, path = "/api/owner/owners/{ownerId}/listings/{listingId}", operation_id = "owner_offers_update", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)), request_body = UpdateOfferInput,
     responses((status = 200, body = Envelope<OfferOwnerView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn update<S>(
@@ -144,8 +144,8 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/owner/owners/{ownerId}/offers/{offerId}/readiness", operation_id = "owner_offers_readiness", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)),
+    get, path = "/api/owner/owners/{ownerId}/listings/{listingId}/readiness", operation_id = "owner_offers_readiness", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)),
     responses((status = 200, body = Envelope<OfferReadiness>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn readiness<S>(
@@ -164,7 +164,7 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/owner/owners/{ownerId}/offers/kind-availability", operation_id = "owner_offers_kind_availability", tag = "announcements",
+    get, path = "/api/owner/owners/{ownerId}/listings/kind-availability", operation_id = "owner_offers_kind_availability", tag = "announcements",
     params(("ownerId" = String, Path), KindAvailabilityQuery),
     responses((status = 200, body = Envelope<Vec<KindAvailability>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]

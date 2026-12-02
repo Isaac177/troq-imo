@@ -1,10 +1,12 @@
+SELECT ensure_engagement_partitions(3, 4);
+
 WITH base AS (
-    SELECT o.id AS offer_id, o.city_id, 6 + abs(hashtext(o.id)) % 22 AS volume
-    FROM offers o
+    SELECT o.id AS listing_id, o.city_id, 6 + abs(hashtext(o.id)) % 22 AS volume
+    FROM listings o
     WHERE o.id LIKE 'seed-offer-%' AND o.status = 'LIVE' AND o.id <> 'seed-offer-goma-guesthouse-mikeno'
 ),
 sess AS (
-    SELECT b.offer_id, b.city_id, g.ago, n.n, abs(hashtext(b.offer_id || ':' || g.ago || ':' || n.n)) AS h
+    SELECT b.listing_id, b.city_id, g.ago, n.n, abs(hashtext(b.listing_id || ':' || g.ago || ':' || n.n)) AS h
     FROM base b
     CROSS JOIN generate_series(0, 89) AS g(ago)
     CROSS JOIN LATERAL generate_series(
@@ -13,8 +15,8 @@ sess AS (
     ) AS n(n)
 ),
 shaped AS (
-    SELECT s.offer_id, s.city_id, s.h,
-        s.offer_id || ':' || s.ago || ':' || s.n AS session_key,
+    SELECT s.listing_id, s.city_id, s.h,
+        s.listing_id || ':' || s.ago || ':' || s.n AS session_key,
         'seed-visitor-' || ((s.h / 37) % 6000) AS visitor_id,
         CASE WHEN (s.h / 5) % 100 < 35 THEN 'SEARCH' WHEN (s.h / 5) % 100 < 55 THEN 'DIRECT' WHEN (s.h / 5) % 100 < 70 THEN 'SHARE' WHEN (s.h / 5) % 100 < 88 THEN 'SOCIAL' ELSE 'EXTERNAL' END AS source,
         CASE WHEN (s.h / 7) % 100 < 62 THEN 'MOBILE' WHEN (s.h / 7) % 100 < 70 THEN 'TABLET' ELSE 'DESKTOP' END AS device,
@@ -32,10 +34,12 @@ final AS (
     FROM shaped f
     WHERE f.at <= now()
 )
-INSERT INTO offer_engagement (id, city_id, offer_id, session_id, visitor_id, event_type, value, source, device, created_at, updated_at)
-SELECT 'seed-eng-' || md5(f.session_key || ':' || e.event_type), f.city_id, f.offer_id, 'seed-session-' || md5(f.session_key), f.visitor_id,
-    e.event_type, e.value, f.source, f.device, f.at, f.at
+INSERT INTO listing_engagement_events (listing_id, session_id, event_type, day, city_id, visitor_id, value, source, device, created_at, updated_at)
+SELECT f.listing_id, 'seed-session-' || md5(f.session_key), e.event_type,
+    ((f.at::timestamptz) AT TIME ZONE COALESCE(c.timezone, 'UTC'))::date, f.city_id, f.visitor_id,
+    e.value, f.source, f.device, f.at, f.at
 FROM final f
+LEFT JOIN cities c ON c.code = f.city_id
 CROSS JOIN LATERAL (VALUES
     ('IMPRESSION', 0, f.impressed),
     ('VIEW', 0, f.viewed),
@@ -45,3 +49,8 @@ CROSS JOIN LATERAL (VALUES
 ) AS e(event_type, value, keep)
 WHERE e.keep
 ON CONFLICT DO NOTHING;
+
+SELECT rebuild_listing_engagement_daily(
+    NULL, NULL,
+    ARRAY(SELECT id FROM listings WHERE id LIKE 'seed-offer-%')
+);

@@ -39,7 +39,6 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/auth/register", post(public::register::<S>))
         .route("/auth/login", post(public::login::<S>))
         .route("/auth/refresh", post(public::refresh::<S>))
-        .route("/cities", get(public::cities::<S>))
         .route("/languages", get(public::languages::<S>))
         .route("/city-context", get(public::city_context::<S>))
         .route("/permission-catalog", get(public::permission_catalog::<S>))
@@ -97,7 +96,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 #[openapi(
     paths(
         public::otp_channel, public::challenge, public::issue_otp, public::verify_otp, public::register, public::login,
-        public::refresh, public::cities, public::languages, public::city_context, public::permission_catalog, public::owner_reference,
+        public::refresh, public::languages, public::city_context, public::permission_catalog, public::owner_reference,
         session::session, session::logout, session::update_me,
         account_handlers::get, account_handlers::delete,
         contact::contact_otp, contact::update_contact, contact::change_password,

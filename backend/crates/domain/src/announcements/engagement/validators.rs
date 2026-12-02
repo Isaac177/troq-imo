@@ -8,9 +8,9 @@ const MAX_EVENTS: usize = 8;
 const MAX_DWELL_MS: i64 = 1_800_000;
 const MAX_GALLERY: i64 = 200;
 const MAX_DEPTH: i64 = 100;
-const EVENT_TYPES: [&str; 6] = ["IMPRESSION", "VIEW", "DWELL", "GALLERY", "SCROLL", "SHARE"];
-const SOURCES: [&str; 5] = ["SEARCH", "DIRECT", "SHARE", "SOCIAL", "EXTERNAL"];
-const DEVICES: [&str; 3] = ["MOBILE", "TABLET", "DESKTOP"];
+pub(super) const EVENT_TYPES: [&str; 6] = ["IMPRESSION", "VIEW", "DWELL", "GALLERY", "SCROLL", "SHARE"];
+pub(super) const SOURCES: [&str; 5] = ["SEARCH", "DIRECT", "SHARE", "SOCIAL", "EXTERNAL"];
+pub(super) const DEVICES: [&str; 3] = ["MOBILE", "TABLET", "DESKTOP"];
 const AUTOMATED: [&str; 8] = ["bot", "crawl", "spider", "slurp", "headless", "lighthouse", "preview", "monitor"];
 
 fn token(value: &str) -> bool {

@@ -1,0 +1,10 @@
+use kernel::error::ErrorCode;
+
+pub const MODERATION_REJECTED: ErrorCode = ErrorCode::new("MODERATION_REJECTED");
+pub const MODERATION_LISTING_NOT_FOUND: ErrorCode = ErrorCode::new("MODERATION_LISTING_NOT_FOUND");
+pub const REPORT_REASON_UNKNOWN: ErrorCode = ErrorCode::new("OFFER_REPORT_REASON_UNKNOWN");
+pub const TRUST_OWNER_NOT_FOUND: ErrorCode = ErrorCode::new("TRUST_OWNER_NOT_FOUND");
+pub const TRUST_LEVEL_INVALID: ErrorCode = ErrorCode::new("TRUST_LEVEL_INVALID");
+pub const TRUST_STRIKE_INVALID: ErrorCode = ErrorCode::new("TRUST_STRIKE_INVALID");
+pub const TRUST_STRIKE_NOT_FOUND: ErrorCode = ErrorCode::new("TRUST_STRIKE_NOT_FOUND");
+pub const TRUST_STRIKE_REVOKED: ErrorCode = ErrorCode::new("TRUST_STRIKE_REVOKED");

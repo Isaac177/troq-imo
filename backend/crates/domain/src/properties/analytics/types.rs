@@ -86,6 +86,7 @@ pub struct AnalyticsBucket {
 
 #[derive(Debug, sqlx::FromRow)]
 pub struct PostRow {
+    #[sqlx(rename = "listing_id")]
     pub offer_id: String,
     pub title_en: String,
     pub title_fr: String,

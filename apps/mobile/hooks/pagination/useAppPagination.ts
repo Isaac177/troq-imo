@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
+import { useTextInputField } from '@/hooks/common/useTextInputField';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
 import type { PaginationModel } from '@/types/pagination/pagination';
 
@@ -24,13 +25,16 @@ export const useAppPagination = (pagination: PaginationModel) => {
     if (page !== pagination.page) pagination.onPageChange(page);
   };
 
+  const changeDraft = (value: string) => setDraft(value.replace(/[^0-9]/g, ''));
+  const pageCountLabel = t('ofPages').replace('{pages}', String(pagination.pageCount));
+  const jumpInput = useTextInputField(draft, changeDraft);
+
   return {
     colors,
-    draft,
-    changeDraft: (value: string) => setDraft(value.replace(/[^0-9]/g, '')),
+    pageLabel: `${pagination.pageLabel} ${pagination.page} ${pageCountLabel}`,
+    jumpInput,
     submit,
     jumpLabel: t('jumpToPage'),
     goLabel: t('goToPage'),
-    pageCountLabel: t('ofPages').replace('{pages}', String(pagination.pageCount)),
   };
 };

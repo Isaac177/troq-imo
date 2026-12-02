@@ -9,7 +9,7 @@ use super::types;
 #[derive(Debug, sqlx::FromRow)]
 pub struct GuestOfferRow {
     pub owner_id: String,
-    pub offer_kind: String,
+    pub listing_type: String,
     pub status: String,
     pub title_en: String,
     pub title_fr: String,
@@ -23,9 +23,9 @@ pub async fn guest_offer(
     offer_id: &str,
 ) -> Result<Option<GuestOfferRow>> {
     Ok(sqlx::query_as::<_, GuestOfferRow>(
-        r#"SELECT o.owner_id, o.offer_kind, o.status, o.title_en, o.title_fr,
+        r#"SELECT o.owner_id, COALESCE(o.listing_type, '') AS listing_type, o.status, o.title_en, o.title_fr,
            h.status AS owner_status, COALESCE(p.status, 'ACTIVE') AS property_status
-           FROM offers o JOIN owners h ON h.id = o.owner_id
+           FROM listings o JOIN owners h ON h.id = o.owner_id
            LEFT JOIN stay_properties p ON p.id = o.property_id
            WHERE o.id = $1 AND o.city_id = $2"#,
     )
@@ -35,12 +35,12 @@ pub async fn guest_offer(
     .await?)
 }
 
-const THREAD_COLUMNS: &str = r#"SELECT t.id, t.offer_id, t.owner_id, t.buyer_user_id,
+const THREAD_COLUMNS: &str = r#"SELECT t.id, t.listing_id, t.owner_id, t.buyer_user_id,
     COALESCE(NULLIF(trim(COALESCE(u.first_name, '') || ' ' || COALESCE(u.last_name, '')), ''), '') AS buyer_name,
     t.created_at, t.last_message_at,
-    (SELECT COUNT(*) FROM offer_messages m WHERE m.thread_id = t.id) AS message_count,
-    (SELECT COUNT(*) FROM offer_messages m WHERE m.thread_id = t.id AND m.sender_role = '{unread_role}' AND m.read_at IS NULL) AS unread_count
-    FROM offer_threads t JOIN identity_users u ON u.id = t.buyer_user_id"#;
+    (SELECT COUNT(*) FROM listing_messages m WHERE m.thread_id = t.id) AS message_count,
+    (SELECT COUNT(*) FROM listing_messages m WHERE m.thread_id = t.id AND m.sender_role = '{unread_role}' AND m.read_at IS NULL) AS unread_count
+    FROM listing_threads t JOIN identity_users u ON u.id = t.buyer_user_id"#;
 
 fn thread_sql(unread_role: &str) -> String {
     THREAD_COLUMNS.replace("{unread_role}", unread_role)
@@ -51,12 +51,12 @@ pub async fn threads_for_offer(
     offer_id: &str,
     page: PageRequest,
 ) -> Result<(Vec<OfferThreadRow>, i64)> {
-    let total: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM offer_threads WHERE offer_id = $1")
+    let total: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM listing_threads WHERE listing_id = $1")
         .bind(offer_id)
         .fetch_one(pool)
         .await?;
     let sql = format!(
-        "{} WHERE t.offer_id = $1 ORDER BY t.last_message_at DESC, t.id LIMIT $2 OFFSET $3",
+        "{} WHERE t.listing_id = $1 ORDER BY t.last_message_at DESC, t.id LIMIT $2 OFFSET $3",
         thread_sql("BUYER")
     );
     let rows = sqlx::query_as::<_, OfferThreadRow>(&sql)
@@ -74,7 +74,7 @@ pub async fn thread_for_buyer(
     buyer_id: &str,
 ) -> Result<Option<OfferThreadRow>> {
     let sql = format!(
-        "{} WHERE t.offer_id = $1 AND t.buyer_user_id = $2",
+        "{} WHERE t.listing_id = $1 AND t.buyer_user_id = $2",
         thread_sql("OWNER")
     );
     Ok(sqlx::query_as::<_, OfferThreadRow>(&sql)
@@ -90,7 +90,7 @@ pub async fn find_thread(
     thread_id: &str,
 ) -> Result<Option<OfferThreadRow>> {
     let sql = format!(
-        "{} WHERE t.id = $1 AND t.offer_id = $2",
+        "{} WHERE t.id = $1 AND t.listing_id = $2",
         thread_sql("BUYER")
     );
     Ok(sqlx::query_as::<_, OfferThreadRow>(&sql)
@@ -113,7 +113,7 @@ pub async fn insert_thread(
     thread: NewThread<'_>,
 ) -> Result<()> {
     sqlx::query(
-        "INSERT INTO offer_threads (id, city_id, offer_id, owner_id, buyer_user_id) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (offer_id, buyer_user_id) DO NOTHING",
+        "INSERT INTO listing_threads (id, city_id, listing_id, owner_id, buyer_user_id) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (listing_id, buyer_user_id) DO NOTHING",
     )
     .bind(thread.id)
     .bind(thread.city.code())
@@ -130,12 +130,12 @@ pub async fn messages(
     thread_id: &str,
     page: PageRequest,
 ) -> Result<(Vec<OfferMessageView>, i64)> {
-    let total: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM offer_messages WHERE thread_id = $1")
+    let total: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM listing_messages WHERE thread_id = $1")
         .bind(thread_id)
         .fetch_one(pool)
         .await?;
     let rows = sqlx::query_as::<_, OfferMessageView>(
-        "SELECT id, thread_id, sender_role, sender_user_id, body, created_at, read_at FROM offer_messages
+        "SELECT id, thread_id, sender_role, sender_user_id, body, created_at, read_at FROM listing_messages
          WHERE thread_id = $1 ORDER BY created_at, id LIMIT $2 OFFSET $3",
     )
     .bind(thread_id)
@@ -154,7 +154,7 @@ pub async fn insert_message(
     body: &str,
 ) -> Result<OfferMessageView> {
     let message = sqlx::query_as::<_, OfferMessageView>(
-        "INSERT INTO offer_messages (id, thread_id, sender_role, sender_user_id, body)
+        "INSERT INTO listing_messages (id, thread_id, sender_role, sender_user_id, body)
          VALUES ($1, $2, $3, $4, $5)
          RETURNING id, thread_id, sender_role, sender_user_id, body, created_at, read_at",
     )
@@ -170,7 +170,7 @@ pub async fn insert_message(
 }
 
 pub async fn touch_thread(tx: &mut Transaction<'_, Postgres>, thread_id: &str) -> Result<()> {
-    sqlx::query("UPDATE offer_threads SET last_message_at = now() WHERE id = $1")
+    sqlx::query("UPDATE listing_threads SET last_message_at = now() WHERE id = $1")
         .bind(thread_id)
         .execute(&mut **tx)
         .await?;
@@ -178,7 +178,7 @@ pub async fn touch_thread(tx: &mut Transaction<'_, Postgres>, thread_id: &str) -
 }
 
 pub async fn mark_read(pool: &PgPool, thread_id: &str, role: &str) -> Result<()> {
-    sqlx::query("UPDATE offer_messages SET read_at = now() WHERE thread_id = $1 AND sender_role = $2 AND read_at IS NULL")
+    sqlx::query("UPDATE listing_messages SET read_at = now() WHERE thread_id = $1 AND sender_role = $2 AND read_at IS NULL")
         .bind(thread_id)
         .bind(role)
         .execute(pool)
@@ -188,7 +188,7 @@ pub async fn mark_read(pool: &PgPool, thread_id: &str, role: &str) -> Result<()>
 
 pub async fn reveal_count(pool: &PgPool, offer_id: &str) -> Result<i64> {
     let count: i64 =
-        sqlx::query_scalar("SELECT COUNT(*) FROM offer_contact_reveals WHERE offer_id = $1")
+        sqlx::query_scalar("SELECT COUNT(*) FROM listing_contact_reveals WHERE listing_id = $1")
             .bind(offer_id)
             .fetch_one(pool)
             .await?;
@@ -201,7 +201,7 @@ pub async fn insert_reveal(
     offer_id: &str,
     user_id: &str,
 ) -> Result<()> {
-    sqlx::query("INSERT INTO offer_contact_reveals (id, city_id, offer_id, user_id) VALUES ($1, $2, $3, $4)")
+    sqlx::query("INSERT INTO listing_contact_reveals (id, city_id, listing_id, user_id) VALUES ($1, $2, $3, $4)")
         .bind(kernel::ids::new_id("reveal"))
         .bind(city.code())
         .bind(offer_id)
@@ -223,7 +223,7 @@ pub async fn owner_whatsapp(pool: &PgPool, owner_id: &str) -> Result<Option<Stri
 
 pub fn is_public_offer(offer: &GuestOfferRow) -> bool {
     offer.status == types::LIVE
-        && matches!(offer.offer_kind.as_str(), types::SALE | types::RENT_LONG)
+        && !offer.listing_type.is_empty()
         && offer.owner_status == "ACTIVE"
         && !matches!(offer.property_status.as_str(), "SUSPENDED" | "ARCHIVED")
 }

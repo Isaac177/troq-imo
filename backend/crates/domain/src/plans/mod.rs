@@ -1,3 +1,9 @@
+mod category_handler;
+mod category_query;
+mod category_service;
+mod category_types;
+mod category_validators;
+mod category_weights;
 #[cfg(test)]
 mod db_tests;
 mod events;
@@ -22,7 +28,7 @@ use utoipa::OpenApi;
 
 pub use jobs::{expire_subscriptions, remind_expiring_subscriptions};
 pub use messages::*;
-pub use quota::ensure_can_activate;
+pub use quota::{ensure_can_activate, ensure_can_activate_listing};
 
 pub fn owner_routes<S>() -> Router<S>
 where
@@ -50,13 +56,22 @@ where
         handler_admin::create,
         handler_admin::update,
         handler_admin::payments,
-        handler_admin::decide
+        handler_admin::decide,
+        category_handler::list,
+        category_handler::replace,
+        category_handler::usage
     ),
     components(schemas(
         types::SubscriptionPlanView,
         types::PlanQuotaView,
         types::PlanPaymentView,
-        types::PlanPaymentDecisionView
+        types::PlanPaymentDecisionView,
+        category_types::PlanCategoryLimitView,
+        category_types::CategoryLimitInput,
+        category_types::SetCategoryLimitsInput,
+        category_types::CategoryLimitsSaved,
+        category_types::CategoryUsageItem,
+        category_types::CategoryUsageView
     ))
 )]
 struct Doc;

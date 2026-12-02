@@ -7,7 +7,7 @@ use super::types::ActivityRow;
 const SCOPE: &str = r#"a.city_id = $1 AND (
     (a.resource_type = 'property' AND a.resource_id = $2)
     OR (a.resource_type = 'property_revision' AND a.resource_id IN (SELECT id FROM stay_property_revisions WHERE "propertyId" = $2))
-    OR (a.resource_type = 'offer' AND a.resource_id IN (SELECT id FROM offers WHERE property_id = $2))
+    OR (a.resource_type = 'offer' AND a.resource_id IN (SELECT id FROM listings WHERE property_id = $2))
 )"#;
 
 pub async fn list(pool: &PgPool, city: &str, property_id: &str, page: PageRequest) -> Result<(Vec<ActivityRow>, i64)> {

@@ -97,7 +97,7 @@ export const useTripsScreen = () => {
   const rows: TripRowModel[] = (data?.items ?? []).map((item, index) => ({
     id: item.id,
     last: index === (data?.items.length ?? 0) - 1,
-    number: data ? (data.page - 1) * data.pageSize + index + 1 : index + 1,
+    number: formatNumber(data ? (data.page - 1) * data.pageSize + index + 1 : index + 1, language),
     name: name(item),
     unit: unit(item),
     status: stateLabel(item.state),
@@ -145,7 +145,7 @@ export const useTripsScreen = () => {
     loading,
     failed,
     retry,
-    total: data ? formatNumber(data.total, language) : null,
+    countLabel: data ? `${t('tripCount')}: ${formatNumber(data.total, language)}` : null,
     showPagination: Boolean(data && data.total > data.pageSize),
     pagination: {
       page,

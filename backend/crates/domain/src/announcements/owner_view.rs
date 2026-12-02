@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 use kernel::numbering::{format_for_city_code, NumberScope};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
 use utoipa::ToSchema;
 
 use super::types::cdf_optional;
@@ -12,21 +13,29 @@ pub struct OfferOwnerRow {
     pub city_id: String,
     pub owner_id: String,
     pub property_id: Option<String>,
-    pub offer_kind: String,
     pub status: String,
+    pub category_id: Option<String>,
+    pub category_path: Option<String>,
+    pub listing_type: Option<String>,
+    pub source_locale: Option<String>,
+    pub price_model: Option<String>,
+    pub price_cdf: Option<i64>,
+    pub price_max_cdf: Option<i64>,
+    pub price_period: String,
+    pub price_unit: Option<String>,
+    pub region_id: Option<String>,
+    pub region_name_en: Option<String>,
+    pub region_name_fr: Option<String>,
+    pub latitude: Option<f64>,
+    pub longitude: Option<f64>,
+    pub location_precision: Option<String>,
+    pub contact_mode: Option<String>,
+    pub attributes: Value,
+    pub translations: Value,
     pub title_en: String,
     pub title_fr: String,
     pub description_en: String,
     pub description_fr: String,
-    pub price_cdf: Option<i64>,
-    pub price_on_request: bool,
-    pub price_period: String,
-    pub area_sqm: Option<f64>,
-    pub plot_area_sqm: Option<f64>,
-    pub bedrooms: Option<i16>,
-    pub bathrooms: Option<i16>,
-    pub rooms: Option<i16>,
-    pub document_type: Option<String>,
     pub expires_at: Option<DateTime<Utc>>,
     pub published_at: Option<DateTime<Utc>>,
     pub paused_at: Option<DateTime<Utc>>,
@@ -39,22 +48,6 @@ pub struct OfferOwnerRow {
     pub updated_at: DateTime<Utc>,
     pub property_name_en: Option<String>,
     pub property_name_fr: Option<String>,
-    pub property_type: Option<String>,
-    pub neighborhood: String,
-    pub address_line: String,
-    pub latitude: Option<f64>,
-    pub longitude: Option<f64>,
-    pub amenities: serde_json::Value,
-    pub house_rules_en: String,
-    pub house_rules_fr: String,
-    pub pets_policy: Option<String>,
-    pub smoking_policy: Option<String>,
-    pub effective_area_sqm: Option<f64>,
-    pub effective_plot_area_sqm: Option<f64>,
-    pub effective_bedrooms: Option<i16>,
-    pub effective_bathrooms: Option<i16>,
-    pub effective_rooms: Option<i16>,
-    pub effective_document_type: Option<String>,
     pub photo_count: i64,
     pub contact_count: i64,
     pub conflicting_offer_id: Option<String>,
@@ -67,6 +60,32 @@ pub struct OfferOwnerRow {
 
 #[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
+pub struct PriceView {
+    pub model: Option<String>,
+    pub cdf: Option<String>,
+    pub max_cdf: Option<String>,
+    pub period: String,
+    pub unit: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct LocationView {
+    pub lat: f64,
+    pub lon: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct TranslationView {
+    pub locale: String,
+    pub title: String,
+    pub description: String,
+    pub origin: String,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct OfferOwnerView {
     pub id: String,
     pub record_number: String,
@@ -74,21 +93,23 @@ pub struct OfferOwnerView {
     pub owner_id: String,
     pub property_id: Option<String>,
     pub standalone: bool,
-    pub offer_kind: String,
     pub status: String,
-    pub title_en: String,
-    pub title_fr: String,
-    pub description_en: String,
-    pub description_fr: String,
-    pub price: Option<String>,
-    pub price_on_request: bool,
-    pub price_period: String,
-    pub area_sqm: Option<f64>,
-    pub plot_area_sqm: Option<f64>,
-    pub bedrooms: Option<i16>,
-    pub bathrooms: Option<i16>,
-    pub rooms: Option<i16>,
-    pub document_type: Option<String>,
+    pub category_id: Option<String>,
+    pub category_path: Option<String>,
+    pub listing_type: Option<String>,
+    pub source_locale: Option<String>,
+    pub title: String,
+    pub description: String,
+    pub translations: Vec<TranslationView>,
+    pub price: PriceView,
+    pub region_id: Option<String>,
+    pub region_name_en: Option<String>,
+    pub region_name_fr: Option<String>,
+    pub location: Option<LocationView>,
+    pub location_precision: Option<String>,
+    pub contact_mode: Option<String>,
+    #[schema(value_type = Object)]
+    pub attributes: Map<String, Value>,
     pub expires_at: Option<DateTime<Utc>>,
     pub published_at: Option<DateTime<Utc>>,
     pub paused_at: Option<DateTime<Utc>>,
@@ -101,22 +122,6 @@ pub struct OfferOwnerView {
     pub updated_at: DateTime<Utc>,
     pub property_name_en: Option<String>,
     pub property_name_fr: Option<String>,
-    pub property_type: Option<String>,
-    pub neighborhood: String,
-    pub address_line: String,
-    pub latitude: Option<f64>,
-    pub longitude: Option<f64>,
-    pub amenities: Vec<String>,
-    pub house_rules_en: String,
-    pub house_rules_fr: String,
-    pub pets_policy: Option<String>,
-    pub smoking_policy: Option<String>,
-    pub effective_area_sqm: Option<f64>,
-    pub effective_plot_area_sqm: Option<f64>,
-    pub effective_bedrooms: Option<i16>,
-    pub effective_bathrooms: Option<i16>,
-    pub effective_rooms: Option<i16>,
-    pub effective_document_type: Option<String>,
     pub photo_count: i64,
     pub contact_count: i64,
     pub cover_photo_url: Option<String>,
@@ -128,34 +133,48 @@ pub struct OfferOwnerView {
     pub pending_revision_created_at: Option<DateTime<Utc>>,
 }
 
+pub fn source_text(translations: &[TranslationView], source_locale: Option<&str>) -> (String, String) {
+    source_locale
+        .and_then(|code| translations.iter().find(|item| item.locale == code))
+        .map(|item| (item.title.clone(), item.description.clone()))
+        .unwrap_or_default()
+}
+
 impl OfferOwnerRow {
     pub fn into_view(self) -> OfferOwnerView {
         let standalone = self.property_id.is_none();
-        let amenities = serde_json::from_value(self.amenities).unwrap_or_default();
         let record_number = format_for_city_code(NumberScope::Post, &self.city_id, self.record_number).unwrap_or_default();
+        let translations: Vec<TranslationView> = serde_json::from_value(self.translations).unwrap_or_default();
+        let (title, description) = source_text(&translations, self.source_locale.as_deref());
         OfferOwnerView {
             standalone,
-            amenities,
-            id: self.id,
             record_number,
+            title,
+            description,
+            translations,
+            price: PriceView {
+                model: self.price_model,
+                cdf: cdf_optional(self.price_cdf),
+                max_cdf: cdf_optional(self.price_max_cdf),
+                period: self.price_period,
+                unit: self.price_unit,
+            },
+            location: self.latitude.zip(self.longitude).map(|(lat, lon)| LocationView { lat, lon }),
+            attributes: self.attributes.as_object().cloned().unwrap_or_default(),
+            id: self.id,
             city: self.city_id,
             owner_id: self.owner_id,
             property_id: self.property_id,
-            offer_kind: self.offer_kind,
             status: self.status,
-            title_en: self.title_en,
-            title_fr: self.title_fr,
-            description_en: self.description_en,
-            description_fr: self.description_fr,
-            price: cdf_optional(self.price_cdf),
-            price_on_request: self.price_on_request,
-            price_period: self.price_period,
-            area_sqm: self.area_sqm,
-            plot_area_sqm: self.plot_area_sqm,
-            bedrooms: self.bedrooms,
-            bathrooms: self.bathrooms,
-            rooms: self.rooms,
-            document_type: self.document_type,
+            category_id: self.category_id,
+            category_path: self.category_path,
+            listing_type: self.listing_type,
+            source_locale: self.source_locale,
+            region_id: self.region_id,
+            region_name_en: self.region_name_en,
+            region_name_fr: self.region_name_fr,
+            location_precision: self.location_precision,
+            contact_mode: self.contact_mode,
             expires_at: self.expires_at,
             published_at: self.published_at,
             paused_at: self.paused_at,
@@ -168,21 +187,6 @@ impl OfferOwnerRow {
             updated_at: self.updated_at,
             property_name_en: self.property_name_en,
             property_name_fr: self.property_name_fr,
-            property_type: self.property_type,
-            neighborhood: self.neighborhood,
-            address_line: self.address_line,
-            latitude: self.latitude,
-            longitude: self.longitude,
-            house_rules_en: self.house_rules_en,
-            house_rules_fr: self.house_rules_fr,
-            pets_policy: self.pets_policy,
-            smoking_policy: self.smoking_policy,
-            effective_area_sqm: self.effective_area_sqm,
-            effective_plot_area_sqm: self.effective_plot_area_sqm,
-            effective_bedrooms: self.effective_bedrooms,
-            effective_bathrooms: self.effective_bathrooms,
-            effective_rooms: self.effective_rooms,
-            effective_document_type: self.effective_document_type,
             photo_count: self.photo_count,
             contact_count: self.contact_count,
             cover_photo_url: None,
@@ -199,6 +203,7 @@ impl OfferOwnerRow {
 #[derive(Debug, sqlx::FromRow)]
 pub struct OfferThreadRow {
     pub id: String,
+    #[sqlx(rename = "listing_id")]
     pub offer_id: String,
     pub owner_id: String,
     pub buyer_user_id: String,

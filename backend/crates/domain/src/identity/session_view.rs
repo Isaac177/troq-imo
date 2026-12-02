@@ -52,12 +52,13 @@ fn scope_view(scope: &Scope) -> (String, Option<String>) {
         Scope::Platform => ("PLATFORM".into(), None),
         Scope::Owner(id) => ("OWNER".into(), Some(id.as_str().to_string())),
         Scope::Property(id) => ("PROPERTY".into(), Some(id.as_str().to_string())),
+        Scope::Category(id) => ("CATEGORY".into(), Some(id.as_str().to_string())),
     }
 }
 
 fn owner_for(scope: &Scope, property_owners: &std::collections::HashMap<String, String>) -> Option<String> {
     match scope {
-        Scope::Platform => None,
+        Scope::Platform | Scope::Category(_) => None,
         Scope::Owner(id) => Some(id.as_str().to_string()),
         Scope::Property(id) => property_owners.get(id.as_str()).cloned(),
     }

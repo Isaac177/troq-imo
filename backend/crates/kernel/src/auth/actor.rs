@@ -83,6 +83,14 @@ impl Actor {
         self.access.require_platform(permission)
     }
 
+    pub fn require_category(&self, permission: &str, category_path_ids: &[&str]) -> Result<()> {
+        self.access.require_category(permission, category_path_ids)
+    }
+
+    pub fn scoped_categories(&self, permission: &str) -> (bool, Vec<String>) {
+        self.access.scoped_categories(permission)
+    }
+
     pub fn ensure_owner_scope(&self, permission: &str, owner_id: &str, property_id: &str) -> Result<()> {
         self.access.ensure_owner_scope(permission, owner_id, property_id)
     }

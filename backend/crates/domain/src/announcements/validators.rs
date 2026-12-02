@@ -8,8 +8,9 @@ use super::messages::{
     OFFER_REASON_REQUIRED, OFFER_REASON_UNKNOWN, OFFER_REPORT_NOTE_TOO_LONG, OFFER_REPORT_REASON_UNKNOWN,
     OFFER_REPORT_STATUS_INVALID, OFFER_TITLE_REQUIRED,
 };
+use crate::catalog::vocab::LISTING_TYPES;
 use super::types::{
-    ANNOUNCEMENT_KINDS, CHANGES_REQUESTED, MODERATION_REASONS, MONTH, ONE_TIME, OWNER_STATUSES, RENT_LONG,
+    ANNOUNCEMENT_KINDS, CHANGES_REQUESTED, MODERATION_REASONS, OWNER_STATUSES,
     REPORT_REASONS, REPORT_STATUSES, REJECTED,
 };
 
@@ -78,10 +79,11 @@ pub fn optional_kind(value: Option<&str>) -> Result<Option<&'static str>> {
     value.map(kind).transpose()
 }
 
-pub fn period_for(kind: &str) -> &'static str {
-    match kind {
-        RENT_LONG => MONTH,
-        _ => ONE_TIME,
+pub fn optional_listing_type(value: Option<&str>) -> Result<()> {
+    match value.map(str::trim).filter(|text| !text.is_empty()) {
+        None => Ok(()),
+        Some(code) if LISTING_TYPES.contains(&code) => Ok(()),
+        Some(_) => Err(field_error("listingType", "invalid")),
     }
 }
 
@@ -93,13 +95,6 @@ pub fn price(value: &str) -> Result<i64> {
     Money::parse(trimmed)
         .map(|money| money.minor())
         .map_err(|_| Error::bad_request(OFFER_INVALID_PRICE))
-}
-
-pub fn price_value(value: &str, on_request: bool) -> Result<Option<i64>> {
-    if on_request {
-        return Ok(None);
-    }
-    price(value).map(Some)
 }
 
 pub fn status(value: &str) -> Result<&str> {
@@ -144,26 +139,10 @@ pub fn description(field: &str, value: &str) -> Result<String> {
     Ok(trimmed.to_string())
 }
 
-pub fn document_type(value: Option<&str>) -> Result<Option<String>> {
-    match value.map(str::trim).filter(|text| !text.is_empty()) {
-        None => Ok(None),
-        Some(text) if text.chars().count() <= DOCUMENT_TYPE_LIMIT => Ok(Some(text.to_string())),
-        Some(_) => Err(field_error("documentType", "too_long").with_params(json!({ "max": DOCUMENT_TYPE_LIMIT }))),
-    }
-}
-
 pub fn measure(field: &str, value: Option<f64>) -> Result<Option<f64>> {
     match value {
         None => Ok(None),
         Some(number) if number.is_finite() && number >= 0.0 => Ok(Some(number)),
-        Some(_) => Err(field_error(field, "invalid")),
-    }
-}
-
-pub fn count(field: &str, value: Option<i16>) -> Result<Option<i16>> {
-    match value {
-        None => Ok(None),
-        Some(number) if number >= 0 => Ok(Some(number)),
         Some(_) => Err(field_error(field, "invalid")),
     }
 }
@@ -257,11 +236,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn kinds_map_to_their_price_periods() {
+    fn legacy_kinds_stay_recognised_for_facets() {
         assert_eq!(kind("sale").unwrap(), "sale");
-        assert_eq!(period_for("sale"), ONE_TIME);
-        assert_eq!(period_for(RENT_LONG), MONTH);
         assert!(kind("rent_nightly").is_err());
+    }
+
+    #[test]
+    fn listing_type_filter_accepts_catalog_codes_only() {
+        assert!(optional_listing_type(None).is_ok());
+        assert!(optional_listing_type(Some(" ")).is_ok());
+        assert!(optional_listing_type(Some("RENT_SHORT")).is_ok());
+        assert!(optional_listing_type(Some("rent_short")).is_err());
     }
 
     #[test]

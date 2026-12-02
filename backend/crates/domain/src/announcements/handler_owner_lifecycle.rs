@@ -12,8 +12,8 @@ use super::types::{OfferActionInput, OfferActionView};
 type Reply = Result<Json<Envelope<OfferActionView>>>;
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/submit", operation_id = "owner_offers_submit", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = OfferActionInput,
+    post, path = "/api/owner/owners/{ownerId}/listings/{listingId}/submit", operation_id = "owner_offers_submit", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)), request_body = OfferActionInput,
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn submit<S>(
@@ -38,8 +38,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/pause", operation_id = "owner_offers_pause", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = OfferActionInput,
+    post, path = "/api/owner/owners/{ownerId}/listings/{listingId}/pause", operation_id = "owner_offers_pause", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)), request_body = OfferActionInput,
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn pause<S>(
@@ -64,8 +64,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/resume", operation_id = "owner_offers_resume", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = OfferActionInput,
+    post, path = "/api/owner/owners/{ownerId}/listings/{listingId}/resume", operation_id = "owner_offers_resume", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)), request_body = OfferActionInput,
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn resume<S>(
@@ -90,8 +90,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/renew", operation_id = "owner_offers_renew", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = OfferActionInput,
+    post, path = "/api/owner/owners/{ownerId}/listings/{listingId}/renew", operation_id = "owner_offers_renew", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)), request_body = OfferActionInput,
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn renew<S>(
@@ -116,8 +116,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/remove", operation_id = "owner_offers_remove", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = OfferActionInput,
+    post, path = "/api/owner/owners/{ownerId}/listings/{listingId}/remove", operation_id = "owner_offers_remove", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)), request_body = OfferActionInput,
     responses((status = 200, body = Envelope<OfferActionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn remove<S>(

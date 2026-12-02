@@ -18,6 +18,7 @@ impl ErrorCode {
 pub const PAGE_INVALID: ErrorCode = ErrorCode::new("PAGE_INVALID");
 pub const PAGE_SIZE_INVALID: ErrorCode = ErrorCode::new("PAGE_SIZE_INVALID");
 pub const CITY_UNSUPPORTED: ErrorCode = ErrorCode::new("CITY_UNSUPPORTED");
+pub const CITY_NOT_FOUND: ErrorCode = ErrorCode::new("CITY_NOT_FOUND");
 pub const CITY_MISMATCH: ErrorCode = ErrorCode::new("CITY_MISMATCH");
 pub const CITY_VIEW_ONLY: ErrorCode = ErrorCode::new("CITY_VIEW_ONLY");
 pub const AUTH_REQUIRED: ErrorCode = ErrorCode::new("AUTH_REQUIRED");

@@ -1,4 +1,4 @@
-INSERT INTO offers
+INSERT INTO listings
     (id, city_id, owner_id, property_id, offer_kind, status, title_en, title_fr,
      description_en, description_fr, price_cdf, price_period, area_sqm, plot_area_sqm, bedrooms,
      bathrooms, rooms, document_type, expires_at, published_at, paused_at, removed_at, reminder_sent_at,

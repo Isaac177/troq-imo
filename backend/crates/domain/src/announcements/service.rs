@@ -23,7 +23,7 @@ pub async fn owner_list(
     page: PageRequest,
 ) -> Result<Page<OfferOwnerView>> {
     validators::optional_status(query.status.as_deref()).map(|_| ())?;
-    validators::optional_kind(query.offer_kind.as_deref()).map(|_| ())?;
+    validators::optional_listing_type(query.listing_type.as_deref())?;
     owner_access(kernel.db.pool(), actor, owner_id, OFFERS_READ).await?;
     let (rows, total) =
         query_owner::list(kernel.db.pool(), actor.city, owner_id, &query, page).await?;

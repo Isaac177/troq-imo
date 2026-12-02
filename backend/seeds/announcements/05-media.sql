@@ -1,5 +1,5 @@
-INSERT INTO offer_media
-    (id, offer_id, position, is_cover, alt_en, alt_fr, storage_key, file_name, mime_type, size_bytes, status, created_at)
+INSERT INTO listing_media
+    (id, listing_id, position, is_cover, alt_en, alt_fr, storage_key, file_name, mime_type, size_bytes, status, created_at)
 VALUES
     ('seed-omedia-goma-house-1', 'seed-offer-goma-house-sale', 1, TRUE,
      'Villa facade and terrace facing the lake', 'Façade de la villa et terrasse face au lac',

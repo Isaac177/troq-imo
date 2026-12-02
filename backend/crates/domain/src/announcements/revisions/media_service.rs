@@ -207,7 +207,7 @@ pub async fn attach_property(
         &photos
     {
         let already: bool = sqlx::query_scalar(
-            "SELECT EXISTS (SELECT 1 FROM offer_revision_media WHERE revision_id = $1 AND storage_key = $2)",
+            "SELECT EXISTS (SELECT 1 FROM listing_revision_media WHERE revision_id = $1 AND storage_key = $2)",
         )
         .bind(revision_id)
         .bind(storage_key)

@@ -10,7 +10,7 @@ use crate::types::{
     READY_FOR_REVIEW,
 };
 
-const TASK_COLUMNS: &str = "id, city_id, owner_id, user_id, user_role, status, request, locale, allow_submit, property_id, offer_id, summary, error_code, current_step, step_count, retry_count, model, input_tokens, output_tokens, credits, cost_cdf, version, created_at, updated_at";
+const TASK_COLUMNS: &str = "id, city_id, owner_id, user_id, user_role, status, request, locale, allow_submit, property_id, listing_id, summary, error_code, current_step, step_count, retry_count, model, input_tokens, output_tokens, credits, cost_cdf, version, created_at, updated_at";
 
 pub async fn find(pool: &PgPool, task_id: &str) -> Result<Option<TaskRow>> {
     let sql = format!("SELECT {TASK_COLUMNS} FROM agent_tasks WHERE id = $1");

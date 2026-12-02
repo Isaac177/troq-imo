@@ -37,7 +37,7 @@ impl AccessDirectory for IdentityDirectory {
             let owner_ids: Vec<OwnerId> = memberships.iter().map(|(owner_id, _)| OwnerId::new(owner_id)).collect();
             let rows = sqlx::query_as::<_, (String, String, Option<String>)>(
                 "SELECT g.permission, g.scope_type, g.scope_id FROM identity_grants g WHERE g.user_id = $1 AND (g.expires_at IS NULL OR g.expires_at > now()) AND (
-                    g.scope_type = 'PLATFORM'
+                    g.scope_type IN ('PLATFORM', 'CATEGORY')
                     OR (g.scope_type = 'OWNER' AND EXISTS (SELECT 1 FROM owner_members m JOIN owners h ON h.id = m.owner_id WHERE m.user_id = g.user_id AND m.owner_id = g.owner_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE'))
                     OR (g.scope_type = 'PROPERTY' AND EXISTS (
                         SELECT 1 FROM owner_members m
@@ -70,7 +70,7 @@ impl AccessDirectory for IdentityDirectory {
                 }
             }
             let rows = sqlx::query_as::<_, (String, String, Option<String>, String)>(
-                "SELECT o.permission, o.scope_type, o.scope_id, o.effect FROM identity_member_overrides o WHERE o.user_id = $1 AND o.scope_type <> 'PROPERTY' AND (o.scope_type = 'PLATFORM' OR EXISTS (SELECT 1 FROM owner_members m JOIN owners h ON h.id = m.owner_id WHERE m.user_id = o.user_id AND m.owner_id = o.owner_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE')) ORDER BY o.created_at, o.id",
+                "SELECT o.permission, o.scope_type, o.scope_id, o.effect FROM identity_member_overrides o WHERE o.user_id = $1 AND o.scope_type <> 'PROPERTY' AND (o.scope_type IN ('PLATFORM', 'CATEGORY') OR EXISTS (SELECT 1 FROM owner_members m JOIN owners h ON h.id = m.owner_id WHERE m.user_id = o.user_id AND m.owner_id = o.owner_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE')) ORDER BY o.created_at, o.id",
             )
             .bind(user_id.as_str())
             .fetch_all(&self.pool)

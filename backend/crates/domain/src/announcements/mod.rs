@@ -1,12 +1,11 @@
 mod admin_view;
 mod bulk_types;
-mod clear_fields;
+mod category_scope;
 mod contact_mask;
 mod engagement;
 mod events;
 mod extract;
 mod facets;
-mod features;
 mod handler_admin;
 mod handler_admin_bulk;
 mod handler_admin_reports;
@@ -18,6 +17,15 @@ mod handler_owner_threads;
 mod handler_public;
 mod jobs;
 mod kind_conflict;
+mod legacy_input;
+mod listing_content;
+#[cfg(test)]
+mod listing_content_tests;
+mod listing_property;
+mod listing_ready;
+#[cfg(test)]
+mod listing_ready_tests;
+mod listing_rows;
 mod media_attach;
 mod media_reorder;
 mod media_service;
@@ -27,30 +35,34 @@ mod messages;
 mod offer_inputs;
 mod owner_view;
 mod property_record;
-mod proposal;
 mod query_drafts;
+mod public_language;
+mod public_listing_build;
+#[cfg(test)]
+mod public_listing_build_tests;
+mod public_listing_view;
 mod public_view;
 mod query_admin;
 mod query_media;
 mod query_owner;
 mod query_public;
+mod query_public_listing;
 mod query_report;
 mod query_thread;
 mod readiness;
 mod readiness_check;
-#[cfg(test)]
-mod readiness_db_tests;
 mod report_service;
 mod revision_inputs;
 mod revisions;
 mod routes;
 mod search;
+pub mod search_core;
 mod service;
 mod service_admin;
 mod service_bulk;
 mod service_create;
 mod service_lifecycle;
-mod service_public;
+mod service_public_listing;
 mod service_scope;
 mod service_update;
 mod seller_handler;
@@ -58,9 +70,6 @@ mod seller_query;
 mod seller_service;
 mod seller_view;
 mod sql;
-mod standalone_catalog;
-mod standalone_queries;
-mod standalone_validators;
 mod thread_service;
 mod types;
 mod validators;
@@ -70,6 +79,7 @@ use kernel::KernelState;
 use utoipa::OpenApi;
 
 pub use jobs::{expire_offers, remind_expiring};
+pub use legacy_input::{legacy_create, legacy_update, legacy_view};
 pub use media_attach::attach_property_media;
 pub use media_service::add as add_offer_media;
 pub use media_sources::offer_photo_sources;
@@ -118,7 +128,6 @@ where
 #[derive(OpenApi)]
 #[openapi(
     paths(
-        handler_public::list,
         handler_public::detail,
         seller_handler::profile,
         seller_handler::follow_get,
@@ -126,8 +135,6 @@ where
         seller_handler::unfollow,
         seller_handler::contact,
         seller_handler::following,
-        facets::handler::get,
-        search::handler::get,
         engagement::handler::record,
         handler_owner::list,
         handler_owner::create,
@@ -178,23 +185,24 @@ where
         handler_admin_reports::decide
     ),
     components(schemas(
-        public_view::PublicOfferItem,
+        public_listing_view::PublicListingItem,
         seller_view::SellerProfile,
         seller_view::FollowState,
-        public_view::PublicOfferDetail,
+        public_listing_view::PublicListingDetail,
+        public_listing_view::PublicCategoryView,
+        public_listing_view::BreadcrumbView,
+        public_listing_view::PublicRegionRef,
+        public_listing_view::PublicAttributeView,
+        public_listing_view::PublicGroupView,
+        public_listing_view::SellerBadgeView,
+        owner_view::PriceView,
+        owner_view::LocationView,
+        owner_view::TranslationView,
+        offer_inputs::PriceInput,
+        offer_inputs::LocationInput,
+        offer_inputs::TranslationInput,
         public_view::OfferPhotoView,
         public_view::PublicAmenityView,
-        facets::types::OfferFacets,
-        search::types::OfferSuggestions,
-        search::types::SuggestOffer,
-        search::types::SuggestNeighborhood,
-        search::types::SuggestType,
-        facets::types::FacetOption,
-        facets::types::FacetThreshold,
-        facets::types::FacetBucket,
-        facets::types::FacetRange,
-        facets::types::FacetFlag,
-        facets::types::FacetAmenity,
         owner_view::OfferOwnerView,
         owner_view::OfferThreadView,
         owner_view::OfferMessageView,
@@ -221,7 +229,8 @@ where
         kind_conflict::KindAvailability,
         revisions::OfferRevisionSummaryView,
         revisions::OfferRevisionView,
-        revisions::OfferRevisionPhotoView
+        revisions::OfferRevisionPhotoView,
+        revision_inputs::UpdateOfferRevisionInput
     ))
 )]
 struct Doc;

@@ -3,6 +3,7 @@ fn guest(entity_type: &str, id: &str) -> String {
         "reservation" | "stay" => format!("/trips?reservation={id}"),
         "offer" => format!("/offers/{id}"),
         "chat" => format!("/messages?conversation={id}"),
+        "application" => format!("/applications/{id}"),
         _ => "/notifications".to_string(),
     }
 }
@@ -16,6 +17,7 @@ fn owner(entity_type: &str, id: &str) -> String {
         "plan_payment" | "plan_subscription" => "/plan".to_string(),
         "case" => format!("/cases?case={id}"),
         "task" => format!("/tasks?task={id}"),
+        "application" => format!("/applications?application={id}"),
         "owner" => "/team".to_string(),
         _ => "/".to_string(),
     }

@@ -9,7 +9,8 @@
   },
   "dependencies": {
     "@mungini/api": "workspace:*",
-    "@mungini/types": "workspace:*"
+    "@mungini/types": "workspace:*",
+    "@mungini/utils": "workspace:*"
   },
   "peerDependencies": {
     "react": ">=19.0.0 <20.0.0"

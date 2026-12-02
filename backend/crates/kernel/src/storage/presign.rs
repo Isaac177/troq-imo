@@ -42,7 +42,7 @@ impl Storage {
             .key(key)
             .content_type(content_type)
             .content_length(size as i64)
-            .cache_control(visibility.cache_control())
+            .cache_control(visibility.cache_control_for(key))
             .presigned(self.presign_config(ttl)?)
             .await
             .map_err(|error| StorageError::Request(DisplayErrorContext(&error).to_string()))?;

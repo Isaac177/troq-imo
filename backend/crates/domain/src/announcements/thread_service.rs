@@ -204,7 +204,8 @@ pub async fn create_report(
     input: CreateOfferReportInput,
 ) -> Result<super::admin_view::OfferReportCreated> {
     actor.ensure_writable()?;
-    let reason = validators::report_reason(&input.reason_code)?;
+    let validated = crate::moderation::validated_report_reason(kernel.db.pool(), offer_id, &input.reason_code).await?;
+    let reason = validated.as_str();
     let note = validators::report_note(&input.note)?;
     let offer = query_thread::guest_offer(kernel.db.pool(), actor.city, offer_id)
         .await?

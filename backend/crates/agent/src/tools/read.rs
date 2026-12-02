@@ -74,9 +74,9 @@ pub async fn get_property(ctx: &ToolContext<'_>, arguments: &Value) -> Result<To
 
 pub async fn get_property_posts(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
     let id = property_scope(ctx, arguments).ok_or("AGENT_TOOL_ARGUMENTS_INVALID")?;
-    let query = domain::announcements::OwnerOfferQuery { status: None, offer_kind: None, property_id: Some(id), q: None, page: None, page_size: None };
+    let query = domain::announcements::OwnerOfferQuery { status: None, listing_type: None, category_id: None, property_id: Some(id), q: None, page: None, page_size: None };
     let page = domain::announcements::offer_list(ctx.kernel, ctx.actor, owner_id(ctx), query, page_request(arguments)).await.map_err(failure)?;
-    let items: Vec<Value> = page.items.iter().filter_map(|item| serde_json::to_value(item).ok()).map(|value| pick(&value, &OFFER_KEYS)).collect();
+    let items: Vec<Value> = page.items.iter().map(|item| pick(&domain::announcements::legacy_view(item), &OFFER_KEYS)).collect();
     Ok(ToolOutcome::data(json!({ "items": items, "total": page.total, "page": page.page })))
 }
 

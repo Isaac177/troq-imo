@@ -1,70 +1,75 @@
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Column, Row, ScrollView, Spacer, Text } from '@expo/ui';
 import AppButton from '@/components/common/AppButton';
+import AppPagination from '@/components/common/AppPagination';
 import ChipRow from '@/components/common/ChipRow';
+import LoadingSpinner from '@/components/common/LoadingSpinner';
+import Panel from '@/components/common/Panel';
+import StateBlock from '@/components/common/StateBlock';
+import AppScreen from '@/components/layout/AppScreen';
 import AppHeader from '@/components/navigation/AppHeader';
 import NotificationRow from '@/components/notifications/NotificationRow';
-import AppPagination from '@/components/common/AppPagination';
 import { useNotificationsScreen } from '@/hooks/notifications/useNotificationsScreen';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
-import { styles } from './NotificationsScreen.styles';
+import { plusJakartaSans } from '@/theme/typography';
 
 export default function NotificationsScreen() {
   const view = useNotificationsScreen();
   const colors = useThemeColors();
 
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
+    <AppScreen>
       <AppHeader />
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.heading}>
-          <View style={styles.headingText}>
-            <Text style={[styles.title, { color: colors.foreground }]}>{view.labels.title}</Text>
-            {view.unreadSummary ? (
-              <Text style={[styles.summary, { color: colors.mutedForeground }]}>{view.unreadSummary}</Text>
-            ) : null}
-          </View>
-          <AppButton
-            label={view.labels.markAllRead}
-            variant="outline"
-            disabled={view.unread === null || view.unread === 0 || view.busy}
-            busy={view.busy}
-            onPress={view.markAllRead}
-          />
-        </View>
-        <ChipRow
-          options={view.filterOptions}
-          value={view.filter}
-          onChange={view.changeFilter}
-          accessibilityLabel={view.labels.filter}
-        />
-        {view.actionError ? (
-          <Text style={[styles.error, { color: colors.destructive }]}>{view.actionError}</Text>
-        ) : null}
-        {view.error ? (
-          <View style={styles.state}>
-            <Text style={[styles.message, { color: colors.foreground }]}>{view.labels.error}</Text>
-            <AppButton label={view.labels.retry} onPress={view.retry} />
-          </View>
-        ) : view.loading ? (
-          <View style={styles.state}>
-            <ActivityIndicator color={colors.primary} />
-            <Text style={[styles.message, { color: colors.mutedForeground }]}>{view.labels.loading}</Text>
-          </View>
-        ) : view.empty ? (
-          <View style={styles.state}>
-            <Text style={[styles.stateTitle, { color: colors.foreground }]}>{view.emptyTitle}</Text>
-            <Text style={[styles.hint, { color: colors.mutedForeground }]}>{view.emptyHint}</Text>
-          </View>
-        ) : view.hasData ? (
-          <View style={[styles.panel, { borderColor: colors.border, backgroundColor: colors.card }]}>
-            {view.rows.map((row) => (
-              <NotificationRow key={row.id} row={row} />
-            ))}
-          </View>
-        ) : null}
-        {view.showPagination ? <AppPagination pagination={view.pagination} /> : null}
+      <ScrollView>
+        <Column spacing={12} style={{ padding: 16, paddingBottom: 32 }}>
+          <Row spacing={8} alignment="center">
+            <Column spacing={2}>
+              <Text textStyle={{ color: colors.foreground, fontSize: 15, fontFamily: plusJakartaSans['600'] }}>{view.labels.title}</Text>
+              {view.unreadSummary ? (
+                <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{view.unreadSummary}</Text>
+              ) : null}
+            </Column>
+            <Spacer flexible />
+            <AppButton
+              label={view.labels.markAllRead}
+              variant="outline"
+              disabled={view.unread === null || view.unread === 0 || view.busy}
+              busy={view.busy}
+              onPress={view.markAllRead}
+            />
+          </Row>
+          <ChipRow options={view.filterOptions} value={view.filter} onChange={view.changeFilter} />
+          {view.actionError ? (
+            <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.actionError}</Text>
+          ) : null}
+          {view.error ? (
+            <StateBlock>
+              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.foreground, fontSize: 12, textAlign: 'center' }}>{view.labels.error}</Text>
+              <AppButton label={view.labels.retry} onPress={view.retry} />
+            </StateBlock>
+          ) : view.loading ? (
+            <StateBlock>
+              <LoadingSpinner color={colors.primary} />
+              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
+                {view.labels.loading}
+              </Text>
+            </StateBlock>
+          ) : view.empty ? (
+            <StateBlock>
+              <Text textStyle={{ color: colors.foreground, fontSize: 12, fontFamily: plusJakartaSans['600'], textAlign: 'center' }}>
+                {view.emptyTitle}
+              </Text>
+              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11, textAlign: 'center' }}>{view.emptyHint}</Text>
+            </StateBlock>
+          ) : view.hasData ? (
+            <Panel>
+              {view.rows.map((row) => (
+                <NotificationRow key={row.id} row={row} />
+              ))}
+            </Panel>
+          ) : null}
+          {view.showPagination ? <AppPagination pagination={view.pagination} /> : null}
+        </Column>
       </ScrollView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }

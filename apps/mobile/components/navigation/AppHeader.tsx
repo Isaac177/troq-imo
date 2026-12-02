@@ -1,44 +1,25 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Column, Row, Spacer, Text } from '@expo/ui';
 import AppButton from '@/components/common/AppButton';
+import Divider from '@/components/common/Divider';
 import { useAppHeader } from '@/hooks/navigation/useAppHeader';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
+import { plusJakartaSans } from '@/theme/typography';
 
 export default function AppHeader() {
   const view = useAppHeader();
   const colors = useThemeColors();
 
   return (
-    <View style={[styles.bar, { borderBottomColor: colors.border, backgroundColor: colors.background }]}>
-      <View style={styles.identity}>
-        <Text style={[styles.appName, { color: colors.foreground }]}>{view.appName}</Text>
-        <Text style={[styles.user, { color: colors.mutedForeground }]} numberOfLines={1}>
-          {view.signedInAs} {view.displayName}
-        </Text>
-      </View>
-      <AppButton label={view.signOutLabel} variant="outline" onPress={view.signOut} />
-    </View>
+    <Column spacing={0} style={{ width: '100%' }}>
+      <Row spacing={12} alignment="center" style={{ paddingHorizontal: 16, paddingVertical: 8 }}>
+        <Column spacing={1}>
+          <Text textStyle={{ color: colors.foreground, fontSize: 15, fontFamily: plusJakartaSans['600'] }}>{view.appName}</Text>
+          <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{view.userLine}</Text>
+        </Column>
+        <Spacer flexible />
+        <AppButton label={view.signOutLabel} variant="outline" onPress={view.signOut} />
+      </Row>
+      <Divider color={colors.border} />
+    </Column>
   );
 }
-
-const styles = StyleSheet.create({
-  bar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  identity: {
-    flex: 1,
-    gap: 1,
-  },
-  appName: {
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  user: {
-    fontSize: 11,
-  },
-});

@@ -10,7 +10,7 @@ use super::extract;
 use super::service_bulk;
 
 #[utoipa::path(
-    post, path = "/api/admin/offers/bulk-decision", operation_id = "admin_offers_bulk_decide", tag = "announcements",
+    post, path = "/api/admin/listings/bulk-decision", operation_id = "admin_offers_bulk_decide", tag = "announcements",
     request_body = BulkDecisionInput,
     responses((status = 200, body = Envelope<BulkDecisionResult>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
 )]

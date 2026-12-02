@@ -59,7 +59,7 @@ pub async fn effective(conn: &mut PgConnection, owner_id: &str) -> Result<Option
 
 pub async fn active_offer_count(conn: &mut PgConnection, owner_id: &str) -> Result<i64> {
     Ok(sqlx::query_scalar(
-        "SELECT COUNT(*) FROM offers WHERE owner_id = $1 AND status IN ('PENDING', 'LIVE', 'PAUSED')",
+        "SELECT COUNT(*) FROM listings WHERE owner_id = $1 AND status IN ('PENDING', 'LIVE', 'PAUSED')",
     )
     .bind(owner_id)
     .fetch_one(conn)

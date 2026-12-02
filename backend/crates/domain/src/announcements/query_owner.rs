@@ -3,54 +3,54 @@ use kernel::error::Result;
 use kernel::paging::PageRequest;
 use sqlx::{PgPool, Postgres, QueryBuilder, Transaction};
 
+use super::kind_conflict::kind_sql;
 use super::owner_view::OfferOwnerRow;
 use super::types::OwnerOfferQuery;
 use super::validators::{clean_search, escape_like};
 
-pub const COLUMNS: &str = r#"o.id, o.record_number, o.city_id, o.owner_id, o.property_id, o.offer_kind, o.status,
-    o.title_en, o.title_fr, o.description_en, o.description_fr, o.price_cdf, o.price_on_request, o.price_period,
-    o.area_sqm::float8 AS area_sqm, o.plot_area_sqm::float8 AS plot_area_sqm,
-    o.bedrooms, o.bathrooms, o.rooms, o.document_type, o.expires_at, o.published_at, o.paused_at,
+pub const COLUMNS: &str = r#"o.id, o.record_number, o.city_id, o.owner_id, o.property_id, o.status,
+    o.category_id, c.path AS category_path, o.listing_type, o.source_locale, o.price_model, o.price_cdf,
+    o.price_max_cdf, o.price_period, o.price_unit, o.region_id, rg.name_en AS region_name_en, rg.name_fr AS region_name_fr,
+    ST_Y(o.location::geometry) AS latitude, ST_X(o.location::geometry) AS longitude, o.location_precision,
+    o.contact_mode, o.attributes,
+    COALESCE((SELECT jsonb_agg(jsonb_build_object('locale', t.locale, 'title', t.title, 'description', t.description, 'origin', t.origin) ORDER BY t.locale)
+        FROM listing_translations t WHERE t.listing_id = o.id), '[]'::jsonb) AS translations,
+    o.title_en, o.title_fr, o.description_en, o.description_fr,
+    o.expires_at, o.published_at, o.paused_at,
     o.removed_at, o.reminder_sent_at, o.moderation_reason_code, o.moderation_guidance, o.version,
     o.created_at, o.updated_at,
     p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr,
-    COALESCE(o.property_type, p.property_type) AS property_type,
-    COALESCE(NULLIF(o.neighborhood, ''), p.neighborhood, '') AS neighborhood,
-    COALESCE(NULLIF(o.address_line, ''), p."addressLine", '') AS address_line,
-    COALESCE(o.latitude::float8, p.latitude::float8) AS latitude,
-    COALESCE(o.longitude::float8, p.longitude::float8) AS longitude,
-    CASE WHEN o.property_id IS NULL THEN o.amenities ELSE p.amenities END AS amenities,
-    COALESCE(NULLIF(o.house_rules_en, ''), p."houseRulesEn", '') AS house_rules_en,
-    COALESCE(NULLIF(o.house_rules_fr, ''), p."houseRulesFr", '') AS house_rules_fr,
-    COALESCE(o.pets_policy, p."petsPolicy") AS pets_policy,
-    COALESCE(o.smoking_policy, p."smokingPolicy") AS smoking_policy,
-    COALESCE(o.area_sqm::float8, p.area_sqm::float8) AS effective_area_sqm,
-    COALESCE(o.plot_area_sqm::float8, p.plot_area_sqm::float8) AS effective_plot_area_sqm,
-    COALESCE(o.bedrooms, p.bedrooms) AS effective_bedrooms,
-    COALESCE(o.bathrooms, p.bathrooms) AS effective_bathrooms,
-    COALESCE(o.rooms, p.rooms) AS effective_rooms,
-    COALESCE(o.document_type, p.document_type) AS effective_document_type,
-    (SELECT COUNT(*) FROM offer_media m WHERE m.offer_id = o.id AND m.status = 'READY') AS photo_count,
-    (SELECT COUNT(*) FROM offer_contact_reveals r WHERE r.offer_id = o.id) AS contact_count,
+    (SELECT COUNT(*) FROM listing_media m WHERE m.listing_id = o.id AND m.status = 'READY' AND m.processing_status <> 'FAILED') AS photo_count,
+    (SELECT COUNT(*) FROM listing_contact_reveals r WHERE r.listing_id = o.id) AS contact_count,
     conflict.id AS conflicting_offer_id,
-    conflict.offer_kind AS conflicting_offer_kind,
+    conflict.kind AS conflicting_offer_kind,
     conflict.status AS conflicting_offer_status,
     pending.id AS pending_revision_id,
     pending.version AS pending_revision_version,
     pending.created_at AS pending_revision_created_at"#;
 
-pub(super) const CONFLICT_JOIN: &str = r#" LEFT JOIN LATERAL (
-        SELECT b.id, b.offer_kind, b.status FROM offers b
-        WHERE b.property_id = o.property_id AND b.id <> o.id AND b.offer_kind <> o.offer_kind
+pub(super) const JOINS: &str = r#" LEFT JOIN stay_properties p ON p.id = o.property_id
+    LEFT JOIN categories c ON c.id = o.category_id
+    LEFT JOIN regions rg ON rg.id = o.region_id"#;
+
+pub(super) fn conflict_join() -> String {
+    format!(
+        r#" LEFT JOIN LATERAL (
+        SELECT b.id, {bkind} AS kind, b.status FROM listings b
+        WHERE b.property_id = o.property_id AND b.id <> o.id AND {bkind} <> {okind}
           AND b.status IN ('LIVE', 'PENDING', 'PAUSED')
         ORDER BY CASE b.status WHEN 'LIVE' THEN 0 WHEN 'PENDING' THEN 1 ELSE 2 END, b.updated_at DESC, b.id
         LIMIT 1
     ) conflict ON true
     LEFT JOIN LATERAL (
-        SELECT r.id, r.version, r.created_at FROM offer_revisions r
-        WHERE r.offer_id = o.id AND r.status = 'PENDING'
+        SELECT r.id, r.version, r.created_at FROM listing_revisions r
+        WHERE r.listing_id = o.id AND r.status = 'PENDING'
         LIMIT 1
-    ) pending ON true"#;
+    ) pending ON true"#,
+        bkind = kind_sql("b"),
+        okind = kind_sql("o")
+    )
+}
 
 pub async fn list(
     pool: &PgPool,
@@ -61,7 +61,7 @@ pub async fn list(
 ) -> Result<(Vec<OfferOwnerRow>, i64)> {
     let search = clean_search(query.q.as_deref());
     let mut total = QueryBuilder::<Postgres>::new(
-        "SELECT COUNT(*) FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id WHERE o.city_id = ",
+        "SELECT COUNT(*) FROM listings o LEFT JOIN stay_properties p ON p.id = o.property_id WHERE o.city_id = ",
     );
     total
         .push_bind(city.code())
@@ -70,8 +70,9 @@ pub async fn list(
     push_filters(&mut total, query, search);
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
 
+    let conflict = conflict_join();
     let mut items = QueryBuilder::<Postgres>::new(format!(
-        "SELECT {COLUMNS} FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.city_id = "
+        "SELECT {COLUMNS} FROM listings o {JOINS}{conflict} WHERE o.city_id = "
     ));
     items
         .push_bind(city.code())
@@ -100,10 +101,16 @@ fn push_filters(
             .push(" AND o.status = ")
             .push_bind(status.to_string());
     }
-    if let Some(kind) = query.offer_kind.as_deref() {
+    if let Some(listing_type) = query.listing_type.as_deref() {
         builder
-            .push(" AND o.offer_kind = ")
-            .push_bind(kind.to_string());
+            .push(" AND o.listing_type = ")
+            .push_bind(listing_type.to_string());
+    }
+    if let Some(category_id) = query.category_id.as_deref() {
+        builder
+            .push(" AND o.category_id IN (SELECT s.id FROM categories s JOIN categories r ON r.id = ")
+            .push_bind(category_id.to_string())
+            .push(" WHERE s.path = r.path OR s.path LIKE r.path || '/%')");
     }
     if let Some(property_id) = query.property_id.as_deref() {
         builder
@@ -130,7 +137,8 @@ pub async fn find_owned(
     owner_id: &str,
     offer_id: &str,
 ) -> Result<Option<OfferOwnerRow>> {
-    let sql = format!("SELECT {COLUMNS} FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.id = $1 AND o.owner_id = $2");
+    let conflict = conflict_join();
+    let sql = format!("SELECT {COLUMNS} FROM listings o {JOINS}{conflict} WHERE o.id = $1 AND o.owner_id = $2");
     Ok(sqlx::query_as::<_, OfferOwnerRow>(&sql)
         .bind(offer_id)
         .bind(owner_id)
@@ -139,7 +147,8 @@ pub async fn find_owned(
 }
 
 pub async fn find(pool: &PgPool, offer_id: &str) -> Result<Option<OfferOwnerRow>> {
-    let sql = format!("SELECT {COLUMNS} FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.id = $1");
+    let conflict = conflict_join();
+    let sql = format!("SELECT {COLUMNS} FROM listings o {JOINS}{conflict} WHERE o.id = $1");
     Ok(sqlx::query_as::<_, OfferOwnerRow>(&sql)
         .bind(offer_id)
         .fetch_optional(pool)
@@ -150,8 +159,9 @@ pub async fn lock(
     tx: &mut Transaction<'_, Postgres>,
     offer_id: &str,
 ) -> Result<Option<OfferOwnerRow>> {
+    let conflict = conflict_join();
     let sql = format!(
-        "SELECT {COLUMNS} FROM offers o LEFT JOIN stay_properties p ON p.id = o.property_id {CONFLICT_JOIN} WHERE o.id = $1 FOR UPDATE OF o"
+        "SELECT {COLUMNS} FROM listings o {JOINS}{conflict} WHERE o.id = $1 FOR UPDATE OF o"
     );
     Ok(sqlx::query_as::<_, OfferOwnerRow>(&sql)
         .bind(offer_id)
@@ -182,66 +192,9 @@ pub async fn owner_state_tx(
 
 pub use super::property_record::{property, property_tx};
 
-pub async fn kind_enabled(pool: &PgPool, city: City, kind: &str) -> Result<bool> {
-    Ok(sqlx::query_scalar::<_, bool>(
-        r#"SELECT EXISTS (SELECT 1 FROM offer_kinds k JOIN city_offer_kinds c ON c.offer_kind = k.code
-           WHERE k.code = $1 AND k.active AND c.city_id = $2 AND c.enabled)"#,
-    )
-    .bind(kind)
-    .bind(city.code())
-    .fetch_one(pool)
-    .await?)
-}
-
-pub async fn kind_enabled_tx(
-    tx: &mut Transaction<'_, Postgres>,
-    city: City,
-    kind: &str,
-) -> Result<bool> {
-    Ok(sqlx::query_scalar::<_, bool>(
-        r#"SELECT EXISTS (SELECT 1 FROM offer_kinds k JOIN city_offer_kinds c ON c.offer_kind = k.code
-           WHERE k.code = $1 AND k.active AND c.city_id = $2 AND c.enabled)"#,
-    )
-    .bind(kind)
-    .bind(city.code())
-    .fetch_one(&mut **tx)
-    .await?)
-}
-
-pub async fn kind_allowed_for_type(
-    pool: &PgPool,
-    property_type: Option<&str>,
-    kind: &str,
-) -> Result<bool> {
-    let Some(property_type) = property_type else {
-        return Ok(true);
-    };
-    Ok(sqlx::query_scalar::<_, bool>(
-        "SELECT EXISTS (SELECT 1 FROM property_type_offer_kinds WHERE property_type = $1 AND offer_kind = $2)",
-    )
-    .bind(property_type)
-    .bind(kind)
-    .fetch_one(pool)
-    .await?)
-}
-
-pub async fn kind_allowed_for_type_tx(
-    tx: &mut Transaction<'_, Postgres>,
-    property_type: &str,
-    kind: &str,
-) -> Result<bool> {
-    Ok(sqlx::query_scalar::<_, bool>(
-        "SELECT EXISTS (SELECT 1 FROM property_type_offer_kinds WHERE property_type = $1 AND offer_kind = $2)",
-    )
-    .bind(property_type)
-    .bind(kind)
-    .fetch_one(&mut **tx)
-    .await?)
-}
-
 pub async fn has_ready_photo(tx: &mut Transaction<'_, Postgres>, offer_id: &str) -> Result<bool> {
     Ok(sqlx::query_scalar::<_, bool>(
-        "SELECT EXISTS (SELECT 1 FROM offer_media WHERE offer_id = $1 AND status = 'READY' AND storage_key IS NOT NULL)",
+        "SELECT EXISTS (SELECT 1 FROM listing_media WHERE listing_id = $1 AND status = 'READY' AND processing_status <> 'FAILED' AND storage_key IS NOT NULL)",
     )
     .bind(offer_id)
     .fetch_one(&mut **tx)
@@ -255,11 +208,32 @@ pub async fn other_live(
     exclude_id: &str,
 ) -> Result<bool> {
     Ok(sqlx::query_scalar::<_, bool>(
-        "SELECT EXISTS (SELECT 1 FROM offers WHERE property_id = $1 AND offer_kind = $2 AND status = 'LIVE' AND id <> $3)",
+        &format!(
+            "SELECT EXISTS (SELECT 1 FROM listings WHERE property_id = $1 AND {kind} = $2 AND status = 'LIVE' AND id <> $3)",
+            kind = kind_sql("")
+        ),
     )
     .bind(property_id)
     .bind(kind)
     .bind(exclude_id)
     .fetch_one(&mut **tx)
     .await?)
+}
+
+pub async fn seller_type(conn: &mut sqlx::PgConnection, owner_id: &str) -> Result<String> {
+    Ok(sqlx::query_scalar::<_, String>("SELECT kind FROM owners WHERE id = $1")
+        .bind(owner_id)
+        .fetch_optional(&mut *conn)
+        .await?
+        .unwrap_or_else(|| "INDIVIDUAL".to_string()))
+}
+
+pub async fn ready_photo_count(conn: &mut sqlx::PgConnection, listing_id: &str) -> Result<i32> {
+    let count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM listing_media WHERE listing_id = $1 AND status = 'READY' AND processing_status <> 'FAILED' AND storage_key IS NOT NULL",
+    )
+    .bind(listing_id)
+    .fetch_one(&mut *conn)
+    .await?;
+    Ok(count as i32)
 }

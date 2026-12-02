@@ -1,4 +1,4 @@
-INSERT INTO offer_threads (id, city_id, offer_id, owner_id, buyer_user_id, created_at, last_message_at)
+INSERT INTO listing_threads (id, city_id, listing_id, owner_id, buyer_user_id, created_at, last_message_at)
 VALUES
     ('seed-othread-goma-house-himbi-goma-buyer-3', 'GOMA', 'seed-offer-goma-house-himbi', 'seed-owner-goma-lake', 'seed-user-goma-buyer-3', now() - interval '3 days', now() - interval '4000 minutes'),
     ('seed-othread-goma-house-himbi-goma-buyer-4', 'GOMA', 'seed-offer-goma-house-himbi', 'seed-owner-goma-lake', 'seed-user-goma-buyer-4', now() - interval '10 hours', now() - interval '10 hours'),
@@ -16,9 +16,9 @@ VALUES
     ('seed-othread-kin-studio-kintambo-kin-buyer-4', 'KIN', 'seed-offer-kin-studio-kintambo', 'seed-owner-kin-ngaliema', 'seed-user-kin-buyer-4', now() - interval '1000 minutes', now() - interval '1000 minutes'),
     ('seed-othread-kin-room-lemba-kin-buyer-6', 'KIN', 'seed-offer-kin-room-lemba', 'seed-owner-kin-river', 'seed-user-kin-buyer-6', now() - interval '500 minutes', now() - interval '450 minutes'),
     ('seed-othread-kin-house-bandal-kin-buyer-5', 'KIN', 'seed-offer-kin-house-bandal', 'seed-owner-kin-ngaliema', 'seed-user-kin-buyer-5', now() - interval '2000 minutes', now() - interval '2000 minutes')
-ON CONFLICT (offer_id, buyer_user_id) DO NOTHING;
+ON CONFLICT (listing_id, buyer_user_id) DO NOTHING;
 
-INSERT INTO offer_messages (id, thread_id, sender_role, sender_user_id, body, created_at, read_at)
+INSERT INTO listing_messages (id, thread_id, sender_role, sender_user_id, body, created_at, read_at)
 VALUES
     ('seed-omsg-goma-house-himbi-goma-buyer-3-1', 'seed-othread-goma-house-himbi-goma-buyer-3', 'BUYER', 'seed-user-goma-buyer-3',
      'Bonjour, la maison de Himbi est-elle toujours disponible ? Je peux la visiter samedi.', now() - interval '3 days', now() - interval '4290 minutes'),

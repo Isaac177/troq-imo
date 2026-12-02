@@ -8,6 +8,8 @@ pub fn public(product: &Product) -> Router<Kernel> {
         .merge(domain::identity::public_routes::<Kernel>())
         .merge(domain::owners::public_routes::<Kernel>())
         .merge(domain::announcements::public_routes::<Kernel>())
+        .merge(domain::locations::public_routes::<Kernel>())
+        .merge(domain::catalog::public_routes::<Kernel>())
         .merge(domain::devices::public_routes::<Kernel>())
         .merge(domain::properties::public_routes::<Kernel>())
         .merge(domain::notifications::public_routes::<Kernel>());
@@ -75,6 +77,8 @@ pub fn admin(product: &Product) -> Router<Kernel> {
         .merge(domain::identity::admin_routes::<Kernel>())
         .merge(domain::owners::admin_routes::<Kernel>())
         .merge(domain::announcements::admin_routes::<Kernel>())
+        .merge(domain::locations::admin_routes::<Kernel>())
+        .merge(domain::catalog::admin_routes::<Kernel>())
         .merge(domain::plans::admin_routes::<Kernel>())
         .merge(domain::properties::admin_routes::<Kernel>())
         .merge(domain::chat::admin_routes::<Kernel>())
@@ -98,6 +102,9 @@ pub fn documents(product: &Product) -> Vec<OpenApi> {
     let mut documents = vec![
         domain::notifications::openapi(),
         domain::announcements::openapi(),
+        domain::announcements::search_core::openapi(),
+        domain::locations::openapi(),
+        domain::catalog::openapi(),
         domain::devices::openapi(),
         domain::chat::openapi(),
         domain::profile_images::openapi(),

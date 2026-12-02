@@ -44,6 +44,7 @@ macro_rules! string_id {
 string_id!(UserId);
 string_id!(OwnerId);
 string_id!(PropertyId);
+string_id!(CategoryId);
 
 #[cfg(test)]
 mod tests {

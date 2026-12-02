@@ -3,7 +3,7 @@ use kernel::numbering::{format_for_city_code, NumberScope};
 use serde::Serialize;
 use utoipa::ToSchema;
 
-use super::owner_view::OfferOwnerView;
+use super::owner_view::{OfferOwnerView, PriceView};
 use super::public_view::OfferPhotoView;
 use super::types::cdf_optional;
 
@@ -14,22 +14,28 @@ pub struct AdminOfferRow {
     pub city_id: String,
     pub owner_id: String,
     pub property_id: Option<String>,
-    pub offer_kind: String,
     pub status: String,
+    pub category_id: Option<String>,
+    pub category_path: Option<String>,
+    pub category_name_en: Option<String>,
+    pub category_name_fr: Option<String>,
+    pub listing_type: Option<String>,
     pub title_en: String,
     pub title_fr: String,
+    pub title: String,
+    pub price_model: Option<String>,
     pub price_cdf: Option<i64>,
-    pub price_on_request: bool,
+    pub price_max_cdf: Option<i64>,
     pub price_period: String,
+    pub price_unit: Option<String>,
     pub property_name_en: String,
     pub property_name_fr: String,
-    pub property_type: Option<String>,
-    pub neighborhood: String,
     pub owner_name: String,
     pub owner_status: String,
     pub photo_count: i64,
     pub open_reports: i64,
     pub moderation_reason_code: Option<String>,
+    pub moderation_flags: serde_json::Value,
     pub version: i32,
     pub published_at: Option<DateTime<Utc>>,
     pub expires_at: Option<DateTime<Utc>>,
@@ -48,23 +54,26 @@ pub struct AdminOfferItem {
     pub city: String,
     pub owner_id: String,
     pub property_id: Option<String>,
-    pub offer_kind: String,
     pub status: String,
+    pub category_id: Option<String>,
+    pub category_path: Option<String>,
+    pub category_name_en: Option<String>,
+    pub category_name_fr: Option<String>,
+    pub listing_type: Option<String>,
+    pub title: String,
     pub title_en: String,
     pub title_fr: String,
-    pub price: Option<String>,
-    pub price_on_request: bool,
-    pub price_period: String,
+    pub price: PriceView,
     pub property_name_en: String,
     pub property_name_fr: String,
-    pub property_type: Option<String>,
-    pub neighborhood: String,
     pub owner_name: String,
     pub owner_status: String,
     pub photo_count: i64,
     pub open_reports: i64,
     pub cover_photo_url: Option<String>,
     pub moderation_reason_code: Option<String>,
+    #[schema(value_type = Object)]
+    pub moderation_flags: serde_json::Value,
     pub version: i32,
     pub published_at: Option<DateTime<Utc>>,
     pub expires_at: Option<DateTime<Utc>>,
@@ -84,23 +93,31 @@ impl From<AdminOfferRow> for AdminOfferItem {
             city: row.city_id,
             owner_id: row.owner_id,
             property_id: row.property_id,
-            offer_kind: row.offer_kind,
             status: row.status,
+            category_id: row.category_id,
+            category_path: row.category_path,
+            category_name_en: row.category_name_en,
+            category_name_fr: row.category_name_fr,
+            listing_type: row.listing_type,
+            title: row.title,
             title_en: row.title_en,
             title_fr: row.title_fr,
-            price: cdf_optional(row.price_cdf),
-            price_on_request: row.price_on_request,
-            price_period: row.price_period,
+            price: PriceView {
+                model: row.price_model,
+                cdf: cdf_optional(row.price_cdf),
+                max_cdf: cdf_optional(row.price_max_cdf),
+                period: row.price_period,
+                unit: row.price_unit,
+            },
             property_name_en: row.property_name_en,
             property_name_fr: row.property_name_fr,
-            property_type: row.property_type,
-            neighborhood: row.neighborhood,
             owner_name: row.owner_name,
             owner_status: row.owner_status,
             photo_count: row.photo_count,
             open_reports: row.open_reports,
             cover_photo_url: None,
             moderation_reason_code: row.moderation_reason_code,
+            moderation_flags: row.moderation_flags,
             version: row.version,
             published_at: row.published_at,
             expires_at: row.expires_at,
@@ -142,7 +159,7 @@ pub struct AdminStatusCount {
 #[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AdminKindSummary {
-    pub offer_kind: String,
+    pub listing_type: String,
     pub total: i64,
     pub live: i64,
     pub pending: i64,
@@ -157,7 +174,7 @@ pub struct AdminKindSummary {
 #[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AdminOffersSummary {
-    pub by_kind: Vec<AdminKindSummary>,
+    pub by_listing_type: Vec<AdminKindSummary>,
     pub by_status: Vec<AdminStatusCount>,
     pub reports_open: i64,
 }
@@ -165,7 +182,9 @@ pub struct AdminOffersSummary {
 #[derive(Debug, sqlx::FromRow)]
 pub struct AdminReportRow {
     pub id: String,
+    #[sqlx(rename = "listing_id")]
     pub offer_id: String,
+    pub category_id: Option<String>,
     pub offer_title_en: String,
     pub offer_title_fr: String,
     pub offer_status: String,
@@ -201,6 +220,7 @@ pub struct OfferReportDecision {
 pub struct AdminReportItem {
     pub id: String,
     pub offer_id: String,
+    pub category_id: Option<String>,
     pub offer_title_en: String,
     pub offer_title_fr: String,
     pub offer_status: String,
@@ -223,6 +243,7 @@ impl From<AdminReportRow> for AdminReportItem {
         Self {
             id: row.id,
             offer_id: row.offer_id,
+            category_id: row.category_id,
             offer_title_en: row.offer_title_en,
             offer_title_fr: row.offer_title_fr,
             offer_status: row.offer_status,

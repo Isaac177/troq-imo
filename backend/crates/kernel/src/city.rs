@@ -1,57 +1,104 @@
 use std::fmt;
+use std::hash::{Hash, Hasher};
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use sqlx::PgPool;
 
+use crate::city_registry::{self, Bounds, CityInfo, GOMA_INFO, KIN_INFO};
 use crate::error::codes::CITY_UNSUPPORTED;
 use crate::error::{Error, Result};
 
-#[derive(Debug, PartialEq, Eq, Hash)]
-pub struct CityInfo {
-    pub code: &'static str,
-    pub name: &'static str,
-    pub timezone: &'static str,
+#[derive(Debug, Clone, Copy)]
+pub struct City(&'static CityInfo);
+
+impl PartialEq for City {
+    fn eq(&self, other: &Self) -> bool {
+        self.0.code == other.0.code
+    }
 }
 
-const GOMA_INFO: CityInfo = CityInfo {
-    code: "GOMA",
-    name: "Goma",
-    timezone: "Africa/Lubumbashi",
-};
+impl Eq for City {}
 
-const KIN_INFO: CityInfo = CityInfo {
-    code: "KIN",
-    name: "Kinshasa",
-    timezone: "Africa/Kinshasa",
-};
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct City(&'static CityInfo);
+impl Hash for City {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.0.code.hash(state);
+    }
+}
 
 impl City {
     pub const GOMA: City = City(&GOMA_INFO);
     pub const KIN: City = City(&KIN_INFO);
     pub const ALL: [City; 2] = [City::KIN, City::GOMA];
 
+    fn info(self) -> &'static CityInfo {
+        city_registry::find(self.0.code).unwrap_or(self.0)
+    }
+
     pub fn code(self) -> &'static str {
         self.0.code
     }
 
     pub fn name(self) -> &'static str {
-        self.0.name
+        self.info().name
+    }
+
+    pub fn name_fr(self) -> &'static str {
+        self.info().name_fr
+    }
+
+    pub fn name_in(self, language: &str) -> &'static str {
+        if language.eq_ignore_ascii_case("fr") {
+            self.name_fr()
+        } else {
+            self.name()
+        }
     }
 
     pub fn timezone(self) -> &'static str {
-        self.0.timezone
+        self.info().timezone
+    }
+
+    pub fn country_code(self) -> &'static str {
+        self.info().country_code
+    }
+
+    pub fn default_language(self) -> &'static str {
+        self.info().default_language
+    }
+
+    pub fn is_active(self) -> bool {
+        self.info().active
+    }
+
+    pub fn center(self) -> Option<(f64, f64)> {
+        self.info().center
+    }
+
+    pub fn bounds(self) -> Option<Bounds> {
+        self.info().bounds
+    }
+
+    pub async fn load(pool: &PgPool) -> anyhow::Result<usize> {
+        city_registry::load(pool).await
+    }
+
+    pub fn all() -> Vec<City> {
+        city_registry::snapshot()
+            .into_iter()
+            .filter(|info| info.active)
+            .map(City)
+            .collect()
+    }
+
+    pub fn every() -> Vec<City> {
+        city_registry::snapshot().into_iter().map(City).collect()
     }
 
     pub fn from_code(value: &str) -> Result<Self> {
         let code = value.trim().to_ascii_uppercase();
-        City::ALL
-            .into_iter()
-            .find(|city| city.code() == code)
-            .ok_or_else(|| {
-                Error::bad_request(CITY_UNSUPPORTED).with_params(serde_json::json!({ "city": code }))
-            })
+        city_registry::find(&code).map(City).ok_or_else(|| {
+            Error::bad_request(CITY_UNSUPPORTED).with_params(serde_json::json!({ "city": code }))
+        })
     }
 }
 
@@ -125,5 +172,28 @@ mod tests {
     fn serialises_as_the_code() {
         assert_eq!(serde_json::to_string(&City::GOMA).unwrap(), "\"GOMA\"");
         assert_eq!(serde_json::from_str::<City>("\"kin\"").unwrap(), City::KIN);
+    }
+
+    #[test]
+    fn handles_compare_by_code() {
+        let parsed = City::from_code("goma").unwrap();
+        assert_eq!(parsed, City::GOMA);
+        let mut set = std::collections::HashSet::new();
+        set.insert(parsed);
+        assert!(set.contains(&City::GOMA));
+        assert!(!set.contains(&City::KIN));
+    }
+
+    #[test]
+    fn names_follow_the_language() {
+        assert_eq!(City::KIN.name_in("fr"), City::KIN.name_fr());
+        assert_eq!(City::KIN.name_in("en"), City::KIN.name());
+    }
+
+    #[test]
+    fn active_cities_include_the_built_in_pair_before_loading() {
+        let codes: Vec<&str> = City::all().into_iter().map(City::code).collect();
+        assert!(codes.contains(&"GOMA") && codes.contains(&"KIN"));
+        assert!(City::GOMA.is_active());
     }
 }

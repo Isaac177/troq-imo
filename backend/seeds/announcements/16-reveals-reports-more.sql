@@ -1,4 +1,4 @@
-INSERT INTO offer_contact_reveals (id, city_id, offer_id, user_id, revealed_at)
+INSERT INTO listing_contact_reveals (id, city_id, listing_id, user_id, revealed_at)
 VALUES
     ('seed-reveal-goma-house-himbi-1', 'GOMA', 'seed-offer-goma-house-himbi', 'seed-user-goma-buyer-3', now() - interval '7 hours'),
     ('seed-reveal-goma-house-himbi-2', 'GOMA', 'seed-offer-goma-house-himbi', 'seed-user-goma-buyer-4', now() - interval '13 hours'),
@@ -21,8 +21,8 @@ VALUES
     ('seed-reveal-kin-room-lemba-2', 'KIN', 'seed-offer-kin-room-lemba', 'seed-user-kin-buyer-5', now() - interval '13 hours')
 ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO offer_reports
-    (id, city_id, offer_id, reporter_user_id, reason_code, note, status, resolved_by, resolved_at, created_at)
+INSERT INTO listing_reports
+    (id, city_id, listing_id, reporter_user_id, reason_code, note, status, resolved_by, resolved_at, created_at)
 VALUES
     ('seed-oreport-goma-plot-ndosho-sold', 'GOMA', 'seed-offer-goma-plot-ndosho', 'seed-user-goma-buyer-4', 'SOLD',
      'The owner told me the plot was sold last week.', 'OPEN', NULL, NULL, now() - interval '5 hours'),

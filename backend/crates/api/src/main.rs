@@ -42,6 +42,7 @@ async fn run() -> anyhow::Result<()> {
     let cors = cors::layer(&config.cors_allowed_origins)?;
     let kernel = Kernel::connect(config, Arc::new(directory::ClosedDirectory)).await?;
     kernel::migrations::apply_on_start(kernel.db.pool()).await?;
+    let kernel = kernel.with_loaded_cities().await?;
     let directory = Arc::new(domain::identity::IdentityDirectory::new(kernel.db.pool().clone()));
     let kernel = kernel.with_directory(directory);
     tokio::spawn(kernel::realtime::listen(kernel.db.pool().clone(), kernel.hub.clone()));

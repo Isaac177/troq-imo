@@ -1,5 +1,5 @@
-INSERT INTO offer_media
-    (id, offer_id, position, is_cover, alt_en, alt_fr, storage_key, file_name, mime_type, size_bytes, status, created_at)
+INSERT INTO listing_media
+    (id, listing_id, position, is_cover, alt_en, alt_fr, storage_key, file_name, mime_type, size_bytes, status, created_at)
 VALUES
     ('seed-omedia-kin-apartment-gombe-1', 'seed-offer-kin-apartment-gombe', 1, TRUE,
      'Bright living room', 'Salon lumineux',

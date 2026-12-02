@@ -57,6 +57,7 @@ pub struct LinkState {
 #[derive(Debug, Serialize, sqlx::FromRow, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct DeviceOfferRef {
+    #[sqlx(rename = "listing_id")]
     pub offer_id: String,
     pub offer_kind: String,
     pub city: String,

@@ -8,6 +8,13 @@ use utoipa::ToSchema;
 use super::messages::OFFER_KIND_CONFLICT;
 use super::types::{LIVE, PAUSED, PENDING};
 
+pub fn kind_sql(alias: &str) -> String {
+    let prefix = if alias.is_empty() { String::new() } else { format!("{alias}.") };
+    format!(
+        "COALESCE({prefix}offer_kind, CASE {prefix}listing_type WHEN 'SELL' THEN 'sale' WHEN 'RENT_LONG' THEN 'rent_long' WHEN 'RENT_SHORT' THEN 'rent_nightly' END)"
+    )
+}
+
 pub const OCCUPYING_STATUSES: [&str; 3] = [LIVE, PENDING, PAUSED];
 
 #[derive(Debug, Clone, Serialize, ToSchema)]
@@ -52,11 +59,14 @@ pub async fn find_in_tx(
     exclude_id: &str,
 ) -> Result<Option<KindConflict>> {
     let row: Option<(String, String, String)> = sqlx::query_as(
-        r#"SELECT id, offer_kind, status FROM offers
-           WHERE property_id = $1 AND offer_kind <> $2 AND id <> $3
-             AND status = ANY($4)
-           ORDER BY CASE status WHEN 'LIVE' THEN 0 WHEN 'PENDING' THEN 1 ELSE 2 END, updated_at DESC, id
-           LIMIT 1"#,
+        &format!(
+            "SELECT id, {kind} AS offer_kind, status FROM listings
+             WHERE property_id = $1 AND {kind} <> $2 AND id <> $3
+               AND status = ANY($4)
+             ORDER BY CASE status WHEN 'LIVE' THEN 0 WHEN 'PENDING' THEN 1 ELSE 2 END, updated_at DESC, id
+             LIMIT 1",
+            kind = kind_sql("")
+        ),
     )
     .bind(property_id)
     .bind(kind)
@@ -91,11 +101,14 @@ pub async fn early_check(
     exclude_id: &str,
 ) -> Result<Option<KindConflict>> {
     let row: Option<(String, String, String)> = sqlx::query_as(
-        r#"SELECT id, offer_kind, status FROM offers
-           WHERE property_id = $1 AND offer_kind <> $2 AND id <> $3
-             AND status = ANY($4)
-           ORDER BY CASE status WHEN 'LIVE' THEN 0 WHEN 'PENDING' THEN 1 ELSE 2 END, updated_at DESC, id
-           LIMIT 1"#,
+        &format!(
+            "SELECT id, {kind} AS offer_kind, status FROM listings
+             WHERE property_id = $1 AND {kind} <> $2 AND id <> $3
+               AND status = ANY($4)
+             ORDER BY CASE status WHEN 'LIVE' THEN 0 WHEN 'PENDING' THEN 1 ELSE 2 END, updated_at DESC, id
+             LIMIT 1",
+            kind = kind_sql("")
+        ),
     )
     .bind(property_id)
     .bind(kind)
@@ -126,8 +139,11 @@ pub async fn availability(
     .fetch_all(pool)
     .await?;
     let rows: Vec<(String, String, String)> = sqlx::query_as(
-        r#"SELECT offer_kind, id, status FROM offers
-           WHERE property_id = $1 AND owner_id = $2 AND status = ANY($3)"#,
+&format!(
+            "SELECT {kind} AS offer_kind, id, status FROM listings
+             WHERE property_id = $1 AND owner_id = $2 AND status = ANY($3) AND {kind} IS NOT NULL",
+            kind = kind_sql("")
+        ),
     )
     .bind(property_id)
     .bind(owner_id)

@@ -2,7 +2,7 @@ use chrono::Duration;
 use kernel::error::{Error, ErrorCode, Result};
 use sqlx::PgPool;
 
-use super::queries;
+use super::{engagement_queries, queries, ranking_queries};
 use super::scope::Scope;
 use super::tips::{self, TipInput};
 use super::types::{AnalyticsBucket, AnalyticsDay, AnalyticsOwner, AnalyticsPost, AnalyticsProperty, AnalyticsTotals, AnalyticsView};
@@ -11,10 +11,6 @@ pub const ANALYTICS_INVALID_RANGE: ErrorCode = ErrorCode::new("ANALYTICS_INVALID
 pub const ANALYTICS_POST_NOT_FOUND: ErrorCode = ErrorCode::new("ANALYTICS_POST_NOT_FOUND");
 
 const RANGES: [u32; 4] = [7, 14, 30, 90];
-const SOURCE: &str = "COALESCE(e.source, 'DIRECT')";
-const DEVICE: &str = "COALESCE(e.device, 'DESKTOP')";
-const HOUR: &str = "(EXTRACT(HOUR FROM e.created_at AT TIME ZONE $5::text))::int::text";
-const WEEKDAY: &str = "(EXTRACT(ISODOW FROM e.created_at AT TIME ZONE $5::text))::int::text";
 
 pub struct Target<'a> {
     pub city: &'a str,
@@ -25,13 +21,13 @@ pub struct Target<'a> {
 }
 
 async fn totals(pool: &PgPool, scope: &Scope<'_>) -> Result<AnalyticsTotals> {
-    let base = queries::sessions(pool, scope).await?;
+    let base = engagement_queries::sessions(pool, scope).await?;
     Ok(AnalyticsTotals {
         impressions: base.impressions,
         views: base.views,
         clicked: base.clicked,
         visitors: base.visitors,
-        returning_visitors: queries::returning(pool, scope).await?,
+        returning_visitors: engagement_queries::returning(pool, scope).await?,
         engaged: base.engaged,
         bounced: base.bounced,
         avg_dwell_seconds: base.avg_dwell_seconds,
@@ -66,17 +62,17 @@ pub async fn build(pool: &PgPool, target: Target<'_>, days: Option<u32>) -> Resu
         }
     }
 
-    let posts = queries::posts(pool, &current).await?;
-    let owners = if target.owner_id.is_none() && target.property_id.is_none() && offer_id.is_none() { queries::owners(pool, &current).await? } else { Vec::new() };
-    let properties = if target.property_id.is_none() && offer_id.is_none() { queries::properties(pool, &current).await? } else { Vec::new() };
+    let posts = ranking_queries::posts(pool, &current).await?;
+    let owners = if target.owner_id.is_none() && target.property_id.is_none() && offer_id.is_none() { ranking_queries::owners(pool, &current).await? } else { Vec::new() };
+    let properties = if target.property_id.is_none() && offer_id.is_none() { ranking_queries::properties(pool, &current).await? } else { Vec::new() };
     let current_totals = totals(pool, &current).await?;
     let previous_totals = totals(pool, &earlier).await?;
-    let devices = queries::views_by(pool, &current, DEVICE).await?;
-    let hours = by_number(queries::views_by(pool, &current, HOUR).await?);
-    let weekdays = by_number(queries::views_by(pool, &current, WEEKDAY).await?);
-    let sources = queries::views_by(pool, &current, SOURCE).await?;
+    let devices = engagement_queries::views_by_device(pool, &current).await?;
+    let hours = by_number(engagement_queries::views_by_hour(pool, &current).await?);
+    let weekdays = by_number(engagement_queries::views_by_weekday(pool, &current).await?);
+    let sources = engagement_queries::views_by_source(pool, &current).await?;
     let live = queries::live_facts(pool, &current).await?;
-    let series = queries::series(pool, &current)
+    let series = engagement_queries::series(pool, &current)
         .await?
         .into_iter()
         .map(|(day, impressions, views, contacts, inquiries)| AnalyticsDay { day, impressions, views, contacts, inquiries })

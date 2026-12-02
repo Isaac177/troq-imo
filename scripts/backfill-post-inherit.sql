@@ -8,10 +8,10 @@ SELECT o.id,
        (o.bathrooms IS NOT NULL AND o.bathrooms = p.bathrooms) AS clear_bathrooms,
        (o.rooms IS NOT NULL AND o.rooms = p.rooms) AS clear_rooms,
        (o.document_type IS NOT NULL AND o.document_type = p.document_type) AS clear_document_type
-FROM offers o
+FROM listings o
 JOIN stay_properties p ON p.id = o.property_id AND p."operatorId" = o.owner_id;
 
-UPDATE offers o
+UPDATE listings o
 SET area_sqm = CASE WHEN plan.clear_area THEN NULL ELSE o.area_sqm END,
     plot_area_sqm = CASE WHEN plan.clear_plot_area THEN NULL ELSE o.plot_area_sqm END,
     bedrooms = CASE WHEN plan.clear_bedrooms THEN NULL ELSE o.bedrooms END,

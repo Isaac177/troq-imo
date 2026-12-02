@@ -7,10 +7,15 @@ use serde_json::json;
 
 use super::media_queries;
 use super::queries;
-use super::readiness;
 use super::view::OfferRevisionView;
 use super::{service, OfferRevisionDecisionInput};
 use crate::announcements::events;
+use crate::announcements::kind_conflict;
+use crate::announcements::listing_content::exclusivity_kind;
+use crate::announcements::listing_ready::{prepare, CheckContext};
+use crate::announcements::listing_rows::{load_content, replace_index, write_content, Target};
+use crate::announcements::owner_view::OfferOwnerRow;
+use crate::announcements::query_owner;
 use crate::announcements::messages::{OFFER_INVALID_STATUS, OFFER_REVISION_NOT_PENDING};
 use crate::announcements::service_scope::{admin_offer, ensure_version, locked_admin_offer};
 use crate::announcements::types::LIVE;
@@ -53,47 +58,36 @@ fn revision_event_data(
 }
 
 async fn apply_content(
+    pool: &sqlx::PgPool,
     tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
-    offer_id: &str,
-    revision: &super::view::OfferRevisionRow,
+    actor: &Actor,
+    offer: &OfferOwnerRow,
+    revision_id: &str,
 ) -> Result<()> {
-    sqlx::query(
-        r#"UPDATE offers SET title_en = $2, title_fr = $3, description_en = $4, description_fr = $5,
-           price_cdf = $6, price_on_request = $7, area_sqm = $8::float8, plot_area_sqm = $9::float8,
-           bedrooms = $10::smallint, bathrooms = $11::smallint, rooms = $12::smallint, document_type = $13,
-           offer_kind = $14, price_period = $15, property_type = $16, neighborhood = $17, address_line = $18,
-           latitude = $19::float8, longitude = $20::float8, amenities = $21, house_rules_en = $22,
-           house_rules_fr = $23, pets_policy = $24, smoking_policy = $25,
-           version = version + 1, updated_at = now() WHERE id = $1"#,
+    let content = load_content(tx, Target::Revision, revision_id).await?;
+    let seller_type = query_owner::seller_type(tx, &offer.owner_id).await?;
+    let photo_count = media_queries::ready_count(tx, revision_id).await? as i32;
+    let ctx = CheckContext { seller_type: &seller_type, photo_count, publishing: true };
+    let prepared = prepare(pool, actor.city, content, ctx).await?;
+    if let (Some(property_id), Some(kind)) = (
+        offer.property_id.as_deref(),
+        exclusivity_kind(prepared.content.listing_type.as_deref()),
+    ) {
+        kind_conflict::ensure_exclusive(tx, property_id, kind, &offer.id).await?;
+    }
+    write_content(
+        tx,
+        Target::Listing,
+        &offer.id,
+        &prepared.content,
+        Some(prepared.schema.rules.contact_mode.as_str()),
     )
-    .bind(offer_id)
-    .bind(&revision.title_en)
-    .bind(&revision.title_fr)
-    .bind(&revision.description_en)
-    .bind(&revision.description_fr)
-    .bind(revision.price_cdf)
-    .bind(revision.price_on_request)
-    .bind(revision.area_sqm)
-    .bind(revision.plot_area_sqm)
-    .bind(revision.bedrooms)
-    .bind(revision.bathrooms)
-    .bind(revision.rooms)
-    .bind(revision.document_type.as_deref())
-    .bind(&revision.offer_kind)
-    .bind(validators::period_for(&revision.offer_kind))
-    .bind(revision.property_type.as_deref())
-    .bind(&revision.neighborhood)
-    .bind(&revision.address_line)
-    .bind(revision.latitude)
-    .bind(revision.longitude)
-    .bind(&revision.amenities)
-    .bind(&revision.house_rules_en)
-    .bind(&revision.house_rules_fr)
-    .bind(revision.pets_policy.as_deref())
-    .bind(revision.smoking_policy.as_deref())
-    .execute(&mut **tx)
     .await?;
-    Ok(())
+    sqlx::query("UPDATE listings SET version = version + 1, updated_at = now() WHERE id = $1")
+        .bind(&offer.id)
+        .execute(&mut **tx)
+        .await?;
+    replace_index(tx, &offer.id).await
 }
 
 async fn replace_media(
@@ -104,19 +98,19 @@ async fn replace_media(
     let rows = sqlx::query_as::<_, super::view::RevisionMediaRow>(
         r#"SELECT id, revision_id, live_media_id, position, is_cover, alt_en, alt_fr, file_name, mime_type,
                   size_bytes, status, source_property_media_id, storage_key
-           FROM offer_revision_media WHERE revision_id = $1 ORDER BY position, id"#,
+           FROM listing_revision_media WHERE revision_id = $1 ORDER BY position, id"#,
     )
     .bind(revision_id)
     .fetch_all(&mut **tx)
     .await?;
-    sqlx::query("DELETE FROM offer_media WHERE offer_id = $1")
+    sqlx::query("DELETE FROM listing_media WHERE listing_id = $1")
         .bind(offer_id)
         .execute(&mut **tx)
         .await?;
     for (index, row) in rows.iter().enumerate() {
         let id = row.live_media_id.clone().unwrap_or_else(|| row.id.clone());
         sqlx::query(
-            r#"INSERT INTO offer_media (id, offer_id, position, is_cover, alt_en, alt_fr, file_name, mime_type,
+            r#"INSERT INTO listing_media (id, listing_id, position, is_cover, alt_en, alt_fr, file_name, mime_type,
                size_bytes, status, storage_key, source_property_media_id)
                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)"#,
         )
@@ -169,8 +163,7 @@ pub async fn decide(
             .with_params(json!({ "status": offer.status, "allowed": [LIVE] })));
     }
     if decision == Decision::Approve {
-        readiness::ensure_revision_ready(&mut tx, &offer, &revision, actor.city).await?;
-        apply_content(&mut tx, offer_id, &revision).await?;
+        apply_content(pool, &mut tx, actor, &offer, revision_id).await?;
         replace_media(&mut tx, offer_id, revision_id).await?;
         queries::decide(
             &mut tx,

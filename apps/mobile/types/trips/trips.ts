@@ -9,7 +9,7 @@ export type TripTab = 'all' | 'pending' | 'upcoming' | 'active' | 'past' | 'canc
 export type TripRowModel = {
   id: string;
   last: boolean;
-  number: number;
+  number: string;
   name: string;
   unit: string;
   status: string;

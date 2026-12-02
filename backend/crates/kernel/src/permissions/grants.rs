@@ -1,12 +1,13 @@
 use serde::{Deserialize, Serialize};
 
-use crate::ids::{OwnerId, PropertyId};
+use crate::ids::{CategoryId, OwnerId, PropertyId};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Scope {
     Platform,
     Owner(OwnerId),
     Property(PropertyId),
+    Category(CategoryId),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -46,11 +47,19 @@ impl Grant {
         }
     }
 
+    pub fn category(permission: &str, category_id: &str) -> Self {
+        Self {
+            permission: permission.to_string(),
+            scope: Scope::Category(CategoryId::new(category_id)),
+        }
+    }
+
     pub fn from_row(row: GrantRow) -> Option<Self> {
         let scope = match (row.scope_type.as_str(), row.scope_id) {
             ("PLATFORM", _) => Scope::Platform,
             ("OWNER", Some(id)) => Scope::Owner(OwnerId::new(id)),
             ("PROPERTY", Some(id)) => Scope::Property(PropertyId::new(id)),
+            ("CATEGORY", Some(id)) => Scope::Category(CategoryId::new(id)),
             _ => return None,
         };
         Some(Self {
@@ -60,10 +69,24 @@ impl Grant {
     }
 
     pub fn covers(&self, owner_id: Option<&str>, property_id: Option<&str>) -> bool {
+        self.covers_scoped(owner_id, property_id, &[])
+    }
+
+    pub fn covers_category(&self, category_path_ids: &[&str]) -> bool {
+        self.covers_scoped(None, None, category_path_ids)
+    }
+
+    pub fn covers_scoped(
+        &self,
+        owner_id: Option<&str>,
+        property_id: Option<&str>,
+        category_path_ids: &[&str],
+    ) -> bool {
         match &self.scope {
             Scope::Platform => true,
             Scope::Owner(scope) => owner_id == Some(scope.as_str()),
             Scope::Property(scope) => property_id == Some(scope.as_str()),
+            Scope::Category(scope) => category_path_ids.contains(&scope.as_str()),
         }
     }
 }
@@ -91,6 +114,24 @@ mod tests {
     #[test]
     fn platform_grant_covers_everything() {
         assert!(Grant::platform(PROPERTIES_READ).covers(None, None));
+    }
+
+    #[test]
+    fn category_grant_covers_the_category_and_its_descendants() {
+        let grant = Grant::category(PROPERTIES_READ, "cat-vehicles");
+        assert!(grant.covers_category(&["cat-vehicles"]));
+        assert!(grant.covers_category(&["cat-vehicles", "cat-vehicles-cars", "cat-vehicles-cars-cars-used"]));
+        assert!(!grant.covers_category(&["cat-parts", "cat-parts-car-parts"]));
+        assert!(!grant.covers_category(&[]));
+        assert!(!grant.covers(Some("owner-a"), Some("prop-a")));
+    }
+
+    #[test]
+    fn category_rows_parse_and_other_scopes_ignore_categories() {
+        let row = GrantRow { permission: PROPERTIES_READ.into(), scope_type: "CATEGORY".into(), scope_id: Some("cat-jobs".into()) };
+        assert_eq!(Grant::from_row(row), Some(Grant::category(PROPERTIES_READ, "cat-jobs")));
+        assert!(!Grant::owner(PROPERTIES_READ, "owner-a").covers_category(&["owner-a"]));
+        assert!(Grant::platform(PROPERTIES_READ).covers_category(&[]));
     }
 
     #[test]

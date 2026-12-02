@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LayoutAnimation } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
@@ -38,7 +38,7 @@ export const useSavedScreen = () => {
   const [listsFailed, setListsFailed] = useState(false);
   const [itemsFailed, setItemsFailed] = useState(false);
   const [actionError, setActionError] = useState('');
-  const [refreshing, setRefreshing] = useState(false);
+  const settleRefresh = useRef<(() => void) | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
@@ -66,7 +66,8 @@ export const useSavedScreen = () => {
       .finally(() => {
         if (!active) return;
         setLoadingLists(false);
-        setRefreshing(false);
+        settleRefresh.current?.();
+        settleRefresh.current = null;
       });
     return () => {
       active = false;
@@ -96,7 +97,8 @@ export const useSavedScreen = () => {
       .finally(() => {
         if (!active) return;
         setLoadingItems(false);
-        setRefreshing(false);
+        settleRefresh.current?.();
+        settleRefresh.current = null;
       });
     return () => {
       active = false;
@@ -167,10 +169,11 @@ export const useSavedScreen = () => {
     setRefreshKey((value) => value + 1);
   };
 
-  const refresh = () => {
-    setRefreshing(true);
-    reload();
-  };
+  const refresh = () =>
+    new Promise<void>((resolve) => {
+      settleRefresh.current = resolve;
+      reload();
+    });
 
   const cityName = cities.find((item) => item.code === city)?.name ?? city;
   const timezone = cities.find((item) => item.code === city)?.timezone ?? 'UTC';
@@ -239,7 +242,6 @@ export const useSavedScreen = () => {
     rows,
     emptyItems: items !== null && items.items.length === 0,
     actionError,
-    refreshing,
     refresh,
     retry: reload,
     showListPagination: Boolean(lists && lists.total > favoritesPageSize),

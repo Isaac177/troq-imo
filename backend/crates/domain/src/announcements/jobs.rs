@@ -6,6 +6,7 @@ use kernel::outbox;
 use serde_json::json;
 
 use super::events;
+use super::listing_rows::replace_index;
 
 fn system_actor(city: City, name: &str) -> AuditActor {
     AuditActor {
@@ -19,7 +20,7 @@ fn system_actor(city: City, name: &str) -> AuditActor {
 pub async fn expire_offers(kernel: &Kernel, batch: i64) -> Result<usize> {
     let pool = kernel.db.pool();
     let ids: Vec<String> = sqlx::query_scalar(
-        "SELECT id FROM offers WHERE status = 'LIVE' AND expires_at IS NOT NULL AND expires_at <= now() ORDER BY expires_at, id LIMIT $1",
+        "SELECT id FROM listings WHERE status = 'LIVE' AND expires_at IS NOT NULL AND expires_at <= now() ORDER BY expires_at, id LIMIT $1",
     )
     .bind(batch)
     .fetch_all(pool)
@@ -28,7 +29,7 @@ pub async fn expire_offers(kernel: &Kernel, batch: i64) -> Result<usize> {
     for id in ids {
         let mut tx = pool.begin().await?;
         let row: Option<(String, String, String, String)> = sqlx::query_as(
-            "SELECT city_id, owner_id, title_en, title_fr FROM offers WHERE id = $1 AND status = 'LIVE' AND expires_at IS NOT NULL AND expires_at <= now() FOR UPDATE",
+            "SELECT city_id, owner_id, title_en, title_fr FROM listings WHERE id = $1 AND status = 'LIVE' AND expires_at IS NOT NULL AND expires_at <= now() FOR UPDATE",
         )
         .bind(&id)
         .fetch_optional(&mut *tx)
@@ -38,11 +39,12 @@ pub async fn expire_offers(kernel: &Kernel, batch: i64) -> Result<usize> {
         };
         let city = City::from_code(&city_code)?;
         sqlx::query(
-            "UPDATE offers SET status = 'EXPIRED', version = version + 1, updated_at = now() WHERE id = $1",
+            "UPDATE listings SET status = 'EXPIRED', version = version + 1, updated_at = now() WHERE id = $1",
         )
         .bind(&id)
         .execute(&mut *tx)
         .await?;
+        replace_index(&mut tx, &id).await?;
         audit::record(
             &mut tx,
             &system_actor(city, "offer-expiry"),
@@ -74,7 +76,7 @@ pub async fn expire_offers(kernel: &Kernel, batch: i64) -> Result<usize> {
 pub async fn remind_expiring(kernel: &Kernel, batch: i64) -> Result<usize> {
     let pool = kernel.db.pool();
     let ids: Vec<String> = sqlx::query_scalar(
-        "SELECT id FROM offers WHERE status = 'LIVE' AND reminder_sent_at IS NULL AND expires_at IS NOT NULL AND expires_at > now() AND expires_at <= now() + interval '7 days' ORDER BY expires_at, id LIMIT $1",
+        "SELECT id FROM listings WHERE status = 'LIVE' AND reminder_sent_at IS NULL AND expires_at IS NOT NULL AND expires_at > now() AND expires_at <= now() + interval '7 days' ORDER BY expires_at, id LIMIT $1",
     )
     .bind(batch)
     .fetch_all(pool)
@@ -83,7 +85,7 @@ pub async fn remind_expiring(kernel: &Kernel, batch: i64) -> Result<usize> {
     for id in ids {
         let mut tx = pool.begin().await?;
         let row: Option<(String, String, String, String, chrono::DateTime<chrono::Utc>)> = sqlx::query_as(
-            "SELECT city_id, owner_id, title_en, title_fr, expires_at FROM offers WHERE id = $1 AND status = 'LIVE' AND reminder_sent_at IS NULL AND expires_at > now() FOR UPDATE",
+            "SELECT city_id, owner_id, title_en, title_fr, expires_at FROM listings WHERE id = $1 AND status = 'LIVE' AND reminder_sent_at IS NULL AND expires_at > now() FOR UPDATE",
         )
         .bind(&id)
         .fetch_optional(&mut *tx)
@@ -94,7 +96,7 @@ pub async fn remind_expiring(kernel: &Kernel, batch: i64) -> Result<usize> {
         let city = City::from_code(&city_code)?;
         let expires_text = expires_at.to_rfc3339();
         sqlx::query(
-            "UPDATE offers SET reminder_sent_at = now() WHERE id = $1 AND reminder_sent_at IS NULL",
+            "UPDATE listings SET reminder_sent_at = now() WHERE id = $1 AND reminder_sent_at IS NULL",
         )
         .bind(&id)
         .execute(&mut *tx)

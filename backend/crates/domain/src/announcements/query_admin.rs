@@ -4,27 +4,33 @@ use kernel::paging::PageRequest;
 use sqlx::{PgPool, Postgres, QueryBuilder};
 
 use super::admin_view::{AdminOfferOwnerView, AdminOfferRow};
+use super::category_scope::{push_scope, push_subtree, ModerationScope};
 use super::types::AdminOfferQuery;
 use super::validators::{clean_search, escape_like};
 
-const FROM_SQL: &str = r#" FROM offers o
+const FROM_SQL: &str = r#" FROM listings o
     LEFT JOIN stay_properties p ON p.id = o.property_id
+    LEFT JOIN categories c ON c.id = o.category_id
     JOIN owners h ON h.id = o.owner_id
     LEFT JOIN LATERAL (
-        SELECT r.id, r.version, r.created_at FROM offer_revisions r
-        WHERE r.offer_id = o.id AND r.status = 'PENDING' AND r.submitted_at IS NOT NULL LIMIT 1
+        SELECT r.id, r.version, r.created_at FROM listing_revisions r
+        WHERE r.listing_id = o.id AND r.status = 'PENDING' AND r.submitted_at IS NOT NULL LIMIT 1
     ) pending ON true
     WHERE o.city_id = "#;
 
-const SELECT_SQL: &str = r#"SELECT o.id, o.record_number, o.city_id, o.owner_id, o.property_id, o.offer_kind, o.status,
-    o.title_en, o.title_fr, o.price_cdf, o.price_on_request, o.price_period,
+const SELECT_SQL: &str = r#"SELECT o.id, o.record_number, o.city_id, o.owner_id, o.property_id, o.status,
+    o.category_id, c.path AS category_path, o.listing_type,
+    (SELECT ct.name FROM category_translations ct WHERE ct.category_id = o.category_id AND ct.locale = 'en') AS category_name_en,
+    (SELECT ct.name FROM category_translations ct WHERE ct.category_id = o.category_id AND ct.locale = 'fr') AS category_name_fr,
+    o.title_en, o.title_fr,
+    COALESCE((SELECT t.title FROM listing_translations t WHERE t.listing_id = o.id AND t.locale = o.source_locale),
+             NULLIF(o.title_en, ''), o.title_fr) AS title,
+    o.price_model, o.price_cdf, o.price_max_cdf, o.price_period, o.price_unit,
     COALESCE(p."nameEn", '') AS property_name_en, COALESCE(p."nameFr", '') AS property_name_fr,
-    COALESCE(o.property_type, p.property_type) AS property_type,
-    COALESCE(NULLIF(o.neighborhood, ''), p.neighborhood, '') AS neighborhood,
     h.display_name AS owner_name, h.status AS owner_status,
-    (SELECT COUNT(*) FROM offer_media m WHERE m.offer_id = o.id AND m.status = 'READY') AS photo_count,
-    (SELECT COUNT(*) FROM offer_reports r WHERE r.offer_id = o.id AND r.status = 'OPEN') AS open_reports,
-    o.moderation_reason_code, o.version, o.published_at, o.expires_at, o.created_at, o.updated_at,
+    (SELECT COUNT(*) FROM listing_media m WHERE m.listing_id = o.id AND m.status = 'READY' AND m.processing_status <> 'FAILED') AS photo_count,
+    (SELECT COUNT(*) FROM listing_reports r WHERE r.listing_id = o.id AND r.status = 'OPEN') AS open_reports,
+    o.moderation_reason_code, o.moderation_flags, o.version, o.published_at, o.expires_at, o.created_at, o.updated_at,
     pending.id AS pending_revision_id, pending.version AS pending_revision_version,
     pending.created_at AS pending_revision_created_at"#;
 
@@ -33,17 +39,18 @@ pub async fn list(
     city: City,
     query: &AdminOfferQuery,
     page: PageRequest,
+    scope: &ModerationScope,
 ) -> Result<(Vec<AdminOfferRow>, i64)> {
     let search = clean_search(query.q.as_deref());
     let owner = clean_search(query.owner.as_deref());
     let mut total = QueryBuilder::<Postgres>::new(format!("SELECT COUNT(*){FROM_SQL}"));
     total.push_bind(city.code());
-    push_filters(&mut total, query, search, owner);
+    push_filters(&mut total, query, search, owner, scope);
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
 
     let mut items = QueryBuilder::<Postgres>::new(format!("{SELECT_SQL}{FROM_SQL}"));
     items.push_bind(city.code());
-    push_filters(&mut items, query, search, owner);
+    push_filters(&mut items, query, search, owner, scope);
     items
         .push(" ORDER BY CASE WHEN o.status = 'PENDING' THEN 0 ELSE 1 END, o.updated_at DESC, o.id LIMIT ")
         .push_bind(page.limit())
@@ -61,7 +68,9 @@ fn push_filters(
     query: &AdminOfferQuery,
     search: Option<&str>,
     owner: Option<&str>,
+    scope: &ModerationScope,
 ) {
+    push_scope(builder, "o.category_id", scope);
     if let Some(status) = query.status.as_deref() {
         builder
             .push(" AND (o.status = ")
@@ -75,10 +84,13 @@ fn push_filters(
             .push(" AND o.property_id = ")
             .push_bind(property_id.to_string());
     }
-    if let Some(kind) = query.offer_kind.as_deref() {
+    if let Some(listing_type) = query.listing_type.as_deref() {
         builder
-            .push(" AND o.offer_kind = ")
-            .push_bind(kind.to_string());
+            .push(" AND o.listing_type = ")
+            .push_bind(listing_type.to_string());
+    }
+    if let Some(category_id) = query.category_id.as_deref() {
+        push_subtree(builder, "o.category_id", category_id);
     }
     if let Some(text) = owner {
         let pattern = format!("%{}%", escape_like(text));
@@ -96,7 +108,9 @@ fn push_filters(
             .push_bind(pattern.clone())
             .push(" ESCAPE '\\' OR o.title_fr ILIKE ")
             .push_bind(pattern.clone())
-            .push(" ESCAPE '\\' OR p.\"nameEn\" ILIKE ")
+            .push(" ESCAPE '\\' OR EXISTS (SELECT 1 FROM listing_translations lt WHERE lt.listing_id = o.id AND lt.title ILIKE ")
+            .push_bind(pattern.clone())
+            .push(" ESCAPE '\\') OR p.\"nameEn\" ILIKE ")
             .push_bind(pattern.clone())
             .push(" ESCAPE '\\' OR p.\"nameFr\" ILIKE ")
             .push_bind(pattern)
@@ -126,18 +140,23 @@ pub async fn owner(pool: &PgPool, owner_id: &str) -> Result<Option<AdminOfferOwn
     ))
 }
 
-pub async fn summary(pool: &PgPool, city: City) -> Result<(Vec<(String, String, i64)>, i64)> {
-    let rows = sqlx::query_as::<_, (String, String, i64)>(
-        "SELECT offer_kind, status, COUNT(*) FROM offers WHERE city_id = $1 GROUP BY offer_kind, status ORDER BY offer_kind, status",
-    )
-    .bind(city.code())
-    .fetch_all(pool)
-    .await?;
-    let open: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM offer_reports WHERE city_id = $1 AND status = 'OPEN'",
-    )
-    .bind(city.code())
-    .fetch_one(pool)
-    .await?;
+pub async fn summary(
+    pool: &PgPool,
+    city: City,
+    scope: &ModerationScope,
+) -> Result<(Vec<(String, String, i64)>, i64)> {
+    let mut builder = QueryBuilder::<Postgres>::new(
+        "SELECT COALESCE(o.listing_type, 'UNKNOWN'), o.status, COUNT(*) FROM listings o WHERE o.city_id = ",
+    );
+    builder.push_bind(city.code());
+    push_scope(&mut builder, "o.category_id", scope);
+    builder.push(" GROUP BY 1, 2 ORDER BY 1, 2");
+    let rows = builder.build_query_as::<(String, String, i64)>().fetch_all(pool).await?;
+    let mut open = QueryBuilder::<Postgres>::new(
+        "SELECT COUNT(*) FROM listing_reports r JOIN listings o ON o.id = r.listing_id WHERE r.city_id = ",
+    );
+    open.push_bind(city.code()).push(" AND r.status = 'OPEN'");
+    push_scope(&mut open, "o.category_id", scope);
+    let open: i64 = open.build_query_scalar().fetch_one(pool).await?;
     Ok((rows, open))
 }

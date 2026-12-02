@@ -73,7 +73,7 @@ impl Storage {
                 .bucket(self.bucket(visibility))
                 .key(key)
                 .content_type(content_type)
-                .cache_control(visibility.cache_control())
+                .cache_control(visibility.cache_control_for(key))
                 .body(ByteStream::from(body.clone()))
                 .send();
             match timeout(self.config.upload_timeout, request).await {

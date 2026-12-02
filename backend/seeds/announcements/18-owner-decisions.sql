@@ -1,4 +1,4 @@
-INSERT INTO offers
+INSERT INTO listings
     (id, city_id, owner_id, property_id, offer_kind, status, title_en, title_fr,
      description_en, description_fr, price_cdf, price_on_request, price_period, area_sqm, plot_area_sqm,
      bedrooms, bathrooms, rooms, document_type, expires_at, published_at, version, created_at, updated_at)
@@ -25,8 +25,8 @@ VALUES
      NULL, true, 'MONTH', 160, 320, 4, 2, 6, 'LEASE', now() + interval '17 days', now() - interval '13 days', 1, now() - interval '14 days', now() - interval '13 days')
 ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO offer_revisions
-    (id, city_id, owner_id, offer_id, status, title_en, title_fr, description_en, description_fr,
+INSERT INTO listing_revisions
+    (id, city_id, owner_id, listing_id, status, title_en, title_fr, description_en, description_fr,
      price_cdf, price_on_request, price_period, area_sqm, plot_area_sqm, bedrooms, bathrooms, rooms,
      document_type, proposed_by_user_id, decided_by_user_id, decision_reason_code, decision_guidance,
      decided_at, submitted_at, version, created_at, updated_at)
@@ -56,13 +56,13 @@ VALUES
      'seed-user-goma-owner', NULL, NULL, NULL, NULL, now() - interval '20 days', 1, now() - interval '21 days', now() - interval '21 days')
 ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO offer_revision_media
+INSERT INTO listing_revision_media
     (id, revision_id, live_media_id, position, is_cover, alt_en, alt_fr, storage_key, file_name, mime_type, size_bytes, status, source_property_media_id)
 SELECT 'seed-orevm-himbi-' || m.position, 'seed-orev-himbi-pending', m.id, m.position, m.is_cover,
        m.alt_en, m.alt_fr, m.storage_key, m.file_name, m.mime_type, m.size_bytes, m.status, m.source_property_media_id
-FROM offer_media m
-WHERE m.offer_id = 'seed-offer-goma-house-himbi'
+FROM listing_media m
+WHERE m.listing_id = 'seed-offer-goma-house-himbi'
 ON CONFLICT (id) DO NOTHING;
 
-UPDATE offers SET status = 'PAUSED', paused_at = now(), version = version + 1, updated_at = now()
+UPDATE listings SET status = 'PAUSED', paused_at = now(), version = version + 1, updated_at = now()
 WHERE id = 'seed-offer-kin-apartment-sale' AND status = 'LIVE';

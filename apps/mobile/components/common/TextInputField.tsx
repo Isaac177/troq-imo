@@ -1,6 +1,7 @@
 import type { TextInputProps } from 'react-native';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { useThemeColors } from '@/hooks/theme/useThemeColors';
+import { Column, Text, TextInput } from '@expo/ui';
+import { useTextInputField } from '@/hooks/common/useTextInputField';
+import { plusJakartaSans } from '@/theme/typography';
 
 type Props = {
   label: string;
@@ -11,7 +12,6 @@ type Props = {
   autoCapitalize?: TextInputProps['autoCapitalize'];
   autoComplete?: TextInputProps['autoComplete'];
   keyboardType?: TextInputProps['keyboardType'];
-  textContentType?: TextInputProps['textContentType'];
 };
 
 export default function TextInputField({
@@ -23,41 +23,24 @@ export default function TextInputField({
   autoCapitalize,
   autoComplete,
   keyboardType,
-  textContentType,
 }: Props) {
-  const colors = useThemeColors();
+  const field = useTextInputField(value, onChangeText);
 
   return (
-    <View style={styles.field}>
-      <Text style={[styles.label, { color: colors.mutedForeground }]}>{label}</Text>
+    <Column spacing={4} style={{ width: '100%' }}>
+      <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: field.labelColor, fontSize: 11 }}>{label}</Text>
       <TextInput
-        value={value}
-        onChangeText={onChangeText}
+        value={field.value}
+        onChangeText={field.onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={colors.mutedForeground}
+        placeholderTextColor={field.placeholderTextColor}
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
         autoComplete={autoComplete}
         keyboardType={keyboardType}
-        textContentType={textContentType}
-        style={[styles.input, { borderColor: colors.border, backgroundColor: colors.background, color: colors.foreground }]}
+        style={field.style}
+        textStyle={field.textStyle}
       />
-    </View>
+    </Column>
   );
 }
-
-const styles = StyleSheet.create({
-  field: {
-    gap: 4,
-  },
-  label: {
-    fontSize: 11,
-  },
-  input: {
-    minHeight: 36,
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    fontSize: 12,
-  },
-});

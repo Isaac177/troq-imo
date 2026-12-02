@@ -3,7 +3,7 @@ use kernel::error::Result;
 use kernel::Kernel;
 
 use super::types::{EngagementRecorded, RecordEngagementInput};
-use super::{queries, validators};
+use super::{queries, validators, writer};
 
 pub async fn record(
     kernel: &Kernel,
@@ -17,9 +17,9 @@ pub async fn record(
         return Ok(EngagementRecorded { recorded: 0 });
     }
     let pool = kernel.db.pool();
-    if !queries::is_live(pool, city.code(), offer_id).await? {
+    let Some(category_id) = queries::live_category(pool, city.code(), offer_id).await? else {
         return Ok(EngagementRecorded { recorded: 0 });
-    }
-    let recorded = queries::upsert(pool, city.code(), offer_id, &valid).await?;
+    };
+    let recorded = writer::record(pool, city.code(), offer_id, category_id.as_deref(), &valid).await?;
     Ok(EngagementRecorded { recorded })
 }

@@ -72,6 +72,7 @@ pub struct TaskRow {
     pub locale: String,
     pub allow_submit: bool,
     pub property_id: Option<String>,
+    #[sqlx(rename = "listing_id")]
     pub offer_id: Option<String>,
     pub summary: Option<String>,
     pub error_code: Option<String>,

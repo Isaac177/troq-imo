@@ -1,7 +1,7 @@
 use serde::Deserialize;
 use utoipa::ToSchema;
 
-use crate::announcements::offer_inputs::UpdateOfferInput;
+use crate::announcements::offer_inputs::{LocationInput, PriceInput, TranslationInput, UpdateOfferInput};
 
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -14,62 +14,39 @@ pub struct CreateOfferRevisionInput {
 #[serde(rename_all = "camelCase")]
 pub struct UpdateOfferRevisionInput {
     pub expected_version: i32,
-    pub title_en: Option<String>,
-    pub title_fr: Option<String>,
-    pub description_en: Option<String>,
-    pub description_fr: Option<String>,
-    pub price: Option<String>,
-    pub price_on_request: Option<bool>,
-    pub area_sqm: Option<f64>,
-    pub plot_area_sqm: Option<f64>,
-    pub bedrooms: Option<i16>,
-    pub bathrooms: Option<i16>,
-    pub rooms: Option<i16>,
-    pub document_type: Option<String>,
+    pub category_id: Option<String>,
+    pub listing_type: Option<String>,
+    pub source_locale: Option<String>,
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub price: Option<PriceInput>,
+    pub region_id: Option<String>,
+    pub location: Option<LocationInput>,
+    pub location_precision: Option<String>,
+    #[schema(value_type = Option<Object>)]
+    pub attributes: Option<serde_json::Map<String, serde_json::Value>>,
+    pub translations: Option<Vec<TranslationInput>>,
     #[serde(default)]
     pub clear_fields: Vec<String>,
-    pub offer_kind: Option<String>,
-    pub property_type: Option<String>,
-    pub neighborhood: Option<String>,
-    pub address_line: Option<String>,
-    pub latitude: Option<f64>,
-    pub longitude: Option<f64>,
-    pub amenities: Option<Vec<String>>,
-    pub house_rules_en: Option<String>,
-    pub house_rules_fr: Option<String>,
-    pub pets_policy: Option<String>,
-    pub smoking_policy: Option<String>,
 }
 
 impl UpdateOfferRevisionInput {
     pub fn into_offer_input(self) -> UpdateOfferInput {
         UpdateOfferInput {
             expected_version: self.expected_version,
-            title_en: self.title_en,
-            title_fr: self.title_fr,
-            description_en: self.description_en,
-            description_fr: self.description_fr,
+            category_id: self.category_id,
+            listing_type: self.listing_type,
+            source_locale: self.source_locale,
+            title: self.title,
+            description: self.description,
             price: self.price,
-            price_on_request: self.price_on_request,
-            area_sqm: self.area_sqm,
-            plot_area_sqm: self.plot_area_sqm,
-            bedrooms: self.bedrooms,
-            bathrooms: self.bathrooms,
-            rooms: self.rooms,
-            document_type: self.document_type,
-            clear_fields: self.clear_fields,
-            property_type: self.property_type,
-            neighborhood: self.neighborhood,
-            address_line: self.address_line,
-            latitude: self.latitude,
-            longitude: self.longitude,
-            amenities: self.amenities,
-            house_rules_en: self.house_rules_en,
-            house_rules_fr: self.house_rules_fr,
-            pets_policy: self.pets_policy,
-            smoking_policy: self.smoking_policy,
-            offer_kind: self.offer_kind,
+            region_id: self.region_id,
+            location: self.location,
+            location_precision: self.location_precision,
+            attributes: self.attributes,
             property_id: None,
+            translations: self.translations,
+            clear_fields: self.clear_fields,
         }
     }
 }

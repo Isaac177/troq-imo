@@ -67,7 +67,8 @@ pub fn cdf_optional(minor: Option<i64>) -> Option<String> {
 #[into_params(parameter_in = Query)]
 pub struct OwnerOfferQuery {
     pub status: Option<String>,
-    pub offer_kind: Option<String>,
+    pub listing_type: Option<String>,
+    pub category_id: Option<String>,
     pub property_id: Option<String>,
     pub q: Option<String>,
     pub page: Option<u32>,
@@ -116,10 +117,30 @@ pub struct PublicOfferQuery {
 #[derive(Debug, Deserialize, IntoParams)]
 #[serde(rename_all = "camelCase")]
 #[into_params(parameter_in = Query)]
+pub struct ListingListQuery {
+    pub category: Option<String>,
+    #[serde(rename = "type")]
+    pub listing_type: Option<String>,
+    pub region: Option<String>,
+    pub seller: Option<String>,
+    pub q: Option<String>,
+    #[serde(rename = "price_min")]
+    pub price_min: Option<String>,
+    #[serde(rename = "price_max")]
+    pub price_max: Option<String>,
+    pub sort: Option<String>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+}
+
+#[derive(Debug, Deserialize, IntoParams)]
+#[serde(rename_all = "camelCase")]
+#[into_params(parameter_in = Query)]
 pub struct AdminOfferQuery {
     pub property_id: Option<String>,
     pub status: Option<String>,
-    pub offer_kind: Option<String>,
+    pub listing_type: Option<String>,
+    pub category_id: Option<String>,
     pub owner: Option<String>,
     pub q: Option<String>,
     pub page: Option<u32>,
@@ -130,6 +151,7 @@ pub struct AdminOfferQuery {
 #[serde(rename_all = "camelCase")]
 #[into_params(parameter_in = Query)]
 pub struct AdminReportQuery {
+    pub category_id: Option<String>,
     pub status: Option<String>,
     pub reason_code: Option<String>,
     pub page: Option<u32>,

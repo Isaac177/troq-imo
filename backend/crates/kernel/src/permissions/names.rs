@@ -44,6 +44,16 @@ pub const AGENT_CONSUMPTION_READ: &str = "agent.consumption.read";
 pub const USERS_MANAGE: &str = "users.manage";
 pub const CHAT_SUPPORT: &str = "chat.support";
 pub const CHAT_INITIATE: &str = "chat.initiate";
+pub const CATEGORIES_READ: &str = "categories.read";
+pub const CATEGORIES_WRITE: &str = "categories.write";
+pub const ATTRIBUTES_WRITE: &str = "attributes.write";
+pub const OPTIONS_WRITE: &str = "options.write";
+pub const MODERATION_CATEGORY: &str = "moderation.category";
+pub const PROMOTIONS_WRITE: &str = "promotions.write";
+pub const LOCATIONS_WRITE: &str = "locations.write";
+pub const APPLICATIONS_READ: &str = "applications.read";
+pub const APPLICATIONS_WRITE: &str = "applications.write";
+pub const TRUST_MANAGE: &str = "trust.manage";
 
 pub const ALL: &[&str] = &[
     PROPERTIES_READ,
@@ -54,6 +64,8 @@ pub const ALL: &[&str] = &[
     OFFERS_WRITE,
     OFFERS_PUBLISH,
     OFFERS_MODERATE,
+    APPLICATIONS_READ,
+    APPLICATIONS_WRITE,
     REPORTS_READ,
     REPORTS_DECIDE,
     PLANS_READ,
@@ -92,6 +104,14 @@ pub const ALL: &[&str] = &[
     USERS_MANAGE,
     CHAT_SUPPORT,
     CHAT_INITIATE,
+    LOCATIONS_WRITE,
+    CATEGORIES_READ,
+    CATEGORIES_WRITE,
+    ATTRIBUTES_WRITE,
+    OPTIONS_WRITE,
+    MODERATION_CATEGORY,
+    PROMOTIONS_WRITE,
+    TRUST_MANAGE,
 ];
 
 pub const LEGACY: &[(&str, &str)] = &[

@@ -60,6 +60,18 @@ pub fn key_for(scope: &Scope, kind: &str, name: &str) -> StorageResult<String> {
     Ok(key)
 }
 
+pub const PUBLIC_PREFIX: &str = "public";
+
+pub fn public_key_for(scope: &Scope, kind: &str, name: &str) -> StorageResult<String> {
+    let key = format!("{PUBLIC_PREFIX}/{}", key_for(scope, kind, name)?);
+    validate_key(&key)?;
+    Ok(key)
+}
+
+pub fn is_public_key(key: &str) -> bool {
+    key.strip_prefix(PUBLIC_PREFIX).is_some_and(|rest| rest.starts_with('/'))
+}
+
 pub fn validate_key(key: &str) -> StorageResult<()> {
     let valid = !key.is_empty()
         && key.len() <= 512
@@ -90,6 +102,17 @@ mod tests {
         let goma = Scope::for_city(City::GOMA);
         assert_eq!(key_for(&goma, "stays/properties", "a.png").unwrap(), "goma/stays/properties/a.png");
         assert_eq!(key_for(&Scope::Global, "categories", "a.png").unwrap(), "global/categories/a.png");
+    }
+
+    #[test]
+    fn builds_public_keys_under_the_public_prefix() {
+        let goma = Scope::for_city(City::GOMA);
+        let key = public_key_for(&goma, "lst-1", "abc-card.webp").unwrap();
+        assert_eq!(key, "public/goma/lst-1/abc-card.webp");
+        assert!(is_public_key(&key));
+        assert!(!is_public_key("publicity/goma/a.webp"));
+        assert!(!is_public_key("goma/offers/a.jpg"));
+        assert!(public_key_for(&goma, "../x", "a.webp").is_err());
     }
 
     #[test]

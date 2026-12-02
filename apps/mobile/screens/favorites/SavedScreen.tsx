@@ -1,14 +1,17 @@
-import { ActivityIndicator, RefreshControl, ScrollView, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Column, List, Text } from '@expo/ui';
 import AppButton from '@/components/common/AppButton';
-import ChipRow from '@/components/common/ChipRow';
-import TextInputField from '@/components/common/TextInputField';
-import SavedItemRow from '@/components/favorites/SavedItemRow';
 import AppPagination from '@/components/common/AppPagination';
+import ChipRow from '@/components/common/ChipRow';
+import LoadingSpinner from '@/components/common/LoadingSpinner';
+import Panel from '@/components/common/Panel';
+import StateBlock from '@/components/common/StateBlock';
+import TextInputField from '@/components/common/TextInputField';
+import AppScreen from '@/components/layout/AppScreen';
 import AppHeader from '@/components/navigation/AppHeader';
+import SavedItemRow from '@/components/favorites/SavedItemRow';
 import { useSavedScreen } from '@/hooks/favorites/useSavedScreen';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
-import { styles } from './SavedScreen.styles';
+import { plusJakartaSans } from '@/theme/typography';
 
 export default function SavedScreen() {
   const view = useSavedScreen();
@@ -16,99 +19,96 @@ export default function SavedScreen() {
 
   if (view.status !== 'authenticated') {
     return (
-      <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
-        <View style={styles.centered}>
-          <Text style={[styles.message, { color: colors.mutedForeground }]}>{view.labels.signedOut}</Text>
-        </View>
-      </SafeAreaView>
+      <AppScreen>
+        <StateBlock>
+          <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
+            {view.labels.signedOut}
+          </Text>
+        </StateBlock>
+      </AppScreen>
     );
   }
 
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
+    <AppScreen>
       <AppHeader />
-      <ScrollView
-        contentContainerStyle={styles.content}
-        refreshControl={
-          <RefreshControl refreshing={view.refreshing} onRefresh={view.refresh} tintColor={colors.primary} />
-        }
-      >
-        <View style={styles.heading}>
-          <Text style={[styles.title, { color: colors.foreground }]}>{view.labels.title}</Text>
-        </View>
-        <View style={[styles.form, { borderColor: colors.border, backgroundColor: colors.card }]}>
-          <TextInputField
-            label={view.labels.name}
-            value={view.name}
-            onChangeText={view.changeName}
-            placeholder={view.labels.name}
-            autoCapitalize="sentences"
-          />
-          {view.nameTooLong ? (
-            <Text style={[styles.inlineError, { color: colors.destructive }]}>{view.labels.nameTooLong}</Text>
-          ) : null}
-          <AppButton
-            label={view.labels.create}
-            busy={view.creating}
-            disabled={!view.canCreate}
-            onPress={view.create}
-          />
-        </View>
-        {view.actionError ? (
-          <Text style={[styles.inlineError, { color: colors.destructive }]}>{view.actionError}</Text>
-        ) : null}
-        {view.listsFailed ? (
-          <View style={styles.state}>
-            <Text style={[styles.message, { color: colors.foreground }]}>{view.labels.error}</Text>
-            <AppButton label={view.labels.retry} onPress={view.retry} />
-          </View>
-        ) : view.loadingLists ? (
-          <View style={styles.state}>
-            <ActivityIndicator color={colors.primary} />
-            <Text style={[styles.message, { color: colors.mutedForeground }]}>{view.labels.loading}</Text>
-          </View>
-        ) : view.listOptions.length === 0 ? (
-          <View style={styles.state}>
-            <Text style={[styles.message, { color: colors.mutedForeground }]}>{view.labels.emptyLists}</Text>
-          </View>
-        ) : (
-          <>
-            {view.listOptions.length > 1 ? (
-              <ChipRow
-                options={view.listOptions}
-                value={view.selected}
-                onChange={view.selectList}
-                accessibilityLabel={view.labels.lists}
+      <List onRefresh={view.refresh}>
+        <Column spacing={12} style={{ padding: 16, paddingBottom: 32 }}>
+          <Text textStyle={{ color: colors.foreground, fontSize: 15, fontFamily: plusJakartaSans['600'] }}>{view.labels.title}</Text>
+          <Panel>
+            <Column spacing={12} style={{ padding: 12 }}>
+              <TextInputField
+                label={view.labels.name}
+                value={view.name}
+                onChangeText={view.changeName}
+                placeholder={view.labels.name}
+                autoCapitalize="sentences"
               />
-            ) : (
-              <Text style={[styles.listName, { color: colors.foreground }]}>{view.selectedName}</Text>
-            )}
-            {view.showListPagination ? <AppPagination pagination={view.listPagination} /> : null}
-            {view.itemsFailed ? (
-              <View style={styles.state}>
-                <Text style={[styles.message, { color: colors.foreground }]}>{view.labels.error}</Text>
-                <AppButton label={view.labels.retry} onPress={view.retry} />
-              </View>
-            ) : view.loadingItems ? (
-              <View style={styles.state}>
-                <ActivityIndicator color={colors.primary} />
-                <Text style={[styles.message, { color: colors.mutedForeground }]}>{view.labels.loading}</Text>
-              </View>
-            ) : view.emptyItems ? (
-              <View style={styles.state}>
-                <Text style={[styles.message, { color: colors.mutedForeground }]}>{view.labels.emptyItems}</Text>
-              </View>
-            ) : (
-              <View style={[styles.panel, { borderColor: colors.border, backgroundColor: colors.card }]}>
-                {view.rows.map((row) => (
-                  <SavedItemRow key={row.propertyId} row={row} />
-                ))}
-              </View>
-            )}
-            {view.showItemPagination ? <AppPagination pagination={view.itemPagination} /> : null}
-          </>
-        )}
-      </ScrollView>
-    </SafeAreaView>
+              {view.nameTooLong ? (
+                <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.labels.nameTooLong}</Text>
+              ) : null}
+              <AppButton label={view.labels.create} busy={view.creating} disabled={!view.canCreate} onPress={view.create} />
+            </Column>
+          </Panel>
+          {view.actionError ? (
+            <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.actionError}</Text>
+          ) : null}
+          {view.listsFailed ? (
+            <StateBlock>
+              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.foreground, fontSize: 12, textAlign: 'center' }}>{view.labels.error}</Text>
+              <AppButton label={view.labels.retry} onPress={view.retry} />
+            </StateBlock>
+          ) : view.loadingLists ? (
+            <StateBlock>
+              <LoadingSpinner color={colors.primary} />
+              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
+                {view.labels.loading}
+              </Text>
+            </StateBlock>
+          ) : view.listOptions.length === 0 ? (
+            <StateBlock>
+              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
+                {view.labels.emptyLists}
+              </Text>
+            </StateBlock>
+          ) : (
+            <Column spacing={12}>
+              {view.listOptions.length > 1 ? (
+                <ChipRow options={view.listOptions} value={view.selected} onChange={view.selectList} />
+              ) : (
+                <Text textStyle={{ color: colors.foreground, fontSize: 12, fontFamily: plusJakartaSans['600'] }}>{view.selectedName}</Text>
+              )}
+              {view.showListPagination ? <AppPagination pagination={view.listPagination} /> : null}
+              {view.itemsFailed ? (
+                <StateBlock>
+                  <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.foreground, fontSize: 12, textAlign: 'center' }}>{view.labels.error}</Text>
+                  <AppButton label={view.labels.retry} onPress={view.retry} />
+                </StateBlock>
+              ) : view.loadingItems ? (
+                <StateBlock>
+                  <LoadingSpinner color={colors.primary} />
+                  <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
+                    {view.labels.loading}
+                  </Text>
+                </StateBlock>
+              ) : view.emptyItems ? (
+                <StateBlock>
+                  <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
+                    {view.labels.emptyItems}
+                  </Text>
+                </StateBlock>
+              ) : (
+                <Panel>
+                  {view.rows.map((row) => (
+                    <SavedItemRow key={row.propertyId} row={row} />
+                  ))}
+                </Panel>
+              )}
+              {view.showItemPagination ? <AppPagination pagination={view.itemPagination} /> : null}
+            </Column>
+          )}
+        </Column>
+      </List>
+    </AppScreen>
   );
 }

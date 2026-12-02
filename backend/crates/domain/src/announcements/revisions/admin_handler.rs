@@ -10,8 +10,8 @@ use crate::announcements::extract;
 use crate::announcements::types::OfferRevisionDecisionInput;
 
 #[utoipa::path(
-    get, path = "/api/admin/offers/{offerId}/revisions/{revisionId}", operation_id = "admin_offer_revision_get", tag = "announcements",
-    params(("offerId" = String, Path), ("revisionId" = String, Path)),
+    get, path = "/api/admin/listings/{listingId}/revisions/{revisionId}", operation_id = "admin_offer_revision_get", tag = "announcements",
+    params(("listingId" = String, Path), ("revisionId" = String, Path)),
     responses((status = 200, body = Envelope<OfferRevisionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn admin_get<S>(
@@ -29,8 +29,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/admin/offers/{offerId}/revisions/{revisionId}/decide", operation_id = "admin_offer_revision_decide", tag = "announcements",
-    params(("offerId" = String, Path), ("revisionId" = String, Path)), request_body = OfferRevisionDecisionInput,
+    post, path = "/api/admin/listings/{listingId}/revisions/{revisionId}/decide", operation_id = "admin_offer_revision_decide", tag = "announcements",
+    params(("listingId" = String, Path), ("revisionId" = String, Path)), request_body = OfferRevisionDecisionInput,
     responses((status = 200, body = Envelope<OfferRevisionView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn admin_decide<S>(

@@ -1,7 +1,8 @@
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Row, Text } from '@expo/ui';
 import AppButton from '@/components/common/AppButton';
 import { useRecordNumber } from '@/hooks/common/useRecordNumber';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
+import { plusJakartaSans } from '@/theme/typography';
 
 type Props = {
   value: string;
@@ -12,35 +13,12 @@ export default function RecordNumber({ value }: Props) {
   const view = useRecordNumber(value);
 
   return (
-    <View style={styles.row}>
-      <Text style={[styles.label, { color: colors.mutedForeground }]}>{view.label}</Text>
-      <Text selectable style={[styles.value, { color: colors.foreground }]}>
+    <Row spacing={6} alignment="center" style={{ paddingTop: 2 }}>
+      <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{view.label}</Text>
+      <Text textStyle={{ color: colors.foreground, fontSize: 12, fontFamily: view.valueFontFamily }}>
         {value}
       </Text>
-      <AppButton
-        label={view.buttonLabel}
-        variant="outline"
-        onPress={view.copy}
-        accessibilityLabel={view.buttonLabel}
-      />
-    </View>
+      <AppButton label={view.buttonLabel} variant="outline" onPress={view.copy} />
+    </Row>
   );
 }
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: 6,
-    marginTop: 2,
-  },
-  label: {
-    fontSize: 11,
-  },
-  value: {
-    fontSize: 12,
-    fontWeight: '600',
-    fontFamily: Platform.select({ ios: 'Menlo', default: 'monospace' }),
-  },
-});

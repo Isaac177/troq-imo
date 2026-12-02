@@ -7,6 +7,8 @@ pub const DELEGABLE: &[&str] = &[
     names::OFFERS_READ,
     names::OFFERS_WRITE,
     names::OFFERS_PUBLISH,
+    names::APPLICATIONS_READ,
+    names::APPLICATIONS_WRITE,
     names::PLANS_READ,
     names::PLANS_PURCHASE,
     names::OWNERS_READ,
@@ -50,6 +52,14 @@ pub const PLATFORM_ONLY: &[&str] = &[
     names::USERS_MANAGE,
     names::CHAT_SUPPORT,
     names::CHAT_INITIATE,
+    names::CATEGORIES_READ,
+    names::CATEGORIES_WRITE,
+    names::ATTRIBUTES_WRITE,
+    names::OPTIONS_WRITE,
+    names::MODERATION_CATEGORY,
+    names::PROMOTIONS_WRITE,
+    names::LOCATIONS_WRITE,
+    names::TRUST_MANAGE,
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -168,6 +178,7 @@ pub const PRESETS: &[Preset] = &[
         permissions: &[
             names::PROPERTIES_READ,
             names::OFFERS_READ,
+            names::APPLICATIONS_READ,
             names::RESERVATIONS_READ,
             names::RESERVATIONS_WRITE,
             names::RESERVATIONS_GUEST_DETAILS,
@@ -190,6 +201,45 @@ pub const PRESETS: &[Preset] = &[
             names::AGENT_CONSUMPTION_READ,
             names::ANALYTICS_READ,
             names::ANALYTICS_EXPORT,
+        ],
+    },
+    Preset {
+        code: "CATEGORY_MODERATOR",
+        audience: PresetAudience::Platform,
+        permissions: &[
+            names::CATEGORIES_READ,
+            names::MODERATION_CATEGORY,
+            names::OFFERS_READ,
+            names::OFFERS_MODERATE,
+            names::REPORTS_READ,
+            names::REPORTS_DECIDE,
+        ],
+    },
+    Preset {
+        code: "CATALOG_MANAGER",
+        audience: PresetAudience::Platform,
+        permissions: &[
+            names::CATEGORIES_READ,
+            names::CATEGORIES_WRITE,
+            names::ATTRIBUTES_WRITE,
+            names::OPTIONS_WRITE,
+            names::PROMOTIONS_WRITE,
+            names::LOCATIONS_WRITE,
+        ],
+    },
+    Preset {
+        code: "TRUST_SAFETY_LEAD",
+        audience: PresetAudience::Platform,
+        permissions: &[
+            names::CATEGORIES_READ,
+            names::MODERATION_CATEGORY,
+            names::OFFERS_READ,
+            names::OFFERS_MODERATE,
+            names::REPORTS_READ,
+            names::REPORTS_DECIDE,
+            names::REVIEWS_MODERATE,
+            names::TRUST_MANAGE,
+            names::AUDIT_READ,
         ],
     },
 ];

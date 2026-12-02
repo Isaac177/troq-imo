@@ -12,7 +12,7 @@ use super::service_admin;
 use super::types::{AdminOfferQuery, OfferActionView, OfferDecisionInput};
 
 #[utoipa::path(
-    get, path = "/api/admin/offers", operation_id = "admin_offers_list", tag = "announcements",
+    get, path = "/api/admin/listings", operation_id = "admin_offers_list", tag = "announcements",
     params(AdminOfferQuery),
     responses((status = 200, body = Envelope<Page<AdminOfferItem>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
 )]
@@ -32,7 +32,7 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/admin/offers/summary", operation_id = "admin_offers_summary", tag = "announcements",
+    get, path = "/api/admin/listings/summary", operation_id = "admin_offers_summary", tag = "announcements",
     responses((status = 200, body = Envelope<AdminOffersSummary>), (status = 403, body = ErrorBody))
 )]
 pub async fn summary<S>(
@@ -48,8 +48,8 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/admin/offers/{offerId}", operation_id = "admin_offers_get", tag = "announcements",
-    params(("offerId" = String, Path)),
+    get, path = "/api/admin/listings/{listingId}", operation_id = "admin_offers_get", tag = "announcements",
+    params(("listingId" = String, Path)),
     responses((status = 200, body = Envelope<AdminOfferDetail>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn detail<S>(
@@ -66,8 +66,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/admin/offers/{offerId}/decide", operation_id = "admin_offers_decide", tag = "announcements",
-    params(("offerId" = String, Path)), request_body = OfferDecisionInput,
+    post, path = "/api/admin/listings/{listingId}/decide", operation_id = "admin_offers_decide", tag = "announcements",
+    params(("listingId" = String, Path)), request_body = OfferDecisionInput,
     responses((status = 200, body = Envelope<OfferActionView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn decide<S>(

@@ -1,9 +1,10 @@
 use chrono::{DateTime, Utc};
 use kernel::numbering::{format_for_city_code, NumberScope};
 use serde::Serialize;
-use serde_json::Value;
+use serde_json::{Map, Value};
 use utoipa::ToSchema;
 
+use crate::announcements::owner_view::{source_text, LocationView, PriceView, TranslationView};
 use crate::announcements::types::cdf_optional;
 
 #[derive(Debug, sqlx::FromRow)]
@@ -12,32 +13,25 @@ pub struct OfferRevisionRow {
     pub record_number: i64,
     pub city_id: String,
     pub owner_id: String,
+    #[sqlx(rename = "listing_id")]
     pub offer_id: String,
     pub status: String,
-    pub title_en: String,
-    pub title_fr: String,
-    pub description_en: String,
-    pub description_fr: String,
+    pub category_id: Option<String>,
+    pub listing_type: Option<String>,
+    pub source_locale: Option<String>,
+    pub price_model: Option<String>,
     pub price_cdf: Option<i64>,
-    pub price_on_request: bool,
+    pub price_max_cdf: Option<i64>,
     pub price_period: String,
-    pub area_sqm: Option<f64>,
-    pub plot_area_sqm: Option<f64>,
-    pub bedrooms: Option<i16>,
-    pub bathrooms: Option<i16>,
-    pub rooms: Option<i16>,
-    pub document_type: Option<String>,
-    pub offer_kind: String,
-    pub property_type: Option<String>,
-    pub neighborhood: String,
-    pub address_line: String,
+    pub price_unit: Option<String>,
+    pub region_id: Option<String>,
     pub latitude: Option<f64>,
     pub longitude: Option<f64>,
-    pub amenities: Value,
-    pub house_rules_en: String,
-    pub house_rules_fr: String,
-    pub pets_policy: Option<String>,
-    pub smoking_policy: Option<String>,
+    pub location_precision: Option<String>,
+    pub attributes: Value,
+    pub title_en: String,
+    pub title_fr: String,
+    pub translations: Value,
     pub proposed_by_user_id: String,
     pub decided_by_user_id: Option<String>,
     pub decision_reason_code: Option<String>,
@@ -57,11 +51,10 @@ pub struct OfferRevisionSummaryView {
     pub record_number: String,
     pub offer_id: String,
     pub status: String,
-    pub title_en: String,
-    pub title_fr: String,
-    pub price: Option<String>,
-    pub price_on_request: bool,
-    pub price_period: String,
+    pub category_id: Option<String>,
+    pub listing_type: Option<String>,
+    pub title: String,
+    pub price: PriceView,
     pub version: i32,
     pub proposed_by_user_id: String,
     pub decided_by_user_id: Option<String>,
@@ -97,32 +90,20 @@ pub struct OfferRevisionView {
     pub id: String,
     pub record_number: String,
     pub offer_id: String,
-    pub offer_kind: String,
     pub property_id: Option<String>,
-    pub property_type: Option<String>,
-    pub neighborhood: String,
-    pub address_line: String,
-    pub latitude: Option<f64>,
-    pub longitude: Option<f64>,
-    pub amenities: Vec<String>,
-    pub house_rules_en: String,
-    pub house_rules_fr: String,
-    pub pets_policy: Option<String>,
-    pub smoking_policy: Option<String>,
     pub status: String,
-    pub title_en: String,
-    pub title_fr: String,
-    pub description_en: String,
-    pub description_fr: String,
-    pub price: Option<String>,
-    pub price_on_request: bool,
-    pub price_period: String,
-    pub area_sqm: Option<f64>,
-    pub plot_area_sqm: Option<f64>,
-    pub bedrooms: Option<i16>,
-    pub bathrooms: Option<i16>,
-    pub rooms: Option<i16>,
-    pub document_type: Option<String>,
+    pub category_id: Option<String>,
+    pub listing_type: Option<String>,
+    pub source_locale: Option<String>,
+    pub title: String,
+    pub description: String,
+    pub translations: Vec<TranslationView>,
+    pub price: PriceView,
+    pub region_id: Option<String>,
+    pub location: Option<LocationView>,
+    pub location_precision: Option<String>,
+    #[schema(value_type = Object)]
+    pub attributes: Map<String, Value>,
     pub proposed_by_user_id: String,
     pub decided_by_user_id: Option<String>,
     pub decision_reason_code: Option<String>,
@@ -136,18 +117,32 @@ pub struct OfferRevisionView {
 }
 
 impl OfferRevisionRow {
+    fn price_view(&self) -> PriceView {
+        PriceView {
+            model: self.price_model.clone(),
+            cdf: cdf_optional(self.price_cdf),
+            max_cdf: cdf_optional(self.price_max_cdf),
+            period: self.price_period.clone(),
+            unit: self.price_unit.clone(),
+        }
+    }
+
+    fn translation_views(&self) -> Vec<TranslationView> {
+        serde_json::from_value(self.translations.clone()).unwrap_or_default()
+    }
+
     pub fn into_summary(self) -> OfferRevisionSummaryView {
         let record_number = format_for_city_code(NumberScope::PostRevision, &self.city_id, self.record_number).unwrap_or_default();
+        let (title, _) = source_text(&self.translation_views(), self.source_locale.as_deref());
         OfferRevisionSummaryView {
+            price: self.price_view(),
+            title: if title.is_empty() { self.title_en.clone() } else { title },
             id: self.id,
             record_number,
             offer_id: self.offer_id,
             status: self.status,
-            title_en: self.title_en,
-            title_fr: self.title_fr,
-            price: cdf_optional(self.price_cdf),
-            price_on_request: self.price_on_request,
-            price_period: self.price_period,
+            category_id: self.category_id,
+            listing_type: self.listing_type,
             version: self.version,
             proposed_by_user_id: self.proposed_by_user_id,
             decided_by_user_id: self.decided_by_user_id,
@@ -161,42 +156,27 @@ impl OfferRevisionRow {
         }
     }
 
-    pub fn into_view(
-        self,
-        property_id: Option<String>,
-        photos: Vec<OfferRevisionPhotoView>,
-    ) -> OfferRevisionView {
+    pub fn into_view(self, property_id: Option<String>, photos: Vec<OfferRevisionPhotoView>) -> OfferRevisionView {
         let record_number = format_for_city_code(NumberScope::PostRevision, &self.city_id, self.record_number).unwrap_or_default();
+        let translations = self.translation_views();
+        let (title, description) = source_text(&translations, self.source_locale.as_deref());
         OfferRevisionView {
+            price: self.price_view(),
+            location: self.latitude.zip(self.longitude).map(|(lat, lon)| LocationView { lat, lon }),
+            attributes: self.attributes.as_object().cloned().unwrap_or_default(),
+            title,
+            description,
+            translations,
             id: self.id,
             record_number,
             offer_id: self.offer_id,
-            offer_kind: self.offer_kind,
             property_id,
-            property_type: self.property_type,
-            neighborhood: self.neighborhood,
-            address_line: self.address_line,
-            latitude: self.latitude,
-            longitude: self.longitude,
-            amenities: serde_json::from_value(self.amenities).unwrap_or_default(),
-            house_rules_en: self.house_rules_en,
-            house_rules_fr: self.house_rules_fr,
-            pets_policy: self.pets_policy,
-            smoking_policy: self.smoking_policy,
             status: self.status,
-            title_en: self.title_en,
-            title_fr: self.title_fr,
-            description_en: self.description_en,
-            description_fr: self.description_fr,
-            price: cdf_optional(self.price_cdf),
-            price_on_request: self.price_on_request,
-            price_period: self.price_period,
-            area_sqm: self.area_sqm,
-            plot_area_sqm: self.plot_area_sqm,
-            bedrooms: self.bedrooms,
-            bathrooms: self.bathrooms,
-            rooms: self.rooms,
-            document_type: self.document_type,
+            category_id: self.category_id,
+            listing_type: self.listing_type,
+            source_locale: self.source_locale,
+            region_id: self.region_id,
+            location_precision: self.location_precision,
             proposed_by_user_id: self.proposed_by_user_id,
             decided_by_user_id: self.decided_by_user_id,
             decision_reason_code: self.decision_reason_code,

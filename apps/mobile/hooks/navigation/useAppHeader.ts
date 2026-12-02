@@ -23,6 +23,7 @@ export const useAppHeader = () => {
     appName: t('appName'),
     signedInAs: t('signedInAs'),
     displayName,
+    userLine: `${t('signedInAs')} ${displayName}`,
     signOutLabel: tAuth('signOut'),
     signOut,
   };

@@ -192,6 +192,7 @@ pub fn find(key: &str) -> Option<&'static Template> {
         .chain(super::plan_copy::PLAN_TEMPLATES)
         .chain(super::offer_copy::OFFER_TEMPLATES)
         .chain(super::chat_copy::CHAT_TEMPLATES)
+        .chain(super::application_copy::APPLICATION_TEMPLATES)
         .find(|template| template.key == key)
 }
 
@@ -211,7 +212,8 @@ mod tests {
             TEMPLATES.len()
                 + super::super::plan_copy::PLAN_TEMPLATES.len()
                 + super::super::offer_copy::OFFER_TEMPLATES.len()
-                + super::super::chat_copy::CHAT_TEMPLATES.len(),
+                + super::super::chat_copy::CHAT_TEMPLATES.len()
+                + super::super::application_copy::APPLICATION_TEMPLATES.len(),
             EVENTS.len()
         );
     }
@@ -223,6 +225,7 @@ mod tests {
             .chain(super::super::plan_copy::PLAN_TEMPLATES)
             .chain(super::super::offer_copy::OFFER_TEMPLATES)
             .chain(super::super::chat_copy::CHAT_TEMPLATES)
+            .chain(super::super::application_copy::APPLICATION_TEMPLATES)
         {
             let en = placeholders(template.body_en);
             let fr = placeholders(template.body_fr)

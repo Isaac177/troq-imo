@@ -1,6 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Column, Row, Spacer, Text } from '@expo/ui';
+import Divider from '@/components/common/Divider';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
 import type { AccountFact } from '@/types/account/account';
+import { plusJakartaSans } from '@/theme/typography';
 
 type Props = {
   fact: AccountFact;
@@ -10,40 +12,23 @@ export default function AccountFactRow({ fact }: Props) {
   const colors = useThemeColors();
 
   return (
-    <View
-      style={[
-        styles.row,
-        fact.last ? null : { borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth },
-      ]}
-    >
-      <Text style={[styles.label, { color: colors.mutedForeground }]}>{fact.label}</Text>
-      <Text
-        style={[styles.value, { color: fact.missing ? colors.mutedForeground : colors.foreground }]}
-        numberOfLines={2}
-      >
-        {fact.value}
-      </Text>
-    </View>
+    <Column spacing={0} style={{ width: '100%' }}>
+      <Row spacing={12} alignment="start" style={{ paddingVertical: 10, paddingHorizontal: 12 }}>
+        <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{fact.label}</Text>
+        <Spacer flexible />
+        <Text
+          numberOfLines={2}
+          textStyle={{
+            color: fact.missing ? colors.mutedForeground : colors.foreground,
+            fontSize: 12,
+            fontFamily: plusJakartaSans['500'],
+            textAlign: 'right',
+          }}
+        >
+          {fact.value}
+        </Text>
+      </Row>
+      {fact.last ? null : <Divider color={colors.border} />}
+    </Column>
   );
 }
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: 12,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    minHeight: 36,
-  },
-  label: {
-    fontSize: 11,
-  },
-  value: {
-    flexShrink: 1,
-    fontSize: 12,
-    fontWeight: '500',
-    textAlign: 'right',
-  },
-});

@@ -16,8 +16,8 @@ use super::types::{
 };
 
 #[utoipa::path(
-    get, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media", operation_id = "owner_offer_media_list", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path), MediaQuery),
+    get, path = "/api/owner/owners/{ownerId}/listings/{listingId}/media", operation_id = "owner_offer_media_list", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path), MediaQuery),
     responses((status = 200, body = Envelope<Page<OfferMediaView>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn list<S>(
@@ -37,8 +37,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media", operation_id = "owner_offer_media_add", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = AddOfferMediaInput,
+    post, path = "/api/owner/owners/{ownerId}/listings/{listingId}/media", operation_id = "owner_offer_media_add", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)), request_body = AddOfferMediaInput,
     responses((status = 200, body = Envelope<OfferMediaView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn add<S>(
@@ -63,8 +63,8 @@ where
 }
 
 #[utoipa::path(
-    patch, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media/{mediaId}", operation_id = "owner_offer_media_update", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path), ("mediaId" = String, Path)), request_body = UpdateOfferMediaInput,
+    patch, path = "/api/owner/owners/{ownerId}/listings/{listingId}/media/{mediaId}", operation_id = "owner_offer_media_update", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path), ("mediaId" = String, Path)), request_body = UpdateOfferMediaInput,
     responses((status = 200, body = Envelope<OfferMediaView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn update<S>(
@@ -90,8 +90,8 @@ where
 }
 
 #[utoipa::path(
-    delete, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media/{mediaId}", operation_id = "owner_offer_media_remove", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path), ("mediaId" = String, Path)), request_body = RemoveOfferMediaInput,
+    delete, path = "/api/owner/owners/{ownerId}/listings/{listingId}/media/{mediaId}", operation_id = "owner_offer_media_remove", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path), ("mediaId" = String, Path)), request_body = RemoveOfferMediaInput,
     responses((status = 200, body = Envelope<OfferMediaRemoved>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn remove<S>(
@@ -117,8 +117,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media/from-property", operation_id = "owner_offer_media_attach", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = AttachPropertyMediaInput,
+    post, path = "/api/owner/owners/{ownerId}/listings/{listingId}/media/from-property", operation_id = "owner_offer_media_attach", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)), request_body = AttachPropertyMediaInput,
     responses((status = 200, body = Envelope<Vec<OfferMediaView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn attach<S>(
@@ -143,8 +143,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/owner/owners/{ownerId}/offers/{offerId}/media/reorder", operation_id = "owner_offer_media_reorder", tag = "announcements",
-    params(("ownerId" = String, Path), ("offerId" = String, Path)), request_body = ReorderOfferMediaInput,
+    post, path = "/api/owner/owners/{ownerId}/listings/{listingId}/media/reorder", operation_id = "owner_offer_media_reorder", tag = "announcements",
+    params(("ownerId" = String, Path), ("listingId" = String, Path)), request_body = ReorderOfferMediaInput,
     responses((status = 200, body = Envelope<Vec<OfferMediaView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn reorder<S>(

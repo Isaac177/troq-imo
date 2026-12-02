@@ -1,6 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Button, Column, Row, Text } from '@expo/ui';
+import Divider from '@/components/common/Divider';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
 import type { NotificationRowModel } from '@/types/notifications/notifications';
+import { plusJakartaSans } from '@/theme/typography';
 
 type Props = {
   row: NotificationRowModel;
@@ -10,76 +12,25 @@ export default function NotificationRow({ row }: Props) {
   const colors = useThemeColors();
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${row.title}. ${row.readLabel}`}
-      accessibilityState={{ disabled: row.read }}
-      disabled={row.read}
-      onPress={row.onPress}
-      style={({ pressed }) => [
-        styles.row,
-        row.last ? null : { borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth },
-        pressed && !row.read ? styles.pressed : null,
-      ]}
-    >
-      <View style={[styles.dot, { backgroundColor: row.statusColor }]} />
-      <View style={styles.body}>
-        <View style={styles.meta}>
-          <Text style={[styles.metaText, { color: row.statusColor }]}>{row.readLabel}</Text>
-          <Text style={[styles.metaText, { color: colors.mutedForeground }]}>{row.typeLabel}</Text>
-          <Text style={[styles.metaText, { color: colors.mutedForeground }]}>{row.priorityLabel}</Text>
-        </View>
-        <Text style={[styles.title, row.read ? styles.readTitle : null, { color: colors.foreground }]}>
-          {row.title}
-        </Text>
-        <Text style={[styles.bodyText, { color: colors.mutedForeground }]}>{row.body}</Text>
-        <Text style={[styles.timestamp, { color: colors.mutedForeground }]}>{row.timestamp}</Text>
-      </View>
-    </Pressable>
+    <Column spacing={0} style={{ width: '100%' }}>
+      <Button variant="text" disabled={row.read} onPress={row.onPress} style={{ width: '100%', paddingHorizontal: 12, paddingVertical: 10 }}>
+        <Row spacing={8} alignment="start">
+          <Column style={{ paddingTop: 5 }}>
+            <Column style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: row.statusColor }} />
+          </Column>
+          <Column spacing={2}>
+            <Row spacing={8}>
+              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: row.statusColor, fontSize: 11 }}>{row.readLabel}</Text>
+              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{row.typeLabel}</Text>
+              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{row.priorityLabel}</Text>
+            </Row>
+            <Text textStyle={{ color: colors.foreground, fontSize: 12, fontFamily: plusJakartaSans[row.read ? '400' : '600'] }}>{row.title}</Text>
+            <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12 }}>{row.body}</Text>
+            <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{row.timestamp}</Text>
+          </Column>
+        </Row>
+      </Button>
+      {row.last ? null : <Divider color={colors.border} />}
+    </Column>
   );
 }
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    gap: 8,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    minHeight: 36,
-  },
-  pressed: {
-    opacity: 0.75,
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    marginTop: 5,
-  },
-  body: {
-    flex: 1,
-    gap: 2,
-  },
-  meta: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  metaText: {
-    fontSize: 11,
-  },
-  title: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  readTitle: {
-    fontWeight: '400',
-  },
-  bodyText: {
-    fontSize: 12,
-  },
-  timestamp: {
-    fontSize: 11,
-    fontVariant: ['tabular-nums'],
-  },
-});

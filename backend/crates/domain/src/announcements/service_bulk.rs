@@ -5,6 +5,7 @@ use kernel::permissions::names::OFFERS_MODERATE;
 use serde_json::json;
 
 use super::bulk_types::{BulkDecisionInput, BulkDecisionItem, BulkDecisionResult};
+use super::category_scope::ModerationScope;
 use super::messages::OFFER_INVALID_FIELD;
 use super::service_admin::decide;
 use super::types::OfferDecisionInput;
@@ -13,7 +14,9 @@ use super::validators;
 pub const BULK_LIMIT: usize = 200;
 
 pub async fn bulk_decide(kernel: &Kernel, actor: &Actor, input: BulkDecisionInput) -> Result<BulkDecisionResult> {
-    actor.require_platform(OFFERS_MODERATE)?;
+    if ModerationScope::of(actor, OFFERS_MODERATE).is_empty() {
+        return Err(Error::permission_missing(OFFERS_MODERATE));
+    }
     actor.ensure_writable()?;
     if input.offers.is_empty() || input.offers.len() > BULK_LIMIT {
         return Err(Error::bad_request(OFFER_INVALID_FIELD).with_params(json!({ "field": "offers", "max": BULK_LIMIT })));

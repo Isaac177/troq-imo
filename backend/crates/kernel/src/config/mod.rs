@@ -54,12 +54,8 @@ impl Config {
         if !production {
             dotenvy::dotenv().ok();
         }
-        let cities = parse_cities(&parsed_or("CITY_CODES", "KIN,GOMA".to_string())?)?;
-        let default_city = cities
-            .iter()
-            .copied()
-            .find(|city| *city == City::GOMA)
-            .unwrap_or(cities[0]);
+        let cities = known_cities(&parsed_or("CITY_CODES", DEFAULT_CITY_CODES.to_string())?);
+        let default_city = default_city_of(&cities);
         Ok(Self {
             production,
             api_port: parsed_or("API_PORT", 8080)?,
@@ -92,6 +88,43 @@ impl Config {
     pub fn serves(&self, city: City) -> bool {
         self.cities.contains(&city)
     }
+
+    pub fn resolve_served_cities(&mut self) -> Result<()> {
+        let configured = parsed_or("CITY_CODES", DEFAULT_CITY_CODES.to_string())?;
+        let cities: Vec<City> = parse_cities(&configured)?
+            .into_iter()
+            .filter(|city| city.is_active())
+            .collect();
+        if cities.is_empty() {
+            return Err(anyhow!("CITY_CODES lists no active city"));
+        }
+        self.default_city = default_city_of(&cities);
+        self.cities = cities;
+        Ok(())
+    }
+}
+
+const DEFAULT_CITY_CODES: &str = "KIN,GOMA";
+
+fn known_cities(codes: &str) -> Vec<City> {
+    let mut cities: Vec<City> = Vec::new();
+    for city in codes.split(',').filter_map(|code| City::from_code(code).ok()) {
+        if !cities.contains(&city) {
+            cities.push(city);
+        }
+    }
+    if cities.is_empty() {
+        cities.push(City::GOMA);
+    }
+    cities
+}
+
+fn default_city_of(cities: &[City]) -> City {
+    cities
+        .iter()
+        .copied()
+        .find(|city| *city == City::GOMA)
+        .unwrap_or(cities[0])
 }
 
 pub fn parse_cities(codes: &str) -> Result<Vec<City>> {
@@ -116,6 +149,12 @@ mod tests {
     fn parses_city_codes_and_drops_duplicates() {
         let cities = parse_cities("KIN, goma,KIN").unwrap();
         assert_eq!(cities, vec![City::KIN, City::GOMA]);
+    }
+
+    #[test]
+    fn known_cities_skip_codes_that_are_not_loaded_yet() {
+        assert_eq!(known_cities("KIN,PARIS"), vec![City::KIN]);
+        assert_eq!(known_cities("PARIS"), vec![City::GOMA]);
     }
 
     #[test]

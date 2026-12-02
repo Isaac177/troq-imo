@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use anyhow::Result;
 
+use crate::city::City;
 use crate::auth::{AccessDirectory, TokenVerifier};
 use crate::config::Config;
 use crate::db::Db;
@@ -31,6 +32,14 @@ impl Kernel {
             directory,
             hub: Hub::new(),
         })
+    }
+
+    pub async fn with_loaded_cities(mut self) -> Result<Self> {
+        City::load(self.db.pool()).await?;
+        let mut config = (*self.config).clone();
+        config.resolve_served_cities()?;
+        self.config = Arc::new(config);
+        Ok(self)
     }
 
     pub fn with_directory(mut self, directory: Arc<dyn AccessDirectory>) -> Self {

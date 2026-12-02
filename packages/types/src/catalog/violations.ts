@@ -1,0 +1,43 @@
+export const VIOLATION_CODES = [
+  'CATEGORY_NOT_FOUND',
+  'CATEGORY_NOT_LEAF',
+  'CATEGORY_INACTIVE_IN_CITY',
+  'CATEGORY_SLUG_TAKEN',
+  'CATEGORY_HAS_CHILDREN',
+  'CATEGORY_LISTING_TYPE_NOT_ALLOWED',
+  'CATEGORY_PRICE_MODEL_NOT_ALLOWED',
+  'CATEGORY_PRICE_PERIOD_NOT_ALLOWED',
+  'CATEGORY_PHOTOS_OUT_OF_RANGE',
+  'CATEGORY_SELLER_TYPE_NOT_ALLOWED',
+  'ATTRIBUTE_KEY_TAKEN',
+  'ATTRIBUTE_KEY_INVALID',
+  'ATTRIBUTE_TYPE_IMMUTABLE',
+  'ATTRIBUTE_UNKNOWN',
+  'ATTRIBUTE_REQUIRED',
+  'ATTRIBUTE_OUT_OF_RANGE',
+  'ATTRIBUTE_OPTION_INVALID',
+  'ATTRIBUTE_TYPE_INVALID',
+  'ATTRIBUTE_PATTERN_INVALID',
+  'ATTRIBUTE_DEPENDENCY_INVALID',
+  'OPTION_SET_NOT_FOUND',
+  'OPTION_CODE_TAKEN',
+  'OPTION_NOT_FOUND',
+  'PRICE_REQUIRED',
+  'PRICE_RANGE_INVALID',
+  'CITY_NOT_FOUND',
+  'REGION_NOT_FOUND',
+  'REGION_CITY_MISMATCH',
+  'SOURCE_LOCALE_UNSUPPORTED',
+] as const;
+export type ViolationCode = (typeof VIOLATION_CODES)[number];
+
+export type ViolationParams = Record<string, string | number | boolean | null | undefined>;
+
+export type ValidationViolation = {
+  code: ViolationCode;
+  key?: string;
+  params?: ViolationParams;
+};
+
+export const OUT_OF_RANGE_KINDS = ['min', 'max', 'step', 'length', 'range'] as const;
+export type OutOfRangeKind = (typeof OUT_OF_RANGE_KINDS)[number];

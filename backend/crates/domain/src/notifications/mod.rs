@@ -3,6 +3,8 @@ mod api_guest;
 mod api_owner;
 mod api_queries;
 mod api_shared;
+mod application_copy;
+mod application_events;
 mod catalog;
 mod channels;
 mod codes;

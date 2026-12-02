@@ -24,7 +24,7 @@ async fn offer(pool: &PgPool, suffix: &str, status: &str) {
         .await
         .unwrap();
     sqlx::query(
-        "INSERT INTO offers (id, city_id, owner_id, property_id, offer_kind, status, price_cdf, price_period, expires_at) VALUES ($1, 'GOMA', $2, $3, 'sale', $4, 1000, 'ONE_TIME', CASE WHEN $4 = 'LIVE' THEN now() + interval '10 days' ELSE NULL END)",
+        "INSERT INTO listings (id, city_id, owner_id, property_id, offer_kind, status, price_cdf, price_period, expires_at) VALUES ($1, 'GOMA', $2, $3, 'sale', $4, 1000, 'ONE_TIME', CASE WHEN $4 = 'LIVE' THEN now() + interval '10 days' ELSE NULL END)",
     )
     .bind(format!("seed-offer-plan-test-{suffix}"))
     .bind(OWNER)

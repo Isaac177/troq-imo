@@ -110,8 +110,9 @@ pub async fn create_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<Too
         None => with_defaults(arguments, json!({}))?,
     };
     let items = checked_evidence(ctx, arguments).await?;
-    let input: domain::announcements::CreateOfferInput =
-        serde_json::from_value(body).map_err(|_| invalid())?;
+    let input = domain::announcements::legacy_create(ctx.kernel.db.pool(), body)
+        .await
+        .map_err(failure)?;
     let offer = domain::announcements::create_offer(ctx.kernel, ctx.actor, owner_id(ctx), input)
         .await
         .map_err(failure)?;
@@ -134,8 +135,7 @@ pub async fn update_post(ctx: &ToolContext<'_>, arguments: &Value) -> Result<Too
             .map_err(failure)?;
     let body = with_defaults(arguments, json!({ "expectedVersion": current.version }))?;
     let items = checked_evidence(ctx, arguments).await?;
-    let input: domain::announcements::UpdateOfferInput =
-        serde_json::from_value(body).map_err(|_| invalid())?;
+    let input = domain::announcements::legacy_update(body, &current).map_err(failure)?;
     let live = current.status == "LIVE";
     let offer =
         domain::announcements::update_offer(ctx.kernel, ctx.actor, owner_id(ctx), &offer_id, input)

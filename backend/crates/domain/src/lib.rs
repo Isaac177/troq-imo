@@ -2,6 +2,8 @@
 pub mod identity;
 pub mod owners;
 pub mod announcements;
+pub mod locations;
+pub mod catalog;
 pub mod chat;
 pub mod realtime;
 pub mod profile_images;

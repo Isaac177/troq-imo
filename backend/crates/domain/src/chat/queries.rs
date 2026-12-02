@@ -23,11 +23,11 @@ fn inner(scope: &str) -> String {
     format!(
         r#"SELECT c.id, {NUMBER} AS record_number, c.kind, c.status, c.subject_type, c.subject_id,
             CASE c.subject_type
-                WHEN 'OFFER' THEN (SELECT o.title_en FROM offers o WHERE o.id = c.subject_id)
+                WHEN 'OFFER' THEN (SELECT o.title_en FROM listings o WHERE o.id = c.subject_id)
                 WHEN 'RESERVATION' THEN (SELECT {RESERVATION_NUMBER} FROM stay_reservations r WHERE r.id = c.subject_id)
             END AS subject_title_en,
             CASE c.subject_type
-                WHEN 'OFFER' THEN (SELECT o.title_fr FROM offers o WHERE o.id = c.subject_id)
+                WHEN 'OFFER' THEN (SELECT o.title_fr FROM listings o WHERE o.id = c.subject_id)
                 WHEN 'RESERVATION' THEN (SELECT {RESERVATION_NUMBER} FROM stay_reservations r WHERE r.id = c.subject_id)
             END AS subject_title_fr,
             c.user_id, COALESCE(NULLIF(trim(concat_ws(' ', u.first_name, u.last_name)), ''), u.email, u.phone) AS user_name,
@@ -271,7 +271,7 @@ pub async fn insert_conversation(tx: &mut Transaction<'_, Postgres>, new: &NewCo
 }
 
 pub async fn offer_owner(pool: &PgPool, city: City, offer_id: &str) -> Result<Option<(String, String)>> {
-    Ok(sqlx::query_as("SELECT owner_id, status FROM offers WHERE id = $1 AND city_id = $2")
+    Ok(sqlx::query_as("SELECT owner_id, status FROM listings WHERE id = $1 AND city_id = $2")
         .bind(offer_id)
         .bind(city.code())
         .fetch_optional(pool)

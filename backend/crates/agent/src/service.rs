@@ -91,7 +91,7 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentCreateTaskInput)
     };
     let created = async {
     sqlx::query(
-        "INSERT INTO agent_tasks (id, city_id, owner_id, user_id, user_role, status, request, locale, allow_submit, property_id, offer_id, idempotency_key)
+        "INSERT INTO agent_tasks (id, city_id, owner_id, user_id, user_role, status, request, locale, allow_submit, property_id, listing_id, idempotency_key)
          VALUES ($1, $2, $3, $4, $5, 'QUEUED', $6, $7, $8, $9, $10, $11)",
     )
     .bind(&task_id)
@@ -226,8 +226,7 @@ pub async fn reject_evidence(kernel: &Kernel, actor: &Actor, evidence_id: &str, 
     let status = if input.clear && row.record_type == "offer" {
         let current = domain::announcements::offer_detail(kernel, actor, &row.owner_id, &row.record_id).await?;
         let body = crate::replacement::clear_body(&row.field_path, current.version).ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
-        let update: domain::announcements::UpdateOfferInput =
-            serde_json::from_value(body).map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
+        let update = domain::announcements::legacy_update(body, &current).map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
         domain::announcements::update_offer(kernel, actor, &row.owner_id, &row.record_id, update).await?;
         "REJECTED"
     } else if crate::replacement::is_replaceable(&row.record_type, &row.field_path) {
@@ -235,8 +234,7 @@ pub async fn reject_evidence(kernel: &Kernel, actor: &Actor, evidence_id: &str, 
         let current = domain::announcements::offer_detail(kernel, actor, &row.owner_id, &row.record_id).await?;
         let body = crate::replacement::update_body(&row.field_path, value, current.version)
             .ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
-        let update: domain::announcements::UpdateOfferInput =
-            serde_json::from_value(body).map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
+        let update = domain::announcements::legacy_update(body, &current).map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
         domain::announcements::update_offer(kernel, actor, &row.owner_id, &row.record_id, update).await?;
         "REPLACED"
     } else {

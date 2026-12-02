@@ -9,6 +9,7 @@ use super::messages::{
     OFFER_VERSION_CONFLICT,
 };
 use super::owner_view::OfferOwnerRow;
+use super::category_scope::ensure_moderator;
 use super::query_owner;
 use super::types::{CHANGES_REQUESTED, DRAFT, PAUSED, REMOVED};
 
@@ -94,11 +95,12 @@ pub async fn admin_offer(
     offer_id: &str,
     permission: &str,
 ) -> Result<OfferOwnerRow> {
-    actor.require_platform(permission)?;
     let offer = query_owner::find(pool, offer_id)
         .await?
         .ok_or_else(|| Error::not_found(OFFER_NOT_FOUND))?;
     actor.ensure_city(City::from_code(&offer.city_id)?)?;
+    let mut conn = pool.acquire().await?;
+    ensure_moderator(&mut conn, actor, permission, offer.category_id.as_deref()).await?;
     Ok(offer)
 }
 
@@ -107,11 +109,11 @@ pub async fn locked_admin_offer(
     actor: &Actor,
     offer_id: &str,
 ) -> Result<OfferOwnerRow> {
-    actor.require_platform(OFFERS_MODERATE)?;
     let offer = query_owner::lock(tx, offer_id)
         .await?
         .ok_or_else(|| Error::not_found(OFFER_NOT_FOUND))?;
     actor.ensure_city(City::from_code(&offer.city_id)?)?;
+    ensure_moderator(tx, actor, OFFERS_MODERATE, offer.category_id.as_deref()).await?;
     Ok(offer)
 }
 

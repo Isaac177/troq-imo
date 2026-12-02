@@ -1,4 +1,4 @@
-INSERT INTO offer_threads (id, city_id, offer_id, owner_id, buyer_user_id, created_at, last_message_at)
+INSERT INTO listing_threads (id, city_id, listing_id, owner_id, buyer_user_id, created_at, last_message_at)
 VALUES
     ('seed-othread-goma-house', 'GOMA', 'seed-offer-goma-house-sale', 'seed-owner-goma-lake', 'seed-user-goma-buyer',
      now() - interval '2 days', now() - interval '90 minutes'),
@@ -6,9 +6,9 @@ VALUES
      now() - interval '1 day', now() - interval '6 hours'),
     ('seed-othread-kin-apartment', 'KIN', 'seed-offer-kin-apartment-rent', 'seed-owner-kin-river', 'seed-user-kin-buyer',
      now() - interval '3 days', now() - interval '4 hours')
-ON CONFLICT (offer_id, buyer_user_id) DO NOTHING;
+ON CONFLICT (listing_id, buyer_user_id) DO NOTHING;
 
-INSERT INTO offer_messages (id, thread_id, sender_role, sender_user_id, body, created_at, read_at)
+INSERT INTO listing_messages (id, thread_id, sender_role, sender_user_id, body, created_at, read_at)
 VALUES
     ('seed-omsg-goma-1', 'seed-othread-goma-house', 'BUYER', 'seed-user-goma-buyer',
      'Hello, is the villa still available for a visit this weekend?', now() - interval '2 days', now() - interval '46 hours'),

@@ -14,8 +14,8 @@ use super::thread_service;
 use super::types::{CreateOfferReportInput, MessageQuery, SendOfferMessageInput};
 
 #[utoipa::path(
-    post, path = "/api/guest/offers/{offerId}/threads", operation_id = "guest_offer_thread_start", tag = "announcements",
-    params(("offerId" = String, Path)),
+    post, path = "/api/guest/listings/{listingId}/threads", operation_id = "guest_offer_thread_start", tag = "announcements",
+    params(("listingId" = String, Path)),
     responses((status = 200, body = Envelope<OfferThreadView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn start<S>(
@@ -32,8 +32,8 @@ where
 }
 
 #[utoipa::path(
-    get, path = "/api/guest/offers/{offerId}/thread", operation_id = "guest_offer_thread_get", tag = "announcements",
-    params(("offerId" = String, Path), MessageQuery),
+    get, path = "/api/guest/listings/{listingId}/thread", operation_id = "guest_offer_thread_get", tag = "announcements",
+    params(("listingId" = String, Path), MessageQuery),
     responses((status = 200, body = Envelope<OfferThreadMessages>), (status = 404, body = ErrorBody))
 )]
 pub async fn thread<S>(
@@ -57,8 +57,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/guest/offers/{offerId}/thread/messages", operation_id = "guest_offer_thread_send", tag = "announcements",
-    params(("offerId" = String, Path)), request_body = SendOfferMessageInput,
+    post, path = "/api/guest/listings/{listingId}/thread/messages", operation_id = "guest_offer_thread_send", tag = "announcements",
+    params(("listingId" = String, Path)), request_body = SendOfferMessageInput,
     responses((status = 200, body = Envelope<OfferMessageView>), (status = 400, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
 pub async fn send<S>(
@@ -77,8 +77,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/guest/offers/{offerId}/contact", operation_id = "guest_offer_contact_reveal", tag = "announcements",
-    params(("offerId" = String, Path)),
+    post, path = "/api/guest/listings/{listingId}/contact", operation_id = "guest_offer_contact_reveal", tag = "announcements",
+    params(("listingId" = String, Path)),
     responses((status = 200, body = Envelope<OfferWhatsappView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn reveal<S>(
@@ -95,8 +95,8 @@ where
 }
 
 #[utoipa::path(
-    post, path = "/api/guest/offers/{offerId}/reports", operation_id = "guest_offer_report_create", tag = "announcements",
-    params(("offerId" = String, Path)), request_body = CreateOfferReportInput,
+    post, path = "/api/guest/listings/{listingId}/reports", operation_id = "guest_offer_report_create", tag = "announcements",
+    params(("listingId" = String, Path)), request_body = CreateOfferReportInput,
     responses((status = 200, body = Envelope<OfferReportCreated>), (status = 400, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]
 pub async fn report<S>(

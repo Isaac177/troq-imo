@@ -207,22 +207,6 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[utoipa::path(
-    get, path = "/api/public/cities", operation_id = "cities_list",
-    responses((status = 200, body = Envelope<Vec<CityView>>))
-)]
-pub async fn cities<S>(State(state): State<S>, RequestId(id): RequestId) -> Result<Json<Envelope<Vec<CityView>>>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    let items = state
-        .kernel()
-        .config
-        .cities
-        .iter()
-        .map(|city| CityView { code: city.code().into(), name: city.name().into(), timezone: city.timezone().into() })
-        .collect();
-    Ok(Json(Envelope::ok(items, id)))
-}
-
-#[utoipa::path(
     get, path = "/api/public/permission-catalog", operation_id = "permission_catalog",
     responses((status = 200, body = Envelope<CatalogView>))
 )]

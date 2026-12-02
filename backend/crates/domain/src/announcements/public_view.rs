@@ -293,5 +293,11 @@ pub struct OfferPhotoView {
     pub is_cover: bool,
     pub alt_en: String,
     pub alt_fr: String,
+    pub alt: String,
     pub url: String,
+    pub thumbnail_url: String,
+    pub card_url: String,
+    pub srcset: String,
+    pub width: Option<i32>,
+    pub height: Option<i32>,
 }

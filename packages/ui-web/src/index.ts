@@ -19,3 +19,4 @@ export { Breadcrumb } from './shell/Breadcrumb';
 export * from './chat';
 export * from './avatar';
 export * from './notifications';
+export * from './attribute-field';

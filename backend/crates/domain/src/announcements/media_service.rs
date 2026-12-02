@@ -13,21 +13,21 @@ use kernel::permissions::names::{OFFERS_READ, OFFERS_WRITE};
 use kernel::storage::Storage;
 use serde_json::json;
 
-use super::media_view::{OfferMediaRemoved, OfferMediaRow, OfferMediaView};
+use super::media_ingest::{self, discard};
+use super::media_limits::{ensure_room, photo_limit};
+use super::media_urls::{self, Resolved};
+use super::media_view::{OfferMediaRow, OfferMediaView};
 use super::messages::{
-    OFFER_MEDIA_ALT_TOO_LONG, OFFER_MEDIA_CONTENT_INVALID, OFFER_MEDIA_COVER_CANNOT_BE_CLEARED,
-    OFFER_MEDIA_COVER_NOT_READY, OFFER_MEDIA_LIMIT_REACHED, OFFER_MEDIA_MIME_TYPE_INVALID,
+    OFFER_MEDIA_ALT_TOO_LONG, OFFER_MEDIA_CONTENT_INVALID, OFFER_MEDIA_MIME_TYPE_INVALID,
 };
 use super::query_media;
 use super::query_public;
-use super::service_scope::{ensure_media_editable, ensure_version, locked_offer, owned_offer};
-use super::types::{AddOfferMediaInput, RemoveOfferMediaInput, UpdateOfferMediaInput};
-use crate::properties::media::{
-    check_image, clean_alt_text, delete_image, image_url, upload_image, ImageFolder,
-};
+use super::service_scope::{ensure_media_editable, locked_offer, owned_offer};
+use super::types::AddOfferMediaInput;
+use crate::properties::media::{clean_alt_text, image_url};
 
 const MAX_MIME_TYPE_LENGTH: usize = 32;
-pub(super) const MAX_MEDIA_PER_OFFER: i64 = 12;
+pub(super) const MAX_MEDIA_PER_OFFER: i64 = super::media_limits::DEFAULT_PHOTO_LIMIT;
 
 pub async fn presign(storage: &Storage, key: Option<&str>) -> Option<String> {
     let key = key?;
@@ -45,21 +45,29 @@ pub async fn cover_urls(
     city: City,
     offer_ids: &[String],
 ) -> HashMap<String, String> {
-    let mut urls = HashMap::new();
-    let Ok(keys) = query_public::cover_keys(kernel.db.pool(), city, offer_ids).await else {
-        return urls;
-    };
-    for (offer_id, key) in keys {
-        if let Some(url) = presign(&kernel.storage, Some(&key)).await {
-            urls.insert(offer_id, url);
+    match query_public::cover_rows(kernel.db.pool(), city, offer_ids).await {
+        Ok(rows) => media_urls::card_urls(&kernel.storage, rows).await,
+        Err(error) => {
+            tracing::warn!(error = %error, "listing covers unavailable");
+            HashMap::new()
         }
     }
-    urls
+}
+
+pub(super) async fn resolved(kernel: &Kernel, row: &OfferMediaRow) -> Resolved {
+    media_urls::resolve(
+        &kernel.storage,
+        row.storage_key.as_deref(),
+        &row.derivatives,
+        row.width,
+        row.height,
+    )
+    .await
 }
 
 pub(super) async fn to_view(kernel: &Kernel, row: OfferMediaRow) -> OfferMediaView {
-    let url = presign(&kernel.storage, row.storage_key.as_deref()).await;
-    row.into_view(url)
+    let photo = resolved(kernel, &row).await;
+    row.into_view(photo)
 }
 
 pub async fn list(
@@ -78,7 +86,7 @@ pub async fn list(
     Ok(Page::new(views, total, page))
 }
 
-fn alt_text(value: &str) -> Result<String> {
+pub(super) fn alt_text(value: &str) -> Result<String> {
     clean_alt_text(value).map_err(|_| Error::bad_request(OFFER_MEDIA_ALT_TOO_LONG))
 }
 
@@ -102,33 +110,27 @@ pub async fn add(
     let content = base64::engine::general_purpose::STANDARD
         .decode(input.content_base64.trim())
         .map_err(|_| Error::bad_request(OFFER_MEDIA_CONTENT_INVALID))?;
-    let image_type = check_image(&input.mime_type, &content)
-        .map_err(|_| Error::bad_request(OFFER_MEDIA_CONTENT_INVALID))?;
+    let max = photo_limit(pool, preview.category_id.as_deref()).await?;
+    let mut counting = pool.begin().await?;
+    ensure_room(query_media::count(&mut counting, offer_id).await?, 1, max)?;
+    counting.rollback().await?;
     let media_id = new_id("omed");
-    let storage_key = upload_image(
+    let size_bytes = content.len() as i32;
+    let ingested = media_ingest::ingest(
         &kernel.storage,
         actor.city,
-        ImageFolder::Offer,
+        offer_id,
         &media_id,
-        image_type,
-        &content,
+        &input.mime_type,
+        content,
     )
-    .await
-    .map_err(|error| Error::internal(error.to_string()))?;
-    let mut tx = match pool.begin().await {
-        Ok(tx) => tx,
-        Err(error) => {
-            let _ = delete_image(&kernel.storage, &storage_key).await;
-            return Err(error.into());
-        }
-    };
+    .await?;
+    let derivatives = ingested.stored.derivatives.to_value();
     let persisted = async {
+        let mut tx = pool.begin().await?;
         let offer = locked_offer(&mut tx, actor, owner_id, offer_id, OFFERS_WRITE).await?;
         ensure_media_editable(&offer)?;
-        if query_media::count(&mut tx, offer_id).await? >= MAX_MEDIA_PER_OFFER {
-            return Err(Error::conflict(OFFER_MEDIA_LIMIT_REACHED)
-                .with_params(json!({ "max": MAX_MEDIA_PER_OFFER })));
-        }
+        ensure_room(query_media::count(&mut tx, offer_id).await?, 1, max)?;
         let position = query_media::next_position(&mut tx, offer_id).await?;
         let is_cover = !query_media::has_cover(&mut tx, offer_id).await?;
         query_media::insert(
@@ -142,9 +144,15 @@ pub async fn add(
                 alt_fr: &alt_fr,
                 file_name: &file_name,
                 mime_type: &input.mime_type,
-                size_bytes: content.len() as i32,
-                storage_key: Some(&storage_key),
+                size_bytes,
+                storage_key: Some(&ingested.storage_key),
                 status: "READY",
+                public_key: Some(&ingested.public_key),
+                width: Some(ingested.stored.width),
+                height: Some(ingested.stored.height),
+                derivatives: &derivatives,
+                processing_status: super::media_derivatives::READY,
+                content_hash: Some(&ingested.stored.content_hash),
             },
         )
         .await?;
@@ -159,20 +167,17 @@ pub async fn add(
                 resource_type: "offer",
                 resource_id: offer_id,
                 reason: None,
-                change: json!({ "mediaId": media_id, "sizeBytes": content.len() }),
+                change: json!({ "mediaId": media_id, "sizeBytes": size_bytes }),
             },
         )
         .await?;
+        tx.commit().await?;
         Ok::<(), Error>(())
     }
     .await;
     if let Err(error) = persisted {
-        let _ = delete_image(&kernel.storage, &storage_key).await;
+        discard(&kernel.storage, &ingested).await;
         return Err(error);
-    }
-    if let Err(error) = tx.commit().await {
-        let _ = delete_image(&kernel.storage, &storage_key).await;
-        return Err(error.into());
     }
     let row = query_media::find(pool, offer_id, &media_id)
         .await?
@@ -180,117 +185,5 @@ pub async fn add(
     Ok(to_view(kernel, row).await)
 }
 
-pub async fn update(
-    kernel: &Kernel,
-    actor: &Actor,
-    owner_id: &str,
-    offer_id: &str,
-    media_id: &str,
-    input: UpdateOfferMediaInput,
-) -> Result<OfferMediaView> {
-    actor.ensure_writable()?;
-    let pool = kernel.db.pool();
-    let mut tx = pool.begin().await?;
-    let offer = locked_offer(&mut tx, actor, owner_id, offer_id, OFFERS_WRITE).await?;
-    ensure_media_editable(&offer)?;
-    ensure_version(offer.version, input.expected_version)?;
-    let media = query_media::find_tx(&mut tx, offer_id, media_id)
-        .await?
-        .ok_or_else(|| Error::not_found(super::messages::OFFER_MEDIA_NOT_FOUND))?;
-    if input.is_cover == Some(false) {
-        return Err(Error::bad_request(OFFER_MEDIA_COVER_CANNOT_BE_CLEARED));
-    }
-    if input.is_cover == Some(true) && media.status != "READY" {
-        return Err(Error::conflict(OFFER_MEDIA_COVER_NOT_READY));
-    }
-    let alt_en = input.alt_en.as_deref().map(alt_text).transpose()?;
-    let alt_fr = input.alt_fr.as_deref().map(alt_text).transpose()?;
-    query_media::update_alt(&mut tx, media_id, alt_en.as_deref(), alt_fr.as_deref()).await?;
-    if input.is_cover == Some(true) {
-        query_media::clear_covers(&mut tx, offer_id, Some(media_id)).await?;
-        query_media::set_cover(&mut tx, media_id).await?;
-    }
-    if let Some(target) = input.position {
-        let mut ids = query_media::positions(&mut tx, offer_id).await?;
-        if let Some(index) = ids.iter().position(|id| id == media_id) {
-            ids.remove(index);
-        }
-        let index = query_media::clamp_position(target, ids.len() + 1).min(ids.len());
-        ids.insert(index, media_id.to_string());
-        query_media::apply_positions(&mut tx, offer_id, &ids).await?;
-    }
-    if !query_media::bump_offer(&mut tx, offer_id, offer.version).await? {
-        return Err(Error::conflict(super::messages::OFFER_VERSION_CONFLICT));
-    }
-    audit::record(&mut tx, &actor.audit(), AuditEntry {
-        action: "offer.media_updated",
-        resource_type: "offer",
-        resource_id: offer_id,
-        reason: None,
-        change: json!({ "mediaId": media_id, "isCover": input.is_cover, "position": input.position }),
-    })
-    .await?;
-    tx.commit().await?;
-    let row = query_media::find(pool, offer_id, media_id)
-        .await?
-        .ok_or_else(|| Error::not_found(super::messages::OFFER_MEDIA_NOT_FOUND))?;
-    Ok(to_view(kernel, row).await)
-}
-
-pub async fn remove(
-    kernel: &Kernel,
-    actor: &Actor,
-    owner_id: &str,
-    offer_id: &str,
-    media_id: &str,
-    input: RemoveOfferMediaInput,
-) -> Result<OfferMediaRemoved> {
-    actor.ensure_writable()?;
-    let pool = kernel.db.pool();
-    let mut tx = pool.begin().await?;
-    let offer = locked_offer(&mut tx, actor, owner_id, offer_id, OFFERS_WRITE).await?;
-    ensure_media_editable(&offer)?;
-    ensure_version(offer.version, input.expected_version)?;
-    let media = query_media::find_tx(&mut tx, offer_id, media_id)
-        .await?
-        .ok_or_else(|| Error::not_found(super::messages::OFFER_MEDIA_NOT_FOUND))?;
-    let storage_key = media.storage_key.clone();
-    let was_cover = media.is_cover;
-    query_media::delete(&mut tx, media_id).await?;
-    let ids = query_media::positions(&mut tx, offer_id).await?;
-    query_media::apply_positions(&mut tx, offer_id, &ids).await?;
-    if was_cover {
-        query_media::promote_first_ready(&mut tx, offer_id).await?;
-    }
-    if !query_media::bump_offer(&mut tx, offer_id, offer.version).await? {
-        return Err(Error::conflict(super::messages::OFFER_VERSION_CONFLICT));
-    }
-    audit::record(
-        &mut tx,
-        &actor.audit(),
-        AuditEntry {
-            action: "offer.media_removed",
-            resource_type: "offer",
-            resource_id: offer_id,
-            reason: None,
-            change: json!({ "mediaId": media_id }),
-        },
-    )
-    .await?;
-    tx.commit().await?;
-    if let Some(key) = storage_key {
-        if !crate::properties::media::key_in_use(pool, &key)
-            .await
-            .unwrap_or(true)
-        {
-            if let Err(error) = delete_image(&kernel.storage, &key).await {
-                tracing::warn!(media_id, error = %error, "offer media object deletion failed");
-            }
-        }
-    }
-    Ok(OfferMediaRemoved {
-        media_id: media_id.to_string(),
-    })
-}
-
+pub use super::media_edit::{remove, update};
 pub use super::media_reorder::reorder;

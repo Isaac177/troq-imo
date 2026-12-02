@@ -59,6 +59,23 @@ const fn plan_def(
     }
 }
 
+const fn application_def(
+    key: &'static str,
+    audience: &'static str,
+    priority: &'static str,
+    db_type: &'static str,
+    default_email: bool,
+) -> EventDef {
+    EventDef {
+        key,
+        category: "applications",
+        audience,
+        priority,
+        db_type,
+        default_email,
+    }
+}
+
 const fn offer_def(
     key: &'static str,
     audience: &'static str,
@@ -76,6 +93,9 @@ const fn offer_def(
     }
 }
 
+pub const APPLICATION_SUBMITTED_OWNER: &str = "application.submitted.owner";
+pub const APPLICATION_REMINDER_OWNER: &str = "application.reminder.owner";
+pub const APPLICATION_STATUS_CANDIDATE: &str = "application.status.candidate";
 pub const OFFER_SUBMITTED_ADMIN: &str = "offer.submitted.admin";
 pub const OFFER_APPROVED_OWNER: &str = "offer.approved.owner";
 pub const OFFER_REJECTED_OWNER: &str = "offer.rejected.owner";
@@ -225,6 +245,9 @@ pub static EVENTS: &[EventDef] = &[
     ),
     plan_def(PLAN_CREDITS_COMPLETED_OWNER, "owner", "HIGH", "INFO", true),
     plan_def(PLAN_CREDITS_FAILED_OWNER, "owner", "HIGH", "ALERT", true),
+    application_def(APPLICATION_SUBMITTED_OWNER, "owner", "HIGH", "INFO", true),
+    application_def(APPLICATION_REMINDER_OWNER, "owner", "NORMAL", "REMINDER", false),
+    application_def(APPLICATION_STATUS_CANDIDATE, "guest", "HIGH", "INFO", true),
 ];
 
 pub fn find(key: &str) -> Option<&'static EventDef> {
@@ -243,13 +266,14 @@ mod tests {
                     || event.key.starts_with("offer.")
                     || event.key.starts_with("chat.")
                     || event.key.starts_with("plan.")
+                    || event.key.starts_with("application.")
             );
             assert!(EVENTS
                 .iter()
                 .skip(index + 1)
                 .all(|other| other.key != event.key));
         }
-        assert_eq!(EVENTS.len(), 43);
+        assert_eq!(EVENTS.len(), 46);
     }
 
     #[test]

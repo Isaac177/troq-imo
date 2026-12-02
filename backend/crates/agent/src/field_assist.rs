@@ -107,22 +107,15 @@ async fn source_images(kernel: &Kernel, actor: &Actor, sources: Vec<domain::prop
 }
 
 fn offer_known(offer: &domain::announcements::OfferOwnerView) -> Vec<AgentFieldValue> {
-    [
-        ("titleEn", offer.title_en.as_str()),
-        ("titleFr", offer.title_fr.as_str()),
-        ("descriptionEn", offer.description_en.as_str()),
-        ("descriptionFr", offer.description_fr.as_str()),
-        ("houseRulesEn", offer.house_rules_en.as_str()),
-        ("houseRulesFr", offer.house_rules_fr.as_str()),
-        ("neighborhood", offer.neighborhood.as_str()),
-        ("addressLine", offer.address_line.as_str()),
-    ]
-    .into_iter()
-    .filter_map(|(field, value)| {
-        let value = value.trim();
-        (!value.is_empty() && value.chars().count() <= TEXT_LIMIT).then(|| AgentFieldValue { field: field.to_string(), value: value.to_string() })
-    })
-    .collect()
+    let legacy = domain::announcements::legacy_view(offer);
+    ["titleEn", "titleFr", "descriptionEn", "descriptionFr"]
+        .into_iter()
+        .filter_map(|field| {
+            let value = legacy.get(field)?.as_str()?.trim();
+            (!value.is_empty() && value.chars().count() <= TEXT_LIMIT)
+                .then(|| AgentFieldValue { field: field.to_string(), value: value.to_string() })
+        })
+        .collect()
 }
 
 fn draft_known(form: &Value) -> Vec<AgentFieldValue> {
