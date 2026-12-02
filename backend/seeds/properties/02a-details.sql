@@ -1,4 +1,4 @@
-UPDATE stay_properties p SET
+UPDATE assets p SET
     neighborhood = d.neighborhood, "checkInFrom" = d.check_in_from, "checkInUntil" = d.check_in_until,
     "checkOutBy" = d.check_out_by, "houseRulesEn" = d.rules_en, "houseRulesFr" = d.rules_fr,
     "petsPolicy" = d.pets, "smokingPolicy" = d.smoking, "guestContactPhone" = d.phone,

@@ -11,7 +11,7 @@ INSERT INTO agent_steps (id, task_id, position, tool, arguments, outcome, status
 VALUES
     ('seed-agent-step-1', 'seed-agent-task-completed', 1, 'get_creation_context', '{}', '{"city":"GOMA"}', 'OK', NULL, now() - interval '3 days'),
     ('seed-agent-step-2', 'seed-agent-task-completed', 2, 'find_properties', '{"search":"lake"}', '{"total":1}', 'OK', NULL, now() - interval '3 days'),
-    ('seed-agent-step-3', 'seed-agent-task-completed', 3, 'create_post_draft', '{"offerKind":"rent_long"}', NULL, 'ERROR', 'OFFER_INVALID_KIND', now() - interval '3 days'),
+    ('seed-agent-step-3', 'seed-agent-task-completed', 3, 'create_listing_draft', '{"listingType":"RENT_LONG"}', NULL, 'ERROR', 'OFFER_INVALID_KIND', now() - interval '3 days'),
     ('seed-agent-step-4', 'seed-agent-task-completed', 4, 'finish', '{}', '{}', 'OK', NULL, now() - interval '3 days'),
     ('seed-agent-step-5', 'seed-agent-task-needs-info', 1, 'get_creation_context', '{}', '{"city":"GOMA"}', 'OK', NULL, now() - interval '2 hours'),
     ('seed-agent-step-6', 'seed-agent-task-needs-info', 2, 'ask_owner', '{"prompt":"What is the sale price in CDF?"}', '{}', 'OK', NULL, now() - interval '2 hours')

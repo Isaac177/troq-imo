@@ -26,5 +26,5 @@ FROM (VALUES
     ('seed-revision-goma-approved', 'seed-prop-goma-lakeside', 'seed-user-goma-owner', 'APPROVED'),
     ('seed-revision-goma-rejected', 'seed-prop-goma-archived', 'seed-user-goma-owner', 'REJECTED')
 ) AS v(id, property_id, author_id, status)
-JOIN stay_properties p ON p.id = v.property_id
+JOIN assets p ON p.id = v.property_id
 ON CONFLICT DO NOTHING;

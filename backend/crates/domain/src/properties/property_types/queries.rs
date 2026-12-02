@@ -11,7 +11,7 @@ const ADMIN_COLUMNS: &str = r#"t.code, t.name_en, t.name_fr, t.icon, t.sort_orde
     t.required_fields,
     ARRAY(SELECT l.offer_kind FROM property_type_offer_kinds l
         WHERE l.property_type = t.code ORDER BY l.offer_kind) AS offer_kinds,
-    (SELECT COUNT(*) FROM stay_properties p WHERE p.property_type = t.code) AS property_count,
+    (SELECT COUNT(*) FROM assets p WHERE p.property_type = t.code) AS property_count,
     t.updated_at"#;
 
 const PUBLIC_COLUMNS: &str = r#"t.code, t.name_en, t.name_fr, t.icon, t.sort_order, t.fields,

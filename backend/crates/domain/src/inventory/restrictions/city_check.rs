@@ -13,7 +13,7 @@ pub async fn enforce_for_city(
     let found: bool = sqlx::query_scalar(
         r#"SELECT EXISTS (
             SELECT 1 FROM stay_unit_types u
-            JOIN stay_properties p ON p.id = u."propertyId" AND p.city_id = u.city_id
+            JOIN assets p ON p.id = u."propertyId" AND p.city_id = u.city_id
             WHERE p.id = $1 AND u.id = $2 AND u.city_id = $3
         )"#,
     )

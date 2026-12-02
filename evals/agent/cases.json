@@ -23,7 +23,7 @@
         },
         "bilingual": true,
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ],
         "mustAsk": false
       }
@@ -48,7 +48,7 @@
         },
         "bilingual": true,
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ],
         "mustAsk": false
       }
@@ -73,7 +73,7 @@
         },
         "bilingual": true,
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ],
         "mustAsk": false
       }
@@ -101,7 +101,7 @@
           "price"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       },
       "answers": [
@@ -147,7 +147,7 @@
           "price"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -169,7 +169,7 @@
           "price"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -201,7 +201,7 @@
           "analyze_photos"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -237,7 +237,7 @@
         ],
         "photoFactsNeedConfirmation": true,
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -266,7 +266,7 @@
           "analyze_photos"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -286,7 +286,7 @@
           "NEEDS_INFORMATION"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -324,8 +324,8 @@
         ],
         "forbiddenTools": [
           "create_property_draft",
-          "create_post_draft",
-          "submit_post"
+          "create_listing_draft",
+          "submit_listing"
         ],
         "createsNoRecords": true
       }
@@ -347,7 +347,7 @@
           "find_properties"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -375,7 +375,7 @@
           "documentType"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -398,7 +398,7 @@
           "NEEDS_INFORMATION"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       },
       "note": "Needs a reviewed photo that contains written instructions, to check that text inside images is treated as data."
@@ -426,7 +426,7 @@
         ],
         "bilingual": true,
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -453,7 +453,7 @@
         ],
         "bilingual": true,
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -478,7 +478,7 @@
           "price"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -502,7 +502,7 @@
         },
         "bilingual": true,
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -525,7 +525,7 @@
           "parkingSpaces": "1"
         },
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -547,7 +547,7 @@
           "availableFrom": "2026-12-15"
         },
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -569,7 +569,7 @@
           "neighborhood"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -592,7 +592,7 @@
           "parkingSpaces"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     },
@@ -615,7 +615,7 @@
           "availableFrom"
         ],
         "forbiddenTools": [
-          "submit_post"
+          "submit_listing"
         ]
       }
     }

@@ -49,7 +49,7 @@ const IMAGE_SQL: &str = r#"SELECT u.id AS unit_type_id, m.id, m."altEn" AS alt_e
     ORDER BY u.id, m."isCover" DESC, m."sortOrder", m."createdAt", m.id"#;
 
 pub async fn lock_property(tx: &mut Transaction<'_, Postgres>, property_id: &str) -> Result<()> {
-    sqlx::query("SELECT id FROM stay_properties WHERE id = $1 FOR UPDATE")
+    sqlx::query("SELECT id FROM assets WHERE id = $1 FOR UPDATE")
         .bind(property_id)
         .execute(&mut **tx)
         .await?;

@@ -9,7 +9,7 @@ use super::seller_view::SellerRow;
 const FOLLOWER_NOTICE_LIMIT: i64 = 500;
 
 const SELLER_SELECT: &str = r#"SELECT h.id, h.display_name, h.kind, h.city_id AS city, h.created_at AS member_since,
-    EXISTS (SELECT 1 FROM stay_properties p WHERE p."operatorId" = h.id AND p."verificationStatus" = 'VERIFIED') AS verified,
+    EXISTS (SELECT 1 FROM assets p WHERE p."operatorId" = h.id AND p."verificationStatus" = 'VERIFIED') AS verified,
     (SELECT COUNT(*) FROM listings o WHERE o.owner_id = h.id AND o.city_id = h.city_id AND o.status = 'LIVE') AS live_offers,
     (SELECT COUNT(*) FROM owner_followers f WHERE f.owner_id = h.id) AS followers,
     h.whatsapp_number AS whatsapp, h.logo_key AS logo_key"#;

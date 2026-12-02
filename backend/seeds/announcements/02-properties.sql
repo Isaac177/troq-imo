@@ -1,4 +1,4 @@
-INSERT INTO stay_properties
+INSERT INTO assets
     (id, city_id, "operatorId", timezone, status, "publishedRevision", "nameEn", "nameFr",
      "descriptionEn", "descriptionFr", "addressLine", "verificationStatus", property_type,
      area_sqm, plot_area_sqm, bedrooms, bathrooms, rooms, document_type, neighborhood)

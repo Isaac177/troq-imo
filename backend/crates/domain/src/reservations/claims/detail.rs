@@ -19,7 +19,7 @@ const CORE_SQL: &str = r#"SELECT c.id AS case_id, c.version, c.state AS case_sta
    FROM stay_cases c
    JOIN owners o ON o.id = c."operatorId"
    LEFT JOIN stay_reservations r ON r.id = c."reservationId"
-   LEFT JOIN stay_properties p ON p.id = r."propertyId"
+   LEFT JOIN assets p ON p.id = r."propertyId"
    WHERE c.id = $1 AND c.city_id = $2 AND c."caseType" = 'DAMAGE_CLAIM'"#;
 
 const EVIDENCE_SQL: &str = r#"SELECT id, "fileName" AS file_name, "mimeType" AS mime_type, "sizeBytes" AS size_bytes, "createdAt" AS created_at

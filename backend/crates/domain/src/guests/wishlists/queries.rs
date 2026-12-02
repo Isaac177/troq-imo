@@ -10,7 +10,7 @@ fn wishlist_select() -> String {
     format!(
         r#"SELECT w.id, w.name, w.visibility, w."createdAt" AS created_at,
     (SELECT COUNT(*) FROM stay_wishlist_items i
-       JOIN stay_properties p ON p.id = i."propertyId"
+       JOIN assets p ON p.id = i."propertyId"
        JOIN owners h ON h.id = p."operatorId"
       WHERE i."wishlistId" = w.id AND {listed}) AS item_count
     FROM stay_wishlists w"#,

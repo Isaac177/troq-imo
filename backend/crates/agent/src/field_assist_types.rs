@@ -7,9 +7,18 @@ pub const MODE_REFINE: &str = "refine";
 pub const WRITABLE_FIELDS: [&str; 8] = ["nameEn", "nameFr", "titleEn", "titleFr", "descriptionEn", "descriptionFr", "houseRulesEn", "houseRulesFr"];
 pub const CONTEXT_FIELDS: &[&str] = &[
     "nameEn", "nameFr", "titleEn", "titleFr", "descriptionEn", "descriptionFr", "houseRulesEn", "houseRulesFr", "neighborhood", "addressLine",
-    "offerKind", "propertyType", "documentType", "price", "areaSqm", "plotAreaSqm", "bedrooms", "bathrooms", "rooms", "amenities", "petsPolicy", "smokingPolicy",
+    "listingType", "categoryPath", "price", "amenities", "petsPolicy", "smokingPolicy",
 ];
 pub const TEXT_LIMIT: usize = 4000;
+
+pub fn is_context_field(field: &str) -> bool {
+    CONTEXT_FIELDS.contains(&field)
+        || (field.len() >= 2
+            && field.len() <= 64
+            && field.starts_with(|character: char| character.is_ascii_lowercase())
+            && field.chars().all(|character| character.is_ascii_lowercase() || character.is_ascii_digit() || character == '_'))
+}
+
 
 #[derive(Debug, Clone, Deserialize, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

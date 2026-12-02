@@ -23,7 +23,7 @@ impl MediaKind {
 
     pub fn owner_table(self) -> &'static str {
         match self {
-            Self::Property => "stay_properties",
+            Self::Property => "assets",
             Self::Template => "stay_accommodation_templates",
         }
     }

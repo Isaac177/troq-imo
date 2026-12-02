@@ -3,7 +3,7 @@ use domain::properties::media::{access, service, types::AddMediaInput};
 use kernel::storage::{key_in_scopes, Scope, Visibility};
 use serde_json::{json, Value};
 
-use super::context::{offer_scope, owner_id, property_scope};
+use super::context::{listing_scope, owner_id, property_scope};
 use super::{text, ToolContext, ToolOutcome};
 use crate::queries;
 use crate::types::AttachmentRow;
@@ -33,7 +33,7 @@ async fn content(ctx: &ToolContext<'_>, attachment: &AttachmentRow) -> Result<St
 pub async fn attach_photos(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
     let target = text(arguments, "target").ok_or_else(invalid)?;
     if text(arguments, "source").as_deref() == Some("property") {
-        if target != "post" {
+        if target != "listing" {
             return Err(invalid());
         }
         return super::attach_property::reuse_property_photos(ctx, arguments).await;
@@ -45,7 +45,7 @@ pub async fn attach_photos(ctx: &ToolContext<'_>, arguments: &Value) -> Result<T
     }
     let (record_type, record_id) = match target.as_str() {
         "property" => ("property", property_scope(ctx, arguments).ok_or_else(invalid)?),
-        "post" => ("offer", offer_scope(ctx, arguments).ok_or_else(invalid)?),
+        "listing" => ("offer", listing_scope(ctx, arguments).ok_or_else(invalid)?),
         _ => return Err(invalid()),
     };
     let scope = if record_type == "property" { Some(access::scoped(pool, ctx.actor, &record_id, true, false).await.map_err(failure)?) } else { None };

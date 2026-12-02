@@ -12,7 +12,7 @@ pub async fn payload(
 ) -> Result<Value> {
     let row: Option<(String, String, String)> = {
         let conn: &mut PgConnection = &mut *tx;
-        sqlx::query_as(r#"SELECT "operatorId", "nameEn", "nameFr" FROM stay_properties WHERE id = $1"#)
+        sqlx::query_as(r#"SELECT "operatorId", "nameEn", "nameFr" FROM assets WHERE id = $1"#)
             .bind(property_id)
             .fetch_optional(conn)
             .await?

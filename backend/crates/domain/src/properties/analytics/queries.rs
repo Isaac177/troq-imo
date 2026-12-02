@@ -40,7 +40,7 @@ pub async fn offer_in_scope(pool: &PgPool, scope: &Scope<'_>, offer_id: &str) ->
 
 pub async fn property_in_owner(pool: &PgPool, owner_id: &str, property_id: &str) -> Result<bool> {
     Ok(sqlx::query_scalar::<_, bool>(
-        "SELECT EXISTS (SELECT 1 FROM stay_properties WHERE id = $1 AND \"operatorId\" = $2)",
+        "SELECT EXISTS (SELECT 1 FROM assets WHERE id = $1 AND \"operatorId\" = $2)",
     )
     .bind(property_id)
     .bind(owner_id)

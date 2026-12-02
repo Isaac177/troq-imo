@@ -1,12 +1,14 @@
 mod attach;
+mod catalog;
 mod attach_property;
-mod inherited;
 mod moderation;
 mod context;
 mod description_length;
 mod definitions;
 pub(crate) mod photos;
 mod read;
+mod listing_guard;
+mod listing_input;
 mod write;
 
 use kernel::auth::Actor;
@@ -50,16 +52,18 @@ pub async fn dispatch(ctx: &ToolContext<'_>, name: &str, arguments: &Value) -> R
         "get_creation_context" => read::creation_context(ctx).await,
         "find_properties" => read::find_properties(ctx, arguments).await,
         "get_property" => read::get_property(ctx, arguments).await,
-        "get_property_posts" => read::get_property_posts(ctx, arguments).await,
-        "get_property_type_catalog" => read::property_type_catalog(ctx).await,
-        "get_post_readiness" => read::post_readiness(ctx, arguments).await,
+        "get_property_listings" => read::get_property_listings(ctx, arguments).await,
+        "get_listing_readiness" => read::listing_readiness(ctx, arguments).await,
         "get_moderation_feedback" => moderation::feedback(ctx, arguments).await,
+        "search_categories" => catalog::search_categories(ctx, arguments).await,
+        "get_category_schema" => catalog::category_schema(ctx, arguments).await,
+        "list_option_values" => catalog::option_values(ctx, arguments).await,
         "analyze_photos" => photos::analyze(ctx, arguments).await,
         "attach_photos" => attach::attach_photos(ctx, arguments).await,
         "create_property_draft" => write::create_property(ctx, arguments).await,
-        "create_post_draft" => write::create_post(ctx, arguments).await,
-        "update_post_draft" => write::update_post(ctx, arguments).await,
-        "submit_post" => write::submit_post(ctx, arguments).await,
+        "create_listing_draft" => write::create_listing(ctx, arguments).await,
+        "update_listing_draft" => write::update_listing(ctx, arguments).await,
+        "submit_listing" => write::submit_listing(ctx, arguments).await,
         "ask_owner" => {
             let questions = crate::questions::parse_ask(arguments).map_err(str::to_string)?;
             Ok(ToolOutcome { output: json!({ "asked": questions.len() }), record: None, ending: Some(Ending::Ask(questions)) })

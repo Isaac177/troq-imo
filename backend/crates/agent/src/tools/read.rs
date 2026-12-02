@@ -1,14 +1,14 @@
 use kernel::paging::PageRequest;
 use serde_json::{json, Value};
 
-use super::context::{offer_scope, owner_id, property_scope};
+use super::context::{listing_scope, owner_id, property_scope};
 use super::{number, text, ToolContext, ToolOutcome};
 
 const PROPERTY_KEYS: [&str; 14] = [
     "id", "nameEn", "nameFr", "status", "propertyType", "neighborhood", "addressLine", "areaSqm", "plotAreaSqm", "bedrooms", "bathrooms", "rooms", "documentType", "version",
 ];
-const OFFER_KEYS: [&str; 16] = [
-    "id", "propertyId", "offerKind", "status", "titleEn", "titleFr", "descriptionEn", "descriptionFr", "price", "pricePeriod", "areaSqm", "plotAreaSqm", "bedrooms", "bathrooms", "documentType", "version",
+const LISTING_KEYS: [&str; 13] = [
+    "id", "propertyId", "categoryId", "categoryPath", "listingType", "status", "title", "description", "price", "attributes", "photoCount", "pendingRevisionId", "version",
 ];
 
 fn failure(error: kernel::Error) -> String {
@@ -45,9 +45,8 @@ pub async fn creation_context(ctx: &ToolContext<'_>) -> Result<ToolOutcome, Stri
         "ownerName": name,
         "locale": ctx.task.locale,
         "currency": "CDF",
-        "offerKinds": ctx.kernel.config.product.codes(),
         "propertyId": ctx.task.property_id,
-        "offerId": ctx.task.offer_id,
+        "listingId": ctx.task.offer_id,
         "mayAskToSubmit": ctx.task.allow_submit,
     })))
 }
@@ -72,22 +71,16 @@ pub async fn get_property(ctx: &ToolContext<'_>, arguments: &Value) -> Result<To
     Ok(ToolOutcome::data(pick(&value, &PROPERTY_KEYS)))
 }
 
-pub async fn get_property_posts(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
+pub async fn get_property_listings(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
     let id = property_scope(ctx, arguments).ok_or("AGENT_TOOL_ARGUMENTS_INVALID")?;
     let query = domain::announcements::OwnerOfferQuery { status: None, listing_type: None, category_id: None, property_id: Some(id), q: None, page: None, page_size: None };
     let page = domain::announcements::offer_list(ctx.kernel, ctx.actor, owner_id(ctx), query, page_request(arguments)).await.map_err(failure)?;
-    let items: Vec<Value> = page.items.iter().map(|item| pick(&domain::announcements::legacy_view(item), &OFFER_KEYS)).collect();
+    let items: Vec<Value> = page.items.iter().filter_map(|item| serde_json::to_value(item).ok()).map(|value| pick(&value, &LISTING_KEYS)).collect();
     Ok(ToolOutcome::data(json!({ "items": items, "total": page.total, "page": page.page })))
 }
 
-pub async fn property_type_catalog(ctx: &ToolContext<'_>) -> Result<ToolOutcome, String> {
-    let kinds: Vec<String> = ctx.kernel.config.product.codes().into_iter().map(String::from).collect();
-    let options = domain::properties::property_types::service::options(ctx.kernel.db.pool(), &kinds).await.map_err(failure)?;
-    Ok(ToolOutcome::data(json!({ "propertyTypes": options })))
-}
-
-pub async fn post_readiness(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
-    let id = offer_scope(ctx, arguments).ok_or("AGENT_TOOL_ARGUMENTS_INVALID")?;
+pub async fn listing_readiness(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
+    let id = listing_scope(ctx, arguments).ok_or("AGENT_TOOL_ARGUMENTS_INVALID")?;
     let report = domain::announcements::offer_readiness(ctx.kernel, ctx.actor, owner_id(ctx), &id).await.map_err(failure)?;
     Ok(ToolOutcome::data(json!(report)))
 }

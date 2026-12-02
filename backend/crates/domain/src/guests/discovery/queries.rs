@@ -62,7 +62,7 @@ pub struct UnitImageRow {
 
 pub async fn published_count(pool: &PgPool, city: City) -> Result<i64> {
     let sql = format!(
-        r#"SELECT COUNT(*) FROM stay_properties p JOIN owners h ON h.id = p."operatorId"
+        r#"SELECT COUNT(*) FROM assets p JOIN owners h ON h.id = p."operatorId"
            WHERE p.city_id = $1 AND {}"#,
         listed("p", "h")
     );
@@ -71,7 +71,7 @@ pub async fn published_count(pool: &PgPool, city: City) -> Result<i64> {
 
 pub async fn property_is_listed(pool: &PgPool, city: City, property_id: &str) -> Result<bool> {
     let sql = format!(
-        r#"SELECT EXISTS (SELECT 1 FROM stay_properties p JOIN owners h ON h.id = p."operatorId"
+        r#"SELECT EXISTS (SELECT 1 FROM assets p JOIN owners h ON h.id = p."operatorId"
            WHERE p.id = $1 AND p.city_id = $2 AND {})"#,
         listed("p", "h")
     );
@@ -87,7 +87,7 @@ pub async fn published_property(
     let sql = format!(
         r#"SELECT p.id, {name} AS name, {description} AS description, p.timezone,
                   p."verificationStatus" AS verification_status, h.display_name AS owner_name, p.record_number
-           FROM stay_properties p JOIN owners h ON h.id = p."operatorId"
+           FROM assets p JOIN owners h ON h.id = p."operatorId"
            WHERE p.id = $1 AND p.city_id = $2 AND {listed}"#,
         name = property_name("p", "$3"),
         description = property_description("p", "$3"),
@@ -127,7 +127,7 @@ pub async fn active_plans(pool: &PgPool, unit_type_ids: &[String]) -> Result<Vec
 }
 
 pub async fn amenity_codes(pool: &PgPool, property_id: &str) -> Result<Vec<String>> {
-    let value: Value = sqlx::query_scalar("SELECT amenities FROM stay_properties WHERE id = $1")
+    let value: Value = sqlx::query_scalar("SELECT amenities FROM assets WHERE id = $1")
         .bind(property_id)
         .fetch_one(pool)
         .await?;
@@ -158,7 +158,7 @@ pub async fn public_media(pool: &PgPool, city: City, media_id: &str, locale: &st
     let sql = format!(
         r#"SELECT m.id, {alt}, m."isCover" AS is_cover, m."mimeType" AS mime_type, m."storageKey" AS storage_key
            FROM stay_property_media m
-           JOIN stay_properties p ON p.id = m."propertyId"
+           JOIN assets p ON p.id = m."propertyId"
            JOIN owners h ON h.id = p."operatorId"
            WHERE m.id = $1 AND m.status = 'READY' AND m."storageKey" IS NOT NULL
              AND p.city_id = $2 AND {listed}"#,
@@ -184,7 +184,7 @@ pub async fn public_template_media(
            FROM stay_template_media m
            WHERE m.id = $1 AND m.status = 'READY' AND m."storageKey" IS NOT NULL AND EXISTS (
                SELECT 1 FROM stay_unit_types u
-               JOIN stay_properties p ON p.id = u."propertyId"
+               JOIN assets p ON p.id = u."propertyId"
                JOIN owners h ON h.id = p."operatorId"
                WHERE u."templateId" = m."templateId" AND u.status = 'ACTIVE' AND p.city_id = $2 AND {listed})"#,
         alt = template_media_alt("m", "$3"),

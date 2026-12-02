@@ -160,7 +160,7 @@ pub async fn end_status(pool: &PgPool, task_id: &str) -> Result<&'static str> {
         .bind(task_id)
         .fetch_one(pool)
         .await?;
-    let submitted: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM agent_steps WHERE task_id = $1 AND status = 'OK' AND tool = 'submit_post')")
+    let submitted: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM agent_steps WHERE task_id = $1 AND status = 'OK' AND tool = 'submit_listing')")
         .bind(task_id)
         .fetch_one(pool)
         .await?;

@@ -82,7 +82,7 @@ pub async fn update(
     .ok_or_else(|| Error::not_found(PROPERTY_TYPE_NOT_FOUND))?;
     if input.active == Some(false) {
         let used: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM stay_properties WHERE property_type = $1 AND status <> 'ARCHIVED'",
+            "SELECT COUNT(*) FROM assets WHERE property_type = $1 AND status <> 'ARCHIVED'",
         )
         .bind(&code)
         .fetch_one(&mut *tx)
@@ -98,7 +98,7 @@ pub async fn update(
         }
         let Some(column) = column(field) else { continue };
         let sql = format!(
-            "SELECT COUNT(*) FROM stay_properties WHERE property_type = $1 AND status <> 'ARCHIVED' AND {column} IS NOT NULL"
+            "SELECT COUNT(*) FROM assets WHERE property_type = $1 AND status <> 'ARCHIVED' AND {column} IS NOT NULL"
         );
         let used: i64 = sqlx::query_scalar(&sql).bind(&code).fetch_one(&mut *tx).await?;
         if used > 0 {

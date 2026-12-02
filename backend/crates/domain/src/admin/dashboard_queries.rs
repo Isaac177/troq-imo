@@ -42,12 +42,12 @@ pub async fn figures(
             (SELECT COUNT(*) FROM period_reservations WHERE state = 'CANCELLED') AS cancellations,
             (SELECT COALESCE(SUM(n."allocatedCount"), 0)::bigint FROM stay_night_inventory n
                 JOIN stay_inventory_pools pl ON pl.id = n."poolId"
-                JOIN stay_properties p ON p.id = pl."propertyId" AND p.city_id = pl.city_id
+                JOIN assets p ON p.id = pl."propertyId" AND p.city_id = pl.city_id
                 JOIN owners h ON h.id = p."operatorId" AND h.city_id = p.city_id
                 WHERE n."stayDate" BETWEEN $1 AND $2) AS nights_sold,
             (SELECT COALESCE(SUM(n."sellableCapacity"), 0)::bigint FROM stay_night_inventory n
                 JOIN stay_inventory_pools pl ON pl.id = n."poolId"
-                JOIN stay_properties p ON p.id = pl."propertyId" AND p.city_id = pl.city_id
+                JOIN assets p ON p.id = pl."propertyId" AND p.city_id = pl.city_id
                 JOIN owners h ON h.id = p."operatorId" AND h.city_id = p.city_id
                 WHERE n."stayDate" BETWEEN $1 AND $2) AS nights_available,
             (SELECT COUNT(*) FROM reservations WHERE state = 'REQUESTED') AS pending_requests,

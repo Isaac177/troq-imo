@@ -4,6 +4,8 @@ pub mod owners;
 pub mod announcements;
 pub mod locations;
 pub mod catalog;
+pub mod applications;
+pub mod moderation;
 pub mod chat;
 pub mod realtime;
 pub mod profile_images;

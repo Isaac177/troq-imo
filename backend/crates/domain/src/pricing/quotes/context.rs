@@ -46,7 +46,7 @@ pub async fn load_context(
                   r."paymentPolicyVersionId" AS payment_policy_id,
                   r."childNightlyAmount"::text AS child_nightly_amount
            FROM stay_rate_plans r
-           JOIN stay_properties p ON p.id = r."propertyId"
+           JOIN assets p ON p.id = r."propertyId"
            JOIN owners o ON o.id = p."operatorId"
            JOIN stay_unit_types u ON u.id = r."unitTypeId"
            WHERE r.id = $1 AND p.id = $2 AND p.city_id = $3"#,

@@ -39,7 +39,7 @@ pub async fn list(kernel: &Kernel, actor: &Actor, query: InboxQuery) -> Result<P
     let page = paging(query.page, query.page_size)?;
     let search = query.search.as_deref().map(str::trim).filter(|value| !value.is_empty()).map(|value| format!("%{}%", escape_like(value)));
     let filter = r#"r.city_id = $1 AND r."operatorId" = $2 AND ($3::text IS NULL OR 'R' || CASE r.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(r.record_number::text, 5, '0') ILIKE $3 ESCAPE '\' OR p."nameEn" ILIKE $3 ESCAPE '\' OR p."nameFr" ILIKE $3 ESCAPE '\')"#;
-    let base = r#" FROM stay_reservations r JOIN stay_properties p ON p.id = r."propertyId" JOIN LATERAL (SELECT body, "createdAt" FROM stay_reservation_messages m WHERE m."reservationId" = r.id ORDER BY "createdAt" DESC, id DESC LIMIT 1) last ON true WHERE "#;
+    let base = r#" FROM stay_reservations r JOIN assets p ON p.id = r."propertyId" JOIN LATERAL (SELECT body, "createdAt" FROM stay_reservation_messages m WHERE m."reservationId" = r.id ORDER BY "createdAt" DESC, id DESC LIMIT 1) last ON true WHERE "#;
     let pool = kernel.db.pool();
     let total_sql = format!("SELECT COUNT(*){base}{filter}");
     let total = sqlx::query_scalar::<_, i64>(&total_sql).bind(actor.city.code()).bind(&query.owner_id).bind(&search).fetch_one(pool).await?;

@@ -23,7 +23,7 @@ async fn enrich_reservation(tx: &mut Transaction<'_, Postgres>, reservation_id: 
         r#"SELECT r."guestUserId", r."operatorId" AS operator_id, {OWNER_SQL} AS owner_user_id,
                   p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr, g."fullName" AS guest_name
            FROM stay_reservations r
-           LEFT JOIN stay_properties p ON p.id = r."propertyId"
+           LEFT JOIN assets p ON p.id = r."propertyId"
            LEFT JOIN stay_reservation_items i ON i."reservationId" = r.id
            LEFT JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
            WHERE r.id = $1
@@ -85,7 +85,7 @@ async fn snapshot(tx: &mut Transaction<'_, Postgres>, reservation_id: &str) -> R
            FROM stay_reservations r
            JOIN stay_reservation_items i ON i."reservationId" = r.id
            JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
-           LEFT JOIN stay_properties p ON p.id = r."propertyId"
+           LEFT JOIN assets p ON p.id = r."propertyId"
            WHERE r.id = $1
            ORDER BY i."checkIn" ASC
            LIMIT 1"#,

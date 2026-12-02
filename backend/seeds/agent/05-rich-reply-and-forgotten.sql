@@ -11,5 +11,5 @@ INSERT INTO agent_steps (id, task_id, position, tool, arguments, outcome, status
 VALUES
     ('seed-agent-step-table-1', 'seed-agent-task-table', 1, 'get_creation_context', '{}', '{"city":"GOMA"}', 'OK', NULL, now() - interval '4 hours'),
     ('seed-agent-step-table-2', 'seed-agent-task-table', 2, 'find_properties', '{}', '{"total":3}', 'OK', NULL, now() - interval '4 hours'),
-    ('seed-agent-step-table-3', 'seed-agent-task-table', 3, 'get_post_readiness', '{}', '{"ready":false}', 'OK', NULL, now() - interval '4 hours')
+    ('seed-agent-step-table-3', 'seed-agent-task-table', 3, 'get_listing_readiness', '{}', '{"ready":false}', 'OK', NULL, now() - interval '4 hours')
 ON CONFLICT (id) DO NOTHING;

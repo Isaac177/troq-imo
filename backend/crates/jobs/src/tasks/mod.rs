@@ -1,6 +1,8 @@
 mod adapters;
 mod applications;
 mod engagement;
+mod media;
+mod search;
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -32,6 +34,8 @@ const AGENT_BATCH: usize = 2;
 pub fn spawn(tasks: &mut JoinSet<()>, kernel: &Kernel, stop: &Stop) {
     engagement::spawn(tasks, kernel, stop);
     applications::spawn(tasks, kernel, stop);
+    search::spawn(tasks, kernel, stop);
+    media::spawn(tasks, kernel, stop);
     if kernel.config.product.nightly() {
         tasks.spawn(every(
             "hold_expiry",

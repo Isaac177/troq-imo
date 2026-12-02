@@ -12,7 +12,7 @@ pub async fn apply_content(
     let amenities = serde_json::to_value(&content.amenities)
         .map_err(|error| Error::internal(error.to_string()))?;
     sqlx::query(
-        r#"UPDATE stay_properties SET "nameEn" = $2, "nameFr" = $3, "descriptionEn" = $4, "descriptionFr" = $5,
+        r#"UPDATE assets SET "nameEn" = $2, "nameFr" = $3, "descriptionEn" = $4, "descriptionFr" = $5,
            neighborhood = $6, "addressLine" = $7, latitude = $8::float8::numeric, longitude = $9::float8::numeric,
            "checkInFrom" = $10, "checkInUntil" = $11, "checkOutBy" = $12, "houseRulesEn" = $13,
            "houseRulesFr" = $14, "petsPolicy" = $15, "smokingPolicy" = $16, "guestContactPhone" = $17,

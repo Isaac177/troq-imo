@@ -14,7 +14,7 @@ WITH cand AS (
            u.accessibility, u."categoryCode" AS category_code, @UNIT_NAME@ AS unit_name,
            u."bedroomCount" AS bedroom_count, u."bedCount" AS bed_count, u."bathroomCount" AS bathroom_count
     FROM stay_unit_types u
-    JOIN stay_properties p ON p.id = u."propertyId"
+    JOIN assets p ON p.id = u."propertyId"
     JOIN owners h ON h.id = p."operatorId"
     WHERE p.city_id = $1 AND u.status = 'ACTIVE' AND @LISTED@
       AND u."maxAdults" >= $2 AND u."maxChildren" >= $3
@@ -52,7 +52,7 @@ SELECT c.property_id, @PROPERTY_NAME@ AS name,
        @DISTANCE@ AS distance_km
 FROM cand c
 JOIN open ou ON ou.unit_type_id = c.unit_type_id
-JOIN stay_properties p ON p.id = c.property_id
+JOIN assets p ON p.id = c.property_id
 JOIN stay_rate_plans r ON r."unitTypeId" = c.unit_type_id AND r.status = 'ACTIVE'
 JOIN stay_policy_versions cp ON cp.id = r."cancellationPolicyVersionId"
 JOIN stay_policy_versions pp ON pp.id = r."paymentPolicyVersionId"

@@ -29,7 +29,7 @@ pub const COLUMNS: &str = r#"o.id, o.record_number, o.city_id, o.owner_id, o.pro
     pending.version AS pending_revision_version,
     pending.created_at AS pending_revision_created_at"#;
 
-pub(super) const JOINS: &str = r#" LEFT JOIN stay_properties p ON p.id = o.property_id
+pub(super) const JOINS: &str = r#" LEFT JOIN assets p ON p.id = o.property_id
     LEFT JOIN categories c ON c.id = o.category_id
     LEFT JOIN regions rg ON rg.id = o.region_id"#;
 
@@ -61,7 +61,7 @@ pub async fn list(
 ) -> Result<(Vec<OfferOwnerRow>, i64)> {
     let search = clean_search(query.q.as_deref());
     let mut total = QueryBuilder::<Postgres>::new(
-        "SELECT COUNT(*) FROM listings o LEFT JOIN stay_properties p ON p.id = o.property_id WHERE o.city_id = ",
+        "SELECT COUNT(*) FROM listings o LEFT JOIN assets p ON p.id = o.property_id WHERE o.city_id = ",
     );
     total
         .push_bind(city.code())

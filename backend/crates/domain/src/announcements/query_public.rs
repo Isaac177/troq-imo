@@ -5,7 +5,7 @@ use sqlx::PgPool;
 use super::media_view::OfferPhotoRow;
 
 pub(super) const FROM_SQL: &str = r#" FROM listings o
-    LEFT JOIN stay_properties p ON p.id = o.property_id AND p.city_id = o.city_id AND p."operatorId" = o.owner_id
+    LEFT JOIN assets p ON p.id = o.property_id AND p.city_id = o.city_id AND p."operatorId" = o.owner_id
     JOIN owners h ON h.id = o.owner_id
     LEFT JOIN offer_search s ON s.listing_id = o.id
     JOIN offer_kinds k ON k.code = o.offer_kind

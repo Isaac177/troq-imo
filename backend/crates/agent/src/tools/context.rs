@@ -10,6 +10,6 @@ pub fn property_scope(ctx: &ToolContext<'_>, arguments: &Value) -> Option<String
     super::text(arguments, "propertyId").or_else(|| ctx.task.property_id.clone())
 }
 
-pub fn offer_scope(ctx: &ToolContext<'_>, arguments: &Value) -> Option<String> {
-    super::text(arguments, "offerId").or_else(|| ctx.task.offer_id.clone())
+pub fn listing_scope(ctx: &ToolContext<'_>, arguments: &Value) -> Option<String> {
+    super::text(arguments, "listingId").or_else(|| ctx.task.offer_id.clone())
 }

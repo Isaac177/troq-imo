@@ -45,7 +45,7 @@ async fn ensure_manager(pool: &PgPool, actor: &Actor, owner_id: &str) -> Result<
 
 async fn property_belongs(pool: &PgPool, owner_id: &str, property_id: &str, city: kernel::City) -> Result<bool> {
     Ok(sqlx::query_scalar(
-        r#"SELECT EXISTS (SELECT 1 FROM stay_properties WHERE id = $1 AND "operatorId" = $2 AND city_id = $3)"#,
+        r#"SELECT EXISTS (SELECT 1 FROM assets WHERE id = $1 AND "operatorId" = $2 AND city_id = $3)"#,
     )
     .bind(property_id)
     .bind(owner_id)
@@ -73,7 +73,7 @@ pub async fn list_property_grants(pool: &PgPool, actor: &Actor, owner_id: &str) 
     let rows = sqlx::query_as::<_, (String, String, String)>(
         r#"SELECT g.user_id, g.scope_id, g.permission
            FROM identity_grants g
-           JOIN stay_properties p ON p.id = g.scope_id AND p."operatorId" = g.owner_id AND p.city_id = $2
+           JOIN assets p ON p.id = g.scope_id AND p."operatorId" = g.owner_id AND p.city_id = $2
            JOIN owner_members m ON m.owner_id = g.owner_id AND m.user_id = g.user_id AND m.status = 'ACTIVE'
            WHERE g.owner_id = $1 AND g.scope_type = 'PROPERTY' AND (g.expires_at IS NULL OR g.expires_at > now())
            ORDER BY g.user_id, g.scope_id, g.permission"#,

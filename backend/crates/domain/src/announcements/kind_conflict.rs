@@ -45,7 +45,7 @@ fn conflict_error(kind: &str, conflict: &KindConflict) -> Error {
 }
 
 pub async fn lock_property(tx: &mut Transaction<'_, Postgres>, property_id: &str) -> Result<()> {
-    sqlx::query("SELECT id FROM stay_properties WHERE id = $1 FOR UPDATE")
+    sqlx::query("SELECT id FROM assets WHERE id = $1 FOR UPDATE")
         .bind(property_id)
         .execute(&mut **tx)
         .await?;

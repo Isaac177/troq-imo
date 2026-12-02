@@ -26,7 +26,7 @@ pub async fn guest_offer(
         r#"SELECT o.owner_id, COALESCE(o.listing_type, '') AS listing_type, o.status, o.title_en, o.title_fr,
            h.status AS owner_status, COALESCE(p.status, 'ACTIVE') AS property_status
            FROM listings o JOIN owners h ON h.id = o.owner_id
-           LEFT JOIN stay_properties p ON p.id = o.property_id
+           LEFT JOIN assets p ON p.id = o.property_id
            WHERE o.id = $1 AND o.city_id = $2"#,
     )
     .bind(offer_id)

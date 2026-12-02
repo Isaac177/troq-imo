@@ -1,4 +1,4 @@
-INSERT INTO stay_properties
+INSERT INTO assets
     (id, city_id, "operatorId", timezone, status, "publishedRevision", "nameEn", "nameFr", "descriptionEn", "descriptionFr", "addressLine", latitude, longitude, "verificationStatus")
 VALUES
     ('seed-prop-goma-lakeside', 'GOMA', 'seed-owner-goma-lake', 'Africa/Lubumbashi', 'PUBLISHED', 1, 'Lakeside Villa', 'Villa du Lac', 'Entire villa on the lake shore.', 'Villa entière au bord du lac.', 'Avenue du Lac, Goma', -1.6792, 29.2228, 'VERIFIED'),

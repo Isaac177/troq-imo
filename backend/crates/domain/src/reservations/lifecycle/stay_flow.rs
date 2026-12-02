@@ -72,7 +72,7 @@ async fn find(pool: &PgPool, actor: &Actor, reservation_id: &str) -> Result<Opti
                   i."checkOut" AS check_out, p.timezone, i.id AS item_id, i."unitTypeId" AS unit_type_id
            FROM stay_reservations r
            JOIN stay_reservation_items i ON i."reservationId" = r.id
-           JOIN stay_properties p ON p.id = r."propertyId"
+           JOIN assets p ON p.id = r."propertyId"
            WHERE r.id = $1 AND r.city_id = $2"#,
     )
     .bind(reservation_id)

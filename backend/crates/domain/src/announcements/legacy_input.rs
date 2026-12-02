@@ -87,7 +87,7 @@ pub async fn legacy_create(pool: &PgPool, body: Value) -> Result<CreateOfferInpu
     let mut property_type = text_of(&body, "propertyType").filter(|code| !code.is_empty()).map(str::to_string);
     if property_type.is_none() {
         if let Some(id) = property_id.as_deref() {
-            property_type = sqlx::query_scalar::<_, Option<String>>("SELECT property_type FROM stay_properties WHERE id = $1")
+            property_type = sqlx::query_scalar::<_, Option<String>>("SELECT property_type FROM assets WHERE id = $1")
                 .bind(id)
                 .fetch_optional(pool)
                 .await?

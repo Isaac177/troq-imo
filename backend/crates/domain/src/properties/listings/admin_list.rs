@@ -17,7 +17,7 @@ pub async fn list(pool: &PgPool, city: City, query: &AdminPropertyQuery, page: P
     }
     let search = like_pattern(query.search.as_deref());
     let mut total = QueryBuilder::<Postgres>::new(
-        r#"SELECT COUNT(*) FROM stay_properties p JOIN owners h ON h.id = p."operatorId" WHERE TRUE"#,
+        r#"SELECT COUNT(*) FROM assets p JOIN owners h ON h.id = p."operatorId" WHERE TRUE"#,
     );
     push_filters(&mut total, city, query.status.as_deref(), query.owner_id.as_deref(), search.as_deref());
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
@@ -28,7 +28,7 @@ pub async fn list(pool: &PgPool, city: City, query: &AdminPropertyQuery, page: P
                   (SELECT COUNT(*) FROM stay_property_revisions r
                      WHERE r."propertyId" = p.id AND r."reviewStatus" IN ('SUBMITTED', 'CHANGES_REQUESTED')) AS open_revisions,
                   p."updatedAt" AS updated_at, {}
-           FROM stay_properties p JOIN owners h ON h.id = p."operatorId" WHERE TRUE"#,
+           FROM assets p JOIN owners h ON h.id = p."operatorId" WHERE TRUE"#,
         property_facts_sql("p")
     ));
     push_filters(&mut items, city, query.status.as_deref(), query.owner_id.as_deref(), search.as_deref());

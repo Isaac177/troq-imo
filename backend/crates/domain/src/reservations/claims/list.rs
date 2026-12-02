@@ -10,7 +10,7 @@ use crate::reservations::support::{escape_like, paging};
 const FROM_SQL: &str = r#" FROM stay_cases c
    JOIN owners o ON o.id = c."operatorId"
    LEFT JOIN stay_reservations r ON r.id = c."reservationId"
-   LEFT JOIN stay_properties p ON p.id = r."propertyId"
+   LEFT JOIN assets p ON p.id = r."propertyId"
    LEFT JOIN stay_claim_decisions d ON d."caseId" = c.id
    WHERE c."caseType" = 'DAMAGE_CLAIM'"#;
 

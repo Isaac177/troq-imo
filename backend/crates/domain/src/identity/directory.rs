@@ -42,7 +42,7 @@ impl AccessDirectory for IdentityDirectory {
                     OR (g.scope_type = 'PROPERTY' AND EXISTS (
                         SELECT 1 FROM owner_members m
                         JOIN owners h ON h.id = m.owner_id
-                        JOIN stay_properties p ON p.id = g.scope_id AND p.\"operatorId\" = g.owner_id AND p.city_id = $2
+                        JOIN assets p ON p.id = g.scope_id AND p.\"operatorId\" = g.owner_id AND p.city_id = $2
                         WHERE m.user_id = g.user_id AND m.owner_id = g.owner_id AND m.status = 'ACTIVE' AND h.status = 'ACTIVE'))
                 ) ORDER BY g.id",
             )

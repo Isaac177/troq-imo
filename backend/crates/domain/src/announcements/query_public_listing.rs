@@ -13,7 +13,7 @@ const VISIBLE: &str = " o.status = 'LIVE' AND o.category_id IS NOT NULL AND h.st
 const FROM: &str = r#" FROM listings o
     JOIN owners h ON h.id = o.owner_id
     JOIN categories c ON c.id = o.category_id
-    LEFT JOIN stay_properties p ON p.id = o.property_id
+    LEFT JOIN assets p ON p.id = o.property_id
     LEFT JOIN regions rg ON rg.id = o.region_id AND rg.city_code = o.city_id"#;
 
 #[derive(Debug, sqlx::FromRow)]

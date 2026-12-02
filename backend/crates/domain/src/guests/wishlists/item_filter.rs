@@ -20,7 +20,7 @@ pub async fn list_items(
     let filter = r#"i."wishlistId" = $1 AND ($2::text[] IS NULL OR i."propertyId" = ANY($2))"#;
     let from = format!(
         r#"FROM stay_wishlist_items i
-           JOIN stay_properties p ON p.id = i."propertyId"
+           JOIN assets p ON p.id = i."propertyId"
            JOIN owners h ON h.id = p."operatorId"
            WHERE {filter} AND {listed}"#
     );

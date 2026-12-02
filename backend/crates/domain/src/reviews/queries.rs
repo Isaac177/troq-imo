@@ -115,7 +115,7 @@ pub async fn find(pool: &PgPool, city: City, review_id: &str) -> Result<Option<R
 
 pub async fn property_owner(pool: &PgPool, city: City, property_id: &str) -> Result<Option<String>> {
     Ok(sqlx::query_scalar::<_, String>(
-        r#"SELECT "operatorId" FROM stay_properties WHERE id = $1 AND city_id = $2"#,
+        r#"SELECT "operatorId" FROM assets WHERE id = $1 AND city_id = $2"#,
     )
     .bind(property_id)
     .bind(city.code())

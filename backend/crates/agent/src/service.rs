@@ -223,20 +223,32 @@ pub async fn reject_evidence(kernel: &Kernel, actor: &Actor, evidence_id: &str, 
         return Err(Error::not_found(AGENT_EVIDENCE_NOT_FOUND));
     }
     let replacement = input.replacement.as_deref().map(str::trim).filter(|value| !value.is_empty());
-    let status = if input.clear && row.record_type == "offer" {
+    let status = if row.record_type == "offer" && (input.clear || replacement.is_some()) {
         let current = domain::announcements::offer_detail(kernel, actor, &row.owner_id, &row.record_id).await?;
-        let body = crate::replacement::clear_body(&row.field_path, current.version).ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
-        let update = domain::announcements::legacy_update(body, &current).map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
-        domain::announcements::update_offer(kernel, actor, &row.owner_id, &row.record_id, update).await?;
-        "REJECTED"
-    } else if crate::replacement::is_replaceable(&row.record_type, &row.field_path) {
-        let value = replacement.ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_REQUIRED))?;
-        let current = domain::announcements::offer_detail(kernel, actor, &row.owner_id, &row.record_id).await?;
-        let body = crate::replacement::update_body(&row.field_path, value, current.version)
-            .ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
-        let update = domain::announcements::legacy_update(body, &current).map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
-        domain::announcements::update_offer(kernel, actor, &row.owner_id, &row.record_id, update).await?;
-        "REPLACED"
+        let schema = match current.category_id.as_deref() {
+            Some(category_id) => Some(domain::catalog::load_effective(pool, category_id, actor.city).await?),
+            None => None,
+        };
+        let attribute = schema.as_ref().and_then(|schema| schema.attribute(&row.field_path));
+        let numeric = attribute.is_some_and(|spec| crate::fact_specs::kind_of(spec.value_type) == crate::fact_specs::FactKind::Numeric);
+        if input.clear {
+            if !crate::replacement::is_clearable(&row.record_type, &row.field_path, attribute.is_some()) {
+                return Err(Error::bad_request(AGENT_REPLACEMENT_INVALID));
+            }
+            let update = serde_json::from_value(crate::replacement::clear_body(&row.field_path, current.version))
+                .map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
+            domain::announcements::update_offer(kernel, actor, &row.owner_id, &row.record_id, update).await?;
+            "REJECTED"
+        } else if crate::replacement::is_replaceable(&row.record_type, &row.field_path, numeric) {
+            let value = replacement.ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_REQUIRED))?;
+            let body = crate::replacement::update_body(&row.field_path, value, current.version, current.price.model.as_deref())
+                .ok_or_else(|| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
+            let update = serde_json::from_value(body).map_err(|_| Error::bad_request(AGENT_REPLACEMENT_INVALID))?;
+            domain::announcements::update_offer(kernel, actor, &row.owner_id, &row.record_id, update).await?;
+            "REPLACED"
+        } else {
+            "REJECTED"
+        }
     } else {
         "REJECTED"
     };

@@ -30,7 +30,7 @@ mod tests {
     fn step(record_type: &str, record_id: &str) -> AgentStepView {
         AgentStepView {
             position: 1,
-            tool: "create_post_draft".into(),
+            tool: "create_listing_draft".into(),
             status: "OK".into(),
             error_code: None,
             record_type: Some(record_type.into()),

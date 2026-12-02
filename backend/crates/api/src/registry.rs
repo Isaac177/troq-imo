@@ -9,6 +9,7 @@ pub fn public(product: &Product) -> Router<Kernel> {
         .merge(domain::owners::public_routes::<Kernel>())
         .merge(domain::announcements::public_routes::<Kernel>())
         .merge(domain::locations::public_routes::<Kernel>())
+        .merge(domain::moderation::public_routes::<Kernel>())
         .merge(domain::catalog::public_routes::<Kernel>())
         .merge(domain::devices::public_routes::<Kernel>())
         .merge(domain::properties::public_routes::<Kernel>())
@@ -29,6 +30,7 @@ pub fn guest(product: &Product) -> Router<Kernel> {
         .merge(domain::identity::guest_routes::<Kernel>())
         .merge(domain::owners::guest_routes::<Kernel>())
         .merge(domain::announcements::guest_routes::<Kernel>())
+        .merge(domain::applications::guest_routes::<Kernel>())
         .merge(domain::devices::guest_routes::<Kernel>())
         .merge(domain::chat::guest_routes::<Kernel>())
         .merge(domain::profile_images::guest_routes::<Kernel>())
@@ -52,6 +54,7 @@ pub fn owner(product: &Product) -> Router<Kernel> {
         .merge(domain::identity::owner_routes::<Kernel>())
         .merge(domain::owners::owner_routes::<Kernel>())
         .merge(domain::announcements::owner_routes::<Kernel>())
+        .merge(domain::applications::owner_routes::<Kernel>())
         .merge(domain::plans::owner_routes::<Kernel>())
         .merge(domain::properties::owner_routes::<Kernel>())
         .merge(domain::chat::owner_routes::<Kernel>())
@@ -77,7 +80,9 @@ pub fn admin(product: &Product) -> Router<Kernel> {
         .merge(domain::identity::admin_routes::<Kernel>())
         .merge(domain::owners::admin_routes::<Kernel>())
         .merge(domain::announcements::admin_routes::<Kernel>())
+        .merge(domain::applications::admin_routes::<Kernel>())
         .merge(domain::locations::admin_routes::<Kernel>())
+        .merge(domain::moderation::admin_routes::<Kernel>())
         .merge(domain::catalog::admin_routes::<Kernel>())
         .merge(domain::plans::admin_routes::<Kernel>())
         .merge(domain::properties::admin_routes::<Kernel>())
@@ -103,6 +108,8 @@ pub fn documents(product: &Product) -> Vec<OpenApi> {
         domain::notifications::openapi(),
         domain::announcements::openapi(),
         domain::announcements::search_core::openapi(),
+        domain::applications::openapi(),
+        domain::moderation::openapi(),
         domain::locations::openapi(),
         domain::catalog::openapi(),
         domain::devices::openapi(),

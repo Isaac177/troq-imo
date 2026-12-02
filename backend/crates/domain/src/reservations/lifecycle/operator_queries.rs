@@ -63,7 +63,7 @@ const ROW_BASE: &str = r#"SELECT r.id, r.city_id, r.record_number, r.state, r."o
     FROM stay_reservations r
     JOIN stay_reservation_items i ON i."reservationId" = r.id
     LEFT JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
-    JOIN stay_properties p ON p.id = r."propertyId"
+    JOIN assets p ON p.id = r."propertyId"
     JOIN stay_unit_types ut ON ut.id = i."unitTypeId""#;
 
 const ORDER_BY: &str = r#" ORDER BY

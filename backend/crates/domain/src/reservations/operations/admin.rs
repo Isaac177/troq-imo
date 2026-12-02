@@ -113,7 +113,7 @@ const SELECT_SQL: &str = r#"SELECT t.id, t.city_id, t.record_number, t."property
        t."createdAt" AS created_at, t."completedAt" AS completed_at"#;
 
 const FROM_SQL: &str = r#" FROM stay_operations_tasks t
-       JOIN stay_properties p ON p.id = t."propertyId"
+       JOIN assets p ON p.id = t."propertyId"
        JOIN owners o ON o.id = p."operatorId"
        LEFT JOIN stay_physical_units u ON u.id = t."physicalUnitId"
        LEFT JOIN stay_reservation_items i ON i.id = t."reservationItemId"

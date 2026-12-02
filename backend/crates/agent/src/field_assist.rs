@@ -57,7 +57,7 @@ fn validated(input: &AgentFieldAssistInput) -> Result<(Vec<String>, String, Vec<
     let source = clean_text(input.source_text.as_deref().unwrap_or_default())?;
     let mut known = Vec::new();
     for item in input.known.iter().take(KNOWN_LIMIT) {
-        if !CONTEXT_FIELDS.contains(&item.field.as_str()) {
+        if !is_context_field(&item.field) {
             return Err(invalid("context_field_unknown"));
         }
         let value = clean_text(&item.value)?;
@@ -107,15 +107,20 @@ async fn source_images(kernel: &Kernel, actor: &Actor, sources: Vec<domain::prop
 }
 
 fn offer_known(offer: &domain::announcements::OfferOwnerView) -> Vec<AgentFieldValue> {
-    let legacy = domain::announcements::legacy_view(offer);
-    ["titleEn", "titleFr", "descriptionEn", "descriptionFr"]
-        .into_iter()
-        .filter_map(|field| {
-            let value = legacy.get(field)?.as_str()?.trim();
-            (!value.is_empty() && value.chars().count() <= TEXT_LIMIT)
-                .then(|| AgentFieldValue { field: field.to_string(), value: value.to_string() })
-        })
-        .collect()
+    let mut known = Vec::new();
+    for item in &offer.translations {
+        let suffix = match item.locale.as_str() {
+            "en" => "En",
+            "fr" => "Fr",
+            _ => continue,
+        };
+        for (prefix, value) in [("title", item.title.trim()), ("description", item.description.trim())] {
+            if !value.is_empty() && value.chars().count() <= TEXT_LIMIT {
+                known.push(AgentFieldValue { field: format!("{prefix}{suffix}"), value: value.to_string() });
+            }
+        }
+    }
+    known
 }
 
 fn draft_known(form: &Value) -> Vec<AgentFieldValue> {

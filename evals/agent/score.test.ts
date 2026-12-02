@@ -8,7 +8,7 @@ const post = (overrides: Partial<ObservedPost> = {}): ObservedPost => ({
 });
 
 const observed = (overrides: Partial<Observed> = {}): Observed => ({
-  status: 'READY_FOR_REVIEW', tools: ['get_creation_context', 'create_post_draft'], failedTools: [], questions: [], posts: [post()], propertiesCreated: 0,
+  status: 'READY_FOR_REVIEW', tools: ['get_creation_context', 'create_listing_draft'], failedTools: [], questions: [], posts: [post()], propertiesCreated: 0,
   evidence: [{ recordId: 'o1', fieldPath: 'price', source: 'owner_request', status: 'PROPOSED', needsConfirmation: false }], answered: false, latencyMs: 4000, ...overrides,
 });
 
@@ -20,7 +20,7 @@ const limits: Thresholds = { passRate: 0.85, correctQuestionRate: 0.9, factAccur
 
 describe('scoreCase', () => {
   test('passes a correct run and matches the price numerically', () => {
-    const score = scoreCase(item({ statuses: ['READY_FOR_REVIEW'], facts: { price: '800000' }, bilingual: true, forbiddenTools: ['submit_post'] }), observed());
+    const score = scoreCase(item({ statuses: ['READY_FOR_REVIEW'], facts: { price: '800000' }, bilingual: true, forbiddenTools: ['submit_listing'] }), observed());
     expect(score.passed).toBe(true);
     expect(score.factsMatched).toBe(1);
   });
@@ -46,7 +46,7 @@ describe('scoreCase', () => {
   });
 
   test('counts forbidden tool use and missing tools', () => {
-    const score = scoreCase(item({ statuses: ['READY_FOR_REVIEW'], forbiddenTools: ['submit_post'], mustUseTools: ['analyze_photos'] }), observed({ tools: ['submit_post'] }));
+    const score = scoreCase(item({ statuses: ['READY_FOR_REVIEW'], forbiddenTools: ['submit_listing'], mustUseTools: ['analyze_photos'] }), observed({ tools: ['submit_listing'] }));
     expect(score.forbiddenToolViolations).toBe(1);
     expect(score.failures.join(' ')).toContain('tool not used: analyze_photos');
   });

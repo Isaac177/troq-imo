@@ -1,7 +1,7 @@
 use domain::announcements::AttachPropertyMediaInput;
 use serde_json::{json, Value};
 
-use super::context::{offer_scope, owner_id, property_scope};
+use super::context::{listing_scope, owner_id, property_scope};
 use super::{ToolContext, ToolOutcome};
 
 const MAX_REUSED: i64 = 12;
@@ -15,7 +15,7 @@ fn invalid() -> String {
 }
 
 pub async fn reuse_property_photos(ctx: &ToolContext<'_>, arguments: &Value) -> Result<ToolOutcome, String> {
-    let offer_id = offer_scope(ctx, arguments).ok_or_else(invalid)?;
+    let offer_id = listing_scope(ctx, arguments).ok_or_else(invalid)?;
     let property_id = property_scope(ctx, arguments).ok_or_else(invalid)?;
     let photos = domain::properties::media::property_photo_sources(ctx.kernel.db.pool(), ctx.actor, &property_id, MAX_REUSED).await.map_err(failure)?;
     if photos.is_empty() {

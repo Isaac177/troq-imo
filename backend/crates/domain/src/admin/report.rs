@@ -20,7 +20,7 @@ pub async fn summary(kernel: &Kernel, actor: &Actor, query: AnalyticsQuery) -> R
     authorize(actor, owner, property)?;
     let found: bool = sqlx::query_scalar(r#"
         SELECT EXISTS (SELECT 1 FROM owners h WHERE h.id = $1 AND h.city_id = $2 AND h.status = 'ACTIVE'
-          AND ($3::text IS NULL OR EXISTS (SELECT 1 FROM stay_properties p
+          AND ($3::text IS NULL OR EXISTS (SELECT 1 FROM assets p
             WHERE p.id = $3 AND p."operatorId" = h.id AND p.city_id = h.city_id)))"#)
         .bind(owner).bind(actor.city.code()).bind(property).fetch_one(kernel.db.pool()).await?;
     if !found {

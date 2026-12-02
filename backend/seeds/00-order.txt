@@ -113,3 +113,5 @@ listings/18-threads-reports.sql
 applications/01-applications.sql
 applications/02-events-resumes.sql
 announcements/99-backfill-legacy.sql
+moderation/01-seller-trust.sql
+properties/20-asset-categories.sql

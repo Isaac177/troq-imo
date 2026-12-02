@@ -27,7 +27,7 @@ pub async fn list_owners(pool: &PgPool, actor: &Actor, filter: ApplicationFilter
     let mut query = QueryBuilder::<Postgres>::new(
         r#"SELECT h.id, h.city_id, h.display_name, h.kind, h.status, h.created_at, h.guest_contact_phone, h.guest_contact_email,
            (SELECT COUNT(*) FROM owner_members m WHERE m.owner_id = h.id AND m.status = 'ACTIVE'),
-           (SELECT COUNT(*) FROM stay_properties p WHERE p."operatorId" = h.id AND p.city_id = h.city_id),
+           (SELECT COUNT(*) FROM assets p WHERE p."operatorId" = h.id AND p.city_id = h.city_id),
            'O' || CASE h.city_id WHEN 'GOMA' THEN 'G' ELSE 'K' END || lpad(h.record_number::text, 5, '0') AS record_number
            FROM owners h WHERE h.city_id = "#,
     );

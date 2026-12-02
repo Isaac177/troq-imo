@@ -72,7 +72,7 @@ pub async fn queue(
     page: PageRequest,
 ) -> Result<Page<QueueItem>> {
     let total: i64 = sqlx::query_scalar(
-        r#"SELECT COUNT(*) FROM stay_property_revisions r JOIN stay_properties p ON p.id = r."propertyId"
+        r#"SELECT COUNT(*) FROM stay_property_revisions r JOIN assets p ON p.id = r."propertyId"
            WHERE r."reviewStatus" = $1 AND p.city_id = $2"#,
     )
     .bind(status)
@@ -87,7 +87,7 @@ pub async fn queue(
              {CHANGED_FIELDS_SQL} AS changed_fields,
              {facts}
            FROM stay_property_revisions r
-           JOIN stay_properties p ON p.id = r."propertyId"
+           JOIN assets p ON p.id = r."propertyId"
            JOIN owners h ON h.id = p."operatorId"
            WHERE r."reviewStatus" = $1 AND p.city_id = $2
            ORDER BY r."submittedAt" ASC NULLS LAST, r.id

@@ -17,7 +17,7 @@ async fn prepare(pool: &PgPool) {
 
 async fn offer(pool: &PgPool, suffix: &str, status: &str) {
     let property = format!("seed-prop-plan-test-{suffix}");
-    sqlx::query(r#"INSERT INTO stay_properties (id, city_id, "operatorId", timezone, status, "nameEn", "nameFr") VALUES ($1, 'GOMA', $2, 'Africa/Lubumbashi', 'DRAFT', 'Plot', 'Parcelle')"#)
+    sqlx::query(r#"INSERT INTO assets (id, city_id, "operatorId", timezone, status, "nameEn", "nameFr") VALUES ($1, 'GOMA', $2, 'Africa/Lubumbashi', 'DRAFT', 'Plot', 'Parcelle')"#)
         .bind(&property)
         .bind(OWNER)
         .execute(pool)

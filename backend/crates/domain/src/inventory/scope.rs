@@ -17,7 +17,7 @@ pub struct PropertyRef {
 
 pub async fn load(pool: &PgPool, property_id: &str) -> Result<PropertyRef> {
     let row: Option<(String, String, String, String)> = sqlx::query_as(
-        r#"SELECT id, "operatorId", city_id, timezone FROM stay_properties WHERE id = $1"#,
+        r#"SELECT id, "operatorId", city_id, timezone FROM assets WHERE id = $1"#,
     )
     .bind(property_id)
     .fetch_optional(pool)
@@ -61,7 +61,7 @@ pub async fn actor_property(
 }
 
 pub async fn lock_property(tx: &mut Transaction<'_, Postgres>, property_id: &str) -> Result<()> {
-    sqlx::query("SELECT id FROM stay_properties WHERE id = $1 FOR UPDATE")
+    sqlx::query("SELECT id FROM assets WHERE id = $1 FOR UPDATE")
         .bind(property_id)
         .execute(&mut **tx)
         .await?;

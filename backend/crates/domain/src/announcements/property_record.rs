@@ -32,7 +32,7 @@ pub async fn property(
            bedrooms, bathrooms, rooms, document_type,
            neighborhood, "houseRulesEn" AS house_rules_en, "houseRulesFr" AS house_rules_fr,
            "petsPolicy" AS pets_policy, "smokingPolicy" AS smoking_policy
-           FROM stay_properties WHERE id = $1 AND city_id = $2"#,
+           FROM assets WHERE id = $1 AND city_id = $2"#,
     )
     .bind(property_id)
     .bind(city.code())
@@ -51,7 +51,7 @@ pub async fn property_tx(
            bedrooms, bathrooms, rooms, document_type,
            neighborhood, "houseRulesEn" AS house_rules_en, "houseRulesFr" AS house_rules_fr,
            "petsPolicy" AS pets_policy, "smokingPolicy" AS smoking_policy
-           FROM stay_properties WHERE id = $1 AND city_id = $2"#,
+           FROM assets WHERE id = $1 AND city_id = $2"#,
     )
     .bind(property_id)
     .bind(city.code())

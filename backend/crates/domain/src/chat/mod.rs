@@ -1,4 +1,4 @@
-mod access;
+pub(crate) mod access;
 mod handler_admin;
 mod images;
 mod viewing;
@@ -10,9 +10,9 @@ mod handler_guest;
 mod handler_owner;
 mod messages;
 mod queries;
-mod service;
+pub(crate) mod service;
 mod support;
-mod types;
+pub(crate) mod types;
 mod validators;
 
 use axum::extract::DefaultBodyLimit;

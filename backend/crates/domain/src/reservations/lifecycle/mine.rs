@@ -95,7 +95,7 @@ pub async fn list(
     let count_sql = format!(
         r#"SELECT COUNT(*) FROM stay_reservations r
            JOIN stay_reservation_items i ON i."reservationId" = r.id
-           JOIN stay_properties p ON p.id = r."propertyId"
+           JOIN assets p ON p.id = r."propertyId"
            WHERE r."guestUserId" = $1 AND r.city_id = $2 AND ({predicate})"#
     );
     let total: i64 = sqlx::query_scalar(&count_sql).bind(guest).bind(city.code()).fetch_one(pool).await?;
@@ -113,7 +113,7 @@ pub async fn list(
                   r."approvalDeadlineAt" AS approval_deadline_at
            FROM stay_reservations r
            JOIN stay_reservation_items i ON i."reservationId" = r.id
-           JOIN stay_properties p ON p.id = r."propertyId"
+           JOIN assets p ON p.id = r."propertyId"
            JOIN stay_unit_types ut ON ut.id = i."unitTypeId"
            LEFT JOIN LATERAL (
                SELECT a.id, a.record_number, a."proposedContract"->>'checkIn' AS check_in, a."proposedContract"->>'checkOut' AS check_out,

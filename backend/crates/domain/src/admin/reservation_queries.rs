@@ -5,7 +5,7 @@ use super::reservation_types::ReservationFilter;
 
 pub const FROM: &str = r#" FROM stay_reservations r
     JOIN owners h ON h.id = r."operatorId" AND h.city_id = r.city_id
-    JOIN stay_properties p ON p.id = r."propertyId" AND p.city_id = r.city_id WHERE TRUE"#;
+    JOIN assets p ON p.id = r."propertyId" AND p.city_id = r.city_id WHERE TRUE"#;
 
 pub fn filters<'a>(
     builder: &mut QueryBuilder<'a, Postgres>,

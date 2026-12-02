@@ -15,7 +15,7 @@ const SNAPSHOT_SQL: &str = r#"SELECT r."guestUserId" AS guest_user_id, r."operat
     p."nameEn" AS property_name_en, p."nameFr" AS property_name_fr,
     g."fullName" AS guest_name
     FROM stay_reservations r
-    LEFT JOIN stay_properties p ON p.id = r."propertyId"
+    LEFT JOIN assets p ON p.id = r."propertyId"
     LEFT JOIN stay_reservation_items i ON i."reservationId" = r.id
     LEFT JOIN stay_reservation_guests g ON g."reservationItemId" = i.id AND g.role = 'PRIMARY'
     WHERE r.id = $1 AND r.city_id = $2

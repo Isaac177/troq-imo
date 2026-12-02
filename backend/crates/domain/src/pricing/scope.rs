@@ -16,7 +16,7 @@ pub struct PropertyScope {
 pub async fn find(pool: &PgPool, property_id: &str) -> Result<Option<PropertyScope>> {
     let row = sqlx::query_as::<_, PropertyScope>(
         r#"SELECT id, "operatorId" AS owner_id, city_id
-           FROM stay_properties WHERE id = $1"#,
+           FROM assets WHERE id = $1"#,
     )
     .bind(property_id)
     .fetch_optional(pool)

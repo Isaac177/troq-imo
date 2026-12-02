@@ -11,7 +11,7 @@ const TASK_COLUMNS: &str = r#"id, "propertyId" AS property_id, "physicalUnitId" 
     "completedAt" AS completed_at, city_id, record_number"#;
 
 pub async fn property_owner(pool: &PgPool, city: City, property_id: &str) -> Result<Option<String>> {
-    Ok(sqlx::query_scalar::<_, String>(r#"SELECT "operatorId" FROM stay_properties WHERE id = $1 AND city_id = $2"#)
+    Ok(sqlx::query_scalar::<_, String>(r#"SELECT "operatorId" FROM assets WHERE id = $1 AND city_id = $2"#)
         .bind(property_id)
         .bind(city.code())
         .fetch_optional(pool)

@@ -45,7 +45,7 @@ pub async fn find_reservation(pool: &PgPool, city: City, reservation_id: &str) -
                   p.timezone, r."contractSnapshot" AS contract
            FROM stay_reservations r
            JOIN stay_reservation_items i ON i."reservationId" = r.id
-           JOIN stay_properties p ON p.id = r."propertyId"
+           JOIN assets p ON p.id = r."propertyId"
            WHERE r.id = $1 AND r.city_id = $2"#,
     )
     .bind(reservation_id)

@@ -9,7 +9,7 @@ use super::types::AdminOfferQuery;
 use super::validators::{clean_search, escape_like};
 
 const FROM_SQL: &str = r#" FROM listings o
-    LEFT JOIN stay_properties p ON p.id = o.property_id
+    LEFT JOIN assets p ON p.id = o.property_id
     LEFT JOIN categories c ON c.id = o.category_id
     JOIN owners h ON h.id = o.owner_id
     LEFT JOIN LATERAL (

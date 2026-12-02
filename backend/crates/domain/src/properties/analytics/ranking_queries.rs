@@ -79,7 +79,7 @@ pub async fn properties(pool: &PgPool, scope: &Scope<'_>) -> Result<Vec<Property
          SELECT po.property_id, COALESCE(MAX(p.\"nameEn\"), '') AS name_en, COALESCE(MAX(p.\"nameFr\"), '') AS name_fr,
                 COUNT(*)::bigint AS posts, SUM(po.impressions)::bigint AS impressions, SUM(po.views)::bigint AS views,
                 SUM(po.contacts)::bigint AS contacts, SUM(po.inquiries)::bigint AS inquiries
-         FROM per_offer po LEFT JOIN stay_properties p ON p.id = po.property_id
+         FROM per_offer po LEFT JOIN assets p ON p.id = po.property_id
          GROUP BY po.property_id
          ORDER BY SUM(po.views) DESC, SUM(po.impressions) DESC, po.property_id
          LIMIT 10"

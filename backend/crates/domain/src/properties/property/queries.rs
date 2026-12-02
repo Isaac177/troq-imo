@@ -47,7 +47,7 @@ pub struct ListScope {
 
 pub async fn find(pool: &PgPool, property_id: &str) -> Result<Option<PropertyView>> {
     let sql = format!(
-        "SELECT {} FROM stay_properties p WHERE p.id = $1",
+        "SELECT {} FROM assets p WHERE p.id = $1",
         columns()
     );
     Ok(sqlx::query_as::<_, PropertyView>(&sql)
@@ -59,7 +59,7 @@ pub async fn find(pool: &PgPool, property_id: &str) -> Result<Option<PropertyVie
 
 pub async fn lock(conn: &mut PgConnection, property_id: &str) -> Result<Option<PropertyView>> {
     let sql = format!(
-        "SELECT {} FROM stay_properties p WHERE p.id = $1 FOR UPDATE OF p",
+        "SELECT {} FROM assets p WHERE p.id = $1 FOR UPDATE OF p",
         columns()
     );
     Ok(sqlx::query_as::<_, PropertyView>(&sql)
@@ -78,11 +78,11 @@ pub async fn list(
 ) -> Result<Page<PropertyView>> {
     let search = like_pattern(query.search.as_deref());
     let mut total =
-        QueryBuilder::<Postgres>::new("SELECT COUNT(*) FROM stay_properties p WHERE TRUE");
+        QueryBuilder::<Postgres>::new("SELECT COUNT(*) FROM assets p WHERE TRUE");
     push_filters(&mut total, city, query, search.as_deref(), scope);
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
     let mut items = QueryBuilder::<Postgres>::new(format!(
-        "SELECT {} FROM stay_properties p WHERE TRUE",
+        "SELECT {} FROM assets p WHERE TRUE",
         columns()
     ));
     push_filters(&mut items, city, query, search.as_deref(), scope);
@@ -161,7 +161,7 @@ pub async fn insert(
     };
     let issued = kernel::numbering::issue(tx, NumberScope::Property, city).await?;
     sqlx::query(
-        r#"INSERT INTO stay_properties
+        r#"INSERT INTO assets
            (id, city_id, "operatorId", timezone, status, "nameEn", "nameFr", "descriptionEn", "descriptionFr",
             "addressLine", latitude, longitude, neighborhood, amenities, "houseRulesEn", "houseRulesFr",
             "petsPolicy", "smokingPolicy", "guestContactPhone", "guestContactEmail",
