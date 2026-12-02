@@ -5,7 +5,9 @@ import { useSession } from '@mungini/session';
 import { getCategory } from '@/services/categories/categories.api';
 import type { AdminCategoryDetail } from '@/types/categories/categories';
 
-export type CategoryTab = 'rules' | 'attributes';
+export type CategoryTab = 'rules' | 'attributes' | 'amenities';
+
+const TABS: CategoryTab[] = ['rules', 'attributes', 'amenities'];
 
 const isForbidden = (code: string | null) => code === 'FORBIDDEN' || code === 'PERMISSION_MISSING';
 
@@ -19,7 +21,8 @@ export const useCategoryDetail = () => {
   const [loading, setLoading] = useState(true);
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const locale = i18n.language.startsWith('fr') ? 'fr' : 'en';
-  const tab: CategoryTab = searchParams.get('tab') === 'attributes' ? 'attributes' : 'rules';
+  const requested = searchParams.get('tab');
+  const tab: CategoryTab = TABS.find((item) => item === requested) ?? 'rules';
 
   const load = useCallback(async () => {
     const result = await getCategory(client, categoryId, locale).catch(() => null);
@@ -39,7 +42,7 @@ export const useCategoryDetail = () => {
 
   const changeTab = (value: string) => {
     const next = new URLSearchParams(searchParams);
-    next.set('tab', value === 'attributes' ? 'attributes' : 'rules');
+    next.set('tab', TABS.find((item) => item === value) ?? 'rules');
     setSearchParams(next, { replace: true });
   };
 
@@ -55,6 +58,7 @@ export const useCategoryDetail = () => {
     tabItems: [
       { value: 'rules', label: translate('tabs.rules') },
       { value: 'attributes', label: translate('tabs.attributes') },
+      { value: 'amenities', label: translate('tabs.amenities') },
     ],
     labels: {
       back: translate('back'),

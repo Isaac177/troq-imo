@@ -6,6 +6,7 @@ use super::activity::handler as activity;
 use super::analytics::handler as analytics;
 use super::property::handler;
 use super::revisions::handler as revisions;
+use super::document_types;
 use super::property_types;
 
 pub fn public_routes<S>() -> Router<S>
@@ -92,6 +93,14 @@ where
         .route(
             "/property-types/:code",
             axum::routing::patch(property_types::handler::admin_update::<S>),
+        )
+        .route(
+            "/property-document-types",
+            get(document_types::handler::admin_list::<S>).post(document_types::handler::admin_create::<S>),
+        )
+        .route(
+            "/property-document-types/:code",
+            axum::routing::patch(document_types::handler::admin_update::<S>),
         )
         .merge(super::catalog_routes::admin())
 }

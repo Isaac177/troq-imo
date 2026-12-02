@@ -1,4 +1,4 @@
-import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, Group, ListTree, MapPin, Building, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
+import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Building, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -22,6 +22,10 @@ import CatalogView from '@/views/catalog/CatalogView';
 import AttributeDefinitionsView from '@/views/attributes/AttributeDefinitionsView';
 import AttributeGroupsView from '@/views/attributeGroups/AttributeGroupsView';
 import PropertyTypesView from '@/views/propertyTypes/PropertyTypesView';
+import DocumentTypesView from '@/views/documentTypes/DocumentTypesView';
+import ReportReasonsView from '@/views/reportReasons/ReportReasonsView';
+import SellerTrustView from '@/views/sellerTrust/SellerTrustView';
+import ModerationSettingsView from '@/views/moderationSettings/ModerationSettingsView';
 import CitiesView from '@/views/cities/CitiesView';
 import RegionsView from '@/views/regions/RegionsView';
 import OptionSetRoutes from '@/views/optionSets/OptionSetRoutes';
@@ -207,6 +211,26 @@ export const moduleRegistry: ModuleDefinition[] = [
     id: 'propertyTypes', component: PropertyTypesView, labelKey: 'navPropertyTypes',
     section: 'sectionOperations', route: '/property-types', icon: Home,
     permission: 'properties.moderate',
+  },
+  {
+    id: 'documentTypes', component: DocumentTypesView, labelKey: 'navDocumentTypes',
+    section: 'sectionOperations', route: '/property-document-types', icon: FileText,
+    permission: 'properties.moderate',
+  },
+  {
+    id: 'reportReasons', component: ReportReasonsView, labelKey: 'navReportReasons',
+    section: 'sectionOperations', route: '/report-reasons', icon: Siren,
+    permission: 'trust.manage',
+  },
+  {
+    id: 'moderationSettings', component: ModerationSettingsView, labelKey: 'navModerationSettings',
+    section: 'sectionOperations', route: '/moderation-settings', icon: Gauge,
+    permission: 'trust.manage',
+  },
+  {
+    id: 'sellerTrust', component: SellerTrustView, labelKey: 'navSellerTrust',
+    section: 'sectionOperations', route: '/seller-trust', icon: UserCheck,
+    permission: 'trust.manage',
   },
   {
     id: 'reviews', requires: 'stays', component: ReviewsView, labelKey: 'navReviews',

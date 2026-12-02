@@ -9,9 +9,11 @@ use super::chain::{self, ChainRow};
 use super::resolve;
 use super::types::{CategoryInfo, Crumb, EffectiveSchema, OptionIndex, OptionSpec};
 use super::{cache, queries, queries_options};
+use crate::catalog::category_amenities;
 use crate::catalog::messages::CATEGORY_NOT_FOUND;
 
 pub const INLINE_OPTION_LIMIT: usize = 200;
+const AMENITY_SET: &str = "amenities";
 
 pub async fn load_effective(pool: &PgPool, category_id: &str, city: City) -> Result<Arc<EffectiveSchema>> {
     let schema = load_unchecked(pool, category_id).await?;
@@ -55,7 +57,8 @@ async fn build(pool: &PgPool, category_id: &str, revision: i64) -> Result<Effect
         .collect::<HashSet<_>>()
         .into_iter()
         .collect();
-    let (option_sets, option_index) = load_options(pool, &set_keys).await?;
+    let amenity_filter = category_amenities::allowed_for(pool, &ids).await?;
+    let (option_sets, option_index) = load_options(pool, &set_keys, amenity_filter).await?;
     let last = chain.last().cloned();
     let category = category_info(&chain, last, names, is_leaf, cities)?;
     Ok(EffectiveSchema { category, rules, groups, attributes, option_sets, option_index, revision })
@@ -91,8 +94,12 @@ fn category_info(
 async fn load_options(
     pool: &PgPool,
     set_keys: &[String],
+    amenity_filter: Option<HashSet<String>>,
 ) -> Result<(HashMap<String, Vec<OptionSpec>>, OptionIndex)> {
-    let records = queries_options::records(pool, set_keys).await?;
+    let mut records = queries_options::records(pool, set_keys).await?;
+    if let Some(allowed) = &amenity_filter {
+        records.retain(|record| record.set_key != AMENITY_SET || allowed.contains(&record.code));
+    }
     let mut index = OptionIndex::default();
     let mut sizes: HashMap<&str, usize> = HashMap::new();
     for record in &records {

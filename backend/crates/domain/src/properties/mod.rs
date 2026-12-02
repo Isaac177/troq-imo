@@ -1,6 +1,7 @@
 pub mod media;
 pub mod amenities;
 pub mod property_types;
+pub mod document_types;
 
 mod activity;
 mod analytics;

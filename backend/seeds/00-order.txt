@@ -12,6 +12,8 @@ identity/11-agreements-transfers.sql
 identity/12-platform-staff.sql
 identity/13-locations-grants.sql
 catalog/01-staff-grants.sql
+catalog/02-category-amenities.sql
+catalog/03-moderation-grants.sql
 offer-catalog/01-property-types.sql
 billing/01-owners-rates.sql
 announcements/02-properties.sql

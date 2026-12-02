@@ -1,6 +1,7 @@
 import { ArrowLeft, ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button, EmptyState, FadeIn, Section, Skeleton, UnderlineTabs } from '@mungini/ui-web';
+import CategoryAmenitiesPanel from '@/components/categoryAmenities/CategoryAmenitiesPanel';
 import CategoryAttributesPanel from '@/components/categories/CategoryAttributesPanel';
 import CategoryRulesPanel from '@/components/categories/CategoryRulesPanel';
 import { useCategoryDetail } from '@/hooks/categories/useCategoryDetail';
@@ -22,7 +23,7 @@ export default function CategoryDetailView() {
           <div className="flex flex-col gap-4">
             <UnderlineTabs items={page.tabItems} value={page.tab} onChange={page.changeTab} ariaLabel={page.labels.tabs} />
             <FadeIn swapKey={page.tab}>
-              {page.tab === 'rules' ? <CategoryRulesPanel detail={detail} onSaved={page.reload} /> : <CategoryAttributesPanel categoryId={detail.id} />}
+              {page.tab === 'rules' ? <CategoryRulesPanel detail={detail} onSaved={page.reload} /> : page.tab === 'attributes' ? <CategoryAttributesPanel categoryId={detail.id} /> : <CategoryAmenitiesPanel categoryId={detail.id} />}
             </FadeIn>
           </div>
         )}

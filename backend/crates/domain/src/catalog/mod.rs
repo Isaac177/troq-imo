@@ -1,5 +1,6 @@
 mod attributes;
 mod categories;
+mod category_amenities;
 mod db;
 mod extract;
 mod locale;
@@ -67,6 +68,8 @@ where
         options::handler_option::import,
         options::handler_option::update,
         options::handler_option::retire,
+        category_amenities::handler::get,
+        category_amenities::handler::set,
         rules::handler::list,
         rules::handler::create,
         rules::handler::update,
@@ -116,6 +119,10 @@ where
         options::types::ImportResult,
         options::types::AdminOptionSetItem,
         options::types::AdminOptionItem,
+        category_amenities::types::SetCategoryAmenitiesInput,
+        category_amenities::types::AmenityChoice,
+        category_amenities::types::AmenityGroupChoice,
+        category_amenities::types::CategoryAmenitiesView,
         rules::types::RuleLabel,
         rules::types::CreateRuleInput,
         rules::types::UpdateRuleInput,

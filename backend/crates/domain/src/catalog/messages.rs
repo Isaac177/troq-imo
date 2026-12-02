@@ -1,6 +1,7 @@
 use kernel::error::ErrorCode;
 
 pub const CATEGORY_NOT_FOUND: ErrorCode = ErrorCode::new("CATEGORY_NOT_FOUND");
+pub const CATEGORY_AMENITY_UNKNOWN: ErrorCode = ErrorCode::new("CATEGORY_AMENITY_UNKNOWN");
 pub const CATEGORY_NOT_LEAF: ErrorCode = ErrorCode::new("CATEGORY_NOT_LEAF");
 pub const CATEGORY_INACTIVE_IN_CITY: ErrorCode = ErrorCode::new("CATEGORY_INACTIVE_IN_CITY");
 pub const CATEGORY_SLUG_TAKEN: ErrorCode = ErrorCode::new("CATEGORY_SLUG_TAKEN");

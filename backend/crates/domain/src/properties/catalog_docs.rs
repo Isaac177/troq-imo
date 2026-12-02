@@ -2,6 +2,7 @@ use utoipa::OpenApi;
 
 use super::amenities::handler as amenities;
 use super::categories::handler as categories;
+use super::document_types::handler as document_types;
 use super::listings::admin_handler as listings;
 use super::media::handler as media;
 use super::media::reorder_handler as media_reorder;
@@ -26,6 +27,9 @@ use super::templates::handler as templates;
     property_types::admin_list,
     property_types::admin_create,
     property_types::admin_update,
+    document_types::admin_list,
+    document_types::admin_create,
+    document_types::admin_update,
     media::owner_list,
     media::owner_add,
     media::owner_update,

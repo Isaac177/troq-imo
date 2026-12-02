@@ -83,6 +83,8 @@ pub struct ReasonQuery {
 #[serde(rename_all = "camelCase")]
 pub struct ReportReasonView {
     pub code: String,
+    pub name_en: String,
+    pub name_fr: String,
     pub category_path: Option<String>,
     pub position: i32,
 }

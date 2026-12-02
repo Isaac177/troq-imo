@@ -3,7 +3,7 @@ import type { AdminCategoryRulesLocale } from '../en/adminCategoryRules';
 export const adminCategoryRules = {
   back: 'Retour aux catégories',
   tabsLabel: 'Sections de la catégorie',
-  tabs: { rules: 'Règles', attributes: 'Attributs' },
+  tabs: { rules: 'Règles', attributes: 'Attributs', amenities: 'Équipements' },
   forbidden: 'Vous ne pouvez pas voir cette catégorie',
   forbiddenHint: 'Demandez la permission sur les catégories à un administrateur de la plateforme.',
   failed: 'Cette catégorie n’a pas pu être chargée',

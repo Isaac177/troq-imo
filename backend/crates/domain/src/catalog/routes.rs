@@ -5,6 +5,7 @@ use kernel::KernelState;
 
 use super::attributes::{handler_definition, handler_group, handler_mount};
 use super::categories::{handler_admin, handler_public};
+use super::category_amenities;
 use super::options::{handler_option, handler_public as option_public, handler_set};
 use super::rules::handler as rule_handler;
 use super::schema::handler as schema_handler;
@@ -42,6 +43,7 @@ where
             "/categories/:category_id",
             get(handler_admin::get::<S>).patch(handler_admin::update::<S>).delete(handler_admin::retire::<S>),
         )
+        .route("/categories/:category_id/amenities", get(category_amenities::handler::get::<S>).put(category_amenities::handler::set::<S>))
         .route("/categories/:category_id/cities", put(handler_admin::set_cities::<S>))
         .route("/categories/:category_id/schema", get(schema_handler::admin::<S>))
         .route("/categories/:category_id/rules", get(rule_handler::list::<S>).post(rule_handler::create::<S>))

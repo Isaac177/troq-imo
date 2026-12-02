@@ -1,7 +1,7 @@
 export const adminCategoryRules = {
   back: 'Back to categories',
   tabsLabel: 'Category sections',
-  tabs: { rules: 'Rules', attributes: 'Attributes' },
+  tabs: { rules: 'Rules', attributes: 'Attributes', amenities: 'Amenities' },
   forbidden: 'You cannot view this category',
   forbiddenHint: 'Ask a platform administrator for the categories permission.',
   failed: 'This category could not be loaded',

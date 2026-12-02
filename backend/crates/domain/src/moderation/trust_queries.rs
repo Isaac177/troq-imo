@@ -137,7 +137,7 @@ pub async fn active_strikes(conn: &mut PgConnection, owner_id: &str) -> Result<i
 
 pub async fn reasons(pool: &PgPool, category_id: Option<&str>) -> Result<Vec<ReportReasonView>> {
     let rows = sqlx::query_as::<_, ReportReasonView>(
-        r#"SELECT r.code, r.category_path, r.position FROM report_reasons r
+        r#"SELECT r.code, r.name_en, r.name_fr, r.category_path, r.position FROM report_reasons r
            WHERE r.active AND (r.category_path IS NULL OR EXISTS (
                SELECT 1 FROM categories c WHERE c.id = $1 AND (c.path = r.category_path OR c.path LIKE r.category_path || '/%')))
            ORDER BY r.position, r.code"#,

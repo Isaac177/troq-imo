@@ -735,6 +735,22 @@ export interface paths {
         patch: operations["admin_categories_update"];
         trace?: never;
     };
+    "/api/admin/categories/{categoryId}/amenities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_category_amenities_get"];
+        put: operations["admin_category_amenities_set"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/categories/{categoryId}/attributes": {
         parameters: {
             query?: never;
@@ -2319,6 +2335,38 @@ export interface paths {
         patch: operations["admin_inventory_unit_types_update"];
         trace?: never;
     };
+    "/api/admin/property-document-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_property_document_types_list"];
+        put?: never;
+        post: operations["admin_property_document_types_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/property-document-types/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admin_property_document_types_update"];
+        trace?: never;
+    };
     "/api/admin/property-revisions/queue": {
         parameters: {
             query?: never;
@@ -2477,6 +2525,38 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["admin_regions_update"];
+        trace?: never;
+    };
+    "/api/admin/report-reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_report_reasons_list"];
+        put?: never;
+        post: operations["admin_report_reasons_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/report-reasons/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admin_report_reasons_update"];
         trace?: never;
     };
     "/api/admin/reports/summary": {
@@ -2729,6 +2809,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["admin_tasks_transition"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trust/owners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_trust_owners_list"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -7587,6 +7683,15 @@ export interface components {
             valueType: string;
             version: number;
         };
+        AdminDocumentTypeView: {
+            active: boolean;
+            code: string;
+            nameEn: string;
+            nameFr: string;
+            propertyCount: number;
+            sortOrder: number;
+            updatedAt: string;
+        };
         AdminEvidenceContent: {
             contentBase64: string;
             fileName: string;
@@ -7735,6 +7840,17 @@ export interface components {
             status: string;
             updatedAt: string;
             version: number;
+        };
+        AdminReasonView: {
+            active: boolean;
+            categoryId?: string | null;
+            categoryPath?: string | null;
+            code: string;
+            nameEn: string;
+            nameFr: string;
+            position: number;
+            reportCount: number;
+            updatedAt: string;
         };
         AdminRegionView: {
             active: boolean;
@@ -8229,6 +8345,12 @@ export interface components {
             sortOrder: number;
             updatedAt: string;
         };
+        AmenityChoice: {
+            code: string;
+            icon: string;
+            nameEn: string;
+            nameFr: string;
+        };
         AmenityGroup: {
             active: boolean;
             amenityCount: number;
@@ -8237,6 +8359,12 @@ export interface components {
             revision: number;
             sortOrder: number;
             updatedAt: string;
+        };
+        AmenityGroupChoice: {
+            amenities: components["schemas"]["AmenityChoice"][];
+            code: string;
+            nameEn: string;
+            nameFr: string;
         };
         AmenityWrite: {
             active?: boolean | null;
@@ -8660,6 +8788,12 @@ export interface components {
         CatalogView: {
             permissions: components["schemas"]["PermissionView"][];
             presets: components["schemas"]["PresetView"][];
+        };
+        CategoryAmenitiesView: {
+            groups: components["schemas"]["AmenityGroupChoice"][];
+            inherited: string[];
+            inheritedFrom?: string | null;
+            own: string[];
         };
         CategoryInput: {
             active?: boolean | null;
@@ -9342,6 +9476,12 @@ export interface components {
             reasonCode?: string | null;
             status: string;
         };
+        DocumentTypeInput: {
+            active?: boolean | null;
+            nameEn: string;
+            nameFr: string;
+            sortOrder?: number | null;
+        };
         DocumentTypeView: {
             code: string;
             nameEn: string;
@@ -9486,6 +9626,19 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_AdminDocumentTypeView: {
+            data: {
+                active: boolean;
+                code: string;
+                nameEn: string;
+                nameFr: string;
+                propertyCount: number;
+                sortOrder: number;
+                updatedAt: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_AdminEvidenceContent: {
             data: {
                 contentBase64: string;
@@ -9561,6 +9714,21 @@ export interface components {
             data: components["schemas"]["PropertyView"] & {
                 ownerName: string;
                 ownerStatus: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AdminReasonView: {
+            data: {
+                active: boolean;
+                categoryId?: string | null;
+                categoryPath?: string | null;
+                code: string;
+                nameEn: string;
+                nameFr: string;
+                position: number;
+                reportCount: number;
+                updatedAt: string;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -10059,6 +10227,16 @@ export interface components {
             data: {
                 permissions: components["schemas"]["PermissionView"][];
                 presets: components["schemas"]["PresetView"][];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_CategoryAmenitiesView: {
+            data: {
+                groups: components["schemas"]["AmenityGroupChoice"][];
+                inherited: string[];
+                inheritedFrom?: string | null;
+                own: string[];
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -11175,6 +11353,24 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_AdminDocumentTypeView: {
+            data: {
+                items: {
+                    active: boolean;
+                    code: string;
+                    nameEn: string;
+                    nameFr: string;
+                    propertyCount: number;
+                    sortOrder: number;
+                    updatedAt: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_AdminGroupView: {
             data: {
                 items: {
@@ -11347,6 +11543,26 @@ export interface components {
                     updatedAt: string;
                     version: number;
                 })[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AdminReasonView: {
+            data: {
+                items: {
+                    active: boolean;
+                    categoryId?: string | null;
+                    categoryPath?: string | null;
+                    code: string;
+                    nameEn: string;
+                    nameFr: string;
+                    position: number;
+                    reportCount: number;
+                    updatedAt: string;
+                }[];
                 page: number;
                 pageSize: number;
                 total: number;
@@ -12974,6 +13190,26 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_TrustOwnerView: {
+            data: {
+                items: {
+                    activeStrikes: number;
+                    displayName: string;
+                    kind: string;
+                    limitedUntil?: string | null;
+                    ownerId: string;
+                    responseRate?: number | null;
+                    responseSample: number;
+                    updatedAt?: string | null;
+                    verificationLevel: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_UnitTypeView: {
             data: {
                 items: {
@@ -14091,6 +14327,8 @@ export interface components {
             data: {
                 categoryPath?: string | null;
                 code: string;
+                nameEn: string;
+                nameFr: string;
                 position: number;
             }[];
             metadata: components["schemas"]["Metadata"];
@@ -15767,6 +16005,13 @@ export interface components {
             blockers: string[];
             ready: boolean;
         };
+        ReasonInput: {
+            active?: boolean | null;
+            categoryId?: string | null;
+            nameEn: string;
+            nameFr: string;
+            position?: number | null;
+        };
         RecordEngagementInput: {
             device?: string | null;
             events: components["schemas"]["EngagementEventInput"][];
@@ -15845,6 +16090,8 @@ export interface components {
         ReportReasonView: {
             categoryPath?: string | null;
             code: string;
+            nameEn: string;
+            nameFr: string;
             position: number;
         };
         ReservationRow: {
@@ -16188,6 +16435,9 @@ export interface components {
             permissions: components["schemas"]["PermissionGrantView"][];
             user: components["schemas"]["SessionUser"];
         };
+        SetCategoryAmenitiesInput: {
+            codes: string[];
+        };
         SetCategoryCitiesInput: {
             cities: components["schemas"]["CityToggleInput"][];
         };
@@ -16456,6 +16706,17 @@ export interface components {
             ownerId: string;
             reasonCode?: string | null;
             revokedAt?: string | null;
+        };
+        TrustOwnerView: {
+            activeStrikes: number;
+            displayName: string;
+            kind: string;
+            limitedUntil?: string | null;
+            ownerId: string;
+            responseRate?: number | null;
+            responseSample: number;
+            updatedAt?: string | null;
+            verificationLevel: string;
         };
         TrustView: {
             activeStrikes: number;
@@ -19487,6 +19748,92 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_amenities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CategoryAmenitiesView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_amenities_set: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCategoryAmenitiesInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CategoryAmenitiesView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -24597,6 +24944,150 @@ export interface operations {
             };
         };
     };
+    admin_property_document_types_list: {
+        parameters: {
+            query?: {
+                search?: string;
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminDocumentTypeView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_property_document_types_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DocumentTypeInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminDocumentTypeView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_property_document_types_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DocumentTypeInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminDocumentTypeView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     admin_listing_queue: {
         parameters: {
             query?: {
@@ -25214,6 +25705,142 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_report_reasons_list: {
+        parameters: {
+            query?: {
+                search?: string;
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminReasonView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_report_reasons_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminReasonView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_report_reasons_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminReasonView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25888,6 +26515,47 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_trust_owners_list: {
+        parameters: {
+            query?: {
+                search?: string;
+                level?: string;
+                flag?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_TrustOwnerView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
