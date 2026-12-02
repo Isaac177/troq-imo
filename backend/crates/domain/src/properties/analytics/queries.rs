@@ -62,7 +62,7 @@ pub async fn live_facts(pool: &PgPool, scope: &Scope<'_>) -> Result<LiveFacts> {
          FROM (
             SELECT (SELECT COUNT(*) FROM listing_media m WHERE m.listing_id = o.id AND m.status = 'READY')::bigint AS photos,
                 (EXTRACT(EPOCH FROM (o.expires_at - now())) / 86400.0)::float8 AS days_left,
-                LENGTH(o.description_en)::bigint AS description
+                LENGTH(listing_description(o, 'en'))::bigint AS description
             FROM listings o WHERE {OFFERS} AND o.status = 'LIVE'
          ) f"
     );

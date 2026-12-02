@@ -56,7 +56,7 @@ const COLUMNS: &str = r#"SELECT o.id, o.record_number, o.city_id, o.status, o.ca
     o.contact_mode, o.attributes,
     COALESCE((SELECT jsonb_agg(jsonb_build_object('locale', t.locale, 'title', t.title, 'description', t.description, 'origin', t.origin) ORDER BY t.locale)
         FROM listing_translations t WHERE t.listing_id = o.id), '[]'::jsonb) AS translations,
-    o.title_en, o.title_fr, o.description_en, o.description_fr, o.published_at, o.expires_at,
+    listing_title(o, 'en') AS title_en, listing_title(o, 'fr') AS title_fr, listing_description(o, 'en') AS description_en, listing_description(o, 'fr') AS description_fr, o.published_at, o.expires_at,
     h.id AS seller_id, h.kind AS seller_type, h.display_name AS seller_name, h.created_at AS seller_since"#;
 
 pub async fn detail(pool: &PgPool, city: City, listing_id: &str) -> Result<Option<PublicListingRow>> {

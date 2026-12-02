@@ -26,7 +26,7 @@ pub async fn posts(pool: &PgPool, scope: &Scope<'_>) -> Result<Vec<PostRow>> {
     let reveals = range(REVEALS, 4, 5, 6);
     let threads = range(THREADS, 4, 5, 6);
     let sql = format!(
-        "SELECT o.id AS listing_id, o.title_en, o.title_fr, COALESCE(o.listing_type, '') AS offer_kind, o.status,
+        "SELECT o.id AS listing_id, listing_title(o, 'en') AS title_en, listing_title(o, 'fr') AS title_fr, COALESCE(o.listing_type, '') AS offer_kind, o.status,
             COALESCE(s.impressions, 0)::bigint AS impressions, COALESCE(s.views, 0)::bigint AS views,
             (SELECT COUNT(DISTINCT v.visitor_id) FROM listing_engagement_events v
                 WHERE v.listing_id = o.id AND v.event_type = 'VIEW' AND v.day BETWEEN $5::date AND $6::date)::bigint AS visitors,

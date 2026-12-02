@@ -12,7 +12,7 @@ use crate::announcements::owner_view::OfferOwnerRow;
 const COLUMNS: &str = r#"id, record_number, city_id, owner_id, listing_id, status, category_id, listing_type,
     source_locale, price_model, price_cdf, price_max_cdf, price_period, price_unit, region_id,
     ST_Y(location::geometry) AS latitude, ST_X(location::geometry) AS longitude, location_precision,
-    attributes, title_en, title_fr,
+    attributes, revision_title(listing_revisions, 'en') AS title_en, revision_title(listing_revisions, 'fr') AS title_fr,
     COALESCE((SELECT jsonb_agg(jsonb_build_object('locale', t.locale, 'title', t.title,
         'description', t.description, 'origin', t.origin) ORDER BY t.locale)
         FROM listing_revision_translations t WHERE t.revision_id = listing_revisions.id), '[]'::jsonb) AS translations,
@@ -101,11 +101,10 @@ pub async fn insert(
     sqlx::query(
         r#"INSERT INTO listing_revisions (id, city_id, owner_id, listing_id, status, proposed_by_user_id, record_number,
            category_id, listing_type, price_model, price_cdf, price_max_cdf, price_period, price_unit, attributes,
-           source_locale, region_id, location, location_precision, title_en, title_fr, description_en, description_fr)
+           source_locale, region_id, location, location_precision)
            SELECT $1, l.city_id, l.owner_id, l.id, 'PENDING', $2, $3,
                   l.category_id, l.listing_type, l.price_model, l.price_cdf, l.price_max_cdf, l.price_period, l.price_unit,
-                  l.attributes, l.source_locale, l.region_id, l.location, l.location_precision,
-                  l.title_en, l.title_fr, l.description_en, l.description_fr
+                  l.attributes, l.source_locale, l.region_id, l.location, l.location_precision
            FROM listings l WHERE l.id = $4"#,
     )
     .bind(&id)

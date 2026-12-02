@@ -23,11 +23,11 @@ fn inner(scope: &str) -> String {
     format!(
         r#"SELECT c.id, {NUMBER} AS record_number, c.kind, c.status, c.subject_type, c.subject_id,
             CASE c.subject_type
-                WHEN 'OFFER' THEN (SELECT o.title_en FROM listings o WHERE o.id = c.subject_id)
+                WHEN 'OFFER' THEN (SELECT listing_title(o, 'en') FROM listings o WHERE o.id = c.subject_id)
                 WHEN 'RESERVATION' THEN (SELECT {RESERVATION_NUMBER} FROM stay_reservations r WHERE r.id = c.subject_id)
             END AS subject_title_en,
             CASE c.subject_type
-                WHEN 'OFFER' THEN (SELECT o.title_fr FROM listings o WHERE o.id = c.subject_id)
+                WHEN 'OFFER' THEN (SELECT listing_title(o, 'fr') FROM listings o WHERE o.id = c.subject_id)
                 WHEN 'RESERVATION' THEN (SELECT {RESERVATION_NUMBER} FROM stay_reservations r WHERE r.id = c.subject_id)
             END AS subject_title_fr,
             c.user_id, COALESCE(NULLIF(trim(concat_ws(' ', u.first_name, u.last_name)), ''), u.email, u.phone) AS user_name,

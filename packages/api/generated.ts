@@ -1727,38 +1727,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/offer-kinds": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["admin_offer_kinds_list"];
-        put?: never;
-        post: operations["admin_offer_kinds_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/offer-kinds/{code}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["admin_offer_kinds_update"];
-        trace?: never;
-    };
     "/api/admin/option-sets": {
         parameters: {
             query?: never;
@@ -5135,22 +5103,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/owner/owners/{ownerId}/listings/kind-availability": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offers_kind_availability"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/owner/owners/{ownerId}/listings/{listingId}": {
         parameters: {
             query?: never;
@@ -7143,22 +7095,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["guests_media_content"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/public/offer-kinds": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["public_offer_kinds"];
         put?: never;
         post?: never;
         delete?: never;
@@ -10631,19 +10567,6 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
-        Envelope_OfferKindView: {
-            data: {
-                active: boolean;
-                code: string;
-                icon: string;
-                nameEn: string;
-                nameFr: string;
-                sortOrder: number;
-                updatedAt: string;
-            };
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
         Envelope_OfferMediaRemoved: {
             data: {
                 mediaId: string;
@@ -12177,24 +12100,6 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
-        Envelope_Page_OfferKindView: {
-            data: {
-                items: {
-                    active: boolean;
-                    code: string;
-                    icon: string;
-                    nameEn: string;
-                    nameFr: string;
-                    sortOrder: number;
-                    updatedAt: string;
-                }[];
-                page: number;
-                pageSize: number;
-                total: number;
-            };
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
         Envelope_Page_OfferMediaView: {
             data: {
                 items: {
@@ -12519,7 +12424,6 @@ export interface components {
                     icon: string;
                     nameEn: string;
                     nameFr: string;
-                    offerKinds: string[];
                     requiredFields: string[];
                     sortOrder: number;
                 }[];
@@ -12539,7 +12443,6 @@ export interface components {
                     icon: string;
                     nameEn: string;
                     nameFr: string;
-                    offerKinds: string[];
                     propertyCount: number;
                     requiredFields: string[];
                     sortOrder: number;
@@ -13150,7 +13053,6 @@ export interface components {
         Envelope_ProductView: {
             data: {
                 modules: components["schemas"]["ProductModules"];
-                offerKinds: components["schemas"]["ProductOfferView"][];
                 propertyTypes: components["schemas"]["PropertyTypePublicView"][];
                 stayEnabled: boolean;
             };
@@ -13254,7 +13156,6 @@ export interface components {
                 icon: string;
                 nameEn: string;
                 nameFr: string;
-                offerKinds: string[];
                 propertyCount: number;
                 requiredFields: string[];
                 sortOrder: number;
@@ -13971,17 +13872,6 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
-        Envelope_Vec_KindAvailability: {
-            data: {
-                available: boolean;
-                blockingOfferId?: string | null;
-                blockingOfferKind?: string | null;
-                blockingOfferStatus?: string | null;
-                offerKind: string;
-            }[];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
         Envelope_Vec_MountView: {
             data: {
                 attributeKey?: string | null;
@@ -14419,13 +14309,6 @@ export interface components {
             language?: string | null;
             website?: string | null;
         };
-        KindAvailability: {
-            available: boolean;
-            blockingOfferId?: string | null;
-            blockingOfferKind?: string | null;
-            blockingOfferStatus?: string | null;
-            offerKind: string;
-        };
         LifecycleInput: {
             action: string;
             expectedVersion: number;
@@ -14718,22 +14601,6 @@ export interface components {
             expectedVersion: number;
             guidance?: string | null;
             reasonCode?: string | null;
-        };
-        OfferKindInput: {
-            active?: boolean | null;
-            icon: string;
-            nameEn: string;
-            nameFr: string;
-            sortOrder?: number | null;
-        };
-        OfferKindView: {
-            active: boolean;
-            code: string;
-            icon: string;
-            nameEn: string;
-            nameFr: string;
-            sortOrder: number;
-            updatedAt: string;
         };
         OfferMediaRemoved: {
             mediaId: string;
@@ -15438,16 +15305,8 @@ export interface components {
             reservations: boolean;
             stays: boolean;
         };
-        ProductOfferView: {
-            code: string;
-            icon: string;
-            nameEn: string;
-            nameFr: string;
-            sortOrder: number;
-        };
         ProductView: {
             modules: components["schemas"]["ProductModules"];
-            offerKinds: components["schemas"]["ProductOfferView"][];
             propertyTypes: components["schemas"]["PropertyTypePublicView"][];
             stayEnabled: boolean;
         };
@@ -15543,7 +15402,6 @@ export interface components {
             icon: string;
             nameEn: string;
             nameFr: string;
-            offerKinds?: string[];
             requiredFields?: string[];
             sortOrder?: number | null;
         };
@@ -15553,7 +15411,6 @@ export interface components {
             icon: string;
             nameEn: string;
             nameFr: string;
-            offerKinds: string[];
             requiredFields: string[];
             sortOrder: number;
         };
@@ -15564,7 +15421,6 @@ export interface components {
             icon: string;
             nameEn: string;
             nameFr: string;
-            offerKinds: string[];
             propertyCount: number;
             requiredFields: string[];
             sortOrder: number;
@@ -22354,142 +22210,6 @@ export interface operations {
             };
         };
     };
-    admin_offer_kinds_list: {
-        parameters: {
-            query?: {
-                search?: string;
-                status?: string;
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_OfferKindView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    admin_offer_kinds_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OfferKindInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferKindView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    admin_offer_kinds_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                code: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OfferKindInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferKindView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
     admin_option_sets_list: {
         parameters: {
             query?: {
@@ -24831,7 +24551,6 @@ export interface operations {
             query?: {
                 search?: string;
                 status?: string;
-                offerKind?: string;
                 page?: number;
                 pageSize?: number;
             };
@@ -32828,45 +32547,6 @@ export interface operations {
             };
         };
     };
-    owner_offers_kind_availability: {
-        parameters: {
-            query: {
-                propertyId: string;
-            };
-            header?: never;
-            path: {
-                ownerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Vec_KindAvailability"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
     owner_offers_get: {
         parameters: {
             query?: never;
@@ -39132,36 +38812,6 @@ export interface operations {
             };
         };
     };
-    public_offer_kinds: {
-        parameters: {
-            query?: {
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_OfferKindView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
     public_offer_engagement_record: {
         parameters: {
             query?: never;
@@ -39505,7 +39155,6 @@ export interface operations {
     public_property_types: {
         parameters: {
             query?: {
-                offerKind?: string;
                 page?: number;
                 pageSize?: number;
             };

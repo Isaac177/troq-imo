@@ -4,6 +4,7 @@ mod audience;
 mod contract;
 mod cors;
 mod directory;
+mod docs;
 mod health;
 mod logging;
 mod product;

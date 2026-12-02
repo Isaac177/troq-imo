@@ -22,9 +22,9 @@ const SELECT_SQL: &str = r#"SELECT o.id, o.record_number, o.city_id, o.owner_id,
     o.category_id, c.path AS category_path, o.listing_type,
     (SELECT ct.name FROM category_translations ct WHERE ct.category_id = o.category_id AND ct.locale = 'en') AS category_name_en,
     (SELECT ct.name FROM category_translations ct WHERE ct.category_id = o.category_id AND ct.locale = 'fr') AS category_name_fr,
-    o.title_en, o.title_fr,
+    listing_title(o, 'en') AS title_en, listing_title(o, 'fr') AS title_fr,
     COALESCE((SELECT t.title FROM listing_translations t WHERE t.listing_id = o.id AND t.locale = o.source_locale),
-             NULLIF(o.title_en, ''), o.title_fr) AS title,
+             NULLIF(listing_title(o, 'en'), ''), listing_title(o, 'fr')) AS title,
     o.price_model, o.price_cdf, o.price_max_cdf, o.price_period, o.price_unit,
     COALESCE(p."nameEn", '') AS property_name_en, COALESCE(p."nameFr", '') AS property_name_fr,
     h.display_name AS owner_name, h.status AS owner_status,
@@ -104,9 +104,9 @@ fn push_filters(
     if let Some(text) = search {
         let pattern = format!("%{}%", escape_like(text));
         builder
-            .push(" AND (o.title_en ILIKE ")
+            .push(" AND (listing_title(o, 'en') ILIKE ")
             .push_bind(pattern.clone())
-            .push(" ESCAPE '\\' OR o.title_fr ILIKE ")
+            .push(" ESCAPE '\\' OR listing_title(o, 'fr') ILIKE ")
             .push_bind(pattern.clone())
             .push(" ESCAPE '\\' OR EXISTS (SELECT 1 FROM listing_translations lt WHERE lt.listing_id = o.id AND lt.title ILIKE ")
             .push_bind(pattern.clone())

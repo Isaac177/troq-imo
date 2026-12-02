@@ -91,9 +91,8 @@ pub async fn write_content(
     content: &ListingContent,
     contact_mode: Option<&str>,
 ) -> Result<()> {
-    let [title_en, title_fr, description_en, description_fr] = content.mirror();
     let contact = match target {
-        Target::Listing => ", contact_mode = COALESCE($19, contact_mode)",
+        Target::Listing => ", contact_mode = COALESCE($15, contact_mode)",
         Target::Revision => "",
     };
     let sql = format!(
@@ -101,8 +100,7 @@ pub async fn write_content(
          price_max_cdf = $7, price_period = COALESCE($8, price_period), price_unit = $9, region_id = $10, \
          location = CASE WHEN $11::float8 IS NULL OR $12::float8 IS NULL THEN NULL \
            ELSE ST_SetSRID(ST_MakePoint($12::float8, $11::float8), 4326)::geography END, \
-         location_precision = $13, attributes = $14, title_en = $15, title_fr = $16, description_en = $17, \
-         description_fr = $18{contact} WHERE id = $1",
+         location_precision = $13, attributes = $14{contact} WHERE id = $1",
         target.table()
     );
     let precision = content
@@ -123,11 +121,7 @@ pub async fn write_content(
         .bind(content.location.map(|point| point.0))
         .bind(content.location.map(|point| point.1))
         .bind(precision)
-        .bind(Value::Object(content.attributes.clone()))
-        .bind(title_en)
-        .bind(title_fr)
-        .bind(description_en)
-        .bind(description_fr);
+        .bind(Value::Object(content.attributes.clone()));
     if target == Target::Listing {
         query = query.bind(contact_mode);
     }

@@ -23,7 +23,7 @@ pub async fn guest_offer(
     offer_id: &str,
 ) -> Result<Option<GuestOfferRow>> {
     Ok(sqlx::query_as::<_, GuestOfferRow>(
-        r#"SELECT o.owner_id, COALESCE(o.listing_type, '') AS listing_type, o.status, o.title_en, o.title_fr,
+        r#"SELECT o.owner_id, COALESCE(o.listing_type, '') AS listing_type, o.status, listing_title(o, 'en') AS title_en, listing_title(o, 'fr') AS title_fr,
            h.status AS owner_status, COALESCE(p.status, 'ACTIVE') AS property_status
            FROM listings o JOIN owners h ON h.id = o.owner_id
            LEFT JOIN assets p ON p.id = o.property_id

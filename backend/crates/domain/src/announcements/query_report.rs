@@ -40,7 +40,7 @@ const FROM_SQL: &str = r#" FROM listing_reports r
     JOIN identity_users u ON u.id = r.reporter_user_id
     WHERE r.city_id = "#;
 
-const SELECT_SQL: &str = r#"SELECT r.id, r.listing_id, o.category_id, o.title_en AS offer_title_en, o.title_fr AS offer_title_fr,
+const SELECT_SQL: &str = r#"SELECT r.id, r.listing_id, o.category_id, listing_title(o, 'en') AS offer_title_en, listing_title(o, 'fr') AS offer_title_fr,
     o.status AS offer_status, o.owner_id, h.display_name AS owner_name, r.reporter_user_id,
     COALESCE(NULLIF(trim(COALESCE(u.first_name, '') || ' ' || COALESCE(u.last_name, '')), ''), '') AS reporter_name,
     r.reason_code, r.note, r.status, r.resolution_note, r.resolved_by, r.resolved_at, r.created_at"#;

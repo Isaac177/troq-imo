@@ -7,7 +7,7 @@ use axum::Router;
 use kernel::kernel::Kernel;
 
 use crate::audience::Audience;
-use crate::{amenities, health, product, quote_checks::DomainQuoteChecks, registry, spec};
+use crate::{amenities, docs, health, product, quote_checks::DomainQuoteChecks, registry, spec};
 
 fn public_core() -> Router<Kernel> {
     Router::new()
@@ -32,6 +32,7 @@ pub fn router(kernel: Kernel) -> Router {
         .nest(Audience::Owner.prefix(), registry::owner(&product))
         .nest(Audience::Admin.prefix(), registry::admin(&product))
         .route("/api/openapi.json", get(spec::serve))
+        .route("/api/docs", get(docs::page))
         .merge(realtime_route())
         .layer(Extension(checks))
         .with_state(kernel)

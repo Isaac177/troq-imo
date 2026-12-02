@@ -29,7 +29,7 @@ pub async fn expire_offers(kernel: &Kernel, batch: i64) -> Result<usize> {
     for id in ids {
         let mut tx = pool.begin().await?;
         let row: Option<(String, String, String, String)> = sqlx::query_as(
-            "SELECT city_id, owner_id, title_en, title_fr FROM listings WHERE id = $1 AND status = 'LIVE' AND expires_at IS NOT NULL AND expires_at <= now() FOR UPDATE",
+            "SELECT city_id, owner_id, listing_title(listings, 'en'), listing_title(listings, 'fr') FROM listings WHERE id = $1 AND status = 'LIVE' AND expires_at IS NOT NULL AND expires_at <= now() FOR UPDATE",
         )
         .bind(&id)
         .fetch_optional(&mut *tx)
@@ -85,7 +85,7 @@ pub async fn remind_expiring(kernel: &Kernel, batch: i64) -> Result<usize> {
     for id in ids {
         let mut tx = pool.begin().await?;
         let row: Option<(String, String, String, String, chrono::DateTime<chrono::Utc>)> = sqlx::query_as(
-            "SELECT city_id, owner_id, title_en, title_fr, expires_at FROM listings WHERE id = $1 AND status = 'LIVE' AND reminder_sent_at IS NULL AND expires_at > now() FOR UPDATE",
+            "SELECT city_id, owner_id, listing_title(listings, 'en'), listing_title(listings, 'fr'), expires_at FROM listings WHERE id = $1 AND status = 'LIVE' AND reminder_sent_at IS NULL AND expires_at > now() FOR UPDATE",
         )
         .bind(&id)
         .fetch_optional(&mut *tx)

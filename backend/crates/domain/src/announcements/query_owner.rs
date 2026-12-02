@@ -15,7 +15,7 @@ pub const COLUMNS: &str = r#"o.id, o.record_number, o.city_id, o.owner_id, o.pro
     o.contact_mode, o.attributes,
     COALESCE((SELECT jsonb_agg(jsonb_build_object('locale', t.locale, 'title', t.title, 'description', t.description, 'origin', t.origin) ORDER BY t.locale)
         FROM listing_translations t WHERE t.listing_id = o.id), '[]'::jsonb) AS translations,
-    o.title_en, o.title_fr, o.description_en, o.description_fr,
+    listing_title(o, 'en') AS title_en, listing_title(o, 'fr') AS title_fr, listing_description(o, 'en') AS description_en, listing_description(o, 'fr') AS description_fr,
     o.expires_at, o.published_at, o.paused_at,
     o.removed_at, o.reminder_sent_at, o.moderation_reason_code, o.moderation_guidance, o.version,
     o.created_at, o.updated_at,
@@ -120,9 +120,9 @@ fn push_filters(
     if let Some(text) = search {
         let pattern = format!("%{}%", escape_like(text));
         builder
-            .push(" AND (o.title_en ILIKE ")
+            .push(" AND (listing_title(o, 'en') ILIKE ")
             .push_bind(pattern.clone())
-            .push(" ESCAPE '\\' OR o.title_fr ILIKE ")
+            .push(" ESCAPE '\\' OR listing_title(o, 'fr') ILIKE ")
             .push_bind(pattern.clone())
             .push(" ESCAPE '\\' OR p.\"nameEn\" ILIKE ")
             .push_bind(pattern.clone())
