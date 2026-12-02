@@ -1487,6 +1487,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/listing-ranking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_listing_ranking_list"];
+        put: operations["admin_listing_ranking_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/listing-reports": {
         parameters: {
             query?: never;
@@ -14323,6 +14339,18 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Vec_RankingSettingView: {
+            data: {
+                default: number;
+                group: string;
+                key: string;
+                max: number;
+                min: number;
+                value: number;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Vec_ReportReasonView: {
             data: {
                 categoryPath?: string | null;
@@ -15969,6 +15997,19 @@ export interface components {
             total: string;
             unitTypeCoverUrl?: string | null;
             unitTypeId: string;
+        };
+        RankingSettingView: {
+            default: number;
+            group: string;
+            key: string;
+            max: number;
+            min: number;
+            value: number;
+        };
+        RankingSettingsInput: {
+            values: {
+                [key: string]: number;
+            };
         };
         RateInput: {
             note?: string | null;
@@ -22067,6 +22108,72 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_listing_ranking_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_RankingSettingView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_listing_ranking_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RankingSettingsInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_RankingSettingView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -39593,6 +39700,8 @@ export interface operations {
                 seller?: string;
                 price_min?: number;
                 price_max?: number;
+                posted_within?: number;
+                badge?: string;
                 sort?: string;
                 page?: number;
                 pageSize?: number;
@@ -39634,6 +39743,8 @@ export interface operations {
                 region?: string;
                 price_min?: number;
                 price_max?: number;
+                posted_within?: number;
+                badge?: string;
                 lat?: number;
                 lon?: number;
                 radius_km?: number;

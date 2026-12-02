@@ -63,6 +63,7 @@ export const admin = {
   navDocumentTypes: 'Property documents',
   navReportReasons: 'Report reasons',
   navModerationSettings: 'Moderation rules',
+  navSearchRanking: 'Search ranking',
   navSellerTrust: 'Seller trust',
   navReviews: 'Reviews',
   navCases: 'Cases',

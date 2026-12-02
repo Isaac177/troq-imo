@@ -38,11 +38,18 @@ export const useFilterGroups = (facets: ListingFacets): FilterGroupView[] => {
     range: { min: filter.min ?? null, max: filter.max ?? null, selectedMin: number(`${filter.key}_min`), selectedMax: number(`${filter.key}_max`), buckets: filter.buckets },
   });
 
+  const optionLabel = (key: string, option: Facet['options'][number]) => {
+    if (key === 'posted_within') return t(`posted${option.code}`);
+    if (key === 'badge') return t(`badge${option.code}`);
+    return option.label;
+  };
+
   const checks = (filter: Facet): FilterGroupView => ({
     kind: 'checks',
     key: filter.key,
-    title: filter.label,
-    options: filter.options.map<FilterOption>((option) => ({ value: option.code, label: option.label, count: option.count, selected: params.list(filter.key).includes(option.code) })),
+    single: filter.key === 'posted_within',
+    title: filter.label || (filter.key === 'posted_within' ? t('postedWithin') : filter.key === 'badge' ? t('sellerBadge') : filter.key),
+    options: filter.options.map<FilterOption>((option) => ({ value: option.code, label: optionLabel(filter.key, option),  count: option.count, selected: params.list(filter.key).includes(option.code) })),
   });
 
   const flags: FilterGroupView = {

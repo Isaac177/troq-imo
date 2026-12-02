@@ -40,6 +40,9 @@ export const guestFilters = {
   posted1: 'Last 24 hours',
   posted7: 'Last 7 days',
   posted30: 'Last 30 days',
+  sellerBadge: 'Seller',
+  badgeVERIFIED: 'Verified seller',
+  badgeBUSINESS: 'Business seller',
   sqm: 'm²',
   documents: {
     TITLE_DEED: 'Title deed',

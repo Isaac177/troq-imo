@@ -14,6 +14,8 @@ use crate::catalog::vocab::{contains, LISTING_TYPES};
 use crate::catalog::{load_effective, EffectiveSchema};
 
 const MAX_RADIUS_KM: f64 = 500.0;
+pub const POSTED_WINDOWS: [u32; 3] = [1, 7, 30];
+pub const BADGES: [&str; 2] = ["VERIFIED", "BUSINESS"];
 
 pub fn sort_key(raw: Option<&str>) -> Result<SortKey> {
     match raw.map(str::trim).filter(|value| !value.is_empty()) {
@@ -65,6 +67,14 @@ pub fn assemble(
     if matches!((price_min, price_max), (Some(low), Some(high)) if low > high) {
         return Err(invalid("price_min", "range"));
     }
+    let posted_within = whole("posted_within", raw.posted_within.as_deref())?;
+    if posted_within.is_some_and(|days| !POSTED_WINDOWS.contains(&days)) {
+        return Err(invalid("posted_within", "unknown_value"));
+    }
+    let badges = list("badge", raw.badge.as_deref())?;
+    if badges.iter().any(|value| !BADGES.contains(&value.as_str())) {
+        return Err(invalid("badge", "unknown_value"));
+    }
     let terms = Terms::parse(raw.q.as_deref());
     let geo = geo(raw)?;
     let sort = sort_key(raw.sort.as_deref())?;
@@ -93,6 +103,8 @@ pub fn assemble(
         seller: raw.seller.as_deref().map(str::trim).filter(|value| !value.is_empty()).map(str::to_string),
         price_min,
         price_max,
+        posted_within,
+        badges,
         terms,
         attributes,
         geo,

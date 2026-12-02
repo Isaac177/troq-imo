@@ -58,6 +58,8 @@ pub struct SearchQuery {
     pub seller: Option<String>,
     pub price_min: Option<i64>,
     pub price_max: Option<i64>,
+    pub posted_within: Option<u32>,
+    pub badges: Vec<String>,
     pub terms: Option<Terms>,
     pub attributes: Vec<AttributeFilter>,
     pub geo: Option<GeoFilter>,
@@ -74,6 +76,8 @@ impl SearchQuery {
         self.seller.hash(&mut hasher);
         self.price_min.hash(&mut hasher);
         self.price_max.hash(&mut hasher);
+        self.posted_within.hash(&mut hasher);
+        self.badges.hash(&mut hasher);
         self.terms.hash(&mut hasher);
         format!("{:?}", self.attributes).hash(&mut hasher);
         self.geo.map(|geo| (geo.lat.to_bits(), geo.lon.to_bits(), geo.radius_km.map(f64::to_bits))).hash(&mut hasher);

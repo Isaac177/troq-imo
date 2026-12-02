@@ -23,6 +23,8 @@ pub struct RawParams {
     pub radius_km: Option<String>,
     pub lang: Option<String>,
     pub seller: Option<String>,
+    pub posted_within: Option<String>,
+    pub badge: Option<String>,
     pub attributes: Vec<(String, String)>,
 }
 
@@ -55,6 +57,8 @@ impl RawParams {
                 "radius_km" => &mut raw.radius_km,
                 "lang" => &mut raw.lang,
                 "seller" => &mut raw.seller,
+                "posted_within" => &mut raw.posted_within,
+                "badge" => &mut raw.badge,
                 "city" => continue,
                 _ => {
                     if raw.attributes.iter().any(|(existing, _)| existing == &key) {

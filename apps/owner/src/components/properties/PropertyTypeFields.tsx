@@ -1,4 +1,4 @@
-import { Button, DatePicker, Input, Select, Switch } from '@mungini/ui-web';
+import { Button, DatePicker, Input, SearchableSelect, Select, Switch } from '@mungini/ui-web';
 import FieldEvidence from '@/components/assistant/FieldEvidence';
 import type { FieldBadgeFor } from '@/hooks/assistant/useFieldEvidence';
 import type { PropertyTypeFieldsView } from '@/hooks/properties/usePropertyTypeFields';
@@ -13,7 +13,7 @@ export default function PropertyTypeFields({ view, badges, attempted, typeMessag
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1 text-label text-muted-foreground">
           <span>{view.labels.propertyType}<span className="text-destructive" aria-hidden="true"> *</span></span>
-          <Select options={view.options} value={view.propertyType} onValueChange={view.chooseType} ariaLabel={view.labels.propertyType} placeholder={view.labels.selectType} invalid={typeMissing} />
+          <SearchableSelect options={view.options} value={view.propertyType} onValueChange={view.chooseType} ariaLabel={view.labels.propertyType} placeholder={view.labels.selectType} searchPlaceholder={view.labels.search} invalid={typeMissing} />
           {typeMissing ? <span role="alert" className="text-destructive">{typeMessage}</span> : null}
           <FieldEvidence badges={badges} field="propertyType" value={view.propertyType} />
         </div>

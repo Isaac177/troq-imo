@@ -57,6 +57,7 @@ export { adminDocumentTypes } from './adminDocumentTypes';
 export { adminCategoryAmenities } from './adminCategoryAmenities';
 export { adminReportReasons } from './adminReportReasons';
 export { adminModerationSettings } from './adminModerationSettings';
+export { adminSearchRanking } from './adminSearchRanking';
 export { adminCatalogImages } from './adminCatalogImages';
 export { adminSellerTrust } from './adminSellerTrust';
 export { adminPlanLimits } from './adminPlanLimits';

@@ -4,6 +4,7 @@ import type { AttributeDefinition, AttributeValue, CategoryNode, ValidationViola
 import { createCatalogCopy, formatNumber, violationMessage } from '@mungini/utils';
 import type { SelectOption } from '@mungini/ui-web';
 import type { ListingFormView } from '@/hooks/posts/useListingForm';
+import { useAmenityGroupLabels } from '@/hooks/posts/useAmenityGroupLabels';
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
@@ -39,6 +40,7 @@ export const useListingFormFields = (view: ListingFormView) => {
     () => createCatalogCopy({ locale: i18n.language, attributes: tAttributes as unknown as Translate, priceModels: prices }),
     [i18n.language, tAttributes, prices],
   );
+  const amenityGroups = useAmenityGroupLabels();
   const { attributes } = view;
   const message = (violation: ValidationViolation | null, label: string) =>
     violation ? violationMessage(violation, { translate: errors, label, formatNumber: (value) => formatNumber(value, i18n.language) }) : undefined;
@@ -69,6 +71,7 @@ export const useListingFormFields = (view: ListingFormView) => {
           definition,
           value: attributes.values[definition.key] as AttributeValue | undefined,
           options: attributes.optionsOf(definition.key),
+          groupLabels: definition.optionSet === 'amenities' ? amenityGroups : undefined,
           error: message(attributes.errorFor(definition.key), definition.label),
           dependency: definition.dependsOnKey ? { label: parent?.label ?? definition.dependsOnKey, selected: Boolean(attributes.values[definition.dependsOnKey]) } : undefined,
           onChange: (value: AttributeValue) => attributes.setValue(definition.key, value),

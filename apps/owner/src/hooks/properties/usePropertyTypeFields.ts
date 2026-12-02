@@ -139,11 +139,11 @@ export const usePropertyTypeFields = (requireType = true) => {
       const message = t(key as never);
       return message === key ? '' : message;
     },
-    options: catalog.map((item) => ({ value: item.code, label: i18n.language.startsWith('fr') ? item.nameFr || item.nameEn : item.nameEn || item.nameFr })),
+    options: catalog.map((item) => ({ value: item.code, icon: item.icon, image: item.imageUrl, label: i18n.language.startsWith('fr') ? item.nameFr || item.nameEn : item.nameEn || item.nameFr })),
     fields: fieldViews,
     labels: {
       documentType: create('documentType'), selectDocument: create('selectDocument'), propertyType: t('propertyType'),
-      selectType: t('selectPropertyType'), catalogError: t('propertyTypesUnavailable'), documentRequired: t('documentTypeRequired'),
+      selectType: t('selectPropertyType'), search: t('searchPropertyType'), catalogError: t('propertyTypesUnavailable'), documentRequired: t('documentTypeRequired'),
       incompatible: t('propertyTypeIncompatible'), clearIncompatible: t('clearIncompatiblePropertyFields'),
       invalidNumber: t('invalidPropertyNumber'), nameEn: t('propertyNameEn'), nameFr: t('propertyNameFr'),
     },

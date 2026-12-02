@@ -3,6 +3,7 @@ import { Command as CommandPrimitive } from 'cmdk';
 import { Check, Loader2, Search } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { useUiCopy } from '../copy/useUiCopy';
+import { OptionVisual } from './OptionVisual';
 
 export type CommandOption = {
   value: string;
@@ -11,6 +12,7 @@ export type CommandOption = {
   detail?: string;
   leading?: ReactNode;
   image?: string | null;
+  icon?: string | null;
   depth?: number;
   heading?: boolean;
 };
@@ -57,7 +59,7 @@ export const Command = ({ options, selectedValue, onSelect, searchPlaceholder, e
               option.heading ? 'font-medium text-muted-foreground data-[disabled=true]:opacity-100' : 'text-foreground',
             )}
           >
-            {option.image ? <img src={option.image} alt="" className="size-8 shrink-0 rounded-md object-cover" /> : null}
+            <OptionVisual image={option.image} icon={option.icon} />
             {option.leading ? <span className="shrink-0" aria-hidden="true">{option.leading}</span> : null}
             <span className="min-w-0 flex-1 truncate">{option.label}</span>
             {option.detail ? <span className="shrink-0 text-label tabular-nums text-muted-foreground">{option.detail}</span> : null}

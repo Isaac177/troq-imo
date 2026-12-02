@@ -11,7 +11,8 @@ type Options = {
 export const useSearchableSelect = ({ options, value, selectedLabel, onValueChange }: Options) => {
   const [open, setOpen] = useState(false);
   const label = useMemo(() => selectedLabel ?? options.find((option) => option.value === value)?.label ?? '', [options, value, selectedLabel]);
-  const commandOptions = useMemo(() => options.filter((option) => !option.disabled).map(({ value: id, label: text, detail, image, depth, heading, keywords }) => ({ value: id, label: text, detail, image, depth, heading, keywords })), [options]);
+  const commandOptions = useMemo(() => options.filter((option) => !option.disabled).map(({ value: id, label: text, detail, image, icon, depth, heading, keywords }) => ({ value: id, label: text, detail, image, icon, depth, heading, keywords })), [options]);
+  const current = useMemo(() => options.find((option) => option.value === value) ?? null, [options, value]);
   const select = useCallback(
     (next: string) => {
       onValueChange(next);
@@ -19,5 +20,5 @@ export const useSearchableSelect = ({ options, value, selectedLabel, onValueChan
     },
     [onValueChange],
   );
-  return { open, setOpen, label, commandOptions, select };
+  return { open, setOpen, label, current, commandOptions, select };
 };

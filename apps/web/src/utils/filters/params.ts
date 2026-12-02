@@ -4,7 +4,8 @@ export type RawParams = Record<string, string | string[] | undefined>;
 
 export const KEPT_ON_CLEAR = ['q', 'sort'];
 
-const BASE_KEYS = ['q', 'sort', 'region', 'type', 'price_min', 'price_max'];
+const BASE_KEYS = ['q', 'sort', 'region', 'type', 'price_min', 'price_max', 'posted_within', 'badge'];
+const BASE_FACETS = ['price', 'posted_within', 'badge'];
 
 export const pickFilters = (raw: RawParams): Record<string, string> => {
   const picked: Record<string, string> = {};
@@ -25,6 +26,6 @@ export const baseParams = (filters: Record<string, string>): Record<string, stri
   Object.fromEntries(Object.entries(filters).filter(([key]) => BASE_KEYS.includes(key)));
 
 export const attributeParams = (filters: Record<string, string>, facets: ListingFacets | null): Record<string, string> => {
-  const keys = new Set((facets?.filters ?? []).map((filter) => filter.key).filter((key) => key !== 'price'));
+  const keys = new Set((facets?.filters ?? []).map((filter) => filter.key).filter((key) => !BASE_FACETS.includes(key)));
   return Object.fromEntries(Object.entries(filters).filter(([key]) => keys.has(key) || keys.has(key.replace(/_(min|max)$/, ''))));
 };

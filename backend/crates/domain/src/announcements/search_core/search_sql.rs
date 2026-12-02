@@ -80,6 +80,8 @@ mod tests {
             seller: None,
             price_min: None,
             price_max: None,
+            posted_within: None,
+            badges: Vec::new(),
             terms: Terms::parse(Some("toyota")),
             attributes: Vec::new(),
             geo: None,

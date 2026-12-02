@@ -27,7 +27,7 @@ export type DependentChoiceFieldProps = ChoiceFieldProps & {
   parentSelected: boolean;
 };
 
-export type MultiChoiceFieldProps = ValueFieldProps<string[]> & { options: OptionItem[] };
+export type MultiChoiceFieldProps = ValueFieldProps<string[]> & { options: OptionItem[]; groupLabels?: Record<string, string> };
 
 export type RangeFieldProps = ValueFieldProps<RangeValue | null>;
 

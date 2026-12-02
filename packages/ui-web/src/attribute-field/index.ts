@@ -2,6 +2,7 @@ export { CatalogCopyProvider } from './CatalogCopyProvider';
 export { useCatalogCopy } from './useCatalogCopy';
 export { AttributeFieldFrame } from './AttributeFieldFrame';
 export { OptionChip } from './OptionChip';
+export { optionIcon, optionIconNames } from './optionIcons';
 export { AttributeField } from './AttributeField';
 export type { AttributeFieldProps } from './AttributeField';
 export { TextAttributeField } from './TextAttributeField';

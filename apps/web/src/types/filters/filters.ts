@@ -8,7 +8,7 @@ export type FilterOption = { value: string; label: string; count: number; select
 export type FilterFlag = { param: string; label: string; count: number; selected: boolean };
 
 export type FilterGroupView =
-  | { kind: 'checks'; key: string; title: string; options: FilterOption[] }
+  | { kind: 'checks'; key: string; title: string; single: boolean; options: FilterOption[] }
   | { kind: 'range'; key: string; title: string; minParam: string; maxParam: string; unit: string; plain: boolean; steps: number[] | null; range: FacetRange }
   | { kind: 'flags'; key: string; title: string; flags: FilterFlag[] };
 

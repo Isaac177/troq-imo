@@ -1,4 +1,4 @@
-import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Building, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
+import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Building, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays, TrendingUp } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -24,6 +24,7 @@ import AttributeGroupsView from '@/views/attributeGroups/AttributeGroupsView';
 import PropertyTypesView from '@/views/propertyTypes/PropertyTypesView';
 import DocumentTypesView from '@/views/documentTypes/DocumentTypesView';
 import ReportReasonsView from '@/views/reportReasons/ReportReasonsView';
+import SearchRankingView from '@/views/searchRanking/SearchRankingView';
 import SellerTrustView from '@/views/sellerTrust/SellerTrustView';
 import ModerationSettingsView from '@/views/moderationSettings/ModerationSettingsView';
 import CitiesView from '@/views/cities/CitiesView';
@@ -226,6 +227,11 @@ export const moduleRegistry: ModuleDefinition[] = [
     id: 'moderationSettings', component: ModerationSettingsView, labelKey: 'navModerationSettings',
     section: 'sectionOperations', route: '/moderation-settings', icon: Gauge,
     permission: 'trust.manage',
+  },
+  {
+    id: 'searchRanking', component: SearchRankingView, labelKey: 'navSearchRanking',
+    section: 'sectionOperations', route: '/search-ranking', icon: TrendingUp,
+    permission: 'promotions.write',
   },
   {
     id: 'sellerTrust', component: SellerTrustView, labelKey: 'navSellerTrust',

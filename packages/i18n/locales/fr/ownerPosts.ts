@@ -12,6 +12,7 @@ export const ownerPosts: OwnerPostsLocale = {
   clearIncompatiblePropertyFields: 'Effacer les champs non pris en charge',
   propertyType: 'Type de propriété',
   selectPropertyType: 'Choisir un type de propriété',
+  searchPropertyType: 'Rechercher un type de bien',
   propertyTypesUnavailable: 'Les types de propriété ne peuvent pas être chargés.',
   documentTypeRequired: 'Ce type de propriété exige un type de document. Choisissez-en un.',
   editProperty: 'Modifier la propriété',

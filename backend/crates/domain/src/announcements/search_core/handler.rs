@@ -21,6 +21,7 @@ type Pairs = std::result::Result<Query<Vec<(String, String)>>, QueryRejection>;
     params(
         ("q" = Option<String>, Query), ("type" = Option<String>, Query), ("category" = Option<String>, Query),
         ("region" = Option<String>, Query), ("seller" = Option<String>, Query), ("price_min" = Option<i64>, Query), ("price_max" = Option<i64>, Query),
+        ("posted_within" = Option<u32>, Query), ("badge" = Option<String>, Query),
         ("sort" = Option<String>, Query), ("page" = Option<u32>, Query), ("pageSize" = Option<u32>, Query),
         ("lat" = Option<f64>, Query), ("lon" = Option<f64>, Query), ("radius_km" = Option<f64>, Query),
         ("lang" = Option<String>, Query)
@@ -48,6 +49,7 @@ where
     params(
         ("q" = Option<String>, Query), ("type" = Option<String>, Query), ("category" = Option<String>, Query),
         ("region" = Option<String>, Query), ("price_min" = Option<i64>, Query), ("price_max" = Option<i64>, Query),
+        ("posted_within" = Option<u32>, Query), ("badge" = Option<String>, Query),
         ("lat" = Option<f64>, Query), ("lon" = Option<f64>, Query), ("radius_km" = Option<f64>, Query),
         ("lang" = Option<String>, Query)
     ),

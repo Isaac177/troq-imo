@@ -11,8 +11,10 @@ identity/10-invitees.sql
 identity/11-agreements-transfers.sql
 identity/12-platform-staff.sql
 identity/13-locations-grants.sql
+identity/14-ranking-grants.sql
 catalog/01-staff-grants.sql
 catalog/02-category-amenities.sql
+catalog/04-real-estate-amenities.sql
 catalog/03-moderation-grants.sql
 offer-catalog/01-property-types.sql
 billing/01-owners-rates.sql

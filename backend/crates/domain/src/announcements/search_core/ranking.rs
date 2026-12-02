@@ -80,6 +80,12 @@ fn store() -> &'static Mutex<Option<(Instant, Arc<RankingWeights>)>> {
     STORE.get_or_init(|| Mutex::new(None))
 }
 
+pub fn invalidate() {
+    if let Ok(mut guard) = store().lock() {
+        *guard = None;
+    }
+}
+
 pub async fn load(pool: &PgPool) -> Result<Arc<RankingWeights>> {
     if let Ok(guard) = store().lock() {
         if let Some((at, weights)) = guard.as_ref() {

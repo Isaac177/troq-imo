@@ -42,6 +42,9 @@ export const guestFilters: GuestFiltersLocale = {
   posted1: 'Dernières 24 heures',
   posted7: '7 derniers jours',
   posted30: '30 derniers jours',
+  sellerBadge: 'Vendeur',
+  badgeVERIFIED: 'Vendeur vérifié',
+  badgeBUSINESS: 'Vendeur professionnel',
   sqm: 'm²',
   documents: {
     TITLE_DEED: 'Titre de propriété',

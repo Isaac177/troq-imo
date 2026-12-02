@@ -8,6 +8,8 @@ pub enum Skip<'a> {
     Nothing,
     Attribute(&'a str),
     Price,
+    Posted,
+    Badge,
 }
 
 pub const FROM_SQL: &str = " FROM listing_search ls";
@@ -112,6 +114,14 @@ pub fn push_where(builder: &mut QueryBuilder<'_, Postgres>, query: &SearchQuery,
             builder.push(" AND ls.price_cdf <= ").push_bind(max.saturating_mul(100));
         }
     }
+    if skip != Skip::Posted {
+        if let Some(days) = query.posted_within {
+            builder.push(" AND ls.published_at >= now() - make_interval(days => ").push_bind(days as i32).push(")");
+        }
+    }
+    if skip != Skip::Badge && !query.badges.is_empty() {
+        builder.push(" AND ls.seller_badge = ANY(").push_bind(query.badges.clone()).push(")");
+    }
     push_terms(builder, query);
     if let Some(geo) = query.geo {
         if let Some(radius) = geo.radius_km {
@@ -149,6 +159,8 @@ mod tests {
             seller: None,
             price_min: None,
             price_max: None,
+            posted_within: None,
+            badges: Vec::new(),
             terms: None,
             attributes: Vec::new(),
             geo: None,

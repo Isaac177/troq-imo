@@ -1,3 +1,4 @@
+import { amenityIcon } from '@/utils/amenities/amenityIcons';
 import type { PostContentView } from '@/hooks/posts/usePostContent';
 
 type Props = { view: PostContentView };
@@ -20,6 +21,22 @@ export default function PostFacts({ view }: Props) {
           </div>
         ))}
       </dl>
+      {view.lists.map((list) => (
+        <div key={list.key} className="flex flex-col gap-2">
+          <p className="text-body font-semibold text-foreground">{list.label}</p>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {list.items.map((item) => {
+              const Icon = amenityIcon(item.icon ?? '');
+              return (
+                <li key={item.code} className="flex min-w-0 items-center gap-2 rounded-lg bg-muted px-2.5 py-2 text-body text-foreground">
+                  <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <span className="truncate">{item.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
       {view.place.length > 0 ? (
         <div className="flex flex-col gap-2">
           <p className="text-body font-semibold text-foreground">{view.labels.location}</p>

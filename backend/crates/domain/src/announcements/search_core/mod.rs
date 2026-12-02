@@ -7,6 +7,7 @@ mod counts;
 mod covers;
 mod facet_buckets;
 mod facet_cache;
+mod facet_extras;
 mod facet_sql;
 mod facets;
 mod filter_sql;
@@ -17,6 +18,8 @@ mod option_labels;
 mod params;
 mod query_parse;
 mod ranking;
+mod ranking_admin;
+mod ranking_catalog;
 mod routes;
 mod search_sql;
 mod service;
@@ -31,7 +34,7 @@ pub use backend::SearchBackend;
 pub use counts::{category_counts, category_own_counts};
 pub use messages::SEARCH_QUERY_INVALID;
 pub use ranking::RankingWeights;
-pub use routes::public_search_routes;
+pub use routes::{admin_ranking_routes, public_search_routes};
 pub use sql_backend::SqlSearchBackend;
 pub use types::{
     AttributeCondition, AttributeFilter, CardAttribute, CategoryScope, CategorySuggestion, FacetBucket, FacetFilter, FacetOption,
@@ -41,7 +44,7 @@ pub use types::{
 
 #[derive(OpenApi)]
 #[openapi(
-    paths(handler::list, handler::facets, handler::suggest),
+    paths(handler::list, handler::facets, handler::suggest, ranking_admin::list, ranking_admin::save),
     components(schemas(
         types::ListingCard,
         types::PriceView,
@@ -50,6 +53,8 @@ pub use types::{
         types::FacetBucket,
         types::FacetFilter,
         types::FacetResponse,
+        ranking_admin::RankingSettingView,
+        ranking_admin::RankingSettingsInput,
         types::CategorySuggestion,
         types::TermSuggestion,
         types::RegionSuggestion,

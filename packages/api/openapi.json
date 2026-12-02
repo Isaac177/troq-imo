@@ -31682,6 +31682,60 @@
         ],
         "type": "object"
       },
+      "Envelope_Vec_RankingSettingView": {
+        "properties": {
+          "data": {
+            "items": {
+              "properties": {
+                "default": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "group": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "max": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "min": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "value": {
+                  "format": "double",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "key",
+                "group",
+                "value",
+                "default",
+                "min",
+                "max"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_Vec_ReportReasonView": {
         "properties": {
           "data": {
@@ -39397,6 +39451,59 @@
           "paymentSchedule",
           "expiresAt",
           "expired"
+        ],
+        "type": "object"
+      },
+      "RankingSettingView": {
+        "properties": {
+          "default": {
+            "format": "double",
+            "type": "number"
+          },
+          "group": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "max": {
+            "format": "double",
+            "type": "number"
+          },
+          "min": {
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "group",
+          "value",
+          "default",
+          "min",
+          "max"
+        ],
+        "type": "object"
+      },
+      "RankingSettingsInput": {
+        "properties": {
+          "values": {
+            "additionalProperties": {
+              "format": "double",
+              "type": "number"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "values"
         ],
         "type": "object"
       },
@@ -52952,6 +53059,94 @@
         ],
         "tags": [
           "calendar"
+        ]
+      }
+    },
+    "/api/admin/listing-ranking": {
+      "get": {
+        "operationId": "admin_listing_ranking_list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_RankingSettingView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "listings"
+        ]
+      },
+      "put": {
+        "operationId": "admin_listing_ranking_save",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RankingSettingsInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec_RankingSettingView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "listings"
         ]
       }
     },
@@ -82524,6 +82719,24 @@
           },
           {
             "in": "query",
+            "name": "posted_within",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "badge",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "sort",
             "required": false,
             "schema": {
@@ -82665,6 +82878,24 @@
             "schema": {
               "format": "int64",
               "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "posted_within",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "badge",
+            "required": false,
+            "schema": {
+              "type": "string"
             }
           },
           {

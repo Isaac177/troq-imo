@@ -171,6 +171,7 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
+        .merge(super::search_core::admin_ranking_routes())
         .route("/listings", get(handler_admin::list::<S>))
         .route("/listings/summary", get(summary::<S>))
         .route("/listings/bulk-decision", post(handler_admin_bulk::bulk_decide::<S>))

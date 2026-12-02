@@ -6,6 +6,7 @@ use kernel::error::Result;
 use sqlx::PgPool;
 
 use super::facet_buckets;
+use super::facet_extras;
 use super::facet_sql::{self, FacetRow};
 use super::filter_sql::Skip;
 use super::lang::pick;
@@ -176,6 +177,7 @@ pub async fn compute(pool: &PgPool, query: &SearchQuery) -> Result<Arc<FacetResp
         };
         filters.push(filter_for(spec, query, &own, &labels, buckets));
     }
+    filters.extend(facet_extras::compute(pool, query).await?);
     let response = Arc::new(FacetResponse { filters });
     facet_cache::put(key, response.clone());
     Ok(response)

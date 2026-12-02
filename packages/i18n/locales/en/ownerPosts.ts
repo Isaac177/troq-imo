@@ -11,6 +11,7 @@ export const ownerPosts = {
   clearIncompatiblePropertyFields: 'Clear unsupported fields',
   propertyType: 'Property type',
   selectPropertyType: 'Choose a property type',
+  searchPropertyType: 'Search property types',
   propertyTypesUnavailable: 'Property types could not be loaded.',
   documentTypeRequired: 'This property type requires a document type. Choose one.',
   editProperty: 'Edit property',
