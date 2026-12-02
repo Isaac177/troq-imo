@@ -19,7 +19,7 @@ use crate::properties::scope::ensure_moderator;
 type Reply<T> = Result<Json<Envelope<T>>>;
 
 #[utoipa::path(
-    get, path = "/api/admin/listings/queue", operation_id = "admin_listing_queue", params(QueueQuery),
+    get, path = "/api/admin/property-revisions/queue", operation_id = "admin_listing_queue", params(QueueQuery),
     responses((status = 200, body = Envelope<Page<QueueItem>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
 )]
 pub async fn queue<S>(State(state): State<S>, actor: Actor, RequestId(rid): RequestId, Params(query): Params<QueueQuery>) -> Reply<Page<QueueItem>>
@@ -29,7 +29,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[utoipa::path(
-    get, path = "/api/admin/listings/{revisionId}", operation_id = "admin_listing_revision_get",
+    get, path = "/api/admin/property-revisions/{revisionId}", operation_id = "admin_listing_revision_get",
     params(("revisionId" = String, Path)),
     responses((status = 200, body = Envelope<AdminRevisionView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
 )]
@@ -39,7 +39,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[utoipa::path(
-    post, path = "/api/admin/listings/{revisionId}/decision", operation_id = "admin_listing_decide",
+    post, path = "/api/admin/property-revisions/{revisionId}/decision", operation_id = "admin_listing_decide",
     params(("revisionId" = String, Path)), request_body = ListingDecisionInput,
     responses((status = 200, body = Envelope<RevisionView>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody), (status = 409, body = ErrorBody))
 )]

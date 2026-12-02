@@ -42,7 +42,7 @@ pub async fn attribute_rows(
 }
 
 pub async fn price_range(pool: &PgPool, query: &SearchQuery) -> Result<(Option<f64>, Option<f64>)> {
-    let mut builder = QueryBuilder::<Postgres>::new("SELECT MIN(ls.price_cdf)::float8, MAX(ls.price_cdf)::float8");
+    let mut builder = QueryBuilder::<Postgres>::new("SELECT MIN(ls.price_cdf)::float8 / 100.0, MAX(ls.price_cdf)::float8 / 100.0");
     builder.push(FROM_SQL);
     push_where(&mut builder, query, Skip::Price);
     Ok(builder.build_query_as().fetch_one(pool).await?)

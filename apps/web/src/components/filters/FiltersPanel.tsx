@@ -4,13 +4,12 @@ import FilterGroup from '@/components/filters/FilterGroup';
 import FilterGroupBody from '@/components/filters/FilterGroupBody';
 import { useFilterGroups } from '@/hooks/filters/useFilterGroups';
 import { useFilterLabels } from '@/hooks/filters/useFilterLabels';
-import type { CategoryItem } from '@/types/layout/header';
-import type { OfferFacets } from '@/types/filters/filters';
+import type { ListingFacets } from '@/types/filters/filters';
 
-type Props = { facets: OfferFacets; categories: CategoryItem[]; hidden: string[] };
+type Props = { facets: ListingFacets };
 
-export default function FiltersPanel({ facets, categories, hidden }: Props) {
-  const groups = useFilterGroups(facets, categories, hidden);
+export default function FiltersPanel({ facets }: Props) {
+  const groups = useFilterGroups(facets);
   const labels = useFilterLabels();
 
   return (

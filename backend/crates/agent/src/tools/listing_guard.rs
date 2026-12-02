@@ -41,3 +41,19 @@ pub async fn guard(ctx: &ToolContext<'_>, arguments: &Value, category_id: &str) 
     let claims = arguments.get("evidence").cloned().unwrap_or(Value::Null);
     evidence::check(&specs, &fact_values(arguments), &claims, &owner_text, &known, &observed).map_err(evidence_failure)
 }
+
+pub async fn with_region(ctx: &ToolContext<'_>, arguments: &Value) -> Result<Value, String> {
+    let mut resolved = arguments.clone();
+    let known = resolved.get("regionId").is_some_and(|value| value.as_str().is_some_and(|id| !id.is_empty()));
+    if known {
+        return Ok(resolved);
+    }
+    let Some(name) = resolved.get("regionName").and_then(Value::as_str).map(str::to_string) else {
+        return Ok(resolved);
+    };
+    let found = crate::region_queries::resolve(ctx.kernel.db.pool(), ctx.actor.city.code(), &name).await.map_err(failure)?;
+    if let (Some(id), Some(map)) = (found, resolved.as_object_mut()) {
+        map.insert("regionId".to_string(), Value::String(id));
+    }
+    Ok(resolved)
+}

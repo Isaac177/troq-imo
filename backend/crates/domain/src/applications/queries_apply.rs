@@ -151,7 +151,6 @@ pub async fn set_chat(pool: &PgPool, application_id: &str, conversation_id: &str
 
 #[derive(Debug, sqlx::FromRow)]
 pub struct LockedApplication {
-    pub id: String,
     pub city_id: String,
     pub listing_id: String,
     pub owner_id: String,

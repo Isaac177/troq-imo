@@ -1,3 +1,7 @@
+CREATE OR REPLACE FUNCTION immutable_unaccent(value text) RETURNS text
+LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT
+AS $$ SELECT public.unaccent('public.unaccent'::regdictionary, value) $$;
+
 CREATE TABLE listing_term_stats (
     city_id text NOT NULL REFERENCES cities (code),
     term text NOT NULL CHECK (char_length(term) BETWEEN 3 AND 32),

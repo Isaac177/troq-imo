@@ -29,7 +29,7 @@ export const usePropertyPosts = (ownerId: string | undefined, propertyId: string
     let active = true;
     setLoading(true);
     setError(null);
-    void listPosts(client, ownerId, { page, pageSize: PAGE_SIZE, status: '', offerKind: '', q: '', propertyId }).then((result) => {
+    void listPosts(client, ownerId, { page, pageSize: PAGE_SIZE, status: '', listingType: '', q: '', propertyId }).then((result) => {
       if (!active) return;
       setLoading(false);
       if (result.error || !result.data) {
@@ -55,12 +55,12 @@ export const usePropertyPosts = (ownerId: string | undefined, propertyId: string
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{labels.kind(row.offerKind)}</p>
+          <p className="truncate text-label text-muted-foreground">{labels.kind(row.listingType)}</p>
           {row.pendingRevisionId ? <p className="truncate text-label text-tone-attention">{t('pendingRevision')}</p> : null}
           {row.conflictingOfferId ? (
             <p className="truncate text-label text-tone-problem">
               <Link className="underline" to={`/posts/${encodeURIComponent(row.conflictingOfferId)}`} onClick={(event) => event.stopPropagation()}>
-                {t('kindBlocked').replace('{{kind}}', labels.kind(row.conflictingOfferKind ?? '')).replace('{{status}}', labels.status(row.conflictingOfferStatus ?? '')).replace('{{requested}}', labels.kind(row.offerKind))}
+                {t('kindBlocked').replace('{{kind}}', labels.kind(row.conflictingOfferKind ?? '')).replace('{{status}}', labels.status(row.conflictingOfferStatus ?? '')).replace('{{requested}}', labels.kind(row.listingType))}
               </Link>
             </p>
           ) : null}
@@ -71,7 +71,7 @@ export const usePropertyPosts = (ownerId: string | undefined, propertyId: string
       key: 'price',
       header: t('price'),
       align: 'right',
-      cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row)}</span>,
+      cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row.price)}</span>,
     },
     { key: 'status', header: t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={labels.status(row.status)} /> },
   ];

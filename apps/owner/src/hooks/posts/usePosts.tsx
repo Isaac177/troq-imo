@@ -10,7 +10,7 @@ import { usePostLabels } from '@/hooks/posts/usePostLabels';
 
 const PAGE_SIZE = 10;
 const STATUSES = ['DRAFT', 'PENDING', 'LIVE', 'PAUSED', 'EXPIRED', 'REJECTED', 'CHANGES_REQUESTED', 'REMOVED'];
-const KINDS = ['sale', 'rent_long', 'rent_nightly'];
+const KINDS = ['SELL', 'RENT_LONG', 'RENT_SHORT', 'HIRE', 'OFFER_SERVICE', 'WANTED', 'EXCHANGE', 'GIVE_AWAY', 'VACANCY', 'RESUME'];
 const TONES = { LIVE: 'success', PENDING: 'warning', PAUSED: 'muted', DRAFT: 'muted', EXPIRED: 'muted', REMOVED: 'muted', REJECTED: 'danger', CHANGES_REQUESTED: 'warning' } as const;
 
 export type PostsView = ReturnType<typeof usePosts>;
@@ -22,7 +22,7 @@ export const usePosts = () => {
   const owners = session?.owners ?? [];
   const [ownerId, setOwnerId] = useState(owners[0]?.ownerId ?? '');
   const [status, setStatus] = useState('all');
-  const [offerKind, setOfferKind] = useState('all');
+  const [listingType, setListingType] = useState('all');
   const [search, setSearch] = useState('');
   const q = useDebouncedValue(search, 250);
   const [page, setPage] = useState(1);
@@ -39,7 +39,7 @@ export const usePosts = () => {
 
   useEffect(() => {
     setPage(1);
-  }, [ownerId, status, offerKind, q]);
+  }, [ownerId, status, listingType, q]);
 
   useEffect(() => {
     let active = true;
@@ -57,7 +57,7 @@ export const usePosts = () => {
     let active = true;
     setLoading(true);
     setError(null);
-    void listPosts(client, ownerId, { page, pageSize: PAGE_SIZE, status: status === 'all' ? '' : status, offerKind: offerKind === 'all' ? '' : offerKind, q }).then((result) => {
+    void listPosts(client, ownerId, { page, pageSize: PAGE_SIZE, status: status === 'all' ? '' : status, listingType: listingType === 'all' ? '' : listingType, q }).then((result) => {
       if (!active) return;
       setLoading(false);
       if (result.error || !result.data) {
@@ -70,7 +70,7 @@ export const usePosts = () => {
     return () => {
       active = false;
     };
-  }, [client, ownerId, page, status, offerKind, q]);
+  }, [client, ownerId, page, status, listingType, q]);
 
   const columns: TableColumn<Post>[] = [
     {
@@ -87,7 +87,7 @@ export const usePosts = () => {
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
           <RecordNumber value={row.recordNumber} />
-          <p className="truncate text-label text-muted-foreground">{labels.propertyName(row)} - {labels.kind(row.offerKind)}</p>
+          <p className="truncate text-label text-muted-foreground">{labels.propertyName(row)} - {labels.kind(row.listingType)}</p>
           {row.pendingRevisionId ? <p className="truncate text-label text-tone-attention">{t('pendingRevision')}</p> : null}
           <p className="text-label text-muted-foreground sm:hidden"><StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={labels.status(row.status)} /></p>
         </div>
@@ -97,7 +97,7 @@ export const usePosts = () => {
       key: 'price',
       header: t('price'),
       align: 'right',
-      cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row)}</span>,
+      cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row.price)}</span>,
     },
     { key: 'status', header: t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={labels.status(row.status)} /> },
     { key: 'contacts', header: t('contacts'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.contactCount} /></span> },
@@ -112,8 +112,8 @@ export const usePosts = () => {
     setOwnerId,
     status,
     setStatus,
-    offerKind,
-    setOfferKind,
+    listingType,
+    setListingType,
     search,
     setSearch,
     statusOptions: [{ value: 'all', label: t('allStatuses') }, ...STATUSES.map((value) => ({ value, label: labels.status(value) }))],

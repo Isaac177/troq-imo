@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSession } from '@mungini/session';
-import { runPostAction, updateAd } from '@/services/posts/posts.api';
-import { getProduct } from '@/services/product/product.api';
-import type { ProductSummary } from '@/types/product/product';
+import { runPostAction } from '@/services/posts/posts.api';
 import type { Post, PostAction } from '@/types/posts/posts';
-import { fieldsBody, fieldsFromAd, usePostFields } from '@/hooks/posts/usePostFields';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 
 type Props = { post: Post; onChanged: () => Promise<void> };
@@ -24,45 +21,16 @@ const ACTIONS: Record<string, PostAction[]> = {
 export const usePostEditor = ({ post, onChanged }: Props) => {
   const labels = usePostLabels();
   const { client } = useSession();
-  const fields = usePostFields(fieldsFromAd(post));
-  const [product, setProduct] = useState<ProductSummary | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [confirmRemove, setConfirmRemove] = useState(false);
 
   useEffect(() => {
-    fields.reset(fieldsFromAd(post));
     setError(null);
   }, [post.id, post.version]);
 
-  useEffect(() => {
-    let active = true;
-    void getProduct(client).then((value) => {
-      if (active) setProduct(value);
-    }).catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, [client]);
-
-  const propertyType = product?.propertyTypes.find((item) => item.code === post.propertyType) ?? null;
   const editable = post.status === 'LIVE' || EDITABLE.includes(post.status);
-  const dirty = JSON.stringify(fieldsFromAd(post)) !== JSON.stringify(fields.values);
-
-  const save = async () => {
-    setBusy(true);
-    setError(null);
-    const body = fieldsBody(fields.values);
-    const result = await updateAd(client, post.ownerId, post.id, { ...body, expectedVersion: post.version });
-    setBusy(false);
-    if (result.error) {
-      setError(labels.error(result.error));
-      return;
-    }
-    setNotice(labels.translate('saved'));
-    await onChanged();
-  };
 
   const run = async (action: PostAction) => {
     setBusy(true);
@@ -81,14 +49,10 @@ export const usePostEditor = ({ post, onChanged }: Props) => {
 
   return {
     labels,
-    fields,
-    visible: (field: string) => Boolean(propertyType?.fields.includes(field)),
     editable,
-    dirty,
     busy,
     error,
     notice,
-    save,
     actions: ACTIONS[post.status] ?? [],
     run,
     requestAction: (action: PostAction) => (action === 'remove' ? setConfirmRemove(true) : void run(action)),
@@ -99,7 +63,7 @@ export const usePostEditor = ({ post, onChanged }: Props) => {
     heading: labels.title(post),
     statusLabel: labels.status(post.status),
     statusTone: TONES[post.status as keyof typeof TONES] ?? ('muted' as const),
-    kindLabel: labels.kind(post.offerKind),
+    kindLabel: labels.kind(post.listingType),
     conflict: post.conflictingOfferId ? { id: post.conflictingOfferId, kind: post.conflictingOfferKind ?? '', status: post.conflictingOfferStatus ?? '' } : null,
   };
 };

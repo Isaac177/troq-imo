@@ -1,18 +1,24 @@
-import type { PublicOfferItem } from '@/services/guest/offers.server';
+import type { ListingCard } from '@/services/guest/listings.server';
 import type { PostCardData } from '@/types/posts/card';
 import { postDateTime } from '@/utils/posts/dates';
 import { segmentFromCity } from '@/utils/posts/city';
-import { pick, postCardFacts, postPrice, postTitle, slugTitle } from '@/utils/posts/format';
+import { priceLabel } from '@/utils/posts/format';
 import { postSlug } from '@/utils/posts/slug';
 
-export const toPostCards = (items: PublicOfferItem[], city: string, language: string, t: (key: string) => string): PostCardData[] =>
-  items.map((post) => ({
-    id: post.id,
-    href: `/${segmentFromCity(city)}/posts/${postSlug(slugTitle(post), post.id)}`,
-    title: postTitle(post, language),
-    price: postPrice(post, language, t('perMonth'), t('priceOnRequest')),
-    place: [pick(language, post.propertyNameFr, post.propertyNameEn), post.neighborhood].filter(Boolean).join(' - '),
-    facts: postCardFacts(post, language, t),
-    coverUrl: post.coverPhotoUrl ?? null,
-    posted: postDateTime(post.publishedAt, city),
+const factOf = (attribute: ListingCard['cardAttributes'][number]) => {
+  if (attribute.display) return attribute.display;
+  const value = typeof attribute.value === 'boolean' ? attribute.label : String(attribute.value);
+  return attribute.unit ? `${value} ${attribute.unit}` : `${value} ${attribute.label.toLowerCase()}`;
+};
+
+export const toPostCards = (items: ListingCard[], city: string, language: string, t: (key: string) => string): PostCardData[] =>
+  items.map((card) => ({
+    id: card.id,
+    href: `/${segmentFromCity(city)}/posts/${postSlug(card.title, card.id)}`,
+    title: card.title,
+    price: priceLabel(card.price, language, t('perMonth'), t('priceOnRequest')),
+    place: card.regionName ?? '',
+    facts: card.cardAttributes.map(factOf).join(' · '),
+    coverUrl: card.coverUrl ?? null,
+    posted: postDateTime(card.publishedAt ?? '', city),
   }));

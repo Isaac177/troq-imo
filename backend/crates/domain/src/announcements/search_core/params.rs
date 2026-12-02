@@ -7,11 +7,6 @@ const MAX_PAIRS: usize = 80;
 const MAX_VALUE_LEN: usize = 200;
 const MAX_LIST: usize = 20;
 
-pub const RESERVED: [&str; 14] = [
-    "q", "type", "category", "region", "price_min", "price_max", "sort", "page", "pageSize", "lat", "lon", "radius_km", "city",
-    "lang",
-];
-
 #[derive(Debug, Default, Clone)]
 pub struct RawParams {
     pub q: Option<String>,
@@ -27,6 +22,7 @@ pub struct RawParams {
     pub lon: Option<String>,
     pub radius_km: Option<String>,
     pub lang: Option<String>,
+    pub seller: Option<String>,
     pub attributes: Vec<(String, String)>,
 }
 
@@ -58,6 +54,7 @@ impl RawParams {
                 "lon" => &mut raw.lon,
                 "radius_km" => &mut raw.radius_km,
                 "lang" => &mut raw.lang,
+                "seller" => &mut raw.seller,
                 "city" => continue,
                 _ => {
                     if raw.attributes.iter().any(|(existing, _)| existing == &key) {

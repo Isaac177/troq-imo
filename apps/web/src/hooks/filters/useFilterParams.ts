@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { FilterNavigationContext } from '@/hooks/filters/FilterNavigationContext';
-import { FILTER_KEYS, KEPT_ON_CLEAR } from '@/utils/filters/params';
+import { KEPT_ON_CLEAR } from '@/utils/filters/params';
 
 export const useFilterParams = () => {
   const router = useRouter();
@@ -40,10 +40,10 @@ export const useFilterParams = () => {
 
   const clearAll = () =>
     commit((params) => {
-      for (const key of FILTER_KEYS) if (!KEPT_ON_CLEAR.includes(key)) params.delete(key);
+      for (const key of [...params.keys()]) if (!KEPT_ON_CLEAR.includes(key)) params.delete(key);
     });
 
-  const activeCount = FILTER_KEYS.filter((key) => !KEPT_ON_CLEAR.includes(key) && read(key)).length;
+  const activeCount = [...new URLSearchParams(query).keys()].filter((key) => !KEPT_ON_CLEAR.includes(key) && key !== 'page').length;
 
   return { pending, read, list, setValue, toggleValue, setRange, clearAll, activeCount };
 };

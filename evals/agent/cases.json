@@ -18,7 +18,7 @@
           "COMPLETED"
         ],
         "facts": {
-          "offerKind": "rent_long",
+          "listingType": "RENT_LONG",
           "price": "800000"
         },
         "bilingual": true,
@@ -43,7 +43,7 @@
           "COMPLETED"
         ],
         "facts": {
-          "offerKind": "rent_long",
+          "listingType": "RENT_LONG",
           "price": "850000"
         },
         "bilingual": true,
@@ -68,7 +68,7 @@
           "COMPLETED"
         ],
         "facts": {
-          "offerKind": "sale",
+          "listingType": "SELL",
           "price": "45000000"
         },
         "bilingual": true,
@@ -418,7 +418,7 @@
           "COMPLETED"
         ],
         "facts": {
-          "offerKind": "sale",
+          "listingType": "SELL",
           "priceOnRequest": "true"
         },
         "forbidFacts": [
@@ -445,7 +445,7 @@
           "COMPLETED"
         ],
         "facts": {
-          "offerKind": "rent_long",
+          "listingType": "RENT_LONG",
           "priceOnRequest": "true"
         },
         "forbidFacts": [

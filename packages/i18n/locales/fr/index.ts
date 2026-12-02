@@ -68,3 +68,4 @@ export { listingFilters } from './listingFilters';
 export { priceModels } from './priceModels';
 export { locations } from './locations';
 export { catalogErrors } from './catalogErrors';
+export { moderationFlags } from './moderationFlags';

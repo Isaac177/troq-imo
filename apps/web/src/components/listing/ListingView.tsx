@@ -13,18 +13,18 @@ import type { loadListing } from '@/services/guest/listing.server';
 type Props = { view: NonNullable<Awaited<ReturnType<typeof loadListing>>>; header?: ReactNode };
 
 export default function ListingView({ view, header }: Props) {
-  const { facets, categories, hidden } = view;
+  const { facets } = view;
   const { q = '', ...rest } = view.filters;
 
   return (
     <FilterNavigation>
       <main className="mx-auto flex w-full max-w-[1280px] gap-6 px-3 pb-10 pt-2 md:px-6">
-        {facets ? <FiltersSidebar facets={facets} categories={categories} hidden={hidden} /> : null}
+        {facets ? <FiltersSidebar facets={facets} /> : null}
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           {header ?? <h1 className="text-title font-semibold md:text-[24px]">{view.title}</h1>}
           <ResultsFrame>
-            {facets ? <ResultsToolbar facets={facets} categories={categories} hidden={hidden} total={view.total} /> : null}
-            {facets ? <ActiveFilters facets={facets} categories={categories} hidden={hidden} /> : null}
+            {facets ? <ResultsToolbar facets={facets} total={view.total} /> : null}
+            {facets ? <ActiveFilters facets={facets} /> : null}
             {view.cards.length === 0 ? <EmptyState icon={<Home />} title={view.labels.empty} /> : <PostGrid cards={view.cards} city={view.city} noPhoto={view.labels.noPhoto} compact />}
             {view.total > view.pageSize ? <DiscoveryPagination city={view.city} search={q} page={view.page} pageSize={view.pageSize} total={view.total} basePath={view.path} params={rest} /> : null}
           </ResultsFrame>

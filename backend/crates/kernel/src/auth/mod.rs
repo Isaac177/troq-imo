@@ -9,4 +9,4 @@ pub use actor::{Actor, CityAccess, CurrentUser};
 pub use client_ip::ClientIp;
 pub use claims::{Claims, Role, TokenVerifier};
 pub use directory::AccessDirectory;
-pub use extract::{RequestCity, RequestId};
+pub use extract::{OptionalActor, RequestCity, RequestId};

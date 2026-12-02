@@ -9,9 +9,12 @@ use crate::properties::validation::{
     MAX_NEIGHBORHOOD_LENGTH,
 };
 
+const ASSET_CATEGORIES: &[&str] = &["cat-travel-stays", "cat-real-estate"];
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct ValidatedProperty {
     pub owner_id: String,
+    pub category_id: String,
     pub timezone: String,
     pub name_en: String,
     pub name_fr: String,
@@ -61,7 +64,10 @@ pub fn validate_create(input: CreatePropertyInput) -> Result<ValidatedProperty> 
         },
         &[],
     )?;
+    let category_id = choice("categoryId", input.category_id.clone(), ASSET_CATEGORIES)?
+        .unwrap_or_else(|| ASSET_CATEGORIES[0].to_string());
     Ok(ValidatedProperty {
+        category_id,
         owner_id: required_text("ownerId", &input.owner_id, 64)?,
         timezone: timezone(&input.timezone)?,
         name_en: required_text("nameEn", &input.name_en, MAX_NAME_LENGTH)?,
@@ -159,6 +165,7 @@ mod tests {
             deposit_months: None,
             minimum_lease_months: None,
             idempotency_key: Some("  ".into()),
+            category_id: None,
         }
     }
 

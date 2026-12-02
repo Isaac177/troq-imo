@@ -125,4 +125,12 @@ export const catalogErrors = {
   PLAN_OWNER_NOT_ACTIVE: 'Ce compte n’est pas actif.',
   PLAN_OWNER_NOT_FOUND: 'Ce compte n’existe pas.',
   PLAN_PAYMENT_NOT_FOUND: 'Ce paiement n’existe pas.',
+  MODERATION_SETTING_INVALID: 'Saisissez un nombre entier entre 0 et 100000.',
+  MODERATION_SETTING_NOT_FOUND: 'Ce paramètre n’existe pas.',
+  ASSET_MODULE_UNAVAILABLE: 'Ce type de bien ne prend pas en charge cette fonction.',
+  AGENT_DESCRIPTION_TOO_SHORT: 'La description est trop courte pour cette catégorie.',
+  AGENT_DRAFT_NOT_FOUND: 'Ce brouillon n’existe pas.',
+  AGENT_TOOL_ARGUMENTS_INVALID: 'L’assistant a envoyé une demande incomplète. Réessayez.',
+  AGENT_TOOL_FAILED: 'L’assistant n’a pas pu terminer cette étape. Réessayez.',
+  AGENT_TOOL_UNKNOWN: 'L’assistant a demandé une action qui n’existe pas.',
 } satisfies CatalogErrorsLocale;

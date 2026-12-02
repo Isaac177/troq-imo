@@ -88,6 +88,12 @@ pub fn push_where(builder: &mut QueryBuilder<'_, Postgres>, query: &SearchQuery,
     } else {
         builder.push(" AND ls.listing_type = ANY(").push_bind(query.listing_types.clone()).push(")");
     }
+    if let Some(seller) = &query.seller {
+        builder
+            .push(" AND ls.listing_id IN (SELECT sl.id FROM listings sl WHERE sl.owner_id = ")
+            .push_bind(seller.clone())
+            .push(")");
+    }
     if !query.regions.is_empty() {
         builder
             .push(" AND ls.region_ids && ARRAY(SELECT r.id FROM regions r WHERE r.city_code = ")
@@ -100,10 +106,10 @@ pub fn push_where(builder: &mut QueryBuilder<'_, Postgres>, query: &SearchQuery,
     }
     if skip != Skip::Price {
         if let Some(min) = query.price_min {
-            builder.push(" AND ls.price_cdf >= ").push_bind(min);
+            builder.push(" AND ls.price_cdf >= ").push_bind(min.saturating_mul(100));
         }
         if let Some(max) = query.price_max {
-            builder.push(" AND ls.price_cdf <= ").push_bind(max);
+            builder.push(" AND ls.price_cdf <= ").push_bind(max.saturating_mul(100));
         }
     }
     push_terms(builder, query);
@@ -140,6 +146,7 @@ mod tests {
             schema: None::<Arc<crate::catalog::EffectiveSchema>>,
             listing_types: Vec::new(),
             regions: Vec::new(),
+            seller: None,
             price_min: None,
             price_max: None,
             terms: None,

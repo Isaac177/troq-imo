@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatNumber } from '@mungini/utils';
+import { formatNumber } from '@mungini/utils';
 import { useTranslation } from '@mungini/i18n';
 import { cancelRevision, getRevision, listRevisions } from '@/services/posts/revisions.api';
+import { usePostFacts } from '@/hooks/posts/usePostFacts';
+import { usePostLabels } from '@/hooks/posts/usePostLabels';
 import type { Post } from '@/types/posts/posts';
 import type { Revision } from '@/types/posts/revisions';
 
@@ -20,6 +22,9 @@ export const useRevisionCompare = (post: Post, onChanged: () => Promise<void>) =
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const labels = usePostLabels();
+  const liveFacts = usePostFacts(post);
+  const proposedFacts = usePostFacts(revision);
 
   useEffect(() => {
     setRejected(null);
@@ -43,26 +48,20 @@ export const useRevisionCompare = (post: Post, onChanged: () => Promise<void>) =
     return () => { active = false; };
   }, [client, post.ownerId, post.id, post.pendingRevisionId]);
 
-  const number = (value: number | null | undefined) => (value === null || value === undefined ? '' : formatNumber(value, i18n.language, value % 1 === 0 ? 0 : 2));
-  const price = (value: string | null | undefined, onRequest: boolean) => (onRequest ? translate('priceOnRequest') : formatCdf(value, i18n.language, 0));
   const row = (key: string, label: string, live: string, proposed: string) => {
     const changed = live !== proposed;
     const tone: Tone = !changed ? 'neutral' : proposed === '' ? 'problem' : live === '' ? 'positive' : 'attention';
     return { key, label, live, proposed, changed, tone, className: TONES[tone] };
   };
 
+  const factText = (facts: { key: string; value: string }[], key: string) => facts.find((fact) => fact.key === key)?.value ?? '';
+  const factKeys = [...new Set([...liveFacts.facts, ...proposedFacts.facts].map((fact) => fact.key))];
+  const factLabel = (key: string) => [...liveFacts.facts, ...proposedFacts.facts].find((fact) => fact.key === key)?.label ?? key;
   const rows = revision ? [
-    row('titleEn', translate('titleEn'), post.titleEn, revision.titleEn),
-    row('titleFr', translate('titleFr'), post.titleFr, revision.titleFr),
-    row('descriptionEn', translate('descriptionEn'), post.descriptionEn, revision.descriptionEn),
-    row('descriptionFr', translate('descriptionFr'), post.descriptionFr, revision.descriptionFr),
-    row('price', translate('priceField'), price(post.price, post.priceOnRequest), price(revision.price, revision.priceOnRequest)),
-    row('area', translate('area'), number(post.areaSqm), number(revision.areaSqm)),
-    row('plotArea', translate('plotArea'), number(post.plotAreaSqm), number(revision.plotAreaSqm)),
-    row('bedrooms', translate('bedrooms'), number(post.bedrooms), number(revision.bedrooms)),
-    row('bathrooms', translate('bathrooms'), number(post.bathrooms), number(revision.bathrooms)),
-    row('rooms', translate('rooms'), number(post.rooms), number(revision.rooms)),
-    row('documentType', translate('documentType'), post.documentType ?? '', revision.documentType ?? ''),
+    row('title', translate('titleLabel'), post.title, revision.title),
+    row('description', translate('descriptionLabel'), post.description, revision.description),
+    row('price', translate('priceField'), labels.price(post.price), labels.price(revision.price)),
+    ...factKeys.map((key) => row(key, factLabel(key), factText(liveFacts.facts, key), factText(proposedFacts.facts, key))),
     row('photos', translate('photos'), formatNumber(post.photoCount, i18n.language, 0), formatNumber(revision.photos.length, i18n.language, 0)),
   ] : [];
   const changed = rows.filter((entry) => entry.changed).length;

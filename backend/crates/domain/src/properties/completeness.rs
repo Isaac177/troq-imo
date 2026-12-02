@@ -134,6 +134,7 @@ mod tests {
             id: "p1".into(),
             operator_id: "o1".into(),
             city: "GOMA".into(),
+            category_id: "cat-travel-stays".into(),
             timezone: "Africa/Lubumbashi".into(),
             status: "DRAFT".into(),
             published_revision: 0,

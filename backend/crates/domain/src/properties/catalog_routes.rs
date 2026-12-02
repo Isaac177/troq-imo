@@ -65,10 +65,10 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
-        .route("/listings/queue", get(listings::queue::<S>))
-        .route("/listings/:revision_id", get(listings::revision::<S>))
+        .route("/property-revisions/queue", get(listings::queue::<S>))
+        .route("/property-revisions/:revision_id", get(listings::revision::<S>))
         .route(
-            "/listings/:revision_id/decision",
+            "/property-revisions/:revision_id/decision",
             post(listings::decide::<S>),
         )
         .route(

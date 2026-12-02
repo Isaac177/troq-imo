@@ -6,7 +6,7 @@ import { usePostCreatePage } from '@/hooks/posts/usePostCreatePage';
 
 export default function PostCreateView() {
   const page = usePostCreatePage();
-  const t = page.create.labels.translate;
+  const t = page.labels.translate;
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <Button asChild variant="ghost" size="sm" className="self-start"><Link to={page.backHref}><ArrowLeft aria-hidden="true" />{t('back')}</Link></Button>

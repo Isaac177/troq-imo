@@ -77,6 +77,7 @@ mod tests {
             schema: None,
             listing_types: Vec::new(),
             regions: Vec::new(),
+            seller: None,
             price_min: None,
             price_max: None,
             terms: Terms::parse(Some("toyota")),

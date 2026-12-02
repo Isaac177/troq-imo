@@ -3,7 +3,7 @@ import { scoreCase, summarize } from './score';
 import type { EvalCase, Observed, ObservedPost, Thresholds } from './types';
 
 const post = (overrides: Partial<ObservedPost> = {}): ObservedPost => ({
-  id: 'o1', status: 'DRAFT', offerKind: 'rent_long', price: '800000.00', titleEn: 'Studio', titleFr: 'Studio', descriptionEn: 'Bright', descriptionFr: 'Clair',
+  id: 'o1', status: 'DRAFT', listingType: 'RENT_LONG', price: '800000.00', titleEn: 'Studio', titleFr: 'Studio', descriptionEn: 'Bright', descriptionFr: 'Clair',
   areaSqm: null, plotAreaSqm: null, bedrooms: null, bathrooms: null, rooms: null, documentType: null, ...overrides,
 });
 

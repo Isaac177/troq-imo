@@ -9,6 +9,7 @@ pub(crate) mod photos;
 mod read;
 mod listing_guard;
 mod listing_input;
+mod price_range;
 mod write;
 
 use kernel::auth::Actor;
@@ -57,6 +58,7 @@ pub async fn dispatch(ctx: &ToolContext<'_>, name: &str, arguments: &Value) -> R
         "get_moderation_feedback" => moderation::feedback(ctx, arguments).await,
         "search_categories" => catalog::search_categories(ctx, arguments).await,
         "get_category_schema" => catalog::category_schema(ctx, arguments).await,
+        "suggest_price_range" => price_range::suggest(ctx, arguments).await,
         "list_option_values" => catalog::option_values(ctx, arguments).await,
         "analyze_photos" => photos::analyze(ctx, arguments).await,
         "attach_photos" => attach::attach_photos(ctx, arguments).await,

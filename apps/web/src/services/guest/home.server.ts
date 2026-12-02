@@ -1,6 +1,6 @@
 import { createServerI18n } from '@mungini/i18n/server';
 import { currentCity, currentLanguage } from '@/services/guest/context.server';
-import { getPublicProduct, listOffers } from '@/services/guest/offers.server';
+import { getCategoryTree, listListings } from '@/services/guest/listings.server';
 import { buildCategories } from '@/utils/layout/categories';
 import { toPostCards } from '@/utils/posts/cards';
 
@@ -12,13 +12,13 @@ export const loadHome = async (rawPage: string | undefined) => {
   const i18n = createServerI18n(language);
   const posts = i18n.getFixedT(language, 'guestPosts') as unknown as (key: string) => string;
   const shell = i18n.getFixedT(language, 'guestShell') as unknown as (key: string) => string;
-  const [product, result] = await Promise.all([getPublicProduct(city), listOffers(city, {}, page, PAGE_SIZE)]);
+  const [tree, result] = await Promise.all([getCategoryTree(city, language), listListings(city, {}, page, PAGE_SIZE, language)]);
   return {
     city,
     page,
     pageSize: PAGE_SIZE,
     total: result?.total ?? 0,
-    categories: buildCategories(product, language),
+    categories: buildCategories(tree),
     cards: toPostCards(result?.items ?? [], city, language, posts),
     labels: { heading: shell('homeHeading'), empty: shell('emptyHome'), noPhoto: shell('noPhoto') },
   };

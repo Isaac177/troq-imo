@@ -12,7 +12,6 @@ pub struct OfferRevisionRow {
     pub id: String,
     pub record_number: i64,
     pub city_id: String,
-    pub owner_id: String,
     #[sqlx(rename = "listing_id")]
     pub offer_id: String,
     pub status: String,

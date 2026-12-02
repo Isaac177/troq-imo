@@ -16,7 +16,7 @@ export const usePostLabels = () => {
     format: (value: number) => formatNumber(value, i18n.language),
     status: (code: string) => lookup('statuses', code),
     reportStatus: (code: string) => lookup('reportStatuses', code),
-    kind: (code: string) => lookup('kinds', code),
+    kind: (code: string | null | undefined) => lookup('kinds', code),
     reason: (code: string | null | undefined) => lookup('reasons', code),
     reportReason: (code: string | null | undefined) => lookup('reportReasons', code),
     error: (code: string | null) => {
@@ -24,12 +24,11 @@ export const usePostLabels = () => {
       const text = translate(key);
       return text === key ? translate('error') : text;
     },
-    price: (post: { price?: string | null; priceOnRequest?: boolean; pricePeriod: string }) => {
-      if (post.priceOnRequest) return translate('priceOnRequest');
-      const amount = formatCdf(post.price, i18n.language, 0);
-      return post.pricePeriod === 'MONTH' ? `${amount} ${translate('perMonth')}` : amount;
+    price: (price: { model?: string | null; cdf?: string | null; period: string }) => {
+      if (price.model === 'ON_REQUEST' || !price.cdf) return translate('priceOnRequest');
+      const amount = formatCdf(price.cdf, i18n.language, 0);
+      return price.period === 'MONTH' ? `${amount} ${translate('perMonth')}` : amount;
     },
-    title: (post: { titleEn: string; titleFr: string }) => (i18n.language === 'fr' ? post.titleFr || post.titleEn : post.titleEn || post.titleFr),
-    propertyName: (post: { propertyNameEn?: string | null; propertyNameFr?: string | null }) => (i18n.language === 'fr' ? post.propertyNameFr || post.propertyNameEn : post.propertyNameEn || post.propertyNameFr) || translate('noProperty'),
+    title: (post: { title?: string; titleEn?: string; titleFr?: string }) => (i18n.language === 'fr' ? post.titleFr || post.titleEn : post.titleEn || post.titleFr) || post.title || '',
   };
 };

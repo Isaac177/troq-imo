@@ -28,6 +28,9 @@ ALTER TABLE property_types
         'roadAccess', 'distanceToMainRoad', 'availableFrom', 'depositMonths', 'minLeaseMonths'
     ]::text[]);
 
+ALTER TABLE property_types
+    DROP CONSTRAINT IF EXISTS property_types_fields_check;
+
 CREATE TABLE property_document_types (
     code varchar(40) PRIMARY KEY,
     name_en varchar(120) NOT NULL,

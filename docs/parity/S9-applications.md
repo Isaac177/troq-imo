@@ -63,12 +63,15 @@ Transitions for the employer: SUBMITTED to VIEWED, SHORTLISTED, REJECTED. VIEWED
 
 The conversation is the existing POST chat thread of the vacancy for the candidate. It is opened right after the application is saved and its id stored in `chat_conversation_id`.
 
+## Public detail
+
+`GET /api/public/listings/{id}` reads an optional session (`kernel::auth::OptionalActor`). For a RESUME it returns `resumeAccess { contact, cv }`, hides `contactMask` unless contact is true and records one resume view for an active business owner of the viewer. The `cv_file` attribute stays sensitive and is never listed.
+
 ## Open
 
 | Item | Owner |
 |---|---|
 | Make `chat::access`, `chat::service`, `chat::types` `pub(crate)` | lead |
 | Wire `pub mod applications;` and the three route groups and the openapi merge | lead |
-| Call `can_view_resume` and `record_resume_view` from the public listing detail | S4 owner of announcements |
 | Locale file `applications` in `packages/i18n` for the error codes and status labels | client slices |
 | Compile and test run | owner |

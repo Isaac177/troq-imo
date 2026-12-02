@@ -34,8 +34,6 @@ pub struct OfferOwnerRow {
     pub translations: Value,
     pub title_en: String,
     pub title_fr: String,
-    pub description_en: String,
-    pub description_fr: String,
     pub expires_at: Option<DateTime<Utc>>,
     pub published_at: Option<DateTime<Utc>>,
     pub paused_at: Option<DateTime<Utc>>,

@@ -1,16 +1,16 @@
-import type { PublicProduct } from '@/services/guest/offers.server';
+import type { CategoryNode } from '@/services/guest/listings.server';
 import type { CategoryItem } from '@/types/layout/header';
-import { pick } from '@/utils/posts/format';
 
-export const buildCategories = (product: PublicProduct | null, language: string): CategoryItem[] => [
-  ...(product?.offerKinds ?? []).map((item) => ({ code: item.code, name: pick(language, item.nameFr, item.nameEn), icon: item.icon, param: 'offerKind' as const })),
-  ...(product?.propertyTypes ?? []).map((item) => ({ code: item.code, name: pick(language, item.nameFr, item.nameEn), icon: item.icon, param: 'propertyType' as const })),
-];
+export const buildCategories = (tree: CategoryNode[] | null): CategoryItem[] =>
+  (tree ?? []).flatMap((root) => [
+    { code: root.path, name: root.name, icon: root.icon, level: 1 as const, parent: null },
+    ...root.children.map((child) => ({ code: child.path, name: child.shortName ?? child.name, icon: child.icon, level: 2 as const, parent: root.path })),
+  ]);
 
-export const categorySlug = (code: string) => code.toLowerCase().replace(/_/g, '-');
+export const categorySlug = (code: string) => code.replace(/\//g, '--');
 
 export const categoryHref = (segment: string, item: CategoryItem) => `/${segment}/${categorySlug(item.code)}`;
 
 export const findCategory = (categories: CategoryItem[], slug: string) => categories.find((item) => categorySlug(item.code) === slug) ?? null;
 
-export const categoryImage = (code: string) => `/categories/${categorySlug(code)}.png`;
+export const rootCategories = (categories: CategoryItem[]) => categories.filter((item) => item.level === 1);

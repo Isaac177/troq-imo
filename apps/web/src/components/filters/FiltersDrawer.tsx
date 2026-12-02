@@ -6,12 +6,11 @@ import FiltersPanel from '@/components/filters/FiltersPanel';
 import { useFilterLabels } from '@/hooks/filters/useFilterLabels';
 import { useFilterParams } from '@/hooks/filters/useFilterParams';
 import { useFiltersDrawer } from '@/hooks/filters/useFiltersDrawer';
-import type { OfferFacets } from '@/types/filters/filters';
-import type { CategoryItem } from '@/types/layout/header';
+import type { ListingFacets } from '@/types/filters/filters';
 
-type Props = { facets: OfferFacets; categories: CategoryItem[]; hidden: string[] };
+type Props = { facets: ListingFacets; total: number };
 
-export default function FiltersDrawer({ facets, categories, hidden }: Props) {
+export default function FiltersDrawer({ facets, total }: Props) {
   const drawer = useFiltersDrawer();
   const labels = useFilterLabels();
   const params = useFilterParams();
@@ -34,12 +33,12 @@ export default function FiltersDrawer({ facets, categories, hidden }: Props) {
               </Button>
             ) : null}
             <Button variant="primary" onClick={drawer.close}>
-              {labels.show} (<Num value={facets.total} />)
+              {labels.show} (<Num value={total} />)
             </Button>
           </>
         }
       >
-        <FiltersPanel facets={facets} categories={categories} hidden={hidden} />
+        <FiltersPanel facets={facets} />
       </SlideUpDrawer>
     </>
   );

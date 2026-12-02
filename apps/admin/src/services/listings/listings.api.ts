@@ -10,7 +10,7 @@ const fail = <T>(error: unknown): RequestResult<T> => {
 };
 
 export const listQueue = async (client: SessionClient, status: string, page: number, pageSize: number): Promise<RequestResult<PagedResult<QueueItem>>> => {
-  const response = await client.api.GET('/api/admin/listings/queue', {
+  const response = await client.api.GET('/api/admin/property-revisions/queue', {
     params: { query: { page, pageSize, ...(status ? { status } : {}) } },
   });
   if (response.error || !response.data) return fail(response.error);
@@ -18,13 +18,13 @@ export const listQueue = async (client: SessionClient, status: string, page: num
 };
 
 export const getRevision = async (client: SessionClient, revisionId: string): Promise<RequestResult<AdminRevision>> => {
-  const response = await client.api.GET('/api/admin/listings/{revisionId}', { params: { path: { revisionId } } });
+  const response = await client.api.GET('/api/admin/property-revisions/{revisionId}', { params: { path: { revisionId } } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null, blockers: [] };
 };
 
 export const decideListing = async (client: SessionClient, revisionId: string, body: ListingDecisionBody): Promise<RequestResult<Revision>> => {
-  const response = await client.api.POST('/api/admin/listings/{revisionId}/decision', {
+  const response = await client.api.POST('/api/admin/property-revisions/{revisionId}/decision', {
     params: { path: { revisionId } },
     body,
   });

@@ -1,7 +1,7 @@
 import type { GuestShellLocale } from '../en/guestShell';
 
 export const guestShell: GuestShellLocale = {
-  homeHeading: 'Biens à vendre et à louer',
+  homeHeading: 'Dernières annonces',
   allCategories: 'Toutes les catégories',
   offerKinds: 'Offres',
   propertyTypes: 'Types de bien',
@@ -21,9 +21,9 @@ export const guestShell: GuestShellLocale = {
   footerFollow: 'Suivez-nous',
   footerRights: 'Tous droits réservés',
   emptyCategory: 'Aucune annonce dans cette catégorie pour le moment.',
-  suggestOffers: 'Annonces',
+  suggestOffers: 'Recherches',
   suggestPlaces: 'Quartiers',
-  suggestTypes: 'Types de bien',
+  suggestTypes: 'Catégories',
   searchFor: 'Rechercher',
   favoriteAdd: 'Ajouter aux favoris',
   favoriteRemove: 'Retirer des favoris',

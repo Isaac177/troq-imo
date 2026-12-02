@@ -10,9 +10,13 @@ Status: backend rename and attachment written, read-checked only (cargo not run,
 - Seed `properties/20-asset-categories.sql` moves seeded assets that only back real estate listings to `cat-real-estate`. Registered at the end of `seeds/00-order.txt`.
 - Other `stay_` tables keep their prefix (decision D-C4). Their foreign keys follow the table rename automatically.
 
+## Added after the first pass
+
+- `properties/module_gate.rs`: `require(pool, property_id, module)` calls `asset_has_module` and answers `ASSET_MODULE_UNAVAILABLE`. It guards `inventory/scope.rs` (owner and admin property scopes) and `pricing/scope.rs`, so rates, calendars, restrictions and unit types work only for assets whose category carries `RESERVATIONS`.
+- `PropertyView.category_id` is returned, and `CreatePropertyInput.categoryId` is accepted (`cat-travel-stays` default, `cat-real-estate` allowed).
+
 ## Open
 
-- Expose `category_id` on the property read model and gate the reservation, inventory, pricing and review endpoints with `asset_has_module(..., 'RESERVATIONS')` in the services. The schema view already returns `verticalModules` for the clients.
-- Asset creation through the property service uses the column default. Pass the category explicitly once the create input carries it.
+- Reservation holds and stay reviews are not gated by asset module; they reach the property through inventory and pricing lookups already gated.
 - Clients: module registry visibility per asset category lands in client slice C5.
-- Old migrations 00021 to 00103 still say `stay_properties`: they are applied history and stay untouched.
+- Old migrations 00021 to 00103 still say `stay_properties`: applied history, untouched.

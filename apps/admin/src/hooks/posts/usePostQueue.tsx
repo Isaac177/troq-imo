@@ -10,7 +10,7 @@ import { usePostLabels } from '@/hooks/posts/usePostLabels';
 
 const PAGE_SIZE = 10;
 const STATUSES = ['PENDING', 'LIVE', 'PAUSED', 'CHANGES_REQUESTED', 'REJECTED', 'EXPIRED', 'DRAFT', 'REMOVED'];
-const KINDS = ['sale', 'rent_long', 'rent_nightly'];
+const LISTING_TYPES = ['SELL', 'RENT_LONG', 'RENT_SHORT', 'HIRE', 'OFFER_SERVICE', 'WANTED', 'EXCHANGE', 'GIVE_AWAY', 'VACANCY', 'RESUME'];
 const TONES = { LIVE: 'success', PENDING: 'warning', PAUSED: 'muted', DRAFT: 'muted', EXPIRED: 'muted', REMOVED: 'muted', REJECTED: 'danger', CHANGES_REQUESTED: 'warning' } as const;
 
 export const postTone = (status: string) => TONES[status as keyof typeof TONES] ?? 'muted';
@@ -20,7 +20,7 @@ export const usePostQueue = () => {
   const navigate = useNavigate();
   const { client, city } = useSession();
   const [status, setStatus] = useState('PENDING');
-  const [offerKind, setOfferKind] = useState('all');
+  const [listingType, setListingType] = useState('all');
   const [search, setSearch] = useState('');
   const q = useDebouncedValue(search, 250);
   const [page, setPage] = useState(1);
@@ -34,14 +34,14 @@ export const usePostQueue = () => {
 
   useEffect(() => {
     setPage(1);
-  }, [status, offerKind, q, city]);
+  }, [status, listingType, q, city]);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError(null);
     void Promise.all([
-      listPosts(client, { status: status === 'all' ? '' : status, offerKind: offerKind === 'all' ? '' : offerKind, q, page, pageSize: PAGE_SIZE }),
+      listPosts(client, { status: status === 'all' ? '' : status, listingType: listingType === 'all' ? '' : listingType, q, page, pageSize: PAGE_SIZE }),
       getPostsSummary(client),
     ]).then(([list, counts]) => {
       if (!active) return;
@@ -59,7 +59,7 @@ export const usePostQueue = () => {
     return () => {
       active = false;
     };
-  }, [client, city, status, offerKind, q, page, reloadKey]);
+  }, [client, city, status, listingType, q, page, reloadKey]);
 
   const count = (code: string) => summary?.byStatus.find((item) => item.status === code)?.total ?? 0;
 
@@ -70,7 +70,7 @@ export const usePostQueue = () => {
       headerHidden: true,
       hideBelow: 'sm',
       width: 72,
-      cell: (row) => <Thumbnail src={row.coverPhotoUrl} alt={labels.title(row) || labels.propertyName(row)} />,
+      cell: (row) => <Thumbnail src={row.coverPhotoUrl} alt={labels.title(row)} />,
     },
     {
       key: 'title',
@@ -78,16 +78,16 @@ export const usePostQueue = () => {
       className: 'max-w-0',
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.ownerName} - {labels.kind(row.offerKind)}</p>
+          <p className="truncate font-medium text-foreground">{labels.title(row)}</p>
+          <p className="truncate text-label text-muted-foreground">{row.ownerName} - {labels.kind(row.listingType)}</p>
           <RecordNumber value={row.recordNumber} />
           {row.pendingRevisionId ? <p className="truncate text-label text-tone-attention">{labels.t('revisionOfLive')}</p> : null}
-          <p className="text-label tabular-nums sm:hidden">{labels.price(row)}</p>
+          <p className="text-label tabular-nums sm:hidden">{labels.price(row.price)}</p>
           <div className="text-label sm:hidden"><StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /></div>
         </div>
       ),
     },
-    { key: 'price', header: labels.t('price'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row)}</span> },
+    { key: 'price', header: labels.t('price'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row.price)}</span> },
     { key: 'status', header: labels.t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /> },
     { key: 'reports', header: labels.t('reports'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.openReports} /></span> },
     { key: 'updated', header: labels.t('updated'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.updatedAt, timezone)}</span> },
@@ -97,12 +97,12 @@ export const usePostQueue = () => {
     labels,
     status,
     setStatus,
-    offerKind,
-    setOfferKind,
+    listingType,
+    setListingType,
     search,
     setSearch,
     statusOptions: [{ value: 'all', label: labels.t('allStatuses') }, ...STATUSES.map((value) => ({ value, label: labels.status(value) }))],
-    kindOptions: [{ value: 'all', label: labels.t('allKinds') }, ...KINDS.map((value) => ({ value, label: labels.kind(value) }))],
+    kindOptions: [{ value: 'all', label: labels.t('allKinds') }, ...LISTING_TYPES.map((value) => ({ value, label: labels.kind(value) }))],
     rows,
     total,
     page,
@@ -113,7 +113,7 @@ export const usePostQueue = () => {
     columns,
     open: (row: PostItem) => navigate(`/posts/${encodeURIComponent(row.id)}`),
     reload: () => setReloadKey((value) => value + 1),
-    query: { status: status === 'all' ? '' : status, offerKind: offerKind === 'all' ? '' : offerKind, q },
+    query: { status: status === 'all' ? '' : status, listingType: listingType === 'all' ? '' : listingType, q },
     pending: count('PENDING'),
     live: count('LIVE'),
     openReports: summary?.reportsOpen ?? 0,

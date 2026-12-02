@@ -6,13 +6,12 @@ import { useActiveChips } from '@/hooks/filters/useActiveChips';
 import { useFilterGroups } from '@/hooks/filters/useFilterGroups';
 import { useFilterLabels } from '@/hooks/filters/useFilterLabels';
 import { useFilterParams } from '@/hooks/filters/useFilterParams';
-import type { OfferFacets } from '@/types/filters/filters';
-import type { CategoryItem } from '@/types/layout/header';
+import type { ListingFacets } from '@/types/filters/filters';
 
-type Props = { facets: OfferFacets; categories: CategoryItem[]; hidden: string[] };
+type Props = { facets: ListingFacets };
 
-export default function ActiveFilters({ facets, categories, hidden }: Props) {
-  const groups = useFilterGroups(facets, categories, hidden);
+export default function ActiveFilters({ facets }: Props) {
+  const groups = useFilterGroups(facets);
   const chips = useActiveChips(groups);
   const labels = useFilterLabels();
   const params = useFilterParams();

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { ApiClient } from './client';
+import { toPost } from './listing';
 import type { EvalCase, Observed, ObservedEvidence, ObservedPost } from './types';
 
 const MEDIA_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../backend/seeds/media');
@@ -41,8 +42,8 @@ const matchingAnswer = (item: EvalCase, prompt: string) => {
 
 const baselineFor = async (client: ApiClient, ownerId: string, propertyId?: string): Promise<ObservedPost[]> => {
   if (!propertyId) return [];
-  const page = await client.get<{ items: ObservedPost[] }>(`/api/owner/owners/${ownerId}/offers?propertyId=${encodeURIComponent(propertyId)}&pageSize=100`);
-  return page.items;
+  const page = await client.get<{ items: Parameters<typeof toPost>[0][] }>(`/api/owner/owners/${ownerId}/listings?propertyId=${encodeURIComponent(propertyId)}&pageSize=100`);
+  return page.items.map(toPost);
 };
 
 export const runCase = async (client: ApiClient, ownerId: string, item: EvalCase): Promise<Observed> => {
@@ -69,7 +70,7 @@ export const runCase = async (client: ApiClient, ownerId: string, item: EvalCase
   }
   const posts: ObservedPost[] = [];
   for (const link of detail.links.filter((entry) => entry.recordType === 'offer')) {
-    posts.push(await client.get<ObservedPost>(`/api/owner/owners/${ownerId}/offers/${link.recordId}`));
+    posts.push(toPost(await client.get<Parameters<typeof toPost>[0]>(`/api/owner/owners/${ownerId}/listings/${link.recordId}`)));
   }
   const ok = detail.steps.filter((step) => step.status === 'OK').map((step) => step.tool);
   const evidence: ObservedEvidence[] = detail.evidence.map((entry) => ({ recordId: entry.recordId, fieldPath: entry.fieldPath, source: entry.source, status: entry.status, needsConfirmation: entry.needsConfirmation }));

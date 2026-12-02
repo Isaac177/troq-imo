@@ -114,7 +114,7 @@ async fn replace_media(
                size_bytes, status, storage_key, source_property_media_id)
                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)"#,
         )
-        .bind(id)
+        .bind(&id)
         .bind(offer_id)
         .bind((index + 1) as i32)
         .bind(row.is_cover)
@@ -126,6 +126,16 @@ async fn replace_media(
         .bind(&row.status)
         .bind(row.storage_key.as_deref())
         .bind(row.source_property_media_id.as_deref())
+        .execute(&mut **tx)
+        .await?;
+        sqlx::query(
+            r#"UPDATE listing_media l
+               SET width = m.width, height = m.height, derivatives = m.derivatives, content_hash = m.content_hash,
+                   public_key = m.public_key, processing_status = m.processing_status
+               FROM listing_revision_media m WHERE m.id = $1 AND l.id = $2"#,
+        )
+        .bind(&row.id)
+        .bind(&id)
         .execute(&mut **tx)
         .await?;
     }

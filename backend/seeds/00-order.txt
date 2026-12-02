@@ -14,6 +14,7 @@ identity/13-locations-grants.sql
 catalog/01-staff-grants.sql
 offer-catalog/01-property-types.sql
 billing/01-owners-rates.sql
+announcements/02-properties.sql
 properties/02-properties.sql
 properties/02a-details.sql
 properties/02b-property-types.sql
@@ -59,7 +60,6 @@ billing/03-credits.sql
 billing/04-batches.sql
 billing/05-payout-accounts.sql
 announcements/01-owners-buyers.sql
-announcements/02-properties.sql
 announcements/03-offers-goma.sql
 announcements/04-offers-kin.sql
 announcements/05-media.sql

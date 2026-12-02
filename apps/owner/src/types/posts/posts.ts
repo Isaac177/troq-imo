@@ -15,5 +15,5 @@ export type OfferReadiness = components['schemas']['OfferReadiness'];
 export type PostPhotoUpload = components['schemas']['AddOfferMediaInput'];
 export type PostPhotoUpdate = components['schemas']['UpdateOfferMediaInput'];
 export type PostAction = 'submit' | 'pause' | 'resume' | 'renew' | 'remove';
-export type PostFilters = { page: number; pageSize: number; status: string; offerKind: string; q: string; propertyId?: string };
+export type PostFilters = { page: number; pageSize: number; status: string; listingType: string; q: string; propertyId?: string };
 export type RequestResult<T> = { data: T | null; error: string | null };

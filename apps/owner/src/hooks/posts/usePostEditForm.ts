@@ -4,10 +4,10 @@ import { runPostAction, updateAd } from '@/services/posts/posts.api';
 import { addRevisionPhoto, cancelRevision, createRevision, getRevision, listRevisions, removeRevisionPhoto, reorderRevisionPhotos, updateRevision, updateRevisionPhoto, attachRevisionPropertyPhotos } from '@/services/posts/revisions.api';
 import type { Post } from '@/types/posts/posts';
 import type { Revision } from '@/types/posts/revisions';
-import { EMPTY_FIELDS, fieldsFromAd, fieldsFromRevision, usePostFields } from '@/hooks/posts/usePostFields';
+import { useListingForm } from '@/hooks/posts/useListingForm';
+import { usePostPhotos } from '@/hooks/posts/usePostPhotos';
+import { seedFrom } from '@/types/posts/listingForm';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
-import { usePostEditSections } from '@/hooks/posts/usePostEditSections';
-import { useFieldEvidence } from '@/hooks/assistant/useFieldEvidence';
 import { usePhotoManager } from '@/hooks/media/usePhotoManager';
 
 type Props = { post: Post; onChanged: () => Promise<void> };
@@ -20,24 +20,23 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
   const { client } = useSession();
   const isLive = post.status === 'LIVE';
   const editable = isLive || EDITABLE.includes(post.status);
-  const fields = usePostFields(isLive ? EMPTY_FIELDS : fieldsFromAd(post));
-  const badges = useFieldEvidence('offer', post.id);
+  const language = labels.language.startsWith('fr') ? 'fr' : 'en';
+  const form = useListingForm({ seed: seedFrom(post, language) });
+  const postPhotos = usePostPhotos({ post, onChanged });
   const [revision, setRevision] = useState<Revision | null>(null);
   const [loading, setLoading] = useState(isLive);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
-  const sections = usePostEditSections({ post, base: revision ?? post, baseKey: revision ? `${revision.id}:${revision.version}` : '', fields, onChanged });
 
   const applyRevision = useCallback((next: Revision) => {
     setRevision(next);
-    fields.reset(fieldsFromRevision(next));
+    form.reset(seedFrom(next, language));
   }, []);
 
   useEffect(() => {
     if (!isLive) {
-      fields.reset(fieldsFromAd(post));
       setLoading(false);
       return;
     }
@@ -76,24 +75,25 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
         setError(labels.error(null));
         return;
       }
-      const result = await updateRevision(client, post.ownerId, post.id, revision.id, { ...sections.buildUpdate(), expectedVersion: revision.version });
+      const result = await updateRevision(client, post.ownerId, post.id, revision.id, { ...form.body(), expectedVersion: revision.version });
       setBusy(false);
       if (result.error || !result.data) {
         setError(labels.error(result.error));
         return;
       }
       setRevision(result.data);
-      fields.reset(fieldsFromRevision(result.data));
+      form.reset(seedFrom(result.data, language));
       setNotice(labels.translate('revisionPending'));
       await onChanged();
       return;
     }
-    const result = await updateAd(client, post.ownerId, post.id, { ...sections.buildUpdate(), expectedVersion: post.version });
+    const result = await updateAd(client, post.ownerId, post.id, { ...form.body(), expectedVersion: post.version });
     setBusy(false);
-    if (result.error) {
+    if (result.error || !result.data) {
       setError(labels.error(result.error));
       return;
     }
+    form.reset(seedFrom(result.data, language));
     setNotice(labels.translate('saved'));
     await onChanged();
   };
@@ -166,11 +166,10 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
 
 
   return {
-    labels, fields,
-    editable, isLive, revision, loading, busy, error, notice, badges,
-    dirty: sections.dirty,
+    labels, form, postPhotos,
+    editable, isLive, revision, loading, busy, error, notice,
+    dirty: form.dirty,
     save, cancel, confirmCancel, setConfirmCancel, photos, attachReuse,
-    sections,
     refresh,
     actions: isLive ? [] : (post.status === 'PAUSED' ? ['resume', 'remove'] : post.status === 'DRAFT' || post.status === 'CHANGES_REQUESTED' ? ['submit', 'remove'] : ['remove']),
     run: async (action: 'submit' | 'pause' | 'resume' | 'renew' | 'remove') => {

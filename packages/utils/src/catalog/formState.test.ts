@@ -61,3 +61,11 @@ describe('price form', () => {
     expect(priceFromForm(EMPTY_PRICE_FORM)).toBeNull();
   });
 });
+
+describe('phone payload', () => {
+  test('a dial code without a number is not sent', () => {
+    const phone = definition({ key: 'contact_phone', valueType: 'PHONE' });
+    expect(toAttributePayload([phone], { contact_phone: '+243' })).toEqual({});
+    expect(toAttributePayload([phone], { contact_phone: '+243812345678' })).toEqual({ contact_phone: '+243812345678' });
+  });
+});

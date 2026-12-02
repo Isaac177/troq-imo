@@ -55,6 +55,7 @@ pub struct SearchQuery {
     pub schema: Option<Arc<EffectiveSchema>>,
     pub listing_types: Vec<String>,
     pub regions: Vec<String>,
+    pub seller: Option<String>,
     pub price_min: Option<i64>,
     pub price_max: Option<i64>,
     pub terms: Option<Terms>,
@@ -70,6 +71,7 @@ impl SearchQuery {
         self.lang.hash(&mut hasher);
         self.listing_types.hash(&mut hasher);
         self.regions.hash(&mut hasher);
+        self.seller.hash(&mut hasher);
         self.price_min.hash(&mut hasher);
         self.price_max.hash(&mut hasher);
         self.terms.hash(&mut hasher);

@@ -35,7 +35,7 @@ export default function PostsView() {
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Input value={view.search} onChange={(event) => view.setSearch(event.target.value)} placeholder={t('search')} aria-label={t('search')} />
           <Select options={view.statusOptions} value={view.status} onValueChange={view.setStatus} ariaLabel={t('status')} />
-          <Select options={view.kindOptions} value={view.offerKind} onValueChange={view.setOfferKind} ariaLabel={t('kind')} />
+          <Select options={view.kindOptions} value={view.listingType} onValueChange={view.setListingType} ariaLabel={t('kind')} />
         </div>
         <PagedTable
           rows={view.items}

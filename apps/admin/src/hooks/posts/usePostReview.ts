@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatNumber } from '@mungini/utils';
+import { formatNumber } from '@mungini/utils';
 import { decidePost, decideRevision, getPost, getRevision } from '@/services/posts/posts.api';
 import type { PostDetail, Revision } from '@/types/posts/posts';
 import { usePostContent } from '@/hooks/posts/usePostContent';
@@ -85,25 +85,24 @@ export const usePostReview = ({ offerId }: Props) => {
     setReloadKey((value) => value + 1);
   };
 
-  const number = (value: number | null | undefined) => (value === null || value === undefined ? '' : formatNumber(value, labels.language, value % 1 === 0 ? 0 : 2));
-  const price = (value: string | null | undefined, onRequest: boolean) => (onRequest ? labels.t('priceOnRequest') : formatCdf(value, labels.language, 0));
+  const number = (value: unknown) => (typeof value === 'number' ? formatNumber(value, labels.language, value % 1 === 0 ? 0 : 2) : '');
+  const attribute = (source: { attributes: unknown }, key: string) => (source.attributes as Record<string, unknown>)[key];
   const row = (key: string, label: string, live: string, proposed: string) => {
     const changed = live !== proposed;
     const tone = !changed ? 'text-foreground' : proposed === '' ? 'text-tone-problem' : live === '' ? 'text-success' : 'text-tone-attention';
     return { key, label, live, proposed, changed, tone };
   };
+  const attributeRow = (key: string, label: string, name: string) => row(key, label, number(attribute(post as PostDetail, name)), number(attribute(revision as Revision, name)));
   const revisionRows = revision && post ? [
-    row('titleEn', labels.t('titleEn'), post.titleEn, revision.titleEn),
-    row('titleFr', labels.t('titleFr'), post.titleFr, revision.titleFr),
-    row('descriptionEn', labels.t('descriptionEn'), post.descriptionEn, revision.descriptionEn),
-    row('descriptionFr', labels.t('descriptionFr'), post.descriptionFr, revision.descriptionFr),
-    row('price', labels.t('price'), price(post.price, post.priceOnRequest), price(revision.price, revision.priceOnRequest)),
-    row('area', labels.t('area'), number(post.areaSqm), number(revision.areaSqm)),
-    row('plotArea', labels.t('plotArea'), number(post.plotAreaSqm), number(revision.plotAreaSqm)),
-    row('bedrooms', labels.t('bedrooms'), number(post.bedrooms), number(revision.bedrooms)),
-    row('bathrooms', labels.t('bathrooms'), number(post.bathrooms), number(revision.bathrooms)),
-    row('rooms', labels.t('rooms'), number(post.rooms), number(revision.rooms)),
-    row('documentType', labels.t('documentType'), post.documentType ?? '', revision.documentType ?? ''),
+    row('title', labels.t('postTitle'), post.title, revision.title),
+    row('description', labels.t('description'), post.description, revision.description),
+    row('price', labels.t('price'), labels.price(post.price), labels.price(revision.price)),
+    attributeRow('area', labels.t('area'), 'area_m2'),
+    attributeRow('plotArea', labels.t('plotArea'), 'plot_area_m2'),
+    attributeRow('bedrooms', labels.t('bedrooms'), 'bedrooms'),
+    attributeRow('bathrooms', labels.t('bathrooms'), 'bathrooms'),
+    attributeRow('rooms', labels.t('rooms'), 'rooms'),
+    row('documentType', labels.t('documentType'), String(attribute(post, 'document_type') ?? ''), String(attribute(revision, 'document_type') ?? '')),
     row('photos', labels.t('photos'), formatNumber(post.photos.length, labels.language, 0), formatNumber(revision.photos.length, labels.language, 0)),
   ] : [];
 
@@ -117,7 +116,7 @@ export const usePostReview = ({ offerId }: Props) => {
     reason, setReason, guidance, setGuidance, busy, needsReason, canDecide, ready, submit,
     decisionOptions: (isRevision ? REVISION_DECISIONS : DECISIONS).map((value) => ({ value, label: labels.t(`decisions.${value}`) })),
     reasonOptions: REASONS.map((value) => ({ value, label: labels.reason(value) })),
-    heading: post ? labels.title(post) || labels.propertyName(post) : '',
+    heading: post ? labels.title(post) : '',
   };
 };
 

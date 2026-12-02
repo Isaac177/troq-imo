@@ -123,6 +123,14 @@ export const catalogErrors = {
   PLAN_OWNER_NOT_ACTIVE: 'This account is not active.',
   PLAN_OWNER_NOT_FOUND: 'This account does not exist.',
   PLAN_PAYMENT_NOT_FOUND: 'This payment does not exist.',
+  MODERATION_SETTING_INVALID: 'Enter a whole number between 0 and 100000.',
+  MODERATION_SETTING_NOT_FOUND: 'This setting does not exist.',
+  ASSET_MODULE_UNAVAILABLE: 'This property type does not support this feature.',
+  AGENT_DESCRIPTION_TOO_SHORT: 'The description is too short for this category.',
+  AGENT_DRAFT_NOT_FOUND: 'This draft does not exist.',
+  AGENT_TOOL_ARGUMENTS_INVALID: 'The assistant sent an incomplete request. Try again.',
+  AGENT_TOOL_FAILED: 'The assistant could not complete this step. Try again.',
+  AGENT_TOOL_UNKNOWN: 'The assistant asked for an action that does not exist.',
 };
 
 export type CatalogErrorsLocale = typeof catalogErrors;

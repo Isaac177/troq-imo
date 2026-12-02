@@ -1,5 +1,4 @@
 mod consistency;
-mod counts;
 pub mod handler_admin;
 pub mod handler_public;
 mod queries;

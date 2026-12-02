@@ -9,15 +9,16 @@ export const useCategoriesMenu = (categories: CategoryItem[], city: string) => {
   const t = i18n.getFixedT(i18n.language, 'guestShell') as unknown as (key: string) => string;
   const [open, setOpen] = useState(false);
   const segment = segmentFromCity(city);
-  const group = (param: CategoryItem['param']) => categories.filter((item) => item.param === param).map((item) => ({ ...item, href: categoryHref(segment, item) }));
+  const linked = (item: CategoryItem) => ({ ...item, href: categoryHref(segment, item) });
+  const groups = categories
+    .filter((item) => item.level === 1)
+    .map((root) => ({ key: root.code, title: root.name, items: categories.filter((item) => item.parent === root.code).map(linked) }))
+    .filter((entry) => entry.items.length > 0);
 
   return {
     open,
     setOpen,
-    groups: [
-      { key: 'offerKind', title: t('offerKinds'), items: group('offerKind') },
-      { key: 'propertyType', title: t('propertyTypes'), items: group('propertyType') },
-    ].filter((entry) => entry.items.length > 0),
+    groups,
     label: t('allCategories'),
   };
 };

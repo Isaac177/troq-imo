@@ -59,5 +59,6 @@ async fn existing(pool: &PgPool, actor: &Actor, property_id: &str) -> Result<Pro
         .await?
         .ok_or_else(|| Error::not_found(PROPERTY_NOT_FOUND))?;
     actor.ensure_city(City::from_code(&property.city_id)?)?;
+    crate::properties::module_gate::require(pool, &property.id, crate::properties::module_gate::RESERVATIONS).await?;
     Ok(property)
 }

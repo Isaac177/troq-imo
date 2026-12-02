@@ -4,12 +4,11 @@ import { useFormatNumber } from '@mungini/ui-web';
 import FiltersDrawer from '@/components/filters/FiltersDrawer';
 import SortSelect from '@/components/filters/SortSelect';
 import { useFilterLabels } from '@/hooks/filters/useFilterLabels';
-import type { OfferFacets } from '@/types/filters/filters';
-import type { CategoryItem } from '@/types/layout/header';
+import type { ListingFacets } from '@/types/filters/filters';
 
-type Props = { facets: OfferFacets; categories: CategoryItem[]; hidden: string[]; total: number };
+type Props = { facets: ListingFacets; total: number };
 
-export default function ResultsToolbar({ facets, categories, hidden, total }: Props) {
+export default function ResultsToolbar({ facets, total }: Props) {
   const labels = useFilterLabels();
   const format = useFormatNumber();
 
@@ -18,7 +17,7 @@ export default function ResultsToolbar({ facets, categories, hidden, total }: Pr
       <p className="text-body text-muted-foreground">{labels.results(total, format(total))}</p>
       <div className="flex items-center gap-2">
         <SortSelect />
-        <FiltersDrawer facets={facets} categories={categories} hidden={hidden} />
+        <FiltersDrawer facets={facets} total={total} />
       </div>
     </div>
   );

@@ -16,6 +16,7 @@
     "@mungini/i18n": "workspace:*",
     "@mungini/session": "workspace:*",
     "@mungini/theme": "workspace:*",
+    "@mungini/types": "workspace:*",
     "@mungini/ui-web": "workspace:*",
     "@mungini/utils": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",

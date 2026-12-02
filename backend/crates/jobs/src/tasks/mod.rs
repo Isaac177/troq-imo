@@ -3,6 +3,7 @@ mod applications;
 mod engagement;
 mod media;
 mod search;
+mod trust;
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -36,6 +37,7 @@ pub fn spawn(tasks: &mut JoinSet<()>, kernel: &Kernel, stop: &Stop) {
     applications::spawn(tasks, kernel, stop);
     search::spawn(tasks, kernel, stop);
     media::spawn(tasks, kernel, stop);
+    trust::spawn(tasks, kernel, stop);
     if kernel.config.product.nightly() {
         tasks.spawn(every(
             "hold_expiry",

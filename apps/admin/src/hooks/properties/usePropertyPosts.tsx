@@ -22,7 +22,7 @@ export const usePropertyPosts = (propertyId: string, timezone: string) => {
   useEffect(() => {
     let active = true;
     setLoading(true);
-    void listPosts(client, { status: '', offerKind: '', q: '', page, pageSize: PAGE_SIZE, propertyId }).then((result) => {
+    void listPosts(client, { status: '', listingType: '', q: '', page, pageSize: PAGE_SIZE, propertyId }).then((result) => {
       if (!active) return;
       setLoading(false);
       setRows(result.data?.items ?? []);
@@ -40,14 +40,14 @@ export const usePropertyPosts = (propertyId: string, timezone: string) => {
       className: 'max-w-0',
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{labels.title(row) || labels.propertyName(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{labels.kind(row.offerKind)}</p>
+          <p className="truncate font-medium text-foreground">{labels.title(row)}</p>
+          <p className="truncate text-label text-muted-foreground">{labels.kind(row.listingType)}</p>
           <RecordNumber value={row.recordNumber} />
           <div className="text-label sm:hidden"><StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /></div>
         </div>
       ),
     },
-    { key: 'price', header: labels.t('price'), align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row)}</span> },
+    { key: 'price', header: labels.t('price'), align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row.price)}</span> },
     { key: 'status', header: labels.t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /> },
     { key: 'updated', header: labels.t('updated'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.updatedAt, timezone)}</span> },
   ];

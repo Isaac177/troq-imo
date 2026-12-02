@@ -4,7 +4,8 @@ export type CategoryItem = {
   code: string;
   name: string;
   icon: string;
-  param: 'offerKind' | 'propertyType';
+  level: 1 | 2;
+  parent: string | null;
 };
 
 export type HeaderData = {

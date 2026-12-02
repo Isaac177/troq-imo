@@ -5,24 +5,19 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useDebouncedValue } from '@mungini/ui-web';
 import { fetchSuggestions } from '@/services/search/suggest.api';
-import type { OfferSuggestions, SuggestionGroup, SuggestionItem } from '@/types/search/suggest';
+import type { ListingSuggestions, SuggestionGroup, SuggestionItem } from '@/types/search/suggest';
 import { categorySlug } from '@/utils/layout/categories';
 import { segmentFromCity } from '@/utils/posts/city';
-import { pick } from '@/utils/posts/format';
-import { postSlug } from '@/utils/posts/slug';
 
 const MIN_LENGTH = 2;
 
-const toItems = (data: OfferSuggestions | null, city: string, language: string): SuggestionItem[] => {
+const toItems = (data: ListingSuggestions | null, city: string): SuggestionItem[] => {
   if (!data) return [];
   const segment = segmentFromCity(city);
   return [
-    ...data.offers.map<SuggestionItem>((offer) => {
-      const label = pick(language, offer.titleFr, offer.titleEn);
-      return { id: `offer-${offer.id}`, group: 'offers', label, hint: offer.neighborhood, href: `/${segment}/posts/${postSlug(offer.titleEn || offer.titleFr, offer.id)}` };
-    }),
-    ...data.neighborhoods.map<SuggestionItem>((place) => ({ id: `place-${place.value}`, group: 'places', label: place.value, hint: String(place.count), href: `/${segment}/posts?neighborhood=${encodeURIComponent(place.value)}` })),
-    ...data.propertyTypes.map<SuggestionItem>((type) => ({ id: `type-${type.code}`, group: 'types', label: pick(language, type.nameFr, type.nameEn), hint: String(type.count), href: `/${segment}/${categorySlug(type.code)}` })),
+    ...data.terms.map<SuggestionItem>((entry) => ({ id: `term-${entry.term}`, group: 'offers', label: entry.term, hint: String(entry.count), href: `/${segment}/posts?q=${encodeURIComponent(entry.term)}` })),
+    ...data.regions.map<SuggestionItem>((region) => ({ id: `place-${region.id}`, group: 'places', label: region.label, hint: '', href: `/${segment}/posts?region=${encodeURIComponent(region.id)}` })),
+    ...data.categories.map<SuggestionItem>((category) => ({ id: `type-${category.id}`, group: 'types', label: category.label, hint: String(category.listingCount), href: `/${segment}/${categorySlug(category.path)}` })),
   ];
 };
 
@@ -32,7 +27,7 @@ export const useSearchSuggestions = (term: string, city: string) => {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(i18n.language, 'guestShell') as unknown as (key: string) => string;
   const debounced = useDebouncedValue(term.trim(), 200);
-  const [data, setData] = useState<OfferSuggestions | null>(null);
+  const [data, setData] = useState<ListingSuggestions | null>(null);
   const [focused, setFocused] = useState(false);
   const [active, setActive] = useState(-1);
 
@@ -58,7 +53,7 @@ export const useSearchSuggestions = (term: string, city: string) => {
     setActive(-1);
   }, [data]);
 
-  const items = toItems(data, city, i18n.language);
+  const items = toItems(data, city);
   const titles: Record<SuggestionItem['group'], string> = { offers: t('suggestOffers'), places: t('suggestPlaces'), types: t('suggestTypes') };
   const groups: SuggestionGroup[] = (['offers', 'places', 'types'] as const)
     .map((key) => ({ key, title: titles[key], items: items.filter((item) => item.group === key) }))

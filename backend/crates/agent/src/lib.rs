@@ -18,6 +18,7 @@ mod http;
 mod links;
 mod messages;
 mod observation_queries;
+mod region_queries;
 mod option_queries;
 mod orchestrator;
 mod pricing;

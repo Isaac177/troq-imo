@@ -7,7 +7,7 @@ import { createServerI18n } from '@mungini/i18n/server';
 import { ownerUrl, siteUrl } from '@/env';
 import { currentCity, currentLanguage } from '@/services/guest/context.server';
 import { servedCities, servedLanguages } from '@/services/guest/discovery.server';
-import { getPublicProduct } from '@/services/guest/offers.server';
+import { getCategoryTree } from '@/services/guest/listings.server';
 import { buildFooter } from '@/services/guest/footer.server';
 import { buildCategories } from '@/utils/layout/categories';
 import './globals.css';
@@ -23,9 +23,9 @@ type RootLayoutProps = {
 
 export default async function RootLayout({ children }: RootLayoutProps) {
   const [language, city] = await Promise.all([currentLanguage(), currentCity()]);
-  const [cities, languages, product] = await Promise.all([servedCities(), servedLanguages(), getPublicProduct(city)]);
+  const [cities, languages, tree] = await Promise.all([servedCities(), servedLanguages(), getCategoryTree(city, language)]);
   const appName = createServerI18n(language).t('appName');
-  const categories = buildCategories(product, language);
+  const categories = buildCategories(tree);
   const data = { cities, languages, city, categories, ownerUrl };
   const footer = buildFooter(language, city, categories, cities);
 

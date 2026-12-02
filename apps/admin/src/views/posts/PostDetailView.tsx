@@ -15,7 +15,7 @@ export default function PostDetailView() {
       <Button asChild variant="ghost" size="sm" className="self-start"><Link to="/posts"><ArrowLeft aria-hidden="true" />{t('backToPosts')}</Link></Button>
       <Section
         title={page.title || t('title')}
-        description={post ? review.labels.kind(post.offerKind) : undefined}
+        description={post ? review.labels.kind(post.listingType) : undefined}
         actions={post ? <div className="flex flex-wrap items-center gap-2"><RecordNumber value={post.recordNumber} /><StatusDot tone={postTone(post.status)} label={review.labels.status(post.status)} /></div> : undefined}
       >
         {review.notice ? <p role="status" className="text-label text-muted-foreground">{review.notice}</p> : null}

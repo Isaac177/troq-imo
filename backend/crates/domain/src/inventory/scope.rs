@@ -36,6 +36,7 @@ pub async fn owner_property(
     let property = load(pool, property_id).await?;
     actor.ensure_city(property.city)?;
     actor.ensure_owner_scope(permission, &property.owner_id, &property.id)?;
+    crate::properties::module_gate::require(pool, &property.id, crate::properties::module_gate::RESERVATIONS).await?;
     Ok(property)
 }
 
@@ -43,6 +44,7 @@ pub async fn admin_property(pool: &PgPool, actor: &Actor, property_id: &str) -> 
     actor.require_platform(PROPERTIES_MODERATE)?;
     let property = load(pool, property_id).await?;
     actor.ensure_city(property.city)?;
+    crate::properties::module_gate::require(pool, &property.id, crate::properties::module_gate::RESERVATIONS).await?;
     Ok(property)
 }
 

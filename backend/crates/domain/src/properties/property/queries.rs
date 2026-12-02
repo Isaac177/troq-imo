@@ -9,7 +9,7 @@ use super::validation::ValidatedProperty;
 use crate::properties::facts::property_facts_sql;
 use crate::properties::http::like_pattern;
 
-const BASE_COLUMNS: &str = r#"p.id, p.record_number AS record_seq, p."operatorId" AS operator_id, p.city_id AS city, p.timezone, p.status,
+const BASE_COLUMNS: &str = r#"p.id, p.record_number AS record_seq, p."operatorId" AS operator_id, p.city_id AS city, p.category_id, p.timezone, p.status,
     p."publishedRevision" AS published_revision, p."nameEn" AS name_en, p."nameFr" AS name_fr,
     p."descriptionEn" AS description_en, p."descriptionFr" AS description_fr, p."addressLine" AS address_line,
     p.latitude::float8 AS latitude, p.longitude::float8 AS longitude, p.neighborhood,
@@ -168,11 +168,11 @@ pub async fn insert(
             property_type, area_sqm, plot_area_sqm, bedrooms, bathrooms, rooms, document_type,
             furnished_state, parking_spaces, floor_number, total_floors, year_built, building_condition,
             water_supply, electricity_supply, has_guard, has_fence, has_camera, fenced_plot, road_access,
-            distance_to_main_road_m, available_from, deposit_months, minimum_lease_months, record_number)
+            distance_to_main_road_m, available_from, deposit_months, minimum_lease_months, record_number, category_id)
            VALUES ($1, $2, $3, $4, 'DRAFT', $5, $6, $7, $8, $9, $10::float8::numeric, $11::float8::numeric,
             $12, $13::jsonb, $14, $15, $16, $17, $18, $19, $20, $21::float8::numeric, $22::float8::numeric,
             $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40,
-            $41::text::date, $42, $43, $44)"#,
+            $41::text::date, $42, $43, $44, $45)"#,
     )
     .bind(property_id)
     .bind(city.code())
@@ -218,6 +218,7 @@ pub async fn insert(
     .bind(input.fields.deposit_months)
     .bind(input.fields.minimum_lease_months)
     .bind(issued.value)
+    .bind(&input.category_id)
     .execute(&mut **tx)
     .await?;
     Ok(())

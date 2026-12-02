@@ -24,15 +24,11 @@ export const useRangeInputs = (minParam: string, maxParam: string, range: FacetR
     if (debouncedMin !== urlMin || debouncedMax !== urlMax) params.setRange(minParam, maxParam, debouncedMin, debouncedMax);
   }, [debouncedMin, debouncedMax]);
 
-  const peak = Math.max(1, ...range.buckets.map((bucket) => bucket.count));
-  const bars = range.buckets.map((bucket) => ({ key: `${bucket.from}`, height: Math.max(4, Math.round((bucket.count / peak) * 100)), empty: bucket.count === 0 }));
-
   return {
     min,
     max,
     setMin,
     setMax,
-    bars,
     placeholderMin: range.min != null ? format(Math.floor(range.min)) : '',
     placeholderMax: range.max != null ? format(Math.ceil(range.max)) : '',
   };

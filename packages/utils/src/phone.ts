@@ -30,3 +30,9 @@ export const digitsOf = (value: string): string => value.replace(/\D/g, '');
 export const nationalOf = (country: PhoneCountry, value: string): string => digitsOf(value).slice(country.dial.length);
 
 export const toE164 = (digits: string): string => (digits ? `+${digits}` : '');
+
+export const isDialCodeOnly = (value: string): boolean => {
+  const digits = digitsOf(value);
+  const country = countryFromDigits(digits);
+  return country !== null && nationalOf(country, value) === '';
+};

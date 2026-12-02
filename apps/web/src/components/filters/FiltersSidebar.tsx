@@ -4,12 +4,11 @@ import { Button } from '@mungini/ui-web';
 import FiltersPanel from '@/components/filters/FiltersPanel';
 import { useFilterLabels } from '@/hooks/filters/useFilterLabels';
 import { useFilterParams } from '@/hooks/filters/useFilterParams';
-import type { OfferFacets } from '@/types/filters/filters';
-import type { CategoryItem } from '@/types/layout/header';
+import type { ListingFacets } from '@/types/filters/filters';
 
-type Props = { facets: OfferFacets; categories: CategoryItem[]; hidden: string[] };
+type Props = { facets: ListingFacets };
 
-export default function FiltersSidebar({ facets, categories, hidden }: Props) {
+export default function FiltersSidebar({ facets }: Props) {
   const labels = useFilterLabels();
   const params = useFilterParams();
 
@@ -23,7 +22,7 @@ export default function FiltersSidebar({ facets, categories, hidden }: Props) {
           </Button>
         ) : null}
       </div>
-      <FiltersPanel facets={facets} categories={categories} hidden={hidden} />
+      <FiltersPanel facets={facets} />
     </aside>
   );
 }

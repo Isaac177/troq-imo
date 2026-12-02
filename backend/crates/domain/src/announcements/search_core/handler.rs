@@ -20,7 +20,7 @@ type Pairs = std::result::Result<Query<Vec<(String, String)>>, QueryRejection>;
     get, path = "/api/public/listings", operation_id = "public_listings_search", tag = "listings",
     params(
         ("q" = Option<String>, Query), ("type" = Option<String>, Query), ("category" = Option<String>, Query),
-        ("region" = Option<String>, Query), ("price_min" = Option<i64>, Query), ("price_max" = Option<i64>, Query),
+        ("region" = Option<String>, Query), ("seller" = Option<String>, Query), ("price_min" = Option<i64>, Query), ("price_max" = Option<i64>, Query),
         ("sort" = Option<String>, Query), ("page" = Option<u32>, Query), ("pageSize" = Option<u32>, Query),
         ("lat" = Option<f64>, Query), ("lon" = Option<f64>, Query), ("radius_km" = Option<f64>, Query),
         ("lang" = Option<String>, Query)

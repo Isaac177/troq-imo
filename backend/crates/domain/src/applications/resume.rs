@@ -42,6 +42,29 @@ pub async fn can_view_resume(pool: &PgPool, actor_owner_id: Option<&str>, resume
     })
 }
 
+pub async fn viewer_access(kernel: &Kernel, actor: &Actor, resume_listing_id: &str) -> Result<ResumeAccess> {
+    let ids: Vec<String> = actor.access.owner_ids.iter().map(|id| id.as_str().to_string()).collect();
+    let viewer: Option<String> = sqlx::query_scalar(
+        "SELECT id FROM owners WHERE id = ANY($1) AND kind = 'BUSINESS' AND status = 'ACTIVE' ORDER BY id LIMIT 1",
+    )
+    .bind(ids)
+    .fetch_optional(kernel.db.pool())
+    .await?;
+    let owner_row: Option<String> = sqlx::query_scalar("SELECT owner_id FROM listings WHERE id = $1")
+        .bind(resume_listing_id)
+        .fetch_optional(kernel.db.pool())
+        .await?;
+    if let Some(owner) = owner_row.as_deref().filter(|owner| actor.access.is_member_of(owner)) {
+        let access = can_view_resume(kernel.db.pool(), Some(owner), resume_listing_id).await?;
+        return Ok(access);
+    }
+    let Some(viewer) = viewer else {
+        return Ok(ResumeAccess { contact: false, cv: false });
+    };
+    record_resume_view(kernel, actor, &viewer, resume_listing_id).await?;
+    can_view_resume(kernel.db.pool(), Some(&viewer), resume_listing_id).await
+}
+
 pub async fn record_resume_view(kernel: &Kernel, actor: &Actor, owner_id: &str, resume_listing_id: &str) -> Result<()> {
     if !actor.access.is_member_of(owner_id) {
         return Ok(());

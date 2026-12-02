@@ -18,6 +18,8 @@ pub struct RequestCity(pub City);
 
 pub struct RequestId(pub String);
 
+pub struct OptionalActor(pub Option<Actor>);
+
 #[async_trait]
 impl<S> FromRequestParts<S> for RequestCity
 where
@@ -103,5 +105,20 @@ where
             city_access,
             access,
         })
+    }
+}
+
+#[async_trait]
+impl<S> FromRequestParts<S> for OptionalActor
+where
+    S: KernelState + Send + Sync,
+{
+    type Rejection = Error;
+
+    async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self> {
+        if parts.headers.get(axum::http::header::AUTHORIZATION).is_none() {
+            return Ok(Self(None));
+        }
+        Ok(Self(Actor::from_request_parts(parts, state).await.ok()))
     }
 }

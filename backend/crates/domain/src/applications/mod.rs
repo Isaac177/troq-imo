@@ -27,7 +27,7 @@ use kernel::KernelState;
 use utoipa::OpenApi;
 
 pub use jobs::{anonymise_cvs, remind_stale};
-pub use resume::{can_view_resume, record_resume_view};
+pub use resume::{can_view_resume, record_resume_view, viewer_access};
 pub use types::ResumeAccess;
 
 const BODY_LIMIT: usize = 5 * 1024 * 1024;

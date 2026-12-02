@@ -5,6 +5,9 @@ pub mod messages;
 mod queries;
 pub mod rules;
 mod service;
+mod settings_handler;
+mod settings_service;
+pub mod settings_types;
 mod trust_handler;
 mod trust_queries;
 mod trust_service;
@@ -15,7 +18,7 @@ pub mod types;
 pub use service::{ensure_report_reason_exists, evaluate, run_submit_checks, validated_report_reason};
 pub use types::{Flag, Outcome};
 
-use axum::routing::{get, post};
+use axum::routing::{get, post, put};
 use axum::Router;
 use kernel::KernelState;
 use utoipa::OpenApi;
@@ -38,17 +41,21 @@ where
         .route("/trust/owners/:owner_id/strikes", post(trust_handler::strike_add::<S>))
         .route("/trust/owners/:owner_id/limit", post(trust_handler::limit::<S>))
         .route("/trust/strikes/:strike_id/revoke", post(trust_handler::strike_revoke::<S>))
+        .route("/moderation/settings", get(settings_handler::list::<S>))
+        .route("/moderation/settings/:key", put(settings_handler::update::<S>))
 }
 
 #[derive(OpenApi)]
 #[openapi(
     paths(
         trust_handler::get, trust_handler::events, trust_handler::verification, trust_handler::strike_add,
-        trust_handler::strike_revoke, trust_handler::limit, trust_handler::reasons
+        trust_handler::strike_revoke, trust_handler::limit, trust_handler::reasons,
+        settings_handler::list, settings_handler::update
     ),
     components(schemas(
         trust_types::TrustView, trust_types::TrustEventView, trust_types::VerificationInput, trust_types::StrikeInput,
-        trust_types::LimitInput, trust_types::RevokeInput, trust_types::ReportReasonView
+        trust_types::LimitInput, trust_types::RevokeInput, trust_types::ReportReasonView,
+        settings_types::SettingView, settings_types::SettingInput
     ))
 )]
 struct Doc;

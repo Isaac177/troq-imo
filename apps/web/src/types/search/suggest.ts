@@ -1,6 +1,6 @@
 import type { components } from '@mungini/api';
 
-export type OfferSuggestions = components['schemas']['OfferSuggestions'];
+export type ListingSuggestions = components['schemas']['SuggestResponse'];
 
 export type SuggestionItem = {
   id: string;

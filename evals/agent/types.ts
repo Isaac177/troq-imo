@@ -1,4 +1,4 @@
-export type FactName = 'offerKind' | 'price' | 'areaSqm' | 'plotAreaSqm' | 'bedrooms' | 'bathrooms' | 'rooms' | 'documentType';
+export type FactName = 'listingType' | 'price' | 'areaSqm' | 'plotAreaSqm' | 'bedrooms' | 'bathrooms' | 'rooms' | 'documentType';
 
 export type Expectation = {
   statuses: string[];
@@ -30,7 +30,7 @@ export type EvalCase = {
 export type ObservedPost = {
   id: string;
   status: string;
-  offerKind: string;
+  listingType: string;
   price: string;
   titleEn: string;
   titleFr: string;

@@ -17,6 +17,7 @@ mod events;
 mod facts;
 mod http;
 mod messages;
+pub mod module_gate;
 mod property;
 mod revisions;
 mod routes;

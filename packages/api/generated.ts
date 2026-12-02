@@ -447,6 +447,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_application_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/attribute-groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_attribute_groups_list"];
+        put?: never;
+        post: operations["admin_attribute_groups_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/attribute-groups/{groupId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["admin_attribute_groups_retire"];
+        options?: never;
+        head?: never;
+        patch: operations["admin_attribute_groups_update"];
+        trace?: never;
+    };
+    "/api/admin/attributes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_attributes_list"];
+        put?: never;
+        post: operations["admin_attributes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/attributes/{attributeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_attributes_get"];
+        put?: never;
+        post?: never;
+        delete: operations["admin_attributes_retire"];
+        options?: never;
+        head?: never;
+        patch: operations["admin_attributes_update"];
+        trace?: never;
+    };
     "/api/admin/blocks": {
         parameters: {
             query?: never;
@@ -607,6 +687,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_categories_list"];
+        put?: never;
+        post: operations["admin_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/categories/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["admin_categories_reorder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/categories/{categoryId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_categories_get"];
+        put?: never;
+        post?: never;
+        delete: operations["admin_categories_retire"];
+        options?: never;
+        head?: never;
+        patch: operations["admin_categories_update"];
+        trace?: never;
+    };
+    "/api/admin/categories/{categoryId}/attributes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_category_attributes_list"];
+        put?: never;
+        post: operations["admin_category_attributes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/categories/{categoryId}/cities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["admin_categories_cities"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/categories/{categoryId}/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_category_rules_list"];
+        put?: never;
+        post: operations["admin_category_rules_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/categories/{categoryId}/schema": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_category_schema"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/category-attributes/{mountId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["admin_category_attributes_delete"];
+        options?: never;
+        head?: never;
+        patch: operations["admin_category_attributes_update"];
+        trace?: never;
+    };
+    "/api/admin/category-rules/{ruleId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["admin_category_rules_delete"];
+        options?: never;
+        head?: never;
+        patch: operations["admin_category_rules_update"];
+        trace?: never;
+    };
     "/api/admin/chat/conversations": {
         parameters: {
             query?: never;
@@ -749,6 +973,38 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/admin/cities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_cities_list"];
+        put?: never;
+        post: operations["admin_cities_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/cities/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_cities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admin_cities_update"];
         trace?: never;
     };
     "/api/admin/claims": {
@@ -1199,14 +1455,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/listings/queue": {
+    "/api/admin/listing-reports": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["admin_listing_queue"];
+        get: operations["admin_offer_reports_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1215,23 +1471,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/listings/{revisionId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["admin_listing_revision_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/listings/{revisionId}/decision": {
+    "/api/admin/listing-reports/{reportId}/decide": {
         parameters: {
             query?: never;
             header?: never;
@@ -1240,7 +1480,119 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["admin_listing_decide"];
+        post: operations["admin_offer_reports_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_offers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/listings/bulk-decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_offers_bulk_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/listings/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_offers_summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/listings/{listingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_offers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/listings/{listingId}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_offers_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/listings/{listingId}/revisions/{revisionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_offer_revision_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/listings/{listingId}/revisions/{revisionId}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_offer_revision_decide"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1256,6 +1608,38 @@ export interface paths {
         };
         get: operations["admin_property_media_content"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/moderation/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_moderation_settings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/moderation/settings/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["admin_moderation_setting_update"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1375,23 +1759,23 @@ export interface paths {
         patch: operations["admin_offer_kinds_update"];
         trace?: never;
     };
-    "/api/admin/offer-reports": {
+    "/api/admin/option-sets": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["admin_offer_reports_list"];
+        get: operations["admin_option_sets_list"];
         put?: never;
-        post?: never;
+        post: operations["admin_option_sets_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/admin/offer-reports/{reportId}/decide": {
+    "/api/admin/option-sets/{key}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1400,30 +1784,30 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["admin_offer_reports_decide"];
-        delete?: never;
+        post?: never;
+        delete: operations["admin_option_sets_retire"];
         options?: never;
         head?: never;
-        patch?: never;
+        patch: operations["admin_option_sets_update"];
         trace?: never;
     };
-    "/api/admin/offers": {
+    "/api/admin/option-sets/{key}/options": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["admin_offers_list"];
+        get: operations["admin_options_list"];
         put?: never;
-        post?: never;
+        post: operations["admin_options_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/admin/offers/bulk-decision": {
+    "/api/admin/option-sets/{key}/options/import": {
         parameters: {
             query?: never;
             header?: never;
@@ -1432,46 +1816,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["admin_offers_bulk_decide"];
+        post: operations["admin_options_import"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/admin/offers/summary": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["admin_offers_summary"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/offers/{offerId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["admin_offers_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/offers/{offerId}/decide": {
+    "/api/admin/options/{optionId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1480,43 +1832,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["admin_offers_decide"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/offers/{offerId}/revisions/{revisionId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["admin_offer_revision_get"];
-        put?: never;
         post?: never;
-        delete?: never;
+        delete: operations["admin_options_retire"];
         options?: never;
         head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/offers/{offerId}/revisions/{revisionId}/decide": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["admin_offer_revision_decide"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
+        patch: operations["admin_options_update"];
         trace?: never;
     };
     "/api/admin/owner-applications": {
@@ -1693,6 +2013,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["admin_plans_update"];
+        trace?: never;
+    };
+    "/api/admin/plans/{planId}/category-limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_plan_category_limits_list"];
+        put: operations["admin_plan_category_limits_replace"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/admin/properties": {
@@ -1999,6 +2335,54 @@ export interface paths {
         patch: operations["admin_inventory_unit_types_update"];
         trace?: never;
     };
+    "/api/admin/property-revisions/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_listing_queue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/property-revisions/{revisionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_listing_revision_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/property-revisions/{revisionId}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_listing_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/property-types": {
         parameters: {
             query?: never;
@@ -2061,6 +2445,38 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/admin/regions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_regions_list"];
+        put?: never;
+        post: operations["admin_regions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/regions/{regionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_regions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admin_regions_update"];
         trace?: never;
     };
     "/api/admin/reports/summary": {
@@ -2319,6 +2735,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/trust/owners/{ownerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_trust_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trust/owners/{ownerId}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_trust_events"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trust/owners/{ownerId}/limit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_trust_limit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trust/owners/{ownerId}/strikes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_trust_strike_add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trust/owners/{ownerId}/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_trust_verification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trust/strikes/{strikeId}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin_trust_strike_revoke"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/users": {
         parameters: {
             query?: never;
@@ -2425,6 +2937,54 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["amendments_decline"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guest_application_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/applications/{applicationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guest_application_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/applications/{applicationId}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guest_application_withdraw"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2735,6 +3295,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/guest/listings/{listingId}/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guest_application_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/listings/{listingId}/contact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guest_offer_contact_reveal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/listings/{listingId}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guest_offer_report_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/listings/{listingId}/thread": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guest_offer_thread_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/listings/{listingId}/thread/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guest_offer_thread_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/listings/{listingId}/threads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guest_offer_thread_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/guest/notification-preferences": {
         parameters: {
             query?: never;
@@ -2809,86 +3465,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["notifications_guest_mark_read"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/guest/offers/{offerId}/contact": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["guest_offer_contact_reveal"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/guest/offers/{offerId}/reports": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["guest_offer_report_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/guest/offers/{offerId}/thread": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["guest_offer_thread_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/guest/offers/{offerId}/thread/messages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["guest_offer_thread_send"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/guest/offers/{offerId}/threads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["guest_offer_thread_start"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4207,6 +4783,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/listings/{listingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/media/{mediaId}/content": {
         parameters: {
             query?: never;
@@ -4319,22 +4911,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/owner/offers/{offerId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offer_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/owner/offers/{offerId}/analytics": {
         parameters: {
             query?: never;
@@ -4415,6 +4991,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/owners/{ownerId}/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_application_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/applications/{applicationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_application_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/applications/{applicationId}/cv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_application_cv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/applications/{applicationId}/message": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_application_message"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/applications/{applicationId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_application_status"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/owners/{ownerId}/contact": {
         parameters: {
             query?: never;
@@ -4458,6 +5114,390 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["owner_invitation_revoke"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offers_list"];
+        put?: never;
+        post: operations["owner_offers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/kind-availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offers_kind_availability"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["owner_offers_update"];
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/contact-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_contact_count"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_media_list"];
+        put?: never;
+        post: operations["owner_offer_media_add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/media/from-property": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_media_attach"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/media/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_media_reorder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/media/{mediaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["owner_offer_media_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["owner_offer_media_update"];
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offers_pause"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offers_readiness"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offers_remove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/renew": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offers_renew"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offers_resume"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_revisions_list"];
+        put?: never;
+        post: operations["owner_offer_revisions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/revisions/{revisionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_revisions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["owner_offer_revisions_update"];
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/revisions/{revisionId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_revisions_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/revisions/{revisionId}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_revision_media_add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/revisions/{revisionId}/media/from-property": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_revision_media_attach"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/revisions/{revisionId}/media/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_revision_media_reorder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/revisions/{revisionId}/media/{mediaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["owner_offer_revision_media_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["owner_offer_revision_media_update"];
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offers_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/threads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_threads_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/threads/{threadId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_offer_thread_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/listings/{listingId}/threads/{threadId}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["owner_offer_thread_send"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -4575,390 +5615,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/owner/owners/{ownerId}/offers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offers_list"];
-        put?: never;
-        post: operations["owner_offers_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/kind-availability": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offers_kind_availability"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offers_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["owner_offers_update"];
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/contact-count": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offer_contact_count"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/media": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offer_media_list"];
-        put?: never;
-        post: operations["owner_offer_media_add"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/media/from-property": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offer_media_attach"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/media/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offer_media_reorder"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/media/{mediaId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["owner_offer_media_remove"];
-        options?: never;
-        head?: never;
-        patch: operations["owner_offer_media_update"];
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/pause": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offers_pause"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/readiness": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offers_readiness"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/remove": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offers_remove"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/renew": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offers_renew"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/resume": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offers_resume"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offer_revisions_list"];
-        put?: never;
-        post: operations["owner_offer_revisions_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offer_revisions_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["owner_offer_revisions_update"];
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offer_revisions_cancel"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offer_revision_media_add"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media/from-property": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offer_revision_media_attach"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offer_revision_media_reorder"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/revisions/{revisionId}/media/{mediaId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["owner_offer_revision_media_remove"];
-        options?: never;
-        head?: never;
-        patch: operations["owner_offer_revision_media_update"];
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/submit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offers_submit"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/threads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offer_threads_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/threads/{threadId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["owner_offer_thread_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/owner/owners/{ownerId}/offers/{offerId}/threads/{threadId}/messages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["owner_offer_thread_send"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/owner/owners/{ownerId}/payout-account": {
         parameters: {
             query?: never;
@@ -5023,6 +5679,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/owner/owners/{ownerId}/plan/category-usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_plan_category_usage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/owner/owners/{ownerId}/plans": {
         parameters: {
             query?: never;
@@ -5047,6 +5719,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["owner_property_grants_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/resumes/{listingId}/sharing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_resume_sharing_get"];
+        put: operations["owner_resume_sharing_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/owner/owners/{ownerId}/resumes/{listingId}/views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["owner_resume_views"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6159,6 +6863,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_categories_tree"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/categories/{categoryId}/schema": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_category_schema"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/cities": {
         parameters: {
             query?: never;
@@ -6335,6 +7071,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_listings_search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/listings/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_listings_facets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/listings/suggest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_listings_suggest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/listings/{listingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_offers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/media/{mediaId}/content": {
         parameters: {
             query?: never;
@@ -6367,70 +7167,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/public/offers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["public_offers_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/public/offers/facets": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["public_offers_facets"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/public/offers/suggest": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["public_offers_suggest"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/public/offers/{offerId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["public_offers_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/public/offers/{offerId}/engagement": {
         parameters: {
             query?: never;
@@ -6441,6 +7177,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["public_offer_engagement_record"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/option-sets/{key}/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_option_set_options"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -6607,6 +7359,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/regions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["regions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/report-reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report_reasons_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/search/catalog": {
         parameters: {
             query?: never;
@@ -6715,6 +7499,20 @@ export interface components {
             note?: string | null;
             reasonCode: string;
         };
+        AdminApplicationItem: {
+            applicantName: string;
+            applicantUserId: string;
+            cityId: string;
+            createdAt: string;
+            employerName: string;
+            id: string;
+            listingId: string;
+            listingTitleEn: string;
+            listingTitleFr: string;
+            ownerId: string;
+            status: string;
+            statusChangedAt: string;
+        };
         AdminApplicationView: {
             applicantEmail?: string | null;
             applicantName?: string | null;
@@ -6758,17 +7556,87 @@ export interface components {
             state: string;
             version: number;
         };
+        AdminCategoryDetail: components["schemas"]["AdminCategoryItem"] & {
+            effectiveRules: components["schemas"]["RulesView"];
+            ownRules: components["schemas"]["OwnRulesView"];
+            translations: components["schemas"]["CategoryTranslationView"][];
+        };
+        AdminCategoryItem: {
+            childCount: number;
+            cities: string[];
+            icon: string;
+            id: string;
+            level: number;
+            name: string;
+            parentId?: string | null;
+            path: string;
+            position: number;
+            slug: string;
+            status: string;
+            version: number;
+        };
+        AdminCityView: {
+            active: boolean;
+            bounds?: null | components["schemas"]["BoundsView"];
+            centerLat?: number | null;
+            centerLon?: number | null;
+            code: string;
+            countryCode: string;
+            defaultLanguage: string;
+            launchedAt?: string | null;
+            loaded: boolean;
+            nameEn: string;
+            nameFr: string;
+            position: number;
+            timezone: string;
+        };
+        AdminDefinitionDetail: components["schemas"]["AdminDefinitionItem"] & {
+            mountCount: number;
+            translations: components["schemas"]["AttributeTranslation"][];
+        };
+        AdminDefinitionItem: {
+            aiHint?: string | null;
+            dependsOnKey?: string | null;
+            fact: boolean;
+            filterable: string;
+            groupKey: string;
+            id: string;
+            key: string;
+            label: string;
+            max?: number | null;
+            maxLength?: number | null;
+            min?: number | null;
+            optionSetKey?: string | null;
+            pattern?: string | null;
+            position: number;
+            searchableWeight: number;
+            sensitive: boolean;
+            sortable: boolean;
+            status: string;
+            step?: number | null;
+            unit?: string | null;
+            valueType: string;
+            version: number;
+        };
         AdminEvidenceContent: {
             contentBase64: string;
             fileName: string;
             mimeType: string;
         };
+        AdminGroupView: {
+            id: string;
+            key: string;
+            label: string;
+            position: number;
+            status: string;
+            translations: components["schemas"]["GroupTranslation"][];
+        };
         AdminKindSummary: {
             changesRequested: number;
             draft: number;
             expired: number;
+            listingType: string;
             live: number;
-            offerKind: string;
             paused: number;
             pending: number;
             rejected: number;
@@ -6794,14 +7662,18 @@ export interface components {
             photos: components["schemas"]["OfferPhotoView"][];
         };
         AdminOfferItem: {
+            categoryId?: string | null;
+            categoryNameEn?: string | null;
+            categoryNameFr?: string | null;
+            categoryPath?: string | null;
             city: string;
             coverPhotoUrl?: string | null;
             createdAt: string;
             expiresAt?: string | null;
             id: string;
+            listingType?: string | null;
+            moderationFlags: Record<string, never>;
             moderationReasonCode?: string | null;
-            neighborhood: string;
-            offerKind: string;
             openReports: number;
             ownerId: string;
             ownerName: string;
@@ -6810,16 +7682,14 @@ export interface components {
             pendingRevisionId?: string | null;
             pendingRevisionVersion?: number | null;
             photoCount: number;
-            price?: string | null;
-            priceOnRequest: boolean;
-            pricePeriod: string;
+            price: components["schemas"]["PriceView"];
             propertyId?: string | null;
             propertyNameEn: string;
             propertyNameFr: string;
-            propertyType?: string | null;
             publishedAt?: string | null;
             recordNumber: string;
             status: string;
+            title: string;
             titleEn: string;
             titleFr: string;
             updatedAt: string;
@@ -6833,7 +7703,7 @@ export interface components {
             status: string;
         };
         AdminOffersSummary: {
-            byKind: components["schemas"]["AdminKindSummary"][];
+            byListingType: components["schemas"]["AdminKindSummary"][];
             byStatus: components["schemas"]["AdminStatusCount"][];
             reportsOpen: number;
         };
@@ -6841,6 +7711,24 @@ export interface components {
             caseType: string;
             reason: string;
             reservationId: string;
+        };
+        AdminOptionItem: {
+            code: string;
+            id: string;
+            label: string;
+            labels: components["schemas"]["OptionLabel"][];
+            meta: Record<string, never>;
+            parentCode?: string | null;
+            parentSetKey?: string | null;
+            position: number;
+            status: string;
+        };
+        AdminOptionSetItem: {
+            id: string;
+            key: string;
+            optionCount: number;
+            status: string;
+            version: number;
         };
         AdminOwnerView: {
             cityId: string;
@@ -6879,7 +7767,22 @@ export interface components {
             updatedAt: string;
             version: number;
         };
+        AdminRegionView: {
+            active: boolean;
+            aliases: string[];
+            centroidLat?: number | null;
+            centroidLon?: number | null;
+            cityCode: string;
+            id: string;
+            level: string;
+            nameEn: string;
+            nameFr: string;
+            parentId?: string | null;
+            position: number;
+            slug: string;
+        };
         AdminReportItem: {
+            categoryId?: string | null;
             createdAt: string;
             id: string;
             note: string;
@@ -7474,6 +8377,19 @@ export interface components {
             questionId: string;
             values?: string[];
         };
+        ApplicationActionView: {
+            chatConversationId?: string | null;
+            id: string;
+            status: string;
+        };
+        ApplicationEventView: {
+            actorSide: string;
+            createdAt: string;
+            fromStatus?: string | null;
+            id: string;
+            note?: string | null;
+            toStatus: string;
+        };
         ApplicationFilter: {
             page: number | null;
             pageSize: number | null;
@@ -7483,6 +8399,25 @@ export interface components {
         ApplicationInput: {
             displayName: string;
             kind: string;
+        };
+        ApplicationRow: {
+            applicantName: string;
+            applicantUserId: string;
+            chatConversationId?: string | null;
+            cityId: string;
+            coverMessage: string;
+            createdAt: string;
+            cvFileName?: string | null;
+            hasCv: boolean;
+            id: string;
+            listingId: string;
+            listingTitleEn: string;
+            listingTitleFr: string;
+            ownerId: string;
+            resumeListingId?: string | null;
+            status: string;
+            statusChangedAt: string;
+            statusNote?: string | null;
         };
         ApplicationView: {
             applicantUserId: string;
@@ -7498,6 +8433,11 @@ export interface components {
             recordNumber: string;
             status: string;
             submittedAt?: string | null;
+        };
+        ApplyInput: {
+            coverMessage?: string | null;
+            cv?: null | components["schemas"]["CvInput"];
+            resumeListingId?: string | null;
         };
         AssignCaseInput: {
             assigneeUserId?: string | null;
@@ -7532,6 +8472,39 @@ export interface components {
             fileName: string;
             id: string;
         };
+        AttributeTranslation: {
+            help?: string | null;
+            label: string;
+            locale: string;
+        };
+        AttributeView: {
+            aiHint?: string | null;
+            cardPosition?: number | null;
+            dependsOnKey?: string | null;
+            fact: boolean;
+            filterPosition?: number | null;
+            filterable: string;
+            groupKey: string;
+            help?: string | null;
+            key: string;
+            label: string;
+            max?: number | null;
+            maxLength?: number | null;
+            min?: number | null;
+            optionSet?: string | null;
+            pattern?: string | null;
+            position: number;
+            required: string;
+            searchableWeight: number;
+            sensitive: boolean;
+            showOnCard: boolean;
+            showOnDetail: boolean;
+            sortable: boolean;
+            step?: number | null;
+            unit?: string | null;
+            valueType: string;
+            version: number;
+        };
         AvailabilityOptionView: {
             bookingMode: string;
             cancellation: components["schemas"]["CancellationView"];
@@ -7555,6 +8528,17 @@ export interface components {
         };
         BlockView: {
             blocked: boolean;
+        };
+        BoundsView: {
+            east: number;
+            north: number;
+            south: number;
+            west: number;
+        };
+        BreadcrumbView: {
+            id: string;
+            name: string;
+            slug: string;
         };
         BulkDecisionInput: {
             decision: string;
@@ -7668,6 +8652,14 @@ export interface components {
             reservationId: string;
             state: string;
         };
+        CardAttribute: {
+            display?: string | null;
+            key: string;
+            label: string;
+            unit?: string | null;
+            value: Record<string, never>;
+            valueType: string;
+        };
         CaseAssignee: {
             email?: string | null;
             name?: string | null;
@@ -7699,6 +8691,67 @@ export interface components {
             nameEn: string;
             nameFr: string;
             sortOrder?: number | null;
+        };
+        CategoryLimitInput: {
+            activeLimit?: number | null;
+            categoryId: string;
+            weight: number;
+        };
+        CategoryLimitsSaved: {
+            count: number;
+            planId: string;
+            version: number;
+        };
+        CategoryNode: {
+            children: components["schemas"]["CategoryNode"][];
+            icon: string;
+            id: string;
+            level: number;
+            listingCount: number;
+            name: string;
+            parentId?: string | null;
+            path: string;
+            position: number;
+            shortName?: string | null;
+            slug: string;
+        };
+        CategorySuggestion: {
+            id: string;
+            label: string;
+            listingCount: number;
+            path: string;
+        };
+        CategoryTranslationInput: {
+            description?: string | null;
+            locale: string;
+            name: string;
+            seoDescription?: string | null;
+            seoTitle?: string | null;
+            shortName?: string | null;
+        };
+        CategoryTranslationView: {
+            description?: string | null;
+            locale: string;
+            name: string;
+            seoDescription?: string | null;
+            seoTitle?: string | null;
+            shortName?: string | null;
+        };
+        CategoryUsageItem: {
+            activeLimit?: number | null;
+            categoryId: string;
+            categoryPath: string;
+            listings: number;
+            nameEn?: string | null;
+            nameFr?: string | null;
+            used: number;
+            weight: number;
+        };
+        CategoryUsageView: {
+            items: components["schemas"]["CategoryUsageItem"][];
+            limit: number;
+            planCode: string;
+            used: number;
         };
         CategoryView: {
             active: boolean;
@@ -7772,6 +8825,10 @@ export interface components {
         };
         CityFigures: components["schemas"]["DashboardFigures"] & {
             city: string;
+        };
+        CityToggleInput: {
+            cityCode: string;
+            enabled: boolean;
         };
         CityView: {
             code: string;
@@ -7910,6 +8967,49 @@ export interface components {
             startDate: string;
             unitTypeId: string;
         };
+        CreateCategoryInput: {
+            icon?: string | null;
+            parentId?: string | null;
+            position?: number | null;
+            rules?: components["schemas"]["RuleFields"];
+            slug: string;
+            status?: string | null;
+            translations: components["schemas"]["CategoryTranslationInput"][];
+        };
+        CreateCityInput: {
+            active?: boolean | null;
+            bounds?: null | components["schemas"]["BoundsView"];
+            centerLat?: number | null;
+            centerLon?: number | null;
+            code: string;
+            countryCode: string;
+            defaultLanguage?: string | null;
+            nameEn: string;
+            nameFr: string;
+            position?: number | null;
+            timezone: string;
+        };
+        CreateDefinitionInput: {
+            aiHint?: string | null;
+            dependsOnKey?: string | null;
+            fact?: boolean | null;
+            filterable?: string | null;
+            groupKey: string;
+            key: string;
+            max?: number | null;
+            maxLength?: number | null;
+            min?: number | null;
+            optionSetKey?: string | null;
+            pattern?: string | null;
+            position?: number | null;
+            searchableWeight?: number | null;
+            sensitive?: boolean | null;
+            sortable?: boolean | null;
+            step?: number | null;
+            translations: components["schemas"]["AttributeTranslation"][];
+            unit?: string | null;
+            valueType: string;
+        };
         CreateDraftInput: {
             form: Record<string, never>;
             ownerId: string;
@@ -7917,35 +9017,40 @@ export interface components {
         CreateFeedTokenInput: {
             propertyId: string;
         };
+        CreateGroupInput: {
+            key: string;
+            position?: number | null;
+            translations: components["schemas"]["GroupTranslation"][];
+        };
         CreateInvitation: {
             email: string;
             permissions: string[];
         };
+        CreateMountInput: {
+            attributeKey?: string | null;
+            cardPosition?: number | null;
+            excluded?: boolean | null;
+            filterPosition?: number | null;
+            groupKey?: string | null;
+            overrides?: Record<string, never> | null;
+            position?: number | null;
+            required?: string | null;
+            showOnCard?: boolean | null;
+            showOnDetail?: boolean | null;
+        };
         CreateOfferInput: {
-            addressLine?: string;
-            amenities?: string[];
-            areaSqm?: number | null;
-            bathrooms?: number | null;
-            bedrooms?: number | null;
-            descriptionEn?: string;
-            descriptionFr?: string;
-            documentType?: string | null;
-            houseRulesEn?: string;
-            houseRulesFr?: string;
-            latitude?: number | null;
-            longitude?: number | null;
-            neighborhood?: string;
-            offerKind: string;
-            petsPolicy?: string | null;
-            plotAreaSqm?: number | null;
-            price?: string;
-            priceOnRequest?: boolean;
+            attributes?: Record<string, never>;
+            categoryId: string;
+            description?: string;
+            listingType: string;
+            location?: null | components["schemas"]["LocationInput"];
+            locationPrecision?: string | null;
+            price?: components["schemas"]["PriceInput"];
             propertyId?: string | null;
-            propertyType?: string | null;
-            rooms?: number | null;
-            smokingPolicy?: string | null;
-            titleEn?: string;
-            titleFr?: string;
+            regionId?: string | null;
+            sourceLocale: string;
+            title?: string;
+            translations?: components["schemas"]["TranslationInput"][];
         };
         CreateOfferReportInput: {
             note?: string;
@@ -7953,6 +9058,17 @@ export interface components {
         };
         CreateOfferRevisionInput: {
             expectedOfferVersion?: number | null;
+        };
+        CreateOptionInput: {
+            code: string;
+            labels: components["schemas"]["OptionLabel"][];
+            meta?: Record<string, never> | null;
+            parentCode?: string | null;
+            parentSetKey?: string | null;
+            position?: number | null;
+        };
+        CreateOptionSetInput: {
+            key: string;
         };
         CreatePlanInput: {
             bookingMode?: string;
@@ -7983,6 +9099,7 @@ export interface components {
             bathrooms?: number | null;
             bedrooms?: number | null;
             buildingCondition?: string | null;
+            categoryId?: string | null;
             depositMonths?: number | null;
             descriptionEn?: string;
             descriptionFr?: string;
@@ -8019,17 +9136,31 @@ export interface components {
             waterSupply?: string | null;
             yearBuilt?: number | null;
         };
+        CreateRegionInput: {
+            active?: boolean | null;
+            aliases?: string[] | null;
+            centroidLat?: number | null;
+            centroidLon?: number | null;
+            cityCode: string;
+            level: string;
+            nameEn: string;
+            nameFr: string;
+            parentId?: string | null;
+            position?: number | null;
+            slug: string;
+        };
         CreateRevision: {
             content?: null | components["schemas"]["ListingContent"];
         };
         CreateRuleInput: {
-            adjustmentType: string;
-            amount: string;
-            endDate?: string | null;
-            idempotencyKey?: string | null;
-            priority: number;
-            startDate?: string | null;
-            weekdays: number[];
+            action?: string | null;
+            labels?: components["schemas"]["RuleLabel"][] | null;
+            locale?: string | null;
+            maxValue?: number | null;
+            minValue?: number | null;
+            position?: number | null;
+            ruleType: string;
+            valueText?: string | null;
         };
         CreateSavedSearch: {
             alertConsent?: boolean;
@@ -8101,11 +9232,26 @@ export interface components {
             toppedUp30d: string;
             totalBalance: string;
         };
+        CrumbView: {
+            id: string;
+            name: string;
+            slug: string;
+        };
         CurrentRate: {
             configured: boolean;
             effectiveFrom?: string | null;
             ownerId: string;
             rateBps: number;
+        };
+        CvInput: {
+            content: string;
+            fileName: string;
+            mimeType: string;
+        };
+        CvLink: {
+            expiresInSeconds: number;
+            fileName: string;
+            url: string;
         };
         DashboardDay: {
             bookings: number;
@@ -8327,11 +9473,59 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_AdminCategoryDetail: {
+            data: components["schemas"]["AdminCategoryItem"] & {
+                effectiveRules: components["schemas"]["RulesView"];
+                ownRules: components["schemas"]["OwnRulesView"];
+                translations: components["schemas"]["CategoryTranslationView"][];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AdminCityView: {
+            data: {
+                active: boolean;
+                bounds?: null | components["schemas"]["BoundsView"];
+                centerLat?: number | null;
+                centerLon?: number | null;
+                code: string;
+                countryCode: string;
+                defaultLanguage: string;
+                launchedAt?: string | null;
+                loaded: boolean;
+                nameEn: string;
+                nameFr: string;
+                position: number;
+                timezone: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AdminDefinitionDetail: {
+            data: components["schemas"]["AdminDefinitionItem"] & {
+                mountCount: number;
+                translations: components["schemas"]["AttributeTranslation"][];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_AdminEvidenceContent: {
             data: {
                 contentBase64: string;
                 fileName: string;
                 mimeType: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AdminGroupView: {
+            data: {
+                id: string;
+                key: string;
+                label: string;
+                position: number;
+                status: string;
+                translations: components["schemas"]["GroupTranslation"][];
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -8346,9 +9540,35 @@ export interface components {
         };
         Envelope_AdminOffersSummary: {
             data: {
-                byKind: components["schemas"]["AdminKindSummary"][];
+                byListingType: components["schemas"]["AdminKindSummary"][];
                 byStatus: components["schemas"]["AdminStatusCount"][];
                 reportsOpen: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AdminOptionItem: {
+            data: {
+                code: string;
+                id: string;
+                label: string;
+                labels: components["schemas"]["OptionLabel"][];
+                meta: Record<string, never>;
+                parentCode?: string | null;
+                parentSetKey?: string | null;
+                position: number;
+                status: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AdminOptionSetItem: {
+            data: {
+                id: string;
+                key: string;
+                optionCount: number;
+                status: string;
+                version: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -8364,6 +9584,24 @@ export interface components {
             data: components["schemas"]["PropertyView"] & {
                 ownerName: string;
                 ownerStatus: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_AdminRegionView: {
+            data: {
+                active: boolean;
+                aliases: string[];
+                centroidLat?: number | null;
+                centroidLon?: number | null;
+                cityCode: string;
+                id: string;
+                level: string;
+                nameEn: string;
+                nameFr: string;
+                parentId?: string | null;
+                position: number;
+                slug: string;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -8674,6 +9912,15 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_ApplicationActionView: {
+            data: {
+                chatConversationId?: string | null;
+                id: string;
+                status: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_ApplicationView: {
             data: {
                 applicantUserId: string;
@@ -8828,6 +10075,25 @@ export interface components {
             data: {
                 permissions: components["schemas"]["PermissionView"][];
                 presets: components["schemas"]["PresetView"][];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_CategoryLimitsSaved: {
+            data: {
+                count: number;
+                planId: string;
+                version: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_CategoryUsageView: {
+            data: {
+                items: components["schemas"]["CategoryUsageItem"][];
+                limit: number;
+                planCode: string;
+                used: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -9005,6 +10271,15 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_CvLink: {
+            data: {
+                expiresInSeconds: number;
+                fileName: string;
+                url: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_DashboardFigures: {
             data: {
                 bookings: number;
@@ -9122,6 +10397,13 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_FacetResponse: {
+            data: {
+                filters: components["schemas"]["FacetFilter"][];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_FavoriteState: {
             data: {
                 count: number;
@@ -9155,6 +10437,14 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_GuestApplicationDetail: {
+            data: {
+                application: components["schemas"]["ApplicationRow"];
+                events: components["schemas"]["ApplicationEventView"][];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_GuestItem: {
             data: {
                 activeBookings: number;
@@ -9176,6 +10466,14 @@ export interface components {
         Envelope_ImageView: {
             data: {
                 url?: string | null;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_ImportResult: {
+            data: {
+                created: number;
+                updated: number;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -9286,6 +10584,25 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_MountView: {
+            data: {
+                attributeKey?: string | null;
+                cardPosition?: number | null;
+                categoryId: string;
+                excluded: boolean;
+                filterPosition?: number | null;
+                groupKey?: string | null;
+                id: string;
+                label: string;
+                overrides: Record<string, never>;
+                position: number;
+                required: string;
+                showOnCard: boolean;
+                showOnDetail: boolean;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_MyReservationsPage: {
             data: {
                 counts: components["schemas"]["MyReservationCounts"];
@@ -9314,34 +10631,6 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
-        Envelope_OfferFacets: {
-            data: {
-                amenities: components["schemas"]["FacetAmenity"][];
-                area: components["schemas"]["FacetRange"];
-                bathrooms: components["schemas"]["FacetThreshold"][];
-                bedrooms: components["schemas"]["FacetThreshold"][];
-                condition: components["schemas"]["FacetOption"][];
-                documentType: components["schemas"]["FacetOption"][];
-                electricity: components["schemas"]["FacetOption"][];
-                flags: components["schemas"]["FacetFlag"][];
-                furnished: components["schemas"]["FacetOption"][];
-                neighborhood: components["schemas"]["FacetOption"][];
-                offerKind: components["schemas"]["FacetOption"][];
-                parking: components["schemas"]["FacetThreshold"][];
-                pets: components["schemas"]["FacetOption"][];
-                plotArea: components["schemas"]["FacetRange"];
-                postedWithin: components["schemas"]["FacetThreshold"][];
-                price: components["schemas"]["FacetRange"];
-                propertyType: components["schemas"]["FacetOption"][];
-                roadAccess: components["schemas"]["FacetOption"][];
-                rooms: components["schemas"]["FacetThreshold"][];
-                smoking: components["schemas"]["FacetOption"][];
-                total: number;
-                water: components["schemas"]["FacetOption"][];
-            };
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
         Envelope_OfferKindView: {
             data: {
                 active: boolean;
@@ -9366,16 +10655,22 @@ export interface components {
             data: {
                 altEn: string;
                 altFr: string;
+                cardUrl?: string | null;
                 createdAt: string;
                 fileName: string;
+                height?: number | null;
                 id: string;
                 isCover: boolean;
                 mimeType: string;
                 offerId: string;
                 position: number;
+                processingStatus: string;
                 sizeBytes: number;
+                srcset: string;
                 status: string;
+                thumbnailUrl?: string | null;
                 url?: string | null;
+                width?: number | null;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -9395,62 +10690,47 @@ export interface components {
         };
         Envelope_OfferOwnerView: {
             data: {
-                addressLine: string;
-                amenities: string[];
-                areaSqm?: number | null;
-                bathrooms?: number | null;
-                bedrooms?: number | null;
+                attributes: Record<string, never>;
+                categoryId?: string | null;
+                categoryPath?: string | null;
                 city: string;
                 conflictingOfferId?: string | null;
                 conflictingOfferKind?: string | null;
                 conflictingOfferStatus?: string | null;
                 contactCount: number;
+                contactMode?: string | null;
                 coverPhotoUrl?: string | null;
                 createdAt: string;
-                descriptionEn: string;
-                descriptionFr: string;
-                documentType?: string | null;
-                effectiveAreaSqm?: number | null;
-                effectiveBathrooms?: number | null;
-                effectiveBedrooms?: number | null;
-                effectiveDocumentType?: string | null;
-                effectivePlotAreaSqm?: number | null;
-                effectiveRooms?: number | null;
+                description: string;
                 expiresAt?: string | null;
-                houseRulesEn: string;
-                houseRulesFr: string;
                 id: string;
-                latitude?: number | null;
-                longitude?: number | null;
+                listingType?: string | null;
+                location?: null | components["schemas"]["LocationView"];
+                locationPrecision?: string | null;
                 moderationGuidance?: string | null;
                 moderationReasonCode?: string | null;
-                neighborhood: string;
-                offerKind: string;
                 ownerId: string;
                 pausedAt?: string | null;
                 pendingRevisionCreatedAt?: string | null;
                 pendingRevisionId?: string | null;
                 pendingRevisionVersion?: number | null;
-                petsPolicy?: string | null;
                 photoCount: number;
-                plotAreaSqm?: number | null;
-                price?: string | null;
-                priceOnRequest: boolean;
-                pricePeriod: string;
+                price: components["schemas"]["PriceView"];
                 propertyId?: string | null;
                 propertyNameEn?: string | null;
                 propertyNameFr?: string | null;
-                propertyType?: string | null;
                 publishedAt?: string | null;
                 recordNumber: string;
+                regionId?: string | null;
+                regionNameEn?: string | null;
+                regionNameFr?: string | null;
                 reminderSentAt?: string | null;
                 removedAt?: string | null;
-                rooms?: number | null;
-                smokingPolicy?: string | null;
+                sourceLocale?: string | null;
                 standalone: boolean;
                 status: string;
-                titleEn: string;
-                titleFr: string;
+                title: string;
+                translations: components["schemas"]["TranslationView"][];
                 updatedAt: string;
                 version: number;
             };
@@ -9505,54 +10785,32 @@ export interface components {
         };
         Envelope_OfferRevisionView: {
             data: {
-                addressLine: string;
-                amenities: string[];
-                areaSqm?: number | null;
-                bathrooms?: number | null;
-                bedrooms?: number | null;
+                attributes: Record<string, never>;
+                categoryId?: string | null;
                 createdAt: string;
                 decidedAt?: string | null;
                 decidedByUserId?: string | null;
                 decisionGuidance?: string | null;
                 decisionReasonCode?: string | null;
-                descriptionEn: string;
-                descriptionFr: string;
-                documentType?: string | null;
-                houseRulesEn: string;
-                houseRulesFr: string;
+                description: string;
                 id: string;
-                latitude?: number | null;
-                longitude?: number | null;
-                neighborhood: string;
+                listingType?: string | null;
+                location?: null | components["schemas"]["LocationView"];
+                locationPrecision?: string | null;
                 offerId: string;
-                offerKind: string;
-                petsPolicy?: string | null;
                 photos: components["schemas"]["OfferRevisionPhotoView"][];
-                plotAreaSqm?: number | null;
-                price?: string | null;
-                priceOnRequest: boolean;
-                pricePeriod: string;
+                price: components["schemas"]["PriceView"];
                 propertyId?: string | null;
-                propertyType?: string | null;
                 proposedByUserId: string;
                 recordNumber: string;
-                rooms?: number | null;
-                smokingPolicy?: string | null;
+                regionId?: string | null;
+                sourceLocale?: string | null;
                 status: string;
                 submittedAt?: string | null;
-                titleEn: string;
-                titleFr: string;
+                title: string;
+                translations: components["schemas"]["TranslationView"][];
                 updatedAt: string;
                 version: number;
-            };
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_OfferSuggestions: {
-            data: {
-                neighborhoods: components["schemas"]["SuggestNeighborhood"][];
-                offers: components["schemas"]["SuggestOffer"][];
-                propertyTypes: components["schemas"]["SuggestType"][];
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -9676,6 +10934,23 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_OwnerApplicationDetail: {
+            data: {
+                application: components["schemas"]["ApplicationRow"];
+                events: components["schemas"]["ApplicationEventView"][];
+                resume?: null | components["schemas"]["ResumeSummary"];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_OwnerApplicationList: {
+            data: {
+                applications: components["schemas"]["Page_OwnerApplicationItem"];
+                totals: components["schemas"]["StatusCount"][];
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_OwnerContact: {
             data: {
                 guestContactEmail: string;
@@ -9768,6 +11043,29 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_AdminApplicationItem: {
+            data: {
+                items: {
+                    applicantName: string;
+                    applicantUserId: string;
+                    cityId: string;
+                    createdAt: string;
+                    employerName: string;
+                    id: string;
+                    listingId: string;
+                    listingTitleEn: string;
+                    listingTitleFr: string;
+                    ownerId: string;
+                    status: string;
+                    statusChangedAt: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_AdminApplicationView: {
             data: {
                 items: {
@@ -9825,6 +11123,80 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_AdminCityView: {
+            data: {
+                items: {
+                    active: boolean;
+                    bounds?: null | components["schemas"]["BoundsView"];
+                    centerLat?: number | null;
+                    centerLon?: number | null;
+                    code: string;
+                    countryCode: string;
+                    defaultLanguage: string;
+                    launchedAt?: string | null;
+                    loaded: boolean;
+                    nameEn: string;
+                    nameFr: string;
+                    position: number;
+                    timezone: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AdminDefinitionItem: {
+            data: {
+                items: {
+                    aiHint?: string | null;
+                    dependsOnKey?: string | null;
+                    fact: boolean;
+                    filterable: string;
+                    groupKey: string;
+                    id: string;
+                    key: string;
+                    label: string;
+                    max?: number | null;
+                    maxLength?: number | null;
+                    min?: number | null;
+                    optionSetKey?: string | null;
+                    pattern?: string | null;
+                    position: number;
+                    searchableWeight: number;
+                    sensitive: boolean;
+                    sortable: boolean;
+                    status: string;
+                    step?: number | null;
+                    unit?: string | null;
+                    valueType: string;
+                    version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AdminGroupView: {
+            data: {
+                items: {
+                    id: string;
+                    key: string;
+                    label: string;
+                    position: number;
+                    status: string;
+                    translations: components["schemas"]["GroupTranslation"][];
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_AdminLedgerRow: {
             data: {
                 items: {
@@ -9851,14 +11223,18 @@ export interface components {
         Envelope_Page_AdminOfferItem: {
             data: {
                 items: {
+                    categoryId?: string | null;
+                    categoryNameEn?: string | null;
+                    categoryNameFr?: string | null;
+                    categoryPath?: string | null;
                     city: string;
                     coverPhotoUrl?: string | null;
                     createdAt: string;
                     expiresAt?: string | null;
                     id: string;
+                    listingType?: string | null;
+                    moderationFlags: Record<string, never>;
                     moderationReasonCode?: string | null;
-                    neighborhood: string;
-                    offerKind: string;
                     openReports: number;
                     ownerId: string;
                     ownerName: string;
@@ -9867,19 +11243,53 @@ export interface components {
                     pendingRevisionId?: string | null;
                     pendingRevisionVersion?: number | null;
                     photoCount: number;
-                    price?: string | null;
-                    priceOnRequest: boolean;
-                    pricePeriod: string;
+                    price: components["schemas"]["PriceView"];
                     propertyId?: string | null;
                     propertyNameEn: string;
                     propertyNameFr: string;
-                    propertyType?: string | null;
                     publishedAt?: string | null;
                     recordNumber: string;
                     status: string;
+                    title: string;
                     titleEn: string;
                     titleFr: string;
                     updatedAt: string;
+                    version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AdminOptionItem: {
+            data: {
+                items: {
+                    code: string;
+                    id: string;
+                    label: string;
+                    labels: components["schemas"]["OptionLabel"][];
+                    meta: Record<string, never>;
+                    parentCode?: string | null;
+                    parentSetKey?: string | null;
+                    position: number;
+                    status: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_AdminOptionSetItem: {
+            data: {
+                items: {
+                    id: string;
+                    key: string;
+                    optionCount: number;
+                    status: string;
                     version: number;
                 }[];
                 page: number;
@@ -9949,9 +11359,33 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_AdminRegionView: {
+            data: {
+                items: {
+                    active: boolean;
+                    aliases: string[];
+                    centroidLat?: number | null;
+                    centroidLon?: number | null;
+                    cityCode: string;
+                    id: string;
+                    level: string;
+                    nameEn: string;
+                    nameFr: string;
+                    parentId?: string | null;
+                    position: number;
+                    slug: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_AdminReportItem: {
             data: {
                 items: {
+                    categoryId?: string | null;
                     createdAt: string;
                     id: string;
                     note: string;
@@ -10532,6 +11966,28 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_GuestApplicationItem: {
+            data: {
+                items: {
+                    chatConversationId?: string | null;
+                    createdAt: string;
+                    employerName: string;
+                    id: string;
+                    listingId: string;
+                    listingTitleEn: string;
+                    listingTitleFr: string;
+                    resumeListingId?: string | null;
+                    status: string;
+                    statusChangedAt: string;
+                    statusNote?: string | null;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_GuestBooking: {
             data: {
                 items: {
@@ -10588,6 +12044,32 @@ export interface components {
                     ownerId: string;
                     permissions: string[];
                     status: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_ListingCard: {
+            data: {
+                items: {
+                    cardAttributes: components["schemas"]["CardAttribute"][];
+                    categoryId?: string | null;
+                    categoryPath?: string | null;
+                    cityCode: string;
+                    coverUrl?: string | null;
+                    distanceKm?: number | null;
+                    id: string;
+                    listingType?: string | null;
+                    price: components["schemas"]["PriceView"];
+                    publishedAt?: string | null;
+                    recordNumber: number;
+                    regionId?: string | null;
+                    regionName?: string | null;
+                    sellerBadge?: string | null;
+                    title: string;
                 }[];
                 page: number;
                 pageSize: number;
@@ -10718,16 +12200,22 @@ export interface components {
                 items: {
                     altEn: string;
                     altFr: string;
+                    cardUrl?: string | null;
                     createdAt: string;
                     fileName: string;
+                    height?: number | null;
                     id: string;
                     isCover: boolean;
                     mimeType: string;
                     offerId: string;
                     position: number;
+                    processingStatus: string;
                     sizeBytes: number;
+                    srcset: string;
                     status: string;
+                    thumbnailUrl?: string | null;
                     url?: string | null;
+                    width?: number | null;
                 }[];
                 page: number;
                 pageSize: number;
@@ -10739,62 +12227,47 @@ export interface components {
         Envelope_Page_OfferOwnerView: {
             data: {
                 items: {
-                    addressLine: string;
-                    amenities: string[];
-                    areaSqm?: number | null;
-                    bathrooms?: number | null;
-                    bedrooms?: number | null;
+                    attributes: Record<string, never>;
+                    categoryId?: string | null;
+                    categoryPath?: string | null;
                     city: string;
                     conflictingOfferId?: string | null;
                     conflictingOfferKind?: string | null;
                     conflictingOfferStatus?: string | null;
                     contactCount: number;
+                    contactMode?: string | null;
                     coverPhotoUrl?: string | null;
                     createdAt: string;
-                    descriptionEn: string;
-                    descriptionFr: string;
-                    documentType?: string | null;
-                    effectiveAreaSqm?: number | null;
-                    effectiveBathrooms?: number | null;
-                    effectiveBedrooms?: number | null;
-                    effectiveDocumentType?: string | null;
-                    effectivePlotAreaSqm?: number | null;
-                    effectiveRooms?: number | null;
+                    description: string;
                     expiresAt?: string | null;
-                    houseRulesEn: string;
-                    houseRulesFr: string;
                     id: string;
-                    latitude?: number | null;
-                    longitude?: number | null;
+                    listingType?: string | null;
+                    location?: null | components["schemas"]["LocationView"];
+                    locationPrecision?: string | null;
                     moderationGuidance?: string | null;
                     moderationReasonCode?: string | null;
-                    neighborhood: string;
-                    offerKind: string;
                     ownerId: string;
                     pausedAt?: string | null;
                     pendingRevisionCreatedAt?: string | null;
                     pendingRevisionId?: string | null;
                     pendingRevisionVersion?: number | null;
-                    petsPolicy?: string | null;
                     photoCount: number;
-                    plotAreaSqm?: number | null;
-                    price?: string | null;
-                    priceOnRequest: boolean;
-                    pricePeriod: string;
+                    price: components["schemas"]["PriceView"];
                     propertyId?: string | null;
                     propertyNameEn?: string | null;
                     propertyNameFr?: string | null;
-                    propertyType?: string | null;
                     publishedAt?: string | null;
                     recordNumber: string;
+                    regionId?: string | null;
+                    regionNameEn?: string | null;
+                    regionNameFr?: string | null;
                     reminderSentAt?: string | null;
                     removedAt?: string | null;
-                    rooms?: number | null;
-                    smokingPolicy?: string | null;
+                    sourceLocale?: string | null;
                     standalone: boolean;
                     status: string;
-                    titleEn: string;
-                    titleFr: string;
+                    title: string;
+                    translations: components["schemas"]["TranslationView"][];
                     updatedAt: string;
                     version: number;
                 }[];
@@ -10808,23 +12281,22 @@ export interface components {
         Envelope_Page_OfferRevisionSummaryView: {
             data: {
                 items: {
+                    categoryId?: string | null;
                     createdAt: string;
                     decidedAt?: string | null;
                     decidedByUserId?: string | null;
                     decisionGuidance?: string | null;
                     decisionReasonCode?: string | null;
                     id: string;
+                    listingType?: string | null;
                     offerId: string;
                     photoCount: number;
-                    price?: string | null;
-                    priceOnRequest: boolean;
-                    pricePeriod: string;
+                    price: components["schemas"]["PriceView"];
                     proposedByUserId: string;
                     recordNumber: string;
                     status: string;
                     submittedAt?: string | null;
-                    titleEn: string;
-                    titleFr: string;
+                    title: string;
                     updatedAt: string;
                     version: number;
                 }[];
@@ -10896,6 +12368,22 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_OptionView: {
+            data: {
+                items: {
+                    code: string;
+                    label: string;
+                    meta: Record<string, never>;
+                    parentCode?: string | null;
+                    position: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_OwnerFigures: {
             data: {
                 items: (components["schemas"]["DashboardFigures"] & {
@@ -10929,6 +12417,23 @@ export interface components {
                 items: (components["schemas"]["ReviewView"] & {
                     guestName?: string | null;
                 })[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_PlanCategoryLimitView: {
+            data: {
+                items: {
+                    activeLimit?: number | null;
+                    categoryId: string;
+                    categoryPath: string;
+                    nameEn?: string | null;
+                    nameFr?: string | null;
+                    weight: number;
+                }[];
                 page: number;
                 pageSize: number;
                 total: number;
@@ -11057,6 +12562,7 @@ export interface components {
                     bathrooms?: number | null;
                     bedrooms?: number | null;
                     buildingCondition?: string | null;
+                    categoryId: string;
                     checkInFrom?: string | null;
                     checkInUntil?: string | null;
                     checkOutBy?: string | null;
@@ -11115,43 +12621,6 @@ export interface components {
                     version: number;
                     waterSupply?: string | null;
                     yearBuilt?: number | null;
-                }[];
-                page: number;
-                pageSize: number;
-                total: number;
-            };
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_Page_PublicOfferItem: {
-            data: {
-                items: {
-                    amenities: components["schemas"]["PublicAmenityView"][];
-                    areaSqm?: number | null;
-                    availableFrom?: string | null;
-                    bedrooms?: number | null;
-                    city: string;
-                    coverPhotoUrl?: string | null;
-                    descriptionEn: string;
-                    descriptionFr: string;
-                    furnishedState?: string | null;
-                    id: string;
-                    latitude?: number | null;
-                    longitude?: number | null;
-                    neighborhood: string;
-                    offerKind: string;
-                    parkingSpaces?: number | null;
-                    plotAreaSqm?: number | null;
-                    price?: string | null;
-                    priceOnRequest: boolean;
-                    pricePeriod: string;
-                    propertyNameEn: string;
-                    propertyNameFr: string;
-                    propertyType?: string | null;
-                    publishedAt?: string | null;
-                    recordNumber: string;
-                    titleEn: string;
-                    titleFr: string;
                 }[];
                 page: number;
                 pageSize: number;
@@ -11258,6 +12727,21 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_ResumeViewItem: {
+            data: {
+                items: {
+                    employerName: string;
+                    employerOwnerId: string;
+                    id: string;
+                    viewedAt: string;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_ReviewView: {
             data: {
                 items: {
@@ -11307,14 +12791,18 @@ export interface components {
         Envelope_Page_RuleView: {
             data: {
                 items: {
-                    adjustmentType: string;
-                    amount: string;
-                    endDate?: string | null;
+                    action: string;
+                    categoryId: string;
                     id: string;
-                    priority: number;
-                    ratePlanId: string;
-                    startDate?: string | null;
-                    weekdays: number[];
+                    inherited: boolean;
+                    labels: components["schemas"]["RuleLabel"][];
+                    locale?: string | null;
+                    maxValue?: number | null;
+                    minValue?: number | null;
+                    position: number;
+                    ruleType: string;
+                    status: string;
+                    valueText?: string | null;
                 }[];
                 page: number;
                 pageSize: number;
@@ -11455,6 +12943,28 @@ export interface components {
                     unitTypeCount: number;
                     updatedAt: string;
                     version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Page_TrustEventView: {
+            data: {
+                items: {
+                    createdAt: string;
+                    createdBy?: string | null;
+                    expiresAt?: string | null;
+                    id: string;
+                    kind: string;
+                    level?: string | null;
+                    listingId?: string | null;
+                    note: string;
+                    ownerId: string;
+                    reasonCode?: string | null;
+                    revokedAt?: string | null;
                 }[];
                 page: number;
                 pageSize: number;
@@ -11762,6 +13272,7 @@ export interface components {
                 bathrooms?: number | null;
                 bedrooms?: number | null;
                 buildingCondition?: string | null;
+                categoryId: string;
                 checkInFrom?: string | null;
                 checkInUntil?: string | null;
                 checkOutBy?: string | null;
@@ -11824,61 +13335,32 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
-        Envelope_PublicOfferDetail: {
+        Envelope_PublicListingDetail: {
             data: {
-                amenities: components["schemas"]["PublicAmenityView"][];
-                areaSqm?: number | null;
-                availableFrom?: string | null;
-                bathrooms?: number | null;
-                bedrooms?: number | null;
-                buildingCondition?: string | null;
+                attributes: components["schemas"]["PublicAttributeView"][];
+                category: components["schemas"]["PublicCategoryView"];
                 city: string;
                 contactMask?: string | null;
-                depositMonths?: number | null;
-                descriptionEn: string;
-                descriptionFr: string;
-                distanceToMainRoadM?: number | null;
-                documentType?: string | null;
-                electricitySupply?: string | null;
+                contactMode?: string | null;
+                description: string;
                 expiresAt?: string | null;
-                fencedPlot?: boolean | null;
-                floorNumber?: number | null;
-                furnishedState?: string | null;
-                hasCamera?: boolean | null;
-                hasFence?: boolean | null;
-                hasGuard?: boolean | null;
-                houseRulesEn: string;
-                houseRulesFr: string;
+                groups: components["schemas"]["PublicGroupView"][];
                 id: string;
-                latitude?: number | null;
-                longitude?: number | null;
-                minimumLeaseMonths?: number | null;
-                neighborhood: string;
-                offerKind: string;
-                ownerDisplayName: string;
-                ownerId: string;
-                ownerSince?: string | null;
-                ownerVerified: boolean;
-                parkingSpaces?: number | null;
-                petsPolicy?: string | null;
+                language: string;
+                listingType?: string | null;
+                location?: null | components["schemas"]["LocationView"];
+                locationPrecision?: string | null;
                 photos: components["schemas"]["OfferPhotoView"][];
-                plotAreaSqm?: number | null;
-                price?: string | null;
-                priceOnRequest: boolean;
-                pricePeriod: string;
-                propertyNameEn: string;
-                propertyNameFr: string;
-                propertyType?: string | null;
+                price: components["schemas"]["PriceView"];
                 publishedAt?: string | null;
                 recordNumber: string;
-                roadAccess?: string | null;
-                rooms?: number | null;
-                smokingPolicy?: string | null;
-                titleEn: string;
-                titleFr: string;
-                totalFloors?: number | null;
-                waterSupply?: string | null;
-                yearBuilt?: number | null;
+                region?: null | components["schemas"]["PublicRegionRef"];
+                resumeAccess?: null | components["schemas"]["ResumeAccess"];
+                seller: components["schemas"]["SellerBadgeView"];
+                status: string;
+                title: string;
+                translatedFrom?: string | null;
+                translationsAvailable: string[];
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -12016,14 +13498,18 @@ export interface components {
         };
         Envelope_RuleView: {
             data: {
-                adjustmentType: string;
-                amount: string;
-                endDate?: string | null;
+                action: string;
+                categoryId: string;
                 id: string;
-                priority: number;
-                ratePlanId: string;
-                startDate?: string | null;
-                weekdays: number[];
+                inherited: boolean;
+                labels: components["schemas"]["RuleLabel"][];
+                locale?: string | null;
+                maxValue?: number | null;
+                minValue?: number | null;
+                position: number;
+                ruleType: string;
+                status: string;
+                valueText?: string | null;
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -12049,6 +13535,18 @@ export interface components {
                 createdAt: string;
                 id: string;
                 parameters: unknown;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_SchemaView: {
+            data: {
+                attributes: components["schemas"]["AttributeView"][];
+                category: components["schemas"]["SchemaCategoryView"];
+                groups: components["schemas"]["GroupView"][];
+                optionSets: {
+                    [key: string]: components["schemas"]["OptionView"][];
+                };
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -12095,6 +13593,15 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_SettingView: {
+            data: {
+                key: string;
+                updatedAt: string;
+                value: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_SettingsView: {
             data: {
                 city: string;
@@ -12128,6 +13635,15 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_SharingView: {
+            data: {
+                listingId: string;
+                shareContact: boolean;
+                shareCv: boolean;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_StatementRow: {
             data: {
                 body: string;
@@ -12153,6 +13669,15 @@ export interface components {
                 priceCdf: number;
                 status: string;
                 version: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_SuggestResponse: {
+            data: {
+                categories: components["schemas"]["CategorySuggestion"][];
+                regions: components["schemas"]["RegionSuggestion"][];
+                terms: components["schemas"]["TermSuggestion"][];
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -12229,6 +13754,19 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_TrustView: {
+            data: {
+                activeStrikes: number;
+                limitedUntil?: string | null;
+                ownerId: string;
+                responseRate?: number | null;
+                responseSample: number;
+                updatedAt: string;
+                verificationLevel: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_UnitTypeView: {
             data: {
                 accessibility: unknown;
@@ -12280,6 +13818,24 @@ export interface components {
         };
         Envelope_Value: {
             data: unknown;
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_AdminCategoryItem: {
+            data: {
+                childCount: number;
+                cities: string[];
+                icon: string;
+                id: string;
+                level: number;
+                name: string;
+                parentId?: string | null;
+                path: string;
+                position: number;
+                slug: string;
+                status: string;
+                version: number;
+            }[];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
@@ -12352,6 +13908,23 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Vec_CategoryNode: {
+            data: {
+                children: components["schemas"]["CategoryNode"][];
+                icon: string;
+                id: string;
+                level: number;
+                listingCount: number;
+                name: string;
+                parentId?: string | null;
+                path: string;
+                position: number;
+                shortName?: string | null;
+                slug: string;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Vec_CategoryView: {
             data: {
                 active: boolean;
@@ -12363,15 +13936,6 @@ export interface components {
                 sortOrder: number;
                 unitTypeCount: number;
                 updatedAt: string;
-            }[];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_Vec_CityView: {
-            data: {
-                code: string;
-                name: string;
-                timezone: string;
             }[];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -12418,20 +13982,45 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Vec_MountView: {
+            data: {
+                attributeKey?: string | null;
+                cardPosition?: number | null;
+                categoryId: string;
+                excluded: boolean;
+                filterPosition?: number | null;
+                groupKey?: string | null;
+                id: string;
+                label: string;
+                overrides: Record<string, never>;
+                position: number;
+                required: string;
+                showOnCard: boolean;
+                showOnDetail: boolean;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Vec_OfferMediaView: {
             data: {
                 altEn: string;
                 altFr: string;
+                cardUrl?: string | null;
                 createdAt: string;
                 fileName: string;
+                height?: number | null;
                 id: string;
                 isCover: boolean;
                 mimeType: string;
                 offerId: string;
                 position: number;
+                processingStatus: string;
                 sizeBytes: number;
+                srcset: string;
                 status: string;
+                thumbnailUrl?: string | null;
                 url?: string | null;
+                width?: number | null;
             }[];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -12489,6 +14078,57 @@ export interface components {
                 status: string;
                 updatedAt: string;
                 version: number;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_PublicCityView: {
+            data: {
+                bounds?: null | components["schemas"]["BoundsView"];
+                centerLat?: number | null;
+                centerLon?: number | null;
+                code: string;
+                countryCode: string;
+                defaultLanguage: string;
+                name: string;
+                nameEn: string;
+                nameFr: string;
+                timezone: string;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_PublicRegionView: {
+            data: {
+                centroidLat?: number | null;
+                centroidLon?: number | null;
+                cityCode: string;
+                id: string;
+                level: string;
+                name: string;
+                nameEn: string;
+                nameFr: string;
+                parentId?: string | null;
+                position: number;
+                slug: string;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_ReportReasonView: {
+            data: {
+                categoryPath?: string | null;
+                code: string;
+                position: number;
+            }[];
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_Vec_SettingView: {
+            data: {
+                key: string;
+                updatedAt: string;
+                value: number;
             }[];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -12574,43 +14214,23 @@ export interface components {
             mimeType: string;
             sizeBytes: number;
         };
-        FacetAmenity: {
-            code: string;
-            count: number;
-            groupCode: string;
-            groupNameEn: string;
-            groupNameFr: string;
-            icon: string;
-            nameEn: string;
-            nameFr: string;
-            selected: boolean;
-        };
-        FacetBucket: {
-            count: number;
-            from: number;
-            to: number;
-        };
-        FacetFlag: {
-            code: string;
-            count: number;
-            selected: boolean;
-        };
-        FacetOption: {
-            count: number;
-            selected: boolean;
-            value: string;
-        };
-        FacetRange: {
-            buckets: components["schemas"]["FacetBucket"][];
+        FacetFilter: {
+            key: string;
+            label: string;
             max?: number | null;
             min?: number | null;
-            selectedMax?: number | null;
-            selectedMin?: number | null;
+            options: components["schemas"]["FacetOption"][];
+            step?: number | null;
+            unit?: string | null;
+            widget: string;
         };
-        FacetThreshold: {
+        FacetOption: {
+            code: string;
             count: number;
-            selected: boolean;
-            value: number;
+            label: string;
+        };
+        FacetResponse: {
+            filters: components["schemas"]["FacetFilter"][];
         };
         FacetValue: {
             count: number;
@@ -12651,11 +14271,37 @@ export interface components {
         FundingInput: {
             fundedBy: string;
         };
+        GroupTranslation: {
+            label: string;
+            locale: string;
+        };
+        GroupView: {
+            key: string;
+            label: string;
+            position: number;
+        };
         GroupWrite: {
             active?: boolean | null;
             nameEn: string;
             nameFr: string;
             sortOrder?: number | null;
+        };
+        GuestApplicationDetail: {
+            application: components["schemas"]["ApplicationRow"];
+            events: components["schemas"]["ApplicationEventView"][];
+        };
+        GuestApplicationItem: {
+            chatConversationId?: string | null;
+            createdAt: string;
+            employerName: string;
+            id: string;
+            listingId: string;
+            listingTitleEn: string;
+            listingTitleFr: string;
+            resumeListingId?: string | null;
+            status: string;
+            statusChangedAt: string;
+            statusNote?: string | null;
         };
         GuestBooking: {
             checkIn?: string | null;
@@ -12715,6 +14361,23 @@ export interface components {
         ImageView: {
             url?: string | null;
         };
+        ImportOptionRow: {
+            code: string;
+            labels: {
+                [key: string]: string;
+            };
+            meta?: Record<string, never> | null;
+            parentCode?: string | null;
+            position?: number | null;
+        };
+        ImportOptionsInput: {
+            parentSetKey?: string | null;
+            rows: components["schemas"]["ImportOptionRow"][];
+        };
+        ImportResult: {
+            created: number;
+            updated: number;
+        };
         InventoryCalendarView: {
             blocks: components["schemas"]["CalendarBlock"][];
             from: string;
@@ -12767,9 +14430,30 @@ export interface components {
             action: string;
             expectedVersion: number;
         };
+        LimitInput: {
+            days?: number | null;
+            note?: string | null;
+        };
         LinkState: {
             deviceId: string;
             linked: boolean;
+        };
+        ListingCard: {
+            cardAttributes: components["schemas"]["CardAttribute"][];
+            categoryId?: string | null;
+            categoryPath?: string | null;
+            cityCode: string;
+            coverUrl?: string | null;
+            distanceKm?: number | null;
+            id: string;
+            listingType?: string | null;
+            price: components["schemas"]["PriceView"];
+            publishedAt?: string | null;
+            recordNumber: number;
+            regionId?: string | null;
+            regionName?: string | null;
+            sellerBadge?: string | null;
+            title: string;
         };
         ListingContent: {
             addressLine: string;
@@ -12821,6 +14505,14 @@ export interface components {
             guidance?: string | null;
             reasonCodes?: string[];
         };
+        LocationInput: {
+            lat: number;
+            lon: number;
+        };
+        LocationView: {
+            lat: number;
+            lon: number;
+        };
         LoginRequest: {
             identifier: string;
             password: string;
@@ -12855,6 +14547,9 @@ export interface components {
             permissions: string[];
             phone?: string | null;
             userId: string;
+        };
+        MessageInput: {
+            body: string;
         };
         MessageResponse: {
             message: string;
@@ -12902,6 +14597,21 @@ export interface components {
         ModerationInput: {
             expectedVersion: number;
             reasonCode?: string | null;
+        };
+        MountView: {
+            attributeKey?: string | null;
+            cardPosition?: number | null;
+            categoryId: string;
+            excluded: boolean;
+            filterPosition?: number | null;
+            groupKey?: string | null;
+            id: string;
+            label: string;
+            overrides: Record<string, never>;
+            position: number;
+            required: string;
+            showOnCard: boolean;
+            showOnDetail: boolean;
         };
         MoveUnitInput: {
             fromDate: string;
@@ -13009,30 +14719,6 @@ export interface components {
             guidance?: string | null;
             reasonCode?: string | null;
         };
-        OfferFacets: {
-            amenities: components["schemas"]["FacetAmenity"][];
-            area: components["schemas"]["FacetRange"];
-            bathrooms: components["schemas"]["FacetThreshold"][];
-            bedrooms: components["schemas"]["FacetThreshold"][];
-            condition: components["schemas"]["FacetOption"][];
-            documentType: components["schemas"]["FacetOption"][];
-            electricity: components["schemas"]["FacetOption"][];
-            flags: components["schemas"]["FacetFlag"][];
-            furnished: components["schemas"]["FacetOption"][];
-            neighborhood: components["schemas"]["FacetOption"][];
-            offerKind: components["schemas"]["FacetOption"][];
-            parking: components["schemas"]["FacetThreshold"][];
-            pets: components["schemas"]["FacetOption"][];
-            plotArea: components["schemas"]["FacetRange"];
-            postedWithin: components["schemas"]["FacetThreshold"][];
-            price: components["schemas"]["FacetRange"];
-            propertyType: components["schemas"]["FacetOption"][];
-            roadAccess: components["schemas"]["FacetOption"][];
-            rooms: components["schemas"]["FacetThreshold"][];
-            smoking: components["schemas"]["FacetOption"][];
-            total: number;
-            water: components["schemas"]["FacetOption"][];
-        };
         OfferKindInput: {
             active?: boolean | null;
             icon: string;
@@ -13055,16 +14741,22 @@ export interface components {
         OfferMediaView: {
             altEn: string;
             altFr: string;
+            cardUrl?: string | null;
             createdAt: string;
             fileName: string;
+            height?: number | null;
             id: string;
             isCover: boolean;
             mimeType: string;
             offerId: string;
             position: number;
+            processingStatus: string;
             sizeBytes: number;
+            srcset: string;
             status: string;
+            thumbnailUrl?: string | null;
             url?: string | null;
+            width?: number | null;
         };
         OfferMessageView: {
             body: string;
@@ -13076,72 +14768,63 @@ export interface components {
             threadId: string;
         };
         OfferOwnerView: {
-            addressLine: string;
-            amenities: string[];
-            areaSqm?: number | null;
-            bathrooms?: number | null;
-            bedrooms?: number | null;
+            attributes: Record<string, never>;
+            categoryId?: string | null;
+            categoryPath?: string | null;
             city: string;
             conflictingOfferId?: string | null;
             conflictingOfferKind?: string | null;
             conflictingOfferStatus?: string | null;
             contactCount: number;
+            contactMode?: string | null;
             coverPhotoUrl?: string | null;
             createdAt: string;
-            descriptionEn: string;
-            descriptionFr: string;
-            documentType?: string | null;
-            effectiveAreaSqm?: number | null;
-            effectiveBathrooms?: number | null;
-            effectiveBedrooms?: number | null;
-            effectiveDocumentType?: string | null;
-            effectivePlotAreaSqm?: number | null;
-            effectiveRooms?: number | null;
+            description: string;
             expiresAt?: string | null;
-            houseRulesEn: string;
-            houseRulesFr: string;
             id: string;
-            latitude?: number | null;
-            longitude?: number | null;
+            listingType?: string | null;
+            location?: null | components["schemas"]["LocationView"];
+            locationPrecision?: string | null;
             moderationGuidance?: string | null;
             moderationReasonCode?: string | null;
-            neighborhood: string;
-            offerKind: string;
             ownerId: string;
             pausedAt?: string | null;
             pendingRevisionCreatedAt?: string | null;
             pendingRevisionId?: string | null;
             pendingRevisionVersion?: number | null;
-            petsPolicy?: string | null;
             photoCount: number;
-            plotAreaSqm?: number | null;
-            price?: string | null;
-            priceOnRequest: boolean;
-            pricePeriod: string;
+            price: components["schemas"]["PriceView"];
             propertyId?: string | null;
             propertyNameEn?: string | null;
             propertyNameFr?: string | null;
-            propertyType?: string | null;
             publishedAt?: string | null;
             recordNumber: string;
+            regionId?: string | null;
+            regionNameEn?: string | null;
+            regionNameFr?: string | null;
             reminderSentAt?: string | null;
             removedAt?: string | null;
-            rooms?: number | null;
-            smokingPolicy?: string | null;
+            sourceLocale?: string | null;
             standalone: boolean;
             status: string;
-            titleEn: string;
-            titleFr: string;
+            title: string;
+            translations: components["schemas"]["TranslationView"][];
             updatedAt: string;
             version: number;
         };
         OfferPhotoView: {
+            alt: string;
             altEn: string;
             altFr: string;
+            cardUrl: string;
+            height?: number | null;
             id: string;
             isCover: boolean;
             position: number;
+            srcset: string;
+            thumbnailUrl: string;
             url: string;
+            width?: number | null;
         };
         OfferReadiness: {
             blocker?: string | null;
@@ -13180,71 +14863,52 @@ export interface components {
             url?: string | null;
         };
         OfferRevisionSummaryView: {
+            categoryId?: string | null;
             createdAt: string;
             decidedAt?: string | null;
             decidedByUserId?: string | null;
             decisionGuidance?: string | null;
             decisionReasonCode?: string | null;
             id: string;
+            listingType?: string | null;
             offerId: string;
             photoCount: number;
-            price?: string | null;
-            priceOnRequest: boolean;
-            pricePeriod: string;
+            price: components["schemas"]["PriceView"];
             proposedByUserId: string;
             recordNumber: string;
             status: string;
             submittedAt?: string | null;
-            titleEn: string;
-            titleFr: string;
+            title: string;
             updatedAt: string;
             version: number;
         };
         OfferRevisionView: {
-            addressLine: string;
-            amenities: string[];
-            areaSqm?: number | null;
-            bathrooms?: number | null;
-            bedrooms?: number | null;
+            attributes: Record<string, never>;
+            categoryId?: string | null;
             createdAt: string;
             decidedAt?: string | null;
             decidedByUserId?: string | null;
             decisionGuidance?: string | null;
             decisionReasonCode?: string | null;
-            descriptionEn: string;
-            descriptionFr: string;
-            documentType?: string | null;
-            houseRulesEn: string;
-            houseRulesFr: string;
+            description: string;
             id: string;
-            latitude?: number | null;
-            longitude?: number | null;
-            neighborhood: string;
+            listingType?: string | null;
+            location?: null | components["schemas"]["LocationView"];
+            locationPrecision?: string | null;
             offerId: string;
-            offerKind: string;
-            petsPolicy?: string | null;
             photos: components["schemas"]["OfferRevisionPhotoView"][];
-            plotAreaSqm?: number | null;
-            price?: string | null;
-            priceOnRequest: boolean;
-            pricePeriod: string;
+            price: components["schemas"]["PriceView"];
             propertyId?: string | null;
-            propertyType?: string | null;
             proposedByUserId: string;
             recordNumber: string;
-            rooms?: number | null;
-            smokingPolicy?: string | null;
+            regionId?: string | null;
+            sourceLocale?: string | null;
             status: string;
             submittedAt?: string | null;
-            titleEn: string;
-            titleFr: string;
+            title: string;
+            translations: components["schemas"]["TranslationView"][];
             updatedAt: string;
             version: number;
-        };
-        OfferSuggestions: {
-            neighborhoods: components["schemas"]["SuggestNeighborhood"][];
-            offers: components["schemas"]["SuggestOffer"][];
-            propertyTypes: components["schemas"]["SuggestType"][];
         };
         OfferThreadMessages: {
             messages: components["schemas"]["Page_OfferMessageView"];
@@ -13341,6 +15005,17 @@ export interface components {
             unitTypeName: string;
             version: number;
         };
+        OptionLabel: {
+            label: string;
+            locale: string;
+        };
+        OptionView: {
+            code: string;
+            label: string;
+            meta: Record<string, never>;
+            parentCode?: string | null;
+            position: number;
+        };
         Origin: {
             latitude: number;
             longitude: number;
@@ -13349,10 +15024,47 @@ export interface components {
             channel: string;
         };
         OverrideEffect: "ALLOW" | "DENY";
+        OwnRulesView: {
+            allowsWanted?: boolean | null;
+            contactMode?: string | null;
+            expiryDays?: number | null;
+            listingTypes?: string[] | null;
+            moderationLevel?: string | null;
+            photosMax?: number | null;
+            photosMin?: number | null;
+            priceModels?: string[] | null;
+            pricePeriods?: string[] | null;
+            sellerTypes?: string[] | null;
+            verticalModules?: string[] | null;
+        };
         OwnerAgreementView: {
             accepted: boolean;
             acceptedAt?: string | null;
             current?: null | components["schemas"]["AgreementView"];
+        };
+        OwnerApplicationDetail: {
+            application: components["schemas"]["ApplicationRow"];
+            events: components["schemas"]["ApplicationEventView"][];
+            resume?: null | components["schemas"]["ResumeSummary"];
+        };
+        OwnerApplicationItem: {
+            applicantName: string;
+            applicantUserId: string;
+            chatConversationId?: string | null;
+            coverPreview: string;
+            createdAt: string;
+            hasCv: boolean;
+            id: string;
+            listingId: string;
+            listingTitleEn: string;
+            listingTitleFr: string;
+            resumeListingId?: string | null;
+            status: string;
+            statusChangedAt: string;
+        };
+        OwnerApplicationList: {
+            applications: components["schemas"]["Page_OwnerApplicationItem"];
+            totals: components["schemas"]["StatusCount"][];
         };
         OwnerContact: {
             guestContactEmail: string;
@@ -13509,6 +15221,26 @@ export interface components {
             pageSize: number;
             total: number;
         };
+        Page_OwnerApplicationItem: {
+            items: {
+                applicantName: string;
+                applicantUserId: string;
+                chatConversationId?: string | null;
+                coverPreview: string;
+                createdAt: string;
+                hasCv: boolean;
+                id: string;
+                listingId: string;
+                listingTitleEn: string;
+                listingTitleFr: string;
+                resumeListingId?: string | null;
+                status: string;
+                statusChangedAt: string;
+            }[];
+            page: number;
+            pageSize: number;
+            total: number;
+        };
         Page_Timeline: {
             items: {
                 action: string;
@@ -13576,6 +15308,14 @@ export interface components {
             delegable: boolean;
             domain: string;
             name: string;
+        };
+        PlanCategoryLimitView: {
+            activeLimit?: number | null;
+            categoryId: string;
+            categoryPath: string;
+            nameEn?: string | null;
+            nameFr?: string | null;
+            weight: number;
         };
         PlanPaymentActionInput: {
             expectedVersion: number;
@@ -13660,6 +15400,13 @@ export interface components {
             amount: string;
             explanation: components["schemas"]["NightExplanation"];
         };
+        PriceInput: {
+            cdf?: string | null;
+            maxCdf?: string | null;
+            model?: string;
+            period?: string | null;
+            unit?: string | null;
+        };
         PricePreviewView: {
             currency: string;
             discount?: null | components["schemas"]["DiscountView"];
@@ -13676,6 +15423,13 @@ export interface components {
             max: string;
             median: string;
             min: string;
+        };
+        PriceView: {
+            cdf?: string | null;
+            maxCdf?: string | null;
+            model?: string | null;
+            period: string;
+            unit?: string | null;
         };
         ProductModules: {
             commissions: boolean;
@@ -13824,6 +15578,7 @@ export interface components {
             bathrooms?: number | null;
             bedrooms?: number | null;
             buildingCondition?: string | null;
+            categoryId: string;
             checkInFrom?: string | null;
             checkInUntil?: string | null;
             checkOutBy?: string | null;
@@ -13887,97 +15642,95 @@ export interface components {
             checkIn: string;
             checkOut: string;
         };
-        PublicAmenityView: {
+        PublicAttributeView: {
+            display: string;
+            fact: boolean;
+            groupKey: string;
+            key: string;
+            label: string;
+            onCard: boolean;
+            unit?: string | null;
+            value: Record<string, never>;
+        };
+        PublicCategoryView: {
+            breadcrumb: components["schemas"]["BreadcrumbView"][];
+            id: string;
+            name: string;
+            path: string;
+        };
+        PublicCityView: {
+            bounds?: null | components["schemas"]["BoundsView"];
+            centerLat?: number | null;
+            centerLon?: number | null;
             code: string;
-            groupCode: string;
-            groupNameEn: string;
-            groupNameFr: string;
-            icon: string;
+            countryCode: string;
+            defaultLanguage: string;
+            name: string;
             nameEn: string;
             nameFr: string;
+            timezone: string;
         };
-        PublicOfferDetail: {
-            amenities: components["schemas"]["PublicAmenityView"][];
-            areaSqm?: number | null;
-            availableFrom?: string | null;
-            bathrooms?: number | null;
-            bedrooms?: number | null;
-            buildingCondition?: string | null;
+        PublicGroupView: {
+            key: string;
+            label: string;
+        };
+        PublicListingDetail: {
+            attributes: components["schemas"]["PublicAttributeView"][];
+            category: components["schemas"]["PublicCategoryView"];
             city: string;
             contactMask?: string | null;
-            depositMonths?: number | null;
-            descriptionEn: string;
-            descriptionFr: string;
-            distanceToMainRoadM?: number | null;
-            documentType?: string | null;
-            electricitySupply?: string | null;
+            contactMode?: string | null;
+            description: string;
             expiresAt?: string | null;
-            fencedPlot?: boolean | null;
-            floorNumber?: number | null;
-            furnishedState?: string | null;
-            hasCamera?: boolean | null;
-            hasFence?: boolean | null;
-            hasGuard?: boolean | null;
-            houseRulesEn: string;
-            houseRulesFr: string;
+            groups: components["schemas"]["PublicGroupView"][];
             id: string;
-            latitude?: number | null;
-            longitude?: number | null;
-            minimumLeaseMonths?: number | null;
-            neighborhood: string;
-            offerKind: string;
-            ownerDisplayName: string;
-            ownerId: string;
-            ownerSince?: string | null;
-            ownerVerified: boolean;
-            parkingSpaces?: number | null;
-            petsPolicy?: string | null;
+            language: string;
+            listingType?: string | null;
+            location?: null | components["schemas"]["LocationView"];
+            locationPrecision?: string | null;
             photos: components["schemas"]["OfferPhotoView"][];
-            plotAreaSqm?: number | null;
-            price?: string | null;
-            priceOnRequest: boolean;
-            pricePeriod: string;
-            propertyNameEn: string;
-            propertyNameFr: string;
-            propertyType?: string | null;
+            price: components["schemas"]["PriceView"];
             publishedAt?: string | null;
             recordNumber: string;
-            roadAccess?: string | null;
-            rooms?: number | null;
-            smokingPolicy?: string | null;
-            titleEn: string;
-            titleFr: string;
-            totalFloors?: number | null;
-            waterSupply?: string | null;
-            yearBuilt?: number | null;
+            region?: null | components["schemas"]["PublicRegionRef"];
+            resumeAccess?: null | components["schemas"]["ResumeAccess"];
+            seller: components["schemas"]["SellerBadgeView"];
+            status: string;
+            title: string;
+            translatedFrom?: string | null;
+            translationsAvailable: string[];
         };
-        PublicOfferItem: {
-            amenities: components["schemas"]["PublicAmenityView"][];
-            areaSqm?: number | null;
-            availableFrom?: string | null;
-            bedrooms?: number | null;
+        PublicListingItem: {
+            categoryId: string;
+            categoryPath: string;
             city: string;
             coverPhotoUrl?: string | null;
-            descriptionEn: string;
-            descriptionFr: string;
-            furnishedState?: string | null;
             id: string;
-            latitude?: number | null;
-            longitude?: number | null;
-            neighborhood: string;
-            offerKind: string;
-            parkingSpaces?: number | null;
-            plotAreaSqm?: number | null;
-            price?: string | null;
-            priceOnRequest: boolean;
-            pricePeriod: string;
-            propertyNameEn: string;
-            propertyNameFr: string;
-            propertyType?: string | null;
+            language: string;
+            listingType?: string | null;
+            price: components["schemas"]["PriceView"];
             publishedAt?: string | null;
             recordNumber: string;
-            titleEn: string;
-            titleFr: string;
+            region?: null | components["schemas"]["PublicRegionRef"];
+            sellerType: string;
+            title: string;
+        };
+        PublicRegionRef: {
+            id: string;
+            name: string;
+        };
+        PublicRegionView: {
+            centroidLat?: number | null;
+            centroidLon?: number | null;
+            cityCode: string;
+            id: string;
+            level: string;
+            name: string;
+            nameEn: string;
+            nameFr: string;
+            parentId?: string | null;
+            position: number;
+            slug: string;
         };
         PushTokenInput: {
             appVersion?: string | null;
@@ -14084,6 +15837,10 @@ export interface components {
         RefreshRequest: {
             refreshToken: string;
         };
+        RegionSuggestion: {
+            id: string;
+            label: string;
+        };
         RegisterDeviceInput: {
             appVersion?: string | null;
             deviceId?: string | null;
@@ -14122,6 +15879,10 @@ export interface components {
         RemovedRule: {
             id: string;
         };
+        ReorderCategoriesInput: {
+            ids: string[];
+            parentId?: string | null;
+        };
         ReorderMediaInput: {
             mediaIds: string[];
         };
@@ -14140,6 +15901,11 @@ export interface components {
             messageId?: string | null;
             note?: string | null;
             reasonCode: string;
+        };
+        ReportReasonView: {
+            categoryPath?: string | null;
+            code: string;
+            position: number;
         };
         ReservationRow: {
             bookingMode: string;
@@ -14228,6 +15994,22 @@ export interface components {
             value?: number | null;
             version: number;
         };
+        ResumeAccess: {
+            contact: boolean;
+            cv: boolean;
+        };
+        ResumeSummary: {
+            attributes: unknown;
+            listingId: string;
+            titleEn: string;
+            titleFr: string;
+        };
+        ResumeViewItem: {
+            employerName: string;
+            employerOwnerId: string;
+            id: string;
+            viewedAt: string;
+        };
         ReviewView: {
             comment?: string | null;
             createdAt: string;
@@ -14274,6 +16056,26 @@ export interface components {
         RevisionView: components["schemas"]["RevisionSummary"] & {
             content: components["schemas"]["ListingContent"];
         };
+        RevokeInput: {
+            note?: string | null;
+        };
+        RuleFields: {
+            allowsWanted: boolean | null;
+            contactMode: string | null;
+            expiryDays: number | null;
+            listingTypes: string[] | null;
+            moderationLevel: string | null;
+            photosMax: number | null;
+            photosMin: number | null;
+            priceModels: string[] | null;
+            pricePeriods: string[] | null;
+            sellerTypes: string[] | null;
+            verticalModules: string[] | null;
+        };
+        RuleLabel: {
+            label: string;
+            locale: string;
+        };
         RuleUse: {
             adjustment: string;
             amount: string;
@@ -14283,14 +16085,31 @@ export interface components {
             status: string;
         };
         RuleView: {
-            adjustmentType: string;
-            amount: string;
-            endDate?: string | null;
+            action: string;
+            categoryId: string;
             id: string;
-            priority: number;
-            ratePlanId: string;
-            startDate?: string | null;
-            weekdays: number[];
+            inherited: boolean;
+            labels: components["schemas"]["RuleLabel"][];
+            locale?: string | null;
+            maxValue?: number | null;
+            minValue?: number | null;
+            position: number;
+            ruleType: string;
+            status: string;
+            valueText?: string | null;
+        };
+        RulesView: {
+            allowsWanted: boolean;
+            contactMode: string;
+            expiryDays: number;
+            listingTypes: string[];
+            moderationLevel: string;
+            photosMax: number;
+            photosMin: number;
+            priceModels: string[];
+            pricePeriods: string[];
+            sellerTypes: string[];
+            verticalModules: string[];
         };
         SaveDraftInput: {
             form: Record<string, never>;
@@ -14307,6 +16126,22 @@ export interface components {
             createdAt: string;
             id: string;
             parameters: unknown;
+        };
+        SchemaCategoryView: {
+            breadcrumb: components["schemas"]["CrumbView"][];
+            id: string;
+            name: string;
+            path: string;
+            rules: components["schemas"]["RulesView"];
+            slug: string;
+        };
+        SchemaView: {
+            attributes: components["schemas"]["AttributeView"][];
+            category: components["schemas"]["SchemaCategoryView"];
+            groups: components["schemas"]["GroupView"][];
+            optionSets: {
+                [key: string]: components["schemas"]["OptionView"][];
+            };
         };
         SearchHit: {
             amenities: string[];
@@ -14363,6 +16198,12 @@ export interface components {
             count: number;
             path: string;
         };
+        SellerBadgeView: {
+            displayName: string;
+            id: string;
+            sellerType: string;
+            since: string;
+        };
         SellerProfile: {
             city: string;
             contactMask?: string | null;
@@ -14407,6 +16248,13 @@ export interface components {
             permissions: components["schemas"]["PermissionGrantView"][];
             user: components["schemas"]["SessionUser"];
         };
+        SetCategoryCitiesInput: {
+            cities: components["schemas"]["CityToggleInput"][];
+        };
+        SetCategoryLimitsInput: {
+            expectedVersion: number;
+            items: components["schemas"]["CategoryLimitInput"][];
+        };
         SetImageInput: {
             content: string;
             mimeType: string;
@@ -14428,15 +16276,12 @@ export interface components {
         SetStatus: {
             status: string;
         };
+        SettingInput: {
+            value: number;
+        };
         SettingView: {
-            changed: boolean;
-            defaultValue: number;
             key: string;
-            max: number;
-            min: number;
-            unit: string;
-            updatedAt?: string | null;
-            updatedByUserId?: string | null;
+            updatedAt: string;
             value: number;
         };
         SettingsView: {
@@ -14474,6 +16319,15 @@ export interface components {
             updatedAt: string;
             version: number;
         };
+        SharingInput: {
+            shareContact: boolean;
+            shareCv: boolean;
+        };
+        SharingView: {
+            listingId: string;
+            shareContact: boolean;
+            shareCv: boolean;
+        };
         SpecialRequestDecisionInput: {
             decision: string;
             expectedVersion: number;
@@ -14504,6 +16358,19 @@ export interface components {
             pricedCount: number;
             resultCount: number;
         };
+        StatusCount: {
+            count: number;
+            status: string;
+        };
+        StatusInput: {
+            note?: string | null;
+            status: string;
+        };
+        StrikeInput: {
+            listingId?: string | null;
+            note?: string | null;
+            reasonCode: string;
+        };
         SubmitReviewInput: {
             comment?: string | null;
             rating: number;
@@ -14522,21 +16389,10 @@ export interface components {
             status: string;
             version: number;
         };
-        SuggestNeighborhood: {
-            count: number;
-            value: string;
-        };
-        SuggestOffer: {
-            id: string;
-            neighborhood: string;
-            titleEn: string;
-            titleFr: string;
-        };
-        SuggestType: {
-            code: string;
-            count: number;
-            nameEn: string;
-            nameFr: string;
+        SuggestResponse: {
+            categories: components["schemas"]["CategorySuggestion"][];
+            regions: components["schemas"]["RegionSuggestion"][];
+            terms: components["schemas"]["TermSuggestion"][];
         };
         TaskView: {
             assigneeUserId?: string | null;
@@ -14596,6 +16452,10 @@ export interface components {
             updatedAt: string;
             version: number;
         };
+        TermSuggestion: {
+            count: number;
+            term: string;
+        };
         Timings: {
             candidates: number;
             pricing: number;
@@ -14627,11 +16487,44 @@ export interface components {
             action: string;
             expectedVersion: number;
         };
+        TranslationInput: {
+            description?: string;
+            locale: string;
+            title?: string;
+        };
+        TranslationView: {
+            description: string;
+            locale: string;
+            origin: string;
+            title: string;
+        };
         TripImageView: {
             altEn: string;
             altFr: string;
             id: string;
             url: string;
+        };
+        TrustEventView: {
+            createdAt: string;
+            createdBy?: string | null;
+            expiresAt?: string | null;
+            id: string;
+            kind: string;
+            level?: string | null;
+            listingId?: string | null;
+            note: string;
+            ownerId: string;
+            reasonCode?: string | null;
+            revokedAt?: string | null;
+        };
+        TrustView: {
+            activeStrikes: number;
+            limitedUntil?: string | null;
+            ownerId: string;
+            responseRate?: number | null;
+            responseSample: number;
+            updatedAt: string;
+            verificationLevel: string;
         };
         UnitOptionView: {
             id: string;
@@ -14662,6 +16555,56 @@ export interface components {
         UnreadView: {
             unreadConversations: number;
         };
+        UpdateCategoryInput: {
+            expectedVersion: number;
+            icon?: string | null;
+            inherit?: string[] | null;
+            position?: number | null;
+            rules?: null | components["schemas"]["RuleFields"];
+            status?: string | null;
+            translations?: components["schemas"]["CategoryTranslationInput"][] | null;
+        };
+        UpdateCityInput: {
+            active?: boolean | null;
+            bounds?: null | components["schemas"]["BoundsView"];
+            centerLat?: number | null;
+            centerLon?: number | null;
+            defaultLanguage?: string | null;
+            nameEn?: string | null;
+            nameFr?: string | null;
+            position?: number | null;
+            timezone?: string | null;
+        };
+        UpdateDefinitionInput: {
+            aiHint?: string | null;
+            clear?: string[] | null;
+            dependsOnKey?: string | null;
+            expectedVersion: number;
+            fact?: boolean | null;
+            filterable?: string | null;
+            groupKey?: string | null;
+            key?: string | null;
+            max?: number | null;
+            maxLength?: number | null;
+            min?: number | null;
+            optionSetKey?: string | null;
+            pattern?: string | null;
+            position?: number | null;
+            searchableWeight?: number | null;
+            sensitive?: boolean | null;
+            sortable?: boolean | null;
+            status?: string | null;
+            step?: number | null;
+            translations?: components["schemas"]["AttributeTranslation"][] | null;
+            unit?: string | null;
+            valueType?: string | null;
+        };
+        UpdateGroupInput: {
+            key?: string | null;
+            position?: number | null;
+            status?: string | null;
+            translations?: components["schemas"]["GroupTranslation"][] | null;
+        };
         UpdateMediaInput: {
             altEn?: string | null;
             altFr?: string | null;
@@ -14669,33 +16612,32 @@ export interface components {
             isCover?: boolean | null;
             sortOrder?: number | null;
         };
+        UpdateMountInput: {
+            cardPosition?: number | null;
+            clear?: string[] | null;
+            excluded?: boolean | null;
+            filterPosition?: number | null;
+            overrides?: Record<string, never> | null;
+            position?: number | null;
+            required?: string | null;
+            showOnCard?: boolean | null;
+            showOnDetail?: boolean | null;
+        };
         UpdateOfferInput: {
-            addressLine?: string | null;
-            amenities?: string[] | null;
-            areaSqm?: number | null;
-            bathrooms?: number | null;
-            bedrooms?: number | null;
+            attributes?: Record<string, never> | null;
+            categoryId?: string | null;
             clearFields?: string[];
-            descriptionEn?: string | null;
-            descriptionFr?: string | null;
-            documentType?: string | null;
+            description?: string | null;
             expectedVersion: number;
-            houseRulesEn?: string | null;
-            houseRulesFr?: string | null;
-            latitude?: number | null;
-            longitude?: number | null;
-            neighborhood?: string | null;
-            offerKind?: string | null;
-            petsPolicy?: string | null;
-            plotAreaSqm?: number | null;
-            price?: string | null;
-            priceOnRequest?: boolean | null;
+            listingType?: string | null;
+            location?: null | components["schemas"]["LocationInput"];
+            locationPrecision?: string | null;
+            price?: null | components["schemas"]["PriceInput"];
             propertyId?: string | null;
-            propertyType?: string | null;
-            rooms?: number | null;
-            smokingPolicy?: string | null;
-            titleEn?: string | null;
-            titleFr?: string | null;
+            regionId?: string | null;
+            sourceLocale?: string | null;
+            title?: string | null;
+            translations?: components["schemas"]["TranslationInput"][] | null;
         };
         UpdateOfferMediaInput: {
             altEn?: string | null;
@@ -14705,31 +16647,33 @@ export interface components {
             position?: number | null;
         };
         UpdateOfferRevisionInput: {
-            addressLine?: string | null;
-            amenities?: string[] | null;
-            areaSqm?: number | null;
-            bathrooms?: number | null;
-            bedrooms?: number | null;
+            attributes?: Record<string, never> | null;
+            categoryId?: string | null;
             clearFields?: string[];
-            descriptionEn?: string | null;
-            descriptionFr?: string | null;
-            documentType?: string | null;
+            description?: string | null;
             expectedVersion: number;
-            houseRulesEn?: string | null;
-            houseRulesFr?: string | null;
-            latitude?: number | null;
-            longitude?: number | null;
-            neighborhood?: string | null;
-            offerKind?: string | null;
-            petsPolicy?: string | null;
-            plotAreaSqm?: number | null;
-            price?: string | null;
-            priceOnRequest?: boolean | null;
-            propertyType?: string | null;
-            rooms?: number | null;
-            smokingPolicy?: string | null;
-            titleEn?: string | null;
-            titleFr?: string | null;
+            listingType?: string | null;
+            location?: null | components["schemas"]["LocationInput"];
+            locationPrecision?: string | null;
+            price?: null | components["schemas"]["PriceInput"];
+            regionId?: string | null;
+            sourceLocale?: string | null;
+            title?: string | null;
+            translations?: components["schemas"]["TranslationInput"][] | null;
+        };
+        UpdateOptionInput: {
+            clearParent?: boolean | null;
+            code?: string | null;
+            labels?: components["schemas"]["OptionLabel"][] | null;
+            meta?: Record<string, never> | null;
+            parentCode?: string | null;
+            parentSetKey?: string | null;
+            position?: number | null;
+            status?: string | null;
+        };
+        UpdateOptionSetInput: {
+            expectedVersion: number;
+            status: string;
         };
         UpdateOwnerContact: {
             guestContactEmail: string;
@@ -14749,6 +16693,16 @@ export interface components {
             redemptionLimit?: number | null;
             status?: string | null;
         };
+        UpdateRegionInput: {
+            active?: boolean | null;
+            aliases?: string[] | null;
+            centroidLat?: number | null;
+            centroidLon?: number | null;
+            nameEn?: string | null;
+            nameFr?: string | null;
+            position?: number | null;
+            slug?: string | null;
+        };
         UpdateRevision: {
             content: components["schemas"]["ListingContent"];
             expectedVersion: number;
@@ -14759,6 +16713,15 @@ export interface components {
             expectedRevisionVersion: number;
             isCover?: boolean | null;
             position?: number | null;
+        };
+        UpdateRuleInput: {
+            action?: string | null;
+            labels?: components["schemas"]["RuleLabel"][] | null;
+            maxValue?: number | null;
+            minValue?: number | null;
+            position?: number | null;
+            status?: string | null;
+            valueText?: string | null;
         };
         UpdateSettingInput: {
             reasonCode: string;
@@ -14797,6 +16760,10 @@ export interface components {
         UpdatedSetting: {
             key: string;
             value: number;
+        };
+        VerificationInput: {
+            level: string;
+            note?: string | null;
         };
         VerifyOtpInput: {
             channel: string;
@@ -16433,6 +18400,452 @@ export interface operations {
             };
         };
     };
+    admin_application_list: {
+        parameters: {
+            query?: {
+                ownerId?: string;
+                listingId?: string;
+                status?: string;
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminApplicationItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_attribute_groups_list: {
+        parameters: {
+            query?: {
+                lang?: string;
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminGroupView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_attribute_groups_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateGroupInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminGroupView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_attribute_groups_retire: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                groupId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminGroupView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_attribute_groups_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                groupId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateGroupInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminGroupView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_attributes_list: {
+        parameters: {
+            query?: {
+                lang?: string;
+                q?: string;
+                groupKey?: string;
+                valueType?: string;
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminDefinitionItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_attributes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDefinitionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminDefinitionDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_attributes_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                attributeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminDefinitionDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_attributes_retire: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attributeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminDefinitionDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_attributes_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attributeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDefinitionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminDefinitionDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     admin_inventory_blocks_list: {
         parameters: {
             query?: {
@@ -16873,6 +19286,737 @@ export interface operations {
             };
         };
     };
+    admin_categories_list: {
+        parameters: {
+            query?: {
+                lang?: string;
+                status?: string;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_AdminCategoryItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCategoryInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminCategoryDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_categories_reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderCategoriesInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_AdminCategoryItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_categories_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminCategoryDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_categories_retire: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminCategoryDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_categories_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCategoryInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminCategoryDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_attributes_list: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_MountView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_attributes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMountInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_MountView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_categories_cities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCategoryCitiesInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminCategoryDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_rules_list: {
+        parameters: {
+            query?: {
+                ruleType?: string;
+                status?: string;
+                q?: string;
+                inherited?: boolean;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_RuleView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_rules_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRuleInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_RuleView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_schema: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SchemaView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_attributes_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_MountView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_attributes_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMountInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_MountView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_rules_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_RuleView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_rules_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRuleInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_RuleView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     admin_chat_list: {
         parameters: {
             query?: {
@@ -17276,6 +20420,187 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_cities_list: {
+        parameters: {
+            query?: {
+                q?: string;
+                active?: boolean;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminCityView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_cities_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCityInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminCityView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_cities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminCityView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_cities_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCityInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminCityView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18357,10 +21682,12 @@ export interface operations {
             };
         };
     };
-    admin_listing_queue: {
+    admin_offer_reports_list: {
         parameters: {
             query?: {
+                categoryId?: string;
                 status?: string;
+                reasonCode?: string;
                 page?: number;
                 pageSize?: number;
             };
@@ -18375,7 +21702,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_Page_QueueItem"];
+                    "application/json": components["schemas"]["Envelope_Page_AdminReportItem"];
                 };
             };
             400: {
@@ -18396,12 +21723,179 @@ export interface operations {
             };
         };
     };
-    admin_listing_revision_get: {
+    admin_offer_reports_decide: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                revisionId: string;
+                reportId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecideReportInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferReportDecision"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_offers_list: {
+        parameters: {
+            query?: {
+                propertyId?: string;
+                status?: string;
+                listingType?: string;
+                categoryId?: string;
+                owner?: string;
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminOfferItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_offers_bulk_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkDecisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_BulkDecisionResult"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_offers_summary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminOffersSummary"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_offers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listingId: string;
             };
             cookie?: never;
         };
@@ -18412,7 +21906,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_AdminRevisionView"];
+                    "application/json": components["schemas"]["Envelope_AdminOfferDetail"];
                 };
             };
             403: {
@@ -18433,18 +21927,18 @@ export interface operations {
             };
         };
     };
-    admin_listing_decide: {
+    admin_offers_decide: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                revisionId: string;
+                listingId: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ListingDecisionInput"];
+                "application/json": components["schemas"]["OfferDecisionInput"];
             };
         };
         responses: {
@@ -18453,7 +21947,103 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_RevisionView"];
+                    "application/json": components["schemas"]["Envelope_OfferActionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_offer_revision_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listingId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_offer_revision_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listingId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferRevisionDecisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
                 };
             };
             400: {
@@ -18507,6 +22097,82 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_PropertyMediaContent"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_moderation_settings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_SettingView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_moderation_setting_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettingInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SettingView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
             403: {
@@ -18824,111 +22490,11 @@ export interface operations {
             };
         };
     };
-    admin_offer_reports_list: {
+    admin_option_sets_list: {
         parameters: {
             query?: {
-                status?: string;
-                reasonCode?: string;
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_AdminReportItem"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    admin_offer_reports_decide: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                reportId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DecideReportInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferReportDecision"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    admin_offers_list: {
-        parameters: {
-            query?: {
-                propertyId?: string;
-                status?: string;
-                offerKind?: string;
-                owner?: string;
                 q?: string;
+                status?: string;
                 page?: number;
                 pageSize?: number;
             };
@@ -18943,7 +22509,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_Page_AdminOfferItem"];
+                    "application/json": components["schemas"]["Envelope_Page_AdminOptionSetItem"];
                 };
             };
             400: {
@@ -18964,7 +22530,7 @@ export interface operations {
             };
         };
     };
-    admin_offers_bulk_decide: {
+    admin_option_sets_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -18973,7 +22539,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["BulkDecisionInput"];
+                "application/json": components["schemas"]["CreateOptionSetInput"];
             };
         };
         responses: {
@@ -18982,7 +22548,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_BulkDecisionResult"];
+                    "application/json": components["schemas"]["Envelope_AdminOptionSetItem"];
                 };
             };
             400: {
@@ -19001,26 +22567,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorBody"];
                 };
             };
-        };
-    };
-    admin_offers_summary: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_AdminOffersSummary"];
-                };
-            };
-            403: {
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19030,12 +22577,12 @@ export interface operations {
             };
         };
     };
-    admin_offers_get: {
+    admin_option_sets_retire: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                offerId: string;
+                key: string;
             };
             cookie?: never;
         };
@@ -19046,7 +22593,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_AdminOfferDetail"];
+                    "application/json": components["schemas"]["Envelope_AdminOptionSetItem"];
                 };
             };
             403: {
@@ -19067,18 +22614,18 @@ export interface operations {
             };
         };
     };
-    admin_offers_decide: {
+    admin_option_sets_update: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                offerId: string;
+                key: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OfferDecisionInput"];
+                "application/json": components["schemas"]["UpdateOptionSetInput"];
             };
         };
         responses: {
@@ -19087,7 +22634,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_OfferActionView"];
+                    "application/json": components["schemas"]["Envelope_AdminOptionSetItem"];
                 };
             };
             400: {
@@ -19124,13 +22671,19 @@ export interface operations {
             };
         };
     };
-    admin_offer_revision_get: {
+    admin_options_list: {
         parameters: {
-            query?: never;
+            query?: {
+                lang?: string;
+                parent?: string;
+                q?: string;
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
             header?: never;
             path: {
-                offerId: string;
-                revisionId: string;
+                key: string;
             };
             cookie?: never;
         };
@@ -19141,7 +22694,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                    "application/json": components["schemas"]["Envelope_Page_AdminOptionItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
             403: {
@@ -19162,19 +22723,18 @@ export interface operations {
             };
         };
     };
-    admin_offer_revision_decide: {
+    admin_options_create: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                offerId: string;
-                revisionId: string;
+                key: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OfferRevisionDecisionInput"];
+                "application/json": components["schemas"]["CreateOptionInput"];
             };
         };
         responses: {
@@ -19183,7 +22743,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                    "application/json": components["schemas"]["Envelope_AdminOptionItem"];
                 };
             };
             400: {
@@ -19211,6 +22771,141 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_options_import: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportOptionsInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ImportResult"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_options_retire: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                optionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminOptionItem"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_options_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                optionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOptionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminOptionItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19702,6 +23397,111 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_SubscriptionPlanView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_plan_category_limits_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                planId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_PlanCategoryLimitView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_plan_category_limits_replace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                planId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCategoryLimitsInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CategoryLimitsSaved"];
                 };
             };
             400: {
@@ -20893,6 +24693,139 @@ export interface operations {
             };
         };
     };
+    admin_listing_queue: {
+        parameters: {
+            query?: {
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_QueueItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_listing_revision_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_listing_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ListingDecisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_RevisionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     admin_property_types_list: {
         parameters: {
             query?: {
@@ -21113,6 +25046,190 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_Vec_PolicyView"];
+                };
+            };
+        };
+    };
+    admin_regions_list: {
+        parameters: {
+            query?: {
+                city?: string;
+                parent?: string;
+                level?: string;
+                q?: string;
+                active?: boolean;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminRegionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_regions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRegionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminRegionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_regions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                regionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminRegionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_regions_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                regionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRegionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminRegionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
         };
@@ -21791,6 +25908,280 @@ export interface operations {
             };
         };
     };
+    admin_trust_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_TrustView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_trust_events: {
+        parameters: {
+            query?: {
+                kind?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_TrustEventView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_trust_limit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LimitInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_TrustView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_trust_strike_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StrikeInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_TrustView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_trust_verification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerificationInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_TrustView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_trust_strike_revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                strikeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevokeInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_TrustView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     admin_users_list: {
         parameters: {
             query?: {
@@ -22045,6 +26436,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_ReservationView"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_application_list: {
+        parameters: {
+            query?: {
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_GuestApplicationItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_application_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_GuestApplicationDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_application_withdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ApplicationActionView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
             409: {
@@ -22866,6 +27354,283 @@ export interface operations {
             };
         };
     };
+    guest_application_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApplyInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ApplicationActionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_offer_contact_reveal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferWhatsappView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_offer_report_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateOfferReportInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferReportCreated"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_offer_thread_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferThreadMessages"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_offer_thread_send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendOfferMessageInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferMessageView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    guest_offer_thread_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferThreadView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     notifications_guest_preferences: {
         parameters: {
             query?: never;
@@ -23018,218 +27783,6 @@ export interface operations {
                 };
             };
             404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    guest_offer_contact_reveal: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferWhatsappView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    guest_offer_report_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateOfferReportInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferReportCreated"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    guest_offer_thread_get: {
-        parameters: {
-            query?: {
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path: {
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferThreadMessages"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    guest_offer_thread_send: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SendOfferMessageInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferMessageView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    guest_offer_thread_start: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferThreadView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27231,6 +31784,43 @@ export interface operations {
             };
         };
     };
+    owner_offer_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferOwnerView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_property_media_content: {
         parameters: {
             query?: never;
@@ -27461,43 +32051,6 @@ export interface operations {
             };
         };
     };
-    owner_offer_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferOwnerView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
     owner_offer_analytics: {
         parameters: {
             query?: {
@@ -27692,6 +32245,249 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_application_list: {
+        parameters: {
+            query?: {
+                listingId?: string;
+                status?: string;
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OwnerApplicationList"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_application_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OwnerApplicationDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_application_cv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CvLink"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_application_message: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ApplicationActionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_application_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatusInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ApplicationActionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27902,6 +32698,1565 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_MessageResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_list: {
+        parameters: {
+            query?: {
+                status?: string;
+                listingType?: string;
+                categoryId?: string;
+                propertyId?: string;
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_OfferOwnerView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateOfferInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferOwnerView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_kind_availability: {
+        parameters: {
+            query: {
+                propertyId: string;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_KindAvailability"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferOwnerView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOfferInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferOwnerView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_contact_count: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferContactCountView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_media_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_OfferMediaView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_media_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddOfferMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferMediaView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_media_attach: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttachPropertyMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_OfferMediaView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_media_reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderOfferMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_OfferMediaView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_media_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                mediaId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemoveOfferMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferMediaRemoved"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_media_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                mediaId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOfferMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferMediaView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_pause: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferActionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferActionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_readiness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferReadiness"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferActionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferActionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_renew: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferActionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferActionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_resume: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferActionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferActionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_OfferRevisionSummaryView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateOfferRevisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOfferRevisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revisions_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferActionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevisionMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionPhotoView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_attach: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevisionMediaFromPropertyInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_OfferRevisionPhotoView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderRevisionMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_OfferRevisionPhotoView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                revisionId: string;
+                mediaId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemoveRevisionMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_revision_media_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                revisionId: string;
+                mediaId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRevisionMediaInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferRevisionPhotoView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offers_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferActionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferActionView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_threads_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_OfferThreadView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_thread_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                threadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferThreadMessages"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_offer_thread_send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+                threadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendOfferMessageInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_OfferMessageView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
             403: {
@@ -28259,1564 +34614,6 @@ export interface operations {
             };
         };
     };
-    owner_offers_list: {
-        parameters: {
-            query?: {
-                status?: string;
-                offerKind?: string;
-                propertyId?: string;
-                q?: string;
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path: {
-                ownerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_OfferOwnerView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateOfferInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferOwnerView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_kind_availability: {
-        parameters: {
-            query: {
-                propertyId: string;
-            };
-            header?: never;
-            path: {
-                ownerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Vec_KindAvailability"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferOwnerView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateOfferInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferOwnerView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_contact_count: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferContactCountView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_media_list: {
-        parameters: {
-            query?: {
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_OfferMediaView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_media_add: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddOfferMediaInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferMediaView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_media_attach: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AttachPropertyMediaInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Vec_OfferMediaView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_media_reorder: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderOfferMediaInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Vec_OfferMediaView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_media_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                mediaId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RemoveOfferMediaInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferMediaRemoved"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_media_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                mediaId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateOfferMediaInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferMediaView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_pause: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OfferActionInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferActionView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_readiness: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferReadiness"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OfferActionInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferActionView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_renew: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OfferActionInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferActionView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_resume: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OfferActionInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferActionView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revisions_list: {
-        parameters: {
-            query?: {
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_OfferRevisionSummaryView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revisions_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateOfferRevisionInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revisions_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                revisionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revisions_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                revisionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateOfferRevisionInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revisions_cancel: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                revisionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OfferActionInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revision_media_add: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                revisionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RevisionMediaInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionPhotoView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revision_media_attach: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                revisionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RevisionMediaFromPropertyInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Vec_OfferRevisionPhotoView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revision_media_reorder: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                revisionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderRevisionMediaInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Vec_OfferRevisionPhotoView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revision_media_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                revisionId: string;
-                mediaId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RemoveRevisionMediaInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_revision_media_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                revisionId: string;
-                mediaId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateRevisionMediaInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferRevisionPhotoView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offers_submit: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OfferActionInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferActionView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_threads_list: {
-        parameters: {
-            query?: {
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_OfferThreadView"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_thread_get: {
-        parameters: {
-            query?: {
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                threadId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferThreadMessages"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    owner_offer_thread_send: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ownerId: string;
-                offerId: string;
-                threadId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SendOfferMessageInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferMessageView"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
     owner_payout_account_get: {
         parameters: {
             query?: never;
@@ -30089,6 +34886,51 @@ export interface operations {
             };
         };
     };
+    owner_plan_category_usage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CategoryUsageView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     owner_plans_list: {
         parameters: {
             query?: {
@@ -30155,6 +34997,135 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_Vec_PropertyGrantView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_resume_sharing_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SharingView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_resume_sharing_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SharingInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SharingView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    owner_resume_views: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                ownerId: string;
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_ResumeViewItem"];
                 };
             };
             403: {
@@ -33525,9 +38496,12 @@ export interface operations {
             };
         };
     };
-    cities_list: {
+    public_categories_tree: {
         parameters: {
-            query?: never;
+            query?: {
+                lang?: string;
+                parentId?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -33539,7 +38513,91 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_Vec_CityView"];
+                    "application/json": components["schemas"]["Envelope_Vec_CategoryNode"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    public_category_schema: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SchemaView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    cities_list: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_PublicCityView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
         };
@@ -33900,6 +38958,149 @@ export interface operations {
             };
         };
     };
+    public_listings_search: {
+        parameters: {
+            query?: {
+                q?: string;
+                type?: string;
+                category?: string;
+                region?: string;
+                seller?: string;
+                price_min?: number;
+                price_max?: number;
+                sort?: string;
+                page?: number;
+                pageSize?: number;
+                lat?: number;
+                lon?: number;
+                radius_km?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_ListingCard"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    public_listings_facets: {
+        parameters: {
+            query?: {
+                q?: string;
+                type?: string;
+                category?: string;
+                region?: string;
+                price_min?: number;
+                price_max?: number;
+                lat?: number;
+                lon?: number;
+                radius_km?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FacetResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    public_listings_suggest: {
+        parameters: {
+            query?: {
+                q?: string;
+                category?: string;
+                city?: string;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SuggestResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    public_offers_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PublicListingDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     guests_media_content: {
         parameters: {
             query?: {
@@ -33961,186 +39162,6 @@ export interface operations {
             };
         };
     };
-    public_offers_list: {
-        parameters: {
-            query?: {
-                seller?: string;
-                offerKind?: string;
-                propertyType?: string;
-                q?: string;
-                minPrice?: string;
-                maxPrice?: string;
-                bedroomsMin?: number;
-                furnished?: string;
-                parkingMin?: number;
-                amenities?: string;
-                areaMin?: number;
-                areaMax?: number;
-                plotAreaMin?: number;
-                documentType?: string;
-                plotAreaMax?: number;
-                bathroomsMin?: number;
-                roomsMin?: number;
-                condition?: string;
-                water?: string;
-                electricity?: string;
-                roadAccess?: string;
-                pets?: string;
-                smoking?: string;
-                neighborhood?: string;
-                guard?: boolean;
-                fence?: boolean;
-                camera?: boolean;
-                fencedPlot?: boolean;
-                verifiedOwner?: boolean;
-                postedWithin?: number;
-                sort?: string;
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_Page_PublicOfferItem"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    public_offers_facets: {
-        parameters: {
-            query?: {
-                seller?: string;
-                offerKind?: string;
-                propertyType?: string;
-                q?: string;
-                minPrice?: string;
-                maxPrice?: string;
-                bedroomsMin?: number;
-                furnished?: string;
-                parkingMin?: number;
-                amenities?: string;
-                areaMin?: number;
-                areaMax?: number;
-                plotAreaMin?: number;
-                documentType?: string;
-                plotAreaMax?: number;
-                bathroomsMin?: number;
-                roomsMin?: number;
-                condition?: string;
-                water?: string;
-                electricity?: string;
-                roadAccess?: string;
-                pets?: string;
-                smoking?: string;
-                neighborhood?: string;
-                guard?: boolean;
-                fence?: boolean;
-                camera?: boolean;
-                fencedPlot?: boolean;
-                verifiedOwner?: boolean;
-                postedWithin?: number;
-                sort?: string;
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferFacets"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    public_offers_suggest: {
-        parameters: {
-            query?: {
-                q?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_OfferSuggestions"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
-    public_offers_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                offerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Envelope_PublicOfferDetail"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-        };
-    };
     public_offer_engagement_record: {
         parameters: {
             query?: never;
@@ -34165,6 +39186,49 @@ export interface operations {
                 };
             };
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    public_option_set_options: {
+        parameters: {
+            query?: {
+                lang?: string;
+                parent?: string;
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_OptionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34457,6 +39521,67 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_Page_PropertyTypePublicView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    regions_list: {
+        parameters: {
+            query?: {
+                city?: string;
+                parent?: string;
+                level?: string;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_PublicRegionView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    report_reasons_list: {
+        parameters: {
+            query?: {
+                categoryId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Vec_ReportReasonView"];
                 };
             };
             400: {

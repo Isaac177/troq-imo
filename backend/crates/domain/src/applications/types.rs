@@ -14,7 +14,6 @@ pub const STATUSES: [&str; 7] = [SUBMITTED, VIEWED, SHORTLISTED, INTERVIEW, REJE
 
 pub const SIDE_CANDIDATE: &str = "CANDIDATE";
 pub const SIDE_EMPLOYER: &str = "EMPLOYER";
-pub const SIDE_SYSTEM: &str = "SYSTEM";
 
 pub const COVER_LIMIT: usize = 2000;
 pub const NOTE_LIMIT: usize = 1000;

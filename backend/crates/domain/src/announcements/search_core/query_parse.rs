@@ -90,6 +90,7 @@ pub fn assemble(
         schema,
         listing_types,
         regions,
+        seller: raw.seller.as_deref().map(str::trim).filter(|value| !value.is_empty()).map(str::to_string),
         price_min,
         price_max,
         terms,

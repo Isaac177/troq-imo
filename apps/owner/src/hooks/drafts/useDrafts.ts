@@ -130,13 +130,13 @@ export const useDrafts = () => {
     return {
       id: item.id,
       title: postLabels.title(item) || text('untitledPost'),
-      meta: [postLabels.kind(item.offerKind), item.neighborhood].filter(Boolean).join(' · '),
+      meta: [postLabels.kind(item.listingType), french ? item.regionNameFr || item.regionNameEn : item.regionNameEn || item.regionNameFr].filter(Boolean).join(' · '),
       progress,
       progressLabel: text('progress', { percent: progress }),
       photosLabel: item.photoCount > 0 ? text('photos', { count: item.photoCount }) : text('noPhotos'),
       updatedLabel: text('updated', { date: formatDay(item.updatedAt, timezone) }),
       coverUrl: item.coverPhotoUrl ?? null,
-      open: () => navigate(`/posts/new?draft=${encodeURIComponent(item.id)}`),
+      open: () => navigate(`/posts/${encodeURIComponent(item.id)}/edit`),
       discard: () => setTarget({ tab: 'posts', id: item.id, version: item.version }),
     };
   }), [postItems, postLabels, text, timezone, navigate]);

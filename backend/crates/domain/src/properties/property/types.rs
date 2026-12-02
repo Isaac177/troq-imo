@@ -76,6 +76,8 @@ pub struct CreatePropertyInput {
     pub deposit_months: Option<i16>,
     pub minimum_lease_months: Option<i16>,
     pub idempotency_key: Option<String>,
+    #[serde(default)]
+    pub category_id: Option<String>,
 }
 
 #[derive(Debug, Clone, sqlx::FromRow, Serialize, Deserialize, ToSchema)]
@@ -85,6 +87,7 @@ pub struct PropertyView {
     #[serde(rename = "ownerId")]
     pub operator_id: String,
     pub city: String,
+    pub category_id: String,
     pub timezone: String,
     pub status: String,
     pub published_revision: i32,

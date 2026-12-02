@@ -1,5 +1,5 @@
 export const guestShell = {
-  homeHeading: 'Properties for sale and rent',
+  homeHeading: 'Latest listings',
   allCategories: 'All categories',
   offerKinds: 'Offers',
   propertyTypes: 'Property types',
@@ -19,9 +19,9 @@ export const guestShell = {
   footerFollow: 'Follow us',
   footerRights: 'All rights reserved',
   emptyCategory: 'No listing in this category yet.',
-  suggestOffers: 'Listings',
+  suggestOffers: 'Searches',
   suggestPlaces: 'Neighbourhoods',
-  suggestTypes: 'Property types',
+  suggestTypes: 'Categories',
   searchFor: 'Search for',
   favoriteAdd: 'Add to favourites',
   favoriteRemove: 'Remove from favourites',

@@ -192,15 +192,6 @@ pub async fn owner_state_tx(
 
 pub use super::property_record::{property, property_tx};
 
-pub async fn has_ready_photo(tx: &mut Transaction<'_, Postgres>, offer_id: &str) -> Result<bool> {
-    Ok(sqlx::query_scalar::<_, bool>(
-        "SELECT EXISTS (SELECT 1 FROM listing_media WHERE listing_id = $1 AND status = 'READY' AND processing_status <> 'FAILED' AND storage_key IS NOT NULL)",
-    )
-    .bind(offer_id)
-    .fetch_one(&mut **tx)
-    .await?)
-}
-
 pub async fn other_live(
     tx: &mut Transaction<'_, Postgres>,
     property_id: &str,

@@ -35,7 +35,9 @@ Status key: done means written and read-checked only, open means waiting on the 
 
 | Item | Owner |
 |---|---|
-| Response rate recalculation job (needs a definition of a response from chat) | owner decision |
+| Response rate recalculation | done: `00127_response_rate.sql` and `jobs/src/tasks/trust.rs` (hourly). A response is an OWNER text in a POST chat within `response_window_hours` (24) of the first USER text, over `response_window_days` (90), published once `response_min_sample` (5) conversations exist. All three are rows of `moderation_settings`. The definition is mine and the owner can change the rows |
+| Admin endpoints for `moderation_settings` | done: GET `/api/admin/moderation/settings`, PUT `/api/admin/moderation/settings/{key}`, `trust.manage`, audited |
+| Flag labels in the locales | done: `moderationFlags` in `packages/i18n` en and fr |
 | Admin endpoint to edit `moderation_settings` | backend |
 | Locale entries for the new error codes | client slices |
 | Compile and test run | owner |

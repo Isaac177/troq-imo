@@ -1,7 +1,7 @@
 use serde_json::{json, Value};
 
 use super::context::{listing_scope, owner_id, property_scope};
-use super::listing_guard::{failure, guard};
+use super::listing_guard::{failure, guard, with_region};
 use super::listing_input::body;
 use super::{text, ToolContext, ToolOutcome};
 use crate::{category_queries, queries};
@@ -44,6 +44,7 @@ pub async fn create_listing(ctx: &ToolContext<'_>, arguments: &Value) -> Result<
     let standalone = arguments.get("standalone").and_then(Value::as_bool).unwrap_or(false);
     let property_id = if standalone { None } else { property_scope(ctx, arguments) };
     let items = guard(ctx, arguments, &category_id).await?;
+    let arguments = &with_region(ctx, arguments).await?;
     let mut extra = json!({ "sourceLocale": ctx.task.locale });
     if let Some(property_id) = property_id {
         extra["propertyId"] = json!(property_id);
@@ -53,7 +54,7 @@ pub async fn create_listing(ctx: &ToolContext<'_>, arguments: &Value) -> Result<
     let offer = domain::announcements::create_offer(ctx.kernel, ctx.actor, owner_id(ctx), input).await.map_err(failure)?;
     let pool = ctx.kernel.db.pool();
     queries::save_evidence(pool, ctx.task, "offer", &offer.id, &items).await.map_err(failure)?;
-    queries::set_task_category(pool, &ctx.task.id, &category_id).await.map_err(failure)?;
+    crate::observation_queries::set_task_category(pool, &ctx.task.id, &category_id).await.map_err(failure)?;
     Ok(ToolOutcome::record(
         json!({ "listingId": offer.id, "status": offer.status, "version": offer.version }),
         "offer",
@@ -66,6 +67,7 @@ pub async fn update_listing(ctx: &ToolContext<'_>, arguments: &Value) -> Result<
     let current = domain::announcements::offer_detail(ctx.kernel, ctx.actor, owner_id(ctx), &listing_id).await.map_err(failure)?;
     let category_id = text(arguments, "categoryId").or_else(|| current.category_id.clone()).ok_or_else(invalid)?;
     let items = guard(ctx, arguments, &category_id).await?;
+    let arguments = &with_region(ctx, arguments).await?;
     let input: domain::announcements::UpdateOfferInput =
         serde_json::from_value(body(arguments, json!({ "expectedVersion": current.version }))?).map_err(|_| invalid())?;
     let live = current.status == "LIVE";

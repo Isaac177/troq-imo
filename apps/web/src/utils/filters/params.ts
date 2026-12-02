@@ -1,17 +1,16 @@
-export const FILTER_KEYS = [
-  'q', 'offerKind', 'propertyType', 'furnished', 'condition', 'water', 'electricity', 'roadAccess', 'documentType', 'pets', 'smoking', 'neighborhood', 'amenities',
-  'bedroomsMin', 'bathroomsMin', 'roomsMin', 'parkingMin', 'minPrice', 'maxPrice', 'areaMin', 'areaMax', 'plotAreaMin', 'plotAreaMax',
-  'guard', 'fence', 'camera', 'fencedPlot', 'verifiedOwner', 'postedWithin', 'sort',
-] as const;
+import type { ListingFacets } from '@/types/filters/filters';
 
 export type RawParams = Record<string, string | string[] | undefined>;
 
 export const KEPT_ON_CLEAR = ['q', 'sort'];
 
+const BASE_KEYS = ['q', 'sort', 'region', 'type', 'price_min', 'price_max'];
+
 export const pickFilters = (raw: RawParams): Record<string, string> => {
   const picked: Record<string, string> = {};
-  for (const key of FILTER_KEYS) {
-    const value = Array.isArray(raw[key]) ? raw[key]?.[0] : raw[key];
+  for (const [key, entry] of Object.entries(raw)) {
+    if (key === 'page') continue;
+    const value = Array.isArray(entry) ? entry[0] : entry;
     if (value && value.trim()) picked[key] = value.trim();
   }
   return picked;
@@ -22,4 +21,10 @@ export const pageOf = (raw: RawParams) => {
   return Math.max(1, Math.floor(Number(value)) || 1);
 };
 
-export const thresholdParam = (key: string) => (key === 'postedWithin' ? key : `${key}Min`);
+export const baseParams = (filters: Record<string, string>): Record<string, string> =>
+  Object.fromEntries(Object.entries(filters).filter(([key]) => BASE_KEYS.includes(key)));
+
+export const attributeParams = (filters: Record<string, string>, facets: ListingFacets | null): Record<string, string> => {
+  const keys = new Set((facets?.filters ?? []).map((filter) => filter.key).filter((key) => key !== 'price'));
+  return Object.fromEntries(Object.entries(filters).filter(([key]) => keys.has(key) || keys.has(key.replace(/_(min|max)$/, ''))));
+};

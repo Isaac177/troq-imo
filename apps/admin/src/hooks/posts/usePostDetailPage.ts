@@ -23,7 +23,7 @@ export const usePostDetailPage = () => {
     review,
     t,
     lifecycle,
-    title: post ? review.labels.title(post) || review.labels.propertyName(post) : '',
+    title: post ? review.labels.title(post) : '',
     propertyHref: post?.propertyId ? `/properties/${encodeURIComponent(post.propertyId)}` : '',
     ownersHref: '/owners',
     reportsHref: '/post-reports',

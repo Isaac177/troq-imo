@@ -54,6 +54,7 @@ pub struct PublicGroupView {
 #[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SellerBadgeView {
+    pub id: String,
     pub seller_type: String,
     pub display_name: String,
     pub since: DateTime<Utc>,
@@ -82,6 +83,7 @@ pub struct PublicListingDetail {
     pub seller: SellerBadgeView,
     pub contact_mode: Option<String>,
     pub contact_mask: Option<String>,
+    pub resume_access: Option<crate::applications::ResumeAccess>,
     pub status: String,
     pub published_at: Option<DateTime<Utc>>,
     pub expires_at: Option<DateTime<Utc>>,

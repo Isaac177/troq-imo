@@ -1,6 +1,7 @@
 import type { AttributeDefinition, AttributeValue, AttributeValues, OptionSets } from '@mungini/types';
 import { dependentsOf } from './effective';
 import { isEmptyValue } from './emptyValue';
+import { isDialCodeOnly } from '../phone';
 
 const sameValue = (left: AttributeValue | undefined, right: AttributeValue | undefined): boolean => JSON.stringify(left ?? null) === JSON.stringify(right ?? null);
 
@@ -41,6 +42,7 @@ export const toAttributePayload = (definitions: AttributeDefinition[], values: A
     const value = values[definition.key];
     if (value === undefined || value === null) return;
     if (definition.valueType !== 'BOOLEAN' && isEmptyValue(value)) return;
+    if (definition.valueType === 'PHONE' && typeof value === 'string' && isDialCodeOnly(value)) return;
     if (definition.dependsOnKey !== null && isEmptyValue(values[definition.dependsOnKey])) return;
     payload[definition.key] = value;
   });

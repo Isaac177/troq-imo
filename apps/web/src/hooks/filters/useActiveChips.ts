@@ -1,6 +1,5 @@
 import { useFormatNumber } from '@mungini/ui-web';
 import type { FilterChip, FilterGroupView } from '@/types/filters/filters';
-import { thresholdParam } from '@/utils/filters/params';
 import { useFilterParams } from '@/hooks/filters/useFilterParams';
 
 export const useActiveChips = (groups: FilterGroupView[]): FilterChip[] => {
@@ -14,11 +13,6 @@ export const useActiveChips = (groups: FilterGroupView[]): FilterChip[] => {
     if (group.kind === 'checks') {
       for (const option of group.options.filter((item) => item.selected)) {
         chips.push({ id: `${group.key}:${option.value}`, label: option.label, remove: () => params.toggleValue(group.key, option.value) });
-      }
-    }
-    if (group.kind === 'thresholds') {
-      for (const option of group.options.filter((item) => item.selected)) {
-        chips.push({ id: `${group.key}:${option.value}`, label: `${group.title} ${option.label}`, remove: () => params.setValue(thresholdParam(group.key), null) });
       }
     }
     if (group.kind === 'range') {

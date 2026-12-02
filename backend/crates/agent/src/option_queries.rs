@@ -53,36 +53,6 @@ pub async fn list(
     Ok((rows, total))
 }
 
-pub fn pick_match(rows: &[(String, bool)], raw: &str) -> Option<String> {
-    if let Some((code, _)) = rows.iter().find(|(_, exact)| *exact) {
-        return Some(code.clone());
-    }
-    (rows.len() == 1 && raw.trim().chars().count() >= 3).then(|| rows[0].0.clone())
-}
-
-pub async fn resolve(pool: &PgPool, set_key: &str, parent_code: Option<&str>, raw: &str) -> Result<Option<String>> {
-    let wanted = like_text(raw);
-    if wanted.is_empty() {
-        return Ok(None);
-    }
-    let rows: Vec<(String, bool)> = sqlx::query_as(
-        "SELECT o.code,
-                (lower(o.code) = $3 OR EXISTS (SELECT 1 FROM option_translations x WHERE x.option_id = o.id AND lower(x.label) = $3)) AS exact
-         FROM options o
-         JOIN option_sets s ON s.id = o.option_set_id
-         LEFT JOIN options p ON p.id = o.parent_option_id
-         WHERE s.key = $1 AND o.status = 'ACTIVE' AND ($2::text IS NULL OR p.code = $2)
-           AND (lower(o.code) = $3 OR EXISTS (SELECT 1 FROM option_translations x WHERE x.option_id = o.id AND lower(x.label) LIKE '%' || $3 || '%'))
-         ORDER BY o.position, o.code LIMIT 6",
-    )
-    .bind(set_key)
-    .bind(parent_code)
-    .bind(&wanted)
-    .fetch_all(pool)
-    .await?;
-    Ok(pick_match(&rows, raw))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -90,19 +60,5 @@ mod tests {
     #[test]
     fn like_text_drops_wildcards() {
         assert_eq!(like_text(" Toy%ota_ "), "toyota");
-    }
-
-    #[test]
-    fn exact_matches_beat_partial_ones() {
-        let rows = vec![("COROLLA_CROSS".to_string(), false), ("COROLLA".to_string(), true)];
-        assert_eq!(pick_match(&rows, "Corolla"), Some("COROLLA".to_string()));
-    }
-
-    #[test]
-    fn a_single_partial_match_is_accepted_only_for_longer_text() {
-        let rows = vec![("LAND_CRUISER_PRADO".to_string(), false)];
-        assert_eq!(pick_match(&rows, "Prado"), Some("LAND_CRUISER_PRADO".to_string()));
-        assert_eq!(pick_match(&rows, "Pr"), None);
-        assert_eq!(pick_match(&[("A".to_string(), false), ("B".to_string(), false)], "Prado"), None);
     }
 }

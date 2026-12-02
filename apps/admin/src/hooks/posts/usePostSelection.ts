@@ -4,7 +4,7 @@ import { listPosts } from '@/services/posts/posts.api';
 import type { PostItem } from '@/types/posts/posts';
 import { SELECT_ALL_LIMIT } from '@/utils/posts/moderation';
 
-type Query = { status: string; offerKind: string; q: string };
+type Query = { status: string; listingType: string; q: string };
 
 const PAGE = 100;
 
@@ -12,11 +12,11 @@ export const usePostSelection = (rows: PostItem[], total: number, query: Query, 
   const { client } = useSession();
   const [chosen, setChosen] = useState<ReadonlyMap<string, number>>(new Map());
   const [gathering, setGathering] = useState(false);
-  const { status, offerKind, q } = query;
+  const { status, listingType, q } = query;
 
   useEffect(() => {
     setChosen(new Map());
-  }, [status, offerKind, q, enabled]);
+  }, [status, listingType, q, enabled]);
 
   const update = (change: (draft: Map<string, number>) => void) =>
     setChosen((current) => {
@@ -45,7 +45,7 @@ export const usePostSelection = (rows: PostItem[], total: number, query: Query, 
     setGathering(true);
     const all = new Map<string, number>();
     for (let page = 1; all.size < Math.min(total, SELECT_ALL_LIMIT); page += 1) {
-      const result = await listPosts(client, { status, offerKind, q, page, pageSize: PAGE });
+      const result = await listPosts(client, { status, listingType, q, page, pageSize: PAGE });
       if (result.error || !result.data || result.data.items.length === 0) break;
       for (const item of result.data.items) all.set(item.id, item.version);
     }

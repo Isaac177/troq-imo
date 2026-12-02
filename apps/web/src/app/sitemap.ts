@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { siteUrl } from '@/env';
-import { listOffers } from '@/services/guest/offers.server';
+import { listListings } from '@/services/guest/listings.server';
 import { segmentFromCity } from '@/utils/posts/city';
-import { slugTitle } from '@/utils/posts/format';
 import { postSlug } from '@/utils/posts/slug';
 
 const CITIES = ['GOMA', 'KIN'];
@@ -14,10 +13,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const city of CITIES) {
     entries.push({ url: `${siteUrl}/${segmentFromCity(city)}/posts` });
     for (let page = 1; page <= MAX_PAGES; page += 1) {
-      const result = await listOffers(city, {}, page, PAGE_SIZE);
+      const result = await listListings(city, {}, page, PAGE_SIZE, 'en');
       if (!result || result.items.length === 0) break;
       for (const post of result.items) {
-        entries.push({ url: `${siteUrl}/${segmentFromCity(city)}/posts/${postSlug(slugTitle(post), post.id)}`, lastModified: post.publishedAt ?? undefined });
+        entries.push({ url: `${siteUrl}/${segmentFromCity(city)}/posts/${postSlug(post.title, post.id)}`, lastModified: post.publishedAt ?? undefined });
       }
       if (page * PAGE_SIZE >= result.total) break;
     }

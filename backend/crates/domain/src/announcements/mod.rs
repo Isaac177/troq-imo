@@ -5,7 +5,6 @@ mod contact_mask;
 mod engagement;
 mod events;
 mod extract;
-mod facets;
 mod handler_admin;
 mod handler_admin_bulk;
 mod handler_admin_reports;
@@ -65,7 +64,6 @@ mod report_service;
 mod revision_inputs;
 mod revisions;
 mod routes;
-mod search;
 pub mod search_core;
 mod service;
 mod service_admin;
@@ -200,6 +198,7 @@ where
         seller_view::SellerProfile,
         seller_view::FollowState,
         public_listing_view::PublicListingDetail,
+        crate::applications::ResumeAccess,
         public_listing_view::PublicCategoryView,
         public_listing_view::BreadcrumbView,
         public_listing_view::PublicRegionRef,
@@ -213,7 +212,6 @@ where
         offer_inputs::LocationInput,
         offer_inputs::TranslationInput,
         public_view::OfferPhotoView,
-        public_view::PublicAmenityView,
         owner_view::OfferOwnerView,
         owner_view::OfferThreadView,
         owner_view::OfferMessageView,

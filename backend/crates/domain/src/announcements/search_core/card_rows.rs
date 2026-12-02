@@ -30,8 +30,8 @@ impl CardRow {
     pub fn price(&self) -> PriceView {
         PriceView {
             model: self.price_model.clone(),
-            cdf: self.price_cdf,
-            max_cdf: self.price_max_cdf,
+            cdf: self.price_cdf.map(|minor| minor / 100),
+            max_cdf: self.price_max_cdf.map(|minor| minor / 100),
             period: self.price_period.clone(),
             unit: self.price_unit.clone(),
         }

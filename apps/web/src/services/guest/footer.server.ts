@@ -1,7 +1,7 @@
 import { createServerI18n } from '@mungini/i18n/server';
 import type { CategoryItem, CityOption } from '@/types/layout/header';
 import type { FooterData } from '@/types/social/social';
-import { categoryHref } from '@/utils/layout/categories';
+import { categoryHref, rootCategories } from '@/utils/layout/categories';
 import { segmentFromCity } from '@/utils/posts/city';
 
 export const buildFooter = (language: 'en' | 'fr', city: string, categories: CategoryItem[], cities: CityOption[]): FooterData => {
@@ -27,7 +27,7 @@ export const buildFooter = (language: 'en' | 'fr', city: string, categories: Cat
       { href: '/favorites', label: shell('favorites') },
       { href: '/account', label: guest('account') },
     ],
-    categories: categories.map((item) => ({ href: categoryHref(segment, item), label: item.name })),
+    categories: rootCategories(categories).map((item) => ({ href: categoryHref(segment, item), label: item.name })),
     cities: cities.map((item) => ({ href: `/${segmentFromCity(item.code)}/posts`, label: item.name })),
   };
 };
