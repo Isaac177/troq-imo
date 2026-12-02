@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import AppProviders from '@/components/app/AppProviders';
+import ScrollbarReveal from '@/components/layout/ScrollbarReveal';
 import SiteFooter from '@/components/layout/SiteFooter';
 import SiteHeader from '@/components/layout/SiteHeader';
 import { createServerI18n } from '@mungini/i18n/server';
@@ -33,6 +34,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     <html lang={language}>
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
         <AppProviders language={language}>
+          <ScrollbarReveal />
           <SiteHeader data={data} appName={appName} />
           <div className="flex flex-1 flex-col">{children}</div>
           <SiteFooter data={footer} />

@@ -7,11 +7,23 @@ import type { ListingFormView } from '@/hooks/posts/useListingForm';
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
-const leaves = (nodes: CategoryNode[], trail: string[] = []): SelectOption[] =>
+const tree = (nodes: CategoryNode[], trail: string[] = [], depth = 0): SelectOption[] =>
   nodes.flatMap((node) => {
     const names = [...trail, node.name];
-    return node.children.length === 0 ? [{ value: node.id, label: names.join(' / ') }] : leaves(node.children, names);
+    const leaf = node.children.length === 0;
+    const own: SelectOption = { value: node.id, label: node.name, depth, heading: !leaf, keywords: names };
+    return [own, ...tree(node.children, names, depth + 1)];
   });
+
+const pathOf = (nodes: CategoryNode[], id: string, trail: string[] = []): string => {
+  for (const node of nodes) {
+    const names = [...trail, node.name];
+    if (node.id === id) return names.join(' / ');
+    const found = pathOf(node.children, id, names);
+    if (found) return found;
+  }
+  return '';
+};
 
 export const useListingFormFields = (view: ListingFormView) => {
   const { t: tAttributes, i18n } = useTranslation('attributes');
@@ -36,7 +48,8 @@ export const useListingFormFields = (view: ListingFormView) => {
     copy,
     t: form,
     owner: posts,
-    categoryOptions: useMemo(() => leaves(view.tree.tree), [view.tree.tree]),
+    categoryOptions: useMemo(() => tree(view.tree.tree), [view.tree.tree]),
+    categoryLabel: useMemo(() => pathOf(view.tree.tree, view.categoryId), [view.tree.tree, view.categoryId]),
     typeOptions: view.allowedTypes.map((code) => ({ value: code, label: prices(`listingTypes.${code}`) })),
     regionOptions: view.regions.map((region) => {
       const parent = view.regions.find((item) => item.id === region.parentId);

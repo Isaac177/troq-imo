@@ -6,6 +6,7 @@ export const adminPlans: AdminPlansLocale = {
   paymentsTitle: 'Paiements de forfaits',
   paymentsSubtitle: 'Vérifiez chaque transfert, puis activez ou refusez le forfait.',
   newPlan: 'Nouveau forfait',
+  categoryLimits: 'Limites par catégorie',
   editPlan: 'Modifier le forfait',
   allStatuses: 'Tous les statuts',
   status: 'Statut',

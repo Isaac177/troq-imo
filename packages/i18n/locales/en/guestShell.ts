@@ -3,7 +3,7 @@ export const guestShell = {
   allCategories: 'All categories',
   offerKinds: 'Offers',
   propertyTypes: 'Property types',
-  searchPlaceholder: 'Search by title or neighbourhood',
+  searchPlaceholder: 'Search listings, brands or neighbourhoods',
   find: 'Find',
   chooseCity: 'Choose a city',
   chooseLanguage: 'Choose a language',

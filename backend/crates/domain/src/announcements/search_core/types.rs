@@ -153,6 +153,7 @@ pub struct FacetFilter {
     pub max: Option<f64>,
     pub step: Option<f64>,
     pub unit: Option<String>,
+    pub value_type: String,
 }
 
 #[derive(Debug, Clone, Serialize, ToSchema)]

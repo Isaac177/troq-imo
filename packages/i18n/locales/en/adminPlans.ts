@@ -4,6 +4,7 @@ export const adminPlans = {
   paymentsTitle: 'Plan payments',
   paymentsSubtitle: 'Check each transfer, then activate or refuse the plan.',
   newPlan: 'New plan',
+  categoryLimits: 'Category limits',
   editPlan: 'Edit plan',
   allStatuses: 'All statuses',
   status: 'Status',

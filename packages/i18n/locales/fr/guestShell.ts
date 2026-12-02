@@ -5,7 +5,7 @@ export const guestShell: GuestShellLocale = {
   allCategories: 'Toutes les catégories',
   offerKinds: 'Offres',
   propertyTypes: 'Types de bien',
-  searchPlaceholder: 'Rechercher par titre ou quartier',
+  searchPlaceholder: 'Rechercher une annonce, une marque ou un quartier',
   find: 'Chercher',
   chooseCity: 'Choisir une ville',
   chooseLanguage: 'Choisir une langue',

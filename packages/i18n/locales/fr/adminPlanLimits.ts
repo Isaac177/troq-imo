@@ -1,0 +1,33 @@
+import type { AdminPlanLimitsLocale } from '../en/adminPlanLimits';
+
+export const adminPlanLimits = {
+  title: 'Limites par catégorie pour {{plan}}',
+  description: 'Plafonnez le nombre d’annonces actives de ce forfait dans une catégorie, et le poids de chaque annonce dans le total du forfait.',
+  addCategory: 'Ajouter une catégorie',
+  categoryPlaceholder: 'Choisir une catégorie',
+  categorySearch: 'Rechercher une catégorie',
+  categoryEmpty: 'Aucune catégorie trouvée',
+  help: 'Une règle couvre la catégorie et toutes ses sous-catégories. La règle la plus précise fixe le poids d’une annonce.',
+  empty: 'Aucune limite par catégorie',
+  emptyHint: 'Chaque catégorie compte pour 1 dans le total du forfait, sans plafond propre.',
+  weight: 'Poids',
+  limit: 'Plafond d’annonces actives',
+  noCap: 'Sans plafond',
+  remove: 'Retirer',
+  cancel: 'Annuler',
+  save: 'Enregistrer',
+  saved: 'Limites par catégorie enregistrées',
+  errors: {
+    generic: 'Une erreur est survenue. Réessayez.',
+    duplicate: 'Cette catégorie est déjà dans la liste.',
+    tooMany: 'Trop de catégories dans un même forfait.',
+    weightInvalid: 'Le poids doit être entre 0 et 100, avec au plus deux décimales.',
+    limitInvalid: 'Le plafond doit être un entier entre 0 et 10 000, ou vide.',
+    FORBIDDEN: 'Vous n’avez pas la permission de faire cela.',
+    PERMISSION_MISSING: 'Vous n’avez pas la permission de faire cela.',
+    PLAN_NOT_FOUND: 'Ce forfait n’existe plus.',
+    PLAN_VERSION_CONFLICT: 'Ce forfait a changé. Fermez cette fenêtre et réessayez.',
+    PLAN_CATEGORY_LIMIT_INVALID: 'Un poids ou un plafond est hors limites.',
+    CATEGORY_NOT_FOUND: 'Une catégorie n’existe plus.',
+  },
+} satisfies AdminPlanLimitsLocale;

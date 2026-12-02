@@ -1,0 +1,33 @@
+export const adminPlanLimits = {
+  title: 'Category limits for {{plan}}',
+  description: 'Cap how many active posts this plan allows in a category, and how much each post counts toward the plan total.',
+  addCategory: 'Add a category',
+  categoryPlaceholder: 'Choose a category',
+  categorySearch: 'Search categories',
+  categoryEmpty: 'No category found',
+  help: 'A rule covers the category and all its subcategories. The most specific rule sets the weight of a post.',
+  empty: 'No category limit yet',
+  emptyHint: 'Every category counts as 1 toward the plan total, with no cap of its own.',
+  weight: 'Weight',
+  limit: 'Active posts cap',
+  noCap: 'No cap',
+  remove: 'Remove',
+  cancel: 'Cancel',
+  save: 'Save',
+  saved: 'Category limits saved',
+  errors: {
+    generic: 'Something went wrong. Try again.',
+    duplicate: 'This category is already in the list.',
+    tooMany: 'Too many categories in one plan.',
+    weightInvalid: 'The weight must be between 0 and 100, with at most two decimals.',
+    limitInvalid: 'The cap must be a whole number between 0 and 10 000, or empty.',
+    FORBIDDEN: 'You do not have permission to do this.',
+    PERMISSION_MISSING: 'You do not have permission to do this.',
+    PLAN_NOT_FOUND: 'This plan no longer exists.',
+    PLAN_VERSION_CONFLICT: 'This plan changed. Close this window and try again.',
+    PLAN_CATEGORY_LIMIT_INVALID: 'A weight or cap is out of range.',
+    CATEGORY_NOT_FOUND: 'A category no longer exists.',
+  },
+};
+
+export type AdminPlanLimitsLocale = typeof adminPlanLimits;

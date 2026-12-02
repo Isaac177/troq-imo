@@ -1,6 +1,6 @@
 import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
-import { Pencil } from 'lucide-react';
+import { Layers, Pencil } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
@@ -26,6 +26,7 @@ export const usePlans = () => {
   const [notice, setNotice] = useState<string | null>(null);
   const [editing, setEditing] = useState<Plan | null>(null);
   const [creating, setCreating] = useState(false);
+  const [limitsPlan, setLimitsPlan] = useState<Plan | null>(null);
   const [reload, setReload] = useState(0);
 
   useEffect(() => {
@@ -73,7 +74,12 @@ export const usePlans = () => {
       header: '',
       headerHidden: true,
       align: 'right',
-      cell: (row) => <Button size="sm" variant="outline" icon={<Pencil />} collapseLabel aria-label={labels.t('editPlan')} title={labels.t('editPlan')} onClick={() => setEditing(row)}>{labels.t('editPlan')}</Button>,
+      cell: (row) => (
+        <div className="flex justify-end gap-2">
+          <Button size="sm" variant="outline" icon={<Layers />} collapseLabel aria-label={labels.t('categoryLimits')} title={labels.t('categoryLimits')} onClick={() => setLimitsPlan(row)}>{labels.t('categoryLimits')}</Button>
+          <Button size="sm" variant="outline" icon={<Pencil />} collapseLabel aria-label={labels.t('editPlan')} title={labels.t('editPlan')} onClick={() => setEditing(row)}>{labels.t('editPlan')}</Button>
+        </div>
+      ),
     },
   ];
 
@@ -93,6 +99,12 @@ export const usePlans = () => {
     columns,
     editing,
     creating,
+    limitsPlan,
+    closeLimits: () => setLimitsPlan(null),
+    onLimitsSaved: () => {
+      setLimitsPlan(null);
+      setReload((value) => value + 1);
+    },
     startCreate: () => setCreating(true),
     closeForm: () => {
       setEditing(null);

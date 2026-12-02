@@ -2,7 +2,7 @@ export const guestPosts = {
   navPosts: 'Buy and rent',
   title: 'Properties for sale and rent',
   subtitle: 'Houses, apartments and land for sale and rent.',
-  searchPlaceholder: 'Search by title or neighbourhood',
+  searchPlaceholder: 'Search listings, brands or neighbourhoods',
   search: 'Search',
   city: 'City',
   kind: 'Offer',

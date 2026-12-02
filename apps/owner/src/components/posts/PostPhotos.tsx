@@ -11,6 +11,7 @@ export default function PostPhotos({ post, onChanged }: Props) {
   return (
     <div className="border-t border-border pt-3">
       <p className={cn(textTones.identity, 'text-body font-semibold')}>{view.t('photos')}</p>
+      {view.hint ? <p className="mt-1 text-label text-muted-foreground">{view.hint}</p> : null}
       {view.error ? <p role="alert" className="mt-2 text-label text-destructive">{view.error}</p> : null}
       {view.loading && view.photos.items.length === 0 ? <div className="mt-2 space-y-2"><Skeleton shape="block" /></div> : null}
       <div className="mt-2">

@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { addPostPhoto, attachPropertyPhotos, listPostPhotos, removePostPhoto, reorderPostPhotos, updatePostPhoto } from '@/services/posts/posts.api';
 import type { Post, PostPhoto } from '@/types/posts/posts';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 import { usePhotoManager } from '@/hooks/media/usePhotoManager';
+import { DEFAULT_MAX_PHOTOS, usePhotoLimits, type PhotoLimits } from '@/hooks/posts/usePhotoLimits';
 
-const MAX_PHOTOS = 12;
+type Props = { post: Post | null; limits?: PhotoLimits | null; ownerId?: string; ensure?: () => Promise<string | null>; onChanged: () => Promise<void> };
 
-type Props = { post: Post | null; ownerId?: string; ensure?: () => Promise<string | null>; onChanged: () => Promise<void> };
-
-export const usePostPhotos = ({ post, ownerId, ensure, onChanged }: Props) => {
+export const usePostPhotos = ({ post, limits: given, ownerId, ensure, onChanged }: Props) => {
+  const { t: tForm } = useTranslation('listingForm');
+  const loaded = usePhotoLimits(post?.categoryId ?? null, given === undefined);
+  const limits = given === undefined ? loaded : given;
   const owner = post?.ownerId ?? ownerId ?? '';
   const offerId = post?.id ?? null;
   const version = post?.version ?? 0;
@@ -46,7 +49,7 @@ export const usePostPhotos = ({ post, ownerId, ensure, onChanged }: Props) => {
 
   const manager = usePhotoManager({
     mode: 'immediate',
-    maxFiles: MAX_PHOTOS,
+    maxFiles: limits?.max ?? DEFAULT_MAX_PHOTOS,
     targetId: offerId ?? undefined,
     stored: photos.map((photo) => ({
       id: photo.id, url: photo.url ?? null, fileName: photo.fileName, sizeBytes: photo.sizeBytes,
@@ -92,7 +95,9 @@ export const usePostPhotos = ({ post, ownerId, ensure, onChanged }: Props) => {
     return result.error ?? null;
   };
 
-  return { photos: manager, loading, error: errorCode ? labels.error(errorCode) : null, refresh, attachReuse, t: labels.translate, altFor: (photo: PostPhoto) => (labels.language === 'fr' ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || photo.fileName };
+  const hint = limits ? (tForm as unknown as (key: string, params: Record<string, number>) => string)('photosHint', { min: limits.min, max: limits.max }) : null;
+
+  return { photos: manager, hint, loading, error: errorCode ? labels.error(errorCode) : null, refresh, attachReuse, t: labels.translate, altFor: (photo: PostPhoto) => (labels.language === 'fr' ? photo.altFr || photo.altEn : photo.altEn || photo.altFr) || photo.fileName };
 };
 
 export type PostPhotosView = ReturnType<typeof usePostPhotos>;

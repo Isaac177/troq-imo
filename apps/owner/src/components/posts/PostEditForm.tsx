@@ -27,6 +27,7 @@ export default function PostEditForm({ post, record }: Props) {
       {view.editable ? (
         <section className="flex flex-col gap-3">
           <h2 className="text-body font-semibold">{t('photos')}</h2>
+          {view.postPhotos.hint ? <p className="text-label text-muted-foreground">{view.postPhotos.hint}</p> : null}
           {view.isLive
             ? <PhotoManager view={view.photos} disabled={view.busy || view.loading} reuse={post.propertyId ? { propertyId: post.propertyId, attach: view.attachReuse, onAttached: view.refresh } : undefined} />
             : <PhotoManager view={view.postPhotos.photos} disabled={view.busy} reuse={post.propertyId ? { propertyId: post.propertyId, attach: view.postPhotos.attachReuse, onAttached: view.postPhotos.refresh } : undefined} />}

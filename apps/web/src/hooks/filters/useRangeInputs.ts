@@ -5,7 +5,7 @@ import { useFilterParams } from '@/hooks/filters/useFilterParams';
 
 const DELAY = 600;
 
-export const useRangeInputs = (minParam: string, maxParam: string, range: FacetRange) => {
+export const useRangeInputs = (minParam: string, maxParam: string, range: FacetRange, plain: boolean) => {
   const params = useFilterParams();
   const format = useFormatNumber();
   const urlMin = params.read(minParam);
@@ -29,7 +29,7 @@ export const useRangeInputs = (minParam: string, maxParam: string, range: FacetR
     max,
     setMin,
     setMax,
-    placeholderMin: range.min != null ? format(Math.floor(range.min)) : '',
-    placeholderMax: range.max != null ? format(Math.ceil(range.max)) : '',
+    placeholderMin: range.min != null ? (plain ? String(Math.floor(range.min)) : format(Math.floor(range.min))) : '',
+    placeholderMax: range.max != null ? (plain ? String(Math.ceil(range.max)) : format(Math.ceil(range.max))) : '',
   };
 };

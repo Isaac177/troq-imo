@@ -1,7 +1,8 @@
 import { createServerI18n } from '@mungini/i18n/server';
 import { currentLanguage } from '@/services/guest/context.server';
 import { getCategoryTree, getListingFacets, listListings } from '@/services/guest/listings.server';
-import { buildCategories, categorySlug, findCategory } from '@/utils/layout/categories';
+import { buildCategories, categoryHref, categoryTrail, childCategories, categorySlug, findCategory } from '@/utils/layout/categories';
+import { formatNumber } from '@mungini/utils';
 import { attributeParams, baseParams, pageOf, pickFilters, type RawParams } from '@/utils/filters/params';
 import { toPostCards } from '@/utils/posts/cards';
 import { cityFromSegment } from '@/utils/posts/city';
@@ -49,9 +50,11 @@ export const loadListing = async ({ segment, raw, slug, seller }: Input) => {
     filters,
     facets,
     categories,
+    trail: category ? categoryTrail(categories, category).map((item) => ({ code: item.code, name: item.name, href: categoryHref(segment, item) })) : [],
+    children: category ? childCategories(categories, category).map((item) => ({ code: item.code, name: item.name, href: categoryHref(segment, item), count: formatNumber(item.count, language) })) : [],
     path: seller ? seller.path : category ? `/${segment}/${categorySlug(category.code)}` : `/${segment}/posts`,
     title: seller ? seller.name : category ? category.name : posts('title'),
     cards: toPostCards(result?.items ?? [], city, language, posts),
-    labels: { noPhoto: shell('noPhoto'), empty: filterText('noResults') },
+    labels: { noPhoto: shell('noPhoto'), empty: filterText('noResults'), allCategories: shell('allCategories') },
   };
 };

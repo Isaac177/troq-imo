@@ -7,4 +7,7 @@ export type SelectOption = {
   disabled?: boolean;
   detail?: string;
   image?: string | null;
+  depth?: number;
+  heading?: boolean;
+  keywords?: string[];
 };

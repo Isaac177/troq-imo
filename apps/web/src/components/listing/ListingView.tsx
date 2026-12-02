@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { EmptyState } from '@mungini/ui-web';
 import { Home } from 'lucide-react';
+import CategoryTrail from '@/components/listing/CategoryTrail';
 import ActiveFilters from '@/components/filters/ActiveFilters';
 import FilterNavigation from '@/components/filters/FilterNavigation';
 import FiltersSidebar from '@/components/filters/FiltersSidebar';
@@ -21,6 +22,7 @@ export default function ListingView({ view, header }: Props) {
       <main className="mx-auto flex w-full max-w-[1280px] gap-6 px-3 pb-10 pt-2 md:px-6">
         {facets ? <FiltersSidebar facets={facets} /> : null}
         <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <CategoryTrail trail={view.trail} subcategories={view.children} allLabel={view.labels.allCategories} allHref={`/${view.path.split('/')[1]}/posts`} />
           {header ?? <h1 className="text-title font-semibold md:text-[24px]">{view.title}</h1>}
           <ResultsFrame>
             {facets ? <ResultsToolbar facets={facets} total={view.total} /> : null}

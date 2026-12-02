@@ -14432,6 +14432,7 @@ export interface components {
             options: components["schemas"]["FacetOption"][];
             step?: number | null;
             unit?: string | null;
+            valueType: string;
             widget: string;
         };
         FacetOption: {

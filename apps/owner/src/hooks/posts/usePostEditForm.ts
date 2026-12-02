@@ -6,6 +6,7 @@ import type { Post } from '@/types/posts/posts';
 import type { Revision } from '@/types/posts/revisions';
 import { useListingForm } from '@/hooks/posts/useListingForm';
 import { usePostPhotos } from '@/hooks/posts/usePostPhotos';
+import { DEFAULT_MAX_PHOTOS, type PhotoLimits } from '@/hooks/posts/usePhotoLimits';
 import { seedFrom } from '@/types/posts/listingForm';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
 import { usePhotoManager } from '@/hooks/media/usePhotoManager';
@@ -13,7 +14,6 @@ import { usePhotoManager } from '@/hooks/media/usePhotoManager';
 type Props = { post: Post; onChanged: () => Promise<void> };
 
 const EDITABLE = ['DRAFT', 'CHANGES_REQUESTED', 'PAUSED'];
-const MAX_PHOTOS = 12;
 
 export const usePostEditForm = ({ post, onChanged }: Props) => {
   const labels = usePostLabels();
@@ -22,7 +22,9 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
   const editable = isLive || EDITABLE.includes(post.status);
   const language = labels.language.startsWith('fr') ? 'fr' : 'en';
   const form = useListingForm({ seed: seedFrom(post, language) });
-  const postPhotos = usePostPhotos({ post, onChanged });
+  const rules = form.catalog.rules;
+  const limits: PhotoLimits | null = rules ? { min: rules.photosMin, max: rules.photosMax } : null;
+  const postPhotos = usePostPhotos({ post, limits, onChanged });
   const [revision, setRevision] = useState<Revision | null>(null);
   const [loading, setLoading] = useState(isLive);
   const [busy, setBusy] = useState(false);
@@ -115,7 +117,7 @@ export const usePostEditForm = ({ post, onChanged }: Props) => {
 
   const photos = usePhotoManager({
     mode: 'immediate',
-    maxFiles: MAX_PHOTOS,
+    maxFiles: limits?.max ?? DEFAULT_MAX_PHOTOS,
     targetId: revision?.id,
     stored: (revision?.photos ?? []).map((photo: { id: string; url?: string | null; fileName: string; sizeBytes: number; altEn: string; altFr: string; isCover: boolean; status: string }) => ({
       id: photo.id, url: photo.url ?? null, fileName: photo.fileName, sizeBytes: photo.sizeBytes,

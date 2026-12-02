@@ -7,6 +7,7 @@ type AmountInputProps = {
   value: string;
   onValueChange: (value: string) => void;
   fractionDigits?: number;
+  plain?: boolean;
   unit?: string;
   placeholder?: string;
   id?: string;
@@ -16,8 +17,8 @@ type AmountInputProps = {
   className?: string;
 };
 
-export const AmountInput = ({ value, onValueChange, fractionDigits = 0, unit = CDF_CODE, placeholder, id, ariaLabel, disabled, invalid, className }: AmountInputProps) => {
-  const view = useAmountInput({ value, onValueChange, fractionDigits });
+export const AmountInput = ({ value, onValueChange, fractionDigits = 0, plain, unit = CDF_CODE, placeholder, id, ariaLabel, disabled, invalid, className }: AmountInputProps) => {
+  const view = useAmountInput({ value, onValueChange, fractionDigits, plain });
   return (
     <Input
       id={id}

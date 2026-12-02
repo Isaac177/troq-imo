@@ -59,6 +59,7 @@ export { adminReportReasons } from './adminReportReasons';
 export { adminModerationSettings } from './adminModerationSettings';
 export { adminCatalogImages } from './adminCatalogImages';
 export { adminSellerTrust } from './adminSellerTrust';
+export { adminPlanLimits } from './adminPlanLimits';
 export { adminCatalog } from './adminCatalog';
 export { adminAgreements } from './adminAgreements';
 export { adminSettlements } from './adminSettlements';

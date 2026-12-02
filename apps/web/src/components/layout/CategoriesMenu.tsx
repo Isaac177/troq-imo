@@ -1,11 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import { LayoutGrid } from 'lucide-react';
-import { Button, Popover } from '@mungini/ui-web';
+import { Button, cn } from '@mungini/ui-web';
+import CategoryColumn from '@/components/layout/CategoryColumn';
 import { useCategoriesMenu } from '@/hooks/layout/useCategoriesMenu';
 import type { CategoryItem } from '@/types/layout/header';
-import { iconByName } from '@/utils/icons/iconByName';
 
 type Props = { categories: CategoryItem[]; city: string };
 
@@ -13,32 +12,38 @@ export default function CategoriesMenu({ categories, city }: Props) {
   const view = useCategoriesMenu(categories, city);
 
   return (
-    <Popover
-      open={view.open}
-      onOpenChange={view.setOpen}
-      className="w-[min(92vw,320px)]"
-      trigger={
-        <Button variant="primary" collapseLabel icon={<LayoutGrid />} aria-label={view.label} title={view.label} className="shrink-0 max-sm:w-9 max-sm:px-0">
-          {view.label}
-        </Button>
-      }
-    >
-      <div className="flex flex-col gap-3">
-        {view.groups.map((group) => (
-          <div key={group.key} className="flex flex-col gap-1">
-            <p className="px-2 text-label text-muted-foreground">{group.title}</p>
-            {group.items.map((item) => {
-              const Icon = iconByName(item.icon);
-              return (
-                <Link key={item.code} href={item.href} onClick={() => view.setOpen(false)} className="flex h-9 items-center gap-2 rounded-lg px-2 text-body transition-colors duration-200 ease-in-out hover:bg-muted">
-                  <Icon className="size-4 text-muted-foreground" aria-hidden="true" />
-                  {item.name}
-                </Link>
-              );
-            })}
-          </div>
-        ))}
+    <>
+      <Button
+        variant="primary"
+        collapseLabel
+        icon={<LayoutGrid />}
+        aria-label={view.label}
+        aria-expanded={view.open}
+        title={view.label}
+        className="shrink-0 max-sm:w-9 max-sm:px-0"
+        onMouseEnter={view.show}
+        onMouseLeave={view.hide}
+        onClick={view.toggle}
+      >
+        {view.label}
+      </Button>
+      <div
+        role="region"
+        aria-label={view.label}
+        aria-hidden={!view.open}
+        onMouseEnter={view.show}
+        onMouseLeave={view.hide}
+        className={cn(
+          'absolute inset-x-3 top-full z-40 max-h-[75vh] overflow-y-auto rounded-card border border-border bg-background p-4 shadow-lg transition-all duration-200 ease-in-out md:inset-x-6 md:p-6',
+          view.open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0',
+        )}
+      >
+        <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+          {view.columns.map((branch) => (
+            <CategoryColumn key={branch.item.code} branch={branch} href={view.href} onNavigate={view.close} />
+          ))}
+        </div>
       </div>
-    </Popover>
+    </>
   );
 }

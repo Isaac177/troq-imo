@@ -1,6 +1,7 @@
 import { Plus } from 'lucide-react';
 import { Button, EmptyState, PagedTable, Section, Select } from '@mungini/ui-web';
 import PlanFormDialog from '@/components/plans/PlanFormDialog';
+import PlanLimitsDialog from '@/components/planLimits/PlanLimitsDialog';
 import { usePlans } from '@/hooks/plans/usePlans';
 
 export default function PlansView() {
@@ -34,6 +35,7 @@ export default function PlansView() {
         />
       </Section>
       <PlanFormDialog open={view.creating || view.editing !== null} plan={view.editing} onClose={view.closeForm} onSaved={view.onSaved} />
+      <PlanLimitsDialog plan={view.limitsPlan} planName={view.limitsPlan ? view.labels.planName(view.limitsPlan) : ''} onClose={view.closeLimits} onSaved={view.onLimitsSaved} />
     </>
   );
 }

@@ -24,6 +24,7 @@ export const useFilterGroups = (facets: ListingFacets): FilterGroupView[] => {
     minParam: `${filter.key}_min`,
     maxParam: `${filter.key}_max`,
     unit: filter.key === 'price' ? 'CDF' : (filter.unit ?? ''),
+    plain: filter.valueType === 'YEAR',
     range: { min: filter.min ?? null, max: filter.max ?? null, selectedMin: number(`${filter.key}_min`), selectedMax: number(`${filter.key}_max`) },
   });
 

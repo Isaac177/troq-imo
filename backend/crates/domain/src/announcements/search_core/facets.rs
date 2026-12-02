@@ -91,16 +91,20 @@ fn filter_for(spec: &AttributeSpec, query: &SearchQuery, rows: &[&FacetRow], lab
         max,
         step: spec.step,
         unit: spec.unit.clone(),
+        value_type: spec.value_type.as_str().to_string(),
     }
 }
 
-fn wanted_labels(specs: &[&AttributeSpec], rows: &[FacetRow], by_key: &HashMap<String, String>) -> HashSet<(String, String)> {
+fn wanted_labels(query: &SearchQuery, specs: &[&AttributeSpec], rows: &[FacetRow], by_key: &HashMap<String, String>) -> HashSet<(String, String)> {
     let mut wanted = HashSet::new();
     for spec in specs {
         if !matches!(spec.value_type, ValueType::Choice | ValueType::MultiChoice) {
             continue;
         }
         let Some(set) = by_key.get(&spec.key) else { continue };
+        for code in selected_codes(query, &spec.key) {
+            wanted.insert((set.clone(), code));
+        }
         for row in rows.iter().filter(|row| row.attribute_key == spec.key) {
             if let Some(code) = row.value_text.as_ref() {
                 wanted.insert((set.clone(), code.clone()));
@@ -138,7 +142,7 @@ pub async fn compute(pool: &PgPool, query: &SearchQuery) -> Result<Arc<FacetResp
     rows.extend(active_rows.into_iter().flatten());
 
     let sets: HashMap<String, String> = specs.iter().filter_map(|spec| spec.option_set.clone().map(|set| (spec.key.clone(), set))).collect();
-    let labels = option_labels::resolve(pool, &query.lang, &wanted_labels(&specs, &rows, &sets)).await?;
+    let labels = option_labels::resolve(pool, &query.lang, &wanted_labels(query, &specs, &rows, &sets)).await?;
 
     let mut filters: Vec<FacetFilter> = Vec::new();
     if price.0.is_some() || query.price_min.is_some() || query.price_max.is_some() {
@@ -151,6 +155,7 @@ pub async fn compute(pool: &PgPool, query: &SearchQuery) -> Result<Arc<FacetResp
             max: price.1,
             step: None,
             unit: None,
+            value_type: "MONEY_CDF".to_string(),
         });
     }
     for spec in &specs {

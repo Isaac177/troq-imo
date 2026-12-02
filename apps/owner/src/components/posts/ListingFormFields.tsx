@@ -14,6 +14,7 @@ export default function ListingFormFields({ view, disabled, lockCategory }: Prop
         <AttributeFieldFrame label={t('steps.category')} required>
           <SearchableSelect
             options={fields.categoryOptions}
+            selectedLabel={fields.categoryLabel}
             value={view.categoryId}
             onValueChange={view.selectCategory}
             placeholder={fields.copy.choose}

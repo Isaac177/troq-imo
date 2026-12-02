@@ -32147,6 +32147,9 @@
               "null"
             ]
           },
+          "valueType": {
+            "type": "string"
+          },
           "widget": {
             "type": "string"
           }
@@ -32155,7 +32158,8 @@
           "key",
           "widget",
           "label",
-          "options"
+          "options",
+          "valueType"
         ],
         "type": "object"
       },

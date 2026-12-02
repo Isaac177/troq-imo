@@ -4,7 +4,7 @@ export const guestPosts: GuestPostsLocale = {
   navPosts: 'Acheter et louer',
   title: 'Biens à vendre et à louer',
   subtitle: 'Maisons, appartements et terrains à vendre et à louer.',
-  searchPlaceholder: 'Rechercher par titre ou quartier',
+  searchPlaceholder: 'Rechercher une annonce, une marque ou un quartier',
   search: 'Rechercher',
   city: 'Ville',
   kind: 'Offre',

@@ -4,8 +4,10 @@ export type CategoryItem = {
   code: string;
   name: string;
   icon: string;
-  level: 1 | 2;
+  level: number;
   parent: string | null;
+  count: number;
+  imageUrl: string | null;
 };
 
 export type HeaderData = {

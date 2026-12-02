@@ -18,9 +18,9 @@ export const useActiveChips = (groups: FilterGroupView[]): FilterChip[] => {
     if (group.kind === 'range') {
       const { selectedMin, selectedMax } = group.range;
       if (selectedMin != null || selectedMax != null) {
-        const from = selectedMin != null ? format(selectedMin) : '';
-        const to = selectedMax != null ? format(selectedMax) : '';
-        chips.push({ id: group.key, label: `${group.title} ${from} - ${to} ${group.unit}`.replace('  ', ' '), remove: () => params.setRange(group.minParam, group.maxParam, '', '') });
+        const show = (value: number) => (group.plain ? String(value) : format(value));
+        const range = selectedMin != null && selectedMax != null ? `${show(selectedMin)} - ${show(selectedMax)}` : selectedMin != null ? `${show(selectedMin)}+` : `<= ${show(selectedMax as number)}`;
+        chips.push({ id: group.key, label: `${group.title} ${range} ${group.unit}`.trim(), remove: () => params.setRange(group.minParam, group.maxParam, '', '') });
       }
     }
     if (group.kind === 'flags') {
