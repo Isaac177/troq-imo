@@ -6,7 +6,6 @@ use utoipa::{IntoParams, ToSchema};
 #[serde(rename_all = "camelCase")]
 #[into_params(parameter_in = Query)]
 pub struct PropertyTypePageQuery {
-    pub offer_kind: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,
 }
@@ -17,7 +16,6 @@ pub struct PropertyTypePageQuery {
 pub struct PropertyTypeListQuery {
     pub search: Option<String>,
     pub status: Option<String>,
-    pub offer_kind: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,
 }
@@ -34,8 +32,6 @@ pub struct PropertyTypeInput {
     pub fields: Vec<String>,
     #[serde(default)]
     pub required_fields: Vec<String>,
-    #[serde(default)]
-    pub offer_kinds: Vec<String>,
 }
 
 #[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
@@ -49,7 +45,6 @@ pub struct PropertyTypeView {
     pub active: bool,
     pub fields: Vec<String>,
     pub required_fields: Vec<String>,
-    pub offer_kinds: Vec<String>,
     pub property_count: i64,
     pub updated_at: DateTime<Utc>,
 }
@@ -64,7 +59,6 @@ pub struct PropertyTypePublicView {
     pub sort_order: i32,
     pub fields: Vec<String>,
     pub required_fields: Vec<String>,
-    pub offer_kinds: Vec<String>,
 }
 
 #[derive(Debug, sqlx::FromRow)]

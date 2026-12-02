@@ -3,8 +3,8 @@ use serde_json::json;
 
 use super::messages::{
     PROPERTY_TYPE_CODE_INVALID, PROPERTY_TYPE_FIELD_UNKNOWN, PROPERTY_TYPE_ICON_INVALID,
-    PROPERTY_TYPE_NAME_INVALID, PROPERTY_TYPE_OFFER_KINDS_REQUIRED,
-    PROPERTY_TYPE_OFFER_KIND_INVALID, PROPERTY_TYPE_REQUIRED_FIELD_NOT_DECLARED,
+    PROPERTY_TYPE_NAME_INVALID,
+    PROPERTY_TYPE_REQUIRED_FIELD_NOT_DECLARED,
     PROPERTY_TYPE_REQUIRED_FIELD_UNKNOWN, PROPERTY_TYPE_STATUS_INVALID,
 };
 use super::types::PropertyTypeInput;
@@ -38,7 +38,6 @@ const MAX_NAME_LENGTH: usize = 80;
 const MAX_ICON_LENGTH: usize = 48;
 const MAX_CODE_LENGTH: usize = 32;
 const MAX_BASE_LENGTH: usize = 28;
-const MAX_OFFER_KIND_LENGTH: usize = 24;
 
 pub struct ValidatedPropertyType {
     pub name_en: String,
@@ -46,7 +45,6 @@ pub struct ValidatedPropertyType {
     pub icon: String,
     pub fields: Vec<String>,
     pub required_fields: Vec<String>,
-    pub offer_kinds: Vec<String>,
 }
 
 fn name(value: &str) -> Result<String> {
@@ -66,24 +64,6 @@ fn icon(value: &str) -> Result<String> {
         return Err(Error::bad_request(PROPERTY_TYPE_ICON_INVALID));
     }
     Ok(trimmed.to_string())
-}
-
-fn offer_kind_code(value: &str) -> Result<String> {
-    let trimmed = value.trim();
-    let valid = !trimmed.is_empty()
-        && trimmed.len() <= MAX_OFFER_KIND_LENGTH
-        && trimmed
-            .chars()
-            .next()
-            .is_some_and(|c| c.is_ascii_lowercase())
-        && trimmed
-            .chars()
-            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
-    if valid {
-        Ok(trimmed.to_string())
-    } else {
-        Err(Error::bad_request(PROPERTY_TYPE_OFFER_KIND_INVALID))
-    }
 }
 
 pub fn status_filter(status: Option<&str>) -> Result<Option<bool>> {
@@ -125,23 +105,12 @@ pub fn validate(input: &PropertyTypeInput) -> Result<ValidatedPropertyType> {
             required_fields.push(field.to_string());
         }
     }
-    let mut offer_kinds: Vec<String> = Vec::new();
-    for value in &input.offer_kinds {
-        let code = offer_kind_code(value)?;
-        if !offer_kinds.contains(&code) {
-            offer_kinds.push(code);
-        }
-    }
-    if offer_kinds.is_empty() {
-        return Err(Error::bad_request(PROPERTY_TYPE_OFFER_KINDS_REQUIRED));
-    }
     Ok(ValidatedPropertyType {
         name_en: name(&input.name_en)?,
         name_fr: name(&input.name_fr)?,
         icon: icon(&input.icon)?,
         fields,
         required_fields,
-        offer_kinds,
     })
 }
 
@@ -199,7 +168,6 @@ mod tests {
             active: None,
             fields: vec!["area".into(), "area".into(), "plotArea".into()],
             required_fields: vec!["plotArea".into(), "plotArea".into()],
-            offer_kinds: vec!["sale".into(), "sale".into()],
         }
     }
 
@@ -210,19 +178,15 @@ mod tests {
     }
 
     #[test]
-    fn fields_and_offer_kinds_are_validated_and_deduped() {
+    fn fields_are_validated_and_deduped() {
         let valid = validate(&input()).unwrap();
         assert_eq!(valid.fields, vec!["area", "plotArea"]);
         assert_eq!(valid.required_fields, vec!["plotArea"]);
-        assert_eq!(valid.offer_kinds, vec!["sale"]);
         let mut bad = input();
         bad.fields = vec!["pool".into()];
         assert!(validate(&bad).is_err());
         let mut bad = input();
         bad.required_fields = vec!["bedrooms".into()];
-        assert!(validate(&bad).is_err());
-        let mut bad = input();
-        bad.offer_kinds.clear();
         assert!(validate(&bad).is_err());
     }
 

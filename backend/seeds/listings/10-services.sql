@@ -1,13 +1,13 @@
 INSERT INTO listings
     (id, city_id, owner_id, property_id, status, listing_type, category_id,
      title_en, title_fr, description_en, description_fr,
-     price_cdf, price_on_request, price_model, price_max_cdf, price_period, price_unit, attributes,
+     price_cdf, price_model, price_max_cdf, price_period, price_unit, attributes,
      source_locale, region_id, location, location_precision, contact_mode,
      published_at, expires_at, paused_at, removed_at, reminder_sent_at, moderation_reason_code, moderation_guidance,
      version, created_at, updated_at)
 SELECT v.id, v.city_id, v.owner_id, v.property_id, v.status, v.listing_type, v.category_id,
        v.title_en, v.title_fr, v.description_en, v.description_fr,
-       v.price_cdf::bigint, v.price_model = 'ON_REQUEST', v.price_model, v.price_max_cdf::bigint, v.price_period, v.price_unit, v.attributes,
+       v.price_cdf::bigint, v.price_model, v.price_max_cdf::bigint, v.price_period, v.price_unit, v.attributes,
        v.source_locale, v.region_id,
        ST_SetSRID(ST_MakePoint(v.lon::float8, v.lat::float8), 4326)::geography, v.location_precision, v.contact_mode,
        now() - v.published_days::numeric * interval '1 day', now() + v.expires_days::numeric * interval '1 day',

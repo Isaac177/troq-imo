@@ -1,9 +1,9 @@
 INSERT INTO listing_revisions
     (id, city_id, owner_id, listing_id, status, category_id, listing_type, price_model, price_max_cdf, price_unit, attributes, source_locale, region_id, location, location_precision,
-     title_en, title_fr, description_en, description_fr, price_cdf, price_on_request, price_period,
+     title_en, title_fr, description_en, description_fr, price_cdf, price_period,
      proposed_by_user_id, decided_by_user_id, decision_reason_code, decision_guidance, decided_at, submitted_at, version, created_at, updated_at)
 SELECT v.id, l.city_id, l.owner_id, l.id, v.status, l.category_id, l.listing_type, l.price_model, l.price_max_cdf, l.price_unit, l.attributes, l.source_locale, l.region_id, l.location, l.location_precision,
-       l.title_en, l.title_fr, l.description_en, l.description_fr, v.price_cdf, false, l.price_period,
+       l.title_en, l.title_fr, l.description_en, l.description_fr, v.price_cdf, l.price_period,
        v.proposed_by, v.decided_by, v.reason, v.guidance,
        CASE WHEN v.status <> 'PENDING' THEN now() - v.hours_ago::numeric * interval '1 hour' + interval '2 hours' END,
        now() - v.hours_ago::numeric * interval '1 hour', 2,

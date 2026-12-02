@@ -49,7 +49,7 @@ pub async fn fetch(pool: &PgPool, ids: &[String], lang: &str) -> Result<Vec<Card
                       NULLIF(CASE WHEN $2 = 'fr' THEN l.title_fr ELSE l.title_en END, ''),
                       NULLIF(l.title_en, ''), l.title_fr, ''
                   ) AS title,
-                  COALESCE(l.price_model, CASE WHEN l.price_on_request THEN 'ON_REQUEST' ELSE 'FIXED' END) AS price_model,
+                  COALESCE(l.price_model, 'FIXED') AS price_model,
                   l.price_cdf, l.price_max_cdf, l.price_period, l.price_unit,
                   l.category_id, c.path AS category_path, l.listing_type, l.city_id, l.region_id,
                   CASE WHEN $2 = 'fr' THEN r.name_fr ELSE r.name_en END AS region_name,

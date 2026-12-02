@@ -1,6 +1,6 @@
 use axum::extract::{Path, State};
 use axum::Json;
-use kernel::auth::{Actor, RequestCity, RequestId};
+use kernel::auth::{Actor, RequestId};
 use kernel::envelope::Envelope;
 use kernel::error::{ErrorBody, Result};
 use kernel::kernel::KernelState;
@@ -20,30 +20,14 @@ use crate::properties::http::{paging, JsonBody, Params};
 )]
 pub async fn public_list<S>(
     State(state): State<S>,
-    RequestCity(city): RequestCity,
     RequestId(request_id): RequestId,
     Params(query): Params<PropertyTypePageQuery>,
 ) -> Result<Json<Envelope<Page<PropertyTypePublicView>>>>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
-    let codes: Vec<String> = state
-        .kernel()
-        .config
-        .product
-        .codes()
-        .into_iter()
-        .map(str::to_string)
-        .collect();
     let page = paging(query.page, query.page_size)?;
-    let result = service::catalog(
-        state.kernel().db.pool(),
-        city,
-        &codes,
-        query.offer_kind.as_deref(),
-        page,
-    )
-    .await?;
+    let result = service::catalog(state.kernel().db.pool(), page).await?;
     Ok(Json(Envelope::ok(result, request_id)))
 }
 

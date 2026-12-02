@@ -109,13 +109,6 @@ pub struct MessageQuery {
     pub page_size: Option<u32>,
 }
 
-#[derive(Debug, Deserialize, IntoParams)]
-#[serde(rename_all = "camelCase")]
-#[into_params(parameter_in = Query)]
-pub struct KindAvailabilityQuery {
-    pub property_id: String,
-}
-
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OfferActionInput {

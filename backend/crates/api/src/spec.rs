@@ -16,7 +16,7 @@ use crate::registry;
     paths(crate::health::health, crate::amenities::groups, crate::amenities::amenities, crate::product::product),
     components(schemas(
         Health, HealthMetadata, HealthResponse,
-        crate::product::ProductView, crate::product::ProductOfferView,
+        crate::product::ProductView,
         crate::product::ProductModules,
         domain::properties::property_types::types::PropertyTypePublicView
     ))

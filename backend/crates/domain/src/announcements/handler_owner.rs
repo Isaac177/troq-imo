@@ -7,11 +7,10 @@ use kernel::kernel::KernelState;
 use kernel::paging::Page;
 
 use super::extract;
-use super::kind_conflict::KindAvailability;
 use super::owner_view::OfferOwnerView;
 use super::readiness_check::OfferReadiness;
 use super::service;
-use super::types::{CreateOfferInput, KindAvailabilityQuery, OwnerOfferQuery, UpdateOfferInput};
+use super::types::{CreateOfferInput, OwnerOfferQuery, UpdateOfferInput};
 
 #[utoipa::path(
     get, path = "/api/owner/owners/{ownerId}/listings", operation_id = "owner_offers_list", tag = "announcements",
@@ -160,26 +159,5 @@ where
     let data =
         super::readiness_check::offer_readiness(state.kernel(), &actor, &owner_id, &offer_id)
             .await?;
-    Ok(Json(Envelope::ok(data, request_id)))
-}
-
-#[utoipa::path(
-    get, path = "/api/owner/owners/{ownerId}/listings/kind-availability", operation_id = "owner_offers_kind_availability", tag = "announcements",
-    params(("ownerId" = String, Path), KindAvailabilityQuery),
-    responses((status = 200, body = Envelope<Vec<KindAvailability>>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
-)]
-pub async fn kind_availability<S>(
-    State(state): State<S>,
-    actor: Actor,
-    RequestId(request_id): RequestId,
-    Path(owner_id): Path<String>,
-    query: std::result::Result<Query<KindAvailabilityQuery>, QueryRejection>,
-) -> Result<Json<Envelope<Vec<KindAvailability>>>>
-where
-    S: KernelState + Clone + Send + Sync + 'static,
-{
-    let query = extract::query(query)?;
-    let data =
-        service::kind_availability(state.kernel(), &actor, &owner_id, &query.property_id).await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }

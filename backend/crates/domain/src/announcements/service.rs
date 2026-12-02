@@ -5,9 +5,8 @@ use kernel::kernel::Kernel;
 use kernel::paging::{Page, PageRequest};
 use kernel::permissions::names::OFFERS_READ;
 
-use super::kind_conflict;
 use super::media_service;
-use super::messages::{OFFER_NOT_FOUND, OFFER_PROPERTY_NOT_FOUND};
+use super::messages::OFFER_NOT_FOUND;
 use super::owner_view::{OfferOwnerRow, OfferOwnerView};
 use super::query_drafts;
 use super::query_owner;
@@ -89,30 +88,6 @@ pub async fn owner_drafts(
         })
         .collect();
     Ok(Page::new(items, total, page))
-}
-
-pub async fn kind_availability(
-    kernel: &Kernel,
-    actor: &Actor,
-    owner_id: &str,
-    property_id: &str,
-) -> Result<Vec<kind_conflict::KindAvailability>> {
-    let pool = kernel.db.pool();
-    owner_access(pool, actor, owner_id, OFFERS_READ).await?;
-    let property = query_owner::property(pool, property_id, actor.city)
-        .await?
-        .ok_or_else(|| Error::not_found(OFFER_PROPERTY_NOT_FOUND))?;
-    if property.owner_id != owner_id {
-        return Err(Error::not_found(OFFER_PROPERTY_NOT_FOUND));
-    }
-    kind_conflict::availability(
-        pool,
-        actor.city,
-        owner_id,
-        property_id,
-        PageRequest::default(),
-    )
-    .await
 }
 
 pub(super) async fn with_cover(

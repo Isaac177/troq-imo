@@ -1,6 +1,5 @@
 pub mod media;
 pub mod amenities;
-pub mod offer_kinds;
 pub mod property_types;
 
 mod activity;

@@ -14,7 +14,6 @@ use super::messages::{
 use super::queries;
 use super::types::{PropertyTypeInput, PropertyTypeView};
 use super::validation::{code_from_name, existing_code, validate};
-use crate::properties::offer_kinds;
 
 const MAX_CODE_ATTEMPTS: u32 = 99;
 
@@ -22,7 +21,6 @@ pub async fn create(pool: &PgPool, actor: &Actor, input: PropertyTypeInput) -> R
     actor.ensure_writable()?;
     actor.require_platform(PROPERTIES_MODERATE)?;
     let valid = validate(&input)?;
-    offer_kinds::service::ensure_active(pool, &valid.offer_kinds).await?;
     let base = code_from_name(&valid.name_en)?;
     let mut tx = pool.begin().await?;
     let sort_order = match input.sort_order {
@@ -53,7 +51,6 @@ pub async fn create(pool: &PgPool, actor: &Actor, input: PropertyTypeInput) -> R
         }
     }
     let code = chosen.ok_or_else(|| Error::conflict(PROPERTY_TYPE_CODE_EXHAUSTED))?;
-    link(&mut tx, &code, &valid.offer_kinds).await?;
     record(&mut tx, actor, "property_type.created", &code).await?;
     tx.commit().await?;
     queries::find(pool, &code)
@@ -71,7 +68,6 @@ pub async fn update(
     actor.require_platform(PROPERTIES_MODERATE)?;
     let code = existing_code(code)?;
     let valid = validate(&input)?;
-    offer_kinds::service::ensure_active(pool, &valid.offer_kinds).await?;
     let mut tx = pool.begin().await?;
     let current = sqlx::query_scalar::<_, Vec<String>>(
         "SELECT fields FROM property_types WHERE code = $1 FOR UPDATE",
@@ -124,27 +120,11 @@ pub async fn update(
     if updated.rows_affected() != 1 {
         return Err(Error::not_found(PROPERTY_TYPE_NOT_FOUND));
     }
-    sqlx::query("DELETE FROM property_type_offer_kinds WHERE property_type = $1")
-        .bind(&code)
-        .execute(&mut *tx)
-        .await?;
-    link(&mut tx, &code, &valid.offer_kinds).await?;
     record(&mut tx, actor, "property_type.updated", &code).await?;
     tx.commit().await?;
     queries::find(pool, &code)
         .await?
         .ok_or_else(|| Error::internal("updated property type missing"))
-}
-
-async fn link(tx: &mut Transaction<'_, Postgres>, code: &str, kinds: &[String]) -> Result<()> {
-    for kind in kinds {
-        sqlx::query("INSERT INTO property_type_offer_kinds (property_type, offer_kind) VALUES ($1, $2)")
-            .bind(code)
-            .bind(kind)
-            .execute(&mut **tx)
-            .await?;
-    }
-    Ok(())
 }
 
 async fn record(

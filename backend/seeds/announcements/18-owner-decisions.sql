@@ -1,60 +1,47 @@
 INSERT INTO listings
-    (id, city_id, owner_id, property_id, offer_kind, status, title_en, title_fr,
-     description_en, description_fr, price_cdf, price_on_request, price_period, area_sqm, plot_area_sqm,
-     bedrooms, bathrooms, rooms, document_type, expires_at, published_at, version, created_at, updated_at)
+    ("id", "city_id", "owner_id", "property_id", "status", "title_en", "title_fr", "description_en", "description_fr", "price_cdf", "price_period", "expires_at", "published_at", "paused_at", "removed_at", "reminder_sent_at", "moderation_reason_code", "moderation_guidance", "version", "created_at", "updated_at", "latitude", "longitude", "category_id", "listing_type", "price_model", "price_max_cdf", "price_unit", "attributes", "source_locale", "region_id", "location", "location_precision", "contact_mode", "moderation_flags")
 VALUES
-    ('seed-offer-goma-villa-mabanga-rent-draft', 'GOMA', 'seed-owner-goma-lake', 'seed-prop-goma-villa-mabanga', 'rent_long', 'DRAFT',
-     'Villa with pool, long term rental', 'Villa avec piscine, location longue durée',
-     'The same villa offered for a long lease while it is for sale.', 'La même villa proposée en bail long pendant sa mise en vente.',
-     0, false, 'MONTH', 380, 900, 5, 5, 11, 'TITLE_DEED', NULL, NULL, 1, now() - interval '1 day', now() - interval '1 day'),
-    ('seed-offer-goma-studio-birere-sale-draft', 'GOMA', 'seed-owner-goma-nocredit', 'seed-prop-goma-studio-birere', 'sale', 'DRAFT',
-     'Studio for sale in Birere', 'Studio à vendre à Birere',
-     'Studio offered for sale while the long term rental is live.', 'Studio proposé à la vente pendant que la location longue durée est en ligne.',
-     0, false, 'ONE_TIME', 32, NULL, 1, 1, 2, 'LEASE', NULL, NULL, 1, now() - interval '1 day', now() - interval '1 day'),
-    ('seed-offer-goma-studio-rent-draft', 'GOMA', 'seed-owner-goma-lake', 'seed-prop-goma-studio', 'rent_long', 'DRAFT',
-     'Studio rental to prepare', 'Location du studio à préparer',
-     'A second kind of draft on a property that already has a sale draft.', 'Un deuxième type de brouillon sur une propriété qui a déjà un brouillon de vente.',
-     0, false, 'MONTH', 40, NULL, 1, 1, NULL, 'LEASE', NULL, NULL, 1, now() - interval '1 day', now() - interval '1 day'),
-    ('seed-offer-goma-apartment-price-request', 'GOMA', 'seed-owner-goma-lake', 'seed-prop-goma-apartment', 'sale', 'LIVE',
-     'Apartment near the lake road, price on request', 'Appartement près de la route du lac, prix sur demande',
-     'Two bedroom apartment with a balcony. The owner shares the price with serious buyers only.', 'Appartement de deux chambres avec balcon. Le propriétaire communique le prix aux acheteurs sérieux.',
-     NULL, true, 'ONE_TIME', 85, NULL, 2, 1, 3, 'LEASE', now() + interval '21 days', now() - interval '9 days', 1, now() - interval '10 days', now() - interval '9 days'),
-    ('seed-offer-kin-house-kalamu-price-request', 'KIN', 'seed-owner-kin-river', 'seed-prop-kin-house-kalamu', 'rent_long', 'LIVE',
-     'Family house in Kalamu, rent on request', 'Maison familiale à Kalamu, loyer sur demande',
-     'Four bedroom house with a yard. The rent is discussed after a visit.', 'Maison de quatre chambres avec cour. Le loyer est discuté après une visite.',
-     NULL, true, 'MONTH', 160, 320, 4, 2, 6, 'LEASE', now() + interval '17 days', now() - interval '13 days', 1, now() - interval '14 days', now() - interval '13 days')
-ON CONFLICT (id) DO NOTHING;
+    ('seed-offer-goma-apartment-price-request', 'GOMA', 'seed-owner-goma-lake', 'seed-prop-goma-apartment', 'LIVE', 'Apartment near the lake road, price on request', 'Appartement près de la route du lac, prix sur demande', 'Two bedroom apartment with a balcony. The owner shares the price with serious buyers only.', 'Appartement de deux chambres avec balcon. Le propriétaire communique le prix aux acheteurs sérieux.', NULL, 'ONE_TIME', now() + interval '1810043 seconds', now() + interval '-781957 seconds', NULL, NULL, NULL, NULL, NULL, '1', now() + interval '-868357 seconds', now() + interval '-781957 seconds', NULL, NULL, 'cat-real-estate-apartments', 'SELL', 'ON_REQUEST', NULL, NULL, '{"rooms": 3, "area_m2": 85.00, "bedrooms": 2, "bathrooms": 1, "address_note": "Himbi, Goma", "document_type": "LEASE"}'::jsonb, 'fr', 'region-goma-himbi', NULL, NULL, 'REVEAL_SIGNED_IN', '[]'::jsonb),
+    ('seed-offer-goma-studio-birere-sale-draft', 'GOMA', 'seed-owner-goma-nocredit', 'seed-prop-goma-studio-birere', 'DRAFT', 'Studio for sale in Birere', 'Studio à vendre à Birere', 'Studio offered for sale while the long term rental is live.', 'Studio proposé à la vente pendant que la location longue durée est en ligne.', '0', 'ONE_TIME', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1', now() + interval '-90757 seconds', now() + interval '-90757 seconds', NULL, NULL, 'cat-real-estate-rooms-studios', 'SELL', 'FIXED', NULL, NULL, '{"rooms": 2, "area_m2": 32.00, "bedrooms": 1, "bathrooms": 1, "address_note": "Birere, Goma", "document_type": "LEASE"}'::jsonb, 'fr', 'region-goma-birere', NULL, NULL, 'REVEAL_SIGNED_IN', '[]'::jsonb),
+    ('seed-offer-goma-studio-rent-draft', 'GOMA', 'seed-owner-goma-lake', 'seed-prop-goma-studio', 'DRAFT', 'Studio rental to prepare', 'Location du studio à préparer', 'A second kind of draft on a property that already has a sale draft.', 'Un deuxième type de brouillon sur une propriété qui a déjà un brouillon de vente.', '0', 'MONTH', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1', now() + interval '-90757 seconds', now() + interval '-90757 seconds', NULL, NULL, 'cat-real-estate-rooms-studios', 'RENT_LONG', 'FIXED', NULL, NULL, '{"area_m2": 40.00, "bedrooms": 1, "bathrooms": 1, "address_note": "Himbi, Goma", "document_type": "LEASE"}'::jsonb, 'fr', NULL, NULL, NULL, 'REVEAL_SIGNED_IN', '[]'::jsonb),
+    ('seed-offer-goma-villa-mabanga-rent-draft', 'GOMA', 'seed-owner-goma-lake', 'seed-prop-goma-villa-mabanga', 'DRAFT', 'Villa with pool, long term rental', 'Villa avec piscine, location longue durée', 'The same villa offered for a long lease while it is for sale.', 'La même villa proposée en bail long pendant sa mise en vente.', '0', 'MONTH', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1', now() + interval '-90757 seconds', now() + interval '-90757 seconds', NULL, NULL, 'cat-real-estate-houses', 'RENT_LONG', 'FIXED', NULL, NULL, '{"rooms": 11, "area_m2": 380.00, "bedrooms": 5, "bathrooms": 5, "address_note": "Mabanga Nord, Goma", "plot_area_m2": 900.00, "document_type": "TITLE_DEED"}'::jsonb, 'fr', 'region-goma-mabanga', NULL, NULL, 'REVEAL_SIGNED_IN', '[]'::jsonb),
+    ('seed-offer-kin-house-kalamu-price-request', 'KIN', 'seed-owner-kin-river', 'seed-prop-kin-house-kalamu', 'LIVE', 'Family house in Kalamu, rent on request', 'Maison familiale à Kalamu, loyer sur demande', 'Four bedroom house with a yard. The rent is discussed after a visit.', 'Maison de quatre chambres avec cour. Le loyer est discuté après une visite.', NULL, 'MONTH', now() + interval '1464443 seconds', now() + interval '-1127557 seconds', NULL, NULL, NULL, NULL, NULL, '1', now() + interval '-1213957 seconds', now() + interval '-1127557 seconds', NULL, NULL, 'cat-real-estate-houses', 'RENT_LONG', 'ON_REQUEST', NULL, NULL, '{"rooms": 6, "area_m2": 160.00, "bedrooms": 4, "bathrooms": 2, "address_note": "Kalamu, Kinshasa", "plot_area_m2": 320.00, "document_type": "LEASE"}'::jsonb, 'fr', 'region-kin-kalamu', NULL, NULL, 'REVEAL_SIGNED_IN', '[]'::jsonb)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO listing_translations (listing_id, locale, title, description, origin)
+VALUES
+    ('seed-offer-goma-apartment-price-request', 'en', 'Apartment near the lake road, price on request', 'Two bedroom apartment with a balcony. The owner shares the price with serious buyers only.', 'SELLER'),
+    ('seed-offer-goma-apartment-price-request', 'fr', 'Appartement près de la route du lac, prix sur demande', 'Appartement de deux chambres avec balcon. Le propriétaire communique le prix aux acheteurs sérieux.', 'SELLER'),
+    ('seed-offer-goma-studio-birere-sale-draft', 'en', 'Studio for sale in Birere', 'Studio offered for sale while the long term rental is live.', 'SELLER'),
+    ('seed-offer-goma-studio-birere-sale-draft', 'fr', 'Studio à vendre à Birere', 'Studio proposé à la vente pendant que la location longue durée est en ligne.', 'SELLER'),
+    ('seed-offer-goma-studio-rent-draft', 'en', 'Studio rental to prepare', 'A second kind of draft on a property that already has a sale draft.', 'SELLER'),
+    ('seed-offer-goma-studio-rent-draft', 'fr', 'Location du studio à préparer', 'Un deuxième type de brouillon sur une propriété qui a déjà un brouillon de vente.', 'SELLER'),
+    ('seed-offer-goma-villa-mabanga-rent-draft', 'en', 'Villa with pool, long term rental', 'The same villa offered for a long lease while it is for sale.', 'SELLER'),
+    ('seed-offer-goma-villa-mabanga-rent-draft', 'fr', 'Villa avec piscine, location longue durée', 'La même villa proposée en bail long pendant sa mise en vente.', 'SELLER'),
+    ('seed-offer-kin-house-kalamu-price-request', 'en', 'Family house in Kalamu, rent on request', 'Four bedroom house with a yard. The rent is discussed after a visit.', 'SELLER'),
+    ('seed-offer-kin-house-kalamu-price-request', 'fr', 'Maison familiale à Kalamu, loyer sur demande', 'Maison de quatre chambres avec cour. Le loyer est discuté après une visite.', 'SELLER')
+ON CONFLICT DO NOTHING;
 
 INSERT INTO listing_revisions
-    (id, city_id, owner_id, listing_id, status, title_en, title_fr, description_en, description_fr,
-     price_cdf, price_on_request, price_period, area_sqm, plot_area_sqm, bedrooms, bathrooms, rooms,
-     document_type, proposed_by_user_id, decided_by_user_id, decision_reason_code, decision_guidance,
-     decided_at, submitted_at, version, created_at, updated_at)
+    ("id", "city_id", "owner_id", "listing_id", "status", "title_en", "title_fr", "description_en", "description_fr", "price_cdf", "price_period", "proposed_by_user_id", "decided_by_user_id", "decision_reason_code", "decision_guidance", "decided_at", "version", "created_at", "updated_at", "submitted_at", "latitude", "longitude", "category_id", "listing_type", "price_model", "price_max_cdf", "price_unit", "attributes", "source_locale", "region_id", "location", "location_precision")
 VALUES
-    ('seed-orev-himbi-pending', 'GOMA', 'seed-owner-goma-lake', 'seed-offer-goma-house-himbi', 'PENDING',
-     'Family house in Himbi with a garden and a new kitchen', 'Maison familiale à Himbi avec jardin et nouvelle cuisine',
-     'Four bedroom house in a calm street of Himbi, walled garden, borehole, covered parking for two cars and a renovated kitchen.',
-     'Maison de quatre chambres dans une rue calme de Himbi, jardin clôturé, forage, parking couvert pour deux voitures et cuisine rénovée.',
-     20500000000, false, 'ONE_TIME', 210, 450, 4, 3, 7, 'TITLE_DEED',
-     'seed-user-goma-owner', NULL, NULL, NULL, NULL, now() - interval '3 hours', 2, now() - interval '3 hours', now() - interval '3 hours'),
-    ('seed-orev-mabanga-rejected', 'GOMA', 'seed-owner-goma-lake', 'seed-offer-goma-villa-mabanga', 'REJECTED',
-     'Villa with a pool and a view of Nyiragongo', 'Villa avec piscine et vue sur le Nyiragongo',
-     'The new photos show the pool at night, which hides the condition of the terrace.', 'Les nouvelles photos montrent la piscine de nuit, ce qui cache l’état de la terrasse.',
-     67200000000, false, 'ONE_TIME', 380, 900, 5, 5, 11, 'TITLE_DEED',
-     'seed-user-goma-owner', 'seed-user-platform-admin', 'MEDIA_UNSUITABLE', 'Add daylight photos of the terrace and the pool before resubmitting.',
-     now() - interval '1 day', now() - interval '2 days', 2, now() - interval '2 days', now() - interval '1 day'),
-    ('seed-orev-birere-approved', 'GOMA', 'seed-owner-goma-nocredit', 'seed-offer-goma-studio-birere', 'APPROVED',
-     'Furnished studio for a single person', 'Studio meublé pour une personne',
-     'Furnished studio with a kitchenette, private bathroom and fibre internet. The owner added the new water heater.',
-     'Studio meublé avec kitchenette, salle de bain privée et fibre internet. Le propriétaire a ajouté le nouveau chauffe-eau.',
-     5600000000, false, 'MONTH', 32, NULL, 1, 1, 2, 'LEASE',
-     'seed-user-goma-owner', 'seed-user-platform-admin', NULL, NULL, now() - interval '5 days', now() - interval '6 days', 2, now() - interval '6 days', now() - interval '5 days'),
-    ('seed-orev-birere-superseded', 'GOMA', 'seed-owner-goma-nocredit', 'seed-offer-goma-studio-birere', 'SUPERSEDED',
-     'Furnished studio', 'Studio meublé',
-     'Furnished studio with a kitchenette.', 'Studio meublé avec kitchenette.',
-     5400000000, false, 'MONTH', 32, NULL, 1, 1, 2, 'LEASE',
-     'seed-user-goma-owner', NULL, NULL, NULL, NULL, now() - interval '20 days', 1, now() - interval '21 days', now() - interval '21 days')
-ON CONFLICT (id) DO NOTHING;
+    ('seed-orev-birere-approved', 'GOMA', 'seed-owner-goma-nocredit', 'seed-offer-goma-studio-birere', 'APPROVED', 'Furnished studio for a single person', 'Studio meublé pour une personne', 'Furnished studio with a kitchenette, private bathroom and fibre internet. The owner added the new water heater.', 'Studio meublé avec kitchenette, salle de bain privée et fibre internet. Le propriétaire a ajouté le nouveau chauffe-eau.', '5600000000', 'MONTH', 'seed-user-goma-owner', 'seed-user-platform-admin', NULL, NULL, now() + interval '-436357 seconds', '2', now() + interval '-522757 seconds', now() + interval '-436357 seconds', now() + interval '-522757 seconds', NULL, NULL, 'cat-real-estate-rooms-studios', 'RENT_LONG', 'FIXED', NULL, NULL, '{"rooms": 2, "area_m2": 32.00, "bedrooms": 1, "bathrooms": 1, "address_note": "Birere, Goma", "document_type": "LEASE"}'::jsonb, 'en', 'region-goma-birere', NULL, NULL),
+    ('seed-orev-birere-superseded', 'GOMA', 'seed-owner-goma-nocredit', 'seed-offer-goma-studio-birere', 'SUPERSEDED', 'Furnished studio', 'Studio meublé', 'Furnished studio with a kitchenette.', 'Studio meublé avec kitchenette.', '5400000000', 'MONTH', 'seed-user-goma-owner', NULL, NULL, NULL, NULL, '1', now() + interval '-1818757 seconds', now() + interval '-1818757 seconds', now() + interval '-1732357 seconds', NULL, NULL, 'cat-real-estate-rooms-studios', 'RENT_LONG', 'FIXED', NULL, NULL, '{"rooms": 2, "area_m2": 32.00, "bedrooms": 1, "bathrooms": 1, "address_note": "Birere, Goma", "document_type": "LEASE"}'::jsonb, 'en', 'region-goma-birere', NULL, NULL),
+    ('seed-orev-himbi-pending', 'GOMA', 'seed-owner-goma-lake', 'seed-offer-goma-house-himbi', 'PENDING', 'Family house in Himbi with a garden and a new kitchen', 'Maison familiale à Himbi avec jardin et nouvelle cuisine', 'Four bedroom house in a calm street of Himbi, walled garden, borehole, covered parking for two cars and a renovated kitchen.', 'Maison de quatre chambres dans une rue calme de Himbi, jardin clôturé, forage, parking couvert pour deux voitures et cuisine rénovée.', '20500000000', 'ONE_TIME', 'seed-user-goma-owner', NULL, NULL, NULL, NULL, '2', now() + interval '-15157 seconds', now() + interval '-15157 seconds', now() + interval '-15157 seconds', NULL, NULL, 'cat-real-estate-houses', 'SELL', 'FIXED', NULL, NULL, '{"rooms": 7, "area_m2": 210.00, "bedrooms": 4, "bathrooms": 3, "address_note": "Himbi, Goma", "plot_area_m2": 450.00, "document_type": "TITLE_DEED"}'::jsonb, 'fr', 'region-goma-himbi', NULL, NULL),
+    ('seed-orev-mabanga-rejected', 'GOMA', 'seed-owner-goma-lake', 'seed-offer-goma-villa-mabanga', 'REJECTED', 'Villa with a pool and a view of Nyiragongo', 'Villa avec piscine et vue sur le Nyiragongo', 'The new photos show the pool at night, which hides the condition of the terrace.', 'Les nouvelles photos montrent la piscine de nuit, ce qui cache l’état de la terrasse.', '67200000000', 'ONE_TIME', 'seed-user-goma-owner', 'seed-user-platform-admin', 'MEDIA_UNSUITABLE', 'Add daylight photos of the terrace and the pool before resubmitting.', now() + interval '-90757 seconds', '2', now() + interval '-177157 seconds', now() + interval '-90757 seconds', now() + interval '-177157 seconds', NULL, NULL, 'cat-real-estate-houses', 'SELL', 'FIXED', NULL, NULL, '{"rooms": 11, "area_m2": 380.00, "bedrooms": 5, "bathrooms": 5, "address_note": "Mabanga Nord, Goma", "plot_area_m2": 900.00, "document_type": "TITLE_DEED"}'::jsonb, 'fr', 'region-goma-mabanga', NULL, NULL)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO listing_revision_translations (revision_id, locale, title, description, origin)
+VALUES
+    ('seed-orev-birere-approved', 'en', 'Furnished studio for a single person', 'Furnished studio with a kitchenette, private bathroom and fibre internet. The owner added the new water heater.', 'SELLER'),
+    ('seed-orev-birere-approved', 'fr', 'Studio meublé pour une personne', 'Studio meublé avec kitchenette, salle de bain privée et fibre internet. Le propriétaire a ajouté le nouveau chauffe-eau.', 'SELLER'),
+    ('seed-orev-birere-superseded', 'en', 'Furnished studio', 'Furnished studio with a kitchenette.', 'SELLER'),
+    ('seed-orev-birere-superseded', 'fr', 'Studio meublé', 'Studio meublé avec kitchenette.', 'SELLER'),
+    ('seed-orev-himbi-pending', 'en', 'Family house in Himbi with a garden and a new kitchen', 'Four bedroom house in a calm street of Himbi, walled garden, borehole, covered parking for two cars and a renovated kitchen.', 'SELLER'),
+    ('seed-orev-himbi-pending', 'fr', 'Maison familiale à Himbi avec jardin et nouvelle cuisine', 'Maison de quatre chambres dans une rue calme de Himbi, jardin clôturé, forage, parking couvert pour deux voitures et cuisine rénovée.', 'SELLER'),
+    ('seed-orev-mabanga-rejected', 'en', 'Villa with a pool and a view of Nyiragongo', 'The new photos show the pool at night, which hides the condition of the terrace.', 'SELLER'),
+    ('seed-orev-mabanga-rejected', 'fr', 'Villa avec piscine et vue sur le Nyiragongo', 'Les nouvelles photos montrent la piscine de nuit, ce qui cache l’état de la terrasse.', 'SELLER')
+ON CONFLICT DO NOTHING;
 
 INSERT INTO listing_revision_media
     (id, revision_id, live_media_id, position, is_cover, alt_en, alt_fr, storage_key, file_name, mime_type, size_bytes, status, source_property_media_id)

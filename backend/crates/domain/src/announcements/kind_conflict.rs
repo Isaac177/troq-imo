@@ -1,5 +1,4 @@
 use kernel::error::{Error, Result};
-use kernel::paging::PageRequest;
 use serde::Serialize;
 use serde_json::json;
 use sqlx::{PgPool, Postgres, Transaction};
@@ -11,7 +10,7 @@ use super::types::{LIVE, PAUSED, PENDING};
 pub fn kind_sql(alias: &str) -> String {
     let prefix = if alias.is_empty() { String::new() } else { format!("{alias}.") };
     format!(
-        "COALESCE({prefix}offer_kind, CASE {prefix}listing_type WHEN 'SELL' THEN 'sale' WHEN 'RENT_LONG' THEN 'rent_long' WHEN 'RENT_SHORT' THEN 'rent_nightly' END)"
+        "CASE {prefix}listing_type WHEN 'SELL' THEN 'sale' WHEN 'RENT_LONG' THEN 'rent_long' WHEN 'RENT_SHORT' THEN 'rent_nightly' END"
     )
 }
 
@@ -23,16 +22,6 @@ pub struct KindConflict {
     pub offer_id: String,
     pub offer_kind: String,
     pub status: String,
-}
-
-#[derive(Debug, Clone, Serialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct KindAvailability {
-    pub offer_kind: String,
-    pub available: bool,
-    pub blocking_offer_id: Option<String>,
-    pub blocking_offer_kind: Option<String>,
-    pub blocking_offer_status: Option<String>,
 }
 
 fn conflict_error(kind: &str, conflict: &KindConflict) -> Error {
@@ -121,55 +110,6 @@ pub async fn early_check(
         offer_kind,
         status,
     }))
-}
-
-pub async fn availability(
-    pool: &PgPool,
-    city: kernel::city::City,
-    owner_id: &str,
-    property_id: &str,
-    _page: PageRequest,
-) -> Result<Vec<KindAvailability>> {
-    let kinds: Vec<String> = sqlx::query_scalar(
-        r#"SELECT k.code FROM offer_kinds k
-           JOIN city_offer_kinds c ON c.offer_kind = k.code AND c.city_id = $1 AND c.enabled
-           WHERE k.active ORDER BY k.code"#,
-    )
-    .bind(city.code())
-    .fetch_all(pool)
-    .await?;
-    let rows: Vec<(String, String, String)> = sqlx::query_as(
-&format!(
-            "SELECT {kind} AS offer_kind, id, status FROM listings
-             WHERE property_id = $1 AND owner_id = $2 AND status = ANY($3) AND {kind} IS NOT NULL",
-            kind = kind_sql("")
-        ),
-    )
-    .bind(property_id)
-    .bind(owner_id)
-    .bind(OCCUPYING_STATUSES.to_vec())
-    .fetch_all(pool)
-    .await?;
-    Ok(kinds
-        .into_iter()
-        .map(|kind| {
-            let blocker = rows
-                .iter()
-                .filter(|(offer_kind, _, _)| offer_kind.as_str() != kind.as_str())
-                .min_by_key(|(_, _, status)| match status.as_str() {
-                    LIVE => 0,
-                    PENDING => 1,
-                    _ => 2,
-                });
-            KindAvailability {
-                offer_kind: kind,
-                available: blocker.is_none(),
-                blocking_offer_id: blocker.map(|(_, id, _)| id.clone()),
-                blocking_offer_kind: blocker.map(|(offer_kind, _, _)| offer_kind.clone()),
-                blocking_offer_status: blocker.map(|(_, _, status)| status.clone()),
-            }
-        })
-        .collect())
 }
 
 #[cfg(test)]

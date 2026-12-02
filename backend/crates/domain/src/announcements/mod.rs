@@ -16,7 +16,6 @@ mod handler_owner_threads;
 mod handler_public;
 mod jobs;
 mod kind_conflict;
-mod legacy_input;
 mod listing_content;
 #[cfg(test)]
 mod listing_content_tests;
@@ -87,7 +86,6 @@ use kernel::KernelState;
 use utoipa::OpenApi;
 
 pub use jobs::{expire_offers, remind_expiring};
-pub use legacy_input::{legacy_create, legacy_update, legacy_view};
 pub use media_attach::attach_property_media;
 pub use media_job::process_pending as process_pending_media;
 pub use media_service::add as add_offer_media;
@@ -152,7 +150,6 @@ where
         handler_owner::drafts,
         handler_owner::update,
         handler_owner::readiness,
-        handler_owner::kind_availability,
         handler_owner_lifecycle::submit,
         handler_owner_lifecycle::pause,
         handler_owner_lifecycle::resume,
@@ -235,7 +232,6 @@ where
         admin_view::OfferReportDecision,
         types::OfferActionView,
         readiness_check::OfferReadiness,
-        kind_conflict::KindAvailability,
         revisions::OfferRevisionSummaryView,
         revisions::OfferRevisionView,
         revisions::OfferRevisionPhotoView,

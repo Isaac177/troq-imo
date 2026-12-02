@@ -81,10 +81,6 @@ where
             get(handler_owner::readiness::<S>),
         )
         .route(
-            "/owners/:owner_id/listings/kind-availability",
-            get(handler_owner::kind_availability::<S>),
-        )
-        .route(
             "/owners/:owner_id/listings/:listing_id/submit",
             post(handler_owner_lifecycle::submit::<S>),
         )

@@ -129,7 +129,7 @@ pub async fn favorite_count(pool: &PgPool, device_id: &str) -> Result<i64> {
 
 pub async fn list_favorites(pool: &PgPool, device_id: &str, limit: i64, offset: i64) -> Result<Vec<DeviceOfferRef>> {
     Ok(sqlx::query_as::<_, DeviceOfferRef>(
-        r#"SELECT f.listing_id, COALESCE(o.offer_kind, o.listing_type, '') AS offer_kind, o.city_id AS city, o.title_en, o.title_fr,
+        r#"SELECT f.listing_id, COALESCE(o.listing_type, '') AS offer_kind, o.city_id AS city, o.title_en, o.title_fr,
                   (o.status = 'LIVE') AS live, f.created_at AS at, NULL::int AS view_count
            FROM device_favorites f JOIN listings o ON o.id = f.listing_id
            WHERE f.device_id = $1 ORDER BY f.created_at DESC, f.listing_id LIMIT $2 OFFSET $3"#,
@@ -173,7 +173,7 @@ pub async fn view_count(pool: &PgPool, device_id: &str) -> Result<i64> {
 
 pub async fn list_views(pool: &PgPool, device_id: &str, limit: i64, offset: i64) -> Result<Vec<DeviceOfferRef>> {
     Ok(sqlx::query_as::<_, DeviceOfferRef>(
-        r#"SELECT v.listing_id, COALESCE(o.offer_kind, o.listing_type, '') AS offer_kind, o.city_id AS city, o.title_en, o.title_fr,
+        r#"SELECT v.listing_id, COALESCE(o.listing_type, '') AS offer_kind, o.city_id AS city, o.title_en, o.title_fr,
                   (o.status = 'LIVE') AS live, v.last_viewed_at AS at, v.view_count
            FROM device_views v JOIN listings o ON o.id = v.listing_id
            WHERE v.device_id = $1 ORDER BY v.last_viewed_at DESC, v.listing_id LIMIT $2 OFFSET $3"#,

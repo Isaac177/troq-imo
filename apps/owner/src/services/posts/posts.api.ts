@@ -1,16 +1,10 @@
 import type { SessionClient } from '@mungini/session';
 import { apiErrorCode } from '@mungini/session';
 import type {
-  KindAvailability, OfferReadiness, Post, PostAction, PostActionResult, PostCreateBody, PostFilters, PostPage, PostPhoto, PostPhotoUpdate, PostPhotoUpload, PostUpdateBody, RequestResult,
+  OfferReadiness, Post, PostAction, PostActionResult, PostCreateBody, PostFilters, PostPage, PostPhoto, PostPhotoUpdate, PostPhotoUpload, PostUpdateBody, RequestResult,
 } from '@/types/posts/posts';
 
 const fail = <T>(error: unknown): RequestResult<T> => ({ data: null, error: apiErrorCode(error) });
-
-export const getKindAvailability = async (client: SessionClient, ownerId: string, propertyId: string): Promise<RequestResult<KindAvailability[]>> => {
-  const response = await client.api.GET('/api/owner/owners/{ownerId}/listings/kind-availability', { params: { path: { ownerId }, query: { propertyId } } });
-  if (response.error || !response.data) return fail(response.error);
-  return { data: response.data.data, error: null };
-};
 
 export const getReadiness = async (client: SessionClient, ownerId: string, offerId: string): Promise<RequestResult<OfferReadiness>> => {
   const response = await client.api.GET('/api/owner/owners/{ownerId}/listings/{listingId}/readiness', { params: { path: { ownerId, listingId: offerId } } });

@@ -1,5 +1,4 @@
 use kernel::auth::Actor;
-use kernel::city::City;
 use kernel::error::{Error, Result};
 use kernel::paging::{Page, PageRequest};
 use kernel::permissions::names::PROPERTIES_MODERATE;
@@ -15,20 +14,11 @@ use super::types::{
     PropertyTypeFields, PropertyTypeListQuery, PropertyTypePublicView, PropertyTypeView,
 };
 use super::validation::status_filter;
-use crate::properties::offer_kinds;
 
 pub use super::writes::{create, update};
 
-pub async fn catalog(
-    pool: &PgPool,
-    city: City,
-    codes: &[String],
-    offer_kind: Option<&str>,
-    page: PageRequest,
-) -> Result<Page<PropertyTypePublicView>> {
-    let kinds = offer_kinds::service::enabled_for_city(pool, city, codes).await?;
-    let enabled: Vec<String> = kinds.into_iter().map(|kind| kind.code).collect();
-    queries::catalog(pool, &enabled, offer_kind, page).await
+pub async fn catalog(pool: &PgPool, page: PageRequest) -> Result<Page<PropertyTypePublicView>> {
+    queries::catalog(pool, page).await
 }
 
 pub async fn list(
@@ -46,8 +36,8 @@ pub async fn document_types(pool: &PgPool) -> Result<Vec<super::types::DocumentT
     queries::document_types(pool).await
 }
 
-pub async fn options(pool: &PgPool, kinds: &[String]) -> Result<Vec<PropertyTypePublicView>> {
-    queries::options_for_kinds(pool, kinds).await
+pub async fn options(pool: &PgPool) -> Result<Vec<PropertyTypePublicView>> {
+    queries::options(pool).await
 }
 
 pub async fn ensure_declared_on(

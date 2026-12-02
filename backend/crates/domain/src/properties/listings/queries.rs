@@ -80,10 +80,7 @@ pub async fn readiness_facts(conn: &mut PgConnection, property_id: &str) -> Resu
 
 pub async fn nightly_enabled(conn: &mut PgConnection, property_id: &str) -> Result<bool> {
     Ok(sqlx::query_scalar::<_, bool>(
-        r#"SELECT EXISTS (SELECT 1 FROM assets p
-           JOIN city_offer_kinds c ON c.city_id = p.city_id AND c.offer_kind = 'rent_nightly' AND c.enabled
-           JOIN offer_kinds k ON k.code = c.offer_kind AND k.active
-           WHERE p.id = $1)"#,
+        "SELECT asset_has_module($1, 'RESERVATIONS')",
     )
     .bind(property_id)
     .fetch_one(&mut *conn)

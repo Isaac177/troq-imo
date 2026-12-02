@@ -5,7 +5,6 @@ use super::categories::handler as categories;
 use super::listings::admin_handler as listings;
 use super::media::handler as media;
 use super::media::reorder_handler as media_reorder;
-use super::offer_kinds::handler as offer_kinds;
 use super::property_types::handler as property_types;
 use super::template_media::handler as template_media;
 use super::templates::handler as templates;
@@ -22,10 +21,6 @@ use super::templates::handler as templates;
     amenities::admin_amenities,
     amenities::admin_amenity_create,
     amenities::admin_amenity_update,
-    offer_kinds::public_list,
-    offer_kinds::admin_list,
-    offer_kinds::admin_create,
-    offer_kinds::admin_update,
     property_types::public_list,
     property_types::public_document_types,
     property_types::admin_list,

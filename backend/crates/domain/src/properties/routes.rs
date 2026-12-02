@@ -6,14 +6,13 @@ use super::activity::handler as activity;
 use super::analytics::handler as analytics;
 use super::property::handler;
 use super::revisions::handler as revisions;
-use super::{offer_kinds, property_types};
+use super::property_types;
 
 pub fn public_routes<S>() -> Router<S>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     Router::new()
-        .route("/offer-kinds", get(offer_kinds::handler::public_list::<S>))
         .route(
             "/property-types",
             get(property_types::handler::public_list::<S>),
@@ -85,15 +84,6 @@ where
 {
     Router::new()
         .route("/analytics", get(analytics::platform::<S>))
-        .route(
-            "/offer-kinds",
-            get(offer_kinds::handler::admin_list::<S>)
-                .post(offer_kinds::handler::admin_create::<S>),
-        )
-        .route(
-            "/offer-kinds/:code",
-            axum::routing::patch(offer_kinds::handler::admin_update::<S>),
-        )
         .route(
             "/property-types",
             get(property_types::handler::admin_list::<S>)
