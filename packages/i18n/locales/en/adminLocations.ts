@@ -1,0 +1,28 @@
+export const adminLocations = {
+  title: 'Locations',
+  subtitle: 'Every city with its communes and neighbourhoods, in one place.',
+  table: 'Locations',
+  search: 'Search a city',
+  status: 'State',
+  allStates: 'All states',
+  newCity: 'New city',
+  empty: 'No city yet',
+  emptyHint: 'Add the first city, then its communes and neighbourhoods.',
+  emptySearch: 'No city matches these filters',
+  emptySearchHint: 'Try another name or clear the filters.',
+  forbidden: 'You cannot view locations',
+  forbiddenHint: 'Ask a platform administrator for the locations permission.',
+  deactivateCityTitle: 'Deactivate this city?',
+  deactivateCityBody: '{{name}} will no longer be offered to visitors or owners. Listings already in it are kept.',
+  deactivateRegionTitle: 'Deactivate this place?',
+  deactivateRegionBody: '{{name}} will no longer be offered when placing a listing. Listings already in it are kept.',
+  activated: 'Location activated',
+  deactivated: 'Location deactivated',
+  columns: { location: 'Location', type: 'Type', places: 'Places', state: 'State' },
+  levels: { CITY: 'City', COMMUNE: 'Commune', NEIGHBORHOOD: 'Neighbourhood' },
+  states: { active: 'Active', inactive: 'Inactive' },
+  actions: { edit: 'Edit', addCommune: 'Add a commune', addNeighborhood: 'Add a neighbourhood', deactivate: 'Deactivate', activate: 'Activate', expand: 'Expand', collapse: 'Collapse' },
+  errors: { generic: 'Something went wrong. Try again.' },
+};
+
+export type AdminLocationsLocale = typeof adminLocations;

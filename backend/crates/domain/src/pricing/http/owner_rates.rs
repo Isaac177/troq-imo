@@ -64,14 +64,14 @@ pub async fn update_plan<S: KernelState + Clone + Send + Sync + 'static>(
 #[utoipa::path(
     get, path = "/api/owner/properties/{propertyId}/rate-plans/{ratePlanId}/rules", operation_id = "owner_rate_rules_list",
     params(("propertyId" = String, Path), ("ratePlanId" = String, Path), PagingQuery),
-    responses((status = 200, body = Envelope<Page<RuleView>>), (status = 404, body = ErrorBody))
+    responses((status = 200, body = Envelope<Page<RateRuleView>>), (status = 404, body = ErrorBody))
 )]
 pub async fn list_rules<S: KernelState + Clone + Send + Sync + 'static>(
     State(state): State<S>,
     actor: Actor,
     Path((property_id, plan_id)): Path<(String, String)>,
     paging: std::result::Result<Query<PagingQuery>, QueryRejection>,
-) -> Reply<Page<RuleView>> {
+) -> Reply<Page<RateRuleView>> {
     let paging = query(paging)?.request();
     let page = rules::list_rules(state.kernel().db.pool(), &actor, &property_id, &plan_id, paging, false).await?;
     reply(page, &actor)
@@ -79,15 +79,15 @@ pub async fn list_rules<S: KernelState + Clone + Send + Sync + 'static>(
 
 #[utoipa::path(
     post, path = "/api/owner/properties/{propertyId}/rate-plans/{ratePlanId}/rules", operation_id = "owner_rate_rules_create",
-    params(("propertyId" = String, Path), ("ratePlanId" = String, Path)), request_body = CreateRuleInput,
-    responses((status = 200, body = Envelope<RuleView>), (status = 409, body = ErrorBody))
+    params(("propertyId" = String, Path), ("ratePlanId" = String, Path)), request_body = CreateRateRuleInput,
+    responses((status = 200, body = Envelope<RateRuleView>), (status = 409, body = ErrorBody))
 )]
 pub async fn create_rule<S: KernelState + Clone + Send + Sync + 'static>(
     State(state): State<S>,
     actor: Actor,
     Path((property_id, plan_id)): Path<(String, String)>,
-    input: std::result::Result<Json<CreateRuleInput>, JsonRejection>,
-) -> Reply<RuleView> {
+    input: std::result::Result<Json<CreateRateRuleInput>, JsonRejection>,
+) -> Reply<RateRuleView> {
     let input = body(input)?;
     let view = rules::create_rule(state.kernel().db.pool(), &actor, &property_id, &plan_id, input, false).await?;
     reply(view, &actor)

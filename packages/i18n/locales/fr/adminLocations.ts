@@ -1,0 +1,28 @@
+import type { AdminLocationsLocale } from '../en/adminLocations';
+
+export const adminLocations = {
+  title: 'Localisations',
+  subtitle: 'Chaque ville avec ses communes et ses quartiers, au même endroit.',
+  table: 'Localisations',
+  search: 'Rechercher une ville',
+  status: 'État',
+  allStates: 'Tous les états',
+  newCity: 'Nouvelle ville',
+  empty: 'Aucune ville',
+  emptyHint: 'Ajoutez la première ville, puis ses communes et ses quartiers.',
+  emptySearch: 'Aucune ville ne correspond à ces filtres',
+  emptySearchHint: 'Essayez un autre nom ou effacez les filtres.',
+  forbidden: 'Vous ne pouvez pas voir les localisations',
+  forbiddenHint: 'Demandez la permission des localisations à un administrateur de la plateforme.',
+  deactivateCityTitle: 'Désactiver cette ville ?',
+  deactivateCityBody: '{{name}} ne sera plus proposée aux visiteurs ni aux propriétaires. Les annonces déjà dedans sont conservées.',
+  deactivateRegionTitle: 'Désactiver ce lieu ?',
+  deactivateRegionBody: '{{name}} ne sera plus proposé lors du placement d’une annonce. Les annonces déjà dedans sont conservées.',
+  activated: 'Localisation activée',
+  deactivated: 'Localisation désactivée',
+  columns: { location: 'Localisation', type: 'Type', places: 'Lieux', state: 'État' },
+  levels: { CITY: 'Ville', COMMUNE: 'Commune', NEIGHBORHOOD: 'Quartier' },
+  states: { active: 'Actif', inactive: 'Inactif' },
+  actions: { edit: 'Modifier', addCommune: 'Ajouter une commune', addNeighborhood: 'Ajouter un quartier', deactivate: 'Désactiver', activate: 'Activer', expand: 'Développer', collapse: 'Réduire' },
+  errors: { generic: 'Une erreur est survenue. Réessayez.' },
+} satisfies AdminLocationsLocale;

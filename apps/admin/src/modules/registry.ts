@@ -1,4 +1,4 @@
-import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Building, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays, TrendingUp } from 'lucide-react';
+import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays, TrendingUp } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -27,8 +27,7 @@ import ReportReasonsView from '@/views/reportReasons/ReportReasonsView';
 import SearchRankingView from '@/views/searchRanking/SearchRankingView';
 import SellerTrustView from '@/views/sellerTrust/SellerTrustView';
 import ModerationSettingsView from '@/views/moderationSettings/ModerationSettingsView';
-import CitiesView from '@/views/cities/CitiesView';
-import RegionsView from '@/views/regions/RegionsView';
+import LocationsView from '@/views/locations/LocationsView';
 import OptionSetRoutes from '@/views/optionSets/OptionSetRoutes';
 import CategoryRoutes from '@/views/categories/CategoryRoutes';
 import AgreementsView from '@/views/agreements/AgreementsView';
@@ -199,13 +198,8 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'categories.read',
   },
   {
-    id: 'regions', component: RegionsView, labelKey: 'navRegions',
-    section: 'sectionOperations', route: '/regions', icon: MapPin,
-    permission: 'locations.write',
-  },
-  {
-    id: 'cities', component: CitiesView, labelKey: 'navCities',
-    section: 'sectionOperations', route: '/cities', icon: Building,
+    id: 'locations', component: LocationsView, labelKey: 'navLocations',
+    section: 'sectionOperations', route: '/locations', icon: MapPin,
     permission: 'locations.write',
   },
   {

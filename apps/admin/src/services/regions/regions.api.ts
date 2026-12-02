@@ -47,8 +47,12 @@ export const listParentRegions = async (client: SessionClient, city: string, lev
   return { data: response.data.data, error: null };
 };
 
-export const listRegionLabels = async (client: SessionClient, level: string): Promise<RequestResult<PagedResult<Region>>> => {
-  const response = await client.api.GET('/api/admin/regions', { params: { query: { level, page: 1, pageSize: 100 } } });
-  if (response.error || !response.data) return fail(response.error);
-  return { data: response.data.data, error: null };
+export const listCityRegions = async (client: SessionClient, city: string): Promise<RequestResult<Region[]>> => {
+  const items: Region[] = [];
+  for (let page = 1; ; page += 1) {
+    const result = await listRegions(client, { city, level: '', active: '', search: '', page, pageSize: 100 });
+    if (!result.data) return { data: null, error: result.error };
+    items.push(...result.data.items);
+    if (result.data.items.length === 0 || items.length >= result.data.total) return { data: items, error: null };
+  }
 };

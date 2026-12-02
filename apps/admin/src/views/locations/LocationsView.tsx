@@ -1,17 +1,18 @@
 import { Plus, Search, ShieldAlert } from 'lucide-react';
 import { Button, ConfirmDialog, EmptyState, FadeIn, Input, Section, Select } from '@mungini/ui-web';
-import CitiesTable from '@/components/cities/CitiesTable';
 import CityFormDialog from '@/components/cities/CityFormDialog';
-import { useAdminCities } from '@/hooks/cities/useAdminCities';
+import LocationsTable from '@/components/locations/LocationsTable';
+import RegionFormDialog from '@/components/regions/RegionFormDialog';
+import { useAdminLocations } from '@/hooks/locations/useAdminLocations';
 
-export default function CitiesView() {
-  const view = useAdminCities();
+export default function LocationsView() {
+  const view = useAdminLocations();
   return (
     <>
       <Section
         title={view.labels.title}
         description={view.labels.subtitle}
-        actions={<Button icon={<Plus />} collapseLabel aria-label={view.labels.newItem} title={view.labels.newItem} onClick={view.editor.openCreate}>{view.labels.newItem}</Button>}
+        actions={<Button icon={<Plus />} collapseLabel aria-label={view.labels.newCity} title={view.labels.newCity} onClick={view.cityEditor.openCreate}>{view.labels.newCity}</Button>}
       >
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -23,11 +24,12 @@ export default function CitiesView() {
             </div>
           </div>
           <FadeIn swapKey={String(view.page)}>
-            {view.forbidden ? <EmptyState title={view.labels.forbidden} description={view.labels.forbiddenHint} icon={<ShieldAlert />} /> : <CitiesTable view={view} />}
+            {view.forbidden ? <EmptyState title={view.labels.forbidden} description={view.labels.forbiddenHint} icon={<ShieldAlert />} /> : <LocationsTable view={view} />}
           </FadeIn>
         </div>
       </Section>
-      <CityFormDialog view={view} />
+      <CityFormDialog view={{ editor: view.cityEditor }} />
+      <RegionFormDialog view={view.regionForm} />
       <ConfirmDialog
         open={view.deactivating !== null}
         onOpenChange={(open) => (open ? undefined : view.cancelDeactivate())}

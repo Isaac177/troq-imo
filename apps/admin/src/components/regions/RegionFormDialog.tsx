@@ -2,9 +2,9 @@ import { Button, Dialog, Input, Switch } from '@mungini/ui-web';
 import RegionAliasField from './RegionAliasField';
 import RegionPlaceFields from './RegionPlaceFields';
 import { useRegionFormLabels } from '@/hooks/regions/useRegionFormLabels';
-import type { AdminRegionsView } from '@/hooks/regions/useAdminRegions';
+import type { RegionFormView } from '@/hooks/regions/regionFormView';
 
-type Props = { view: AdminRegionsView };
+type Props = { view: RegionFormView };
 
 export default function RegionFormDialog({ view }: Props) {
   const editor = view.editor;

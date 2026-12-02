@@ -8188,6 +8188,55 @@
         ],
         "type": "object"
       },
+      "CreateRateRuleInput": {
+        "properties": {
+          "adjustmentType": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "string"
+          },
+          "endDate": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "idempotencyKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priority": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "startDate": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "weekdays": {
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "weekdays",
+          "adjustmentType",
+          "amount",
+          "priority"
+        ],
+        "type": "object"
+      },
       "CreateRegionInput": {
         "properties": {
           "active": {
@@ -25088,6 +25137,101 @@
         ],
         "type": "object"
       },
+      "Envelope_Page_RateRuleView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "adjustmentType": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "string"
+                    },
+                    "endDate": {
+                      "format": "date",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "priority": {
+                      "format": "int32",
+                      "type": "integer"
+                    },
+                    "ratePlanId": {
+                      "type": "string"
+                    },
+                    "startDate": {
+                      "format": "date",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "weekdays": {
+                      "items": {
+                        "format": "int32",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ratePlanId",
+                    "weekdays",
+                    "adjustmentType",
+                    "amount",
+                    "priority"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_Page_ReservationRow": {
         "properties": {
           "data": {
@@ -28554,6 +28698,73 @@
               "paymentSchedule",
               "expiresAt",
               "expired"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_RateRuleView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "adjustmentType": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "string"
+              },
+              "endDate": {
+                "format": "date",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "priority": {
+                "format": "int32",
+                "type": "integer"
+              },
+              "ratePlanId": {
+                "type": "string"
+              },
+              "startDate": {
+                "format": "date",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "weekdays": {
+                "items": {
+                  "format": "int32",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "ratePlanId",
+              "weekdays",
+              "adjustmentType",
+              "amount",
+              "priority"
             ],
             "type": "object"
           },
@@ -39600,6 +39811,57 @@
           "reasonCode",
           "changedByUserId",
           "createdAt"
+        ],
+        "type": "object"
+      },
+      "RateRuleView": {
+        "properties": {
+          "adjustmentType": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "string"
+          },
+          "endDate": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "priority": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "ratePlanId": {
+            "type": "string"
+          },
+          "startDate": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "weekdays": {
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "ratePlanId",
+          "weekdays",
+          "adjustmentType",
+          "amount",
+          "priority"
         ],
         "type": "object"
       },
@@ -57254,7 +57516,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope_Page_RuleView"
+                  "$ref": "#/components/schemas/Envelope_Page_RateRuleView"
                 }
               }
             },
@@ -57294,7 +57556,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateRuleInput"
+                "$ref": "#/components/schemas/CreateRateRuleInput"
               }
             }
           },
@@ -57305,7 +57567,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope_RuleView"
+                  "$ref": "#/components/schemas/Envelope_RateRuleView"
                 }
               }
             },
@@ -77993,7 +78255,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope_Page_RuleView"
+                  "$ref": "#/components/schemas/Envelope_Page_RateRuleView"
                 }
               }
             },
@@ -78043,7 +78305,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateRuleInput"
+                "$ref": "#/components/schemas/CreateRateRuleInput"
               }
             }
           },
@@ -78054,7 +78316,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope_RuleView"
+                  "$ref": "#/components/schemas/Envelope_RateRuleView"
                 }
               }
             },

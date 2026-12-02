@@ -9,7 +9,7 @@ use sqlx::PgPool;
 use super::engine::RateRule;
 use super::queries::{self as plan_queries, PlanRow};
 use super::rule_queries::{self as queries, NewRule};
-use super::types::{weekdays_from_mask, CreateRuleInput, RemovedRule, RuleView};
+use super::types::{weekdays_from_mask, CreateRateRuleInput, RemovedRule, RateRuleView};
 use super::validation;
 use crate::pricing::amounts::money;
 use crate::pricing::idempotency::{self as keys, RULE_CREATE, RULE_REMOVE};
@@ -24,7 +24,7 @@ pub async fn list_rules(
     plan_id: &str,
     paging: PageRequest,
     as_admin: bool,
-) -> Result<Page<RuleView>> {
+) -> Result<Page<RateRuleView>> {
     let paging = paging.validated()?;
     let property = scope::resolve(pool, actor, property_id, PROPERTIES_READ, as_admin).await?;
     plan_for(pool, actor, &property.id, plan_id).await?;
@@ -38,13 +38,13 @@ pub async fn create_rule(
     actor: &Actor,
     property_id: &str,
     plan_id: &str,
-    input: CreateRuleInput,
+    input: CreateRateRuleInput,
     as_admin: bool,
-) -> Result<RuleView> {
+) -> Result<RateRuleView> {
     let property = scope::resolve(pool, actor, property_id, PRICING_WRITE, as_admin).await?;
     let city = actor.city;
     let key = input.idempotency_key.as_deref();
-    if let Some(view) = keys::replay::<RuleView>(pool, city, RULE_CREATE, key).await? {
+    if let Some(view) = keys::replay::<RateRuleView>(pool, city, RULE_CREATE, key).await? {
         return Ok(view);
     }
     common::period(input.start_date, input.end_date)?;
@@ -101,7 +101,7 @@ pub async fn create_rule(
         },
     )
     .await?;
-    let view = RuleView {
+    let view = RateRuleView {
         id,
         rate_plan_id: plan.id,
         start_date: input.start_date,

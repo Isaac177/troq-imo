@@ -12,6 +12,7 @@ identity/11-agreements-transfers.sql
 identity/12-platform-staff.sql
 identity/13-locations-grants.sql
 identity/14-ranking-grants.sql
+identity/15-congo-cities.sql
 catalog/01-staff-grants.sql
 catalog/02-category-amenities.sql
 catalog/04-real-estate-amenities.sql

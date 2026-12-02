@@ -5,7 +5,7 @@ use kernel::{City, Money, Result};
 use sqlx::{FromRow, PgConnection, PgPool, Postgres, Transaction};
 
 use super::engine::{Adjustment, RateRule};
-use super::types::{weekdays_from_mask, RuleView};
+use super::types::{weekdays_from_mask, RateRuleView};
 use crate::pricing::amounts::parse_stored;
 
 #[derive(Debug, FromRow)]
@@ -38,7 +38,7 @@ pub async fn list_rules(
     plan_id: &str,
     limit: i64,
     offset: i64,
-) -> Result<(Vec<RuleView>, i64)> {
+) -> Result<(Vec<RateRuleView>, i64)> {
     let total: i64 = sqlx::query_scalar(
         r#"SELECT COUNT(*) FROM stay_rate_rules WHERE city_id = $1 AND "ratePlanId" = $2"#,
     )
@@ -143,8 +143,8 @@ fn rule_mask(value: i16) -> Result<u8> {
     u8::try_from(value).map_err(|_| kernel::Error::internal("weekday mask out of range"))
 }
 
-fn rule_view(row: RuleRow) -> Result<RuleView> {
-    Ok(RuleView {
+fn rule_view(row: RuleRow) -> Result<RateRuleView> {
+    Ok(RateRuleView {
         id: row.id,
         rate_plan_id: row.rate_plan_id,
         start_date: row.start_date,

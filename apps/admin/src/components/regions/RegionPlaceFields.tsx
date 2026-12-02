@@ -1,8 +1,8 @@
 import { SearchableSelect, Select } from '@mungini/ui-web';
 import { useRegionFormLabels } from '@/hooks/regions/useRegionFormLabels';
-import type { AdminRegionsView } from '@/hooks/regions/useAdminRegions';
+import type { RegionFormView } from '@/hooks/regions/regionFormView';
 
-type Props = { view: AdminRegionsView };
+type Props = { view: RegionFormView };
 
 export default function RegionPlaceFields({ view }: Props) {
   const editor = view.editor;

@@ -52,6 +52,7 @@ export { adminOptionSets } from './adminOptionSets';
 export { adminOptions } from './adminOptions';
 export { adminRegions } from './adminRegions';
 export { adminCities } from './adminCities';
+export { adminLocations } from './adminLocations';
 export { adminPropertyTypes } from './adminPropertyTypes';
 export { adminDocumentTypes } from './adminDocumentTypes';
 export { adminCategoryAmenities } from './adminCategoryAmenities';

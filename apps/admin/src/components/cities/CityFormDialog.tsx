@@ -1,9 +1,9 @@
 import { Button, Dialog, Input, Select, Switch } from '@mungini/ui-web';
 import CityMapFields from './CityMapFields';
 import { useCityFormLabels } from '@/hooks/cities/useCityFormLabels';
-import type { AdminCitiesView } from '@/hooks/cities/useAdminCities';
+import type { CityEditor } from '@/hooks/cities/useCityEditor';
 
-type Props = { view: AdminCitiesView };
+type Props = { view: { editor: CityEditor } };
 
 export default function CityFormDialog({ view }: Props) {
   const editor = view.editor;

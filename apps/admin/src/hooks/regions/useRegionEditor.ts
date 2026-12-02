@@ -23,6 +23,12 @@ export const useRegionEditor = ({ defaultCity, onSaved }: Options) => {
     setOpen(true);
   };
 
+  const openCreateIn = (cityCode: string, level: string, parentId: string) => {
+    setError(null);
+    setDraft({ ...newRegion(cityCode), level, parentId });
+    setOpen(true);
+  };
+
   const openEdit = (row: Region) => {
     setError(null);
     setDraft(regionFromRow(row));
@@ -70,7 +76,7 @@ export const useRegionEditor = ({ defaultCity, onSaved }: Options) => {
     onSaved();
   };
 
-  return { open, isEdit: draft.id !== null, draft, saving, error, openCreate, openEdit, close, patch, changeNameEn, changeSlug, changeCity, changeLevel, addAlias, removeAlias, save };
+  return { open, isEdit: draft.id !== null, draft, saving, error, openCreate, openCreateIn, openEdit, close, patch, changeNameEn, changeSlug, changeCity, changeLevel, addAlias, removeAlias, save };
 };
 
 export type RegionEditor = ReturnType<typeof useRegionEditor>;

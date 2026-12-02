@@ -1,14 +1,14 @@
 import { EmptyState, PagedTable } from '@mungini/ui-web';
-import type { AdminRegionsView } from '@/hooks/regions/useAdminRegions';
+import type { AdminLocationsView } from '@/hooks/locations/useAdminLocations';
 
-type Props = { view: AdminRegionsView };
+type Props = { view: AdminLocationsView };
 
-export default function RegionsTable({ view }: Props) {
+export default function LocationsTable({ view }: Props) {
   return (
     <PagedTable
       rows={view.rows}
       columns={view.columns}
-      getRowId={(row) => row.id}
+      getRowId={(row) => row.key}
       page={view.page}
       pageSize={view.pageSize}
       total={view.total}
@@ -16,7 +16,7 @@ export default function RegionsTable({ view }: Props) {
       ariaLabel={view.labels.table}
       loading={view.loading}
       error={view.error}
-      onRowClick={view.editor.openEdit}
+      onRowClick={view.openRow}
       rowActions={view.rowActions}
       emptyState={<EmptyState title={view.labels.empty} description={view.labels.emptyHint} />}
     />

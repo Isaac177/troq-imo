@@ -68,7 +68,7 @@ pub struct UpdatePlanInput {
 
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct CreateRuleInput {
+pub struct CreateRateRuleInput {
     pub idempotency_key: Option<String>,
     pub start_date: Option<NaiveDate>,
     pub end_date: Option<NaiveDate>,
@@ -110,7 +110,7 @@ pub struct PlanView {
 
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct RuleView {
+pub struct RateRuleView {
     pub id: String,
     pub rate_plan_id: String,
     pub start_date: Option<NaiveDate>,

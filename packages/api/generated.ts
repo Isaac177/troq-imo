@@ -9263,6 +9263,15 @@ export interface components {
             waterSupply?: string | null;
             yearBuilt?: number | null;
         };
+        CreateRateRuleInput: {
+            adjustmentType: string;
+            amount: string;
+            endDate?: string | null;
+            idempotencyKey?: string | null;
+            priority: number;
+            startDate?: string | null;
+            weekdays: number[];
+        };
         CreateRegionInput: {
             active?: boolean | null;
             aliases?: string[] | null;
@@ -12903,6 +12912,25 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_RateRuleView: {
+            data: {
+                items: {
+                    adjustmentType: string;
+                    amount: string;
+                    endDate?: string | null;
+                    id: string;
+                    priority: number;
+                    ratePlanId: string;
+                    startDate?: string | null;
+                    weekdays: number[];
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_ReservationRow: {
             data: {
                 items: {
@@ -13638,6 +13666,20 @@ export interface components {
                 total: string;
                 unitTypeCoverUrl?: string | null;
                 unitTypeId: string;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
+        Envelope_RateRuleView: {
+            data: {
+                adjustmentType: string;
+                amount: string;
+                endDate?: string | null;
+                id: string;
+                priority: number;
+                ratePlanId: string;
+                startDate?: string | null;
+                weekdays: number[];
             };
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -16034,6 +16076,16 @@ export interface components {
             note?: string | null;
             rateBps: number;
             reasonCode: string;
+        };
+        RateRuleView: {
+            adjustmentType: string;
+            amount: string;
+            endDate?: string | null;
+            id: string;
+            priority: number;
+            ratePlanId: string;
+            startDate?: string | null;
+            weekdays: number[];
         };
         RateSet: {
             id: string;
@@ -24637,7 +24689,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_Page_RuleView"];
+                    "application/json": components["schemas"]["Envelope_Page_RateRuleView"];
                 };
             };
         };
@@ -24654,7 +24706,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreateRuleInput"];
+                "application/json": components["schemas"]["CreateRateRuleInput"];
             };
         };
         responses: {
@@ -24663,7 +24715,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_RuleView"];
+                    "application/json": components["schemas"]["Envelope_RateRuleView"];
                 };
             };
             409: {
@@ -36905,7 +36957,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_Page_RuleView"];
+                    "application/json": components["schemas"]["Envelope_Page_RateRuleView"];
                 };
             };
             404: {
@@ -36930,7 +36982,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreateRuleInput"];
+                "application/json": components["schemas"]["CreateRateRuleInput"];
             };
         };
         responses: {
@@ -36939,7 +36991,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_RuleView"];
+                    "application/json": components["schemas"]["Envelope_RateRuleView"];
                 };
             };
             409: {
