@@ -1,4 +1,4 @@
-import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, LayoutDashboard, LayoutTemplate, ListChecks, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
+import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FolderOpen, Group, ListTree, MapPin, Building, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -19,6 +19,13 @@ import TasksView from '@/views/tasks/TasksView';
 import CreditsView from '@/views/credits/CreditsView';
 import AmenitiesView from '@/views/amenities/AmenitiesView';
 import CatalogView from '@/views/catalog/CatalogView';
+import AttributeDefinitionsView from '@/views/attributes/AttributeDefinitionsView';
+import AttributeGroupsView from '@/views/attributeGroups/AttributeGroupsView';
+import PropertyTypesView from '@/views/propertyTypes/PropertyTypesView';
+import CitiesView from '@/views/cities/CitiesView';
+import RegionsView from '@/views/regions/RegionsView';
+import OptionSetRoutes from '@/views/optionSets/OptionSetRoutes';
+import CategoryRoutes from '@/views/categories/CategoryRoutes';
 import AgreementsView from '@/views/agreements/AgreementsView';
 import SettlementsView from '@/views/settlements/SettlementsView';
 import PostRoutes from '@/views/posts/PostRoutes';
@@ -164,6 +171,41 @@ export const moduleRegistry: ModuleDefinition[] = [
   {
     id: 'catalog', component: CatalogView, labelKey: 'navCatalog',
     section: 'sectionOperations', route: '/catalog', icon: LayoutTemplate,
+    permission: 'properties.moderate',
+  },
+  {
+    id: 'categories', component: CategoryRoutes, labelKey: 'navCategories',
+    section: 'sectionOperations', route: '/categories', icon: Network,
+    permission: 'categories.read',
+  },
+  {
+    id: 'attributeDefinitions', component: AttributeDefinitionsView, labelKey: 'navAttributes',
+    section: 'sectionOperations', route: '/attributes', icon: SlidersHorizontal,
+    permission: 'categories.read',
+  },
+  {
+    id: 'attributeGroups', component: AttributeGroupsView, labelKey: 'navAttributeGroups',
+    section: 'sectionOperations', route: '/attribute-groups', icon: Group,
+    permission: 'categories.read',
+  },
+  {
+    id: 'optionSets', component: OptionSetRoutes, labelKey: 'navOptionSets',
+    section: 'sectionOperations', route: '/option-sets', icon: ListTree,
+    permission: 'categories.read',
+  },
+  {
+    id: 'regions', component: RegionsView, labelKey: 'navRegions',
+    section: 'sectionOperations', route: '/regions', icon: MapPin,
+    permission: 'locations.write',
+  },
+  {
+    id: 'cities', component: CitiesView, labelKey: 'navCities',
+    section: 'sectionOperations', route: '/cities', icon: Building,
+    permission: 'locations.write',
+  },
+  {
+    id: 'propertyTypes', component: PropertyTypesView, labelKey: 'navPropertyTypes',
+    section: 'sectionOperations', route: '/property-types', icon: Home,
     permission: 'properties.moderate',
   },
   {

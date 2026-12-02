@@ -767,6 +767,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/categories/{categoryId}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["admin_category_image_set"];
+        post?: never;
+        delete: operations["admin_category_image_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/categories/{categoryId}/rules": {
         parameters: {
             query?: never;
@@ -2381,6 +2397,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["admin_property_types_update"];
+        trace?: never;
+    };
+    "/api/admin/property-types/{code}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["admin_property_type_image_set"];
+        post?: never;
+        delete: operations["admin_property_type_image_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/admin/push-tokens": {
@@ -7502,6 +7534,7 @@ export interface components {
             cities: string[];
             icon: string;
             id: string;
+            imageUrl?: string | null;
             level: number;
             name: string;
             parentId?: string | null;
@@ -8617,6 +8650,13 @@ export interface components {
             state: string;
             version: number;
         };
+        CatalogImageInput: {
+            content: string;
+            mimeType: string;
+        };
+        CatalogImageView: {
+            url?: string | null;
+        };
         CatalogView: {
             permissions: components["schemas"]["PermissionView"][];
             presets: components["schemas"]["PresetView"][];
@@ -8642,6 +8682,7 @@ export interface components {
             children: components["schemas"]["CategoryNode"][];
             icon: string;
             id: string;
+            imageUrl?: string | null;
             level: number;
             listingCount: number;
             name: string;
@@ -10007,6 +10048,13 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_CatalogImageView: {
+            data: {
+                url?: string | null;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_CatalogView: {
             data: {
                 permissions: components["schemas"]["PermissionView"][];
@@ -11046,6 +11094,30 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_AdminCategoryItem: {
+            data: {
+                items: {
+                    childCount: number;
+                    cities: string[];
+                    icon: string;
+                    id: string;
+                    imageUrl?: string | null;
+                    level: number;
+                    name: string;
+                    parentId?: string | null;
+                    path: string;
+                    position: number;
+                    slug: string;
+                    status: string;
+                    version: number;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_AdminCityView: {
             data: {
                 items: {
@@ -12057,6 +12129,30 @@ export interface components {
             metadata: components["schemas"]["Metadata"];
             success: boolean;
         };
+        Envelope_Page_MountView: {
+            data: {
+                items: {
+                    attributeKey?: string | null;
+                    cardPosition?: number | null;
+                    categoryId: string;
+                    excluded: boolean;
+                    filterPosition?: number | null;
+                    groupKey?: string | null;
+                    id: string;
+                    label: string;
+                    overrides: Record<string, never>;
+                    position: number;
+                    required: string;
+                    showOnCard: boolean;
+                    showOnDetail: boolean;
+                }[];
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+            metadata: components["schemas"]["Metadata"];
+            success: boolean;
+        };
         Envelope_Page_MyInvitationView: {
             data: {
                 items: {
@@ -12422,6 +12518,7 @@ export interface components {
                     code: string;
                     fields: string[];
                     icon: string;
+                    imageUrl?: string | null;
                     nameEn: string;
                     nameFr: string;
                     requiredFields: string[];
@@ -12441,6 +12538,7 @@ export interface components {
                     code: string;
                     fields: string[];
                     icon: string;
+                    imageUrl?: string | null;
                     nameEn: string;
                     nameFr: string;
                     propertyCount: number;
@@ -13154,6 +13252,7 @@ export interface components {
                 code: string;
                 fields: string[];
                 icon: string;
+                imageUrl?: string | null;
                 nameEn: string;
                 nameFr: string;
                 propertyCount: number;
@@ -13728,6 +13827,7 @@ export interface components {
                 cities: string[];
                 icon: string;
                 id: string;
+                imageUrl?: string | null;
                 level: number;
                 name: string;
                 parentId?: string | null;
@@ -13814,6 +13914,7 @@ export interface components {
                 children: components["schemas"]["CategoryNode"][];
                 icon: string;
                 id: string;
+                imageUrl?: string | null;
                 level: number;
                 listingCount: number;
                 name: string;
@@ -13868,25 +13969,6 @@ export interface components {
                 id: string;
                 mimeType: string;
                 sizeBytes: number;
-            }[];
-            metadata: components["schemas"]["Metadata"];
-            success: boolean;
-        };
-        Envelope_Vec_MountView: {
-            data: {
-                attributeKey?: string | null;
-                cardPosition?: number | null;
-                categoryId: string;
-                excluded: boolean;
-                filterPosition?: number | null;
-                groupKey?: string | null;
-                id: string;
-                label: string;
-                overrides: Record<string, never>;
-                position: number;
-                required: string;
-                showOnCard: boolean;
-                showOnDetail: boolean;
             }[];
             metadata: components["schemas"]["Metadata"];
             success: boolean;
@@ -15409,6 +15491,7 @@ export interface components {
             code: string;
             fields: string[];
             icon: string;
+            imageUrl?: string | null;
             nameEn: string;
             nameFr: string;
             requiredFields: string[];
@@ -15419,6 +15502,7 @@ export interface components {
             code: string;
             fields: string[];
             icon: string;
+            imageUrl?: string | null;
             nameEn: string;
             nameFr: string;
             propertyCount: number;
@@ -19148,6 +19232,10 @@ export interface operations {
                 lang?: string;
                 status?: string;
                 q?: string;
+                parentId?: string;
+                roots?: boolean;
+                page?: number;
+                pageSize?: number;
             };
             header?: never;
             path?: never;
@@ -19160,7 +19248,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_Vec_AdminCategoryItem"];
+                    "application/json": components["schemas"]["Envelope_Page_AdminCategoryItem"];
                 };
             };
             400: {
@@ -19412,6 +19500,8 @@ export interface operations {
         parameters: {
             query?: {
                 lang?: string;
+                page?: number;
+                pageSize?: number;
             };
             header?: never;
             path: {
@@ -19426,7 +19516,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Envelope_Vec_MountView"];
+                    "application/json": components["schemas"]["Envelope_Page_MountView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
             403: {
@@ -19525,6 +19623,92 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_image_set: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogImageInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CatalogImageView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_category_image_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CatalogImageView"];
                 };
             };
             403: {
@@ -24681,6 +24865,92 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_property_type_image_set: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogImageInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CatalogImageView"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    admin_property_type_image_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CatalogImageView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

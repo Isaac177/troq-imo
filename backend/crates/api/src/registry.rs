@@ -84,6 +84,7 @@ pub fn admin(product: &Product) -> Router<Kernel> {
         .merge(domain::locations::admin_routes::<Kernel>())
         .merge(domain::moderation::admin_routes::<Kernel>())
         .merge(domain::catalog::admin_routes::<Kernel>())
+        .merge(domain::catalog_images::admin_routes::<Kernel>())
         .merge(domain::plans::admin_routes::<Kernel>())
         .merge(domain::properties::admin_routes::<Kernel>())
         .merge(domain::chat::admin_routes::<Kernel>())
@@ -112,6 +113,7 @@ pub fn documents(product: &Product) -> Vec<OpenApi> {
         domain::moderation::openapi(),
         domain::locations::openapi(),
         domain::catalog::openapi(),
+        domain::catalog_images::openapi(),
         domain::devices::openapi(),
         domain::chat::openapi(),
         domain::profile_images::openapi(),

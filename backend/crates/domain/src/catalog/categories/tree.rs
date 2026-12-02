@@ -42,6 +42,7 @@ fn nodes(input: &TreeInput, children: &HashMap<Option<&str>, Vec<&CategoryRow>>,
                     .map(|names| pick_or_empty(names, input.lang))
                     .filter(|name| !name.is_empty()),
                 listing_count,
+                image_url: None,
                 children: nested,
             }
         })

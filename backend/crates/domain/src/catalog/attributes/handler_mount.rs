@@ -5,16 +5,16 @@ use kernel::auth::{Actor, RequestId};
 use kernel::envelope::Envelope;
 use kernel::error::{ErrorBody, Result};
 use kernel::kernel::KernelState;
+use kernel::paging::Page;
 
 use super::service_mount as service;
-use super::types_mount::{CreateMountInput, MountView, UpdateMountInput};
-use crate::catalog::schema::types_query::LangQuery;
+use super::types_mount::{CreateMountInput, MountQuery, MountView, UpdateMountInput};
 use crate::catalog::{extract, locale};
 
 #[utoipa::path(
     get, path = "/api/admin/categories/{categoryId}/attributes", operation_id = "admin_category_attributes_list", tag = "catalog",
-    params(("categoryId" = String, Path), LangQuery),
-    responses((status = 200, body = Envelope<Vec<MountView>>), (status = 403, body = ErrorBody))
+    params(("categoryId" = String, Path), MountQuery),
+    responses((status = 200, body = Envelope<Page<MountView>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
 )]
 pub async fn list<S>(
     State(state): State<S>,
@@ -22,13 +22,14 @@ pub async fn list<S>(
     RequestId(request_id): RequestId,
     headers: HeaderMap,
     Path(category_id): Path<String>,
-    query: std::result::Result<Query<LangQuery>, QueryRejection>,
-) -> Result<Json<Envelope<Vec<MountView>>>>
+    query: std::result::Result<Query<MountQuery>, QueryRejection>,
+) -> Result<Json<Envelope<Page<MountView>>>>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let query = extract::query(query)?;
-    let data = service::list(state.kernel().db.pool(), &actor, &category_id, query.lang.as_deref(), locale::accept(&headers)).await?;
+    let page = extract::paging(query.page, query.page_size)?;
+    let data = service::list(state.kernel().db.pool(), &actor, &category_id, query.lang.as_deref(), locale::accept(&headers), page).await?;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 

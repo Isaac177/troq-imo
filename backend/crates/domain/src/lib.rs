@@ -8,6 +8,7 @@ pub mod applications;
 pub mod moderation;
 pub mod chat;
 pub mod realtime;
+pub mod catalog_images;
 pub mod profile_images;
 pub mod devices;
 pub mod plans;

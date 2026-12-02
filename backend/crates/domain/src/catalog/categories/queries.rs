@@ -1,47 +1,12 @@
 use std::collections::HashMap;
 
 use kernel::error::{Error, Result};
-use sqlx::{FromRow, PgConnection, PgPool};
+use sqlx::{PgConnection, PgPool};
 
 use super::row::{CategoryRow, COLUMNS};
 use super::types::{CategoryTranslationInput, CategoryTranslationView};
 use crate::catalog::db::conflict_or;
 use crate::catalog::messages::{CATEGORY_SLUG_TAKEN, CATEGORY_VERSION_CONFLICT};
-
-#[derive(Debug, FromRow)]
-pub struct ListRow {
-    pub id: String,
-    pub parent_id: Option<String>,
-    pub slug: String,
-    pub path: String,
-    pub level: i16,
-    pub icon: String,
-    pub position: i32,
-    pub status: String,
-    pub version: i32,
-    pub child_count: i64,
-    pub cities: Vec<String>,
-}
-
-pub async fn list(pool: &PgPool, status: Option<&str>, pattern: Option<&str>, id: Option<&str>) -> Result<Vec<ListRow>> {
-    let rows = sqlx::query_as::<_, ListRow>(
-        r#"SELECT c.id, c.parent_id, c.slug, c.path, c.level, c.icon, c.position, c.status, c.version,
-                  (SELECT count(*) FROM categories ch WHERE ch.parent_id = c.id AND ch.status <> 'RETIRED') AS child_count,
-                  ARRAY(SELECT cc.city_code FROM category_cities cc WHERE cc.category_id = c.id AND cc.enabled ORDER BY cc.city_code) AS cities
-           FROM categories c
-           WHERE ($1::text IS NULL OR c.status = $1)
-             AND ($2::text IS NULL OR c.slug ILIKE $2 OR EXISTS (
-                 SELECT 1 FROM category_translations t WHERE t.category_id = c.id AND t.name ILIKE $2))
-             AND ($3::text IS NULL OR c.id = $3)
-           ORDER BY c.level, c.position, c.id"#,
-    )
-    .bind(status)
-    .bind(pattern)
-    .bind(id)
-    .fetch_all(pool)
-    .await?;
-    Ok(rows)
-}
 
 pub async fn find(conn: &mut PgConnection, id: &str, lock: bool) -> Result<Option<CategoryRow>> {
     let suffix = if lock { " FOR UPDATE" } else { "" };

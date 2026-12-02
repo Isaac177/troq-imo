@@ -4,20 +4,21 @@ use axum::http::HeaderMap;
 use kernel::auth::{Actor, RequestId};
 use kernel::envelope::Envelope;
 use kernel::error::{ErrorBody, Result};
+use kernel::paging::Page;
 use kernel::kernel::KernelState;
 
 use super::types::{
     AdminCategoryDetail, AdminCategoryItem, AdminCategoryQuery, CreateCategoryInput, ReorderCategoriesInput,
     SetCategoryCitiesInput, UpdateCategoryInput,
 };
-use super::{service_read, service_write};
+use super::{images, service_read, service_write};
 use crate::catalog::schema::types_query::LangQuery;
 use crate::catalog::{extract, locale};
 
 #[utoipa::path(
     get, path = "/api/admin/categories", operation_id = "admin_categories_list", tag = "catalog",
     params(AdminCategoryQuery),
-    responses((status = 200, body = Envelope<Vec<AdminCategoryItem>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
+    responses((status = 200, body = Envelope<Page<AdminCategoryItem>>), (status = 400, body = ErrorBody), (status = 403, body = ErrorBody))
 )]
 pub async fn list<S>(
     State(state): State<S>,
@@ -25,12 +26,13 @@ pub async fn list<S>(
     RequestId(request_id): RequestId,
     headers: HeaderMap,
     query: std::result::Result<Query<AdminCategoryQuery>, QueryRejection>,
-) -> Result<Json<Envelope<Vec<AdminCategoryItem>>>>
+) -> Result<Json<Envelope<Page<AdminCategoryItem>>>>
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let query = extract::query(query)?;
-    let data = service_read::list(state.kernel().db.pool(), &actor, query, locale::accept(&headers)).await?;
+    let mut data = service_read::list(state.kernel().db.pool(), &actor, query, locale::accept(&headers)).await?;
+    images::attach_items(state.kernel(), &mut data.items).await;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -51,7 +53,8 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let query = extract::query(query)?;
-    let data = service_read::detail(state.kernel().db.pool(), &actor, &category_id, query.lang.as_deref(), locale::accept(&headers)).await?;
+    let mut data = service_read::detail(state.kernel().db.pool(), &actor, &category_id, query.lang.as_deref(), locale::accept(&headers)).await?;
+    images::attach_detail(state.kernel(), &mut data).await;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -70,7 +73,8 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let input = extract::body(body)?;
-    let data = service_write::create(state.kernel().db.pool(), &actor, input).await?;
+    let mut data = service_write::create(state.kernel().db.pool(), &actor, input).await?;
+    images::attach_detail(state.kernel(), &mut data).await;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -90,7 +94,8 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let input = extract::body(body)?;
-    let data = service_write::update(state.kernel().db.pool(), &actor, &category_id, input).await?;
+    let mut data = service_write::update(state.kernel().db.pool(), &actor, &category_id, input).await?;
+    images::attach_detail(state.kernel(), &mut data).await;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -109,7 +114,8 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let input = extract::body(body)?;
-    let data = service_write::reorder(state.kernel().db.pool(), &actor, input).await?;
+    let mut data = service_write::reorder(state.kernel().db.pool(), &actor, input).await?;
+    images::attach_items(state.kernel(), &mut data).await;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -129,7 +135,8 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let input = extract::body(body)?;
-    let data = service_write::set_cities(state.kernel().db.pool(), &actor, &category_id, input).await?;
+    let mut data = service_write::set_cities(state.kernel().db.pool(), &actor, &category_id, input).await?;
+    images::attach_detail(state.kernel(), &mut data).await;
     Ok(Json(Envelope::ok(data, request_id)))
 }
 
@@ -147,6 +154,7 @@ pub async fn retire<S>(
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
-    let data = service_write::retire(state.kernel().db.pool(), &actor, &category_id).await?;
+    let mut data = service_write::retire(state.kernel().db.pool(), &actor, &category_id).await?;
+    images::attach_detail(state.kernel(), &mut data).await;
     Ok(Json(Envelope::ok(data, request_id)))
 }

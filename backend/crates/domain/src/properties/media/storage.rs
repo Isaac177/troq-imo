@@ -13,6 +13,7 @@ pub enum ImageFolder {
     Avatar,
     Logo,
     Chat,
+    Catalog,
 }
 
 impl ImageFolder {
@@ -25,6 +26,7 @@ impl ImageFolder {
             Self::Avatar => "avatars",
             Self::Logo => "logos",
             Self::Chat => "chat",
+            Self::Catalog => "catalog",
         }
     }
 }
@@ -43,6 +45,19 @@ pub async fn upload_image(
     content: &[u8],
 ) -> StorageResult<String> {
     let key = image_key(city, folder, id, image_type)?;
+    storage.put(Visibility::Private, &key, content.to_vec(), image_type.mime()).await?;
+    Ok(key)
+}
+
+pub async fn upload_global_image(
+    storage: &Storage,
+    folder: ImageFolder,
+    id: &str,
+    image_type: ImageType,
+    content: &[u8],
+) -> StorageResult<String> {
+    let name = format!("{}.{}", hex::encode(Sha256::digest(id.as_bytes())), image_type.extension());
+    let key = key_for(&Scope::Global, folder.path(), &name)?;
     storage.put(Visibility::Private, &key, content.to_vec(), image_type.mime()).await?;
     Ok(key)
 }

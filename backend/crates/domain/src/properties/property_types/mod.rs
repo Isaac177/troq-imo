@@ -1,4 +1,5 @@
 pub mod field_rules;
+mod images;
 pub mod handler;
 pub mod messages;
 mod queries;

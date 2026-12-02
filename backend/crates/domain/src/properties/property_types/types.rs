@@ -47,6 +47,8 @@ pub struct PropertyTypeView {
     pub required_fields: Vec<String>,
     pub property_count: i64,
     pub updated_at: DateTime<Utc>,
+    #[sqlx(skip)]
+    pub image_url: Option<String>,
 }
 
 #[derive(Debug, Clone, sqlx::FromRow, Serialize, ToSchema)]
@@ -59,6 +61,8 @@ pub struct PropertyTypePublicView {
     pub sort_order: i32,
     pub fields: Vec<String>,
     pub required_fields: Vec<String>,
+    #[sqlx(skip)]
+    pub image_url: Option<String>,
 }
 
 #[derive(Debug, sqlx::FromRow)]

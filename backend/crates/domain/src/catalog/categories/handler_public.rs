@@ -7,7 +7,7 @@ use kernel::envelope::Envelope;
 use kernel::error::{ErrorBody, Result};
 use kernel::kernel::KernelState;
 
-use super::service_public;
+use super::{images, service_public};
 use super::types::{CategoryNode, CategoryTreeQuery};
 use crate::catalog::{extract, locale};
 
@@ -28,6 +28,7 @@ where
 {
     let query = extract::query(query)?;
     let lang = locale::from_headers(query.lang.as_deref(), &headers);
-    let data = service_public::tree(state.kernel().db.pool(), city, &lang, query.parent_id.as_deref()).await?;
+    let mut data = service_public::tree(state.kernel().db.pool(), city, &lang, query.parent_id.as_deref()).await?;
+    images::attach_nodes(state.kernel(), &mut data).await;
     Ok(Json(Envelope::ok(data, request_id)))
 }

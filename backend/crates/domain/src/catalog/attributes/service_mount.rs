@@ -2,6 +2,7 @@ use kernel::audit::{self, AuditEntry};
 use kernel::auth::Actor;
 use kernel::error::{Error, Result};
 use kernel::ids::new_id;
+use kernel::paging::{Page, PageRequest};
 use kernel::permissions::names::{ATTRIBUTES_WRITE, CATEGORIES_READ};
 use serde_json::json;
 use sqlx::{PgConnection, PgPool};
@@ -17,11 +18,11 @@ use crate::catalog::messages::{
     ATTRIBUTE_GROUP_NOT_FOUND, ATTRIBUTE_MOUNT_NOT_FOUND, ATTRIBUTE_NOT_FOUND, CATEGORY_NOT_FOUND, OPTION_SET_NOT_FOUND,
 };
 
-pub async fn list(pool: &PgPool, actor: &Actor, category_id: &str, lang: Option<&str>, accept: Option<&str>) -> Result<Vec<MountView>> {
+pub async fn list(pool: &PgPool, actor: &Actor, category_id: &str, lang: Option<&str>, accept: Option<&str>, page: PageRequest) -> Result<Page<MountView>> {
     actor.require_platform(CATEGORIES_READ)?;
     let lang = locale::resolve(lang, accept);
-    let rows = queries::list(pool, category_id, &lang).await?;
-    Ok(rows.into_iter().map(MountRecord::into_view).collect())
+    let (rows, total) = queries::list(pool, category_id, &lang, page).await?;
+    Ok(Page::new(rows.into_iter().map(MountRecord::into_view).collect(), total, page))
 }
 
 async fn check_override_set(conn: &mut PgConnection, record: &MountRecord) -> Result<()> {

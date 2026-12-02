@@ -6,7 +6,7 @@ use kernel::error::{ErrorBody, Result};
 use kernel::kernel::KernelState;
 use kernel::paging::Page;
 
-use super::service;
+use super::{images, service};
 use super::types::{
     DocumentTypeView, PropertyTypeInput, PropertyTypeListQuery, PropertyTypePageQuery,
     PropertyTypePublicView, PropertyTypeView,
@@ -27,7 +27,8 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let page = paging(query.page, query.page_size)?;
-    let result = service::catalog(state.kernel().db.pool(), page).await?;
+    let mut result = service::catalog(state.kernel().db.pool(), page).await?;
+    images::attach_public(state.kernel(), &mut result.items).await;
     Ok(Json(Envelope::ok(result, request_id)))
 }
 
@@ -46,10 +47,9 @@ where
     S: KernelState + Clone + Send + Sync + 'static,
 {
     let page = paging(query.page, query.page_size)?;
-    Ok(Json(Envelope::ok(
-        service::list(state.kernel().db.pool(), &actor, &query, page).await?,
-        request_id,
-    )))
+    let mut result = service::list(state.kernel().db.pool(), &actor, &query, page).await?;
+    images::attach_admin(state.kernel(), &mut result.items).await;
+    Ok(Json(Envelope::ok(result, request_id)))
 }
 
 #[utoipa::path(
@@ -66,10 +66,9 @@ pub async fn admin_create<S>(
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
-    Ok(Json(Envelope::ok(
-        service::create(state.kernel().db.pool(), &actor, input).await?,
-        request_id,
-    )))
+    let mut view = service::create(state.kernel().db.pool(), &actor, input).await?;
+    images::attach_admin(state.kernel(), std::slice::from_mut(&mut view)).await;
+    Ok(Json(Envelope::ok(view, request_id)))
 }
 
 #[utoipa::path(
@@ -87,10 +86,9 @@ pub async fn admin_update<S>(
 where
     S: KernelState + Clone + Send + Sync + 'static,
 {
-    Ok(Json(Envelope::ok(
-        service::update(state.kernel().db.pool(), &actor, &code, input).await?,
-        request_id,
-    )))
+    let mut view = service::update(state.kernel().db.pool(), &actor, &code, input).await?;
+    images::attach_admin(state.kernel(), std::slice::from_mut(&mut view)).await;
+    Ok(Json(Envelope::ok(view, request_id)))
 }
 
 #[utoipa::path(

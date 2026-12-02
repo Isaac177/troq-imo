@@ -1,7 +1,9 @@
 mod consistency;
 pub mod handler_admin;
 pub mod handler_public;
+mod images;
 mod queries;
+mod queries_list;
 mod row;
 mod service_public;
 mod service_read;

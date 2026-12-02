@@ -619,6 +619,12 @@
           "id": {
             "type": "string"
           },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "level": {
             "format": "int32",
             "type": "integer"
@@ -5789,6 +5795,32 @@
         ],
         "type": "object"
       },
+      "CatalogImageInput": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mimeType",
+          "content"
+        ],
+        "type": "object"
+      },
+      "CatalogImageView": {
+        "properties": {
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "CatalogView": {
         "properties": {
           "permissions": {
@@ -5899,6 +5931,12 @@
           },
           "id": {
             "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "level": {
             "format": "int32",
@@ -12184,6 +12222,33 @@
         ],
         "type": "object"
       },
+      "Envelope_CatalogImageView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_CatalogView": {
         "properties": {
           "data": {
@@ -16803,6 +16868,120 @@
                     "isOverdue",
                     "version",
                     "createdAt"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "Envelope_Page_AdminCategoryItem": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "childCount": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "cities": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "icon": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "imageUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "level": {
+                      "format": "int32",
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "parentId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "position": {
+                      "format": "int32",
+                      "type": "integer"
+                    },
+                    "slug": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "format": "int32",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "slug",
+                    "path",
+                    "level",
+                    "icon",
+                    "position",
+                    "status",
+                    "version",
+                    "name",
+                    "childCount",
+                    "cities"
                   ],
                   "type": "object"
                 },
@@ -21688,6 +21867,120 @@
         ],
         "type": "object"
       },
+      "Envelope_Page_MountView": {
+        "properties": {
+          "data": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "attributeKey": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "cardPosition": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "categoryId": {
+                      "type": "string"
+                    },
+                    "excluded": {
+                      "type": "boolean"
+                    },
+                    "filterPosition": {
+                      "format": "int32",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "groupKey": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "overrides": {
+                      "type": "object"
+                    },
+                    "position": {
+                      "format": "int32",
+                      "type": "integer"
+                    },
+                    "required": {
+                      "type": "string"
+                    },
+                    "showOnCard": {
+                      "type": "boolean"
+                    },
+                    "showOnDetail": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "categoryId",
+                    "label",
+                    "position",
+                    "required",
+                    "showOnCard",
+                    "showOnDetail",
+                    "excluded",
+                    "overrides"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "page": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pageSize": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total": {
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "page",
+              "pageSize"
+            ],
+            "type": "object"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "metadata"
+        ],
+        "type": "object"
+      },
       "Envelope_Page_MyInvitationView": {
         "properties": {
           "data": {
@@ -23469,6 +23762,12 @@
                     "icon": {
                       "type": "string"
                     },
+                    "imageUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "nameEn": {
                       "type": "string"
                     },
@@ -23557,6 +23856,12 @@
                     },
                     "icon": {
                       "type": "string"
+                    },
+                    "imageUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "nameEn": {
                       "type": "string"
@@ -26900,6 +27205,12 @@
               "icon": {
                 "type": "string"
               },
+              "imageUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "nameEn": {
                 "type": "string"
               },
@@ -29536,6 +29847,12 @@
                 "id": {
                   "type": "string"
                 },
+                "imageUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "level": {
                   "format": "int32",
                   "type": "integer"
@@ -29931,6 +30248,12 @@
                 "id": {
                   "type": "string"
                 },
+                "imageUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "level": {
                   "format": "int32",
                   "type": "integer"
@@ -30175,95 +30498,6 @@
                 "sizeBytes",
                 "addedByUserId",
                 "createdAt"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/Metadata"
-          },
-          "success": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success",
-          "data",
-          "metadata"
-        ],
-        "type": "object"
-      },
-      "Envelope_Vec_MountView": {
-        "properties": {
-          "data": {
-            "items": {
-              "properties": {
-                "attributeKey": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "cardPosition": {
-                  "format": "int32",
-                  "type": [
-                    "integer",
-                    "null"
-                  ]
-                },
-                "categoryId": {
-                  "type": "string"
-                },
-                "excluded": {
-                  "type": "boolean"
-                },
-                "filterPosition": {
-                  "format": "int32",
-                  "type": [
-                    "integer",
-                    "null"
-                  ]
-                },
-                "groupKey": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "id": {
-                  "type": "string"
-                },
-                "label": {
-                  "type": "string"
-                },
-                "overrides": {
-                  "type": "object"
-                },
-                "position": {
-                  "format": "int32",
-                  "type": "integer"
-                },
-                "required": {
-                  "type": "string"
-                },
-                "showOnCard": {
-                  "type": "boolean"
-                },
-                "showOnDetail": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "id",
-                "categoryId",
-                "label",
-                "position",
-                "required",
-                "showOnCard",
-                "showOnDetail",
-                "excluded",
-                "overrides"
               ],
               "type": "object"
             },
@@ -37324,6 +37558,12 @@
           "icon": {
             "type": "string"
           },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "nameEn": {
             "type": "string"
           },
@@ -37368,6 +37608,12 @@
           },
           "icon": {
             "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "nameEn": {
             "type": "string"
@@ -47502,6 +47748,42 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "parentId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "roots",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -47509,7 +47791,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope_Vec_AdminCategoryItem"
+                  "$ref": "#/components/schemas/Envelope_Page_AdminCategoryItem"
                 }
               }
             },
@@ -47892,6 +48174,26 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -47899,7 +48201,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope_Vec_MountView"
+                  "$ref": "#/components/schemas/Envelope_Page_MountView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
             },
@@ -48038,6 +48350,134 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Envelope_AdminCategoryDetail"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/admin/categories/{categoryId}/image": {
+      "delete": {
+        "operationId": "admin_category_image_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "categoryId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CatalogImageView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "catalog"
+        ]
+      },
+      "put": {
+        "operationId": "admin_category_image_set",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "categoryId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogImageInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CatalogImageView"
                 }
               }
             },
@@ -56853,6 +57293,134 @@
         ],
         "tags": [
           "property_types"
+        ]
+      }
+    },
+    "/api/admin/property-types/{code}/image": {
+      "delete": {
+        "operationId": "admin_property_type_image_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CatalogImageView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "catalog"
+        ]
+      },
+      "put": {
+        "operationId": "admin_property_type_image_set",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogImageInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CatalogImageView"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "catalog"
         ]
       }
     },

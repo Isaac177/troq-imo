@@ -90,6 +90,10 @@ pub struct AdminCategoryQuery {
     pub lang: Option<String>,
     pub status: Option<String>,
     pub q: Option<String>,
+    pub parent_id: Option<String>,
+    pub roots: Option<bool>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -105,6 +109,7 @@ pub struct CategoryNode {
     pub name: String,
     pub short_name: Option<String>,
     pub listing_count: i64,
+    pub image_url: Option<String>,
     #[schema(no_recursion)]
     pub children: Vec<CategoryNode>,
 }
@@ -124,6 +129,7 @@ pub struct AdminCategoryItem {
     pub name: String,
     pub child_count: i64,
     pub cities: Vec<String>,
+    pub image_url: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]

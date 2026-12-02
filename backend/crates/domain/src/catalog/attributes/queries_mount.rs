@@ -1,4 +1,5 @@
 use kernel::error::Result;
+use kernel::paging::PageRequest;
 use sqlx::{PgConnection, PgPool};
 
 use super::record_mount::MountRecord;
@@ -20,13 +21,19 @@ const SELECT: &str = r#"SELECT ca.id, ca.category_id, ad.key AS attribute_key, a
     FROM category_attributes ca
     LEFT JOIN attribute_definitions ad ON ad.id = ca.attribute_id"#;
 
-pub async fn list(pool: &PgPool, category_id: &str, lang: &str) -> Result<Vec<MountRecord>> {
-    let rows = sqlx::query_as::<_, MountRecord>(&format!("{SELECT} WHERE ca.category_id = $1 ORDER BY ca.position, ca.id"))
+pub async fn list(pool: &PgPool, category_id: &str, lang: &str, page: PageRequest) -> Result<(Vec<MountRecord>, i64)> {
+    let total = sqlx::query_scalar::<_, i64>("SELECT count(*) FROM category_attributes WHERE category_id = $1")
+        .bind(category_id)
+        .fetch_one(pool)
+        .await?;
+    let rows = sqlx::query_as::<_, MountRecord>(&format!("{SELECT} WHERE ca.category_id = $1 ORDER BY ca.position, ca.id LIMIT $3 OFFSET $4"))
         .bind(category_id)
         .bind(lang)
+        .bind(page.limit())
+        .bind(page.offset())
         .fetch_all(pool)
         .await?;
-    Ok(rows)
+    Ok((rows, total))
 }
 
 pub async fn find(conn: &mut PgConnection, id: &str, lock: bool) -> Result<Option<MountRecord>> {
