@@ -13,8 +13,6 @@ Fresh specs for Mungini, written 26/11/2026 for slice P0-5. They replace the out
 | `notifications-and-documents.md` | Events, channels, preferences, voucher and notice documents |
 | `data-and-cities.md` | One database with `city_id`, PostGIS, global and per-city tables, seeds |
 | `api-contract.md` | API contract notes (other slice) |
-| `parity/` | Ledgers proving each legacy feature is done or dropped by decision |
-| `legacy-troq-stays/` | Outdated reference, never the spec |
 
 ## Decisions in force
 
@@ -49,5 +47,5 @@ D1 separate identity, no shared database. D2 Mungini owns `hosts`; operators and
 
 ## Unverified
 
-- Dates of the last code reading: 26/11/2026. Mungini code changes quickly, so the "built" statements are a snapshot. Re-check against the parity ledgers.
+- Dates of the last code reading: 26/11/2026. Mungini code changes quickly, so the "built" statements are a snapshot. Re-check against the code.
 - Production behaviour of any job, worker or provider. Nothing was run; the code was only read.

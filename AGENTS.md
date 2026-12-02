@@ -1,6 +1,6 @@
 # Mungini agent guide
 
-Entry point for any AI agent working in this repository. Read it before changing code. Generated from `MUNGINI_AGENT_RULES.md`. Also read `MUNGINI_MIGRATION_PLAN.md`, `MUNGINI_UI_DESIGN.md`, `MUNGINI_ARCHITECTURE.md`, `MUNGINI_STAY_INVENTORY.md` and `MUNGINI_AGENT_TASKS.md` in this folder.
+Entry point for any AI agent working in this repository. Read it before changing code. Also read `MUNGINI_ROADMAP.md`, `MUNGINI_AGENT_RULES.md`, `MUNGINI_AGENTIC_PROPERTY_PLAN.md`, `MUNGINI_UI_DESIGN.md` and `MUNGINI_ARCHITECTURE.md` in this folder.
 
 Sources, read in full for this document:
 
@@ -101,7 +101,7 @@ Mungini is not allowed to grow new services, apps or databases for a new capabil
 
 - Mungini is bilingual (English and French) and extendable. English is the base language and is always active.
 - Static UI strings live in the locale files of `packages/i18n`.
-- Per owner decision D13, ported Stay entities retain their existing bilingual columns, such as `"nameEn"` and `"nameFr"`, until a later migration. Reads select the requested language and fall back to the other when empty. Confirm the original entity shape before porting it and record differences in its parity ledger. For new entities outside the Stay port, use per-entity locale content tables and `source_locale`.
+- Per owner decision D13, ported Stay entities retain their existing bilingual columns, such as `"nameEn"` and `"nameFr"`, until a later migration. Reads select the requested language and fall back to the other when empty. Confirm the original entity shape before porting it. For new entities outside the Stay port, use per-entity locale content tables and `source_locale`.
 - Forms for ported Stay entities follow their bilingual API contract under D13. New entities using locale content tables submit one active language with `source_locale`; other languages are filled through the admin translation queue. No EN/FR toggle inside a form.
 - Never hardcode a language list in a UI. Fetch active languages from the API.
 - Locale file format: see decision D12 in the migration plan. Default is one file per feature per language, where `en/<feature>.ts` defines the object (without `as const`) and exports its type, and `fr/<feature>.ts` satisfies that type, so a missing key is a compile error. Adding a feature means two locale files plus one import line in each index.
@@ -109,7 +109,7 @@ Mungini is not allowed to grow new services, apps or databases for a new capabil
 
 ## 7. Working process
 
-1. Read this file, `MUNGINI_UI_DESIGN.md`, the migration plan, the architecture and the inventory.
+1. Read this file, `MUNGINI_UI_DESIGN.md`, `MUNGINI_ROADMAP.md` and the architecture.
 2. Find the sibling: the closest existing page, module or hook, and read it and its locale, API and backend files before writing anything.
 3. Claim the task in `MUNGINI_AGENT_TASKS.md`. One agent per slice, one set of files per agent.
 4. Keep changes scoped to the slice. Cross-slice changes update the shared contract everywhere it is used.
@@ -118,4 +118,4 @@ Mungini is not allowed to grow new services, apps or databases for a new capabil
 7. Verify: `bunx tsc` in each JavaScript workspace you touched (for example `bunx tsc -p tsconfig.app.json --noEmit`). No builds. For visual checks use the dev servers the owner already runs: find which app a port serves before testing and ask instead of starting a new server. Check phone width in English and French, dark mode and a clean console, with few screenshots.
 8. Report honestly: what changed, what was checked, what was not (for example read-checked only, not on device, 375px not checked), external accounts that are missing, enforcement that is not wired, and manual steps for the owner.
 9. Use `bun`, `bun install`, `bun run`, `bunx`, `bun test`. Never `npm`, `npx`, `yarn` or `pnpm`. Vite apps stay on Vite. Do not run any JavaScript build.
-10. Parity ledger: every port slice records its legacy-to-Mungini rows in `docs/parity/` (see the migration plan). A slice is not done while a row is `open`.
+10. Record what changed and what is still open in `MUNGINI_ROADMAP.md` when a slice ends.

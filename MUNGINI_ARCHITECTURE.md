@@ -1,6 +1,6 @@
 # Mungini architecture
 
-Status: target architecture for review, written 25/11/2026. Items marked (D#) depend on an open decision in `MUNGINI_MIGRATION_PLAN.md`; the default is what agents build until the owner answers.
+Status: target architecture for review, written 25/11/2026. Items marked (D#) depend on an owner decision; the default is what agents build until the owner answers.
 
 ## Principles
 
@@ -17,8 +17,6 @@ Mungini/
   AGENTS.md
   README.md
   docs/                  Mungini specs
-    legacy-troq-stays/   outdated TROQ Stay docs, reference only
-    parity/              one ledger per slice proving every legacy feature is implemented or dropped by decision
   backend/
     Cargo.toml           one workspace
     crates/

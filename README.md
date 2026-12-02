@@ -11,11 +11,11 @@ Standalone accommodation booking product, extracted from TROQ Stay. One Rust mod
 - `apps/mobile`: Expo app for guests and owners.
 - `packages/*`: shared packages (`api`, `types`, `i18n`, `state`, `storage`, `theme`, `utils`, `hooks`, `ui-web`, `ui-native`).
 - `infra/`: compose files and Dockerfile. Images are built on the server, with no registry.
-- `docs/`: specs, `parity/` ledgers, `legacy-troq-stays/` reference.
+- `docs/`: product and domain specs.
 
 ## Start here
 
-Read `AGENTS.md`, then `MUNGINI_MIGRATION_PLAN.md`.
+Read `AGENTS.md`, then `MUNGINI_ROADMAP.md`.
 
 ## Tooling
 

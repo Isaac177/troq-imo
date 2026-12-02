@@ -64,7 +64,7 @@ Backend modules live in `backend/crates/domain/src`. State on 25/11/2026:
 | `reviews` | migration `00015_reviews.sql` and seeds |
 | `billing` | partial: commission, credits, settings; migration `00018_billing.sql`; admin and HTTP folders empty |
 
-The parity ledgers in `docs/parity/` are the source of truth for what is done.
+`MUNGINI_ROADMAP.md` records what is done and what is next.
 
 ## Unverified
 

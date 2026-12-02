@@ -13,7 +13,7 @@ Mungini has its own visual identity. The rules below supersede the earlier TROQ 
 
 1. Phone first. Owners run their business from a phone, so every owner screen is designed at 375px before desktop. The guest site and app are phone first too.
 2. Neutral first, one brand colour. Surfaces are neutral. The brand colour appears only on the primary action, the active nav item, selected segments, focus rings and progress.
-3. Add, never replace. Redesigning a screen keeps every existing capability, and new ideas are added around them. This is also what the parity gate checks.
+3. Add, never replace. Redesigning a screen keeps every existing capability, and new ideas are added around them.
 4. One product. Permissions gate whether a module, route or action renders. Components never branch on role inside.
 5. Everything is stateful in the URL: tab, layout, sort, search, filters and the open record survive a refresh.
 6. Everything moves. Panels, drawers, dialogs, tab changes, row reordering and layout shifts ship with a transition.
