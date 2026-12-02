@@ -32106,8 +32106,36 @@
         ],
         "type": "object"
       },
+      "FacetBucket": {
+        "properties": {
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "from": {
+            "format": "double",
+            "type": "number"
+          },
+          "to": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "count"
+        ],
+        "type": "object"
+      },
       "FacetFilter": {
         "properties": {
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/FacetBucket"
+            },
+            "type": "array"
+          },
           "key": {
             "type": "string"
           },
@@ -32159,7 +32187,8 @@
           "widget",
           "label",
           "options",
-          "valueType"
+          "valueType",
+          "buckets"
         ],
         "type": "object"
       },

@@ -14,6 +14,7 @@ export const guestFilters: GuestFiltersLocale = {
   sortNewest: 'Plus récentes',
   sortPriceAsc: 'Prix croissant',
   sortPriceDesc: 'Prix décroissant',
+  any: 'Tous',
   min: 'Min',
   max: 'Max',
   remove: 'Retirer le filtre',

@@ -14424,7 +14424,13 @@ export interface components {
             mimeType: string;
             sizeBytes: number;
         };
+        FacetBucket: {
+            count: number;
+            from: number;
+            to: number;
+        };
         FacetFilter: {
+            buckets: components["schemas"]["FacetBucket"][];
             key: string;
             label: string;
             max?: number | null;

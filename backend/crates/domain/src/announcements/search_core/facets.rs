@@ -5,11 +5,12 @@ use futures::future::try_join_all;
 use kernel::error::Result;
 use sqlx::PgPool;
 
+use super::facet_buckets;
 use super::facet_sql::{self, FacetRow};
 use super::filter_sql::Skip;
 use super::lang::pick;
 use super::option_labels::{self, LabelMap};
-use super::types::{AttributeCondition, FacetFilter, FacetOption, FacetResponse, SearchQuery};
+use super::types::{AttributeCondition, FacetBucket, FacetFilter, FacetOption, FacetResponse, SearchQuery};
 use super::facet_cache;
 use crate::catalog::schema::AttributeSpec;
 use crate::catalog::vocab::{Filterable, ValueType};
@@ -79,7 +80,7 @@ fn range_for(rows: &[&FacetRow]) -> (Option<f64>, Option<f64>) {
     (low, high)
 }
 
-fn filter_for(spec: &AttributeSpec, query: &SearchQuery, rows: &[&FacetRow], labels: &LabelMap) -> FacetFilter {
+fn filter_for(spec: &AttributeSpec, query: &SearchQuery, rows: &[&FacetRow], labels: &LabelMap, buckets: Vec<FacetBucket>) -> FacetFilter {
     let (min, max) = if spec.filterable == Filterable::Range { range_for(rows) } else { (None, None) };
     let options = if spec.filterable == Filterable::Range { Vec::new() } else { options_for(spec, query, rows, labels) };
     FacetFilter {
@@ -92,6 +93,7 @@ fn filter_for(spec: &AttributeSpec, query: &SearchQuery, rows: &[&FacetRow], lab
         step: spec.step,
         unit: spec.unit.clone(),
         value_type: spec.value_type.as_str().to_string(),
+        buckets,
     }
 }
 
@@ -144,6 +146,10 @@ pub async fn compute(pool: &PgPool, query: &SearchQuery) -> Result<Arc<FacetResp
     let sets: HashMap<String, String> = specs.iter().filter_map(|spec| spec.option_set.clone().map(|set| (spec.key.clone(), set))).collect();
     let labels = option_labels::resolve(pool, &query.lang, &wanted_labels(query, &specs, &rows, &sets)).await?;
 
+    let price_buckets = match price {
+        (Some(low), Some(high)) => facet_buckets::price(pool, query, low, high).await?,
+        _ => Vec::new(),
+    };
     let mut filters: Vec<FacetFilter> = Vec::new();
     if price.0.is_some() || query.price_min.is_some() || query.price_max.is_some() {
         filters.push(FacetFilter {
@@ -156,6 +162,7 @@ pub async fn compute(pool: &PgPool, query: &SearchQuery) -> Result<Arc<FacetResp
             step: None,
             unit: None,
             value_type: "MONEY_CDF".to_string(),
+            buckets: price_buckets,
         });
     }
     for spec in &specs {
@@ -163,7 +170,11 @@ pub async fn compute(pool: &PgPool, query: &SearchQuery) -> Result<Arc<FacetResp
         if own.is_empty() && query.attribute(&spec.key).is_none() {
             continue;
         }
-        filters.push(filter_for(spec, query, &own, &labels));
+        let buckets = match (facet_buckets::wanted(spec), range_for(&own)) {
+            (true, (Some(low), Some(high))) => facet_buckets::attribute(pool, query, &spec.key, low, high).await?,
+            _ => Vec::new(),
+        };
+        filters.push(filter_for(spec, query, &own, &labels, buckets));
     }
     let response = Arc::new(FacetResponse { filters });
     facet_cache::put(key, response.clone());

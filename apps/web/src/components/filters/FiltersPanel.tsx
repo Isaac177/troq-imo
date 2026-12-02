@@ -14,8 +14,8 @@ export default function FiltersPanel({ facets }: Props) {
 
   return (
     <div className="flex flex-col divide-y divide-border">
-      {groups.map((group, index) => (
-        <FilterGroup key={group.key} title={group.title} defaultOpen={index < 6}>
+      {groups.map((group) => (
+        <FilterGroup key={group.key} title={group.title} defaultOpen>
           <FilterGroupBody group={group} minLabel={labels.min} maxLabel={labels.max} />
         </FilterGroup>
       ))}

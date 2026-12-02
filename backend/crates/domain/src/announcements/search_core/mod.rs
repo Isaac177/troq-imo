@@ -5,6 +5,7 @@ mod card_rows;
 mod cards;
 mod counts;
 mod covers;
+mod facet_buckets;
 mod facet_cache;
 mod facet_sql;
 mod facets;
@@ -33,7 +34,7 @@ pub use ranking::RankingWeights;
 pub use routes::public_search_routes;
 pub use sql_backend::SqlSearchBackend;
 pub use types::{
-    AttributeCondition, AttributeFilter, CardAttribute, CategoryScope, CategorySuggestion, FacetFilter, FacetOption,
+    AttributeCondition, AttributeFilter, CardAttribute, CategoryScope, CategorySuggestion, FacetBucket, FacetFilter, FacetOption,
     FacetResponse, GeoFilter, ListingCard, PriceView, RegionSuggestion, SearchPage, SearchQuery, SortKey, SuggestQuery,
     SuggestResponse, TermSuggestion,
 };
@@ -46,6 +47,7 @@ pub use types::{
         types::PriceView,
         types::CardAttribute,
         types::FacetOption,
+        types::FacetBucket,
         types::FacetFilter,
         types::FacetResponse,
         types::CategorySuggestion,

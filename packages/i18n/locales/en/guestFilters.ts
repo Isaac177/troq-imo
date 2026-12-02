@@ -12,6 +12,7 @@ export const guestFilters = {
   sortNewest: 'Newest',
   sortPriceAsc: 'Price: low to high',
   sortPriceDesc: 'Price: high to low',
+  any: 'Any',
   min: 'Min',
   max: 'Max',
   remove: 'Remove filter',

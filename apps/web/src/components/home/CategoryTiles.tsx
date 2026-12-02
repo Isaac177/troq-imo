@@ -3,17 +3,19 @@ import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import type { CategoryItem } from '@/types/layout/header';
 import { iconByName } from '@/utils/icons/iconByName';
-import { categoryHref, rootCategories } from '@/utils/layout/categories';
+import { categoryHref } from '@/utils/layout/categories';
 import { segmentFromCity } from '@/utils/posts/city';
 
-type Props = { categories: CategoryItem[]; city: string };
+const HOME_GRID = 'sm:grid-cols-3 lg:grid-cols-5';
 
-export default function CategoryTiles({ categories, city }: Props) {
+type Props = { items: CategoryItem[]; city: string; grid?: string };
+
+export default function CategoryTiles({ items, city, grid = HOME_GRID }: Props) {
   const segment = segmentFromCity(city);
 
   return (
-    <nav className="stagger-in smooth-grid -mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 md:gap-3 lg:grid-cols-5">
-      {rootCategories(categories).map((item) => {
+    <nav className={cn('stagger-in smooth-grid -mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 md:gap-3', grid)}>
+      {items.map((item) => {
         const Icon = iconByName(item.icon);
         return (
         <Link

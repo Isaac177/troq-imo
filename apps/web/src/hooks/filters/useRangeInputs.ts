@@ -4,6 +4,7 @@ import type { FacetRange } from '@/types/filters/filters';
 import { useFilterParams } from '@/hooks/filters/useFilterParams';
 
 const DELAY = 600;
+const STACK_LENGTH = 7;
 
 export const useRangeInputs = (minParam: string, maxParam: string, range: FacetRange, plain: boolean) => {
   const params = useFilterParams();
@@ -24,7 +25,20 @@ export const useRangeInputs = (minParam: string, maxParam: string, range: FacetR
     if (debouncedMin !== urlMin || debouncedMax !== urlMax) params.setRange(minParam, maxParam, debouncedMin, debouncedMax);
   }, [debouncedMin, debouncedMax]);
 
+  const peak = Math.max(1, ...range.buckets.map((bucket) => bucket.count));
+  const lower = min ? Number(min) : null;
+  const upper = max ? Number(max) : null;
+  const bars = range.buckets.map((bucket) => ({
+    key: String(bucket.from),
+    height: bucket.count === 0 ? 4 : Math.max(12, Math.round((bucket.count / peak) * 100)),
+    inside: (lower == null || bucket.to > lower) && (upper == null || bucket.from < upper),
+  }));
+
+  const placeholderMax = range.max != null ? (plain ? String(Math.ceil(range.max)) : format(Math.ceil(range.max))) : '';
+
   return {
+    bars,
+    stacked: placeholderMax.length > STACK_LENGTH,
     min,
     max,
     setMin,

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { EmptyState } from '@mungini/ui-web';
 import { Home } from 'lucide-react';
+import CategoryTiles from '@/components/home/CategoryTiles';
 import CategoryTrail from '@/components/listing/CategoryTrail';
 import ActiveFilters from '@/components/filters/ActiveFilters';
 import FilterNavigation from '@/components/filters/FilterNavigation';
@@ -22,8 +23,9 @@ export default function ListingView({ view, header }: Props) {
       <main className="mx-auto flex w-full max-w-[1280px] gap-6 px-3 pb-10 pt-2 md:px-6">
         {facets ? <FiltersSidebar facets={facets} /> : null}
         <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <CategoryTrail trail={view.trail} subcategories={view.children} allLabel={view.labels.allCategories} allHref={`/${view.path.split('/')[1]}/posts`} />
+          <CategoryTrail trail={view.trail} allLabel={view.labels.allCategories} allHref={`/${view.path.split('/')[1]}/posts`} />
           {header ?? <h1 className="text-title font-semibold md:text-[24px]">{view.title}</h1>}
+          {view.subcategories.length > 0 ? <CategoryTiles items={view.subcategories} city={view.city} grid="sm:grid-cols-2 xl:grid-cols-3" /> : null}
           <ResultsFrame>
             {facets ? <ResultsToolbar facets={facets} total={view.total} /> : null}
             {facets ? <ActiveFilters facets={facets} /> : null}

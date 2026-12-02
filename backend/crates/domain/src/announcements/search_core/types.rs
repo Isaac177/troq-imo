@@ -144,6 +144,14 @@ pub struct FacetOption {
 
 #[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
+pub struct FacetBucket {
+    pub from: f64,
+    pub to: f64,
+    pub count: i64,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct FacetFilter {
     pub key: String,
     pub widget: String,
@@ -154,6 +162,7 @@ pub struct FacetFilter {
     pub step: Option<f64>,
     pub unit: Option<String>,
     pub value_type: String,
+    pub buckets: Vec<FacetBucket>,
 }
 
 #[derive(Debug, Clone, Serialize, ToSchema)]

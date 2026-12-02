@@ -5,6 +5,15 @@ import { useFilterParams } from '@/hooks/filters/useFilterParams';
 type Translate = (key: string) => string;
 type Facet = ListingFacets['filters'][number];
 
+const MAX_STEP = 5;
+
+const stepsOf = (filter: Facet) => {
+  if (filter.valueType !== 'INTEGER' || filter.min == null || filter.max == null || filter.min < 0 || filter.max > 20) return null;
+  const first = Math.max(1, Math.floor(filter.min));
+  const last = Math.min(Math.ceil(filter.max), MAX_STEP);
+  return Array.from({ length: Math.max(last - first + 1, 0) }, (_, index) => first + index);
+};
+
 const isUseful = (group: FilterGroupView) => {
   if (group.kind === 'checks') return group.options.length > 0;
   if (group.kind === 'range') return group.range.min != null || group.range.selectedMin != null || group.range.selectedMax != null;
@@ -25,7 +34,8 @@ export const useFilterGroups = (facets: ListingFacets): FilterGroupView[] => {
     maxParam: `${filter.key}_max`,
     unit: filter.key === 'price' ? 'CDF' : (filter.unit ?? ''),
     plain: filter.valueType === 'YEAR',
-    range: { min: filter.min ?? null, max: filter.max ?? null, selectedMin: number(`${filter.key}_min`), selectedMax: number(`${filter.key}_max`) },
+    steps: stepsOf(filter),
+    range: { min: filter.min ?? null, max: filter.max ?? null, selectedMin: number(`${filter.key}_min`), selectedMax: number(`${filter.key}_max`), buckets: filter.buckets },
   });
 
   const checks = (filter: Facet): FilterGroupView => ({
