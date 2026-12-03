@@ -8,12 +8,10 @@ import type { ShellCounts } from '@/hooks/notifications/shellCountsContext';
 import { guestChatApi } from '@/services/chat/chat.api';
 import { ownerChatApi } from '@/services/chat/ownerChat.api';
 import { getUnreadCount } from '@/services/notifications/notifications.api';
-import { isOwnMessage } from '@/utils/chat/ownMessages';
-
-const OWN_MESSAGE_GRACE_MS = 700;
 
 export const useShellCountsState = (): ShellCounts => {
-  const { client, status, realtime } = useSession();
+  const { client, status, realtime, session } = useSession();
+  const userId = session?.user?.id ?? null;
   const host = useOwnerContext();
   const authenticated = status === 'authenticated';
   const ownerId = host.ownerId;
@@ -40,21 +38,13 @@ export const useShellCountsState = (): ShellCounts => {
 
   useEffect(() => {
     if (!authenticated) return;
-    const timers = new Set<ReturnType<typeof setTimeout>>();
     const stop = realtime.subscribe((frame) => {
       if (frame.event !== 'chat.message') return;
-      const messageId = typeof frame.data.messageId === 'string' ? frame.data.messageId : '';
-      const timer = setTimeout(() => {
-        timers.delete(timer);
-        if (!messageId || !isOwnMessage(messageId)) playIncoming();
-      }, OWN_MESSAGE_GRACE_MS);
-      timers.add(timer);
+      if (userId && frame.data.senderUserId === userId) return;
+      playIncoming();
     });
-    return () => {
-      stop();
-      timers.forEach((timer) => clearTimeout(timer));
-    };
-  }, [authenticated, realtime, playIncoming]);
+    return stop;
+  }, [authenticated, realtime, playIncoming, userId]);
 
   useEffect(() => {
     if (!authenticated) return;

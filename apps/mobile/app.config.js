@@ -8,6 +8,7 @@ module.exports = ({ config }) => ({
   plugins: [
     ...(config.plugins ?? []),
     './plugins/withFirebaseAndroid',
+    './plugins/withAndroidR8',
     ...(hasIosFirebaseConfig
       ? ['./plugins/withGoogleServiceInfoIos', './plugins/withFirebaseIos', './plugins/withFirebaseIosPodfile']
       : []),

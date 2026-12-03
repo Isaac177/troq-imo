@@ -2,23 +2,56 @@
   "expo": {
     "name": "Mungini",
     "slug": "mungini",
+    "scheme": "mungini",
     "version": "0.1.0",
     "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "plugins": [
       "expo-secure-store",
       "expo-font",
       "expo-audio",
-      "expo-notifications"
+      "expo-dev-client",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#1D7C4C"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-logo.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "image": "./assets/images/splash-logo.png",
+            "backgroundColor": "#171717"
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Mungini to access your photos so you can attach pictures to your posts and chats.",
+          "cameraPermission": "Allow Mungini to use the camera so you can photograph your posts.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.mungini.app"
+      "bundleIdentifier": "com.mungini.app",
+      "icon": "./assets/images/icon.png"
     },
     "android": {
       "package": "com.jogues.mungini",
-      "edgeToEdgeEnabled": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
       "permissions": [
         "android.permission.POST_NOTIFICATIONS"
       ]

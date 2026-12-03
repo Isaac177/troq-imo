@@ -1,0 +1,29 @@
+{
+  "cli": {
+    "version": ">= 16.18.1",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api.mungini.com",
+        "EXPO_PUBLIC_SITE_URL": "https://mungini.com"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api.mungini.com",
+        "EXPO_PUBLIC_SITE_URL": "https://mungini.com"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

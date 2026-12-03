@@ -1,6 +1,5 @@
 import { View } from 'react-native';
 import AccountScreen from '@/screens/account/AccountScreen';
-import BootScreen from '@/screens/boot/BootScreen';
 import DevicePostsScreen from '@/screens/device/DevicePostsScreen';
 import HomeScreen from '@/screens/home/HomeScreen';
 import SignInScreen from '@/screens/login/SignInScreen';
@@ -13,8 +12,6 @@ import { useAppShell } from '@/hooks/navigation/useAppShell';
 
 export default function AppShell() {
   const shell = useAppShell();
-
-  if (shell.loading) return <BootScreen />;
 
   return (
     <View className="flex-1 bg-background">

@@ -5,13 +5,14 @@ import AppShell from '@/components/navigation/AppShell';
 import ShellCountsProvider from '@/components/notifications/ShellCountsProvider';
 import PushRegistration from '@/components/notifications/PushRegistration';
 import { useSessionBoot } from '@/hooks/session/useSessionBoot';
-import BootScreen from '@/screens/boot/BootScreen';
+import { useSplashRelease } from '@/hooks/session/useSplashRelease';
 import { sessionClient } from '@/services/session/sessionClient';
 
 export default function SessionGate() {
   const ready = useSessionBoot();
+  useSplashRelease(ready);
 
-  if (!ready) return <BootScreen />;
+  if (!ready) return null;
 
   return (
     <SessionProvider client={sessionClient}>

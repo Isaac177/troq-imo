@@ -74,11 +74,10 @@ export const useAppShell = () => {
 
   return {
     tab,
-    loading: status === 'loading',
     authenticated,
     promptKind: promptKinds[tab],
     title: t(`tabs.${tab}`),
-    needsLogin: tab !== 'home' && tab !== 'saved' && tab !== 'recent' && tab !== 'account' && !authenticated,
+    needsLogin: status !== 'loading' && tab !== 'home' && tab !== 'saved' && tab !== 'recent' && tab !== 'account' && !authenticated,
     immersive: categoriesOpen || stack.length > 0 || hostOpen,
     hostOpen,
     openHost: () => {
