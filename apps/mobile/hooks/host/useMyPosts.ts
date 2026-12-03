@@ -20,8 +20,6 @@ export const useMyPosts = (ownerId: string) => {
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState('');
-  const [query, setQuery] = useState('');
-  const [debounced, setDebounced] = useState('');
   const [quota, setQuota] = useState<HostQuota | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -30,14 +28,9 @@ export const useMyPosts = (ownerId: string) => {
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-    const timer = setTimeout(() => setDebounced(query.trim()), 350);
-    return () => clearTimeout(timer);
-  }, [query]);
-
-  useEffect(() => {
     let live = true;
     setFailed(false);
-    void Promise.all([listPosts(client, ownerId, { page: 1, pageSize, status, q: debounced }), getQuota(client, ownerId)]).then(([result, quotaResult]) => {
+    void Promise.all([listPosts(client, ownerId, { page: 1, pageSize, status }), getQuota(client, ownerId)]).then(([result, quotaResult]) => {
       if (!live) return;
       if (result.error || !result.data) setFailed(true);
       else {
@@ -52,12 +45,12 @@ export const useMyPosts = (ownerId: string) => {
     return () => {
       live = false;
     };
-  }, [client, ownerId, status, debounced, reloadKey]);
+  }, [client, ownerId, status, reloadKey]);
 
   const loadMore = useCallback(() => {
     if (loading || loadingMore || items.length >= total) return;
     setLoadingMore(true);
-    void listPosts(client, ownerId, { page: page + 1, pageSize, status, q: debounced }).then((result) => {
+    void listPosts(client, ownerId, { page: page + 1, pageSize, status }).then((result) => {
       if (result.data) {
         const next = result.data;
         setItems((current) => [...current, ...next.items.filter((item) => !current.some((known) => known.id === item.id))]);
@@ -66,7 +59,7 @@ export const useMyPosts = (ownerId: string) => {
       }
       setLoadingMore(false);
     });
-  }, [client, ownerId, status, debounced, page, items.length, total, loading, loadingMore]);
+  }, [client, ownerId, status, page, items.length, total, loading, loadingMore]);
 
   const quotaLine = useMemo(() => {
     if (!quota) return '';
@@ -93,16 +86,13 @@ export const useMyPosts = (ownerId: string) => {
       setLoading(true);
       setStatus(value);
     },
-    query,
-    setQuery,
     filters: [{ value: '', label: t('posts.all') }, ...statusFilters.map((code) => ({ value: code, label: labels.status(code) }))],
     quotaLine,
     labels: {
       title: t('posts.title'),
-      search: t('posts.search'),
       create: t('posts.create'),
       edit: t('actions.edit'),
-      empty: debounced || status ? t('posts.emptyFiltered') : t('posts.empty'),
+      empty: status ? t('posts.emptyFiltered') : t('posts.empty'),
       error: t('posts.loadError'),
       back: tCommon('back'),
       retry: tCommon('retry'),

@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@expo/ui": "~57.0.26",
+    "@mungini/analytics": "workspace:*",
     "@mungini/api": "workspace:*",
     "@mungini/hooks": "workspace:*",
     "@mungini/i18n": "workspace:*",

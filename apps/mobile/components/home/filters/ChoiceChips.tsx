@@ -25,7 +25,7 @@ export default function ChoiceChips({ items, value, onChange, label }: Props) {
               void haptic.toggle();
               onChange(item.value);
             }}
-            className={`h-11 items-center justify-center rounded-full px-4 duration-200 active:opacity-70 ${active ? 'bg-primary' : 'bg-muted'}`}
+            className={`h-9 items-center justify-center rounded-full px-3.5 duration-200 active:opacity-70 ${active ? 'bg-primary' : 'bg-muted'}`}
           >
             <Text variant="bodyMedium" color={active ? 'onPrimary' : 'default'}>
               {item.label}

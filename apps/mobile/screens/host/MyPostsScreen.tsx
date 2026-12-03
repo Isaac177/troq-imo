@@ -2,9 +2,9 @@ import { FlashList } from '@shopify/flash-list';
 import { ActivityIndicator, View } from 'react-native';
 import { IconButton, Plus, Text, useNativeTheme } from '@mungini/ui-native';
 import HomeMessage from '@/components/home/HomeMessage';
-import SearchField from '@/components/home/SearchField';
 import LargeTitle from '@/components/navigation/LargeTitle';
 import SectionFrame from '@/components/account/sections/SectionFrame';
+import EmbeddedFrame from '@/components/host/module/EmbeddedFrame';
 import HostPostRow from '@/components/host/HostPostRow';
 import PostActionSheet from '@/components/host/PostActionSheet';
 import StatusFilters from '@/components/host/StatusFilters';
@@ -13,17 +13,18 @@ import { useMyPosts } from '@/hooks/host/useMyPosts';
 import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
 import { canEdit } from '@/utils/host/postActions';
 
-type Props = { ownerId: string; onClose: () => void; onOpen: (id: string) => void; onEdit: (id: string) => void; onCreate: () => void };
+type Props = { ownerId: string; embedded?: boolean; onClose: () => void; onOpen: (id: string) => void; onEdit: (id: string) => void; onCreate: () => void };
 
-export default function MyPostsScreen({ ownerId, onClose, onOpen, onEdit, onCreate }: Props) {
+export default function MyPostsScreen({ ownerId, embedded = false, onClose, onOpen, onEdit, onCreate }: Props) {
   const view = useMyPosts(ownerId);
   const actions = usePostActions({ ownerId, onDone: () => view.reload() });
   const scroll = useScrollHeader();
   const colors = useNativeTheme();
   const { labels } = view;
+  const Frame = embedded ? EmbeddedFrame : SectionFrame;
 
   return (
-    <SectionFrame title={labels.title} backLabel={labels.back} scrollY={scroll.scrollY} onClose={onClose}>
+    <Frame title={labels.title} backLabel={labels.back} scrollY={scroll.scrollY} onClose={onClose}>
       {view.state === 'loading' ? (
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator color={colors.primary} />
@@ -54,9 +55,6 @@ export default function MyPostsScreen({ ownerId, onClose, onOpen, onEdit, onCrea
                   {view.quotaLine}
                 </Text>
               ) : null}
-              <View className="px-4">
-                <SearchField value={view.query} placeholder={labels.search} findLabel={labels.search} onChange={view.setQuery} onSubmit={() => undefined} />
-              </View>
               <StatusFilters items={view.filters} value={view.status} onChange={view.setStatus} />
             </View>
           }
@@ -77,6 +75,6 @@ export default function MyPostsScreen({ ownerId, onClose, onOpen, onEdit, onCrea
           if (id) onEdit(id);
         }}
       />
-    </SectionFrame>
+    </Frame>
   );
 }

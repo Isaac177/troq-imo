@@ -19,7 +19,7 @@ export default function TabBarItem({ label, icon: Icon, active, onSelect }: Prop
       accessibilityState={{ selected: active }}
       accessibilityLabel={label}
       onPress={item.press}
-      className="h-14 flex-1 items-center justify-center gap-0.5"
+      className="h-14 flex-1 items-center justify-center gap-0.5 pt-1.5"
     >
       <View className="h-7 w-14 items-center justify-center">
         <Animated.View style={item.iconStyle}>

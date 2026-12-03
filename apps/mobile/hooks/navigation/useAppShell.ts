@@ -25,6 +25,7 @@ export const useAppShell = () => {
   const { t } = useTranslation('mobile');
   const { t: tHost } = useTranslation('mobileHost');
   const [posting, setPosting] = useState(false);
+  const [hostOpen, setHostOpen] = useState(false);
   const gate = useAuthGate();
   const host = useOwnerContext();
   const [tab, setTab] = useState<ShellTab>('home');
@@ -42,7 +43,14 @@ export const useAppShell = () => {
     promptKind: promptKinds[tab],
     title: t(`tabs.${tab}`),
     needsLogin: tab !== 'home' && tab !== 'saved' && tab !== 'recent' && tab !== 'account' && !authenticated,
-    immersive: categoriesOpen || stack.length > 0,
+    immersive: categoriesOpen || stack.length > 0 || hostOpen,
+    hostOpen,
+    openHost: () => setHostOpen(true),
+    closeHost: () => setHostOpen(false),
+    openHostNotifications: () => {
+      setHostOpen(false);
+      setTab('notifications');
+    },
     setCategoriesOpen,
     stack,
     openPost: (id: string) => setStack((current) => [...current, { kind: 'post', id }]),

@@ -6,6 +6,7 @@ import HomeScreen from '@/screens/home/HomeScreen';
 import SignInScreen from '@/screens/login/SignInScreen';
 import MessagesScreen from '@/screens/messages/MessagesScreen';
 import NotificationsScreen from '@/screens/notifications/NotificationsScreen';
+import HostModule from '@/components/host/module/HostModule';
 import ShellOverlay from '@/components/navigation/ShellOverlay';
 import TabBar from '@/components/navigation/TabBar';
 import { useAppShell } from '@/hooks/navigation/useAppShell';
@@ -23,10 +24,11 @@ export default function AppShell() {
       {shell.tab === 'saved' ? <DevicePostsScreen source="favorites" onOpenPost={shell.openPost} onOpenNotifications={shell.openNotifications} /> : null}
       {shell.tab === 'messages' && shell.authenticated ? <MessagesScreen active={shell.stack.length === 0} onOpenChat={shell.openChat} onOpenNotifications={shell.openNotifications} /> : null}
       {shell.tab === 'notifications' && shell.authenticated ? <NotificationsScreen /> : null}
-      {shell.tab === 'account' ? <AccountScreen onOpenNotifications={shell.openNotifications} onOpenSection={shell.openSection} /> : null}
+      {shell.tab === 'account' ? <AccountScreen onOpenNotifications={shell.openNotifications} onOpenSection={shell.openSection} onOpenHost={shell.openHost} /> : null}
       {shell.stack.map((route, index) => (
         <ShellOverlay key={`${route.kind}-${route.id}-${index}`} shell={shell} route={route} index={index} />
       ))}
+      {shell.hostOpen ? <HostModule onExit={shell.closeHost} onOpenNotifications={shell.openHostNotifications} /> : null}
       {shell.immersive ? null : <TabBar selected={shell.tab} onSelect={shell.changeTab} onPost={shell.openPostFlow} />}
     </View>
   );

@@ -32,6 +32,6 @@ export const OptionChip = ({ label, selected, onToggle, disabled, icon: Icon }: 
 };
 
 const styles = StyleSheet.create({
-  chip: { minHeight: 40, paddingHorizontal: 12, borderRadius: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  chip: { minHeight: 32, paddingHorizontal: 12, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   label: { fontSize: 13, fontWeight: '500', flexShrink: 1 },
 });

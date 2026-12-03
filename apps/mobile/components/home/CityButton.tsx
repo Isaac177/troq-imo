@@ -17,7 +17,7 @@ export default function CityButton({ label, hint, onPress }: Props) {
       accessibilityLabel={hint}
       hitSlop={4}
       onPress={onPress}
-      className="h-11 max-w-[140px] flex-row items-center gap-1 rounded-full bg-muted px-3 duration-200 active:opacity-70"
+      className="h-9 max-w-[140px] flex-row items-center gap-1 rounded-full bg-muted px-3 duration-200 active:opacity-70"
     >
       <MapPin size={14} color={button.accent} />
       <Text variant="bodyMedium" numberOfLines={1} className="shrink">

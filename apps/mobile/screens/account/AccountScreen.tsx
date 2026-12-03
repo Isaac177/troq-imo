@@ -14,9 +14,10 @@ import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
 type Props = {
   onOpenNotifications: () => void;
   onOpenSection: (kind: AccountSection) => void;
+  onOpenHost: () => void;
 };
 
-export default function AccountScreen({ onOpenNotifications, onOpenSection }: Props) {
+export default function AccountScreen({ onOpenNotifications, onOpenSection, onOpenHost }: Props) {
   const view = useAccountPage();
   const scroll = useScrollHeader();
   const { preferences, profile } = view;
@@ -33,6 +34,11 @@ export default function AccountScreen({ onOpenNotifications, onOpenSection }: Pr
               <SettingsRow key={fact.key} label={fact.label} value={fact.value} muted={fact.missing} />
             ))}
             <SettingsRow label={view.labels.editProfile} icon={Pencil} onPress={view.openEdit} />
+          </SettingsGroup>
+        ) : null}
+        {view.hostSpace ? (
+          <SettingsGroup title={view.hostSpace.title}>
+            <SettingsRow label={view.hostSpace.label} value={view.hostSpace.value} icon={view.hostSpace.icon} onPress={onOpenHost} />
           </SettingsGroup>
         ) : null}
         {view.signedIn ? (

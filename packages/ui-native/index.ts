@@ -62,6 +62,7 @@ export { SheetOption } from './src/sheet/SheetOption';
 export * from './src/icon/icons';
 export { IconButton } from './src/button/IconButton';
 export { TextField } from './src/field/TextField';
+export { ResizableTextArea } from './src/field/ResizableTextArea';
 export type { TextFieldProps } from './src/field/TextField';
 export { PhoneField } from './src/field/PhoneField';
 export { SegmentedControl } from './src/field/SegmentedControl';

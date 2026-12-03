@@ -26,17 +26,17 @@ export const Screen = ({ children, edges = defaultEdges, scroll = true, onRefres
         {scroll && onRefresh ? (
           <RefreshHost onRefresh={onRefresh} onRefreshError={onRefreshError} pattern={refreshPattern}>
             {(pull) => (
-              <ScrollView className="flex-1" contentContainerClassName="flex-grow" keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets {...pull}>
+              <ScrollView className="flex-1" contentContainerClassName="flex-grow" contentContainerStyle={view.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets {...pull}>
                 {children}
               </ScrollView>
             )}
           </RefreshHost>
         ) : scroll ? (
-          <ScrollView className="flex-1" contentContainerClassName="flex-grow" keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+          <ScrollView className="flex-1" contentContainerClassName="flex-grow" contentContainerStyle={view.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
             {children}
           </ScrollView>
         ) : (
-          <View className="flex-1">{children}</View>
+          <View className="flex-1" style={view.content}>{children}</View>
         )}
       </KeyboardAvoidingView>
     </View>

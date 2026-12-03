@@ -14,7 +14,7 @@ export default function TabBarPostButton({ label, onPress }: Props) {
         void haptic.confirm();
         onPress();
       }}
-      className="h-14 flex-1 items-center justify-center gap-0.5 duration-200 active:opacity-70"
+      className="h-14 flex-1 items-center justify-center gap-0.5 pt-1.5 duration-200 active:opacity-70"
     >
       <View className="h-7 w-14 items-center justify-center">
         <View className="-mt-5 size-14 items-center justify-center rounded-full border-4 border-card bg-primary">

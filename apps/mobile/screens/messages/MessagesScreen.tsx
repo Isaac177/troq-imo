@@ -13,16 +13,17 @@ import type { ConversationRowModel } from '@/types/messages/messages';
 
 type Props = {
   active: boolean;
+  embedded?: boolean;
   onOpenChat: (id: string, host: boolean) => void;
   onOpenNotifications: () => void;
 };
 
-export default function MessagesScreen({ active, onOpenChat, onOpenNotifications }: Props) {
+export default function MessagesScreen({ active, embedded = false, onOpenChat, onOpenNotifications }: Props) {
   const view = useMessagesScreen(active, onOpenChat);
   const scroll = useScrollHeader();
 
   return (
-    <Screen scroll={false}>
+    <Screen scroll={false} edges={embedded ? [] : ['top']}>
       <ScreenHeader title={view.labels.title} onOpenNotifications={onOpenNotifications} support={{ label: view.labels.support, busy: view.starting, onPress: view.contactSupport }} scrollY={scroll.scrollY} />
       <View className="flex-1">
         <RefreshHost onRefresh={view.refresh}>
