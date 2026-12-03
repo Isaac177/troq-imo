@@ -1,5 +1,6 @@
 import { AttributeField, AttributeFieldFrame, CatalogCopyProvider, Input, PriceModelField, SearchableSelect, Select, Textarea } from '@mungini/ui-web';
 import type { ListingFormView } from '@/hooks/posts/useListingForm';
+import ListingPrivacyFields from '@/components/posts/ListingPrivacyFields';
 import { useListingFormFields } from '@/hooks/posts/useListingFormFields';
 
 type Props = { view: ListingFormView; disabled?: boolean; lockCategory?: boolean };
@@ -53,6 +54,7 @@ export default function ListingFormFields({ view, disabled, lockCategory }: Prop
                 disabled={disabled}
               />
             </AttributeFieldFrame>
+            <ListingPrivacyFields view={view} disabled={disabled} />
             {fields.sections.map((section) => (
               <section key={section.key} className="flex flex-col gap-3">
                 <h3 className="text-body font-semibold">{section.label}</h3>

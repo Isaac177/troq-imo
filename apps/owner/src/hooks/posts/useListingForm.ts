@@ -30,6 +30,8 @@ export const useListingForm = ({ seed }: Props) => {
   const [title, setTitle] = useState(seed.title);
   const [description, setDescription] = useState(seed.description);
   const [regionId, setRegionId] = useState(seed.regionId);
+  const [hideAddress, setHideAddress] = useState(seed.hideAddress);
+  const [hidePhone, setHidePhone] = useState(seed.hidePhone);
   const [regions, setRegions] = useState<RegionItem[]>([]);
   const [baseline, setBaseline] = useState(() => fingerprint(seedParts(seed)));
   const price = usePriceModelForm({ rules: catalog.rules, initial: priceFromView(seed.price) });
@@ -48,7 +50,7 @@ export const useListingForm = ({ seed }: Props) => {
   }, [catalog.rules]);
 
   const snapshot = fingerprint({
-    categoryId, listingType, sourceLocale, title, description, regionId, price: price.price, attributes: attributes.toPayload(),
+    categoryId, listingType, sourceLocale, title, description, regionId, hideAddress, hidePhone, price: price.price, attributes: attributes.toPayload(),
   });
 
   const reset = useCallback((next: ListingSeed) => {
@@ -58,6 +60,8 @@ export const useListingForm = ({ seed }: Props) => {
     setTitle(next.title);
     setDescription(next.description);
     setRegionId(next.regionId);
+    setHideAddress(next.hideAddress);
+    setHidePhone(next.hidePhone);
     price.reset(priceFromView(next.price));
     attributes.reset(next.attributes);
     setBaseline(fingerprint(seedParts(next)));
@@ -76,6 +80,8 @@ export const useListingForm = ({ seed }: Props) => {
     title,
     description,
     regionId: regionId || undefined,
+    hideAddress,
+    hidePhone,
     price: priceBody(price.price),
     attributes: attributes.toPayload() as unknown as PostUpdateBody['attributes'],
   });
@@ -87,6 +93,8 @@ export const useListingForm = ({ seed }: Props) => {
     title,
     description,
     regionId: regionId || undefined,
+    hideAddress,
+    hidePhone,
     price: priceBody(price.price),
     attributes: attributes.toPayload() as unknown as PostCreateBody['attributes'],
   });
@@ -107,6 +115,10 @@ export const useListingForm = ({ seed }: Props) => {
     setDescription,
     regionId,
     setRegionId,
+    hideAddress,
+    setHideAddress,
+    hidePhone,
+    setHidePhone,
     regions,
     price,
     attributes,

@@ -25,6 +25,13 @@ export const listingForm = {
   groups: {
     other: 'Autres informations',
   },
+  privacy: {
+    title: 'Confidentialité',
+    hideAddress: 'Masquer l’adresse',
+    hideAddressHint: 'Les visiteurs ne voient ni repère sur la carte ni localisation précise sur cette annonce.',
+    hidePhone: 'Masquer le numéro de téléphone',
+    hidePhoneHint: 'Les visiteurs ne peuvent pas révéler votre numéro. Ils peuvent toujours vous envoyer un message.',
+  },
   photosHint: 'Ajoutez entre {{min}} et {{max}} photos.',
   next: 'Suivant',
   back: 'Retour',

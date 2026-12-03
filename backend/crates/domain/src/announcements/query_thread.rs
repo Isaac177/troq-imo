@@ -211,6 +211,14 @@ pub async fn insert_reveal(
     Ok(())
 }
 
+pub async fn phone_hidden(pool: &PgPool, offer_id: &str) -> Result<bool> {
+    Ok(sqlx::query_scalar("SELECT hide_phone FROM listings WHERE id = $1")
+        .bind(offer_id)
+        .fetch_optional(pool)
+        .await?
+        .unwrap_or(false))
+}
+
 pub async fn owner_whatsapp(pool: &PgPool, owner_id: &str) -> Result<Option<String>> {
     Ok(
         sqlx::query_scalar("SELECT whatsapp_number FROM owners WHERE id = $1")

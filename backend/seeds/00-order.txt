@@ -120,3 +120,4 @@ applications/01-applications.sql
 applications/02-events-resumes.sql
 moderation/01-seller-trust.sql
 properties/20-asset-categories.sql
+listings/19-contact-visibility.sql

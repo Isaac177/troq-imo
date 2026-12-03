@@ -80,13 +80,10 @@ export const usePrivacyScreen = () => {
     submit: () => void submit(),
     blocked: owners.length > 0,
     ready: account !== null,
-    mutedColor: colors.mutedForeground,
     dangerColor: colors.destructive,
     canSubmit: understood && password.length > 0 && !busy,
     labels: {
       title: t('tabs.privacy'),
-      retentionTitle: t('privacy.retentionTitle'),
-      retention: t('privacy.retention', { months }),
       dangerTitle: t('privacy.dangerTitle'),
       dangerHint: t('privacy.dangerHint'),
       deleteTitle: t('privacy.deleteTitle'),

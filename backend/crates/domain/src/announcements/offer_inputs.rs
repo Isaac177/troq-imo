@@ -46,6 +46,10 @@ pub struct CreateOfferInput {
     pub location: Option<LocationInput>,
     pub location_precision: Option<String>,
     #[serde(default)]
+    pub hide_address: bool,
+    #[serde(default)]
+    pub hide_phone: bool,
+    #[serde(default)]
     #[schema(value_type = Object)]
     pub attributes: Map<String, Value>,
     pub property_id: Option<String>,
@@ -66,6 +70,8 @@ pub struct UpdateOfferInput {
     pub region_id: Option<String>,
     pub location: Option<LocationInput>,
     pub location_precision: Option<String>,
+    pub hide_address: Option<bool>,
+    pub hide_phone: Option<bool>,
     #[schema(value_type = Option<Object>)]
     pub attributes: Option<Map<String, Value>>,
     pub property_id: Option<String>,

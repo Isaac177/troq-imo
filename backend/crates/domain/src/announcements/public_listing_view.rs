@@ -83,6 +83,8 @@ pub struct PublicListingDetail {
     pub seller: SellerBadgeView,
     pub contact_mode: Option<String>,
     pub contact_mask: Option<String>,
+    pub address_hidden: bool,
+    pub phone_hidden: bool,
     pub resume_access: Option<crate::applications::ResumeAccess>,
     pub status: String,
     pub published_at: Option<DateTime<Utc>>,

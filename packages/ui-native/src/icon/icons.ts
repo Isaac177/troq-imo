@@ -13,6 +13,7 @@ export {
   ChevronRight,
   CircleAlert,
   Clock,
+  Copy,
   ExternalLink,
   Eye,
   EyeOff,

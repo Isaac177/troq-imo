@@ -2,6 +2,7 @@ import { FlashList } from '@shopify/flash-list';
 import { ActivityIndicator, View } from 'react-native';
 import { Button, Text, useNativeTheme } from '@mungini/ui-native';
 import HomeMessage from '@/components/home/HomeMessage';
+import LargeTitle from '@/components/navigation/LargeTitle';
 import SectionFrame from '@/components/account/sections/SectionFrame';
 import { useInvitationsScreen, type InvitationsScreenView } from '@/hooks/account/useInvitationsScreen';
 import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
@@ -43,10 +44,10 @@ export default function InvitationsScreen({ onClose }: { onClose: () => void }) 
           onEndReachedThreshold={0.6}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
-            <View className="gap-2 px-4 pb-3 pt-2">
-              <Text variant="title">{view.labels.title}</Text>
+            <View>
+              <LargeTitle title={view.labels.title} />
               {view.message ? (
-                <Text variant="body" color={view.message.tone === 'error' ? 'destructive' : 'primary'} accessibilityRole="alert">
+                <Text variant="body" color={view.message.tone === 'error' ? 'destructive' : 'primary'} accessibilityRole="alert" className="px-4 pb-3">
                   {view.message.text}
                 </Text>
               ) : null}

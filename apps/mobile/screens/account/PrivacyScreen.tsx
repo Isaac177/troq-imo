@@ -1,6 +1,7 @@
 import { ScrollView, View } from 'react-native';
-import { Button, ShieldAlert, Text, TriangleAlert } from '@mungini/ui-native';
+import { Button, Text, TriangleAlert } from '@mungini/ui-native';
 import DeleteAccountSheet from '@/components/account/sections/DeleteAccountSheet';
+import LargeTitle from '@/components/navigation/LargeTitle';
 import SectionFrame from '@/components/account/sections/SectionFrame';
 import SettingsGroup from '@/components/account/SettingsGroup';
 import { usePrivacyScreen } from '@/hooks/account/usePrivacyScreen';
@@ -16,17 +17,7 @@ export default function PrivacyScreen({ onClose }: { onClose: () => void }) {
   return (
     <SectionFrame title={labels.title} backLabel={labels.back} scrollY={scroll.scrollY} onClose={onClose}>
       <ScrollView onScroll={scroll.onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} contentContainerClassName="gap-5 pb-8">
-        <View className="px-4 pt-2">
-          <Text variant="title">{labels.title}</Text>
-        </View>
-        <SettingsGroup title={labels.retentionTitle}>
-          <View className="flex-row gap-3 px-4 py-3">
-            <ShieldAlert size={18} color={view.mutedColor} />
-            <Text variant="body" color="muted" className="flex-1">
-              {labels.retention}
-            </Text>
-          </View>
-        </SettingsGroup>
+        <LargeTitle title={labels.title} />
         <SettingsGroup title={labels.dangerTitle}>
           <View className="gap-3 px-4 py-3">
             <Text variant="label" color="muted">

@@ -27,7 +27,7 @@ export default function PostScreen({ listingId, onClose, onOpenSeller, onOpenCha
         {screen.state === 'ready' && screen.view ? (
           <>
             <PostBody post={screen.view} labels={screen.labels} onOpenSeller={onOpenSeller} />
-            <PostContactBar listingId={screen.view.id} mask={screen.view.contactMask} title={screen.view.title} onOpenChat={onOpenChat} />
+            <PostContactBar listingId={screen.view.id} mask={screen.view.contactMask} phoneHidden={screen.view.phoneHidden} phoneHiddenNote={screen.labels.phoneHidden} title={screen.view.title} onOpenChat={onOpenChat} />
           </>
         ) : screen.state === 'error' ? (
           <HomeMessage icon="CircleDot" text={screen.labels.error} actionLabel={screen.labels.retry} onAction={screen.retry} />

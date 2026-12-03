@@ -39,6 +39,8 @@ pub struct ListingContent {
     pub region_id: Option<String>,
     pub location: Option<(f64, f64)>,
     pub location_precision: Option<String>,
+    pub hide_address: bool,
+    pub hide_phone: bool,
     pub attributes: Map<String, Value>,
 }
 
@@ -154,6 +156,8 @@ impl ListingContent {
             region_id: input.region_id.as_deref().map(str::trim).filter(|id| !id.is_empty()).map(str::to_string),
             location: input.location.map(location).transpose()?,
             location_precision: input.location_precision.as_deref().map(precision).transpose()?,
+            hide_address: input.hide_address,
+            hide_phone: input.hide_phone,
             attributes: input.attributes.clone(),
             ..Self::default()
         };
@@ -190,6 +194,12 @@ impl ListingContent {
         }
         if let Some(value) = input.location_precision.as_deref() {
             self.location_precision = Some(precision(value)?);
+        }
+        if let Some(value) = input.hide_address {
+            self.hide_address = value;
+        }
+        if let Some(value) = input.hide_phone {
+            self.hide_phone = value;
         }
         if let Some(patch) = input.attributes.as_ref() {
             for (key, value) in patch {

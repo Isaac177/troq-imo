@@ -40,6 +40,8 @@ struct ContentRow {
     latitude: Option<f64>,
     longitude: Option<f64>,
     location_precision: Option<String>,
+    hide_address: bool,
+    hide_phone: bool,
     attributes: Value,
 }
 
@@ -54,7 +56,7 @@ struct TranslationRow {
 pub async fn load_content(conn: &mut PgConnection, target: Target, id: &str) -> Result<ListingContent> {
     let sql = format!(
         "SELECT category_id, listing_type, source_locale, price_model, price_cdf, price_max_cdf, price_period, price_unit, \
-         region_id, ST_Y(location::geometry) AS latitude, ST_X(location::geometry) AS longitude, location_precision, attributes \
+         region_id, ST_Y(location::geometry) AS latitude, ST_X(location::geometry) AS longitude, location_precision, hide_address, hide_phone, attributes \
          FROM {} WHERE id = $1",
         target.table()
     );
@@ -80,6 +82,8 @@ pub async fn load_content(conn: &mut PgConnection, target: Target, id: &str) -> 
         region_id: row.region_id,
         location: row.latitude.zip(row.longitude),
         location_precision: row.location_precision,
+        hide_address: row.hide_address,
+        hide_phone: row.hide_phone,
         attributes: row.attributes.as_object().cloned().unwrap_or_default(),
     })
 }
@@ -92,7 +96,7 @@ pub async fn write_content(
     contact_mode: Option<&str>,
 ) -> Result<()> {
     let contact = match target {
-        Target::Listing => ", contact_mode = COALESCE($15, contact_mode)",
+        Target::Listing => ", contact_mode = COALESCE($17, contact_mode)",
         Target::Revision => "",
     };
     let sql = format!(
@@ -100,7 +104,7 @@ pub async fn write_content(
          price_max_cdf = $7, price_period = COALESCE($8, price_period), price_unit = $9, region_id = $10, \
          location = CASE WHEN $11::float8 IS NULL OR $12::float8 IS NULL THEN NULL \
            ELSE ST_SetSRID(ST_MakePoint($12::float8, $11::float8), 4326)::geography END, \
-         location_precision = $13, attributes = $14{contact} WHERE id = $1",
+         location_precision = $13, attributes = $14, hide_address = $15, hide_phone = $16{contact} WHERE id = $1",
         target.table()
     );
     let precision = content
@@ -121,7 +125,9 @@ pub async fn write_content(
         .bind(content.location.map(|point| point.0))
         .bind(content.location.map(|point| point.1))
         .bind(precision)
-        .bind(Value::Object(content.attributes.clone()));
+        .bind(Value::Object(content.attributes.clone()))
+        .bind(content.hide_address)
+        .bind(content.hide_phone);
     if target == Target::Listing {
         query = query.bind(contact_mode);
     }

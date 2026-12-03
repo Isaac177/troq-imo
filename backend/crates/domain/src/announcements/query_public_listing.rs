@@ -34,6 +34,8 @@ pub struct PublicListingRow {
     pub latitude: Option<f64>,
     pub longitude: Option<f64>,
     pub location_precision: Option<String>,
+    pub hide_address: bool,
+    pub hide_phone: bool,
     pub contact_mode: Option<String>,
     pub attributes: Value,
     pub translations: Value,
@@ -52,7 +54,7 @@ pub struct PublicListingRow {
 const COLUMNS: &str = r#"SELECT o.id, o.record_number, o.city_id, o.status, o.category_id, c.path AS category_path,
     o.listing_type, o.source_locale, o.price_model, o.price_cdf, o.price_max_cdf, o.price_period, o.price_unit,
     o.region_id, rg.name_en AS region_name_en, rg.name_fr AS region_name_fr,
-    ST_Y(o.location::geometry) AS latitude, ST_X(o.location::geometry) AS longitude, o.location_precision,
+    ST_Y(o.location::geometry) AS latitude, ST_X(o.location::geometry) AS longitude, o.location_precision, o.hide_address, o.hide_phone,
     o.contact_mode, o.attributes,
     COALESCE((SELECT jsonb_agg(jsonb_build_object('locale', t.locale, 'title', t.title, 'description', t.description, 'origin', t.origin) ORDER BY t.locale)
         FROM listing_translations t WHERE t.listing_id = o.id), '[]'::jsonb) AS translations,

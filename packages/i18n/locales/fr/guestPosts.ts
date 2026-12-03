@@ -23,6 +23,8 @@ export const guestPosts: GuestPostsLocale = {
   amenities: 'Équipements',
   location: 'Localisation',
   approximateLocation: 'Localisation approximative',
+  addressHidden: 'Le propriétaire garde l’adresse privée. Envoyez un message pour la demander.',
+  phoneHidden: 'Le propriétaire garde son numéro privé. Envoyez un message à la place.',
   houseRules: 'Règles de la maison',
   pets: 'Animaux',
   smoking: 'Fumer',

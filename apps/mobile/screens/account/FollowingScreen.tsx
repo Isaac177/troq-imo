@@ -3,6 +3,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { Text, useNativeTheme } from '@mungini/ui-native';
 import HomeMessage from '@/components/home/HomeMessage';
 import FollowingRow from '@/components/account/sections/FollowingRow';
+import LargeTitle from '@/components/navigation/LargeTitle';
 import SectionFrame from '@/components/account/sections/SectionFrame';
 import { useFollowingScreen } from '@/hooks/account/useFollowingScreen';
 import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
@@ -39,9 +40,9 @@ export default function FollowingScreen({ onClose, onOpenSeller }: Props) {
           onEndReachedThreshold={0.6}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
-            <View className="gap-1 px-4 pb-3 pt-2">
-              <Text variant="title">{view.labels.title}</Text>
-              <Text variant="body" color="muted">
+            <View>
+              <LargeTitle title={view.labels.title} />
+              <Text variant="body" color="muted" className="px-4 pb-3">
                 {view.labels.hint}
               </Text>
             </View>

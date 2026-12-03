@@ -72,8 +72,6 @@ export const useDeleteAccount = (account: AccountData | null) => {
     blocked: owners.length > 0,
     canSubmit: understood && password.length > 0 && !busy,
     labels: {
-      retentionTitle: t('privacy.retentionTitle'),
-      retention: t('privacy.retention', { months }),
       dangerTitle: t('privacy.dangerTitle'),
       dangerHint: t('privacy.dangerHint'),
       deleteTitle: t('privacy.deleteTitle'),

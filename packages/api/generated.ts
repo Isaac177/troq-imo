@@ -9169,6 +9169,8 @@ export interface components {
             attributes?: Record<string, never>;
             categoryId: string;
             description?: string;
+            hideAddress?: boolean;
+            hidePhone?: boolean;
             listingType: string;
             location?: null | components["schemas"]["LocationInput"];
             locationPrecision?: string | null;
@@ -10877,6 +10879,8 @@ export interface components {
                 createdAt: string;
                 description: string;
                 expiresAt?: string | null;
+                hideAddress: boolean;
+                hidePhone: boolean;
                 id: string;
                 listingType?: string | null;
                 location?: null | components["schemas"]["LocationView"];
@@ -10967,6 +10971,8 @@ export interface components {
                 decisionGuidance?: string | null;
                 decisionReasonCode?: string | null;
                 description: string;
+                hideAddress: boolean;
+                hidePhone: boolean;
                 id: string;
                 listingType?: string | null;
                 location?: null | components["schemas"]["LocationView"];
@@ -12482,6 +12488,8 @@ export interface components {
                     createdAt: string;
                     description: string;
                     expiresAt?: string | null;
+                    hideAddress: boolean;
+                    hidePhone: boolean;
                     id: string;
                     listingType?: string | null;
                     location?: null | components["schemas"]["LocationView"];
@@ -13617,6 +13625,7 @@ export interface components {
         };
         Envelope_PublicListingDetail: {
             data: {
+                addressHidden: boolean;
                 attributes: components["schemas"]["PublicAttributeView"][];
                 category: components["schemas"]["PublicCategoryView"];
                 city: string;
@@ -13630,6 +13639,7 @@ export interface components {
                 listingType?: string | null;
                 location?: null | components["schemas"]["LocationView"];
                 locationPrecision?: string | null;
+                phoneHidden: boolean;
                 photos: components["schemas"]["OfferPhotoView"][];
                 price: components["schemas"]["PriceView"];
                 publishedAt?: string | null;
@@ -15045,6 +15055,8 @@ export interface components {
             createdAt: string;
             description: string;
             expiresAt?: string | null;
+            hideAddress: boolean;
+            hidePhone: boolean;
             id: string;
             listingType?: string | null;
             location?: null | components["schemas"]["LocationView"];
@@ -15155,6 +15167,8 @@ export interface components {
             decisionGuidance?: string | null;
             decisionReasonCode?: string | null;
             description: string;
+            hideAddress: boolean;
+            hidePhone: boolean;
             id: string;
             listingType?: string | null;
             location?: null | components["schemas"]["LocationView"];
@@ -15930,6 +15944,7 @@ export interface components {
             label: string;
         };
         PublicListingDetail: {
+            addressHidden: boolean;
             attributes: components["schemas"]["PublicAttributeView"][];
             category: components["schemas"]["PublicCategoryView"];
             city: string;
@@ -15943,6 +15958,7 @@ export interface components {
             listingType?: string | null;
             location?: null | components["schemas"]["LocationView"];
             locationPrecision?: string | null;
+            phoneHidden: boolean;
             photos: components["schemas"]["OfferPhotoView"][];
             price: components["schemas"]["PriceView"];
             publishedAt?: string | null;
@@ -16930,6 +16946,8 @@ export interface components {
             clearFields?: string[];
             description?: string | null;
             expectedVersion: number;
+            hideAddress?: boolean | null;
+            hidePhone?: boolean | null;
             listingType?: string | null;
             location?: null | components["schemas"]["LocationInput"];
             locationPrecision?: string | null;
@@ -16953,6 +16971,8 @@ export interface components {
             clearFields?: string[];
             description?: string | null;
             expectedVersion: number;
+            hideAddress?: boolean | null;
+            hidePhone?: boolean | null;
             listingType?: string | null;
             location?: null | components["schemas"]["LocationInput"];
             locationPrecision?: string | null;

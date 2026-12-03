@@ -2,6 +2,7 @@ import { ScrollView, View } from 'react-native';
 import { Text } from '@mungini/ui-native';
 import ContactForm from '@/components/account/sections/ContactForm';
 import PasswordForm from '@/components/account/sections/PasswordForm';
+import LargeTitle from '@/components/navigation/LargeTitle';
 import SectionFrame from '@/components/account/sections/SectionFrame';
 import SettingsGroup from '@/components/account/SettingsGroup';
 import { useSecurityScreen } from '@/hooks/account/useSecurityScreen';
@@ -14,9 +15,9 @@ export default function SecurityScreen({ onClose }: { onClose: () => void }) {
   return (
     <SectionFrame title={view.labels.title} backLabel={view.labels.back} scrollY={scroll.scrollY} onClose={onClose}>
       <ScrollView onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-5 pb-8">
-        <View className="gap-1 px-4 pt-2">
-          <Text variant="title">{view.labels.title}</Text>
-          <Text variant="body" color="muted">
+        <View>
+          <LargeTitle title={view.labels.title} />
+          <Text variant="body" color="muted" className="px-4">
             {view.labels.hint}
           </Text>
         </View>

@@ -1,4 +1,4 @@
-import { formatDateTime, formatDay } from '@mungini/utils';
+import { formatDay } from '@mungini/utils';
 import { siteUrl } from '@/env';
 import type { ListingDetail, PostCopy, PostView } from '@/types/post/post';
 import { priceText } from '@/utils/home/cards';
@@ -38,10 +38,11 @@ export const buildPostView = ({ post, language, city, timeZone, copy }: Input, y
     place: post.region?.name ?? '',
     locationName: [post.region?.name, post.city].filter(Boolean).join(', '),
     description: post.description,
-    posted: post.publishedAt ? formatDateTime(post.publishedAt, zone) : '',
-    expires: post.expiresAt ? formatDateTime(post.expiresAt, zone) : '',
+    posted: post.publishedAt ? copy.postedAgo(post.publishedAt) : '',
     recordNumber: post.recordNumber,
     contactMask: post.contactMask ?? null,
+    addressHidden: post.addressHidden,
+    phoneHidden: post.phoneHidden,
     sellerId: post.seller.id,
     sellerName: post.seller.displayName,
     sellerSince: post.seller.since ? formatDay(post.seller.since, zone) : '',

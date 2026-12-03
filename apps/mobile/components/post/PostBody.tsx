@@ -41,7 +41,7 @@ export default function PostBody({ post, labels, onOpenSeller }: Props) {
           </PostSection>
         ) : null}
         <PostSection title={labels.location}>
-          <PostLocation place={post.locationName} note={labels.approximate} latitude={post.latitude} longitude={post.longitude} mapsLabel={labels.openInMaps} />
+          <PostLocation place={post.locationName} note={post.addressHidden ? labels.addressHidden : labels.approximate} latitude={post.latitude} longitude={post.longitude} mapsLabel={labels.openInMaps} />
         </PostSection>
       </View>
     </ScrollView>

@@ -69,7 +69,7 @@ pub async fn detail(kernel: &Kernel, city: City, listing_id: &str, lang: &str, v
         _ => None,
     };
     let contact_open = resume_access.map_or(true, |access| access.contact);
-    let contact_mask = if contact_open {
+    let contact_mask = if contact_open && !row.hide_phone {
         query_public::owner_whatsapp(pool, listing_id).await?.and_then(|number| mask_number(&number))
     } else {
         None
@@ -78,7 +78,9 @@ pub async fn detail(kernel: &Kernel, city: City, listing_id: &str, lang: &str, v
         record_number: record_number(&row),
         price: price_of(&row),
         region: region_of(&row, lang),
-        location: public_location(row.latitude, row.longitude, row.location_precision.as_deref()),
+        location: if row.hide_address { None } else { public_location(row.latitude, row.longitude, row.location_precision.as_deref()) },
+        address_hidden: row.hide_address,
+        phone_hidden: row.hide_phone,
         translations_available: translations.iter().map(|item| item.locale.clone()).collect(),
         category: PublicCategoryView {
             id: row.category_id.clone(),
@@ -93,7 +95,7 @@ pub async fn detail(kernel: &Kernel, city: City, listing_id: &str, lang: &str, v
         translated_from: text.translated_from,
         listing_type: row.listing_type,
         city: row.city_id,
-        location_precision: row.location_precision,
+        location_precision: if row.hide_address { None } else { row.location_precision },
         photos,
         groups,
         attributes,

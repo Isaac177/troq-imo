@@ -11,6 +11,7 @@ export type PostGroup = { name: string; items: { code: string; name: string }[] 
 export type PostCopy = {
   perMonth: string;
   priceOnRequest: string;
+  postedAgo: (value: string) => string;
 };
 
 export type PostView = {
@@ -22,9 +23,10 @@ export type PostView = {
   locationName: string;
   description: string;
   posted: string;
-  expires: string;
   recordNumber: string;
   contactMask: string | null;
+  addressHidden: boolean;
+  phoneHidden: boolean;
   sellerId: string;
   sellerName: string;
   sellerSince: string;

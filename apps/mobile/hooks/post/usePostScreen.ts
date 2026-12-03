@@ -4,6 +4,7 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useDevice } from '@/hooks/device/useDevice';
 import { recordDeviceView } from '@/services/device/device.api';
+import { useCardCopy } from '@/hooks/home/useCardCopy';
 import { useCities } from '@/hooks/cities/useCities';
 import { getListingDetail } from '@/services/post/post.api';
 import type { ListingDetail } from '@/types/post/post';
@@ -54,12 +55,11 @@ export const usePostScreen = (listingId: string, onClose: () => void) => {
 
   const timeZone = cities.find((item) => item.code === city)?.timezone;
   const yes = t('yes');
-  const perMonth = tPosts('perMonth');
-  const priceOnRequest = tPosts('priceOnRequest');
+  const cardCopy = useCardCopy();
 
   const view = useMemo(
-    () => (post ? buildPostView({ post, language, city, timeZone, copy: { perMonth, priceOnRequest } }, yes) : null),
-    [post, language, city, timeZone, perMonth, priceOnRequest, yes],
+    () => (post ? buildPostView({ post, language, city, timeZone, copy: cardCopy }, yes) : null),
+    [post, language, city, timeZone, cardCopy, yes],
   );
 
   return {
@@ -74,9 +74,6 @@ export const usePostScreen = (listingId: string, onClose: () => void) => {
       gallery: t('gallery'),
       close: t('close'),
       photoCounter: (current: number, total: number) => t('photoCounter', { current, total }),
-      posted: t('postedOn'),
-      validUntil: t('validUntil'),
-      recordNumber: t('recordNumber'),
       seller: t('seller'),
       memberSince: t('memberSince'),
       openInMaps: t('openInMaps'),
@@ -85,6 +82,8 @@ export const usePostScreen = (listingId: string, onClose: () => void) => {
       amenities: tPosts('amenities'),
       location: tPosts('location'),
       approximate: tPosts('approximateLocation'),
+      addressHidden: tPosts('addressHidden'),
+      phoneHidden: tPosts('phoneHidden'),
       share: t('share'),
       viewProfile: tSeller('viewProfile'),
     },

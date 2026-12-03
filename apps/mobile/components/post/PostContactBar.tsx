@@ -7,11 +7,13 @@ import { usePostReveal } from '@/hooks/post/usePostReveal';
 type Props = {
   listingId: string;
   mask: string | null;
+  phoneHidden: boolean;
+  phoneHiddenNote: string;
   title: string;
   onOpenChat: (id: string) => void;
 };
 
-export default function PostContactBar({ listingId, mask, title, onOpenChat }: Props) {
+export default function PostContactBar({ listingId, mask, phoneHidden, phoneHiddenNote, title, onOpenChat }: Props) {
   const reveal = usePostReveal(listingId, mask, title);
   const message = usePostMessage(listingId, onOpenChat);
   const bar = usePostContactBar();
@@ -23,6 +25,11 @@ export default function PostContactBar({ listingId, mask, title, onOpenChat }: P
       {error ? (
         <Text variant="label" color="destructive" accessibilityRole="alert">
           {error}
+        </Text>
+      ) : null}
+      {phoneHidden ? (
+        <Text variant="label" color="muted">
+          {phoneHiddenNote}
         </Text>
       ) : null}
       {reveal.revealed ? (

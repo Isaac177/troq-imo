@@ -95,3 +95,20 @@ fn locations_are_range_checked() {
     input.location = Some(LocationInput { lat: -1.67, lon: 29.23 });
     assert_eq!(base().apply(&input).unwrap().location, Some((-1.67, 29.23)));
 }
+
+#[test]
+fn visibility_flags_follow_the_patch_and_stay_when_absent() {
+    let mut content = base();
+    let mut input = patch();
+    input.hide_phone = Some(true);
+    content = content.apply(&input).unwrap();
+    assert!(content.hide_phone);
+    assert!(!content.hide_address);
+    let mut input = patch();
+    input.hide_address = Some(true);
+    let next = content.apply(&input).unwrap();
+    assert!(next.hide_phone && next.hide_address);
+    let mut input = patch();
+    input.hide_phone = Some(false);
+    assert!(!next.apply(&input).unwrap().hide_phone);
+}

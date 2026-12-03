@@ -44,5 +44,6 @@ pub const OFFER_REPORT_NOT_FOUND: ErrorCode = ErrorCode::new("OFFER_REPORT_NOT_F
 pub const OFFER_REPORT_EXISTS: ErrorCode = ErrorCode::new("OFFER_REPORT_EXISTS");
 pub const OFFER_REPORT_STATUS_INVALID: ErrorCode = ErrorCode::new("OFFER_REPORT_STATUS_INVALID");
 pub const OFFER_REPORT_NOTE_TOO_LONG: ErrorCode = ErrorCode::new("OFFER_REPORT_NOTE_TOO_LONG");
+pub const OFFER_PHONE_HIDDEN: ErrorCode = ErrorCode::new("OFFER_PHONE_HIDDEN");
 pub const SOURCE_LOCALE_UNSUPPORTED: ErrorCode = ErrorCode::new("SOURCE_LOCALE_UNSUPPORTED");
 pub const OFFER_CATEGORY_REQUIRED: ErrorCode = ErrorCode::new("OFFER_CATEGORY_REQUIRED");

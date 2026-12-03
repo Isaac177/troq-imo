@@ -1,6 +1,6 @@
 'use client';
 
-import { ShieldAlert, TriangleAlert } from 'lucide-react';
+import { TriangleAlert } from 'lucide-react';
 import { Button, Section } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import DeleteAccountDialog from '@/components/account/DeleteAccountDialog';
@@ -12,12 +12,6 @@ export default function PrivacyTab({ account }: { account: AccountData | null })
 
   return (
     <div className="flex flex-col gap-4">
-      <Section title={view.labels.retentionTitle}>
-        <p className="flex gap-3 text-body text-muted-foreground">
-          <ShieldAlert className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-          {view.labels.retention}
-        </p>
-      </Section>
       <Section title={view.labels.dangerTitle} description={view.labels.dangerHint}>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">

@@ -59,6 +59,7 @@ export const catalogErrors = {
   OFFER_SOURCE_TEXT_REQUIRED: 'Rédigez le titre et la description dans votre langue.',
   OFFER_THREAD_NOT_FOUND: 'Cette conversation n’existe pas.',
   OFFER_TITLE_REQUIRED: 'Saisissez un titre.',
+  OFFER_PHONE_HIDDEN: 'Le propriétaire garde son numéro privé. Envoyez un message à la place.',
   OFFER_WHATSAPP_MISSING: 'Ce vendeur n’a pas de numéro WhatsApp.',
   SELLER_NOT_FOUND: 'Ce vendeur n’existe pas.',
   SEARCH_QUERY_INVALID: 'Cette recherche n’est pas valide.',

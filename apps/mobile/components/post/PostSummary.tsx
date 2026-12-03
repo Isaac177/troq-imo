@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 import { MapPin, Text, useNativeTheme } from '@mungini/ui-native';
+import PostMeta from '@/components/post/PostMeta';
 import type { PostView } from '@/types/post/post';
 import type { PostScreenView } from '@/hooks/post/usePostScreen';
 
@@ -30,19 +31,7 @@ export default function PostSummary({ post, labels }: Props) {
           </Text>
         </View>
       ) : null}
-      {post.posted ? (
-        <Text variant="label" color="muted">
-          {labels.posted} {post.posted}
-        </Text>
-      ) : null}
-      {post.expires ? (
-        <Text variant="label" color="muted">
-          {labels.validUntil} {post.expires}
-        </Text>
-      ) : null}
-      <Text variant="label" color="muted">
-        {labels.recordNumber} {post.recordNumber}
-      </Text>
+      <PostMeta posted={post.posted} recordNumber={post.recordNumber} />
     </View>
   );
 }

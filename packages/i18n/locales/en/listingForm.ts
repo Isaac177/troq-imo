@@ -23,6 +23,13 @@ export const listingForm = {
   groups: {
     other: 'Other details',
   },
+  privacy: {
+    title: 'Privacy',
+    hideAddress: 'Hide the address',
+    hideAddressHint: 'Visitors see no map pin and no exact location on this listing.',
+    hidePhone: 'Hide the phone number',
+    hidePhoneHint: 'Visitors cannot reveal your number. They can still send you a message.',
+  },
   photosHint: 'Add between {{min}} and {{max}} photos.',
   next: 'Next',
   back: 'Back',

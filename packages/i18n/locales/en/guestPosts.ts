@@ -21,6 +21,8 @@ export const guestPosts = {
   amenities: 'Amenities',
   location: 'Location',
   approximateLocation: 'Approximate location',
+  addressHidden: 'The owner keeps the address private. Send a message to ask for it.',
+  phoneHidden: 'The owner keeps the phone number private. Send a message instead.',
   houseRules: 'House rules',
   pets: 'Pets',
   smoking: 'Smoking',

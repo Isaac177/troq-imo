@@ -9,7 +9,7 @@ use serde_json::json;
 
 use super::events;
 use super::messages::{
-    OFFER_NOT_LIVE, OFFER_OWN_CONTACT, OFFER_REPORT_EXISTS, OFFER_THREAD_NOT_FOUND, OFFER_WHATSAPP_MISSING,
+    OFFER_NOT_LIVE, OFFER_OWN_CONTACT, OFFER_REPORT_EXISTS, OFFER_PHONE_HIDDEN, OFFER_THREAD_NOT_FOUND, OFFER_WHATSAPP_MISSING,
 };
 use super::owner_view::{
     OfferContactCountView, OfferMessageView, OfferThreadView, OfferWhatsappView,
@@ -180,6 +180,9 @@ pub async fn guest_send(
 pub async fn reveal(kernel: &Kernel, actor: &Actor, offer_id: &str) -> Result<OfferWhatsappView> {
     actor.ensure_writable()?;
     let offer = live_offer(kernel, actor, offer_id).await?;
+    if query_thread::phone_hidden(kernel.db.pool(), offer_id).await? {
+        return Err(Error::forbidden(OFFER_PHONE_HIDDEN));
+    }
     let whatsapp = query_thread::owner_whatsapp(kernel.db.pool(), &offer.owner_id)
         .await?
         .ok_or_else(|| Error::not_found(OFFER_WHATSAPP_MISSING))?;

@@ -23,6 +23,8 @@ pub struct UpdateOfferRevisionInput {
     pub region_id: Option<String>,
     pub location: Option<LocationInput>,
     pub location_precision: Option<String>,
+    pub hide_address: Option<bool>,
+    pub hide_phone: Option<bool>,
     #[schema(value_type = Option<Object>)]
     pub attributes: Option<serde_json::Map<String, serde_json::Value>>,
     pub translations: Option<Vec<TranslationInput>>,
@@ -43,6 +45,8 @@ impl UpdateOfferRevisionInput {
             region_id: self.region_id,
             location: self.location,
             location_precision: self.location_precision,
+            hide_address: self.hide_address,
+            hide_phone: self.hide_phone,
             attributes: self.attributes,
             property_id: None,
             translations: self.translations,

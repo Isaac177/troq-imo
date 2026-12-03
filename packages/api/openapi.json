@@ -7709,6 +7709,12 @@
           "description": {
             "type": "string"
           },
+          "hideAddress": {
+            "type": "boolean"
+          },
+          "hidePhone": {
+            "type": "boolean"
+          },
           "listingType": {
             "type": "string"
           },
@@ -15356,6 +15362,12 @@
                   "null"
                 ]
               },
+              "hideAddress": {
+                "type": "boolean"
+              },
+              "hidePhone": {
+                "type": "boolean"
+              },
               "id": {
                 "type": "string"
               },
@@ -15531,6 +15543,8 @@
               "description",
               "translations",
               "price",
+              "hideAddress",
+              "hidePhone",
               "attributes",
               "version",
               "createdAt",
@@ -15798,6 +15812,12 @@
               "description": {
                 "type": "string"
               },
+              "hideAddress": {
+                "type": "boolean"
+              },
+              "hidePhone": {
+                "type": "boolean"
+              },
               "id": {
                 "type": "string"
               },
@@ -15896,6 +15916,8 @@
               "description",
               "translations",
               "price",
+              "hideAddress",
+              "hidePhone",
               "attributes",
               "proposedByUserId",
               "version",
@@ -22992,6 +23014,12 @@
                         "null"
                       ]
                     },
+                    "hideAddress": {
+                      "type": "boolean"
+                    },
+                    "hidePhone": {
+                      "type": "boolean"
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -23167,6 +23195,8 @@
                     "description",
                     "translations",
                     "price",
+                    "hideAddress",
+                    "hidePhone",
                     "attributes",
                     "version",
                     "createdAt",
@@ -28434,6 +28464,9 @@
         "properties": {
           "data": {
             "properties": {
+              "addressHidden": {
+                "type": "boolean"
+              },
               "attributes": {
                 "items": {
                   "$ref": "#/components/schemas/PublicAttributeView"
@@ -28501,6 +28534,9 @@
                   "string",
                   "null"
                 ]
+              },
+              "phoneHidden": {
+                "type": "boolean"
               },
               "photos": {
                 "items": {
@@ -28577,6 +28613,8 @@
               "groups",
               "attributes",
               "seller",
+              "addressHidden",
+              "phoneHidden",
               "status"
             ],
             "type": "object"
@@ -34930,6 +34968,12 @@
               "null"
             ]
           },
+          "hideAddress": {
+            "type": "boolean"
+          },
+          "hidePhone": {
+            "type": "boolean"
+          },
           "id": {
             "type": "string"
           },
@@ -35105,6 +35149,8 @@
           "description",
           "translations",
           "price",
+          "hideAddress",
+          "hidePhone",
           "attributes",
           "version",
           "createdAt",
@@ -35481,6 +35527,12 @@
           "description": {
             "type": "string"
           },
+          "hideAddress": {
+            "type": "boolean"
+          },
+          "hidePhone": {
+            "type": "boolean"
+          },
           "id": {
             "type": "string"
           },
@@ -35579,6 +35631,8 @@
           "description",
           "translations",
           "price",
+          "hideAddress",
+          "hidePhone",
           "attributes",
           "proposedByUserId",
           "version",
@@ -39126,6 +39180,9 @@
       },
       "PublicListingDetail": {
         "properties": {
+          "addressHidden": {
+            "type": "boolean"
+          },
           "attributes": {
             "items": {
               "$ref": "#/components/schemas/PublicAttributeView"
@@ -39193,6 +39250,9 @@
               "string",
               "null"
             ]
+          },
+          "phoneHidden": {
+            "type": "boolean"
           },
           "photos": {
             "items": {
@@ -39269,6 +39329,8 @@
           "groups",
           "attributes",
           "seller",
+          "addressHidden",
+          "phoneHidden",
           "status"
         ],
         "type": "object"
@@ -43880,6 +43942,18 @@
             "format": "int32",
             "type": "integer"
           },
+          "hideAddress": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hidePhone": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "listingType": {
             "type": [
               "string",
@@ -44017,6 +44091,18 @@
           "expectedVersion": {
             "format": "int32",
             "type": "integer"
+          },
+          "hideAddress": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hidePhone": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "listingType": {
             "type": [
