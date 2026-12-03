@@ -4,23 +4,28 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { formatChatStamp } from '@mungini/utils';
 import { useCities } from '@/hooks/cities/useCities';
-import { useChatApi } from '@/hooks/messages/useChatApi';
+import { useOwnerContext } from '@/hooks/host/useOwnerContext';
+import { useChatApi, type ChatMode } from '@/hooks/messages/useChatApi';
 import { useChatCopy } from '@/hooks/messages/useChatCopy';
 import { useConversationList } from '@/hooks/messages/useConversationList';
 import type { ConversationRowModel } from '@/types/messages/messages';
 
 const defaultTimeZone = 'Africa/Lubumbashi';
 
-export const useMessagesScreen = (active: boolean, onOpenChat: (id: string) => void) => {
-  const api = useChatApi();
+export const useMessagesScreen = (active: boolean, onOpenChat: (id: string, host: boolean) => void) => {
+  const host = useOwnerContext();
+  const [mode, setMode] = useState<ChatMode>('guest');
+  const hostMode = mode === 'host' && host.isOwner;
+  const api = useChatApi(hostMode ? 'host' : 'guest', host.ownerId);
   const t = useChatCopy();
+  const { t: tHost } = useTranslation('mobileHost');
   const { t: tCommon } = useTranslation('common');
   const { i18n } = useTranslation();
   const { client, city, status } = useSession();
   const { cities } = useCities(client);
   const [filter, setFilter] = useState('all');
   const [starting, setStarting] = useState(false);
-  const list = useConversationList(filter === 'unread', status === 'authenticated');
+  const list = useConversationList(filter === 'unread', status === 'authenticated', hostMode ? 'host' : 'guest', host.ownerId);
   const { reload } = list;
   const wasActive = useRef(active);
 
@@ -39,23 +44,23 @@ export const useMessagesScreen = (active: boolean, onOpenChat: (id: string) => v
         const subject = french ? item.subjectTitleFr : item.subjectTitleEn;
         return {
           id: item.id,
-          title: support ? t('support') : item.ownerName || t(`kinds.${item.kind}`),
+          title: support ? t('support') : (hostMode ? item.userName : item.ownerName) || t(`kinds.${item.kind}`),
           subtitle: support ? '' : subject || t(`kinds.${item.kind}`),
           preview: item.lastBody ?? '',
           time: formatChatStamp(item.lastAt, zone, { today: t('today'), yesterday: t('yesterday') }),
           unread: item.unreadCount,
           closed: item.status === 'CLOSED',
-          avatarUrl: support ? null : item.ownerLogoUrl,
+          avatarUrl: support ? null : hostMode ? item.userAvatarUrl : item.ownerLogoUrl,
         };
       }),
-    [list.items, french, zone, t],
+    [list.items, french, zone, t, hostMode],
   );
 
   const contactSupport = async () => {
     setStarting(true);
     try {
       const conversation = await api.start({ kind: 'SUPPORT' });
-      onOpenChat(conversation.id);
+      onOpenChat(conversation.id, hostMode);
     } catch {
       return;
     } finally {
@@ -72,6 +77,14 @@ export const useMessagesScreen = (active: boolean, onOpenChat: (id: string) => v
     retry: () => void list.reload(false),
     filter,
     setFilter,
+    mode,
+    setMode: (value: string) => setMode(value as ChatMode),
+    showModes: host.isOwner,
+    modeItems: [
+      { value: 'guest', label: tHost('messages.asBuyer') },
+      { value: 'host', label: tHost('messages.asHost') },
+    ],
+    hostMode,
     starting,
     contactSupport: () => void contactSupport(),
     filters: [

@@ -66,6 +66,7 @@ export { adminCatalog } from './adminCatalog';
 export { adminAgreements } from './adminAgreements';
 export { adminSettlements } from './adminSettlements';
 export { mobile } from './mobile';
+export { mobileHost } from './mobileHost';
 export { ownerAssistantCredits } from './ownerAssistantCredits';
 export { adminAssistantCredits } from './adminAssistantCredits';
 export { adminAssistantPricing } from './adminAssistantPricing';

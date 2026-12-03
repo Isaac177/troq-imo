@@ -1,8 +1,11 @@
 import type { CategoryRules, ListingPrice, ListingType, SellerType, ValidationViolation } from '@mungini/types';
 
 const PRICE_MODELS_WITH_AMOUNT = ['FIXED', 'NEGOTIABLE', 'FROM', 'RANGE'] as const;
+const PRICE_MODELS_REQUIRING_AMOUNT = ['FIXED', 'FROM', 'RANGE'] as const;
 
 export const priceNeedsAmount = (model: ListingPrice['model']): boolean => (PRICE_MODELS_WITH_AMOUNT as readonly string[]).includes(model);
+
+export const priceRequiresAmount = (model: ListingPrice['model']): boolean => (PRICE_MODELS_REQUIRING_AMOUNT as readonly string[]).includes(model);
 
 export const priceNeedsMax = (model: ListingPrice['model']): boolean => model === 'RANGE';
 
@@ -10,7 +13,8 @@ export const validatePrice = (price: ListingPrice, rules: CategoryRules): Valida
   const found: ValidationViolation[] = [];
   if (!rules.priceModels.includes(price.model)) found.push({ code: 'CATEGORY_PRICE_MODEL_NOT_ALLOWED', key: 'price_model' });
   if (price.period !== null && !rules.pricePeriods.includes(price.period)) found.push({ code: 'CATEGORY_PRICE_PERIOD_NOT_ALLOWED', key: 'price_period' });
-  if (priceNeedsAmount(price.model) && (price.cdf === null || price.cdf <= 0)) found.push({ code: 'PRICE_REQUIRED', key: 'price_cdf' });
+  if (priceRequiresAmount(price.model) && (price.cdf === null || price.cdf <= 0)) found.push({ code: 'PRICE_REQUIRED', key: 'price_cdf' });
+  if (price.model === 'NEGOTIABLE' && price.cdf !== null && price.cdf <= 0) found.push({ code: 'PRICE_REQUIRED', key: 'price_cdf' });
   if (priceNeedsMax(price.model)) {
     if (price.maxCdf === null || price.maxCdf <= 0) found.push({ code: 'PRICE_REQUIRED', key: 'price_max_cdf' });
     else if (price.cdf !== null && price.maxCdf < price.cdf) found.push({ code: 'PRICE_RANGE_INVALID', key: 'price_max_cdf' });

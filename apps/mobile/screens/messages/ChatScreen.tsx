@@ -11,11 +11,12 @@ import type { ChatItem } from '@/types/messages/messages';
 
 type Props = {
   conversationId: string;
+  host?: boolean;
   onClose: () => void;
 };
 
-export default function ChatScreen({ conversationId, onClose }: Props) {
-  const view = useChatScreen(conversationId, onClose);
+export default function ChatScreen({ conversationId, host = false, onClose }: Props) {
+  const view = useChatScreen(conversationId, onClose, host);
 
   return (
     <Animated.View entering={SlideInRight.duration(260)} exiting={SlideOutRight.duration(220)} className="absolute inset-0 bg-background">

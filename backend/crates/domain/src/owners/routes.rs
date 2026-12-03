@@ -6,7 +6,7 @@ use utoipa::OpenApi;
 use super::onboarding::handlers;
 use super::onboarding::types::{
     AddDocumentInput, AdminApplicationView, AdminOwnerView, ApplicationFilter, ApplicationInput,
-    ApplicationView, OwnerDecisionInput, OwnerDocumentView, OwnerStatusInput, OwnerStatusView, OperationNotice,
+    ApplicationView, BecomeOwnerInput, BecomeOwnerView, OwnerDecisionInput, OwnerDocumentView, OwnerStatusInput, OwnerStatusView, OperationNotice,
 };
 use super::onboarding::DocumentReview;
 
@@ -17,7 +17,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 
 pub fn guest_routes<S>() -> Router<S>
 where S: KernelState + Clone + Send + Sync + 'static {
-    Router::new()
+    Router::new().route("/owner", post(handlers::become_owner::<S>))
 }
 
 pub fn owner_routes<S>() -> Router<S>
@@ -46,12 +46,13 @@ where S: KernelState + Clone + Send + Sync + 'static {
     paths(
         handlers::list_mine, handlers::save, handlers::submit, handlers::withdraw,
         handlers::add_document, handlers::remove_document, handlers::admin_list, handlers::admin_detail,
-        handlers::admin_decide, handlers::admin_review_document, handlers::admin_owners, handlers::admin_owner_status
+        handlers::admin_decide, handlers::admin_review_document, handlers::admin_owners, handlers::admin_owner_status,
+        handlers::become_owner
     ),
     components(schemas(
         ApplicationInput, ApplicationView, ApplicationFilter, AddDocumentInput, OwnerDocumentView,
         AdminApplicationView, AdminOwnerView, OwnerDecisionInput, DocumentReview, OwnerStatusInput,
-        OwnerStatusView, OperationNotice
+        OwnerStatusView, OperationNotice, BecomeOwnerInput, BecomeOwnerView
     ))
 )]
 struct Doc;

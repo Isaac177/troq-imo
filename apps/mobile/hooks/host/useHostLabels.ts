@@ -1,0 +1,46 @@
+import { useTranslation } from '@mungini/i18n';
+import { formatCdf } from '@mungini/utils';
+
+type PriceLike = { model?: string | null; cdf?: string | null; period?: string | null };
+type TitleLike = { title?: string; translations?: { locale: string; title: string }[] };
+
+export const useHostLabels = () => {
+  const { t, i18n } = useTranslation('ownerPosts');
+  const { t: tTypes } = useTranslation('priceModels');
+  const translate = t as unknown as (key: string, options?: Record<string, string | number>) => string;
+  const translateType = tTypes as unknown as (key: string) => string;
+  const lookup = (prefix: string, code: string | null | undefined) => {
+    if (!code) return '';
+    const key = `${prefix}.${code}`;
+    const text = translate(key);
+    return text === key ? code : text;
+  };
+  const language = i18n.language.startsWith('fr') ? 'fr' : 'en';
+
+  return {
+    translate,
+    language: i18n.language,
+    status: (code: string) => lookup('statuses', code),
+    kind: (code: string | null | undefined) => {
+      if (!code) return '';
+      const key = `listingTypes.${code}`;
+      const text = translateType(key);
+      return text === key ? code : text;
+    },
+    reason: (code: string | null | undefined) => lookup('reasons', code),
+    error: (code: string | null) => {
+      const key = `errors.${code ?? ''}`;
+      const text = translate(key);
+      return text === key ? translate('error') : text;
+    },
+    price: (price: PriceLike) => {
+      if (price.model === 'ON_REQUEST') return translate('priceOnRequest');
+      if (!price.cdf) return '';
+      const amount = formatCdf(price.cdf, i18n.language, 0);
+      return price.period === 'MONTH' ? `${amount} ${translate('perMonth')}` : amount;
+    },
+    title: (post: TitleLike) => post.translations?.find((item) => item.locale === language)?.title || post.title || '',
+  };
+};
+
+export type HostLabels = ReturnType<typeof useHostLabels>;

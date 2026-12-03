@@ -13,6 +13,7 @@ export type PriceModelFormView = {
   allowedModels: PriceModel[];
   allowedPeriods: PricePeriod[];
   showAmount: boolean;
+  amountRequired: boolean;
   showMax: boolean;
   showPeriod: boolean;
   showUnit: boolean;

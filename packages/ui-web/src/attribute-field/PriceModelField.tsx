@@ -22,7 +22,7 @@ export const PriceModelField = ({ view, unitOptions, errors = {}, disabled }: Pr
       </AttributeFieldFrame>
       {view.showAmount ? (
         <div className="animate-fade-in">
-          <AttributeFieldFrame label={copy.price.amount} error={errors.cdf} required>
+          <AttributeFieldFrame label={copy.price.amount} error={errors.cdf} required={view.amountRequired}>
             <AmountInput value={view.form.cdf} onValueChange={view.setCdf} ariaLabel={copy.price.amount} disabled={disabled} invalid={errors.cdf !== undefined} />
           </AttributeFieldFrame>
         </div>

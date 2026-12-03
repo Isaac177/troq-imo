@@ -22,9 +22,10 @@ export type AttributeFieldProps = FieldCommonProps &
     onChange: (value: AttributeValue) => void;
     dependency?: { label: string; selected: boolean };
     detectCountry?: () => Promise<string | null>;
+    groupLabels?: Record<string, string>;
   };
 
-export const AttributeField = ({ value, onChange, options = [], dependency, detectCountry, selectedLabel, search, onSearchChange, loading, ...common }: AttributeFieldProps) => {
+export const AttributeField = ({ value, onChange, options = [], dependency, detectCountry, selectedLabel, search, onSearchChange, loading, groupLabels, ...common }: AttributeFieldProps) => {
   switch (common.definition.valueType) {
     case 'TEXT':
       return <TextAttributeField {...common} value={asText(value)} onChange={onChange} />;
@@ -50,7 +51,7 @@ export const AttributeField = ({ value, onChange, options = [], dependency, dete
     case 'RANGE_MONEY_CDF':
       return <RangeAttributeField {...common} value={asRange(value)} onChange={onChange} />;
     case 'MULTI_CHOICE':
-      return <MultiChoiceAttributeField {...common} value={asCodes(value)} onChange={onChange} options={options} />;
+      return <MultiChoiceAttributeField {...common} value={asCodes(value)} onChange={onChange} options={options} groupLabels={groupLabels} />;
     case 'CHOICE':
       return dependency ? (
         <DependentChoiceAttributeField

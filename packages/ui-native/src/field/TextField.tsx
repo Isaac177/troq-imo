@@ -25,7 +25,7 @@ export const TextField = ({ label, help, error, secure = false, showLabel = '', 
       <Text variant="label" color="muted">
         {label}
       </Text>
-      <View className={`h-10 flex-row items-center rounded-lg border bg-background pl-3 duration-200 ${border} ${editable ? '' : 'opacity-50'}`}>
+      <View className={`h-12 flex-row items-center rounded-lg border bg-background pl-3 duration-200 ${border} ${editable ? '' : 'opacity-50'}`}>
         <TextInput
           {...input}
           accessibilityLabel={label}

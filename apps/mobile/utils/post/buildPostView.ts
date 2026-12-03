@@ -2,6 +2,7 @@ import { formatDay } from '@mungini/utils';
 import { siteUrl } from '@/env';
 import type { ListingDetail, PostCopy, PostView } from '@/types/post/post';
 import { priceText } from '@/utils/home/cards';
+import { attributeIcon } from '@/utils/post/attributeIcon';
 import { citySegment, postSlug } from '@/utils/post/slug';
 
 const defaultTimeZone = 'Africa/Lubumbashi';
@@ -18,7 +19,7 @@ export const buildPostView = ({ post, language, city, timeZone, copy }: Input, y
 
   const facts = post.attributes
     .filter((attribute) => attribute.fact)
-    .map((attribute) => ({ key: attribute.key, label: attribute.label, value: attribute.display || factValue(attribute.value as never, yes) }))
+    .map((attribute) => ({ key: attribute.key, label: attribute.label, value: attribute.display || factValue(attribute.value as never, yes), icon: attributeIcon(attribute.key) }))
     .filter((fact) => fact.value !== '');
 
   const groups = post.groups
@@ -26,7 +27,7 @@ export const buildPostView = ({ post, language, city, timeZone, copy }: Input, y
       name: group.label,
       items: post.attributes
         .filter((attribute) => attribute.groupKey === group.key && !attribute.fact)
-        .map((attribute) => ({ code: attribute.key, name: attribute.display ? `${attribute.label}: ${attribute.display}` : attribute.label })),
+        .map((attribute) => ({ code: attribute.key, name: attribute.display ? `${attribute.label}: ${attribute.display}` : attribute.label, icon: attributeIcon(attribute.key) })),
     }))
     .filter((group) => group.items.length > 0);
 

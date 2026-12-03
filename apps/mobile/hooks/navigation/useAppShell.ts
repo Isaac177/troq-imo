@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Alert } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
+import { becomeOwner } from '@/services/host/becomeOwner.api';
+import { useAuthGate } from '@/hooks/auth/useAuthGate';
+import { useOwnerContext } from '@/hooks/host/useOwnerContext';
 import { subscribeShellNavigation } from '@/utils/notifications/shellNavigation';
 import type { AuthIntentKind } from '@/types/auth/auth';
 import type { AccountSection } from '@/types/account/sections';
@@ -17,8 +21,12 @@ const promptKinds: Record<ShellTab, AuthIntentKind> = {
 };
 
 export const useAppShell = () => {
-  const { status } = useSession();
+  const { status, client, reload } = useSession();
   const { t } = useTranslation('mobile');
+  const { t: tHost } = useTranslation('mobileHost');
+  const [posting, setPosting] = useState(false);
+  const gate = useAuthGate();
+  const host = useOwnerContext();
   const [tab, setTab] = useState<ShellTab>('home');
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [stack, setStack] = useState<ShellRoute[]>([]);
@@ -41,9 +49,39 @@ export const useAppShell = () => {
     openSeller: (id: string) => setStack((current) => [...current, { kind: 'seller', id }]),
     openCategory: (code: string) => setStack((current) => [...current, { kind: 'category', id: code }]),
     openSection: (kind: AccountSection) => setStack((current) => [...current, { kind, id: kind }]),
-    openChat: (id: string) => setStack((current) => [...current, { kind: 'chat', id }]),
+    posting,
+    openPostFlow: () => {
+      if (posting || !gate.require({ kind: 'account' })) return;
+      if (host.canWrite) {
+        setStack((current) => [...current, { kind: 'post-edit', id: 'new' }]);
+        return;
+      }
+      setPosting(true);
+      void (async () => {
+        const result = await becomeOwner(client);
+        if (result.error) {
+          Alert.alert(tHost('gate.error'));
+          return;
+        }
+        await client.refresh();
+        await reload();
+        setStack((current) => [...current, { kind: 'post-edit', id: 'new' }]);
+      })().finally(() => setPosting(false));
+    },
+    openMyPosts: () => setStack((current) => [...current, { kind: 'my-posts', id: 'my-posts' }]),
+    openMyPost: (id: string) => setStack((current) => [...current, { kind: 'my-post', id }]),
+    editPost: (id: string) => setStack((current) => [...current, { kind: 'post-edit', id }]),
+    openDrafts: () => setStack((current) => [...current, { kind: 'drafts', id: 'drafts' }]),
+    afterSubmit: () => setStack((current) => [...current.slice(0, -1), { kind: 'my-posts', id: 'my-posts' }]),
+    replaceTop: (route: ShellRoute) => setStack((current) => [...current.slice(0, -1), route]),
+    host,
+    openChat: (id: string, host = false) => setStack((current) => [...current, { kind: host ? 'host-chat' : 'chat', id }]),
     closeTop: () => setStack((current) => current.slice(0, -1)),
     changeTab: setTab,
     openNotifications: () => setTab('notifications'),
+    openMessages: () => setTab('messages'),
+    messagesLabel: t('tabs.messages'),
   };
 };
+
+export type AppShellView = ReturnType<typeof useAppShell>;

@@ -23,7 +23,7 @@ export const IconButton = ({ icon: Icon, label, onPress, active = false }: IconB
       accessibilityLabel={label}
       hitSlop={4}
       onPress={press}
-      className={`size-9 items-center justify-center rounded-full duration-200 active:opacity-70 ${active ? 'bg-gold-soft' : 'bg-muted'}`}
+      className={`size-11 items-center justify-center rounded-full duration-200 active:opacity-70 ${active ? 'bg-gold-soft' : 'bg-muted'}`}
     >
       <Icon size={18} color={active ? colors.primary : colors.foreground} />
     </Pressable>

@@ -32,7 +32,7 @@ export const Button = ({ label, onPress, variant = 'primary', disabled = false, 
       disabled={inactive}
       onPress={onPress}
       hitSlop={4}
-      className={`h-9 flex-row items-center justify-center gap-2 rounded-lg px-4 duration-200 active:opacity-70 ${variants[variant].box} ${fullWidth ? 'self-stretch' : ''} ${inactive ? 'opacity-50' : ''}`}
+      className={`h-12 flex-row items-center justify-center gap-2 rounded-lg px-4 duration-200 active:opacity-70 ${variants[variant].box} ${fullWidth ? 'self-stretch' : ''} ${inactive ? 'opacity-50' : ''}`}
     >
       {loading ? <ActivityIndicator size="small" color={variant === 'primary' ? colors.primaryForeground : colors.primary} /> : null}
       {Icon && !loading ? <Icon size={14} color={variant === 'primary' ? colors.primaryForeground : colors.foreground} /> : null}

@@ -247,6 +247,7 @@ export const owner = {
   documentFile: 'File',
   chooseFile: 'Choose file',
   addDocument: 'Add document',
+  removeDocument: 'Remove document',
   submitApplication: 'Submit for review',
   withdrawApplication: 'Withdraw',
   saveDraft: 'Save draft',

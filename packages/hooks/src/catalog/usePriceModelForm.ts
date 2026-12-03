@@ -7,6 +7,7 @@ import {
   priceFromForm,
   priceNeedsAmount,
   priceNeedsMax,
+  priceRequiresAmount,
   priceUsesPeriod,
   validatePrice,
 } from '@mungini/utils';
@@ -39,6 +40,7 @@ export const usePriceModelForm = ({ rules, initial = null, onChange }: Options) 
     allowedModels: rules?.priceModels ?? [],
     allowedPeriods: rules?.pricePeriods ?? [],
     showAmount: model !== '' && priceNeedsAmount(model),
+    amountRequired: model !== '' && priceRequiresAmount(model),
     showMax: model !== '' && priceNeedsMax(model),
     showPeriod: priceUsesPeriod(model) && (rules?.pricePeriods.length ?? 0) > 1,
     showUnit: form.period === 'PER_UNIT',

@@ -1,6 +1,6 @@
 import { FlashList } from '@shopify/flash-list';
 import { View } from 'react-native';
-import { Button, Headset, RefreshHost, Screen } from '@mungini/ui-native';
+import { Button, Headset, RefreshHost, Screen, SegmentedControl } from '@mungini/ui-native';
 import HomeMessage from '@/components/home/HomeMessage';
 import ChoiceChips from '@/components/home/filters/ChoiceChips';
 import ConversationRow from '@/components/messages/ConversationRow';
@@ -13,7 +13,7 @@ import type { ConversationRowModel } from '@/types/messages/messages';
 
 type Props = {
   active: boolean;
-  onOpenChat: (id: string) => void;
+  onOpenChat: (id: string, host: boolean) => void;
   onOpenNotifications: () => void;
 };
 
@@ -35,13 +35,18 @@ export default function MessagesScreen({ active, onOpenChat, onOpenNotifications
               }}
               data={view.state === 'ready' ? view.rows : []}
               keyExtractor={(item) => item.id}
-              renderItem={({ item }) => <ConversationRow row={item} closedLabel={view.labels.closed} onPress={() => onOpenChat(item.id)} />}
+              renderItem={({ item }) => <ConversationRow row={item} closedLabel={view.labels.closed} onPress={() => onOpenChat(item.id, view.hostMode)} />}
               onEndReached={view.loadMore}
               onEndReachedThreshold={0.6}
               showsVerticalScrollIndicator={false}
               ListHeaderComponent={
                 <View className="gap-3 pb-2">
                   <LargeTitle title={view.labels.title} />
+                  {view.showModes ? (
+                    <View className="px-4">
+                      <SegmentedControl items={view.modeItems} value={view.mode} onChange={view.setMode} label={view.labels.title} />
+                    </View>
+                  ) : null}
                   <View className="px-4">
                     <ChoiceChips items={view.filters} value={view.filter} onChange={view.setFilter} label={view.labels.filters} />
                   </View>

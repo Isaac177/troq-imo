@@ -38,6 +38,7 @@ export const priceModels = {
   },
   display: {
     negotiable: '{{price}}, négociable',
+    negotiableOnly: 'À négocier',
     from: 'À partir de {{price}}',
     range: '{{min}} à {{max}}',
     onRequest: 'Prix sur demande',

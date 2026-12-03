@@ -38,7 +38,7 @@ export const PhoneField = ({ label, value, onChange, error, editable = true, fal
             invalid={Boolean(error)}
           />
         </View>
-        <View className={`h-10 min-w-0 flex-1 rounded-lg border bg-background px-3 duration-200 ${border}`}>
+        <View className={`h-12 min-w-0 flex-1 rounded-lg border bg-background px-3 duration-200 ${border}`}>
           <TextInput
             accessibilityLabel={label}
             keyboardType="phone-pad"

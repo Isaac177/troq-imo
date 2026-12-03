@@ -2,11 +2,11 @@ import type { components } from '@mungini/api';
 
 export type ListingDetail = components['schemas']['PublicListingDetail'];
 
-export type PostFact = { key: string; label: string; value: string };
+export type PostFact = { key: string; label: string; value: string; icon: string | null };
 
 export type PostPhoto = { id: string; url: string; alt: string };
 
-export type PostGroup = { name: string; items: { code: string; name: string }[] };
+export type PostGroup = { name: string; items: { code: string; name: string; icon: string | null }[] };
 
 export type PostCopy = {
   perMonth: string;

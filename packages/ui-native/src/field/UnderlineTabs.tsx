@@ -24,7 +24,7 @@ export const UnderlineTabs = ({ items, value, onChange, label }: UnderlineTabsPr
             void haptic.toggle();
             onChange(item.value);
           }}
-          className="flex-1 items-center pb-2 pt-1 duration-200 active:opacity-70"
+          className="flex-1 items-center pb-3 pt-3 duration-200 active:opacity-70"
         >
           <Text variant="bodyMedium" color={active ? 'primary' : 'muted'}>
             {item.label}

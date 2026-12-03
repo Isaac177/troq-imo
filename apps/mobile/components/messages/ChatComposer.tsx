@@ -50,14 +50,14 @@ export default function ChatComposer({ view }: { view: ChatScreenView }) {
           selectionColor={colors.primary}
           maxLength={view.maxLength}
           multiline
-          className="max-h-28 min-h-10 flex-1 rounded-3xl bg-muted px-4 py-2.5 text-body text-foreground"
+          className="max-h-28 min-h-12 flex-1 rounded-3xl bg-muted px-4 py-3 text-body text-foreground"
         />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={view.labels.send}
           disabled={!view.canSend}
           onPress={view.send}
-          className={`size-10 items-center justify-center rounded-full duration-200 active:opacity-70 ${view.canSend ? 'bg-primary' : 'bg-muted'}`}
+          className={`size-12 items-center justify-center rounded-full duration-200 active:opacity-70 ${view.canSend ? 'bg-primary' : 'bg-muted'}`}
         >
           <Send size={18} color={view.canSend ? colors.primaryForeground : colors.mutedForeground} />
         </Pressable>

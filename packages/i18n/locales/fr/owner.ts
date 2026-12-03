@@ -247,6 +247,7 @@ export const owner = {
   documentFile: 'Fichier',
   chooseFile: 'Choisir un fichier',
   addDocument: 'Ajouter un document',
+  removeDocument: 'Retirer le document',
   submitApplication: 'Envoyer pour examen',
   withdrawApplication: 'Retirer',
   saveDraft: 'Enregistrer le brouillon',

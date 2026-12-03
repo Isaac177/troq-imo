@@ -14,7 +14,7 @@ export default function SearchField({ value, placeholder, findLabel, onChange, o
   const field = useSearchField();
 
   return (
-    <View className="h-10 flex-1 flex-row overflow-hidden rounded-2xl border-2 border-primary bg-primary">
+    <View className="h-12 flex-1 flex-row overflow-hidden rounded-2xl border-2 border-primary bg-primary">
       <View className="min-w-0 flex-1 flex-row items-center rounded-2xl bg-background pl-2.5">
         <Search size={15} color={field.iconColor} />
         <TextInput

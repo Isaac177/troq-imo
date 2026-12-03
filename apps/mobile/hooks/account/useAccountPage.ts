@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
-import { Bell, Heart, ShieldAlert, ShieldCheck, useNativeTheme } from '@mungini/ui-native';
+import { Bell, LayoutGrid, Pencil, Phone, Heart, ShieldAlert, ShieldCheck, useNativeTheme } from '@mungini/ui-native';
+import { useOwnerContext } from '@/hooks/host/useOwnerContext';
 import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { useAccountPreferences } from '@/hooks/account/useAccountPreferences';
 import { useAccountScreen } from '@/hooks/account/useAccountScreen';
@@ -18,6 +19,8 @@ export const useAccountPage = () => {
   const { t: tGuest } = useTranslation('guestAuth');
   const { t: tCommon } = useTranslation('common');
   const { t: tAccount } = useTranslation('guestAccount');
+  const { t: tHost } = useTranslation('mobileHost');
+  const host = useOwnerContext();
   const colors = useNativeTheme();
   const [editOpen, setEditOpen] = useState(false);
   const user = profile.user;
@@ -37,6 +40,7 @@ export const useAccountPage = () => {
     openLogin: () => gate.open({ kind: 'account', tab: 'login' }),
     openRegister: () => gate.open({ kind: 'account', tab: 'register' }),
     sections: [
+      ...(host.canRead ? [{ kind: 'my-posts' as const, label: tHost('menu.myPosts'), icon: LayoutGrid }, { kind: 'drafts' as const, label: tHost('menu.drafts'), icon: Pencil }, { kind: 'host-contact' as const, label: tHost('menu.contact'), icon: Phone }] : []),
       { kind: 'following' as const, label: tAccount('tabs.following'), icon: Heart },
       { kind: 'security' as const, label: tAccount('tabs.security'), icon: ShieldCheck },
       { kind: 'invitations' as const, label: tAccount('tabs.invitations'), icon: Bell },

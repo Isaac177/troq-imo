@@ -8,18 +8,20 @@ import { useHomeScreen } from '@/hooks/home/useHomeScreen';
 
 type Props = {
   onOpenNotifications: () => void;
+  onOpenMessages: () => void;
+  messagesLabel: string;
   onCategoriesChange: (open: boolean) => void;
   onOpenPost: (id: string) => void;
   onOpenCategory: (code: string) => void;
 };
 
-export default function HomeScreen({ onOpenNotifications, onCategoriesChange, onOpenPost, onOpenCategory }: Props) {
+export default function HomeScreen({ onOpenNotifications, onOpenMessages, messagesLabel, onCategoriesChange, onOpenPost, onOpenCategory }: Props) {
   const view = useHomeScreen(onCategoriesChange, onOpenCategory);
 
   return (
     <View className="flex-1">
       <Screen scroll={false}>
-        <HomeTopBar view={view} onOpenNotifications={onOpenNotifications} />
+        <HomeTopBar view={view} onOpenNotifications={onOpenNotifications} onOpenMessages={onOpenMessages} messagesLabel={messagesLabel} />
         <HomeList view={view} onOpenPost={onOpenPost} />
         <CitySheet view={view} />
       </Screen>

@@ -5,6 +5,7 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { formatChatDay, formatTime } from '@mungini/utils';
 import { useCities } from '@/hooks/cities/useCities';
+import { useOwnerContext } from '@/hooks/host/useOwnerContext';
 import { useChatApi } from '@/hooks/messages/useChatApi';
 import { useChatCopy } from '@/hooks/messages/useChatCopy';
 import { useChatImage } from '@/hooks/messages/useChatImage';
@@ -14,14 +15,16 @@ import type { ChatItem } from '@/types/messages/messages';
 const defaultTimeZone = 'Africa/Lubumbashi';
 const maxLength = 2000;
 
-export const useChatScreen = (conversationId: string, onClose: () => void) => {
-  const api = useChatApi();
+export const useChatScreen = (conversationId: string, onClose: () => void, hostMode = false) => {
+  const host = useOwnerContext();
+  const api = useChatApi(hostMode ? 'host' : 'guest', host.ownerId);
+  const mySide = hostMode ? 'OWNER' : 'USER';
   const t = useChatCopy();
   const { t: tCommon } = useTranslation('common');
   const { i18n } = useTranslation();
   const { client, city } = useSession();
   const { cities } = useCities(client);
-  const thread = useChatThread(api, conversationId, 'USER');
+  const thread = useChatThread(api, conversationId, mySide);
   const [draft, setDraft] = useState('');
   const attachment = useChatImage();
   const playSent = useSendSound();
@@ -49,7 +52,7 @@ export const useChatScreen = (conversationId: string, onClose: () => void) => {
       if (!previous || formatChatDay(previous.createdAt, zone, dayLabels) !== label) {
         items.push({ kind: 'day', id: `day-${message.id}`, label });
       }
-      const mine = message.senderSide === 'USER';
+      const mine = message.senderSide === mySide;
       const name = message.senderSide === 'STAFF' ? t('support') : message.senderName;
       items.push({
         kind: 'message',
@@ -63,7 +66,7 @@ export const useChatScreen = (conversationId: string, onClose: () => void) => {
       });
     });
     return items.reverse();
-  }, [thread.messages, zone, t, dayLabels]);
+  }, [thread.messages, zone, t, dayLabels, mySide]);
 
   const support = conversation?.kind === 'SUPPORT' || conversation?.kind === 'DIRECT';
   const subject = french ? conversation?.subjectTitleFr : conversation?.subjectTitleEn;
@@ -86,9 +89,9 @@ export const useChatScreen = (conversationId: string, onClose: () => void) => {
   return {
     state: thread.error === 'load' ? ('error' as const) : conversation ? ('ready' as const) : ('loading' as const),
     bubbles,
-    title: support ? t('support') : conversation?.ownerName || t('title'),
+    title: support ? t('support') : (hostMode ? conversation?.userName : conversation?.ownerName) || t('title'),
     subtitle: support ? '' : subject ?? '',
-    avatarUrl: support ? null : conversation?.ownerLogoUrl,
+    avatarUrl: support ? null : hostMode ? conversation?.userAvatarUrl : conversation?.ownerLogoUrl,
     draft,
     setDraft,
     maxLength,

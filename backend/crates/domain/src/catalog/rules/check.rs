@@ -55,7 +55,12 @@ pub fn check_price(price_model: &str, price_cdf: Option<i64>, price_max_cdf: Opt
         return Err(invalid("priceMaxCdf"));
     }
     match price_model {
-        "FIXED" | "NEGOTIABLE" | "FROM" => {
+        "NEGOTIABLE" => {
+            if price_max_cdf.is_some() {
+                return Err(invalid("priceMaxCdf"));
+            }
+        }
+        "FIXED" | "FROM" => {
             if price_cdf.is_none() {
                 return Err(required("priceCdf"));
             }
@@ -162,7 +167,8 @@ mod tests {
     #[test]
     fn priced_models_need_an_amount() {
         assert!(check_price("FIXED", Some(1000), None).is_ok());
-        assert_eq!(code(check_price("NEGOTIABLE", None, None)), "PRICE_REQUIRED");
+        assert!(check_price("NEGOTIABLE", None, None).is_ok());
+        assert_eq!(code(check_price("FROM", None, None)), "PRICE_REQUIRED");
         assert_eq!(code(check_price("FROM", Some(-1), None)), "PRICE_RANGE_INVALID");
         assert_eq!(code(check_price("FIXED", Some(10), Some(20))), "PRICE_RANGE_INVALID");
     }

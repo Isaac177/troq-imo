@@ -10,8 +10,9 @@ use super::admin::{self, DocumentReview};
 use super::owner_admin;
 use super::applications;
 use super::documents;
+use super::instant;
 use super::types::{
-    AddDocumentInput, AdminApplicationView, AdminOwnerView, ApplicationFilter, ApplicationInput,
+    AddDocumentInput, AdminApplicationView, BecomeOwnerInput, BecomeOwnerView, AdminOwnerView, ApplicationFilter, ApplicationInput,
     ApplicationView, OwnerDecisionInput, OwnerDocumentView, OwnerStatusInput, OwnerStatusView, OperationNotice,
 };
 
@@ -194,4 +195,18 @@ pub async fn admin_owner_status<S>(
 where S: KernelState + Clone + Send + Sync + 'static {
     let status = owner_admin::change_owner_status(state.kernel().db.pool(), &actor, &owner_id, body(input)?).await?;
     Ok(Json(Envelope::ok(OwnerStatusView { owner_id, status }, id)))
+}
+
+#[utoipa::path(
+    post, path = "/api/guest/owner", operation_id = "guest_become_owner",
+    request_body = BecomeOwnerInput,
+    responses((status = 200, body = Envelope<BecomeOwnerView>), (status = 400, body = ErrorBody), (status = 401, body = ErrorBody), (status = 403, body = ErrorBody))
+)]
+pub async fn become_owner<S>(
+    State(state): State<S>, actor: Actor, RequestId(id): RequestId,
+    input: std::result::Result<Json<BecomeOwnerInput>, JsonRejection>,
+) -> Result<Json<Envelope<BecomeOwnerView>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    let result = instant::become_owner(state.kernel().db.pool(), &actor, body(input)?).await?;
+    Ok(Json(Envelope::ok(result, id)))
 }

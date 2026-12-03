@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { usePolling, type ChatConversation } from '@mungini/hooks';
-import { useChatApi } from '@/hooks/messages/useChatApi';
+import { useChatApi, type ChatMode } from '@/hooks/messages/useChatApi';
 
 const pageSize = 20;
 const pollMs = 20_000;
 
-export const useConversationList = (unread: boolean, enabled: boolean) => {
-  const api = useChatApi();
+export const useConversationList = (unread: boolean, enabled: boolean, mode: ChatMode = 'guest', ownerId: string | null = null) => {
+  const api = useChatApi(mode, ownerId);
   const [items, setItems] = useState<ChatConversation[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);

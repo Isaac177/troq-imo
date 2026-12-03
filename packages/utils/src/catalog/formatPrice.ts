@@ -28,6 +28,7 @@ export const formatPrice = (price: ListingPrice, { locale, translate, showPeriod
   if (price.model === 'ON_REQUEST') return translate('display.onRequest');
   if (price.model === 'FREE') return translate('display.free');
   if (price.model === 'EXCHANGE') return translate('display.exchange');
+  if (amount === '' && price.model === 'NEGOTIABLE') return translate('display.negotiableOnly');
   if (amount === '') return '';
   if (price.model === 'FIXED') return withSuffix(amount, suffix);
   if (price.model === 'NEGOTIABLE') return withSuffix(translate('display.negotiable', { price: amount }), suffix);

@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { BrandLogo, Bell, IconButton, LayoutGrid } from '@mungini/ui-native';
+import { BrandLogo, Bell, IconButton, LayoutGrid, Mail } from '@mungini/ui-native';
 import CityButton from '@/components/home/CityButton';
 import SearchField from '@/components/home/SearchField';
 import ThemeToggleButton from '@/components/home/ThemeToggleButton';
@@ -8,9 +8,11 @@ import type { HomeScreenView } from '@/hooks/home/useHomeScreen';
 type Props = {
   view: HomeScreenView;
   onOpenNotifications: () => void;
+  onOpenMessages: () => void;
+  messagesLabel: string;
 };
 
-export default function HomeTopBar({ view, onOpenNotifications }: Props) {
+export default function HomeTopBar({ view, onOpenNotifications, onOpenMessages, messagesLabel }: Props) {
   return (
     <View className="gap-2.5 px-4 pb-3 pt-1">
       <View className="flex-row items-center gap-2">
@@ -30,6 +32,7 @@ export default function HomeTopBar({ view, onOpenNotifications }: Props) {
           onChange={view.setDraft}
           onSubmit={view.submitSearch}
         />
+        <IconButton icon={Mail} label={messagesLabel} onPress={onOpenMessages} />
       </View>
     </View>
   );

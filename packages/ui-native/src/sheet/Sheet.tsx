@@ -34,7 +34,7 @@ export const Sheet = ({ visible, title, closeLabel, onClose, children, footer }:
           </View>
           <View className="flex-row items-center justify-between px-4 pb-1 pt-3">
             <Text variant="title">{title}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} hitSlop={10} onPress={onClose} className="size-8 items-center justify-center rounded-full bg-muted active:opacity-70">
+            <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} hitSlop={10} onPress={onClose} className="size-10 items-center justify-center rounded-full bg-muted active:opacity-70">
               <X size={16} color={colors.mutedForeground} />
             </Pressable>
           </View>

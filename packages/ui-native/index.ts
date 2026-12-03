@@ -50,6 +50,7 @@ export type { TextProps, TextVariant, TextColor } from './src/text/Text';
 export { Skeleton } from './src/skeleton/Skeleton';
 export { RemoteImage } from './src/image/RemoteImage';
 export { iconByName } from './src/icon/iconByName';
+export { optionIcon } from './src/icon/optionIcons';
 export { RefreshHost } from './src/refresh/RefreshHost';
 export type { RefreshHostProps, RefreshScrollProps } from './src/refresh/RefreshHost';
 export type { RefreshPattern } from './src/refresh/refreshTypes';

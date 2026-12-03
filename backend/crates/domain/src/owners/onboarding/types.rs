@@ -162,3 +162,18 @@ pub fn reason(value: &str, allowed: &[&'static str]) -> Option<&'static str> {
     let value = value.trim();
     allowed.iter().copied().find(|candidate| candidate.eq_ignore_ascii_case(value))
 }
+
+#[derive(Debug, Default, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct BecomeOwnerInput {
+    #[serde(default)]
+    pub display_name: Option<String>,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct BecomeOwnerView {
+    pub owner_id: String,
+    pub display_name: String,
+    pub created: bool,
+}

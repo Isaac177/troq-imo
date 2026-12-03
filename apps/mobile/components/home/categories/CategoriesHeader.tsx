@@ -17,14 +17,14 @@ export default function CategoriesHeader({ title, backLabel, onBack }: Props) {
         accessibilityLabel={backLabel}
         hitSlop={8}
         onPress={onBack}
-        className="size-9 items-center justify-center rounded-full duration-200 active:bg-muted"
+        className="size-11 items-center justify-center rounded-full duration-200 active:bg-muted"
       >
         <ArrowLeft size={20} color={colors.foreground} />
       </Pressable>
       <Text variant="title" className="flex-1 text-center" numberOfLines={1}>
         {title}
       </Text>
-      <View className="size-9" />
+      <View className="size-11" />
     </View>
   );
 }

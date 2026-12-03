@@ -1,1 +1,3 @@
-export type ShellRoute = { kind: 'post' | 'seller' | 'chat' | 'category' | 'following' | 'security' | 'invitations' | 'privacy'; id: string };
+export type ShellRouteKind = 'post' | 'seller' | 'chat' | 'category' | 'following' | 'security' | 'invitations' | 'privacy' | 'post-edit' | 'my-posts' | 'my-post' | 'drafts' | 'host-chat' | 'host-contact';
+
+export type ShellRoute = { kind: ShellRouteKind; id: string };

@@ -36,6 +36,7 @@ export const priceModels = {
   },
   display: {
     negotiable: '{{price}}, negotiable',
+    negotiableOnly: 'Negotiable',
     from: 'From {{price}}',
     range: '{{min}} to {{max}}',
     onRequest: 'Price on request',

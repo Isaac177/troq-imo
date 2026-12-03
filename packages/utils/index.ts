@@ -28,7 +28,7 @@ export type { AttributeFormatOptions } from './src/catalog/formatAttribute';
 export { validateAttributeValue, validateNumber } from './src/catalog/validateAttribute';
 export { validateAttributes, violationsByKey } from './src/catalog/validateAttributes';
 export type { ValidateAttributesInput, ValidationMode } from './src/catalog/validateAttributes';
-export { priceNeedsAmount, priceNeedsMax, validateListingCore, validatePrice } from './src/catalog/validateListing';
+export { priceNeedsAmount, priceNeedsMax, priceRequiresAmount, validateListingCore, validatePrice } from './src/catalog/validateListing';
 export type { ListingCoreInput } from './src/catalog/validateListing';
 export { violationMessage } from './src/catalog/violationMessage';
 export { BASE_FILTER_PARAMS, filterParamSpecs, paramSpecsOf, rangeParams } from './src/catalog/filterParams';

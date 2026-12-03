@@ -21,7 +21,7 @@ export const PriceModelField = ({ view, unitOptions, errors = {}, disabled }: Pr
         <PickerField options={modelOptions} value={view.form.model} onChange={(value) => view.setModel(value as PriceModel)} placeholder={copy.choose} accessibilityLabel={copy.price.model} disabled={disabled} invalid={errors.model !== undefined} />
       </FieldFrame>
       {view.showAmount ? (
-        <FieldFrame label={copy.price.amount} error={errors.cdf} required>
+        <FieldFrame label={copy.price.amount} error={errors.cdf} required={view.amountRequired}>
           <AmountTextInput raw={view.form.cdf} onRaw={view.setCdf} unit="CDF" accessibilityLabel={copy.price.amount} disabled={disabled} invalid={errors.cdf !== undefined} />
         </FieldFrame>
       ) : null}

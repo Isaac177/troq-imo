@@ -24,7 +24,7 @@ export const SheetOption = ({ label, selected, onPress, indent = false }: SheetO
       accessibilityState={{ selected }}
       accessibilityLabel={label}
       onPress={press}
-      className={`min-h-11 flex-row items-center justify-between rounded-lg px-3 duration-200 active:bg-muted ${selected ? 'bg-accent' : ''} ${indent ? 'pl-8' : ''}`}
+      className={`min-h-12 flex-row items-center justify-between rounded-lg px-3 duration-200 active:bg-muted ${selected ? 'bg-accent' : ''} ${indent ? 'pl-8' : ''}`}
     >
       <Text variant={selected ? 'bodySemibold' : 'body'} color={selected ? 'primary' : 'default'}>
         {label}

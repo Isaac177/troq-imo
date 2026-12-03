@@ -12,7 +12,7 @@ type SegmentedControlProps = {
 };
 
 export const SegmentedControl = ({ items, value, onChange, label }: SegmentedControlProps) => (
-  <View accessibilityRole="tablist" accessibilityLabel={label} className="h-9 flex-row rounded-full bg-muted p-0.5">
+  <View accessibilityRole="tablist" accessibilityLabel={label} className="h-11 flex-row rounded-full bg-muted p-1">
     {items.map((item) => {
       const active = item.value === value;
       return (
