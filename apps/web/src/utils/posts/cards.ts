@@ -1,7 +1,6 @@
 import type { ListingCard } from '@/services/guest/listings.server';
 import type { PostCardData } from '@/types/posts/card';
-import { formatNumber } from '@mungini/utils';
-import { postDateTime } from '@/utils/posts/dates';
+import { formatNumber, timeAgo } from '@mungini/utils';
 import { segmentFromCity } from '@/utils/posts/city';
 import { priceLabel } from '@/utils/posts/format';
 import { postSlug } from '@/utils/posts/slug';
@@ -19,7 +18,13 @@ const factOf = (language: string) => (attribute: ListingCard['cardAttributes'][n
   return attribute.unit ? `${value} ${attribute.unit}` : `${value} ${attribute.label.toLowerCase()}`;
 };
 
-export const toPostCards = (items: ListingCard[], city: string, language: string, t: (key: string) => string): PostCardData[] =>
+const postedAgo = (value: string | null | undefined, t: (key: string, options?: { count: number }) => string) => {
+  const ago = timeAgo(value);
+  if (!ago) return '';
+  return ago.unit === 'now' ? t('postedAgo.now') : t(`postedAgo.${ago.unit}`, { count: ago.count });
+};
+
+export const toPostCards = (items: ListingCard[], city: string, language: string, t: (key: string, options?: { count: number }) => string): PostCardData[] =>
   items.map((card) => ({
     id: card.id,
     href: `/${segmentFromCity(city)}/posts/${postSlug(card.title, card.id)}`,
@@ -28,5 +33,5 @@ export const toPostCards = (items: ListingCard[], city: string, language: string
     place: card.regionName ?? '',
     facts: card.cardAttributes.map(factOf(language)).join(' · '),
     coverUrl: card.coverUrl ?? null,
-    posted: postDateTime(card.publishedAt ?? '', city),
+    posted: postedAgo(card.publishedAt, t),
   }));

@@ -29,6 +29,7 @@ export type HomeCategory = {
 export type HomeCopy = {
   perMonth: string;
   priceOnRequest: string;
+  postedAgo: (value: string) => string;
 };
 
 export type SortKey = 'relevance' | 'newest' | 'price_asc' | 'price_desc';

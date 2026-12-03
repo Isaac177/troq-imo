@@ -37,7 +37,7 @@ export const loadListing = async ({ segment, raw, slug, seller }: Input) => {
     narrowed ? getListingFacets(city, scoped, language) : Promise.resolve(initial),
   ]);
   const i18n = createServerI18n(language);
-  const posts = i18n.getFixedT(language, 'guestPosts') as unknown as (key: string) => string;
+  const posts = i18n.getFixedT(language, 'guestPosts') as unknown as (key: string, options?: { count: number }) => string;
   const shell = i18n.getFixedT(language, 'guestShell') as unknown as (key: string) => string;
   const filterText = i18n.getFixedT(language, 'guestFilters') as unknown as (key: string) => string;
 

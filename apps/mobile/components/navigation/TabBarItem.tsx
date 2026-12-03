@@ -22,7 +22,6 @@ export default function TabBarItem({ label, icon: Icon, active, onSelect }: Prop
       className="h-14 flex-1 items-center justify-center gap-0.5"
     >
       <View className="h-7 w-14 items-center justify-center">
-        <Animated.View className="absolute inset-0 rounded-full" style={[{ backgroundColor: item.pillColor }, item.pillStyle]} />
         <Animated.View style={item.iconStyle}>
           <Icon size={20} color={item.iconColor} strokeWidth={active ? 2.4 : 2} />
         </Animated.View>

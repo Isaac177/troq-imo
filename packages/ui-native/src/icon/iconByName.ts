@@ -5,7 +5,7 @@ import {
   HeartPulse, Hotel, House, KeyRound, Lamp, LandPlot, Laptop, Microwave, Monitor, Mouse, PartyPopper, Phone,
   Radio, Refrigerator, Router, Scale, Scissors, ShieldCheck, Ship, Shirt, ShoppingBag, Smartphone, Sofa,
   Sparkles, Speaker, SprayCan, Store, SunMedium, Table, Tablet, Tractor, Truck, Tv, Utensils, Warehouse,
-  WashingMachine, Watch, Wrench, Zap, CalendarClock, Castle, MoonStar, Tag, LayoutGrid, Clock, Heart,
+  WashingMachine, Watch, Wrench, Zap, CalendarClock, Castle, MoonStar, Tag, LayoutGrid, Clock, Heart, MessageCircle,
   type LucideIcon,
 } from 'lucide-react-native';
 
@@ -16,7 +16,7 @@ const icons: Record<string, LucideIcon> = {
   HeartPulse, Hotel, House, KeyRound, Lamp, LandPlot, Laptop, Microwave, Monitor, Mouse, PartyPopper, Phone,
   Radio, Refrigerator, Router, Scale, Scissors, ShieldCheck, Ship, Shirt, ShoppingBag, Smartphone, Sofa,
   Sparkles, Speaker, SprayCan, Store, SunMedium, Table, Tablet, Tractor, Truck, Tv, Utensils, Warehouse,
-  WashingMachine, Watch, Wrench, Zap, CalendarClock, Castle, MoonStar, Tag, LayoutGrid, Clock, Heart,
+  WashingMachine, Watch, Wrench, Zap, CalendarClock, Castle, MoonStar, Tag, LayoutGrid, Clock, Heart, MessageCircle,
 };
 
 export const iconByName = (name: string): LucideIcon => icons[name] ?? Tag;

@@ -30,7 +30,7 @@ export default function HomeList({ view, onOpenPost }: Props) {
             onEndReached={view.loadMore}
             onEndReachedThreshold={0.6}
             showsVerticalScrollIndicator={false}
-            ListHeaderComponent={<CategoryTiles items={view.categories} selected={view.category} onToggle={view.toggleCategory} />}
+            ListHeaderComponent={<CategoryTiles items={view.categories} onOpen={view.openCategory} />}
             ListEmptyComponent={
               view.state === 'loading' ? (
                 <HomeLoading />

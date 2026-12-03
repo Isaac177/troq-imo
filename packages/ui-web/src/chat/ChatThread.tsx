@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import type { PreparedImage } from '../avatar/resizeImage';
 import { Button } from '../button/Button';
 import { EmptyState } from '../display/EmptyState';
@@ -37,8 +37,13 @@ export const ChatThread = ({ bubbles, labels, loading, sending, closed, error, b
         ) : null}
         {loading && bubbles.length === 0 ? <Skeleton shape="line" /> : null}
         {!loading && !error && bubbles.length === 0 ? <EmptyState title={labels.empty} /> : null}
-        {bubbles.map((bubble) => (
-          <ChatBubble key={bubble.id} model={bubble} />
+        {bubbles.map((bubble, index) => (
+          <Fragment key={bubble.id}>
+            {bubble.day !== bubbles[index - 1]?.day ? (
+              <p className="mx-auto my-2 rounded-full bg-muted px-3 py-1 text-micro text-muted-foreground">{bubble.day}</p>
+            ) : null}
+            <ChatBubble model={bubble} />
+          </Fragment>
         ))}
       </div>
       {error ? (

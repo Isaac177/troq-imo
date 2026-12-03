@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
+import { useCardCopy } from '@/hooks/home/useCardCopy';
 import { useCities } from '@/hooks/cities/useCities';
 import { listHomeCategories, listHomeListings } from '@/services/home/home.api';
 import type { CategoryNode, ListingCard } from '@/types/home/home';
 import { useHomeFilters } from '@/hooks/home/useHomeFilters';
 import { toCategoryBranches, toHomeCards, toHomeCategories } from '@/utils/home/cards';
 
-export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void) => {
+export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void, onOpenCategory?: (code: string) => void) => {
   const { client, city, setCity } = useSession();
   const { t, i18n } = useTranslation('guestShell');
   const { t: tPosts } = useTranslation('guestPosts');
@@ -18,8 +19,6 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void) => {
   const { filters } = search;
   const [cityOpen, setCityOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const { t: tFilters } = useTranslation('guestFilters');
   useEffect(() => {
     onCategoriesChange?.(categoriesOpen);
     return () => onCategoriesChange?.(false);
@@ -86,9 +85,8 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void) => {
       .finally(() => setLoadingMore(false));
   }, [client, failed, filters, items.length, language, loading, loadingMore, page, total]);
 
-  const timeZone = cities.find((item) => item.code === city)?.timezone;
-  const copy = useMemo(() => ({ perMonth: tPosts('perMonth'), priceOnRequest: tPosts('priceOnRequest') }), [tPosts]);
-  const cards = useMemo(() => toHomeCards(items, language, timeZone, copy), [items, language, timeZone, copy]);
+  const copy = useCardCopy();
+  const cards = useMemo(() => toHomeCards(items, language, copy), [items, language, copy]);
   const categories = useMemo(() => toHomeCategories(tree), [tree]);
   const categoryBranches = useMemo(() => toCategoryBranches(tree), [tree]);
 
@@ -112,21 +110,14 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void) => {
     cityOpen,
     openCity: () => setCityOpen(true),
     closeCity: () => setCityOpen(false),
-    filtersOpen,
-    openFilters: () => setFiltersOpen(true),
-    closeFilters: () => setFiltersOpen(false),
-    advanced: search.advanced,
-    advancedCount: search.advancedCount,
-    applyAdvanced: search.applyAdvanced,
     categoriesOpen,
     openCategories: () => setCategoriesOpen(true),
     closeCategories: () => setCategoriesOpen(false),
     categoryBranches,
-    category: search.category,
-    toggleCategory: search.toggleCategory,
+    openCategory: (code: string) => onOpenCategory?.(code),
     pickCategory: (code: string | null) => {
       setCategoriesOpen(false);
-      search.selectCategory(code);
+      if (code) onOpenCategory?.(code);
     },
     draft: search.draft,
     setDraft: search.setDraft,
@@ -137,7 +128,6 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void) => {
       heading: t('homeHeading'),
       empty: search.filtered ? t('emptyCategory') : t('emptyHome'),
       allCategories: t('allCategories'),
-      filters: tFilters('title'),
       back: tCommon('back'),
       searchPlaceholder: t('searchPlaceholder'),
       find: t('find'),

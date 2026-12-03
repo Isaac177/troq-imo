@@ -41,6 +41,7 @@ export const mobile = {
     themeLight: 'Light',
     themeDark: 'Dark',
     details: 'Your details',
+    manage: 'Manage account',
     editProfile: 'Edit profile',
     guestTitle: 'Your Mungini account',
     city: 'City',
@@ -51,12 +52,13 @@ export const mobile = {
     empty: 'Listings you open will show up here.',
   },
   categories: {
+    subcategories: 'Subcategories',
     allIn: 'All in {{name}}',
     showAll: 'All listings',
   },
   messages: {
     title: 'Messages',
-    unavailable: "Messages are not available in the app yet. Use the website to read and send messages.",
+    contact: 'Message',
   },
   recordNumber: {
     label: 'Reference',

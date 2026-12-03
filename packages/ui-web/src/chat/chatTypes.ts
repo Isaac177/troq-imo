@@ -8,6 +8,7 @@ export type ChatBubbleModel = {
   name?: string | null;
   body: string;
   time: string;
+  day: string;
 };
 
 export type ChatListItem = {

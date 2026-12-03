@@ -43,6 +43,7 @@ export const mobile = {
     themeLight: 'Clair',
     themeDark: 'Sombre',
     details: 'Vos informations',
+    manage: 'Gérer le compte',
     editProfile: 'Modifier le profil',
     guestTitle: 'Votre compte Mungini',
     city: 'Ville',
@@ -53,12 +54,13 @@ export const mobile = {
     empty: 'Les annonces que vous ouvrez apparaîtront ici.',
   },
   categories: {
+    subcategories: 'Sous-catégories',
     allIn: 'Tout dans {{name}}',
     showAll: 'Toutes les annonces',
   },
   messages: {
     title: 'Messages',
-    unavailable: "Les messages ne sont pas encore disponibles dans l'application. Utilisez le site web pour lire et envoyer des messages.",
+    contact: 'Écrire',
   },
   recordNumber: {
     label: 'Référence',

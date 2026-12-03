@@ -12,9 +12,10 @@ type Props = {
   listingId: string;
   onClose: () => void;
   onOpenSeller: (id: string) => void;
+  onOpenChat: (id: string) => void;
 };
 
-export default function PostScreen({ listingId, onClose, onOpenSeller }: Props) {
+export default function PostScreen({ listingId, onClose, onOpenSeller, onOpenChat }: Props) {
   const screen = usePostScreen(listingId, onClose);
   const colors = useNativeTheme();
   const share = usePostShare(screen.view?.title ?? '', screen.view?.shareUrl ?? '');
@@ -26,7 +27,7 @@ export default function PostScreen({ listingId, onClose, onOpenSeller }: Props) 
         {screen.state === 'ready' && screen.view ? (
           <>
             <PostBody post={screen.view} labels={screen.labels} onOpenSeller={onOpenSeller} />
-            <PostContactBar listingId={screen.view.id} mask={screen.view.contactMask} title={screen.view.title} />
+            <PostContactBar listingId={screen.view.id} mask={screen.view.contactMask} title={screen.view.title} onOpenChat={onOpenChat} />
           </>
         ) : screen.state === 'error' ? (
           <HomeMessage icon="CircleDot" text={screen.labels.error} actionLabel={screen.labels.retry} onAction={screen.retry} />

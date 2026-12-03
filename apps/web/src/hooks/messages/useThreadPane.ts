@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useChatSafety, useChatThread, type ChatMessage } from '@mungini/hooks';
 import { buildChatSafetyLabels, toast, type ChatBubbleModel, type ChatThreadLabels } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
-import { formatDateTime } from '@mungini/utils';
+import { formatChatDay, formatTime } from '@mungini/utils';
 import { useChatCopy } from '@/hooks/messages/useChatCopy';
 import { useGuestChatApi } from '@/hooks/messages/useGuestChatApi';
 import { cityTimeZone } from '@/utils/posts/dates';
@@ -22,6 +22,8 @@ export const useThreadPane = (conversationId: string | null, onActivity?: () => 
     dismissReported();
   }, [reported, dismissReported, t]);
 
+  const dayLabels = useMemo(() => ({ today: t('today'), yesterday: t('yesterday') }), [t]);
+
   const bubbles = useMemo<ChatBubbleModel[]>(
     () =>
       thread.messages.map((message: ChatMessage) => ({
@@ -33,9 +35,10 @@ export const useThreadPane = (conversationId: string | null, onActivity?: () => 
         support: message.senderSide === 'STAFF',
         name: message.senderSide === 'STAFF' ? t('support') : message.senderName,
         body: message.body,
-        time: formatDateTime(message.createdAt, zone),
+        time: formatTime(message.createdAt, zone),
+        day: formatChatDay(message.createdAt, zone, dayLabels),
       })),
-    [thread.messages, zone, t],
+    [thread.messages, zone, t, dayLabels],
   );
 
   const labels: ChatThreadLabels = {

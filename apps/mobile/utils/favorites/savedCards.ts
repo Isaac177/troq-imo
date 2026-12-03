@@ -1,9 +1,8 @@
-import { formatDateTime, formatNumber } from '@mungini/utils';
+import { formatNumber } from '@mungini/utils';
 import type { HomeCard, HomeCopy } from '@/types/home/home';
 import type { ListingDetail } from '@/types/post/post';
 import { priceText } from '@/utils/home/cards';
 
-const defaultTimeZone = 'Africa/Lubumbashi';
 const factLimit = 3;
 
 const factText = (attribute: ListingDetail['attributes'][number], language: string) => {
@@ -18,7 +17,7 @@ const factText = (attribute: ListingDetail['attributes'][number], language: stri
   return typeof raw === 'string' ? raw : '';
 };
 
-export const toSavedCard = (post: ListingDetail, language: string, timeZone: string | undefined, copy: HomeCopy): HomeCard => {
+export const toSavedCard = (post: ListingDetail, language: string, copy: HomeCopy): HomeCard => {
   const cover = [...post.photos].sort((a, b) => a.position - b.position)[0];
   return {
     id: post.id,
@@ -32,6 +31,6 @@ export const toSavedCard = (post: ListingDetail, language: string, timeZone: str
       .slice(0, factLimit)
       .join(' · '),
     coverUrl: cover?.url ?? null,
-    posted: post.publishedAt ? formatDateTime(post.publishedAt, timeZone ?? defaultTimeZone) : '',
+    posted: post.publishedAt ? copy.postedAgo(post.publishedAt) : '',
   };
 };

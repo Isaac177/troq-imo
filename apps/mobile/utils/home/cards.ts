@@ -1,9 +1,7 @@
-import { formatCdf, formatDateTime, formatNumber } from '@mungini/utils';
+import { formatCdf, formatNumber } from '@mungini/utils';
 import type { CategoryBranch, CategoryNode, CategoryOption, HomeCard, HomeCategory, HomeCopy, ListingCard } from '@/types/home/home';
 
 type Attribute = ListingCard['cardAttributes'][number];
-
-const defaultTimeZone = 'Africa/Lubumbashi';
 
 const attributeValue = (attribute: Attribute, language: string) => {
   if (typeof attribute.value === 'boolean') return attribute.label;
@@ -20,13 +18,13 @@ const attributeFact = (language: string) => (attribute: Attribute) => {
   return attribute.unit ? `${value} ${attribute.unit}` : `${value} ${attribute.label.toLowerCase()}`;
 };
 
-export const priceText = (price: ListingCard['price'], language: string, copy: HomeCopy) => {
+export const priceText = (price: ListingCard['price'], language: string, copy: Pick<HomeCopy, 'perMonth' | 'priceOnRequest'>) => {
   if (price.model === 'ON_REQUEST' || price.cdf === null || price.cdf === undefined) return copy.priceOnRequest;
   const amount = formatCdf(price.cdf, language, 0);
   return price.period === 'MONTH' ? `${amount} ${copy.perMonth}` : amount;
 };
 
-export const toHomeCards = (items: ListingCard[], language: string, timeZone: string | undefined, copy: HomeCopy): HomeCard[] =>
+export const toHomeCards = (items: ListingCard[], language: string, copy: HomeCopy): HomeCard[] =>
   items.map((card) => ({
     id: card.id,
     title: card.title,
@@ -34,7 +32,7 @@ export const toHomeCards = (items: ListingCard[], language: string, timeZone: st
     place: card.regionName ?? '',
     facts: card.cardAttributes.map(attributeFact(language)).join(' · '),
     coverUrl: card.coverUrl ?? null,
-    posted: card.publishedAt ? formatDateTime(card.publishedAt, timeZone ?? defaultTimeZone) : '',
+    posted: card.publishedAt ? copy.postedAgo(card.publishedAt) : '',
   }));
 
 export const toHomeCategories = (tree: CategoryNode[]): HomeCategory[] =>

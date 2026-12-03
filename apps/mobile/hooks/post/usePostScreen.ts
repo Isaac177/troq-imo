@@ -71,6 +71,8 @@ export const usePostScreen = (listingId: string, onClose: () => void) => {
       retry: tCommon('retry'),
       error: tPosts('error'),
       noPhotos: t('noPhotos'),
+      gallery: t('gallery'),
+      close: t('close'),
       photoCounter: (current: number, total: number) => t('photoCounter', { current, total }),
       posted: t('postedOn'),
       validUntil: t('validUntil'),

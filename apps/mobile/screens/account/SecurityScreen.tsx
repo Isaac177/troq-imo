@@ -1,0 +1,35 @@
+import { ScrollView, View } from 'react-native';
+import { Text } from '@mungini/ui-native';
+import ContactForm from '@/components/account/sections/ContactForm';
+import PasswordForm from '@/components/account/sections/PasswordForm';
+import SectionFrame from '@/components/account/sections/SectionFrame';
+import SettingsGroup from '@/components/account/SettingsGroup';
+import { useSecurityScreen } from '@/hooks/account/useSecurityScreen';
+import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
+
+export default function SecurityScreen({ onClose }: { onClose: () => void }) {
+  const view = useSecurityScreen();
+  const scroll = useScrollHeader();
+
+  return (
+    <SectionFrame title={view.labels.title} backLabel={view.labels.back} scrollY={scroll.scrollY} onClose={onClose}>
+      <ScrollView onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-5 pb-8">
+        <View className="gap-1 px-4 pt-2">
+          <Text variant="title">{view.labels.title}</Text>
+          <Text variant="body" color="muted">
+            {view.labels.hint}
+          </Text>
+        </View>
+        <SettingsGroup title={view.labels.emailTitle}>
+          <ContactForm view={view.email} />
+        </SettingsGroup>
+        <SettingsGroup title={view.labels.phoneTitle}>
+          <ContactForm view={view.phone} />
+        </SettingsGroup>
+        <SettingsGroup title={view.labels.passwordTitle}>
+          <PasswordForm view={view.password} showLabel={view.labels.show} hideLabel={view.labels.hide} />
+        </SettingsGroup>
+      </ScrollView>
+    </SectionFrame>
+  );
+}

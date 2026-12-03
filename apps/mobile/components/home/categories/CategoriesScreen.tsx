@@ -23,15 +23,15 @@ export default function CategoriesScreen({ view }: Props) {
     >
       <CategoriesHeader title={screen.title} backLabel={screen.backLabel} onBack={view.closeCategories} />
       <ScrollView className="flex-1" contentContainerClassName="gap-6 px-4 pt-3" contentContainerStyle={{ paddingBottom: screen.bottomInset + 24 }}>
-        <CategoryShowAll label={screen.showAllLabel} selected={view.category === null} onPress={() => view.pickCategory(null)} />
+        <CategoryShowAll label={screen.showAllLabel} selected={false} onPress={() => view.pickCategory(null)} />
         {screen.sections.map((section) => (
-          <CategorySection key={section.code} section={section} selected={view.category} onPick={view.pickCategory} onOpen={screen.openSectionCode} />
+          <CategorySection key={section.code} section={section} selected={null} onPick={view.pickCategory} onOpen={screen.openSectionCode} />
         ))}
       </ScrollView>
       <CategorySectionSheet
         section={screen.openSection}
         open={screen.sheetOpen}
-        selected={view.category}
+        selected={null}
         closeLabel={screen.closeLabel}
         onClose={screen.closeSection}
         onPick={view.pickCategory}

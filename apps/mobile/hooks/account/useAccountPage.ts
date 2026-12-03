@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
-import { useNativeTheme } from '@mungini/ui-native';
+import { Bell, Heart, ShieldAlert, ShieldCheck, useNativeTheme } from '@mungini/ui-native';
 import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { useAccountPreferences } from '@/hooks/account/useAccountPreferences';
 import { useAccountScreen } from '@/hooks/account/useAccountScreen';
@@ -17,6 +17,7 @@ export const useAccountPage = () => {
   const { t } = useTranslation('mobile');
   const { t: tGuest } = useTranslation('guestAuth');
   const { t: tCommon } = useTranslation('common');
+  const { t: tAccount } = useTranslation('guestAccount');
   const colors = useNativeTheme();
   const [editOpen, setEditOpen] = useState(false);
   const user = profile.user;
@@ -35,7 +36,14 @@ export const useAccountPage = () => {
     closeEdit: () => setEditOpen(false),
     openLogin: () => gate.open({ kind: 'account', tab: 'login' }),
     openRegister: () => gate.open({ kind: 'account', tab: 'register' }),
+    sections: [
+      { kind: 'following' as const, label: tAccount('tabs.following'), icon: Heart },
+      { kind: 'security' as const, label: tAccount('tabs.security'), icon: ShieldCheck },
+      { kind: 'invitations' as const, label: tAccount('tabs.invitations'), icon: Bell },
+      { kind: 'privacy' as const, label: tAccount('tabs.privacy'), icon: ShieldAlert },
+    ],
     labels: {
+      manage: t('account.manage'),
       title: t('account.title'),
       guestTitle: t('account.guestTitle'),
       guestText: t('account.signedOut'),

@@ -5,7 +5,7 @@ import type { ChatListItem } from '@mungini/ui-web';
 import { useDebouncedValue } from '@mungini/ui-web';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatDateTime } from '@mungini/utils';
+import { formatChatStamp } from '@mungini/utils';
 import { useChatCopy } from '@/hooks/messages/useChatCopy';
 import { useGuestChatApi } from '@/hooks/messages/useGuestChatApi';
 import { cityTimeZone } from '@/utils/posts/dates';
@@ -38,7 +38,7 @@ export const useMessagesView = () => {
           title: support ? t('support') : item.ownerName || t(`kinds.${item.kind}`),
           subtitle: support ? '' : subject || t(`kinds.${item.kind}`),
           preview: item.lastBody ?? '',
-          time: formatDateTime(item.lastAt, zone),
+          time: formatChatStamp(item.lastAt, zone, { today: t('today'), yesterday: t('yesterday') }),
           unread: item.unreadCount,
           closed: item.status === 'CLOSED',
           badge: item.status === 'CLOSED' ? t('closedBadge') : undefined,

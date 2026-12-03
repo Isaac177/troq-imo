@@ -7,6 +7,7 @@ const variants = {
   primary: { box: 'bg-primary', text: 'onPrimary' },
   outline: { box: 'border border-border bg-card', text: 'default' },
   ghost: { box: 'bg-transparent', text: 'primary' },
+  destructive: { box: 'bg-destructive', text: 'onPrimary' },
 } as const;
 
 export type ButtonProps = {

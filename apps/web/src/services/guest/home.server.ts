@@ -10,7 +10,7 @@ export const loadHome = async (rawPage: string | undefined) => {
   const page = Math.max(1, Math.floor(Number(rawPage)) || 1);
   const [city, language] = await Promise.all([currentCity(), currentLanguage()]);
   const i18n = createServerI18n(language);
-  const posts = i18n.getFixedT(language, 'guestPosts') as unknown as (key: string) => string;
+  const posts = i18n.getFixedT(language, 'guestPosts') as unknown as (key: string, options?: { count: number }) => string;
   const shell = i18n.getFixedT(language, 'guestShell') as unknown as (key: string) => string;
   const [tree, result] = await Promise.all([getCategoryTree(city, language), listListings(city, {}, page, PAGE_SIZE, language)]);
   return {

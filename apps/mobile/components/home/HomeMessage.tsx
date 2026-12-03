@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Button, iconByName, Text } from '@mungini/ui-native';
+import { Button, iconByName, Text, type LucideIcon } from '@mungini/ui-native';
 import { useHomeMessage } from '@/hooks/home/useHomeMessage';
 
 type Props = {
@@ -7,9 +7,10 @@ type Props = {
   text: string;
   actionLabel?: string;
   onAction?: () => void;
+  actionIcon?: LucideIcon;
 };
 
-export default function HomeMessage({ icon, text, actionLabel, onAction }: Props) {
+export default function HomeMessage({ icon, text, actionLabel, onAction, actionIcon }: Props) {
   const message = useHomeMessage();
   const Icon = iconByName(icon);
 
@@ -19,7 +20,7 @@ export default function HomeMessage({ icon, text, actionLabel, onAction }: Props
       <Text color="muted" className="text-center">
         {text}
       </Text>
-      {actionLabel && onAction ? <Button label={actionLabel} variant="outline" onPress={onAction} /> : null}
+      {actionLabel && onAction ? <Button label={actionLabel} icon={actionIcon} variant="outline" onPress={onAction} /> : null}
     </View>
   );
 }

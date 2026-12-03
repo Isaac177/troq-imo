@@ -5,11 +5,10 @@ import type { HomeCategory } from '@/types/home/home';
 
 type Props = {
   items: HomeCategory[];
-  selected: string | null;
-  onToggle: (code: string) => void;
+  onOpen: (code: string) => void;
 };
 
-export default function CategoryTiles({ items, selected, onToggle }: Props) {
+export default function CategoryTiles({ items, onOpen }: Props) {
   const tiles = useCategoryTiles(items);
 
   if (items.length === 0) return null;
@@ -19,7 +18,7 @@ export default function CategoryTiles({ items, selected, onToggle }: Props) {
       {tiles.columns.map((column) => (
         <View key={column[0]?.code} className="gap-2">
           {column.map((item) => (
-            <CategoryTile key={item.code} item={item} selected={item.code === selected} onPress={() => onToggle(item.code)} />
+            <CategoryTile key={item.code} item={item} onPress={() => onOpen(item.code)} />
           ))}
         </View>
       ))}

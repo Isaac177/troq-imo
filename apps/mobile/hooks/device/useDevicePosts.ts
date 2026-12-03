@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useCities } from '@/hooks/cities/useCities';
+import { useCardCopy } from '@/hooks/home/useCardCopy';
 import { useDevice } from '@/hooks/device/useDevice';
 import { devicePostsPageSize, loadDevicePosts } from '@/services/device/devicePosts.api';
 import type { DevicePostSource } from '@/types/device/device';
@@ -9,13 +9,12 @@ import type { ListingDetail } from '@/types/post/post';
 import { toSavedCard } from '@/utils/favorites/savedCards';
 
 export const useDevicePosts = (source: DevicePostSource) => {
-  const { client, city } = useSession();
+  const { client } = useSession();
   const { deviceId } = useDevice();
   const { t, i18n } = useTranslation('mobile');
   const { t: tShell } = useTranslation('guestShell');
   const { t: tPosts } = useTranslation('guestPosts');
   const { t: tCommon } = useTranslation('common');
-  const { cities } = useCities(client);
   const language = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const [posts, setPosts] = useState<ListingDetail[]>([]);
   const [total, setTotal] = useState(0);
@@ -70,9 +69,8 @@ export const useDevicePosts = (source: DevicePostSource) => {
       .finally(() => setLoadingMore(false));
   }, [client, deviceId, failed, language, source, loading, loadingMore, page, total]);
 
-  const timeZone = cities.find((item) => item.code === city)?.timezone;
-  const copy = useMemo(() => ({ perMonth: tPosts('perMonth'), priceOnRequest: tPosts('priceOnRequest') }), [tPosts]);
-  const cards = useMemo(() => posts.map((post) => toSavedCard(post, language, timeZone, copy)), [posts, language, timeZone, copy]);
+  const copy = useCardCopy();
+  const cards = useMemo(() => posts.map((post) => toSavedCard(post, language, copy)), [posts, language, copy]);
   const state = failed ? 'error' : loading || !deviceId ? 'loading' : cards.length === 0 ? 'empty' : 'ready';
 
   return {

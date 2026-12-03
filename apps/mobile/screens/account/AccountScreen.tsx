@@ -8,13 +8,15 @@ import SettingsRow from '@/components/account/SettingsRow';
 import LargeTitle from '@/components/navigation/LargeTitle';
 import ScreenHeader from '@/components/navigation/ScreenHeader';
 import { useAccountPage } from '@/hooks/account/useAccountPage';
+import type { AccountSection } from '@/types/account/sections';
 import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
 
 type Props = {
   onOpenNotifications: () => void;
+  onOpenSection: (kind: AccountSection) => void;
 };
 
-export default function AccountScreen({ onOpenNotifications }: Props) {
+export default function AccountScreen({ onOpenNotifications, onOpenSection }: Props) {
   const view = useAccountPage();
   const scroll = useScrollHeader();
   const { preferences, profile } = view;
@@ -31,6 +33,13 @@ export default function AccountScreen({ onOpenNotifications }: Props) {
               <SettingsRow key={fact.key} label={fact.label} value={fact.value} muted={fact.missing} />
             ))}
             <SettingsRow label={view.labels.editProfile} icon={Pencil} onPress={view.openEdit} />
+          </SettingsGroup>
+        ) : null}
+        {view.signedIn ? (
+          <SettingsGroup title={view.labels.manage}>
+            {view.sections.map((section) => (
+              <SettingsRow key={section.kind} label={section.label} icon={section.icon} onPress={() => onOpenSection(section.kind)} />
+            ))}
           </SettingsGroup>
         ) : null}
         <SettingsGroup title={preferences.labels.preferences}>

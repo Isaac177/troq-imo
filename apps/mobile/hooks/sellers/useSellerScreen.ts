@@ -3,6 +3,7 @@ import { BackHandler } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { formatDay, formatNumber } from '@mungini/utils';
+import { useCardCopy } from '@/hooks/home/useCardCopy';
 import { useCities } from '@/hooks/cities/useCities';
 import { useSellerFollow } from '@/hooks/sellers/useSellerFollow';
 import { getSellerProfile, listSellerListings, sellerPageSize } from '@/services/sellers/sellers.api';
@@ -15,7 +16,6 @@ const defaultTimeZone = 'Africa/Lubumbashi';
 export const useSellerScreen = (sellerId: string, onClose: () => void) => {
   const { client, city } = useSession();
   const { t, i18n } = useTranslation('guestSeller');
-  const { t: tPosts } = useTranslation('guestPosts');
   const { t: tShell } = useTranslation('guestShell');
   const { t: tCommon } = useTranslation('common');
   const { cities } = useCities(client);
@@ -72,8 +72,8 @@ export const useSellerScreen = (sellerId: string, onClose: () => void) => {
   }, [client, language, loadingMore, page, profile, sellerId, total]);
 
   const timeZone = cities.find((item) => item.code === city)?.timezone ?? defaultTimeZone;
-  const copy = useMemo(() => ({ perMonth: tPosts('perMonth'), priceOnRequest: tPosts('priceOnRequest') }), [tPosts]);
-  const cards = useMemo(() => toHomeCards(items, language, timeZone, copy), [items, language, timeZone, copy]);
+  const copy = useCardCopy();
+  const cards = useMemo(() => toHomeCards(items, language, copy), [items, language, copy]);
 
   return {
     state: failed ? ('error' as const) : profile ? ('ready' as const) : ('loading' as const),
@@ -86,7 +86,7 @@ export const useSellerScreen = (sellerId: string, onClose: () => void) => {
     header: profile
       ? {
           name: profile.displayName,
-          kind: t(`kinds.${profile.kind}`),
+          kind: profile.kind === 'BUSINESS' ? t('kinds.BUSINESS') : t('kinds.INDIVIDUAL'),
           verified: profile.verified,
           since: formatDay(profile.memberSince, timeZone),
           live: formatNumber(profile.liveOffers, language),

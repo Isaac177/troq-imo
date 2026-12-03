@@ -4,6 +4,8 @@ export { addDays, compareIsoDay, pad2, parseDisplayDay, parseIsoDay, toIsoDay } 
 export type { DayParts } from './src/date/dayParts';
 export { formatDateTime, formatDay, formatIsoDay, zonedWallClock } from './src/date/formatDay';
 export { wallClockToIso } from './src/date/zonedInstant';
+export { calendarDaysAgo, formatChatDay, formatChatStamp, formatTime, timeAgo } from './src/date/relative';
+export type { Ago, AgoUnit, DayLabels } from './src/date/relative';
 export { displayAmount, normalizeAmountText, separatorsOf } from './src/catalog/amountText';
 export type { NumberSeparators } from './src/catalog/amountText';
 export type { Translate, TranslateParams } from './src/catalog/translate';

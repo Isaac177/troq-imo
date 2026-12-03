@@ -2,19 +2,26 @@ import { View } from 'react-native';
 import { Button, PickerField, Sheet, TextField } from '@mungini/ui-native';
 import ChoiceChips from '@/components/home/filters/ChoiceChips';
 import FilterSection from '@/components/home/filters/FilterSection';
-import type { HomeScreenView } from '@/hooks/home/useHomeScreen';
+import type { AdvancedFilters } from '@/types/home/home';
 import { useFiltersSheet } from '@/hooks/home/useFiltersSheet';
 
-export default function FiltersSheet({ view }: { view: HomeScreenView }) {
-  const sheet = useFiltersSheet({ open: view.filtersOpen, applied: view.advanced, onApply: view.applyAdvanced, onClose: view.closeFilters });
+type Props = {
+  open: boolean;
+  applied: AdvancedFilters;
+  onApply: (filters: AdvancedFilters) => void;
+  onClose: () => void;
+};
+
+export default function FiltersSheet({ open, applied, onApply, onClose }: Props) {
+  const sheet = useFiltersSheet({ open, applied, onApply, onClose });
   const { draft, labels } = sheet;
 
   return (
     <Sheet
-      visible={view.filtersOpen}
+      visible={open}
       title={labels.title}
       closeLabel={labels.close}
-      onClose={view.closeFilters}
+      onClose={onClose}
       footer={
         <View className="flex-row gap-2">
           <View className="flex-1">

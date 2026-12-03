@@ -6,21 +6,19 @@ import type { HomeCategory } from '@/types/home/home';
 
 type Props = {
   item: HomeCategory;
-  selected: boolean;
   onPress: () => void;
 };
 
-export default function CategoryTile({ item, selected, onPress }: Props) {
+export default function CategoryTile({ item, onPress }: Props) {
   const tile = useCategoryTile();
   const Icon = iconByName(item.icon);
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected }}
       accessibilityLabel={item.name}
       onPress={onPress}
-      className={`h-[60px] w-[148px] overflow-hidden rounded-card px-3 py-2.5 duration-200 active:opacity-80 ${selected ? 'bg-accent' : 'bg-muted'}`}
+      className="h-[60px] w-[148px] overflow-hidden rounded-card bg-muted px-3 py-2.5 duration-200 active:opacity-80"
     >
       <TileGlow />
       <Text variant="bodyMedium" color="identity" numberOfLines={2} className="max-w-[64%]">

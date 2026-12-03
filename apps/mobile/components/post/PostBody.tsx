@@ -19,7 +19,7 @@ type Props = {
 export default function PostBody({ post, labels, onOpenSeller }: Props) {
   return (
     <ScrollView className="flex-1" showsVerticalScrollIndicator={false} contentContainerClassName="pb-8">
-      <PostGallery photos={post.photos} empty={labels.noPhotos} counter={labels.photoCounter} />
+      <PostGallery photos={post.photos} empty={labels.noPhotos} counter={labels.photoCounter} galleryLabel={labels.gallery} closeLabel={labels.close} />
       <View className="gap-4 px-4 pt-4">
         <PostSummary post={post} labels={labels} />
         <PostSeller title={labels.seller} name={post.sellerName} since={post.sellerSince} sinceLabel={labels.memberSince} hint={labels.viewProfile} onPress={() => onOpenSeller(post.sellerId)} />

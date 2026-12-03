@@ -1,4 +1,3 @@
-import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export type ScreenEdge = 'top' | 'bottom';
@@ -15,6 +14,6 @@ export const useScreen = ({ edges }: UseScreenOptions) => {
       paddingTop: edges.includes('top') ? insets.top : 0,
       paddingBottom: edges.includes('bottom') ? insets.bottom : 0,
     },
-    keyboardBehavior: Platform.OS === 'ios' ? ('padding' as const) : undefined,
+    keyboardBehavior: 'padding' as const,
   };
 };
