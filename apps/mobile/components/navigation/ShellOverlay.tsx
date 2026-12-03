@@ -10,6 +10,7 @@ import PostEditorScreen from '@/screens/host/PostEditorScreen';
 import PostScreen from '@/components/post/PostScreen';
 import PrivacyScreen from '@/screens/account/PrivacyScreen';
 import SecurityScreen from '@/screens/account/SecurityScreen';
+import SearchScreen from '@/screens/search/SearchScreen';
 import SellerScreen from '@/screens/sellers/SellerScreen';
 import type { AppShellView } from '@/hooks/navigation/useAppShell';
 import type { ShellRoute } from '@/types/navigation/routes';
@@ -23,6 +24,8 @@ export default function ShellOverlay({ shell, route, index }: Props) {
   switch (route.kind) {
     case 'post':
       return <PostScreen key={key} listingId={route.id} onClose={shell.closeTop} onOpenSeller={shell.openSeller} onOpenChat={shell.openChat} />;
+    case 'search':
+      return <SearchScreen key={key} onClose={shell.closeTop} onOpenPost={shell.openPost} />;
     case 'category':
       return <CategoryScreen key={key} code={route.id} onClose={shell.closeTop} onOpenPost={shell.openPost} onOpenCategory={shell.openCategory} />;
     case 'seller':

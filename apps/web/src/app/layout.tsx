@@ -15,7 +15,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: createServerI18n('en').t('appName'),
+  title: createServerI18n('fr').t('appName'),
 };
 
 type RootLayoutProps = {

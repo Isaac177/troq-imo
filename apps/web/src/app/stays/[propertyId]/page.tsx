@@ -18,7 +18,7 @@ export default async function StayPage({ params, searchParams }: StayProps) {
   const { propertyId } = await params;
   const { city: requestedCity } = await searchParams;
   const city = requestedCity === 'KIN' ? 'KIN' : 'GOMA';
-  const language = (await cookies()).get('mungini-language')?.value === 'fr' ? 'fr' : 'en';
+  const language = (await cookies()).get('mungini-language')?.value === 'en' ? 'en' : 'fr';
   const i18n = createServerI18n(language);
   const t = i18n.getFixedT(language, 'guest') as unknown as (key: string) => string;
   const stay = await getStay(city, propertyId, language);

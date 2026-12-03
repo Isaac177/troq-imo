@@ -55,6 +55,7 @@ export const useAppShell = () => {
     stack,
     openPost: (id: string) => setStack((current) => [...current, { kind: 'post', id }]),
     openSeller: (id: string) => setStack((current) => [...current, { kind: 'seller', id }]),
+    openSearch: () => setStack((current) => (current.some((route) => route.kind === 'search') ? current : [...current, { kind: 'search', id: 'search' }])),
     openCategory: (code: string) => setStack((current) => [...current, { kind: 'category', id: code }]),
     openSection: (kind: AccountSection) => setStack((current) => [...current, { kind, id: kind }]),
     posting,

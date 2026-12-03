@@ -20,7 +20,7 @@ import { postIdFromSlug, postSlug } from '@/utils/posts/slug';
 
 type Props = { params: Promise<{ city: string; slug: string }> };
 
-const languageOf = async () => ((await cookies()).get('mungini-language')?.value === 'fr' ? 'fr' : 'en');
+const languageOf = async () => ((await cookies()).get('mungini-language')?.value === 'en' ? 'en' : 'fr');
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city: segment, slug } = await params;

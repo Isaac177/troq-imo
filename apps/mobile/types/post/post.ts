@@ -6,7 +6,9 @@ export type PostFact = { key: string; label: string; value: string; icon: string
 
 export type PostPhoto = { id: string; url: string; alt: string };
 
-export type PostGroup = { name: string; items: { code: string; name: string; icon: string | null }[] };
+export type PostGroupItem = { code: string; label: string; value: string | null; chips: string[]; icon: string | null };
+
+export type PostGroup = { name: string; items: PostGroupItem[] };
 
 export type PostCopy = {
   perMonth: string;

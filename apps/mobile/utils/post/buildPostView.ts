@@ -27,7 +27,16 @@ export const buildPostView = ({ post, language, city, timeZone, copy }: Input, y
       name: group.label,
       items: post.attributes
         .filter((attribute) => attribute.groupKey === group.key && !attribute.fact)
-        .map((attribute) => ({ code: attribute.key, name: attribute.display ? `${attribute.label}: ${attribute.display}` : attribute.label, icon: attributeIcon(attribute.key) })),
+        .map((attribute) => {
+          const list = Array.isArray(attribute.value);
+          return {
+            code: attribute.key,
+            label: attribute.label,
+            value: attribute.display && !list ? attribute.display : null,
+            chips: list && attribute.display ? attribute.display.split(', ').filter(Boolean) : [],
+            icon: attributeIcon(attribute.key),
+          };
+        }),
     }))
     .filter((group) => group.items.length > 0);
 

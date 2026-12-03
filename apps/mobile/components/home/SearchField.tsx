@@ -1,44 +1,32 @@
-import { Pressable, TextInput, View } from 'react-native';
-import { Search } from '@mungini/ui-native';
+import { Pressable, View } from 'react-native';
+import { Search, Text } from '@mungini/ui-native';
 import { useSearchField } from '@/hooks/home/useSearchField';
 
 type Props = {
-  value: string;
   placeholder: string;
   findLabel: string;
-  onChange: (value: string) => void;
-  onSubmit: () => void;
+  onPress: () => void;
 };
 
-export default function SearchField({ value, placeholder, findLabel, onChange, onSubmit }: Props) {
+export default function SearchField({ placeholder, findLabel, onPress }: Props) {
   const field = useSearchField();
 
   return (
-    <View className="h-12 flex-1 flex-row overflow-hidden rounded-2xl border-2 border-primary bg-primary">
+    <Pressable
+      accessibilityRole="search"
+      accessibilityLabel={placeholder}
+      onPress={onPress}
+      className="h-12 flex-1 flex-row overflow-hidden rounded-2xl border-2 border-primary bg-primary duration-200 active:opacity-90"
+    >
       <View className="min-w-0 flex-1 flex-row items-center rounded-2xl bg-background pl-2.5">
         <Search size={15} color={field.iconColor} />
-        <TextInput
-          value={value}
-          onChangeText={onChange}
-          onSubmitEditing={onSubmit}
-          placeholder={placeholder}
-          placeholderTextColor={field.placeholderColor}
-          accessibilityLabel={placeholder}
-          returnKeyType="search"
-          autoCorrect={false}
-          autoCapitalize="none"
-          numberOfLines={1}
-          className="h-full min-w-0 flex-1 px-2 py-0 text-body leading-none font-jakarta-regular text-foreground"
-        />
+        <Text color="muted" numberOfLines={1} className="min-w-0 flex-1 px-2">
+          {placeholder}
+        </Text>
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={findLabel}
-        onPress={onSubmit}
-        className="items-center justify-center px-3.5 duration-200 active:opacity-80"
-      >
+      <View accessibilityLabel={findLabel} className="items-center justify-center px-3.5">
         <Search size={16} color={field.onPrimary} />
-      </Pressable>
-    </View>
+      </View>
+    </Pressable>
   );
 }

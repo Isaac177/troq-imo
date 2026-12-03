@@ -18,7 +18,7 @@ export default function AppShell() {
 
   return (
     <View className="flex-1 bg-background">
-      {shell.tab === 'home' ? <HomeScreen onOpenNotifications={shell.openNotifications} onOpenMessages={shell.openMessages} messagesLabel={shell.messagesLabel} onCategoriesChange={shell.setCategoriesOpen} onOpenPost={shell.openPost} onOpenCategory={shell.openCategory} /> : null}
+      {shell.tab === 'home' ? <HomeScreen onOpenNotifications={shell.openNotifications} onOpenMessages={shell.openMessages} messagesLabel={shell.messagesLabel} onCategoriesChange={shell.setCategoriesOpen} onOpenPost={shell.openPost} onOpenCategory={shell.openCategory} onOpenSearch={shell.openSearch} /> : null}
       {shell.needsLogin ? <SignInScreen kind={shell.promptKind} title={shell.title} onOpenNotifications={shell.tab === 'notifications' ? undefined : shell.openNotifications} /> : null}
       {shell.tab === 'recent' ? <DevicePostsScreen source="views" onOpenPost={shell.openPost} onOpenNotifications={shell.openNotifications} /> : null}
       {shell.tab === 'saved' ? <DevicePostsScreen source="favorites" onOpenPost={shell.openPost} onOpenNotifications={shell.openNotifications} /> : null}

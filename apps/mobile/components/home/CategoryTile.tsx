@@ -7,9 +7,10 @@ import type { HomeCategory } from '@/types/home/home';
 type Props = {
   item: HomeCategory;
   onPress: () => void;
+  active?: boolean;
 };
 
-export default function CategoryTile({ item, onPress }: Props) {
+export default function CategoryTile({ item, onPress, active = false }: Props) {
   const tile = useCategoryTile();
   const Icon = iconByName(item.icon);
 
@@ -18,10 +19,10 @@ export default function CategoryTile({ item, onPress }: Props) {
       accessibilityRole="button"
       accessibilityLabel={item.name}
       onPress={onPress}
-      className="h-[60px] w-[148px] overflow-hidden rounded-card bg-muted px-3 py-2.5 duration-200 active:opacity-80"
+      className={`h-[60px] w-[148px] overflow-hidden rounded-card px-3 py-2.5 duration-200 active:opacity-80 ${active ? 'bg-primary' : 'bg-muted'}`}
     >
       <TileGlow />
-      <Text variant="bodyMedium" color="identity" numberOfLines={2} className="max-w-[64%]">
+      <Text variant="bodyMedium" color={active ? 'onPrimary' : 'identity'} numberOfLines={2} className="max-w-[64%]">
         {item.name}
       </Text>
       <View pointerEvents="none" className="absolute -bottom-2 -right-2 -rotate-[14deg]">

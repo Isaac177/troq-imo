@@ -4,9 +4,11 @@ import { useSession } from '@mungini/session';
 import { useCardCopy } from '@/hooks/home/useCardCopy';
 import { useCities } from '@/hooks/cities/useCities';
 import { listHomeCategories, listHomeListings } from '@/services/home/home.api';
-import type { CategoryNode, ListingCard } from '@/types/home/home';
-import { useHomeFilters } from '@/hooks/home/useHomeFilters';
+import type { CategoryNode, HomeFilters, ListingCard } from '@/types/home/home';
+import { emptyAdvancedFilters } from '@/utils/home/advancedFilters';
 import { toCategoryBranches, toHomeCards, toHomeCategories } from '@/utils/home/cards';
+
+const filters: HomeFilters = { query: '', category: null, ...emptyAdvancedFilters };
 
 export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void, onOpenCategory?: (code: string) => void) => {
   const { client, city, setCity } = useSession();
@@ -15,8 +17,6 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void, onOp
   const { t: tCommon } = useTranslation('common');
   const { t: tMobile } = useTranslation('mobile');
   const { cities } = useCities(client);
-  const search = useHomeFilters();
-  const { filters } = search;
   const [cityOpen, setCityOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   useEffect(() => {
@@ -119,14 +119,10 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void, onOp
       setCategoriesOpen(false);
       if (code) onOpenCategory?.(code);
     },
-    draft: search.draft,
-    setDraft: search.setDraft,
-    submitSearch: search.submit,
-    filtered: search.filtered,
     labels: {
       appName: tCommon('appName'),
       heading: t('homeHeading'),
-      empty: search.filtered ? t('emptyCategory') : t('emptyHome'),
+      empty: t('emptyHome'),
       allCategories: t('allCategories'),
       back: tCommon('back'),
       searchPlaceholder: t('searchPlaceholder'),
