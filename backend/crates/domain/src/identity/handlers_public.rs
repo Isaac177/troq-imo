@@ -2,7 +2,6 @@ use axum::extract::rejection::JsonRejection;
 use axum::extract::{Json, State};
 use kernel::auth::{ClientIp, RequestCity, RequestId};
 use kernel::city::City;
-use kernel::config::OtpChannel;
 use kernel::envelope::Envelope;
 use kernel::error::{codes, Error, ErrorBody, Result};
 use kernel::{Kernel, KernelState};
@@ -31,19 +30,6 @@ fn language(value: Option<&str>) -> String {
 
 fn channel(value: &str) -> Result<RegistrationChannel> {
     registration_otp::parse_channel(value).ok_or_else(|| Error::bad_request(codes::MALFORMED_REQUEST))
-}
-
-#[utoipa::path(
-    get, path = "/api/public/auth/otp-channel", operation_id = "auth_otp_channel",
-    responses((status = 200, body = Envelope<OtpChannelResponse>))
-)]
-pub async fn otp_channel<S>(State(state): State<S>, RequestId(id): RequestId) -> Result<Json<Envelope<OtpChannelResponse>>>
-where S: KernelState + Clone + Send + Sync + 'static {
-    let channel = match state.kernel().config.otp_channel {
-        OtpChannel::Email => "email",
-        OtpChannel::Whatsapp => "whatsapp",
-    };
-    Ok(Json(Envelope::ok(OtpChannelResponse { channel: channel.into() }, id)))
 }
 
 #[utoipa::path(

@@ -32,7 +32,6 @@ use crate::owners::{OwnerContact, OwnerMembership, UpdateOwnerContact};
 pub fn public_routes<S>() -> Router<S>
 where S: KernelState + Clone + Send + Sync + 'static {
     Router::new()
-        .route("/auth/otp-channel", get(public::otp_channel::<S>))
         .route("/auth/challenge", get(public::challenge::<S>))
         .route("/auth/register/otp", post(public::issue_otp::<S>))
         .route("/auth/register/verify", post(public::verify_otp::<S>))
@@ -95,7 +94,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 #[derive(OpenApi)]
 #[openapi(
     paths(
-        public::otp_channel, public::challenge, public::issue_otp, public::verify_otp, public::register, public::login,
+        public::challenge, public::issue_otp, public::verify_otp, public::register, public::login,
         public::refresh, public::languages, public::city_context, public::permission_catalog, public::owner_reference,
         session::session, session::logout, session::update_me,
         account_handlers::get, account_handlers::delete,

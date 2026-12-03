@@ -8,6 +8,7 @@ import InvitationsScreen from '@/screens/account/InvitationsScreen';
 import MyPostsScreen from '@/screens/host/MyPostsScreen';
 import PostEditorScreen from '@/screens/host/PostEditorScreen';
 import PostScreen from '@/components/post/PostScreen';
+import NotificationSettingsScreen from '@/screens/account/NotificationSettingsScreen';
 import PrivacyScreen from '@/screens/account/PrivacyScreen';
 import SecurityScreen from '@/screens/account/SecurityScreen';
 import SearchScreen from '@/screens/search/SearchScreen';
@@ -36,12 +37,14 @@ export default function ShellOverlay({ shell, route, index }: Props) {
       return <SecurityScreen key={key} onClose={shell.closeTop} />;
     case 'invitations':
       return <InvitationsScreen key={key} onClose={shell.closeTop} />;
+    case 'notification-settings':
+      return <NotificationSettingsScreen key={key} scope={route.id === 'posts' ? 'posts' : 'account'} onClose={shell.closeTop} />;
     case 'privacy':
       return <PrivacyScreen key={key} onClose={shell.closeTop} />;
     case 'post-edit':
       return ownerId ? <PostEditorScreen key={key} ownerId={ownerId} listingId={route.id === 'new' ? null : route.id} onClose={shell.closeTop} onSubmitted={shell.afterSubmit} /> : null;
     case 'my-posts':
-      return ownerId ? <MyPostsScreen key={key} ownerId={ownerId} onClose={shell.closeTop} onOpen={shell.openMyPost} onEdit={shell.editPost} onCreate={shell.openPostFlow} /> : null;
+      return ownerId ? <MyPostsScreen key={key} ownerId={ownerId} onClose={shell.closeTop} onOpen={shell.openMyPost} onEdit={shell.editPost} onCreate={shell.openPostFlow} onOpenNotifications={shell.openPostNotifications} /> : null;
     case 'drafts':
       return <DraftsScreen key={key} onClose={shell.closeTop} onEdit={shell.editPost} />;
     case 'my-post':

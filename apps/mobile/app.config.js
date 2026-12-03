@@ -1,0 +1,15 @@
+const fs = require('fs');
+const path = require('path');
+
+const hasIosFirebaseConfig = fs.existsSync(path.join(__dirname, 'GoogleService-Info.plist'));
+
+module.exports = ({ config }) => ({
+  ...config,
+  plugins: [
+    ...(config.plugins ?? []),
+    './plugins/withFirebaseAndroid',
+    ...(hasIosFirebaseConfig
+      ? ['./plugins/withGoogleServiceInfoIos', './plugins/withFirebaseIos', './plugins/withFirebaseIosPodfile']
+      : []),
+  ],
+});

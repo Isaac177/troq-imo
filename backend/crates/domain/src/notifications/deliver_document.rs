@@ -8,6 +8,7 @@ use super::contacts::ContactDirectory;
 use super::deliveries::Delivery;
 use super::documents::{self, DocumentKind, Locale};
 use super::links::deep_link;
+use super::prefs::{self, Medium};
 
 fn contact<'a>(snapshot: &'a Value, field: &str) -> Option<&'a str> {
     snapshot
@@ -49,6 +50,11 @@ pub async fn run(kernel: &Kernel, config: &NotificationsConfig, contacts: Option
     let Some(issued) = documents::issue(kernel, config, kind, city, &snapshot, locale, &delivery.id).await? else {
         return Ok("already issued or not applicable");
     };
+    if let Some(user_id) = snapshot.get("guestUserId").and_then(Value::as_str) {
+        if !prefs::allows(kernel.db.pool(), user_id, kind.event_key(), Medium::Email).await? {
+            return Ok("no consent");
+        }
+    }
     if let Some(to) = email_address.as_deref() {
         let attachment = Attachment {
             filename: issued.generated.file_name.clone(),

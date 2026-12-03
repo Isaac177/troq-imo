@@ -3,7 +3,7 @@ export const guestAccount = {
   signOut: 'Sign out',
   memberSince: 'Member since',
   tabsLabel: 'Account sections',
-  tabs: { profile: 'Profile', security: 'Security', following: 'Following', invitations: 'Invitations', privacy: 'Privacy' },
+  tabs: { profile: 'Profile', security: 'Security', following: 'Following', invitations: 'Invitations', notifications: 'Notifications', privacy: 'Privacy' },
   quickLinks: { favorites: 'Saved posts', trips: 'Trips', notifications: 'Notifications' },
   photo: {
     title: 'Profile photo',

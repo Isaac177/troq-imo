@@ -1,10 +1,12 @@
 use kernel::{Error, Kernel, Result};
 use serde_json::Value;
+use sqlx::PgPool;
 
 use super::channels::email_html::NotificationMail;
 use super::channels::{email, push, whatsapp};
+use super::prefs::{self, Medium};
 use super::config::NotificationsConfig;
-use super::contacts::{Contact, ContactDirectory};
+use super::contacts::ContactDirectory;
 use super::deliveries::Delivery;
 use super::render::pick;
 
@@ -21,6 +23,21 @@ pub fn action_url(config: &NotificationsConfig, audience: &str, deep_link: &str)
         return None;
     }
     Some(format!("{}{}", config.base_url(audience).trim_end_matches('/'), deep_link))
+}
+
+pub async fn still_wanted(pool: &PgPool, delivery: &Delivery, medium: Medium) -> Result<bool> {
+    let (Some(user_id), Some(notification_id)) = (delivery.user_id.as_deref(), delivery.notification_id.as_deref()) else {
+        return Ok(true);
+    };
+    let event_key = sqlx::query_scalar::<_, Option<String>>("SELECT event_key FROM notifications WHERE id = $1")
+        .bind(notification_id)
+        .fetch_optional(pool)
+        .await?
+        .flatten();
+    match event_key {
+        Some(key) => prefs::allows(pool, user_id, &key, medium).await,
+        None => Ok(false),
+    }
 }
 
 pub async fn run_push(kernel: &Kernel, config: &NotificationsConfig, delivery: &Delivery, language: &str) -> Result<()> {
@@ -54,42 +71,37 @@ pub async fn run_email(
     let Some(user_id) = delivery.user_id.clone() else {
         return Ok("no user");
     };
-    let contact: Contact = directory
+    let Some(contact) = directory
         .contacts(std::slice::from_ref(&user_id))
         .await?
         .into_iter()
         .find(|found| found.user_id == user_id)
-        .unwrap_or_default();
-    let language = if contact.language.is_empty() { "fr" } else { contact.language.as_str() };
+    else {
+        return Ok("no contact");
+    };
     let payload = &delivery.payload;
     let url = action_url(config, text(payload, "audience"), text(payload, "deepLink"));
-    if whatsapp::has_deliverable_email(&contact.email) {
-        let logo = config.logo_url();
-        let mail = NotificationMail {
-            brand: &config.product_name,
-            logo_url: &logo,
-            title_fr: text(payload, "titleFr"),
-            title_en: text(payload, "titleEn"),
-            body_fr: text(payload, "bodyFr"),
-            body_en: text(payload, "bodyEn"),
-            action_url: url.as_deref(),
-        };
-        email::send(config, &contact.email, &mail.subject(), &mail.text(), Some(&mail.html()), &[]).await.map_err(failure)?;
-        return Ok("emailed");
+    if !whatsapp::has_deliverable_email(&contact.email) {
+        return Ok("no email address");
     }
-    if whatsapp::has_phone(&contact.phone) {
-        let title = pick(language, text(payload, "titleEn"), text(payload, "titleFr"));
-        let body = pick(language, text(payload, "bodyEn"), text(payload, "bodyFr"));
-        let message = whatsapp::compact(title, body, url.as_deref());
-        whatsapp::send_message(config, &contact.phone, &message).await.map_err(failure)?;
-        return Ok("whatsapp");
-    }
-    Ok("no contact")
+    let logo = config.logo_url();
+    let mail = NotificationMail {
+        brand: &config.product_name,
+        logo_url: &logo,
+        title_fr: text(payload, "titleFr"),
+        title_en: text(payload, "titleEn"),
+        body_fr: text(payload, "bodyFr"),
+        body_en: text(payload, "bodyEn"),
+        action_url: url.as_deref(),
+    };
+    email::send(config, &contact.email, &mail.subject(), &mail.text(), Some(&mail.html()), &[]).await.map_err(failure)?;
+    Ok("emailed")
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::notifications::contacts::Contact;
 
     struct EmptyDirectory;
 

@@ -5,7 +5,7 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import type { ChatBubbleModel, ChatListItem } from '@mungini/ui-web';
 import { buildChatSafetyLabels, toast, useDebouncedValue } from '@mungini/ui-web';
-import { formatDateTime } from '@mungini/utils';
+import { formatChatDay, formatDateTime, formatTime } from '@mungini/utils';
 import { ownerChatApi } from '@/services/chat/chat.api';
 
 type Copy = (key: string, options?: Record<string, string | number>) => string;
@@ -78,7 +78,8 @@ export const useOwnerChat = (timezone: string) => {
         support: message.senderSide === 'STAFF',
         name: message.senderSide === 'STAFF' ? t('support') : message.senderName,
         body: message.body,
-        time: formatDateTime(message.createdAt, timezone),
+        time: formatTime(message.createdAt, timezone),
+        day: formatChatDay(message.createdAt, timezone, { today: t('today'), yesterday: t('yesterday') }),
       })),
     [thread.messages, timezone, t],
   );

@@ -1,6 +1,6 @@
 import { FlashList } from '@shopify/flash-list';
 import { ActivityIndicator, View } from 'react-native';
-import { IconButton, Plus, Text, useNativeTheme } from '@mungini/ui-native';
+import { Bell, IconButton, Plus, Text, useNativeTheme } from '@mungini/ui-native';
 import HomeMessage from '@/components/home/HomeMessage';
 import LargeTitle from '@/components/navigation/LargeTitle';
 import SectionFrame from '@/components/account/sections/SectionFrame';
@@ -13,9 +13,9 @@ import { useMyPosts } from '@/hooks/host/useMyPosts';
 import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
 import { canEdit } from '@/utils/host/postActions';
 
-type Props = { ownerId: string; embedded?: boolean; onClose: () => void; onOpen: (id: string) => void; onEdit: (id: string) => void; onCreate: () => void };
+type Props = { ownerId: string; embedded?: boolean; onClose: () => void; onOpen: (id: string) => void; onEdit: (id: string) => void; onCreate: () => void; onOpenNotifications: () => void };
 
-export default function MyPostsScreen({ ownerId, embedded = false, onClose, onOpen, onEdit, onCreate }: Props) {
+export default function MyPostsScreen({ ownerId, embedded = false, onClose, onOpen, onEdit, onCreate, onOpenNotifications }: Props) {
   const view = useMyPosts(ownerId);
   const actions = usePostActions({ ownerId, onDone: () => view.reload() });
   const scroll = useScrollHeader();
@@ -48,7 +48,10 @@ export default function MyPostsScreen({ ownerId, embedded = false, onClose, onOp
             <View className="gap-2">
               <View className="flex-row items-center justify-between pr-4">
                 <LargeTitle title={labels.title} />
-                <IconButton icon={Plus} label={labels.create} onPress={onCreate} />
+                <View className="flex-row items-center">
+                  <IconButton icon={Bell} label={labels.notifications} onPress={onOpenNotifications} />
+                  <IconButton icon={Plus} label={labels.create} onPress={onCreate} />
+                </View>
               </View>
               {view.quotaLine ? (
                 <Text variant="label" color="muted" className="px-4">

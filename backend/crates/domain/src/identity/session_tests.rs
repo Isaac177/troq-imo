@@ -1,7 +1,7 @@
 use std::time::Duration;
 
 use kernel::auth::{CurrentUser, Role, TokenVerifier};
-use kernel::config::{Config, OtpChannel};
+use kernel::config::Config;
 use kernel::ids::UserId;
 use kernel::product::Product;
 use kernel::storage::StorageConfig;
@@ -26,7 +26,6 @@ fn config() -> Config {
         jwt_secret: "access-secret".into(),
         jwt_refresh_secret: "refresh-secret".into(),
         otp_signing_key: "test-otp-key-32-bytes-at-least-long".into(),
-        otp_channel: OtpChannel::Email,
         guest_retention_days: None,
         storage: StorageConfig {
             endpoint: String::new(), signing_endpoint: None, region: String::new(),

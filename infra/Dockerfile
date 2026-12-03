@@ -14,11 +14,15 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=shared \
     cp target/x86_64-unknown-linux-musl/release/mungini-api /mungini-api
 
 FROM alpine:3.22 AS runtime
-RUN apk add --no-cache ca-certificates tini
+RUN apk add --no-cache ca-certificates tini chromium fontconfig ttf-dejavu font-noto
 ENTRYPOINT ["/sbin/tini", "--"]
 COPY --from=builder /mungini-api /usr/local/bin/mungini-api
 COPY --from=builder /app/migrations /migrations
+COPY --from=builder /app/crates/domain/src/notifications/assets /notifications/assets
+COPY --from=builder /app/crates/domain/src/notifications/templates /notifications/templates
 ENV APP_ENV=production
 ENV MIGRATIONS_DIR=/migrations
+ENV APP_BASE_DIR=/notifications
+ENV DOCUMENT_CHROME_PATH=/usr/bin/chromium
 EXPOSE 8080
 CMD ["mungini-api"]

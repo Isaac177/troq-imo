@@ -25,7 +25,7 @@ export default function HostModule({ onExit, onOpenNotifications, onOpenPost }: 
       <Screen scroll={false} edges={['top']}>
         <View className="flex-1">
           {module.tab === 'overview' ? <HostOverviewScreen ownerId={ownerId} onNewPost={module.newPost} onDrafts={module.openDrafts} onFilterPosts={() => module.changeTab('posts')} /> : null}
-          {module.tab === 'posts' ? <MyPostsScreen ownerId={ownerId} embedded onClose={onExit} onOpen={module.openPost} onEdit={module.editPost} onCreate={module.newPost} /> : null}
+          {module.tab === 'posts' ? <MyPostsScreen ownerId={ownerId} embedded onClose={onExit} onOpen={module.openPost} onEdit={module.editPost} onCreate={module.newPost} onOpenNotifications={module.openPostNotifications} /> : null}
           {module.tab === 'messages' ? <MessagesScreen embedded active={module.stack.length === 0} onOpenChat={module.openChat} onOpenNotifications={module.openNotifications} /> : null}
           {module.tab === 'more' ? <HostMoreScreen module={module} onExit={onExit} /> : null}
           <AssistantFab label={module.labels.assistant} onPress={module.openAssistant} />

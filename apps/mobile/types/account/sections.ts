@@ -24,4 +24,4 @@ export type PasswordChangeInput = {
   newPassword: string;
 };
 
-export type AccountSection = 'following' | 'security' | 'invitations' | 'privacy' | 'my-posts' | 'drafts' | 'host-contact';
+export type AccountSection = 'following' | 'security' | 'invitations' | 'privacy' | 'notification-settings' | 'my-posts' | 'drafts' | 'host-contact';

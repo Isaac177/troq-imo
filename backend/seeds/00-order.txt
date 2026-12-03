@@ -61,6 +61,7 @@ guests/03-wishlist-account.sql
 notifications/01-notifications.sql
 notifications/02-preferences-tokens-deliveries.sql
 notifications/03-audience-expiry.sql
+notifications/04-offer-chat-plan-preferences.sql
 billing/02-reservations.sql
 billing/03-credits.sql
 billing/04-batches.sql

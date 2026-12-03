@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
-import { Bell, LayoutGrid, Heart, ShieldAlert, ShieldCheck, useNativeTheme } from '@mungini/ui-native';
+import { Bell, BellRing, LayoutGrid, Heart, ShieldAlert, ShieldCheck, useNativeTheme } from '@mungini/ui-native';
 import { useOwnerContext } from '@/hooks/host/useOwnerContext';
 import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { useAccountPreferences } from '@/hooks/account/useAccountPreferences';
@@ -44,6 +44,7 @@ export const useAccountPage = () => {
       { kind: 'following' as const, label: tAccount('tabs.following'), icon: Heart },
       { kind: 'security' as const, label: tAccount('tabs.security'), icon: ShieldCheck },
       { kind: 'invitations' as const, label: tAccount('tabs.invitations'), icon: Bell },
+      { kind: 'notification-settings' as const, label: tAccount('tabs.notifications'), icon: BellRing },
       { kind: 'privacy' as const, label: tAccount('tabs.privacy'), icon: ShieldAlert },
     ],
     labels: {

@@ -5,7 +5,7 @@ export const guestAccount: GuestAccountLocale = {
   signOut: 'Se déconnecter',
   memberSince: 'Membre depuis',
   tabsLabel: 'Sections du compte',
-  tabs: { profile: 'Profil', security: 'Sécurité', following: 'Abonnements', invitations: 'Invitations', privacy: 'Confidentialité' },
+  tabs: { profile: 'Profil', security: 'Sécurité', following: 'Abonnements', invitations: 'Invitations', notifications: 'Notifications', privacy: 'Confidentialité' },
   quickLinks: { favorites: 'Annonces enregistrées', trips: 'Voyages', notifications: 'Notifications' },
   photo: {
     title: 'Photo de profil',

@@ -7,6 +7,7 @@ import HostContactScreen from '@/screens/host/HostContactScreen';
 import HostPlanScreen from '@/screens/host/HostPlanScreen';
 import HostPostScreen from '@/screens/host/HostPostScreen';
 import HostTeamScreen from '@/screens/host/HostTeamScreen';
+import NotificationSettingsScreen from '@/screens/account/NotificationSettingsScreen';
 import PostEditorScreen from '@/screens/host/PostEditorScreen';
 import type { HostModuleView } from '@/hooks/host/module/useHostModule';
 import type { HostRoute } from '@/types/host/module';
@@ -26,6 +27,8 @@ export default function HostOverlay({ module, route }: Props) {
       return <DraftsScreen onClose={module.closeTop} onEdit={module.editPost} />;
     case 'host-contact':
       return <HostContactScreen ownerId={ownerId} onClose={module.closeTop} />;
+    case 'post-notifications':
+      return <NotificationSettingsScreen scope="posts" onClose={module.closeTop} />;
     case 'team':
       return <HostTeamScreen ownerId={ownerId} onClose={module.closeTop} />;
     case 'plan':

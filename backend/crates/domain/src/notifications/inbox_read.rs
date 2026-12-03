@@ -62,7 +62,7 @@ fn view(row: Row, language: &str) -> NotificationView {
 pub async fn list(pool: &PgPool, user_id: &str, audience: &str, unread_only: bool, language: &str, page: PageRequest) -> Result<Page<NotificationView>> {
     let page = page.validated()?;
     let sql = format!(
-        "SELECT {COLUMNS} FROM notifications WHERE user_id = $1 AND audience = $2 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now()) AND (NOT $3 OR read_at IS NULL) ORDER BY created_at DESC, id LIMIT $4 OFFSET $5"
+        "SELECT {COLUMNS} FROM notifications WHERE in_app AND user_id = $1 AND audience = $2 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now()) AND (NOT $3 OR read_at IS NULL) ORDER BY created_at DESC, id LIMIT $4 OFFSET $5"
     );
     let rows = sqlx::query_as::<_, Row>(&sql)
         .bind(user_id)
@@ -73,14 +73,14 @@ pub async fn list(pool: &PgPool, user_id: &str, audience: &str, unread_only: boo
         .fetch_all(pool)
         .await?;
     let total = sqlx::query_scalar::<_, i64>(
-        "SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND audience = $2 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now()) AND (NOT $3 OR read_at IS NULL)",
+        "SELECT COUNT(*) FROM notifications WHERE in_app AND user_id = $1 AND audience = $2 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now()) AND (NOT $3 OR read_at IS NULL)",
     ).bind(user_id).bind(audience).bind(unread_only).fetch_one(pool).await?;
     Ok(Page::new(rows.into_iter().map(|row| view(row, language)).collect(), total, page))
 }
 
 pub async fn unread_count(pool: &PgPool, user_id: &str, audience: &str) -> Result<i64> {
     let count = sqlx::query_scalar::<_, i64>(
-        "SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND audience = $2 AND read_at IS NULL AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now())",
+        "SELECT COUNT(*) FROM notifications WHERE in_app AND user_id = $1 AND audience = $2 AND read_at IS NULL AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now())",
     )
     .bind(user_id)
     .bind(audience)
@@ -91,7 +91,7 @@ pub async fn unread_count(pool: &PgPool, user_id: &str, audience: &str) -> Resul
 
 pub async fn unread_by_section(pool: &PgPool, user_id: &str, audience: &str) -> Result<Vec<super::types::SectionCount>> {
     let rows = sqlx::query_as::<_, super::types::SectionCount>(
-        "SELECT '/' || split_part(regexp_replace(deep_link, '\\?.*$', ''), '/', 2) AS path, COUNT(*) AS count FROM notifications WHERE user_id = $1 AND audience = $2 AND read_at IS NULL AND deleted_at IS NULL AND deep_link LIKE '/_%' AND (expires_at IS NULL OR expires_at > now()) GROUP BY 1 ORDER BY 1",
+        "SELECT '/' || split_part(regexp_replace(deep_link, '\\?.*$', ''), '/', 2) AS path, COUNT(*) AS count FROM notifications WHERE in_app AND user_id = $1 AND audience = $2 AND read_at IS NULL AND deleted_at IS NULL AND deep_link LIKE '/_%' AND (expires_at IS NULL OR expires_at > now()) GROUP BY 1 ORDER BY 1",
     )
     .bind(user_id)
     .bind(audience)
@@ -102,7 +102,7 @@ pub async fn unread_by_section(pool: &PgPool, user_id: &str, audience: &str) -> 
 
 pub async fn mark_read(pool: &PgPool, user_id: &str, audience: &str, id: &str) -> Result<()> {
     let updated = sqlx::query(
-        "UPDATE notifications SET read_at = COALESCE(read_at, now()), seen_at = COALESCE(seen_at, now()), status = 'READ', updated_at = now() WHERE id = $1 AND user_id = $2 AND audience = $3 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now())",
+        "UPDATE notifications SET read_at = COALESCE(read_at, now()), seen_at = COALESCE(seen_at, now()), status = 'READ', updated_at = now() WHERE in_app AND id = $1 AND user_id = $2 AND audience = $3 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now())",
     )
     .bind(id)
     .bind(user_id)
@@ -118,7 +118,7 @@ pub async fn mark_read(pool: &PgPool, user_id: &str, audience: &str, id: &str) -
 
 pub async fn mark_all_read(pool: &PgPool, user_id: &str, audience: &str) -> Result<MarkedCount> {
     let updated = sqlx::query(
-        "UPDATE notifications SET read_at = now(), seen_at = COALESCE(seen_at, now()), status = 'READ', updated_at = now() WHERE user_id = $1 AND audience = $2 AND read_at IS NULL AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now())",
+        "UPDATE notifications SET read_at = now(), seen_at = COALESCE(seen_at, now()), status = 'READ', updated_at = now() WHERE in_app AND user_id = $1 AND audience = $2 AND read_at IS NULL AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > now())",
     )
     .bind(user_id)
     .bind(audience)

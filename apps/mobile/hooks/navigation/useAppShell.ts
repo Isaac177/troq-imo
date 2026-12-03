@@ -77,6 +77,7 @@ export const useAppShell = () => {
         setStack((current) => [...current, { kind: 'post-edit', id: 'new' }]);
       })().finally(() => setPosting(false));
     },
+    openPostNotifications: () => setStack((current) => [...current, { kind: 'notification-settings', id: 'posts' }]),
     openMyPosts: () => setStack((current) => [...current, { kind: 'my-posts', id: 'my-posts' }]),
     openMyPost: (id: string) => setStack((current) => [...current, { kind: 'my-post', id }]),
     editPost: (id: string) => setStack((current) => [...current, { kind: 'post-edit', id }]),

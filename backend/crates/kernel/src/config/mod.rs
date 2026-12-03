@@ -1,7 +1,6 @@
 mod env;
 
 use std::net::SocketAddr;
-use std::str::FromStr;
 
 use anyhow::{anyhow, Result};
 
@@ -10,24 +9,6 @@ use crate::product::Product;
 use crate::storage::StorageConfig;
 
 pub use env::{optional, optional_positive, parsed_or, required};
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum OtpChannel {
-    Email,
-    Whatsapp,
-}
-
-impl FromStr for OtpChannel {
-    type Err = String;
-
-    fn from_str(value: &str) -> std::result::Result<Self, Self::Err> {
-        match value.trim().to_ascii_lowercase().as_str() {
-            "email" => Ok(Self::Email),
-            "whatsapp" => Ok(Self::Whatsapp),
-            other => Err(format!("unsupported otp channel {other}")),
-        }
-    }
-}
 
 #[derive(Clone)]
 pub struct Config {
@@ -43,7 +24,6 @@ pub struct Config {
     pub jwt_secret: String,
     pub jwt_refresh_secret: String,
     pub otp_signing_key: String,
-    pub otp_channel: OtpChannel,
     pub guest_retention_days: Option<i64>,
     pub storage: StorageConfig,
 }
@@ -54,7 +34,10 @@ impl Config {
         if !production {
             dotenvy::dotenv().ok();
         }
-        let cities = known_cities(&parsed_or("CITY_CODES", DEFAULT_CITY_CODES.to_string())?);
+        let cities = match optional("CITY_CODES") {
+            Some(codes) => known_cities(&codes),
+            None => City::all(),
+        };
         let default_city = default_city_of(&cities);
         Ok(Self {
             production,
@@ -63,19 +46,12 @@ impl Config {
             product: Product::from_env()?,
             database_url: required("DATABASE_URL")?,
             redis_url: required("REDIS_URL")?,
-            cors_allowed_origins: optional("CORS_ALLOWED_ORIGINS")
-                .unwrap_or_default()
-                .split(',')
-                .map(str::trim)
-                .filter(|origin| !origin.is_empty())
-                .map(str::to_owned)
-                .collect(),
+            cors_allowed_origins: cors_origins(),
             cities,
             default_city,
             jwt_secret: required("JWT_SECRET")?,
             jwt_refresh_secret: required("JWT_REFRESH_SECRET")?,
             otp_signing_key: required("OTP_SIGNING_KEY")?,
-            otp_channel: parsed_or("AUTH_OTP_CHANNEL", OtpChannel::Email)?,
             guest_retention_days: optional_positive("GUEST_RETENTION_DAYS")?,
             storage: StorageConfig::from_env()?,
         })
@@ -90,13 +66,15 @@ impl Config {
     }
 
     pub fn resolve_served_cities(&mut self) -> Result<()> {
-        let configured = parsed_or("CITY_CODES", DEFAULT_CITY_CODES.to_string())?;
-        let cities: Vec<City> = parse_cities(&configured)?
-            .into_iter()
-            .filter(|city| city.is_active())
-            .collect();
+        let cities: Vec<City> = match optional("CITY_CODES") {
+            Some(codes) => parse_cities(&codes)?
+                .into_iter()
+                .filter(|city| city.is_active())
+                .collect(),
+            None => City::all(),
+        };
         if cities.is_empty() {
-            return Err(anyhow!("CITY_CODES lists no active city"));
+            return Err(anyhow!("no active city is available to serve"));
         }
         self.default_city = default_city_of(&cities);
         self.cities = cities;
@@ -104,7 +82,22 @@ impl Config {
     }
 }
 
-const DEFAULT_CITY_CODES: &str = "KIN,GOMA";
+const FRONTEND_URL_KEYS: [&str; 3] = ["GUEST_BASE_URL", "OWNER_BASE_URL", "ADMIN_BASE_URL"];
+
+fn cors_origins() -> Vec<String> {
+    let explicit = optional("CORS_ALLOWED_ORIGINS");
+    let sources: Vec<String> = match explicit {
+        Some(list) => list.split(',').map(str::to_owned).collect(),
+        None => FRONTEND_URL_KEYS.iter().filter_map(|key| optional(key)).collect(),
+    };
+    let mut origins: Vec<String> = Vec::new();
+    for origin in sources.iter().map(|value| value.trim().trim_end_matches('/')).filter(|value| !value.is_empty()) {
+        if !origins.iter().any(|known| known == origin) {
+            origins.push(origin.to_owned());
+        }
+    }
+    origins
+}
 
 fn known_cities(codes: &str) -> Vec<City> {
     let mut cities: Vec<City> = Vec::new();
@@ -161,12 +154,5 @@ mod tests {
     fn rejects_empty_or_unknown_city_lists() {
         assert!(parse_cities("").is_err());
         assert!(parse_cities("PARIS").is_err());
-    }
-
-    #[test]
-    fn parses_otp_channels() {
-        assert_eq!("Email".parse::<OtpChannel>().unwrap(), OtpChannel::Email);
-        assert_eq!("whatsapp".parse::<OtpChannel>().unwrap(), OtpChannel::Whatsapp);
-        assert!("sms".parse::<OtpChannel>().is_err());
     }
 }

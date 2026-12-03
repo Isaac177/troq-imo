@@ -96,6 +96,11 @@ pub fn validate_token(input: &PushTokenInput) -> Result<()> {
 
 pub async fn register(pool: &PgPool, user_id: &str, input: &PushTokenInput) -> Result<()> {
     validate_token(input)?;
+    sqlx::query("UPDATE fcm_tokens SET is_active = false, invalidated_at = now(), updated_at = now() WHERE device_id = $1 AND token <> $2 AND is_active")
+        .bind(input.device_id.trim())
+        .bind(input.token.trim())
+        .execute(pool)
+        .await?;
     sqlx::query(
         "INSERT INTO fcm_tokens (id, user_id, device_id, token, platform, app_version, is_active, last_used_at) VALUES ($1, $2, $3, $4, $5, $6, true, now()) ON CONFLICT (token) DO UPDATE SET user_id = EXCLUDED.user_id, device_id = EXCLUDED.device_id, platform = EXCLUDED.platform, app_version = EXCLUDED.app_version, is_active = true, invalidated_at = NULL, last_used_at = now(), updated_at = now()",
     )

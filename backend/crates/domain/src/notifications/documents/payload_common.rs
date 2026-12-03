@@ -3,6 +3,7 @@ use std::path::Path;
 use anyhow::{anyhow, Result};
 use serde_json::{Map, Value};
 
+use super::assets::logo_data_uri;
 use super::i18n;
 use super::kind::{DocumentKind, Locale};
 
@@ -48,6 +49,7 @@ pub fn view_base(root: &Path, kind: DocumentKind, locale: Locale, brand: &str) -
     let mut view = Map::new();
     view.insert("labels".into(), Value::Object(labels.clone()));
     view.insert("brand".into(), Value::String(brand.to_string()));
+    view.insert("logo".into(), Value::String(logo_data_uri(root)?));
     Ok(ViewBase { missing, view })
 }
 

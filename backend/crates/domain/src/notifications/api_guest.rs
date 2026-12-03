@@ -61,14 +61,14 @@ pub async fn mark_all_read<S: KernelState + Clone + Send + Sync + 'static>(State
     params(("x-request-id" = Option<String>, Header)),
     responses((status = 200, body = Envelope<PreferenceList>)))]
 pub async fn preferences<S: KernelState + Clone + Send + Sync + 'static>(State(state): State<S>, actor: Actor, RequestId(request_id): RequestId) -> Reply<PreferenceList> {
-    ok(shared::preferences(state.kernel(), &actor).await?, request_id)
+    ok(shared::preferences(state.kernel(), &actor, AUDIENCE).await?, request_id)
 }
 
 #[utoipa::path(put, path = "/api/guest/notification-preferences", operation_id = "notifications_guest_set_preference", tag = "notifications",
     params(("x-request-id" = Option<String>, Header)), request_body = PreferenceView,
     responses((status = 200, body = Envelope<PreferenceView>), (status = 400, body = ErrorBody)))]
 pub async fn set_preference<S: KernelState + Clone + Send + Sync + 'static>(State(state): State<S>, actor: Actor, RequestId(request_id): RequestId, input: JsonBody<PreferenceView>) -> Reply<PreferenceView> {
-    ok(shared::set_preference(state.kernel(), &actor, body(input)?).await?, request_id)
+    ok(shared::set_preference(state.kernel(), &actor, AUDIENCE, body(input)?).await?, request_id)
 }
 
 #[utoipa::path(put, path = "/api/guest/push-tokens", operation_id = "notifications_guest_register_token", tag = "notifications",

@@ -1,6 +1,6 @@
 import type { SessionClient } from '@mungini/session';
 import { apiErrorCode, extendedApi } from '@mungini/session';
-import type { Preference, PreferenceList, RequestResult } from '@/types/settings/settings';
+import type { RequestResult } from '@/types/settings/settings';
 import type { PayoutAccount, PayoutAccountInput } from '@/types/settings/payout';
 
 export type ContactChannel = 'email' | 'whatsapp';
@@ -25,18 +25,6 @@ export type PasswordChangeInput = {
 const fail = <T>(error: unknown): RequestResult<T> => ({ data: null, error: apiErrorCode(error) });
 
 const envelopeCode = (envelope: { error?: { error?: { code?: string } } }): string => envelope.error?.error?.code ?? 'INTERNAL_ERROR';
-
-export const getPreferences = async (client: SessionClient): Promise<RequestResult<PreferenceList>> => {
-  const response = await client.api.GET('/api/owner/notification-preferences');
-  if (!response.data) return { data: null, error: 'INTERNAL_ERROR' };
-  return { data: response.data.data, error: null };
-};
-
-export const setPreference = async (client: SessionClient, preference: Preference): Promise<RequestResult<Preference>> => {
-  const response = await client.api.PUT('/api/owner/notification-preferences', { body: preference });
-  if (response.error || !response.data) return fail(response.error);
-  return { data: response.data.data, error: null };
-};
 
 export const listCities = (client: SessionClient) => client.api.GET('/api/public/cities');
 

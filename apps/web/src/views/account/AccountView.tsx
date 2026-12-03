@@ -5,6 +5,7 @@ import { UnderlineTabs, FadeIn } from '@mungini/ui-web';
 import AccountHeader from '@/components/account/AccountHeader';
 import FollowingTab from '@/components/account/FollowingTab';
 import { Invitations } from '@/components/account/Invitations';
+import NotificationsTab from '@/components/account/NotificationsTab';
 import PrivacyTab from '@/components/account/PrivacyTab';
 import ProfileTab from '@/components/account/ProfileTab';
 import SecurityTab from '@/components/account/SecurityTab';
@@ -47,6 +48,7 @@ export default function AccountView() {
         {view.tab === 'security' ? <SecurityTab /> : null}
         {view.tab === 'following' ? <FollowingTab refresh={view.refresh} /> : null}
         {view.tab === 'invitations' ? <Invitations /> : null}
+        {view.tab === 'notifications' ? <NotificationsTab /> : null}
         {view.tab === 'privacy' ? <PrivacyTab account={view.account} /> : null}
       </FadeIn>
     </main>

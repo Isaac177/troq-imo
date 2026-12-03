@@ -1,0 +1,43 @@
+{
+	servers {
+		max_header_size 10mb
+	}
+}
+
+www.mungini.com {
+	redir https://mungini.com{uri} 308
+}
+
+mungini.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3101
+}
+
+api.mungini.com {
+	encode zstd gzip
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy 127.0.0.1:8080 {
+		health_uri /api/public/health
+		health_interval 30s
+	}
+}
+
+owner.mungini.com {
+	encode zstd gzip
+	root * /srv/mungini/owner
+	try_files {path} /index.html
+	file_server
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	header /index.html Cache-Control "no-store"
+}
+
+admin.mungini.com {
+	encode zstd gzip
+	root * /srv/mungini/admin
+	try_files {path} /index.html
+	file_server
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	header /index.html Cache-Control "no-store"
+}

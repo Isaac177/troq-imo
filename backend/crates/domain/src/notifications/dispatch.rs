@@ -55,6 +55,7 @@ pub async fn send(conn: &mut PgConnection, ctx: &EventContext<'_>, notice: Notic
         let input = NewNotification {
             city: ctx.city,
             user_id,
+            in_app: chosen.in_app,
             db_type: def.db_type,
             priority: def.priority,
             title_en: &title_en,

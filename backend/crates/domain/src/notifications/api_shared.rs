@@ -54,13 +54,13 @@ pub async fn read_all(kernel: &Kernel, actor: &Actor, audience: Audience) -> Res
     inbox_read::mark_all_read(kernel.db.pool(), actor.user_id().as_str(), audience.as_str()).await
 }
 
-pub async fn preferences(kernel: &Kernel, actor: &Actor) -> Result<PreferenceList> {
-    Ok(PreferenceList { items: prefs::list(kernel.db.pool(), actor.user_id().as_str()).await? })
+pub async fn preferences(kernel: &Kernel, actor: &Actor, audience: Audience) -> Result<PreferenceList> {
+    Ok(PreferenceList { items: prefs::list(kernel.db.pool(), actor.user_id().as_str(), audience.as_str()).await? })
 }
 
-pub async fn set_preference(kernel: &Kernel, actor: &Actor, input: PreferenceView) -> Result<PreferenceView> {
+pub async fn set_preference(kernel: &Kernel, actor: &Actor, audience: Audience, input: PreferenceView) -> Result<PreferenceView> {
     let channels = Channels { in_app: input.in_app, push: input.push, email: input.email };
-    prefs::upsert(kernel.db.pool(), actor.user_id().as_str(), &input.event_key, channels).await?;
+    prefs::upsert(kernel.db.pool(), actor.user_id().as_str(), audience.as_str(), &input.event_key, channels).await?;
     Ok(input)
 }
 

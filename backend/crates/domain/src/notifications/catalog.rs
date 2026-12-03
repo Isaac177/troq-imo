@@ -250,6 +250,10 @@ pub static EVENTS: &[EventDef] = &[
     application_def(APPLICATION_STATUS_CANDIDATE, "guest", "HIGH", "INFO", true),
 ];
 
+pub fn for_audience(audience: &str) -> impl Iterator<Item = &'static EventDef> + '_ {
+    EVENTS.iter().filter(move |event| event.audience == audience)
+}
+
 pub fn find(key: &str) -> Option<&'static EventDef> {
     EVENTS.iter().find(|event| event.key == key)
 }

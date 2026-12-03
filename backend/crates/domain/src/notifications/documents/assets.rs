@@ -6,6 +6,7 @@ use base64::Engine;
 const REQUIRED: &[&str] = &[
     "assets/Onest/static/Onest-Regular.ttf",
     "assets/Onest/static/Onest-SemiBold.ttf",
+    "assets/images/logo.png",
     "templates/design/tokens.css",
     "templates/design/components.css",
     "templates/design/page.css",
@@ -42,10 +43,18 @@ pub fn font_face_css(root: &Path) -> Result<String> {
     ))
 }
 
+pub fn logo_data_uri(root: &Path) -> Result<String> {
+    data_uri(root, "assets/images/logo.png", "image/png")
+}
+
 fn font_data_uri(root: &Path, relative: &str) -> Result<String> {
+    data_uri(root, relative, "font/ttf")
+}
+
+fn data_uri(root: &Path, relative: &str, mime: &str) -> Result<String> {
     let path = root.join(relative);
     let bytes = std::fs::read(&path).with_context(|| format!("reading {}", path.display()))?;
-    Ok(format!("data:font/ttf;base64,{}", base64::engine::general_purpose::STANDARD.encode(bytes)))
+    Ok(format!("data:{mime};base64,{}", base64::engine::general_purpose::STANDARD.encode(bytes)))
 }
 
 #[cfg(test)]
@@ -58,6 +67,7 @@ mod tests {
         let root = NotificationsConfig::from_env().assets_dir;
         verify_assets(&root).unwrap();
         assert!(font_face_css(&root).unwrap().contains("Onest"));
+        assert!(logo_data_uri(&root).unwrap().starts_with("data:image/png;base64,"));
     }
 
     #[test]

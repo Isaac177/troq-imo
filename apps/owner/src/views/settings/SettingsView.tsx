@@ -1,10 +1,11 @@
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
-import { Button, Dialog, Input, Section, Select, Skeleton, Switch } from '@mungini/ui-web';
+import { Button, Dialog, Input, Section, Select } from '@mungini/ui-web';
 import { useOwnerSettings } from '@/hooks/settings/useOwnerSettings';
 import { ProfileImagesSection } from '@/components/settings/ProfileImagesSection';
 import { AccountSecuritySection } from '@/components/settings/AccountSecuritySection';
 import { OwnerContactSection } from '@/components/settings/OwnerContactSection';
+import { NotificationSettingsPanel } from '@/components/notifications/NotificationSettingsPanel';
 import { PayoutAccountSection } from '@/components/settings/PayoutAccountSection';
 
 export default function SettingsView() {
@@ -46,22 +47,7 @@ export default function SettingsView() {
       <PayoutAccountSection />
 
       <Section title={view.labels.notifications} description={view.labels.notificationsHint}>
-        {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
-        {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
-        {view.loading ? <div className="space-y-2"><Skeleton shape="line" /><Skeleton shape="line" /></div> : null}
-        {!view.loading && view.preferences.length === 0 ? <p className="text-body text-muted-foreground">{view.labels.notificationsHint}</p> : null}
-        <ul className="divide-y divide-border">
-          {view.preferences.map((preference) => (
-            <li key={preference.eventKey} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className={cn(textTones.identity, 'text-body font-medium')}>{view.eventLabel(preference.eventKey)}</p>
-              <div className="flex flex-wrap gap-3">
-                <Switch checked={preference.inApp} onCheckedChange={(checked) => void view.toggle(preference, 'inApp', checked)} label={view.labels.inApp} disabled={view.savingKey === `${preference.eventKey}.inApp`} />
-                <Switch checked={preference.email} onCheckedChange={(checked) => void view.toggle(preference, 'email', checked)} label={view.labels.emailChannel} disabled={view.savingKey === `${preference.eventKey}.email`} />
-                <Switch checked={preference.push} onCheckedChange={(checked) => void view.toggle(preference, 'push', checked)} label={view.labels.push} disabled={view.savingKey === `${preference.eventKey}.push`} />
-              </div>
-            </li>
-          ))}
-        </ul>
+        <NotificationSettingsPanel />
       </Section>
 
       <Dialog

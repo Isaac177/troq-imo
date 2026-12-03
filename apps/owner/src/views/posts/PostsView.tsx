@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { Button, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
+import { PostNotificationsButton } from '@/components/notifications/PostNotificationsButton';
 import { usePosts } from '@/hooks/posts/usePosts';
 
 export default function PostsView() {
@@ -27,6 +28,7 @@ export default function PostsView() {
                 <Select options={view.owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName }))} value={view.ownerId} onValueChange={view.setOwnerId} ariaLabel={t('title')} />
               </div>
             ) : null}
+            <PostNotificationsButton />
             <Button variant="primary" size="sm" icon={<Plus />} collapseLabel aria-label={t('newPost')} title={t('newPost')} onClick={view.createPost}>{t('newPost')}</Button>
           </div>
         }

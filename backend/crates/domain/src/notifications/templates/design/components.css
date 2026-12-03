@@ -12,7 +12,7 @@ header.top {
   border-bottom: 1px solid var(--hairline);
   padding-bottom: 14px;
 }
-header.top .brand { font-size: 18px; font-weight: 600; }
+header.top img { height: 34px; }
 .ref { text-align: right; line-height: 1.5; }
 .title { font-size: var(--size-title); font-weight: 600; color: var(--ink); margin-bottom: 4px; }
 .meta {

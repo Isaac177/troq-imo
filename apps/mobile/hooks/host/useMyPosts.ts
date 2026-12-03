@@ -15,6 +15,7 @@ export const useMyPosts = (ownerId: string) => {
   const { client } = useSession();
   const { t, i18n } = useTranslation('mobileHost');
   const { t: tCommon } = useTranslation('common');
+  const { t: tNotifications } = useTranslation('notificationSettings');
   const labels = useHostLabels();
   const [items, setItems] = useState<HostPost[]>([]);
   const [total, setTotal] = useState(0);
@@ -91,6 +92,7 @@ export const useMyPosts = (ownerId: string) => {
     labels: {
       title: t('posts.title'),
       create: t('posts.create'),
+      notifications: tNotifications('postsTitle'),
       edit: t('actions.edit'),
       empty: status ? t('posts.emptyFiltered') : t('posts.empty'),
       error: t('posts.loadError'),

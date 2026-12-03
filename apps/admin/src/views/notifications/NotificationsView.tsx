@@ -2,6 +2,7 @@ import BulkLayer from '@/components/bulk/BulkLayer';
 import { useNotificationsBulk } from '@/hooks/bulk/useNotificationsBulk';
 import { BellOff, CheckCheck } from 'lucide-react';
 import { Badge, Button, EmptyState, PagedTable, Section, SegmentedControl, Num } from '@mungini/ui-web';
+import NotificationSettingsDialog from '@/components/notifications/NotificationSettingsDialog';
 import { useAdminNotifications } from '@/hooks/notifications/useAdminNotifications';
 
 export default function NotificationsView() {
@@ -12,6 +13,8 @@ export default function NotificationsView() {
       title={view.labels.title}
       description={view.labels.subtitle}
       actions={
+        <div className="flex items-center gap-2">
+        <NotificationSettingsDialog />
         <Button
           variant="outline"
           size="sm"
@@ -25,6 +28,7 @@ export default function NotificationsView() {
         >
           {view.labels.markAllRead}
         </Button>
+        </div>
       }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">

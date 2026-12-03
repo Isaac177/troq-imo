@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1064160107324",
+    "project_id": "mungini",
+    "storage_bucket": "mungini.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1064160107324:android:b2e6f0d1064d65efdddc39",
+        "android_client_info": {
+          "package_name": "com.jogues.mungini"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6Ne2suVH4p07MRe_aGDGQKDs3EjmCKI8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -31,6 +31,7 @@ export { adminProperties } from './adminProperties';
 export { adminUsers } from './adminUsers';
 export { adminNotifications } from './adminNotifications';
 export { guestNotifications } from './guestNotifications';
+export { notificationSettings } from './notificationSettings';
 export { guestPosts } from './guestPosts';
 export { booking } from './booking';
 export { ownerMessages } from './ownerMessages';

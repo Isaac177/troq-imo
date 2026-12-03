@@ -11,3 +11,5 @@ export { extendedApi } from './src/apiExtensions';
 export type { ExtendedApi, ExtendedEnvelope } from './src/apiExtensions';
 export type { SessionContextValue, SessionStatus, RegisterInput } from './src/context';
 export type { SessionView, TokenPair } from './src/types';
+export { createPreferenceTransport } from './src/preferencesApi';
+export type { PreferenceAudience, PreferenceRow, PreferenceTransport } from './src/preferencesApi';

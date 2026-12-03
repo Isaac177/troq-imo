@@ -5,6 +5,7 @@ use super::contacts::ContactDirectory;
 use super::deliveries::{self, Channel, Delivery};
 use super::deliver_document;
 use super::deliver_notice;
+use super::prefs::Medium;
 
 async fn process(
     kernel: &Kernel,
@@ -14,12 +15,16 @@ async fn process(
 ) -> Result<Option<&'static str>> {
     match Channel::parse(&delivery.channel) {
         Some(Channel::Push) => {
+            if !deliver_notice::still_wanted(kernel.db.pool(), delivery, Medium::Push).await? {
+                return Ok(Some("no consent"));
+            }
             deliver_notice::run_push(kernel, config, delivery, "fr").await?;
             Ok(None)
         }
         Some(Channel::Email) if super::invitation::is_invitation(delivery) => {
             super::invitation::deliver(kernel, config, delivery).await.map(Some)
         }
+        Some(Channel::Email) if !deliver_notice::still_wanted(kernel.db.pool(), delivery, Medium::Email).await? => Ok(Some("no consent")),
         Some(Channel::Email) => match contacts {
             Some(directory) => deliver_notice::run_email(config, delivery, directory).await.map(Some),
             None => Ok(Some("no contact directory")),

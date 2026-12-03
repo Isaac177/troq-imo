@@ -4,6 +4,7 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useCities } from '@/hooks/cities/useCities';
 import { getLanguages, updateProfile } from '@/services/account/account.api';
+import { removeStoredPushToken } from '@/services/notifications/pushToken.api';
 import type { AccountFact, AccountLanguageOption } from '@/types/account/account';
 
 const nameLimit = 80;
@@ -123,7 +124,7 @@ export const useAccountScreen = () => {
       void save();
     },
     signOut: () => {
-      void logout();
+      void removeStoredPushToken(client).finally(() => logout());
     },
     labels: {
       title: t('account.title'),

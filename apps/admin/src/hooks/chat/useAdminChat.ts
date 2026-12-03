@@ -5,7 +5,7 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import type { ChatBubbleModel, ChatListItem } from '@mungini/ui-web';
 import { toast, useDebouncedValue } from '@mungini/ui-web';
-import { formatDateTime } from '@mungini/utils';
+import { formatChatDay, formatDateTime, formatTime } from '@mungini/utils';
 import { adminChatApi, assignChat, setChatStatus } from '@/services/chat/chat.api';
 
 type Copy = (key: string, options?: Record<string, string | number>) => string;
@@ -64,9 +64,10 @@ export const useAdminChat = (timezone: string) => {
         imageUrl: message.imageUrl,
         name: message.senderName,
         body: message.body,
-        time: formatDateTime(message.createdAt, timezone),
+        time: formatTime(message.createdAt, timezone),
+        day: formatChatDay(message.createdAt, timezone, { today: t('today'), yesterday: t('yesterday') }),
       })),
-    [thread.messages, timezone],
+    [thread.messages, timezone, t],
   );
 
   const act = async (task: () => Promise<void>) => {

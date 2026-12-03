@@ -31,6 +31,7 @@ export const useHostModule = ({ onOpenNotifications, onOpenPost }: Options) => {
     openAssistant: useCallback(() => push({ kind: 'assistant', id: 'assistant' }), [push]),
     openAssistantCredits: useCallback(() => push({ kind: 'assistant-credits', id: 'credits' }), [push]),
     openAssistantTask: useCallback((id: string) => push({ kind: 'assistant-task', id }), [push]),
+    openPostNotifications: useCallback(() => push({ kind: 'post-notifications', id: 'posts' }), [push]),
     openTeam: useCallback(() => push({ kind: 'team', id: 'team' }), [push]),
     openNotifications: onOpenNotifications,
     viewPublic: onOpenPost,

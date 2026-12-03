@@ -30,3 +30,8 @@ export { useOptionSearch } from './src/catalog/useOptionSearch';
 export { useSchemaForm } from './src/catalog/useSchemaForm';
 export { useListingFilters } from './src/catalog/useListingFilters';
 export { usePriceModelForm } from './src/catalog/usePriceModelForm';
+export type { NotificationChannel, NotificationPreference, NotificationPreferenceApi, PreferenceGroup, PreferenceStatus } from './src/preferences/types';
+export { MASTER_KEY, labelKey, groupId } from './src/preferences/groupPreferences';
+export { useNotificationPreferences } from './src/preferences/useNotificationPreferences';
+export { useNotificationSettingsModel } from './src/preferences/useNotificationSettingsModel';
+export type { SettingsGroup, SettingsRow } from './src/preferences/useNotificationSettingsModel';

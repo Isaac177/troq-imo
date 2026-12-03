@@ -66,6 +66,14 @@ impl DocumentKind {
         }
     }
 
+    pub fn event_key(self) -> &'static str {
+        match self {
+            Self::StayVoucher => crate::notifications::catalog::RESERVATION_ACCEPTED_GUEST,
+            Self::StayCancellation => crate::notifications::catalog::RESERVATION_CANCELLED_GUEST,
+            Self::StayDamageClaim => crate::notifications::catalog::DAMAGE_CLAIMED_GUEST,
+        }
+    }
+
     pub fn entity_type(self) -> &'static str {
         match self {
             Self::StayDamageClaim => "stay_case",

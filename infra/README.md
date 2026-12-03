@@ -4,7 +4,7 @@ Files in this folder:
 
 - `docker-compose.dev.yml`: local stack. Postgres 17 with PostGIS (`db`, database `mungini_dev`), Redis 7.2 (`redis`), MinIO (dev only, `minio-init` creates the two buckets) and the backend (`api`, built from `Dockerfile`). Container names are `mungini-*-dev`.
 - `docker-compose.yml`: production compose for the backend only (`api`). It builds the image on the server from `Dockerfile`, reads `.env` and binds to 127.0.0.1:8080 for a reverse proxy. No registry is used.
-- `Dockerfile`: multi-stage build of the `mungini-api` binary from `backend/` (cargo-zigbuild, musl), runtime on alpine with tini. Its build context is the Mungini root, so `Dockerfile.dockerignore` sits beside it.
+- `Dockerfile`: multi-stage build of the `mungini-api` binary from `backend/` (cargo-zigbuild, musl), runtime on alpine with tini, Chromium and fonts for PDF documents. The notification assets and templates are copied to `/notifications`. Its build context is the Mungini root, so `Dockerfile.dockerignore` sits beside it.
 - `Dockerfile.dockerignore`: keeps `apps/`, `packages/`, `docs/` and `target/` out of the build context.
 - `.env.example`: development configuration template. The local file is `.env.dev`.
 - `.env.prod.example`: the production configuration template. The local production file is `.env`. Object storage is Cloudflare R2 through the same `STORAGE_S3_*` names as TROQ: set `STORAGE_S3_ENDPOINT` to the account's R2 endpoint and `STORAGE_S3_REGION=auto`.
