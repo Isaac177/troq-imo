@@ -15,7 +15,7 @@ export default function HostTabBar({ module }: { module: HostModuleView }) {
         {bar.tabs.map((tab, index) => (
           <Fragment key={tab.value}>
             {index === middle ? <TabBarPostButton label={bar.postLabel} onPress={bar.post} /> : null}
-            <TabBarItem label={tab.label} icon={tab.icon} active={tab.active} onSelect={tab.select} />
+            <TabBarItem label={tab.label} icon={tab.icon} active={tab.active} badge={tab.badge} onSelect={tab.select} />
           </Fragment>
         ))}
       </View>

@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 import { BrandLogo, Bell, IconButton, LayoutGrid, Mail } from '@mungini/ui-native';
+import BadgedIconButton from '@/components/common/BadgedIconButton';
 import CityButton from '@/components/home/CityButton';
 import SearchField from '@/components/home/SearchField';
 import type { HomeScreenView } from '@/hooks/home/useHomeScreen';
@@ -20,8 +21,8 @@ export default function HomeTopBar({ view, onOpenNotifications, onOpenMessages, 
           <BrandLogo label={view.labels.appName} height={32} />
         </View>
         <CityButton label={view.cityName} hint={view.labels.chooseCity} onPress={view.openCity} />
-        <IconButton icon={Bell} label={view.labels.notifications} onPress={onOpenNotifications} />
-        <IconButton icon={Mail} label={messagesLabel} onPress={onOpenMessages} />
+        <BadgedIconButton icon={Bell} label={view.labels.notifications} count={view.counts.notifications} onPress={onOpenNotifications} />
+        <BadgedIconButton icon={Mail} label={messagesLabel} count={view.counts.messages} onPress={onOpenMessages} />
       </View>
       <View className="flex-row items-center gap-2">
         <IconButton icon={LayoutGrid} label={view.labels.allCategories} onPress={view.openCategories} />

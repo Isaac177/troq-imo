@@ -8,6 +8,8 @@ export const guestNotifications = {
   filter: 'Filtre des notifications',
   all: 'Toutes',
   unread: 'Non lues',
+  audiencePersonal: 'Personnel',
+  audienceBusiness: 'Professionnel',
   unreadSummary: '{count} non lues',
   allRead: 'Aucune notification non lue',
   markAllRead: 'Tout marquer comme lu',

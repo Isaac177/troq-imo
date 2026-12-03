@@ -2,6 +2,7 @@ import { SessionProvider } from '@mungini/session';
 import DeviceProvider from '@/components/device/DeviceProvider';
 import AuthGateProvider from '@/components/auth/AuthGateProvider';
 import AppShell from '@/components/navigation/AppShell';
+import ShellCountsProvider from '@/components/notifications/ShellCountsProvider';
 import PushRegistration from '@/components/notifications/PushRegistration';
 import { useSessionBoot } from '@/hooks/session/useSessionBoot';
 import BootScreen from '@/screens/boot/BootScreen';
@@ -17,7 +18,9 @@ export default function SessionGate() {
       <DeviceProvider>
         <AuthGateProvider>
           <PushRegistration />
-          <AppShell />
+          <ShellCountsProvider>
+            <AppShell />
+          </ShellCountsProvider>
         </AuthGateProvider>
       </DeviceProvider>
     </SessionProvider>

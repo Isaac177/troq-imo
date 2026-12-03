@@ -5,9 +5,11 @@ import { useSession } from '@mungini/session';
 import { becomeOwner } from '@/services/host/becomeOwner.api';
 import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { useOwnerContext } from '@/hooks/host/useOwnerContext';
+import type { ShellTarget } from '@/utils/notifications/deepLink';
 import { subscribeShellNavigation } from '@/utils/notifications/shellNavigation';
 import type { AuthIntentKind } from '@/types/auth/auth';
 import type { AccountSection } from '@/types/account/sections';
+import type { HostEntry } from '@/types/host/module';
 import type { ShellRoute } from '@/types/navigation/routes';
 import type { ShellTab } from '@/types/navigation/shellTabs';
 
@@ -31,8 +33,42 @@ export const useAppShell = () => {
   const [tab, setTab] = useState<ShellTab>('home');
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [stack, setStack] = useState<ShellRoute[]>([]);
+  const [hostEntry, setHostEntry] = useState<HostEntry | null>(null);
+  const [hostKey, setHostKey] = useState(0);
+  const [target, setTarget] = useState<ShellTarget | null>(null);
 
-  useEffect(() => subscribeShellNavigation((target) => setTab(target.tab)), []);
+  useEffect(() => subscribeShellNavigation(setTarget), []);
+
+  const ready = status !== 'loading';
+  const canHost = host.canRead && host.ownerId !== null;
+
+  useEffect(() => {
+    if (!target || !ready) return;
+    setTarget(null);
+    if (target.kind === 'tab') {
+      setHostOpen(false);
+      setTab(target.tab);
+      return;
+    }
+    if (target.kind === 'post') {
+      setHostOpen(false);
+      setStack((current) => [...current, { kind: 'post', id: target.id }]);
+      return;
+    }
+    if (target.kind === 'chat') {
+      setHostOpen(false);
+      setStack((current) => [...current, { kind: 'chat', id: target.id }]);
+      return;
+    }
+    if (!canHost) {
+      setTab('notifications');
+      return;
+    }
+    setStack([]);
+    setHostEntry({ tab: target.tab, route: target.route });
+    setHostKey((value) => value + 1);
+    setHostOpen(true);
+  }, [target, ready, canHost]);
 
   const authenticated = status === 'authenticated';
 
@@ -45,7 +81,12 @@ export const useAppShell = () => {
     needsLogin: tab !== 'home' && tab !== 'saved' && tab !== 'recent' && tab !== 'account' && !authenticated,
     immersive: categoriesOpen || stack.length > 0 || hostOpen,
     hostOpen,
-    openHost: () => setHostOpen(true),
+    openHost: () => {
+      setHostEntry(null);
+      setHostOpen(true);
+    },
+    hostEntry,
+    hostKey,
     closeHost: () => setHostOpen(false),
     openHostNotifications: () => {
       setHostOpen(false);

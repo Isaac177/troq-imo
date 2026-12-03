@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useCardCopy } from '@/hooks/home/useCardCopy';
+import { useShellCounts } from '@/hooks/notifications/useShellCounts';
 import { useCities } from '@/hooks/cities/useCities';
 import { listHomeCategories, listHomeListings } from '@/services/home/home.api';
 import type { CategoryNode, HomeFilters, ListingCard } from '@/types/home/home';
@@ -92,7 +93,10 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void, onOp
 
   const state = failed ? 'error' : loading ? 'loading' : cards.length === 0 ? 'empty' : 'ready';
 
+  const counts = useShellCounts();
+
   return {
+    counts,
     state,
     cards,
     categories,

@@ -1,5 +1,6 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from '@mungini/i18n';
+import { useShellCounts } from '@/hooks/notifications/useShellCounts';
 import { shellTabs, type ShellTab } from '@/types/navigation/shellTabs';
 
 type Options = {
@@ -12,6 +13,7 @@ export const useTabBar = ({ selected, onSelect, onPost }: Options) => {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation('mobile');
   const { t: tHost } = useTranslation('mobileHost');
+  const counts = useShellCounts();
 
   return {
     bottomInset: insets.bottom,
@@ -22,6 +24,7 @@ export const useTabBar = ({ selected, onSelect, onPost }: Options) => {
       icon: tab.icon,
       label: t(tab.label),
       active: tab.value === selected,
+      badge: tab.value === 'account' ? counts.notifications + counts.hostMessages : 0,
       select: () => onSelect(tab.value),
     })),
   };

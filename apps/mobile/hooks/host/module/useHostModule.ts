@@ -2,16 +2,16 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { useOwnerContext } from '@/hooks/host/useOwnerContext';
-import type { HostRoute, HostTab } from '@/types/host/module';
+import type { HostEntry, HostRoute, HostTab } from '@/types/host/module';
 
-type Options = { onOpenNotifications: () => void; onOpenPost: (id: string) => void };
+type Options = { onOpenNotifications: () => void; onOpenPost: (id: string) => void; entry?: HostEntry | null };
 
-export const useHostModule = ({ onOpenNotifications, onOpenPost }: Options) => {
+export const useHostModule = ({ onOpenNotifications, onOpenPost, entry }: Options) => {
   const { t } = useTranslation('mobileHost');
   const host = useOwnerContext();
   const assistant = useNamespaceCopy('ownerAssistant');
-  const [tab, setTab] = useState<HostTab>('overview');
-  const [stack, setStack] = useState<HostRoute[]>([]);
+  const [tab, setTab] = useState<HostTab>(entry?.tab ?? 'overview');
+  const [stack, setStack] = useState<HostRoute[]>(entry?.route ? [entry.route] : []);
 
   const push = useCallback((route: HostRoute) => setStack((current) => [...current, route]), []);
 

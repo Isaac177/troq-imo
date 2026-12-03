@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 import Animated, { type SharedValue } from 'react-native-reanimated';
 import { Bell, Headset, IconButton, Text } from '@mungini/ui-native';
+import BadgedIconButton from '@/components/common/BadgedIconButton';
 import LargeTitle from '@/components/navigation/LargeTitle';
 import ThemeToggleButton from '@/components/home/ThemeToggleButton';
 import { useCompactTitle } from '@/hooks/navigation/useCompactTitle';
@@ -30,7 +31,7 @@ export default function ScreenHeader({ title, onOpenNotifications, support, scro
         <View className="flex-row items-center justify-end gap-2">
           {support ? <IconButton icon={Headset} label={support.label} onPress={support.busy ? () => undefined : support.onPress} /> : null}
           <ThemeToggleButton />
-          {onOpenNotifications ? <IconButton icon={Bell} label={header.notificationsLabel} onPress={onOpenNotifications} /> : null}
+          {onOpenNotifications ? <BadgedIconButton icon={Bell} label={header.notificationsLabel} count={header.notificationsCount} onPress={onOpenNotifications} /> : null}
         </View>
         {scrollY ? <Animated.View pointerEvents="none" style={compact.divider} className="absolute inset-x-0 bottom-0 h-px bg-border" /> : null}
       </View>

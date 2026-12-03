@@ -6,6 +6,8 @@ export const guestNotifications = {
   filter: 'Notification filter',
   all: 'All',
   unread: 'Unread',
+  audiencePersonal: 'Personal',
+  audienceBusiness: 'Business',
   unreadSummary: '{count} unread',
   allRead: 'No unread notifications',
   markAllRead: 'Mark all read',

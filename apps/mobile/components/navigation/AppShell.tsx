@@ -28,7 +28,7 @@ export default function AppShell() {
       {shell.stack.map((route, index) => (
         <ShellOverlay key={`${route.kind}-${route.id}-${index}`} shell={shell} route={route} index={index} />
       ))}
-      {shell.hostOpen ? <HostModule onExit={shell.closeHost} onOpenNotifications={shell.openHostNotifications} onOpenPost={(id) => {
+      {shell.hostOpen ? <HostModule key={shell.hostKey} entry={shell.hostEntry} onExit={shell.closeHost} onOpenNotifications={shell.openHostNotifications} onOpenPost={(id) => {
           shell.closeHost();
           shell.openPost(id);
         }} /> : null}

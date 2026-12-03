@@ -22,9 +22,9 @@ export const useChatScreen = (conversationId: string, onClose: () => void, hostM
   const t = useChatCopy();
   const { t: tCommon } = useTranslation('common');
   const { i18n } = useTranslation();
-  const { client, city } = useSession();
+  const { client, city, realtime } = useSession();
   const { cities } = useCities(client);
-  const thread = useChatThread(api, conversationId, mySide);
+  const thread = useChatThread(api, conversationId, mySide, undefined, realtime);
   const [draft, setDraft] = useState('');
   const attachment = useChatImage();
   const playSent = useSendSound();

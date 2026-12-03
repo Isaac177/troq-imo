@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
-import { usePolling, type ChatConversation } from '@mungini/hooks';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { usePolling, useRealtimeRefresh, type ChatConversation } from '@mungini/hooks';
+import { useSession } from '@mungini/session';
 import { useChatApi, type ChatMode } from '@/hooks/messages/useChatApi';
 
 const pageSize = 20;
 const pollMs = 20_000;
+const liveMs = 120_000;
 
 export const useConversationList = (unread: boolean, enabled: boolean, mode: ChatMode = 'guest', ownerId: string | null = null) => {
   const api = useChatApi(mode, ownerId);
@@ -38,7 +40,10 @@ export const useConversationList = (unread: boolean, enabled: boolean, mode: Cha
     if (enabled) void reload(false);
   }, [enabled, reload]);
 
-  usePolling(() => reload(true), pollMs, enabled);
+  const { realtime } = useSession();
+  const scope = useMemo(() => ({ source: realtime, rooms: mode === 'host' && ownerId ? [`owner:${ownerId}`] : [] }), [realtime, mode, ownerId]);
+  const listening = useRealtimeRefresh(enabled ? scope : undefined, ['chat.message', 'chat.conversation'], () => void reload(true));
+  usePolling(() => reload(true), listening ? liveMs : pollMs, enabled);
 
   const loadMore = useCallback(() => {
     if (loading || loadingMore || failed || items.length >= total) return;

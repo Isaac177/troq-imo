@@ -9,12 +9,13 @@ import HostOverviewScreen from '@/screens/host/HostOverviewScreen';
 import MessagesScreen from '@/screens/messages/MessagesScreen';
 import MyPostsScreen from '@/screens/host/MyPostsScreen';
 import { useHostModule } from '@/hooks/host/module/useHostModule';
+import type { HostEntry } from '@/types/host/module';
 import { useSectionBack } from '@/hooks/account/useSectionBack';
 
-type Props = { onExit: () => void; onOpenNotifications: () => void; onOpenPost: (id: string) => void };
+type Props = { onExit: () => void; onOpenNotifications: () => void; onOpenPost: (id: string) => void; entry?: HostEntry | null };
 
-export default function HostModule({ onExit, onOpenNotifications, onOpenPost }: Props) {
-  const module = useHostModule({ onOpenNotifications, onOpenPost });
+export default function HostModule({ onExit, onOpenNotifications, onOpenPost, entry }: Props) {
+  const module = useHostModule({ onOpenNotifications, onOpenPost, entry });
   const ownerId = module.host.ownerId;
   useSectionBack(onExit);
 

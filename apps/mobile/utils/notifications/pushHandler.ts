@@ -12,7 +12,7 @@ import {
   setBackgroundMessageHandler,
 } from '@react-native-firebase/messaging';
 import type { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
-import { resolveShellTarget } from './deepLink';
+import { audienceOf, resolveShellTarget } from './deepLink';
 import { requestShellTarget } from './shellNavigation';
 
 type RemoteMessage = FirebaseMessagingTypes.RemoteMessage;
@@ -21,12 +21,11 @@ const channelId = 'default';
 
 export const installPushHandlers = () => {
   Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-      shouldShowBanner: true,
-      shouldShowList: true,
-      shouldPlaySound: true,
-      shouldSetBadge: false,
-    }),
+    handleNotification: async (notification) => {
+      const key = notification.request.content.data?.eventKey;
+      const message = typeof key === 'string' && key.includes('.message.');
+      return { shouldShowBanner: true, shouldShowList: true, shouldPlaySound: !message, shouldSetBadge: false };
+    },
   });
   setBackgroundMessageHandler(getMessaging(), async () => undefined);
 };
@@ -52,8 +51,9 @@ export const readFcmToken = async (): Promise<string | null> => {
 
 export const subscribeTokenRefresh = (listener: (token: string) => void) => onTokenRefresh(getMessaging(), listener);
 
-const openLink = (link: unknown) => {
-  const target = resolveShellTarget(typeof link === 'string' ? link : null);
+const openLink = (data: Record<string, unknown> | undefined) => {
+  const link = data?.deepLink;
+  const target = resolveShellTarget(typeof link === 'string' ? link : null, audienceOf(data?.audience));
   if (target) requestShellTarget(target);
 };
 
@@ -67,16 +67,16 @@ const showForeground = async (message: RemoteMessage) => {
 export const subscribeForeground = () => onMessage(getMessaging(), showForeground);
 
 export const subscribeOpened = () =>
-  onNotificationOpenedApp(getMessaging(), (message) => openLink(message.data?.deepLink));
+  onNotificationOpenedApp(getMessaging(), (message) => openLink(message.data));
 
 export const subscribeLocalTaps = () => {
   const subscription = Notifications.addNotificationResponseReceivedListener((response) =>
-    openLink(response.notification.request.content.data?.deepLink),
+    openLink(response.notification.request.content.data),
   );
   return () => subscription.remove();
 };
 
 export const openInitialNotification = async () => {
   const message = await getInitialNotification(getMessaging());
-  if (message) openLink(message.data?.deepLink);
+  if (message) openLink(message.data);
 };

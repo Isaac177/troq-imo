@@ -37,6 +37,7 @@ export default function NotificationsScreen() {
               onPress={view.markAllRead}
             />
           </Row>
+          {view.audienceOptions.length > 0 ? <ChipRow options={view.audienceOptions} value={view.audience} onChange={view.changeAudience} /> : null}
           <ChipRow options={view.filterOptions} value={view.filter} onChange={view.changeFilter} />
           {view.actionError ? (
             <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.actionError}</Text>
