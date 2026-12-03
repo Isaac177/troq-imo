@@ -6,7 +6,7 @@ import { getAnalytics } from '@/services/host/overview.api';
 
 const ranges: AnalyticsRange[] = [7, 14, 30, 90];
 
-export const useHostStats = (ownerId: string) => {
+export const useHostStats = (ownerId: string, offerId?: string) => {
   const { client } = useSession();
   const format = useAnalyticsFormat();
   const { t: tHost } = useTranslation('mobileHost');
@@ -18,7 +18,7 @@ export const useHostStats = (ownerId: string) => {
   useEffect(() => {
     let live = true;
     setState('loading');
-    void getAnalytics(client, ownerId, days).then((result) => {
+    void getAnalytics(client, ownerId, days, offerId).then((result) => {
       if (!live) return;
       setData(result.data);
       setState(result.data ? 'ready' : 'error');
@@ -26,7 +26,7 @@ export const useHostStats = (ownerId: string) => {
     return () => {
       live = false;
     };
-  }, [client, ownerId, days, key]);
+  }, [client, ownerId, days, offerId, key]);
 
   const kpis = useAnalyticsKpis(data?.current, data?.previous, format);
   const breakdowns = useAnalyticsBreakdowns(data, format);

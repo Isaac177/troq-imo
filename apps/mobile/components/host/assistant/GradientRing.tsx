@@ -10,7 +10,7 @@ export default function GradientRing({ active = true, children }: Props) {
   const ring = useGradientRing(active);
 
   return (
-    <View onLayout={ring.onLayout} className="mx-4 overflow-hidden rounded-[18px] p-[2px]">
+    <View onLayout={ring.onLayout} className="mx-4 overflow-hidden rounded-[17px] p-px">
       {ring.side > 0 ? (
         <Animated.View pointerEvents="none" className="absolute items-center justify-center" style={[{ width: ring.side, height: ring.side, left: '50%', top: '50%', marginLeft: -ring.side / 2, marginTop: -ring.side / 2 }, ring.spin]}>
           <Svg width={ring.side} height={ring.side}>

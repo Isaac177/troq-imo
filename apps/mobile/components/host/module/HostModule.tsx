@@ -11,10 +11,10 @@ import MyPostsScreen from '@/screens/host/MyPostsScreen';
 import { useHostModule } from '@/hooks/host/module/useHostModule';
 import { useSectionBack } from '@/hooks/account/useSectionBack';
 
-type Props = { onExit: () => void; onOpenNotifications: () => void };
+type Props = { onExit: () => void; onOpenNotifications: () => void; onOpenPost: (id: string) => void };
 
-export default function HostModule({ onExit, onOpenNotifications }: Props) {
-  const module = useHostModule({ onOpenNotifications });
+export default function HostModule({ onExit, onOpenNotifications, onOpenPost }: Props) {
+  const module = useHostModule({ onOpenNotifications, onOpenPost });
   const ownerId = module.host.ownerId;
   useSectionBack(onExit);
 

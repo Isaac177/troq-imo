@@ -28,7 +28,10 @@ export default function AppShell() {
       {shell.stack.map((route, index) => (
         <ShellOverlay key={`${route.kind}-${route.id}-${index}`} shell={shell} route={route} index={index} />
       ))}
-      {shell.hostOpen ? <HostModule onExit={shell.closeHost} onOpenNotifications={shell.openHostNotifications} /> : null}
+      {shell.hostOpen ? <HostModule onExit={shell.closeHost} onOpenNotifications={shell.openHostNotifications} onOpenPost={(id) => {
+          shell.closeHost();
+          shell.openPost(id);
+        }} /> : null}
       {shell.immersive ? null : <TabBar selected={shell.tab} onSelect={shell.changeTab} onPost={shell.openPostFlow} />}
     </View>
   );

@@ -4,9 +4,9 @@ import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { useOwnerContext } from '@/hooks/host/useOwnerContext';
 import type { HostRoute, HostTab } from '@/types/host/module';
 
-type Options = { onOpenNotifications: () => void };
+type Options = { onOpenNotifications: () => void; onOpenPost: (id: string) => void };
 
-export const useHostModule = ({ onOpenNotifications }: Options) => {
+export const useHostModule = ({ onOpenNotifications, onOpenPost }: Options) => {
   const { t } = useTranslation('mobileHost');
   const host = useOwnerContext();
   const assistant = useNamespaceCopy('ownerAssistant');
@@ -29,9 +29,11 @@ export const useHostModule = ({ onOpenNotifications }: Options) => {
     openContact: useCallback(() => push({ kind: 'host-contact', id: 'contact' }), [push]),
     openPlan: useCallback(() => push({ kind: 'plan', id: 'plan' }), [push]),
     openAssistant: useCallback(() => push({ kind: 'assistant', id: 'assistant' }), [push]),
+    openAssistantCredits: useCallback(() => push({ kind: 'assistant-credits', id: 'credits' }), [push]),
     openAssistantTask: useCallback((id: string) => push({ kind: 'assistant-task', id }), [push]),
     openTeam: useCallback(() => push({ kind: 'team', id: 'team' }), [push]),
     openNotifications: onOpenNotifications,
+    viewPublic: onOpenPost,
     afterSubmit: useCallback(() => {
       setStack((current) => current.slice(0, -1));
       setTab('posts');

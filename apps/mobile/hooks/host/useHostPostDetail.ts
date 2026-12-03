@@ -22,6 +22,7 @@ export const useHostPostDetail = ({ ownerId, listingId, onEdit, onViewPublic }: 
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+  const [tab, setTab] = useState<'details' | 'stats'>('details');
   const actions = usePostActions({ ownerId, onDone: () => setReloadKey((value) => value + 1) });
 
   const load = useCallback(async () => {
@@ -54,6 +55,13 @@ export const useHostPostDetail = ({ ownerId, listingId, onEdit, onViewPublic }: 
     : [];
 
   return {
+    tab,
+    setTab,
+    tabItems: [
+      { value: 'details', label: t('detail.tabDetails') },
+      { value: 'stats', label: t('detail.tabStats') },
+    ],
+    refresh: load,
     state: loading ? ('loading' as const) : failed || !post ? ('error' as const) : ('ready' as const),
     post,
     photos: photos.map((photo) => ({ id: photo.id, uri: photo.cardUrl ?? photo.url ?? null, name: photo.fileName })),
@@ -73,6 +81,7 @@ export const useHostPostDetail = ({ ownerId, listingId, onEdit, onViewPublic }: 
       close: tCommon('close'),
       retry: tCommon('retry'),
       title: t('detail.title'),
+      tabs: t('detail.tabs'),
       reason: t('detail.reason'),
       photos: t('detail.photos'),
       view: t('detail.view'),

@@ -22,6 +22,7 @@ export default function HomeTopBar({ view, onOpenNotifications, onOpenMessages, 
         <CityButton label={view.cityName} hint={view.labels.chooseCity} onPress={view.openCity} />
         <ThemeToggleButton />
         <IconButton icon={Bell} label={view.labels.notifications} onPress={onOpenNotifications} />
+        <IconButton icon={Mail} label={messagesLabel} onPress={onOpenMessages} />
       </View>
       <View className="flex-row items-center gap-2">
         <IconButton icon={LayoutGrid} label={view.labels.allCategories} onPress={view.openCategories} />
@@ -32,7 +33,6 @@ export default function HomeTopBar({ view, onOpenNotifications, onOpenMessages, 
           onChange={view.setDraft}
           onSubmit={view.submitSearch}
         />
-        <IconButton icon={Mail} label={messagesLabel} onPress={onOpenMessages} />
       </View>
     </View>
   );

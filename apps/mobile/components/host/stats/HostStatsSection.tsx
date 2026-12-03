@@ -25,8 +25,8 @@ function Block({ title, hint, children }: { title: string; hint?: string; childr
   );
 }
 
-export default function HostStatsSection({ ownerId }: { ownerId: string }) {
-  const stats = useHostStats(ownerId);
+export default function HostStatsSection({ ownerId, offerId }: { ownerId: string; offerId?: string }) {
+  const stats = useHostStats(ownerId, offerId);
   const colors = useNativeTheme();
   const { labels, data } = stats;
 

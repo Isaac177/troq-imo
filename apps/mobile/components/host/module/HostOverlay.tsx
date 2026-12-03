@@ -1,3 +1,4 @@
+import AssistantCreditsScreen from '@/screens/host/AssistantCreditsScreen';
 import AssistantScreen from '@/screens/host/AssistantScreen';
 import AssistantTaskScreen from '@/screens/host/AssistantTaskScreen';
 import ChatScreen from '@/screens/messages/ChatScreen';
@@ -20,7 +21,7 @@ export default function HostOverlay({ module, route }: Props) {
     case 'post-edit':
       return <PostEditorScreen ownerId={ownerId} listingId={route.id === 'new' ? null : route.id} onClose={module.closeTop} onSubmitted={module.afterSubmit} />;
     case 'my-post':
-      return <HostPostScreen ownerId={ownerId} listingId={route.id} onClose={module.closeTop} onEdit={module.editPost} onViewPublic={() => undefined} />;
+      return <HostPostScreen ownerId={ownerId} listingId={route.id} onClose={module.closeTop} onEdit={module.editPost} onViewPublic={module.viewPublic} onAskAi={module.openAssistant} />;
     case 'drafts':
       return <DraftsScreen onClose={module.closeTop} onEdit={module.editPost} />;
     case 'host-contact':
@@ -30,7 +31,9 @@ export default function HostOverlay({ module, route }: Props) {
     case 'plan':
       return <HostPlanScreen ownerId={ownerId} onClose={module.closeTop} />;
     case 'assistant':
-      return <AssistantScreen ownerId={ownerId} onOpenTask={module.openAssistantTask} onClose={module.closeTop} />;
+      return <AssistantScreen ownerId={ownerId} onOpenTask={module.openAssistantTask} onBuyCredits={module.openAssistantCredits} onClose={module.closeTop} />;
+    case 'assistant-credits':
+      return <AssistantCreditsScreen ownerId={ownerId} onClose={module.closeTop} />;
     case 'assistant-task':
       return <AssistantTaskScreen taskId={route.id} onClose={module.closeTop} />;
     case 'host-chat':

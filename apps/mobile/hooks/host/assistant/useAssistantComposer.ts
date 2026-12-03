@@ -10,9 +10,9 @@ const maxPhotos = 6;
 const exampleKeys = ['examples.one', 'examples.two', 'examples.three', 'examples.four'];
 const rotateMs = 4500;
 
-type Options = { ownerId: string; onCreated: (taskId: string) => void };
+type Options = { ownerId: string; locked: boolean; onLocked: () => void; onCreated: (taskId: string) => void };
 
-export const useAssistantComposer = ({ ownerId, onCreated }: Options) => {
+export const useAssistantComposer = ({ ownerId, locked, onLocked, onCreated }: Options) => {
   const { client } = useSession();
   const assistant = useAssistantCopy();
   const { copy } = assistant;
@@ -71,6 +71,10 @@ export const useAssistantComposer = ({ ownerId, onCreated }: Options) => {
 
   const send = useCallback(async () => {
     if (!canSend) return;
+    if (locked) {
+      onLocked();
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -89,7 +93,7 @@ export const useAssistantComposer = ({ ownerId, onCreated }: Options) => {
     } finally {
       setBusy(false);
     }
-  }, [canSend, photos, client, ownerId, request, assistant, allowSubmit, onCreated]);
+  }, [canSend, locked, onLocked, photos, client, ownerId, request, assistant, allowSubmit, onCreated]);
 
   return {
     request,
