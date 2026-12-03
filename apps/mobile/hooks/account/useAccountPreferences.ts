@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { useCities } from '@/hooks/cities/useCities';
 import { useThemeToggle } from '@/hooks/theme/useThemeToggle';
 import { updateProfile } from '@/services/account/account.api';
@@ -16,7 +15,6 @@ export const useAccountPreferences = () => {
   const language = i18n.language.startsWith('fr') ? 'fr' : 'en';
 
   const changeLanguage = async (value: string) => {
-    void haptic.toggle();
     await i18n.changeLanguage(value);
     if (!session?.user) return;
     try {

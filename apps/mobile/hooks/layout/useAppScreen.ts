@@ -1,4 +1,3 @@
-import { Platform } from 'react-native';
 import { useThemeColors } from '@/hooks/theme/useThemeColors';
 
 export const useAppScreen = () => {
@@ -6,6 +5,6 @@ export const useAppScreen = () => {
 
   return {
     backgroundColor: colors.background,
-    keyboardBehavior: Platform.OS === 'ios' ? ('padding' as const) : undefined,
+    keyboardBehavior: 'padding' as const,
   };
 };

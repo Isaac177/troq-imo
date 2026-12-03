@@ -1,5 +1,5 @@
 import { Pressable, View } from 'react-native';
-import { Plus, Text, haptic, useNativeTheme } from '@mungini/ui-native';
+import { Plus, Text, useNativeTheme } from '@mungini/ui-native';
 
 type Props = { label: string; onPress: () => void };
 
@@ -11,7 +11,6 @@ export default function TabBarPostButton({ label, onPress }: Props) {
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={() => {
-        void haptic.confirm();
         onPress();
       }}
       className="h-14 flex-1 items-center justify-center gap-0.5 pt-1.5 duration-200 active:opacity-70"

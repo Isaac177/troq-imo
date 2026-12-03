@@ -1,6 +1,6 @@
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
-import { useNativeTheme } from '@mungini/ui-native';
+import { KeyboardScroll, useNativeTheme } from '@mungini/ui-native';
 import CreditCheckout from '@/components/host/assistant/CreditCheckout';
 import CreditHistory from '@/components/host/assistant/CreditHistory';
 import CreditPacks from '@/components/host/assistant/CreditPacks';
@@ -27,12 +27,12 @@ export default function AssistantCreditsScreen({ ownerId, onClose }: Props) {
       ) : view.state === 'error' ? (
         <HomeMessage icon="CircleDot" text={view.labels.error} actionLabel={t('module.retry')} onAction={view.reload} />
       ) : (
-        <ScrollView onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-4 pb-6">
+        <KeyboardScroll bottomOffset={24} onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-4 pb-6">
           <LargeTitle title={view.labels.title} />
           <CreditPacks view={view} />
           <CreditCheckout view={view} />
           <CreditHistory view={view} />
-        </ScrollView>
+        </KeyboardScroll>
       )}
     </SectionFrame>
   );

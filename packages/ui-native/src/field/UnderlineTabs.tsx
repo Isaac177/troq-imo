@@ -1,5 +1,4 @@
 import { Pressable, View } from 'react-native';
-import { haptic } from '../haptics/haptic';
 import { Text } from '../text/Text';
 import type { SegmentItem } from './SegmentedControl';
 
@@ -21,7 +20,6 @@ export const UnderlineTabs = ({ items, value, onChange, label }: UnderlineTabsPr
           accessibilityState={{ selected: active }}
           onPress={() => {
             if (active) return;
-            void haptic.toggle();
             onChange(item.value);
           }}
           className="flex-1 items-center pb-3 pt-3 duration-200 active:opacity-70"

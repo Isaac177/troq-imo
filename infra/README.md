@@ -26,3 +26,11 @@ Production configuration:
 - The owner handles production builds and deployments. `backend/Cargo.lock` must be committed once Cargo generates it. Compose needs BuildKit (Docker 23 or later).
 
 Registration OTP integration requires `OTP_SIGNING_KEY` with at least 32 bytes. The development example is for local use; the production file requires an independently supplied value. Provider credentials are required before registration delivery can be enabled.
+
+Encrypted configuration (SOPS with age):
+
+- `.sops.yaml` at the Mungini root holds the age public key. `infra/.env.dev.enc`, `infra/.env.prod.enc` and `infra/secrets/firebase-adminsdk.json.enc` are the committed, encrypted copies of `infra/.env.dev`, `infra/.env` and `infra/secrets/firebase-adminsdk.json`. The plaintext files stay ignored by Git.
+- The private key is `~/.config/sops/age/mungini.agekey`, outside the repository. Keep a copy in a password manager. Without it the encrypted files cannot be read.
+- `make env-encrypt` re-encrypts the three plaintext files after you edit them. `make env-decrypt` writes them back from the encrypted copies, for a fresh clone or a new server. `make dev-infra` decrypts `infra/.env.dev` automatically when it is missing.
+- On the production server, copy the private key to the same path (mode 600), install `sops`, then run `make env-decrypt` before `docker compose up`. Decryption of the dotenv files drops blank lines, which is harmless.
+- To give another person or server access, add its age public key to `.sops.yaml` and run `sops updatekeys` on each encrypted file.

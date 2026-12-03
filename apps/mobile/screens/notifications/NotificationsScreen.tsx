@@ -1,76 +1,80 @@
-import { Column, Row, ScrollView, Spacer, Text } from '@expo/ui';
-import AppButton from '@/components/common/AppButton';
-import AppPagination from '@/components/common/AppPagination';
-import ChipRow from '@/components/common/ChipRow';
-import LoadingSpinner from '@/components/common/LoadingSpinner';
-import Panel from '@/components/common/Panel';
-import StateBlock from '@/components/common/StateBlock';
-import AppScreen from '@/components/layout/AppScreen';
-import AppHeader from '@/components/navigation/AppHeader';
+import { FlashList } from '@shopify/flash-list';
+import { Pressable, View } from 'react-native';
+import { RefreshHost, Screen, SegmentedControl, Text } from '@mungini/ui-native';
+import HomeMessage from '@/components/home/HomeMessage';
+import ChoiceChips from '@/components/home/filters/ChoiceChips';
+import MessagesLoading from '@/components/messages/MessagesLoading';
+import LargeTitle from '@/components/navigation/LargeTitle';
+import ScreenHeader from '@/components/navigation/ScreenHeader';
 import NotificationRow from '@/components/notifications/NotificationRow';
 import { useNotificationsScreen } from '@/hooks/notifications/useNotificationsScreen';
-import { useThemeColors } from '@/hooks/theme/useThemeColors';
-import { plusJakartaSans } from '@/theme/typography';
+import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
+import type { NotificationRowModel } from '@/types/notifications/notifications';
 
 export default function NotificationsScreen() {
   const view = useNotificationsScreen();
-  const colors = useThemeColors();
+  const scroll = useScrollHeader();
 
   return (
-    <AppScreen>
-      <AppHeader />
-      <ScrollView>
-        <Column spacing={12} style={{ padding: 16, paddingBottom: 32 }}>
-          <Row spacing={8} alignment="center">
-            <Column spacing={2}>
-              <Text textStyle={{ color: colors.foreground, fontSize: 15, fontFamily: plusJakartaSans['600'] }}>{view.labels.title}</Text>
-              {view.unreadSummary ? (
-                <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{view.unreadSummary}</Text>
-              ) : null}
-            </Column>
-            <Spacer flexible />
-            <AppButton
-              label={view.labels.markAllRead}
-              variant="outline"
-              disabled={view.unread === null || view.unread === 0 || view.busy}
-              busy={view.busy}
-              onPress={view.markAllRead}
+    <Screen scroll={false} edges={['top']}>
+      <ScreenHeader title={view.labels.title} scrollY={scroll.scrollY} />
+      <View className="flex-1">
+        <RefreshHost onRefresh={view.reload}>
+          {(pull) => (
+            <FlashList<NotificationRowModel>
+              {...pull}
+              onScroll={(event) => {
+                pull.onScroll(event);
+                scroll.onScroll(event);
+              }}
+              data={view.state === 'ready' ? view.rows : []}
+              keyExtractor={(item) => item.id}
+              renderItem={({ item }) => <NotificationRow row={item} />}
+              onEndReached={view.loadMore}
+              onEndReachedThreshold={0.6}
+              showsVerticalScrollIndicator={false}
+              ListHeaderComponent={
+                <View className="gap-3 pb-2">
+                  <LargeTitle title={view.labels.title} />
+                  {view.audienceItems.length > 0 ? (
+                    <View className="px-4">
+                      <SegmentedControl items={view.audienceItems} value={view.audience} onChange={view.changeAudience} label={view.labels.title} />
+                    </View>
+                  ) : null}
+                  <View className="px-4">
+                    <ChoiceChips items={view.filterItems} value={view.filter} onChange={view.changeFilter} label={view.labels.filter} />
+                  </View>
+                  <View className="flex-row items-center justify-between gap-3 px-4">
+                    <Text variant="label" color="muted" className="flex-1">
+                      {view.summary}
+                    </Text>
+                    <Pressable accessibilityRole="button" accessibilityLabel={view.labels.markAllRead} disabled={!view.canMarkAll} onPress={view.markAllRead} className={`duration-200 active:opacity-70 ${view.canMarkAll ? '' : 'opacity-40'}`}>
+                      <Text variant="bodyMedium" color="primary">
+                        {view.labels.markAllRead}
+                      </Text>
+                    </Pressable>
+                  </View>
+                  {view.actionFailed ? (
+                    <Text variant="label" color="destructive" accessibilityRole="alert" className="px-4">
+                      {view.labels.actionError}
+                    </Text>
+                  ) : null}
+                </View>
+              }
+              ListEmptyComponent={
+                view.state === 'loading' ? (
+                  <MessagesLoading />
+                ) : view.state === 'error' ? (
+                  <HomeMessage icon="CircleDot" text={view.labels.error} actionLabel={view.labels.retry} onAction={view.retry} />
+                ) : (
+                  <HomeMessage icon="MessageCircle" text={`${view.emptyText} ${view.emptyHint}`} />
+                )
+              }
+              ListFooterComponent={view.loadingMore ? <MessagesLoading compact /> : null}
             />
-          </Row>
-          {view.audienceOptions.length > 0 ? <ChipRow options={view.audienceOptions} value={view.audience} onChange={view.changeAudience} /> : null}
-          <ChipRow options={view.filterOptions} value={view.filter} onChange={view.changeFilter} />
-          {view.actionError ? (
-            <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.actionError}</Text>
-          ) : null}
-          {view.error ? (
-            <StateBlock>
-              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.foreground, fontSize: 12, textAlign: 'center' }}>{view.labels.error}</Text>
-              <AppButton label={view.labels.retry} onPress={view.retry} />
-            </StateBlock>
-          ) : view.loading ? (
-            <StateBlock>
-              <LoadingSpinner color={colors.primary} />
-              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
-                {view.labels.loading}
-              </Text>
-            </StateBlock>
-          ) : view.empty ? (
-            <StateBlock>
-              <Text textStyle={{ color: colors.foreground, fontSize: 12, fontFamily: plusJakartaSans['600'], textAlign: 'center' }}>
-                {view.emptyTitle}
-              </Text>
-              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11, textAlign: 'center' }}>{view.emptyHint}</Text>
-            </StateBlock>
-          ) : view.hasData ? (
-            <Panel>
-              {view.rows.map((row) => (
-                <NotificationRow key={row.id} row={row} />
-              ))}
-            </Panel>
-          ) : null}
-          {view.showPagination ? <AppPagination pagination={view.pagination} /> : null}
-        </Column>
-      </ScrollView>
-    </AppScreen>
+          )}
+        </RefreshHost>
+      </View>
+    </Screen>
   );
 }

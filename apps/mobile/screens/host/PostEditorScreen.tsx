@@ -1,5 +1,5 @@
-import { ActivityIndicator, ScrollView, View } from 'react-native';
-import { Button, SegmentedControl, Sheet, Text, useNativeTheme } from '@mungini/ui-native';
+import { ActivityIndicator, View } from 'react-native';
+import { Button, KeyboardScroll, SegmentedControl, Sheet, Text, useNativeTheme } from '@mungini/ui-native';
 import HomeMessage from '@/components/home/HomeMessage';
 import LargeTitle from '@/components/navigation/LargeTitle';
 import SectionFrame from '@/components/account/sections/SectionFrame';
@@ -26,7 +26,7 @@ export default function PostEditorScreen(props: Props) {
       ) : view.failed ? (
         <HomeMessage icon="CircleDot" text={t('editor.loadError')} />
       ) : (
-        <ScrollView onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-4 pb-10">
+        <KeyboardScroll bottomOffset={24} onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-4 pb-10">
           <LargeTitle title={view.title} />
           <View className="px-4">
             <SegmentedControl items={view.stepItems} value={view.step} onChange={view.changeStep} label={view.title} />
@@ -34,7 +34,7 @@ export default function PostEditorScreen(props: Props) {
           {view.step === 'details' ? <ListingDetailsStep view={view} /> : null}
           {view.step === 'photos' ? <PhotosStep view={view} /> : null}
           {view.step === 'review' ? <ReviewStep view={view} /> : null}
-        </ScrollView>
+        </KeyboardScroll>
       )}
       <Sheet visible={view.leaveOpen} title={t('editor.unsavedTitle')} closeLabel={t('editor.stay')} onClose={view.stayOpen}>
         <View className="gap-3 px-4 pb-4">

@@ -1,5 +1,5 @@
-import { ActivityIndicator, ScrollView, View } from 'react-native';
-import { Button, PhoneField, Text, TextField, useNativeTheme } from '@mungini/ui-native';
+import { ActivityIndicator, View } from 'react-native';
+import { Button, KeyboardScroll, PhoneField, Text, TextField, useNativeTheme } from '@mungini/ui-native';
 import LargeTitle from '@/components/navigation/LargeTitle';
 import SectionFrame from '@/components/account/sections/SectionFrame';
 import { useHostContact } from '@/hooks/host/useHostContact';
@@ -20,7 +20,7 @@ export default function HostContactScreen({ ownerId, onClose }: Props) {
           <ActivityIndicator color={colors.primary} />
         </View>
       ) : (
-        <ScrollView onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-4 pb-10">
+        <KeyboardScroll bottomOffset={24} onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-4 pb-10">
           <LargeTitle title={labels.title} />
           <Text variant="body" color="muted" className="px-4">
             {labels.hint}
@@ -44,7 +44,7 @@ export default function HostContactScreen({ ownerId, onClose }: Props) {
             ) : null}
             <Button label={labels.save} loading={view.saving} onPress={view.save} fullWidth />
           </View>
-        </ScrollView>
+        </KeyboardScroll>
       )}
     </SectionFrame>
   );

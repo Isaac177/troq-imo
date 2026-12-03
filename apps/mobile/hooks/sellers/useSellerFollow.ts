@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { getFollow, setFollow } from '@/services/sellers/sellers.api';
 
@@ -45,10 +44,8 @@ export const useSellerFollow = (ownerId: string, initialFollowers: number | null
         if (!state) throw new Error('FOLLOW_FAILED');
         setFollowing(state.following);
         setFollowers(state.followers);
-        void haptic.confirm();
       } catch {
         setFailed(true);
-        void haptic.failure();
       } finally {
         setBusy(false);
       }

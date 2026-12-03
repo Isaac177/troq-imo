@@ -5,6 +5,7 @@ import HomeMessage from '@/components/home/HomeMessage';
 import ChatBubble from '@/components/messages/ChatBubble';
 import ChatDayLabel from '@/components/messages/ChatDayLabel';
 import ChatComposer from '@/components/messages/ChatComposer';
+import PostPhotoViewer from '@/components/post/PostPhotoViewer';
 import MessagesLoading from '@/components/messages/MessagesLoading';
 import { useChatScreen } from '@/hooks/messages/useChatScreen';
 import type { ChatItem } from '@/types/messages/messages';
@@ -46,7 +47,7 @@ export default function ChatScreen({ conversationId, host = false, onClose }: Pr
                 inverted
                 data={view.bubbles}
                 keyExtractor={(item) => item.id}
-                renderItem={({ item }) => (item.kind === 'day' ? <ChatDayLabel label={item.label} /> : <ChatBubble bubble={item} />)}
+                renderItem={({ item }) => (item.kind === 'day' ? <ChatDayLabel label={item.label} /> : <ChatBubble bubble={item} labels={view.labels} onOpenImage={view.viewer.open} />)}
                 onEndReached={view.earlier}
                 onEndReachedThreshold={0.4}
                 keyboardShouldPersistTaps="handled"
@@ -55,6 +56,7 @@ export default function ChatScreen({ conversationId, host = false, onClose }: Pr
               />
             )}
             <ChatComposer view={view} />
+            <PostPhotoViewer photos={view.viewer.photos} startIndex={view.viewer.startIndex} visible={view.viewer.visible} onClose={view.viewer.close} closeLabel={view.labels.close} counter={(current, total) => `${current} / ${total}`} />
           </>
         ) : view.state === 'error' ? (
           <HomeMessage icon="CircleDot" text={view.labels.error} actionLabel={view.labels.retry} onAction={view.retry} />

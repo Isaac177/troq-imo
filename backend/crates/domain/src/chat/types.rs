@@ -93,6 +93,7 @@ pub struct ChatConversationView {
     pub last_at: DateTime<Utc>,
     pub last_side: Option<String>,
     pub unread_count: i64,
+    pub peer_read_at: Option<DateTime<Utc>>,
     pub created_at: DateTime<Utc>,
     #[serde(skip)]
     pub user_avatar_key: Option<String>,

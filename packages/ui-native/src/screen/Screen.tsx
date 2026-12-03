@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
+import { View } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { KeyboardScroll } from '../keyboard/KeyboardScroll';
 import { RefreshHost } from '../refresh/RefreshHost';
 import type { RefreshPattern } from '../refresh/refreshTypes';
 import { ScreenMesh } from './ScreenMesh';
@@ -22,19 +24,19 @@ export const Screen = ({ children, edges = defaultEdges, scroll = true, onRefres
   return (
     <View className="flex-1 bg-background">
       <ScreenMesh />
-      <KeyboardAvoidingView className="flex-1" behavior={view.keyboardBehavior} style={view.frame}>
+      <KeyboardAvoidingView behavior={view.keyboardBehavior} style={view.frame}>
         {scroll && onRefresh ? (
           <RefreshHost onRefresh={onRefresh} onRefreshError={onRefreshError} pattern={refreshPattern}>
             {(pull) => (
-              <ScrollView className="flex-1" contentContainerClassName="flex-grow" contentContainerStyle={view.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets {...pull}>
+              <KeyboardScroll className="flex-1" contentContainerClassName="flex-grow" contentContainerStyle={view.content} bottomOffset={24} keyboardShouldPersistTaps="handled" {...pull}>
                 {children}
-              </ScrollView>
+              </KeyboardScroll>
             )}
           </RefreshHost>
         ) : scroll ? (
-          <ScrollView className="flex-1" contentContainerClassName="flex-grow" contentContainerStyle={view.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+          <KeyboardScroll className="flex-1" contentContainerClassName="flex-grow" contentContainerStyle={view.content} bottomOffset={24} keyboardShouldPersistTaps="handled">
             {children}
-          </ScrollView>
+          </KeyboardScroll>
         ) : (
           <View className="flex-1" style={view.content}>{children}</View>
         )}

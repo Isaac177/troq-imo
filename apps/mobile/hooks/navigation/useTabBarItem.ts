@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
-import { haptic, motionSpring, motionTiming, useNativeTheme, useReduceMotion } from '@mungini/ui-native';
+import { motionSpring, motionTiming, useNativeTheme, useReduceMotion } from '@mungini/ui-native';
 
 type Options = {
   active: boolean;
@@ -20,13 +20,8 @@ export const useTabBarItem = ({ active, onSelect }: Options) => {
     transform: [{ translateY: -1.5 * progress.value }, { scale: 1 + 0.1 * progress.value }],
   }));
 
-  const press = () => {
-    if (!active) void haptic.toggle();
-    onSelect();
-  };
-
   return {
-    press,
+    press: onSelect,
     iconStyle,
     iconColor: active ? colors.primary : colors.mutedForeground,
   };

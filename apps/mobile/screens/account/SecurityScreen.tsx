@@ -1,5 +1,5 @@
-import { ScrollView, View } from 'react-native';
-import { Text } from '@mungini/ui-native';
+import { View } from 'react-native';
+import { KeyboardScroll, Text } from '@mungini/ui-native';
 import ContactForm from '@/components/account/sections/ContactForm';
 import PasswordForm from '@/components/account/sections/PasswordForm';
 import LargeTitle from '@/components/navigation/LargeTitle';
@@ -14,7 +14,7 @@ export default function SecurityScreen({ onClose }: { onClose: () => void }) {
 
   return (
     <SectionFrame title={view.labels.title} backLabel={view.labels.back} scrollY={scroll.scrollY} onClose={onClose}>
-      <ScrollView onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-5 pb-8">
+      <KeyboardScroll bottomOffset={24} onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-5 pb-8">
         <View>
           <LargeTitle title={view.labels.title} />
           <Text variant="body" color="muted" className="px-4">
@@ -30,7 +30,7 @@ export default function SecurityScreen({ onClose }: { onClose: () => void }) {
         <SettingsGroup title={view.labels.passwordTitle}>
           <PasswordForm view={view.password} showLabel={view.labels.show} hideLabel={view.labels.hide} />
         </SettingsGroup>
-      </ScrollView>
+      </KeyboardScroll>
     </SectionFrame>
   );
 }

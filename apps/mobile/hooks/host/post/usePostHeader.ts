@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { setStringAsync } from 'expo-clipboard';
 import { useTranslation } from '@mungini/i18n';
-import { haptic } from '@mungini/ui-native';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { useHostLabels } from '@/hooks/host/useHostLabels';
 import type { HostPost } from '@/types/host/posts';
@@ -21,7 +20,6 @@ export const usePostHeader = (post: HostPost) => {
 
   const copy = useCallback(async () => {
     await setStringAsync(post.recordNumber);
-    void haptic.confirm();
     setCopied(true);
   }, [post.recordNumber]);
 

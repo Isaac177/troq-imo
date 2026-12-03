@@ -7,7 +7,7 @@ import { usePolling } from './usePolling';
 const PAGE_SIZE = 50;
 const INTERVAL_MS = 8_000;
 const LIVE_INTERVAL_MS = 120_000;
-const EVENTS = ['chat.message', 'chat.conversation'];
+const EVENTS = ['chat.message', 'chat.conversation', 'chat.read'];
 
 export const useChatThread = (api: ChatApi, conversationId: string | null, viewerSide: string, onActivity?: () => void, source?: RealtimeSource) => {
   const [conversation, setConversation] = useState<ChatConversation | null>(null);

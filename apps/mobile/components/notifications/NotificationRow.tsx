@@ -1,36 +1,33 @@
-import { Button, Column, Row, Text } from '@expo/ui';
-import Divider from '@/components/common/Divider';
-import { useThemeColors } from '@/hooks/theme/useThemeColors';
+import { Pressable, View } from 'react-native';
+import { Text } from '@mungini/ui-native';
+import { useNotificationRow } from '@/hooks/notifications/useNotificationRow';
 import type { NotificationRowModel } from '@/types/notifications/notifications';
-import { plusJakartaSans } from '@/theme/typography';
 
-type Props = {
-  row: NotificationRowModel;
-};
+type Props = { row: NotificationRowModel };
 
 export default function NotificationRow({ row }: Props) {
-  const colors = useThemeColors();
+  const style = useNotificationRow(row);
+  const Icon = row.icon;
 
   return (
-    <Column spacing={0} style={{ width: '100%' }}>
-      <Button variant="text" disabled={row.read} onPress={row.onPress} style={{ width: '100%', paddingHorizontal: 12, paddingVertical: 10 }}>
-        <Row spacing={8} alignment="start">
-          <Column style={{ paddingTop: 5 }}>
-            <Column style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: row.statusColor }} />
-          </Column>
-          <Column spacing={2}>
-            <Row spacing={8}>
-              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: row.statusColor, fontSize: 11 }}>{row.readLabel}</Text>
-              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{row.typeLabel}</Text>
-              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{row.priorityLabel}</Text>
-            </Row>
-            <Text textStyle={{ color: colors.foreground, fontSize: 12, fontFamily: plusJakartaSans[row.read ? '400' : '600'] }}>{row.title}</Text>
-            <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12 }}>{row.body}</Text>
-            <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{row.timestamp}</Text>
-          </Column>
-        </Row>
-      </Button>
-      {row.last ? null : <Divider color={colors.border} />}
-    </Column>
+    <Pressable accessibilityRole="button" accessibilityLabel={row.title} onPress={row.onPress} className="flex-row gap-3 px-4 py-3 duration-200 active:opacity-70">
+      <View className="size-10 items-center justify-center rounded-full bg-muted">
+        <Icon size={18} color={style.iconColor} />
+      </View>
+      <View className="min-w-0 flex-1 gap-0.5">
+        <View className="flex-row items-start gap-2">
+          <Text variant={row.read ? 'body' : 'bodySemibold'} numberOfLines={2} className="flex-1">
+            {row.title}
+          </Text>
+          {row.read ? null : <View className="mt-1.5 size-2 rounded-full bg-primary" />}
+        </View>
+        <Text variant="body" color="muted" numberOfLines={3}>
+          {row.body}
+        </Text>
+        <Text variant="label" color="muted">
+          {row.typeLabel} · {row.timestamp}
+        </Text>
+      </View>
+    </Pressable>
   );
 }

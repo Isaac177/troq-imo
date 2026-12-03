@@ -9,6 +9,7 @@ import { useOwnerContext } from '@/hooks/host/useOwnerContext';
 import { useChatApi } from '@/hooks/messages/useChatApi';
 import { useChatCopy } from '@/hooks/messages/useChatCopy';
 import { useChatImage } from '@/hooks/messages/useChatImage';
+import { useChatImageViewer } from '@/hooks/messages/useChatImageViewer';
 import { useSendSound } from '@/hooks/messages/useSendSound';
 import type { ChatItem } from '@/types/messages/messages';
 
@@ -27,6 +28,7 @@ export const useChatScreen = (conversationId: string, onClose: () => void, hostM
   const thread = useChatThread(api, conversationId, mySide, undefined, realtime);
   const [draft, setDraft] = useState('');
   const attachment = useChatImage();
+  const viewer = useChatImageViewer(thread.messages);
   const playSent = useSendSound();
 
   useEffect(() => {
@@ -45,6 +47,8 @@ export const useChatScreen = (conversationId: string, onClose: () => void, hostM
 
   const bubbles = useMemo<ChatItem[]>(() => {
     const ordered = thread.messages;
+    const peerRead = conversation?.peerReadAt ? Date.parse(conversation.peerReadAt) : null;
+    const peerReadAt = peerRead !== null && !Number.isNaN(peerRead) ? peerRead : null;
     const items: ChatItem[] = [];
     ordered.forEach((message: ChatMessage, index) => {
       const label = formatChatDay(message.createdAt, zone, dayLabels);
@@ -63,10 +67,11 @@ export const useChatScreen = (conversationId: string, onClose: () => void, hostM
         body: message.body,
         time: formatTime(message.createdAt, zone),
         imageUrl: message.imageUrl,
+        status: mine ? (peerReadAt !== null && Date.parse(message.createdAt) <= peerReadAt ? 'read' : 'sent') : null,
       });
     });
     return items.reverse();
-  }, [thread.messages, zone, t, dayLabels, mySide]);
+  }, [thread.messages, conversation?.peerReadAt, zone, t, dayLabels, mySide]);
 
   const support = conversation?.kind === 'SUPPORT' || conversation?.kind === 'DIRECT';
   const subject = french ? conversation?.subjectTitleFr : conversation?.subjectTitleEn;
@@ -97,6 +102,7 @@ export const useChatScreen = (conversationId: string, onClose: () => void, hostM
     maxLength,
     canSend: (trimmed.length > 0 || attachment.image !== null) && !thread.sending,
     attachment,
+    viewer,
     sending: thread.sending,
     send: () => void send(),
     earlier: () => {
@@ -118,6 +124,10 @@ export const useChatScreen = (conversationId: string, onClose: () => void, hostM
       blocked: t('errors.CHAT_BLOCKED'),
       error: t('threadError'),
       retry: t('retry'),
+      sent: t('messageSent'),
+      read: t('messageRead'),
+      openImage: t('openImage'),
+      close: tCommon('close'),
     },
   };
 };

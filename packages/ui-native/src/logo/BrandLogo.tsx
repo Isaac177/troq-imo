@@ -6,11 +6,12 @@ import { logoDots, logoStrokes } from './logoShapes';
 type BrandLogoProps = {
   label: string;
   height?: number;
+  speed?: number;
 };
 
 const ratio = 376 / 140;
 
-export const BrandLogo = ({ label, height = 36 }: BrandLogoProps) => (
+export const BrandLogo = ({ label, height = 36, speed = 1 }: BrandLogoProps) => (
   <Svg width={height * ratio} height={height} viewBox="0 0 376 140" accessibilityLabel={label} accessibilityRole="image">
     <Defs>
       <LinearGradient id="logoBrand" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="376" y2="124">
@@ -24,10 +25,10 @@ export const BrandLogo = ({ label, height = 36 }: BrandLogoProps) => (
       </LinearGradient>
     </Defs>
     {logoStrokes.map((shape) => (
-      <LogoStroke key={`${shape.delay}-${shape.kind}`} shape={shape} />
+      <LogoStroke key={`${shape.delay}-${shape.kind}`} shape={{ ...shape, delay: shape.delay / speed, duration: shape.duration / speed }} />
     ))}
     {logoDots.map((dot) => (
-      <LogoDot key={dot.cx} dot={dot} />
+      <LogoDot key={dot.cx} dot={{ ...dot, delay: dot.delay / speed }} />
     ))}
   </Svg>
 );

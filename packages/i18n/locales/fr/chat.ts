@@ -71,6 +71,9 @@ export const chat: ChatLocale = {
     generic: 'Le message n’a pas été envoyé. Réessayez.',
   },
   attachImage: 'Joindre une photo',
+  messageSent: 'Envoyé',
+  messageRead: 'Lu',
+  openImage: 'Ouvrir la photo',
   removeImage: 'Retirer la photo',
   imageFailed: 'La photo n’a pas pu être préparée. Essayez-en une autre.',
   safety: {

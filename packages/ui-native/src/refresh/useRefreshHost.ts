@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { Platform } from 'react-native';
-import { haptic } from '../haptics/haptic';
 import { useNativeTheme } from '../theme/useNativeTheme';
 import { refreshHoldMs, refreshMinimumMs, refreshThreshold, type RefreshStatus } from './refreshTypes';
 import { useRefreshSignals } from './useRefreshSignals';
@@ -33,7 +32,6 @@ export const useRefreshHost = ({ onRefresh, onRefreshError }: UseRefreshHostOpti
       onRefreshError?.(error);
     }
     setStatus(outcome);
-    void (outcome === 'success' ? haptic.confirm() : haptic.failure());
     await wait(refreshHoldMs);
     setStatus('idle');
     running.current = false;
@@ -45,7 +43,6 @@ export const useRefreshHost = ({ onRefresh, onRefreshError }: UseRefreshHostOpti
       signals.scrollY.value = offset;
       if (!armed.current && !running.current && -offset >= refreshThreshold) {
         armed.current = true;
-        void haptic.threshold();
       }
       if (armed.current && -offset < refreshThreshold * 0.5) armed.current = false;
     },

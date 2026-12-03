@@ -18,6 +18,7 @@ export type ChatBubbleModel = {
   body: string;
   time: string;
   imageUrl: string | null | undefined;
+  status: 'sent' | 'read' | null;
 };
 
 export type ChatDayModel = {

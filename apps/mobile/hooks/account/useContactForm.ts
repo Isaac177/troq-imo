@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { changeContact, requestContactOtp, verifyContactOtp } from '@/services/account/security.api';
 import type { ContactChannel } from '@/types/account/sections';
@@ -87,10 +86,8 @@ export const useContactForm = (channel: ContactChannel) => {
       await reload();
       reset();
       setNotice(email ? t('emailChanged') : t('phoneChanged'));
-      void haptic.confirm();
     } catch (failure) {
       setError(message(failure instanceof Error ? failure.message : 'INTERNAL_ERROR'));
-      void haptic.failure();
     } finally {
       setBusy(false);
     }

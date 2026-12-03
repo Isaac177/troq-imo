@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import type { AuthGate, AuthIntent, AuthIntentKind } from '@/types/auth/auth';
 import { useAuthFlow } from '@/hooks/auth/useAuthFlow';
 
@@ -42,7 +41,6 @@ export const useAuthGateState = () => {
     const action = pending.current;
     pending.current = null;
     flowRef.current.register.reset();
-    void haptic.confirm();
     if (action) setTimeout(action, 0);
   }, []);
 

@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: (\.env(\.dev)?|firebase-adminsdk\.json)$
+    age: age18l65hxau6waxhq24zaa0ag9h4l6khvj4zca9myp2e3fthzlejp4qzpgw7n

@@ -1,6 +1,5 @@
 import { Pressable, View } from 'react-native';
 import { Check } from '../icon/icons';
-import { haptic } from '../haptics/haptic';
 import { Text } from '../text/Text';
 import { useNativeTheme } from '../theme/useNativeTheme';
 
@@ -13,17 +12,13 @@ type SheetOptionProps = {
 
 export const SheetOption = ({ label, selected, onPress, indent = false }: SheetOptionProps) => {
   const colors = useNativeTheme();
-  const press = () => {
-    void haptic.toggle();
-    onPress();
-  };
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected }}
       accessibilityLabel={label}
-      onPress={press}
+      onPress={onPress}
       className={`min-h-12 flex-row items-center justify-between rounded-lg px-3 duration-200 active:bg-muted ${selected ? 'bg-accent' : ''} ${indent ? 'pl-8' : ''}`}
     >
       <Text variant={selected ? 'bodySemibold' : 'body'} color={selected ? 'primary' : 'default'}>

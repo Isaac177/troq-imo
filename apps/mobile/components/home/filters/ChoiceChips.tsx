@@ -1,5 +1,5 @@
 import { Pressable, View } from 'react-native';
-import { haptic, Text } from '@mungini/ui-native';
+import { Text } from '@mungini/ui-native';
 
 type Item = { value: string; label: string };
 
@@ -22,7 +22,6 @@ export default function ChoiceChips({ items, value, onChange, label }: Props) {
             accessibilityState={{ selected: active }}
             onPress={() => {
               if (active) return;
-              void haptic.toggle();
               onChange(item.value);
             }}
             className={`h-9 items-center justify-center rounded-full px-3.5 duration-200 active:opacity-70 ${active ? 'bg-primary' : 'bg-muted'}`}

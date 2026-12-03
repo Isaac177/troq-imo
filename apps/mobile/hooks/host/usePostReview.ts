@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { useHostLabels } from '@/hooks/host/useHostLabels';
 import { getReadiness, runPostAction } from '@/services/host/posts.api';
 import type { HostPost, HostReadiness } from '@/types/host/posts';
@@ -42,11 +41,9 @@ export const usePostReview = ({ ownerId, post, active, onSubmitted }: Props) => 
     const result = await runPostAction(client, ownerId, post.id, 'submit', post.version);
     setBusy(false);
     if (result.error || !result.data) {
-      void haptic.failure();
       setError(labels.error(result.error));
       return;
     }
-    void haptic.confirm();
     onSubmitted({ ...post, status: result.data.status, version: result.data.version });
   };
 

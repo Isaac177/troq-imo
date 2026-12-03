@@ -6,6 +6,7 @@ const hasIosFirebaseConfig = fs.existsSync(path.join(__dirname, 'GoogleService-I
 module.exports = ({ config }) => ({
   ...config,
   plugins: [
+    './plugins/withFirebaseNotificationColor',
     ...(config.plugins ?? []),
     './plugins/withFirebaseAndroid',
     './plugins/withAndroidR8',

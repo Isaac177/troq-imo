@@ -9,6 +9,7 @@ mod safety_types;
 mod handler_guest;
 mod handler_owner;
 mod messages;
+mod conversation_sql;
 mod queries;
 pub(crate) mod service;
 mod support;

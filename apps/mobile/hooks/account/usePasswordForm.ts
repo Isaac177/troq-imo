@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { changePassword } from '@/services/account/security.api';
 
@@ -41,10 +40,8 @@ export const usePasswordForm = () => {
       setNext('');
       setConfirm('');
       setNotice(t('passwordChanged'));
-      void haptic.confirm();
     } catch (failure) {
       setError(message(failure instanceof Error ? failure.message : 'INTERNAL_ERROR'));
-      void haptic.failure();
     } finally {
       setBusy(false);
     }

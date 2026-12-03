@@ -1,5 +1,5 @@
 import { Pressable, View } from 'react-native';
-import { ArrowRight, haptic, Text, useNativeTheme } from '@mungini/ui-native';
+import { ArrowRight, Text, useNativeTheme } from '@mungini/ui-native';
 import CategoryRows from '@/components/home/categories/CategoryRows';
 import type { CategoriesScreenView } from '@/hooks/home/useCategoriesScreen';
 
@@ -21,7 +21,6 @@ export default function CategorySection({ section, selected, onPick, onOpen }: P
         accessibilityRole="button"
         accessibilityLabel={section.name}
         onPress={() => {
-          void haptic.toggle();
           onOpen(section.code);
         }}
         className="flex-row items-center gap-2 self-start duration-200 active:opacity-70"

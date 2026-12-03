@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic, useNativeTheme } from '@mungini/ui-native';
+import { useNativeTheme } from '@mungini/ui-native';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { deleteAccount, getAccount } from '@/services/account/privacy.api';
 import type { AccountData } from '@/types/account/sections';
@@ -56,7 +56,6 @@ export const usePrivacyScreen = () => {
       const code = await deleteAccount(client, password);
       if (code) {
         setError(t(`privacy.errors.${errorKey(code)}`));
-        void haptic.failure();
         return;
       }
       await logout();

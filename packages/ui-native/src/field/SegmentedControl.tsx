@@ -1,5 +1,4 @@
 import { Pressable, View } from 'react-native';
-import { haptic } from '../haptics/haptic';
 import { Text } from '../text/Text';
 
 export type SegmentItem = { value: string; label: string };
@@ -22,7 +21,6 @@ export const SegmentedControl = ({ items, value, onChange, label }: SegmentedCon
           accessibilityState={{ selected: active }}
           onPress={() => {
             if (active) return;
-            void haptic.toggle();
             onChange(item.value);
           }}
           className={`flex-1 items-center justify-center rounded-full duration-200 ${active ? 'bg-card' : ''}`}

@@ -22,7 +22,7 @@ export const useScreen = ({ edges }: UseScreenOptions) => {
   }, []);
 
   return {
-    frame: { paddingTop: edges.includes('top') ? insets.top : 0 },
+    frame: { flex: 1, paddingTop: edges.includes('top') ? insets.top : 0 },
     content: { paddingBottom: edges.includes('bottom') && !keyboardOpen ? insets.bottom : 0 },
     keyboardBehavior: 'padding' as const,
   };

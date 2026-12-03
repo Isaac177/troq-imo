@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync } from 'expo-image-picker';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { createAssistantTask, getAssistantStatus } from '@/services/host/assistant.api';
 import { preparePhoto, type PreparedPhoto } from '@/utils/host/preparePhoto';
 import { useAssistantCopy } from '@/hooks/host/assistant/useAssistantCopy';
@@ -82,7 +81,6 @@ export const useAssistantComposer = ({ ownerId, locked, onLocked, onCreated }: O
       const result = await createAssistantTask(client, { ownerId, request: request.trim(), locale: assistant.language, allowSubmit, attachments });
       if (!result.data) {
         setError(assistant.error(result.error));
-        void haptic.failure();
         return;
       }
       setRequest('');

@@ -1,14 +1,12 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import {
-  AuthorizationStatus,
   getInitialNotification,
   getMessaging,
   getToken,
   onMessage,
   onNotificationOpenedApp,
   onTokenRefresh,
-  requestPermission,
   setBackgroundMessageHandler,
 } from '@react-native-firebase/messaging';
 import type { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
@@ -40,8 +38,11 @@ export const ensureAndroidChannel = async () => {
 };
 
 export const ensurePermission = async (): Promise<boolean> => {
-  const status = await requestPermission(getMessaging());
-  return status === AuthorizationStatus.AUTHORIZED || status === AuthorizationStatus.PROVISIONAL;
+  const current = await Notifications.getPermissionsAsync();
+  if (current.granted) return true;
+  if (!current.canAskAgain) return false;
+  const asked = await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: true, allowSound: true } });
+  return asked.granted;
 };
 
 export const readFcmToken = async (): Promise<string | null> => {

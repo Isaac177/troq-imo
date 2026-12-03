@@ -70,6 +70,9 @@ export const chat = {
   },
   attachImage: 'Attach a photo',
   removeImage: 'Remove photo',
+  messageSent: 'Sent',
+  messageRead: 'Read',
+  openImage: 'Open photo',
   imageFailed: 'The photo could not be prepared. Try another one.',
   safety: {
     menu: 'Conversation options',

@@ -41,7 +41,7 @@ export default function PostPhotoViewer({ photos, startIndex, visible, onClose, 
               showsHorizontalScrollIndicator={false}
               showsVerticalScrollIndicator={false}
             >
-              <Image source={{ uri: item.url }} accessibilityLabel={item.alt} contentFit="contain" style={{ width: viewer.width, height: viewer.height }} />
+              <Image source={{ uri: viewer.resolve(item.url) }} accessibilityLabel={item.alt} contentFit="contain" style={{ width: viewer.width, height: viewer.height }} />
             </ScrollView>
           )}
         />

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Modal, Pressable, View } from 'react-native';
+import { KeyboardAvoidingView, KeyboardProvider } from 'react-native-keyboard-controller';
+import { KeyboardScroll } from '../keyboard/KeyboardScroll';
 import Animated from 'react-native-reanimated';
 import { Text } from '../text/Text';
 import { X } from '../icon/icons';
@@ -21,13 +23,14 @@ export const Sheet = ({ visible, title, closeLabel, onClose, children, footer }:
 
   return (
     <Modal visible={sheet.mounted} transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1 justify-end">
+      <KeyboardProvider statusBarTranslucent navigationBarTranslucent preserveEdgeToEdge>
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: 'flex-end' }}>
         <Animated.View className="absolute inset-0" style={[{ backgroundColor: colors.scrim }, sheet.backdropStyle]}>
           <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} className="flex-1" onPress={onClose} />
         </Animated.View>
         <Animated.View
           className="rounded-t-3xl bg-card"
-          style={[{ maxHeight: sheet.maxHeight, paddingBottom: sheet.bottomInset + 8 }, sheet.sheetStyle]}
+          style={[{ maxHeight: sheet.maxHeight, flexShrink: 1, paddingBottom: sheet.bottomInset + 8 }, sheet.sheetStyle]}
         >
           <View className="items-center pt-2">
             <View className="h-1 w-10 rounded-full bg-border" />
@@ -38,12 +41,13 @@ export const Sheet = ({ visible, title, closeLabel, onClose, children, footer }:
               <X size={16} color={colors.mutedForeground} />
             </Pressable>
           </View>
-          <ScrollView contentContainerClassName="px-2 pb-2" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+          <KeyboardScroll contentContainerClassName="px-2 pb-2" bottomOffset={24} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             {children}
-          </ScrollView>
+          </KeyboardScroll>
           {footer ? <View className="px-4 pt-2">{footer}</View> : null}
         </Animated.View>
       </KeyboardAvoidingView>
+      </KeyboardProvider>
     </Modal>
   );
 };

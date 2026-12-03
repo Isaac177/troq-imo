@@ -10,13 +10,10 @@ export type NotificationRowModel = {
   title: string;
   body: string;
   typeLabel: string;
-  priorityLabel: string;
-  readLabel: string;
   timestamp: string;
   read: boolean;
-  statusColor: string;
-  last: boolean;
+  icon: import('@mungini/ui-native').LucideIcon;
+  tone: 'primary' | 'destructive' | 'muted';
   onPress: () => void;
 };
 
-export type NotificationsPaginationModel = import('@/types/pagination/pagination').PaginationModel;

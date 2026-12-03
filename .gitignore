@@ -12,7 +12,14 @@ backups/
 .env.*
 !.env.example
 !.env.prod.example
+!infra/.env.dev.enc
+!infra/.env.prod.enc
 *.tsbuildinfo
 next-env.d.ts
 evals/agent/results/
-infra/secrets/
+infra/secrets/*
+!infra/secrets/*.enc
+
+google-services.json
+GoogleService-Info.plist
+firebase-adminsdk*.json

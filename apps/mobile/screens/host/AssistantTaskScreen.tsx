@@ -1,5 +1,5 @@
-import { ActivityIndicator, ScrollView, View } from 'react-native';
-import { Button, RotateCcw, Sheet, Text, Trash2, X, useNativeTheme } from '@mungini/ui-native';
+import { ActivityIndicator, View } from 'react-native';
+import { Button, KeyboardScroll, RotateCcw, Sheet, Text, Trash2, X, useNativeTheme } from '@mungini/ui-native';
 import QuestionPanel from '@/components/host/assistant/QuestionPanel';
 import TaskSteps from '@/components/host/assistant/TaskSteps';
 import SectionFrame from '@/components/account/sections/SectionFrame';
@@ -22,7 +22,7 @@ export default function AssistantTaskScreen({ taskId, onClose }: Props) {
           <ActivityIndicator color={colors.primary} />
         </View>
       ) : (
-        <ScrollView onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-4 pb-6 pt-2">
+        <KeyboardScroll bottomOffset={24} onScroll={scroll.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerClassName="gap-4 pb-6 pt-2">
           <View className="mx-4 gap-1 rounded-2xl bg-card p-3">
             <Text variant="bodySemibold">{view.request}</Text>
             <Text variant="label" color={view.failed ? 'destructive' : 'muted'}>
@@ -57,7 +57,7 @@ export default function AssistantTaskScreen({ taskId, onClose }: Props) {
               <Button label={view.labels.forget} icon={Trash2} variant="outline" onPress={view.askForget} fullWidth />
             </View>
           </View>
-        </ScrollView>
+        </KeyboardScroll>
       )}
       <Sheet visible={view.forgetOpen} title={view.labels.forgetTitle} closeLabel={view.labels.cancel} onClose={view.cancelForget}>
         <View className="gap-3 px-4 pb-4">

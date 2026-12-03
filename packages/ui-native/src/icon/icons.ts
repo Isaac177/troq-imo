@@ -21,6 +21,7 @@ export {
   Camera,
   CalendarClock,
   Check,
+  CheckCheck,
   ChevronLeft,
   ChevronDown,
   ChevronRight,

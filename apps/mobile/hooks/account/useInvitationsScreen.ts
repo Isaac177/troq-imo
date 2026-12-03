@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { formatDay } from '@mungini/utils';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { acceptInvitation, listInvitations } from '@/services/account/invitations.api';
@@ -66,12 +65,10 @@ export const useInvitationsScreen = () => {
       setMessage(null);
       try {
         await acceptInvitation(client, id);
-        void haptic.confirm();
         setMessage({ tone: 'success', text: t('invitationAccepted') });
         void reload().catch(() => undefined);
         setReloadKey((value) => value + 1);
       } catch (failure) {
-        void haptic.failure();
         const city = failure instanceof Error && (failure.message === 'CITY_MISMATCH' || failure.message === 'CITY_VIEW_ONLY');
         setMessage({ tone: 'error', text: t(city ? 'invitationCityError' : 'invitationError') });
       } finally {

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { formatNumber } from '@mungini/utils';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { listFollowing } from '@/services/account/following.api';
@@ -67,9 +66,7 @@ export const useFollowingScreen = () => {
         if (!state) throw new Error('FOLLOW_FAILED');
         setItems((current) => current.filter((item) => item.id !== ownerId));
         setTotal((value) => Math.max(0, value - 1));
-        void haptic.confirm();
       } catch {
-        void haptic.failure();
       } finally {
         setBusyId(null);
       }

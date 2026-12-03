@@ -1,5 +1,5 @@
 import { Pressable } from 'react-native';
-import { haptic, Heart } from '@mungini/ui-native';
+import { Heart } from '@mungini/ui-native';
 import { useFavoriteButton } from '@/hooks/favorites/useFavoriteButton';
 
 type Props = {
@@ -18,7 +18,6 @@ export default function FavoriteButton({ listingId, className }: Props) {
       disabled={!favorite.ready}
       hitSlop={6}
       onPress={() => {
-        void haptic.toggle();
         favorite.toggle();
       }}
       className={`size-9 items-center justify-center rounded-full bg-card/90 duration-200 active:opacity-70 ${className ?? ''}`}

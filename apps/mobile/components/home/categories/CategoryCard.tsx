@@ -1,5 +1,5 @@
 import { Pressable, View } from 'react-native';
-import { haptic, iconByName, Text } from '@mungini/ui-native';
+import { iconByName, Text } from '@mungini/ui-native';
 import { useCategoryCard } from '@/hooks/home/useCategoryCard';
 
 type Props = {
@@ -19,7 +19,6 @@ export default function CategoryCard({ name, icon, selected, onPress }: Props) {
       accessibilityState={{ selected }}
       accessibilityLabel={name}
       onPress={() => {
-        void haptic.toggle();
         onPress();
       }}
       className={`h-[76px] flex-1 overflow-hidden rounded-xl duration-200 active:opacity-70 ${card.cardClass}`}

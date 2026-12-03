@@ -21,6 +21,7 @@ export type ChatConversation = {
   lastAt: string;
   lastSide?: string | null;
   unreadCount: number;
+  peerReadAt?: string | null;
   createdAt: string;
   userAvatarUrl?: string | null;
   ownerLogoUrl?: string | null;

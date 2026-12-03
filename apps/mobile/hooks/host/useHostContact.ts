@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { getContact, saveContact } from '@/services/host/contact.api';
 
@@ -41,11 +40,9 @@ export const useHostContact = (ownerId: string) => {
     const result = await saveContact(client, ownerId, { guestContactPhone: phone, guestContactEmail: email, whatsappNumber: whatsapp.trim() || null });
     setSaving(false);
     if (!result.data) {
-      void haptic.failure();
       setError(t('contactSaveError'));
       return;
     }
-    void haptic.confirm();
     setNotice(t('contactSaved'));
   };
 

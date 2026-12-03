@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { useHostLabels } from '@/hooks/host/useHostLabels';
 import { useListingForm } from '@/hooks/host/useListingForm';
 import { usePostPhotos, defaultMaxPhotos } from '@/hooks/host/usePostPhotos';
@@ -90,10 +89,8 @@ export const usePostEditor = ({ ownerId, listingId, onClose, onSubmitted }: Prop
       const saved = await revision.save(form.body());
       setBusy(false);
       if (!saved) {
-        void haptic.failure();
         return;
       }
-      void haptic.confirm();
       form.reset(seedFrom(saved, language));
       setNotice(t('detail.pendingRevision'));
       setStep('photos');
@@ -104,11 +101,9 @@ export const usePostEditor = ({ ownerId, listingId, onClose, onSubmitted }: Prop
       : await createPost(client, ownerId, form.createBody());
     setBusy(false);
     if (result.error || !result.data) {
-      void haptic.failure();
       setError(labels.error(result.error));
       return;
     }
-    void haptic.confirm();
     applyPost(result.data);
     setStep('photos');
   };

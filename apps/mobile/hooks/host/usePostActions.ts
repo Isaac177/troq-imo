@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { useHostLabels } from '@/hooks/host/useHostLabels';
 import { runPostAction } from '@/services/host/posts.api';
 import type { HostPost, HostPostAction } from '@/types/host/posts';
@@ -27,11 +26,9 @@ export const usePostActions = ({ ownerId, onDone }: Props) => {
       setBusy(false);
       setPendingAction(null);
       if (result.error || !result.data) {
-        void haptic.failure();
         setError(labels.error(result.error));
         return;
       }
-      void haptic.confirm();
       setTarget(null);
       setListing(false);
       onDone(action, { ...post, status: result.data.status, version: result.data.version });

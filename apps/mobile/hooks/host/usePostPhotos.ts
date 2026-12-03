@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync } from 'expo-image-picker';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { haptic } from '@mungini/ui-native';
 import { useHostLabels } from '@/hooks/host/useHostLabels';
 import { photoSource } from '@/services/host/photoSource';
 import type { HostPhotoItem, HostPhotoTarget } from '@/types/host/posts';
@@ -66,7 +65,6 @@ export const usePostPhotos = ({ ownerId, target, min, max, onChanged }: Props) =
         } catch (failure) {
           const code = failure instanceof Error ? failure.message : null;
           setPending((current) => current.map((item) => (item.key === key ? { ...item, status: 'failed', error: labels.error(code) } : item)));
-          void haptic.failure();
         }
       }
     },
