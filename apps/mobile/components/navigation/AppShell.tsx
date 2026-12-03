@@ -1,49 +1,30 @@
-import { useEffect, useState } from 'react';
-import { LayoutAnimation, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useSession } from '@mungini/session';
+import { View } from 'react-native';
 import AccountScreen from '@/screens/account/AccountScreen';
 import BootScreen from '@/screens/boot/BootScreen';
 import SavedScreen from '@/screens/favorites/SavedScreen';
+import HomeScreen from '@/screens/home/HomeScreen';
 import LoginScreen from '@/screens/login/LoginScreen';
+import MessagesScreen from '@/screens/messages/MessagesScreen';
 import NotificationsScreen from '@/screens/notifications/NotificationsScreen';
 import TripsScreen from '@/screens/trips/TripsScreen';
-import ShellTabBar from '@/components/navigation/ShellTabBar';
-import { useThemeColors } from '@/hooks/theme/useThemeColors';
-import { subscribeShellNavigation } from '@/utils/notifications/shellNavigation';
-import { type ShellTab } from '@/types/navigation/shellTabs';
+import TabBar from '@/components/navigation/TabBar';
+import { useAppShell } from '@/hooks/navigation/useAppShell';
 
 export default function AppShell() {
-  const { status } = useSession();
-  const colors = useThemeColors();
-  const [tab, setTab] = useState<ShellTab>('trips');
+  const shell = useAppShell();
 
-  useEffect(() => subscribeShellNavigation((target) => setTab(target.tab)), []);
-
-  if (status === 'loading') return <BootScreen />;
-  if (status !== 'authenticated') return <LoginScreen />;
-
-  const changeTab = (value: ShellTab) => {
-    if (value === tab) return;
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setTab(value);
-  };
+  if (shell.loading) return <BootScreen />;
 
   return (
-    <View style={[styles.shell, { backgroundColor: colors.background }]}>
-      {tab === 'trips' ? <TripsScreen /> : null}
-      {tab === 'saved' ? <SavedScreen /> : null}
-      {tab === 'notifications' ? <NotificationsScreen /> : null}
-      {tab === 'account' ? <AccountScreen /> : null}
-      <SafeAreaView edges={['bottom']} style={{ backgroundColor: colors.background }}>
-        <ShellTabBar selected={tab} onSelect={changeTab} />
-      </SafeAreaView>
+    <View className="flex-1 bg-background">
+      {shell.tab === 'home' ? <HomeScreen onOpenNotifications={shell.openNotifications} /> : null}
+      {shell.needsLogin ? <LoginScreen /> : null}
+      {shell.tab === 'trips' && shell.authenticated ? <TripsScreen /> : null}
+      {shell.tab === 'saved' && shell.authenticated ? <SavedScreen /> : null}
+      {shell.tab === 'messages' && shell.authenticated ? <MessagesScreen /> : null}
+      {shell.tab === 'notifications' && shell.authenticated ? <NotificationsScreen /> : null}
+      {shell.tab === 'account' && shell.authenticated ? <AccountScreen /> : null}
+      <TabBar selected={shell.tab} onSelect={shell.changeTab} />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  shell: {
-    flex: 1,
-  },
-});

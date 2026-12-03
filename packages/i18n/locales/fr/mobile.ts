@@ -3,8 +3,10 @@ import type { MobileLocale } from '../en/mobile';
 export const mobile = {
   citiesError: 'Impossible de charger les villes.',
   tabs: {
+    home: 'Accueil',
     trips: 'Séjours',
     saved: 'Enregistrés',
+    messages: 'Messages',
     notifications: 'Notifications',
     account: 'Compte',
   },
@@ -36,6 +38,10 @@ export const mobile = {
     signOut: 'Se déconnecter',
     signedOut: 'Connectez-vous pour gérer votre compte.',
     notSet: 'Non renseigné',
+  },
+  messages: {
+    title: 'Messages',
+    unavailable: "Les messages ne sont pas encore disponibles dans l'application. Utilisez le site web pour lire et envoyer des messages.",
   },
   recordNumber: {
     label: 'Référence',

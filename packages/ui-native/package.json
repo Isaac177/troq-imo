@@ -8,12 +8,20 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@mungini/theme": "workspace:*",
     "@mungini/types": "workspace:*",
-    "@mungini/utils": "workspace:*"
+    "@mungini/utils": "workspace:*",
+    "lucide-react-native": "^1.86.0"
   },
   "peerDependencies": {
     "react": ">=19.0.0 <20.0.0",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-reanimated": "*",
+    "react-native-svg": "*",
+    "react-native-safe-area-context": "*",
+    "expo-haptics": "*",
+    "expo-image": "*",
+    "nativewind": "*"
   },
   "devDependencies": {
     "@types/react": "~19.2.18",

@@ -1,9 +1,13 @@
 {
   "name": "mungini",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "typecheck": "bun run --filter '*' typecheck"
+    "typecheck": "bun run --filter '*' typecheck",
+    "generate:native-theme": "bun scripts/generate-native-theme.ts"
   },
   "devDependencies": {
     "@types/react": "~19.2.18",
@@ -14,6 +18,7 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "@types/react": "~19.2.18",
-    "@types/react-dom": "~19.2.3"
+    "@types/react-dom": "~19.2.3",
+    "lightningcss": "1.30.1"
   }
 }

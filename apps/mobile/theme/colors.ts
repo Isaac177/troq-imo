@@ -1,3 +1,5 @@
+import { nativeTokens } from '@mungini/ui-native';
+
 export type ThemeColors = {
   background: string;
   card: string;
@@ -15,35 +17,24 @@ export type ThemeColors = {
 
 export type StatusTone = 'success' | 'warning' | 'danger' | 'neutral';
 
-export const lightColors: ThemeColors = {
-  background: '#ffffff',
-  card: '#ffffff',
-  foreground: '#334155',
-  muted: '#f1f5f9',
-  mutedForeground: '#64748b',
-  border: '#e2e8f0',
-  primary: '#3730A3',
-  primaryForeground: '#ffffff',
-  destructive: '#b91c1c',
-  success: '#047857',
-  warning: '#b45309',
-  info: '#0284c7',
-};
+const pick = (tokens: ThemeColors): ThemeColors => ({
+  background: tokens.background,
+  card: tokens.card,
+  foreground: tokens.foreground,
+  muted: tokens.muted,
+  mutedForeground: tokens.mutedForeground,
+  border: tokens.border,
+  primary: tokens.primary,
+  primaryForeground: tokens.primaryForeground,
+  destructive: tokens.destructive,
+  success: tokens.success,
+  warning: tokens.warning,
+  info: tokens.info,
+});
 
-export const darkColors: ThemeColors = {
-  background: '#171717',
-  card: '#141414',
-  foreground: '#f5f5f5',
-  muted: '#262626',
-  mutedForeground: '#adadad',
-  border: '#333333',
-  primary: '#818CF8',
-  primaryForeground: '#1e1b4b',
-  destructive: '#f25454',
-  success: '#34d399',
-  warning: '#fbbf24',
-  info: '#38bdf8',
-};
+export const lightColors: ThemeColors = pick(nativeTokens.light);
+
+export const darkColors: ThemeColors = pick(nativeTokens.dark);
 
 export const statusTone = (colors: ThemeColors, tone: StatusTone): string => {
   if (tone === 'success') return colors.success;

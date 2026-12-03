@@ -1,0 +1,26 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+@import "nativewind/theme";
+@import "@mungini/theme/native.css";
+
+@source "./";
+@source "../../packages/ui-native/src";
+
+@source "../../packages/theme/src";
+
+@utility font-jakarta-regular {
+  font-family: PlusJakartaSans-Regular;
+}
+
+@utility font-jakarta-medium {
+  font-family: PlusJakartaSans-Medium;
+}
+
+@utility font-jakarta-semibold {
+  font-family: PlusJakartaSans-SemiBold;
+}
+
+@utility font-jakarta-bold {
+  font-family: PlusJakartaSans-Bold;
+}

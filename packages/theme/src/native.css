@@ -1,0 +1,141 @@
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-scrim: var(--scrim);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-tone-identity: var(--tone-identity);
+  --color-tone-place: var(--tone-place);
+  --color-tone-count: var(--tone-count);
+  --color-tone-people: var(--tone-people);
+  --color-tone-attention: var(--tone-attention);
+  --color-tone-problem: var(--tone-problem);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-card: 14px;
+  --radius-chip: 6px;
+}
+
+@theme {
+  --text-micro: 10px;
+  --text-micro--line-height: 1.4;
+  --text-label: 11px;
+  --text-label--line-height: 1.45;
+  --text-body: 12px;
+  --text-body--line-height: 1.5;
+  --text-title: 15px;
+  --text-title--line-height: 1.47;
+}
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(215 25% 27%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(215 25% 27%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(215 25% 27%);
+  --primary: hsl(152 62% 30%);
+  --primary-hover: hsl(152 62% 24%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(217 14% 96%);
+  --secondary-foreground: hsl(215 25% 27%);
+  --muted: hsl(217 14% 96%);
+  --muted-foreground: hsl(215 14% 42%);
+  --accent: hsl(152 40% 94%);
+  --accent-foreground: hsl(215 25% 27%);
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(220 13% 91%);
+  --input: hsl(220 13% 88%);
+  --ring: hsl(152 62% 30%);
+  --scrim: hsl(215 25% 10%);
+  --success: hsl(142 76% 36%);
+  --warning: hsl(38 92% 50%);
+  --info: hsl(199 89% 48%);
+  --tone-identity: hsl(152 62% 30%);
+  --tone-place: hsl(200 98% 39%);
+  --tone-count: hsl(158 70% 27%);
+  --tone-people: hsl(175 84% 32%);
+  --tone-attention: hsl(32 95% 44%);
+  --tone-problem: hsl(0 72% 51%);
+  --chart-1: hsl(152 55% 36%);
+  --chart-2: hsl(217 91% 50%);
+  --chart-3: hsl(38 92% 45%);
+  --chart-4: hsl(0 84% 55%);
+  --chart-5: hsl(271 70% 50%);
+  --chart-6: hsl(215 14% 46%);
+  --chart-7: hsl(187 72% 36%);
+  --chart-8: hsl(330 75% 50%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: hsl(0 0% 9%);
+    --foreground: hsl(0 0% 98%);
+    --card: hsl(0 0% 8%);
+    --card-foreground: hsl(0 0% 98%);
+    --popover: hsl(0 0% 8%);
+    --popover-foreground: hsl(0 0% 98%);
+    --primary: hsl(152 55% 36%);
+    --primary-hover: hsl(152 55% 44%);
+    --primary-foreground: hsl(0 0% 100%);
+    --secondary: hsl(0 0% 15%);
+    --secondary-foreground: hsl(0 0% 98%);
+    --muted: hsl(0 0% 15%);
+    --muted-foreground: hsl(0 0% 68%);
+    --accent: hsl(152 30% 17%);
+    --accent-foreground: hsl(0 0% 98%);
+    --destructive: hsl(0 90% 60%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --border: hsl(0 0% 20%);
+    --input: hsl(0 0% 26%);
+    --ring: hsl(152 60% 60%);
+    --scrim: hsl(0 0% 0%);
+    --success: hsl(142 76% 46%);
+    --warning: hsl(43 96% 56%);
+    --info: hsl(199 89% 60%);
+    --tone-identity: hsl(152 55% 62%);
+    --tone-place: hsl(199 89% 60%);
+    --tone-count: hsl(158 60% 58%);
+    --tone-people: hsl(172 66% 50%);
+    --tone-attention: hsl(43 96% 56%);
+    --tone-problem: hsl(0 90% 60%);
+    --chart-1: hsl(152 50% 55%);
+    --chart-2: hsl(217 91% 65%);
+    --chart-3: hsl(38 92% 58%);
+    --chart-4: hsl(0 90% 65%);
+    --chart-5: hsl(271 80% 70%);
+    --chart-6: hsl(215 16% 62%);
+    --chart-7: hsl(187 72% 50%);
+    --chart-8: hsl(330 85% 68%);
+  }
+}

@@ -1,8 +1,10 @@
 export const mobile = {
   citiesError: 'Could not load cities.',
   tabs: {
+    home: 'Home',
     trips: 'Trips',
     saved: 'Saved',
+    messages: 'Messages',
     notifications: 'Notifications',
     account: 'Account',
   },
@@ -34,6 +36,10 @@ export const mobile = {
     signOut: 'Sign out',
     signedOut: 'Sign in to manage your account.',
     notSet: 'Not set',
+  },
+  messages: {
+    title: 'Messages',
+    unavailable: "Messages are not available in the app yet. Use the website to read and send messages.",
   },
   recordNumber: {
     label: 'Reference',

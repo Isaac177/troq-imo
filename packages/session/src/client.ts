@@ -83,9 +83,9 @@ export const createSessionClient = (options: { baseUrl: string; store: TokenStor
       return request;
     },
     async onResponse({ request, response }) {
-      if (response.status !== 401 || request.method !== 'GET') return response;
+      if (response.status !== 401 || request.method !== 'GET') return undefined;
       const token = await refresh();
-      if (!token) return response;
+      if (!token) return undefined;
       const retry = new Request(request, { headers: new Headers(request.headers) });
       retry.headers.set('authorization', `Bearer ${token}`);
       return fetch(retry);

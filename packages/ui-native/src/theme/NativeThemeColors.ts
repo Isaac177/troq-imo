@@ -1,12 +1,3 @@
-export type NativeThemeColors = {
-  background: string;
-  card: string;
-  foreground: string;
-  muted: string;
-  mutedForeground: string;
-  border: string;
-  primary: string;
-  primaryForeground: string;
-  destructive: string;
-  success: string;
-};
+import type { NativeTokenName } from './nativeTokens';
+
+export type NativeThemeColors = { [Name in NativeTokenName]: string };
