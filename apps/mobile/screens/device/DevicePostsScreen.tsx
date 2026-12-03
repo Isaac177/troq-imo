@@ -8,16 +8,18 @@ import LargeTitle from '@/components/navigation/LargeTitle';
 import ScreenHeader from '@/components/navigation/ScreenHeader';
 import { useHomeList } from '@/hooks/home/useHomeList';
 import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
-import { useSavedScreen } from '@/hooks/favorites/useSavedScreen';
+import { useDevicePosts } from '@/hooks/device/useDevicePosts';
+import type { DevicePostSource } from '@/types/device/device';
 import type { HomeCard } from '@/types/home/home';
 
 type Props = {
+  source: DevicePostSource;
   onOpenPost: (id: string) => void;
   onOpenNotifications: () => void;
 };
 
-export default function SavedScreen({ onOpenPost, onOpenNotifications }: Props) {
-  const view = useSavedScreen();
+export default function DevicePostsScreen({ source, onOpenPost, onOpenNotifications }: Props) {
+  const view = useDevicePosts(source);
   const list = useHomeList();
   const scroll = useScrollHeader();
 
@@ -33,7 +35,11 @@ export default function SavedScreen({ onOpenPost, onOpenNotifications }: Props) 
                 pull.onScroll(event);
                 scroll.onScroll(event);
               }}
-              ListHeaderComponent={<LargeTitle title={view.labels.title} />}
+              ListHeaderComponent={
+                <View className="-mx-2.5">
+                  <LargeTitle title={view.labels.title} />
+                </View>
+              }
               data={view.state === 'ready' ? view.cards : []}
               numColumns={2}
               keyExtractor={list.keyExtractor}
@@ -47,7 +53,7 @@ export default function SavedScreen({ onOpenPost, onOpenNotifications }: Props) 
                 ) : view.state === 'error' ? (
                   <HomeMessage icon="CircleDot" text={view.labels.error} actionLabel={view.labels.retry} onAction={view.retry} />
                 ) : (
-                  <HomeMessage icon="Heart" text={view.labels.empty} />
+                  <HomeMessage icon={view.labels.emptyIcon} text={view.labels.empty} />
                 )
               }
               ListFooterComponent={view.loadingMore ? <ActivityIndicator color={list.spinnerColor} className="py-4" /> : null}

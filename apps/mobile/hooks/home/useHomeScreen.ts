@@ -18,6 +18,8 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void) => {
   const { filters } = search;
   const [cityOpen, setCityOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const { t: tFilters } = useTranslation('guestFilters');
   useEffect(() => {
     onCategoriesChange?.(categoriesOpen);
     return () => onCategoriesChange?.(false);
@@ -110,6 +112,12 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void) => {
     cityOpen,
     openCity: () => setCityOpen(true),
     closeCity: () => setCityOpen(false),
+    filtersOpen,
+    openFilters: () => setFiltersOpen(true),
+    closeFilters: () => setFiltersOpen(false),
+    advanced: search.advanced,
+    advancedCount: search.advancedCount,
+    applyAdvanced: search.applyAdvanced,
     categoriesOpen,
     openCategories: () => setCategoriesOpen(true),
     closeCategories: () => setCategoriesOpen(false),
@@ -129,6 +137,7 @@ export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void) => {
       heading: t('homeHeading'),
       empty: search.filtered ? t('emptyCategory') : t('emptyHome'),
       allCategories: t('allCategories'),
+      filters: tFilters('title'),
       back: tCommon('back'),
       searchPlaceholder: t('searchPlaceholder'),
       find: t('find'),

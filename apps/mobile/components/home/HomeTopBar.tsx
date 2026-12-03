@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { BrandLogo, Bell, IconButton, LayoutGrid } from '@mungini/ui-native';
+import { BrandLogo, Bell, IconButton, LayoutGrid, SlidersHorizontal } from '@mungini/ui-native';
 import CityButton from '@/components/home/CityButton';
 import SearchField from '@/components/home/SearchField';
 import ThemeToggleButton from '@/components/home/ThemeToggleButton';
@@ -30,6 +30,7 @@ export default function HomeTopBar({ view, onOpenNotifications }: Props) {
           onChange={view.setDraft}
           onSubmit={view.submitSearch}
         />
+        <IconButton icon={SlidersHorizontal} label={view.labels.filters} onPress={view.openFilters} active={view.advancedCount > 0} />
       </View>
     </View>
   );

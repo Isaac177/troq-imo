@@ -11,9 +11,10 @@ import { usePostShare } from '@/hooks/post/usePostShare';
 type Props = {
   listingId: string;
   onClose: () => void;
+  onOpenSeller: (id: string) => void;
 };
 
-export default function PostScreen({ listingId, onClose }: Props) {
+export default function PostScreen({ listingId, onClose, onOpenSeller }: Props) {
   const screen = usePostScreen(listingId, onClose);
   const colors = useNativeTheme();
   const share = usePostShare(screen.view?.title ?? '', screen.view?.shareUrl ?? '');
@@ -24,7 +25,7 @@ export default function PostScreen({ listingId, onClose }: Props) {
         <PostTopBar backLabel={screen.labels.back} shareLabel={screen.labels.share} onBack={onClose} onShare={share.share} canShare={screen.view !== null} listingId={screen.view?.id ?? null} />
         {screen.state === 'ready' && screen.view ? (
           <>
-            <PostBody post={screen.view} labels={screen.labels} />
+            <PostBody post={screen.view} labels={screen.labels} onOpenSeller={onOpenSeller} />
             <PostContactBar listingId={screen.view.id} mask={screen.view.contactMask} title={screen.view.title} />
           </>
         ) : screen.state === 'error' ? (

@@ -3,11 +3,12 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useCities } from '@/hooks/cities/useCities';
 import { useDevice } from '@/hooks/device/useDevice';
-import { loadSavedPage, savedPageSize } from '@/services/favorites/saved.api';
+import { devicePostsPageSize, loadDevicePosts } from '@/services/device/devicePosts.api';
+import type { DevicePostSource } from '@/types/device/device';
 import type { ListingDetail } from '@/types/post/post';
 import { toSavedCard } from '@/utils/favorites/savedCards';
 
-export const useSavedScreen = () => {
+export const useDevicePosts = (source: DevicePostSource) => {
   const { client, city } = useSession();
   const { deviceId } = useDevice();
   const { t, i18n } = useTranslation('mobile');
@@ -26,19 +27,19 @@ export const useSavedScreen = () => {
 
   const refresh = useCallback(async () => {
     if (!deviceId) return;
-    const first = await loadSavedPage(client, deviceId, 1, language);
+    const first = await loadDevicePosts(client, deviceId, 1, language, source);
     setPosts(first.posts);
     setTotal(first.total);
     setPage(1);
     setFailed(false);
-  }, [client, deviceId, language]);
+  }, [client, deviceId, language, source]);
 
   useEffect(() => {
     if (!deviceId) return;
     let active = true;
     setLoading(true);
     setFailed(false);
-    void loadSavedPage(client, deviceId, 1, language)
+    void loadDevicePosts(client, deviceId, 1, language, source)
       .then((first) => {
         if (!active) return;
         setPosts(first.posts);
@@ -54,12 +55,12 @@ export const useSavedScreen = () => {
     return () => {
       active = false;
     };
-  }, [client, deviceId, language, reloadKey]);
+  }, [client, deviceId, language, source, reloadKey]);
 
   const loadMore = useCallback(() => {
-    if (!deviceId || loading || loadingMore || failed || page * savedPageSize >= total) return;
+    if (!deviceId || loading || loadingMore || failed || page * devicePostsPageSize >= total) return;
     setLoadingMore(true);
-    void loadSavedPage(client, deviceId, page + 1, language)
+    void loadDevicePosts(client, deviceId, page + 1, language, source)
       .then((next) => {
         setPosts((current) => [...current, ...next.posts]);
         setTotal(next.total);
@@ -67,7 +68,7 @@ export const useSavedScreen = () => {
       })
       .catch(() => undefined)
       .finally(() => setLoadingMore(false));
-  }, [client, deviceId, failed, language, loading, loadingMore, page, total]);
+  }, [client, deviceId, failed, language, source, loading, loadingMore, page, total]);
 
   const timeZone = cities.find((item) => item.code === city)?.timezone;
   const copy = useMemo(() => ({ perMonth: tPosts('perMonth'), priceOnRequest: tPosts('priceOnRequest') }), [tPosts]);
@@ -82,8 +83,9 @@ export const useSavedScreen = () => {
     refresh,
     retry: () => setReloadKey((value) => value + 1),
     labels: {
-      title: t('tabs.saved'),
-      empty: t('favorites.empty'),
+      title: source === 'views' ? t('recent.title') : t('tabs.saved'),
+      empty: source === 'views' ? t('recent.empty') : t('favorites.empty'),
+      emptyIcon: source === 'views' ? 'Clock' : 'Heart',
       error: tPosts('error'),
       retry: tCommon('retry'),
       noPhoto: tShell('noPhoto'),
@@ -91,4 +93,4 @@ export const useSavedScreen = () => {
   };
 };
 
-export type SavedScreenView = ReturnType<typeof useSavedScreen>;
+export type DevicePostsView = ReturnType<typeof useDevicePosts>;

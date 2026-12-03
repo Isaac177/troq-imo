@@ -25,6 +25,7 @@ export type PostView = {
   expires: string;
   recordNumber: string;
   contactMask: string | null;
+  sellerId: string;
   sellerName: string;
   sellerSince: string;
   latitude: number | null;

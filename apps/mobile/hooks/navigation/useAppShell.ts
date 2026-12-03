@@ -3,11 +3,12 @@ import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { subscribeShellNavigation } from '@/utils/notifications/shellNavigation';
 import type { AuthIntentKind } from '@/types/auth/auth';
+import type { ShellRoute } from '@/types/navigation/routes';
 import type { ShellTab } from '@/types/navigation/shellTabs';
 
 const promptKinds: Record<ShellTab, AuthIntentKind> = {
   home: 'generic',
-  trips: 'booking',
+  recent: 'generic',
   saved: 'favorite',
   messages: 'message',
   notifications: 'page',
@@ -19,7 +20,7 @@ export const useAppShell = () => {
   const { t } = useTranslation('mobile');
   const [tab, setTab] = useState<ShellTab>('home');
   const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [postId, setPostId] = useState<string | null>(null);
+  const [stack, setStack] = useState<ShellRoute[]>([]);
 
   useEffect(() => subscribeShellNavigation((target) => setTab(target.tab)), []);
 
@@ -31,12 +32,13 @@ export const useAppShell = () => {
     authenticated,
     promptKind: promptKinds[tab],
     title: t(`tabs.${tab}`),
-    needsLogin: tab !== 'home' && tab !== 'saved' && tab !== 'account' && !authenticated,
-    immersive: categoriesOpen || postId !== null,
+    needsLogin: tab !== 'home' && tab !== 'saved' && tab !== 'recent' && tab !== 'account' && !authenticated,
+    immersive: categoriesOpen || stack.length > 0,
     setCategoriesOpen,
-    postId,
-    openPost: setPostId,
-    closePost: () => setPostId(null),
+    stack,
+    openPost: (id: string) => setStack((current) => [...current, { kind: 'post', id }]),
+    openSeller: (id: string) => setStack((current) => [...current, { kind: 'seller', id }]),
+    closeTop: () => setStack((current) => current.slice(0, -1)),
     changeTab: setTab,
     openNotifications: () => setTab('notifications'),
   };

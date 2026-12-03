@@ -31,9 +31,27 @@ export type HomeCopy = {
   priceOnRequest: string;
 };
 
-export type HomeFilters = {
+export type SortKey = 'relevance' | 'newest' | 'price_asc' | 'price_desc';
+
+export type SellerBadge = 'VERIFIED' | 'BUSINESS';
+
+export type AdvancedFilters = {
+  sort: SortKey;
+  priceMin: string;
+  priceMax: string;
+  postedWithin: number | null;
+  badge: SellerBadge | null;
+  region: string | null;
+};
+
+export type HomeFilters = AdvancedFilters & {
   query: string;
   category: string | null;
+};
+
+export type RegionOption = {
+  value: string;
+  label: string;
 };
 
 export type CategoryChoice = {

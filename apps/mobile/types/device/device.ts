@@ -3,3 +3,5 @@ export type DeviceState = {
   favorites: ReadonlySet<string>;
   toggleFavorite: (offerId: string) => Promise<void>;
 };
+
+export type DevicePostSource = 'favorites' | 'views';

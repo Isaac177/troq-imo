@@ -4,7 +4,7 @@ export const mobile = {
   citiesError: 'Impossible de charger les villes.',
   tabs: {
     home: 'Accueil',
-    trips: 'Séjours',
+    recent: 'Récents',
     saved: 'Enregistrés',
     messages: 'Messages',
     notifications: 'Notifications',
@@ -47,6 +47,10 @@ export const mobile = {
     guestTitle: 'Votre compte Mungini',
     city: 'Ville',
     notSet: 'Non renseigné',
+  },
+  recent: {
+    title: 'Récemment consultés',
+    empty: 'Les annonces que vous ouvrez apparaîtront ici.',
   },
   categories: {
     allIn: 'Tout dans {{name}}',

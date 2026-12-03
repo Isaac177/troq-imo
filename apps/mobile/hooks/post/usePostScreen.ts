@@ -15,6 +15,7 @@ export const usePostScreen = (listingId: string, onClose: () => void) => {
   const { t } = useTranslation('guestPost');
   const { t: tPosts } = useTranslation('guestPosts');
   const { t: tCommon } = useTranslation('common');
+  const { t: tSeller } = useTranslation('guestSeller');
   const { cities } = useCities(client);
   const { deviceId } = useDevice();
   const [post, setPost] = useState<ListingDetail | null>(null);
@@ -83,6 +84,7 @@ export const usePostScreen = (listingId: string, onClose: () => void) => {
       location: tPosts('location'),
       approximate: tPosts('approximateLocation'),
       share: t('share'),
+      viewProfile: tSeller('viewProfile'),
     },
   };
 };

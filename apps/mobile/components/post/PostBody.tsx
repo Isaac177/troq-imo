@@ -13,15 +13,16 @@ import type { PostView } from '@/types/post/post';
 type Props = {
   post: PostView;
   labels: PostScreenView['labels'];
+  onOpenSeller: (id: string) => void;
 };
 
-export default function PostBody({ post, labels }: Props) {
+export default function PostBody({ post, labels, onOpenSeller }: Props) {
   return (
     <ScrollView className="flex-1" showsVerticalScrollIndicator={false} contentContainerClassName="pb-8">
       <PostGallery photos={post.photos} empty={labels.noPhotos} counter={labels.photoCounter} />
       <View className="gap-4 px-4 pt-4">
         <PostSummary post={post} labels={labels} />
-        <PostSeller title={labels.seller} name={post.sellerName} since={post.sellerSince} sinceLabel={labels.memberSince} />
+        <PostSeller title={labels.seller} name={post.sellerName} since={post.sellerSince} sinceLabel={labels.memberSince} hint={labels.viewProfile} onPress={() => onOpenSeller(post.sellerId)} />
         {post.description ? (
           <PostSection title={labels.description}>
             <Text variant="body" color="muted" className="leading-5">

@@ -2,7 +2,7 @@ export const mobile = {
   citiesError: 'Could not load cities.',
   tabs: {
     home: 'Home',
-    trips: 'Trips',
+    recent: 'Recent',
     saved: 'Saved',
     messages: 'Messages',
     notifications: 'Notifications',
@@ -45,6 +45,10 @@ export const mobile = {
     guestTitle: 'Your Mungini account',
     city: 'City',
     notSet: 'Not set',
+  },
+  recent: {
+    title: 'Recently viewed',
+    empty: 'Listings you open will show up here.',
   },
   categories: {
     allIn: 'All in {{name}}',

@@ -42,6 +42,7 @@ export const buildPostView = ({ post, language, city, timeZone, copy }: Input, y
     expires: post.expiresAt ? formatDateTime(post.expiresAt, zone) : '',
     recordNumber: post.recordNumber,
     contactMask: post.contactMask ?? null,
+    sellerId: post.seller.id,
     sellerName: post.seller.displayName,
     sellerSince: post.seller.since ? formatDay(post.seller.since, zone) : '',
     latitude: post.location?.lat ?? null,

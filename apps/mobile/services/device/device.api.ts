@@ -22,6 +22,12 @@ export const listDeviceFavorites = async (client: SessionClient, deviceId: strin
   return result.data.data;
 };
 
+export const listDeviceViews = async (client: SessionClient, deviceId: string, page: number, pageSize: number) => {
+  const result = await client.api.GET('/api/public/devices/{deviceId}/watched', { params: { path: { deviceId }, query: { page, pageSize } } });
+  if (!result.data) throw new Error('DEVICE_VIEWS_FAILED');
+  return result.data.data;
+};
+
 export const addDeviceFavorite = async (client: SessionClient, deviceId: string, offerId: string) => {
   const result = await client.api.PUT('/api/public/devices/{deviceId}/favorites/{offerId}', { params: { path: { deviceId, offerId } } });
   if (!result.data) throw new Error('DEVICE_FAVORITE_ADD_FAILED');

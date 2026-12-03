@@ -17,6 +17,12 @@ export const listHomeListings = async (
         lang: language,
         ...(filters.query ? { q: filters.query } : {}),
         ...(filters.category ? { category: filters.category } : {}),
+        ...(filters.sort !== 'relevance' ? { sort: filters.sort } : {}),
+        ...(filters.priceMin ? { price_min: Number(filters.priceMin) } : {}),
+        ...(filters.priceMax ? { price_max: Number(filters.priceMax) } : {}),
+        ...(filters.postedWithin ? { posted_within: filters.postedWithin } : {}),
+        ...(filters.badge ? { badge: filters.badge } : {}),
+        ...(filters.region ? { region: filters.region } : {}),
       },
     },
   });
@@ -29,5 +35,11 @@ export const listHomeCategories = async (client: SessionClient, language: string
     params: { query: { lang: language } },
   });
   if (!result.data) throw new Error(result.error?.error.code ?? 'CATEGORIES_LOAD_FAILED');
+  return result.data.data;
+};
+
+export const listRegions = async (client: SessionClient, city: string, language: string) => {
+  const result = await client.api.GET('/api/public/regions', { params: { query: { city, lang: language } } });
+  if (!result.data) throw new Error('REGIONS_LOAD_FAILED');
   return result.data.data;
 };
