@@ -1,4 +1,5 @@
 import { SessionProvider } from '@mungini/session';
+import AuthGateProvider from '@/components/auth/AuthGateProvider';
 import AppShell from '@/components/navigation/AppShell';
 import { useSessionBoot } from '@/hooks/session/useSessionBoot';
 import BootScreen from '@/screens/boot/BootScreen';
@@ -11,7 +12,9 @@ export default function SessionGate() {
 
   return (
     <SessionProvider client={sessionClient}>
-      <AppShell />
+      <AuthGateProvider>
+        <AppShell />
+      </AuthGateProvider>
     </SessionProvider>
   );
 }

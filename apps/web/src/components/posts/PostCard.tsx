@@ -20,7 +20,7 @@ export default function PostCard({ offerId, city, href, title, price, place, fac
         </div>
         <div className="flex flex-col gap-0.5">
           <p className="line-clamp-2 text-body font-bold text-foreground transition-colors duration-200 ease-in-out group-hover:text-primary">{title}</p>
-          <p className={cn(textTones.count, 'text-body font-semibold tabular-nums')}>{price}</p>
+          <p className={cn(textTones.price, 'text-body font-semibold tabular-nums')}>{price}</p>
           <p className="truncate text-label text-muted-foreground">{place}</p>
           {facts ? <p className="truncate text-label text-muted-foreground">{facts}</p> : null}
           {posted ? <p className="truncate text-label tabular-nums text-muted-foreground">{posted}</p> : null}

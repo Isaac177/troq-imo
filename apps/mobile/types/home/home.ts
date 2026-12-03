@@ -36,6 +36,17 @@ export type HomeFilters = {
   category: string | null;
 };
 
+export type CategoryChoice = {
+  code: string;
+  name: string;
+  icon: string;
+  count: number;
+};
+
+export type CategoryBranch = CategoryChoice & {
+  children: CategoryChoice[];
+};
+
 export type CategoryOption = {
   code: string;
   name: string;

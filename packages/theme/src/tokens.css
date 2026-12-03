@@ -22,6 +22,11 @@
   --input: 220 13% 88%;
   --ring: 152 62% 30%;
   --scrim: 215 25% 10%;
+  --gold: 38 90% 56%;
+  --gold-hover: 38 90% 49%;
+  --gold-foreground: 30 45% 12%;
+  --gold-soft: 42 95% 93%;
+  --gold-text: 34 92% 33%;
 
   --success: 142 76% 36%;
   --warning: 38 92% 50%;
@@ -73,6 +78,11 @@ html.dark {
   --input: 0 0% 26%;
   --ring: 152 60% 60%;
   --scrim: 0 0% 0%;
+  --gold: 40 90% 58%;
+  --gold-hover: 40 90% 66%;
+  --gold-foreground: 30 45% 10%;
+  --gold-soft: 38 40% 18%;
+  --gold-text: 40 90% 60%;
 
   --success: 142 76% 46%;
   --warning: 43 96% 56%;

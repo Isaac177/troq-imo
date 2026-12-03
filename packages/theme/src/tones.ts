@@ -4,6 +4,7 @@ export const textTones = {
   count: 'text-tone-count',
   people: 'text-tone-people',
   attention: 'text-tone-attention',
+  price: 'text-gold-text',
   problem: 'text-tone-problem',
   positive: 'text-success',
 } as const;

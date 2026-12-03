@@ -1,5 +1,7 @@
-import { Pressable } from 'react-native';
+import { ActivityIndicator, Pressable } from 'react-native';
+import type { LucideIcon } from '../icon/icons';
 import { Text } from '../text/Text';
+import { useNativeTheme } from '../theme/useNativeTheme';
 
 const variants = {
   primary: { box: 'bg-primary', text: 'onPrimary' },
@@ -12,19 +14,30 @@ export type ButtonProps = {
   onPress: () => void;
   variant?: keyof typeof variants;
   disabled?: boolean;
+  loading?: boolean;
+  fullWidth?: boolean;
+  icon?: LucideIcon;
 };
 
-export const Button = ({ label, onPress, variant = 'primary', disabled = false }: ButtonProps) => (
-  <Pressable
-    accessibilityRole="button"
-    accessibilityLabel={label}
-    disabled={disabled}
-    onPress={onPress}
-    hitSlop={4}
-    className={`h-9 items-center justify-center rounded-lg px-4 duration-200 active:opacity-70 ${variants[variant].box} ${disabled ? 'opacity-50' : ''}`}
-  >
-    <Text variant="bodyMedium" color={variants[variant].text}>
-      {label}
-    </Text>
-  </Pressable>
-);
+export const Button = ({ label, onPress, variant = 'primary', disabled = false, loading = false, fullWidth = false, icon: Icon }: ButtonProps) => {
+  const colors = useNativeTheme();
+  const inactive = disabled || loading;
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: inactive, busy: loading }}
+      disabled={inactive}
+      onPress={onPress}
+      hitSlop={4}
+      className={`h-9 flex-row items-center justify-center gap-2 rounded-lg px-4 duration-200 active:opacity-70 ${variants[variant].box} ${fullWidth ? 'self-stretch' : ''} ${inactive ? 'opacity-50' : ''}`}
+    >
+      {loading ? <ActivityIndicator size="small" color={variant === 'primary' ? colors.primaryForeground : colors.primary} /> : null}
+      {Icon && !loading ? <Icon size={14} color={variant === 'primary' ? colors.primaryForeground : colors.foreground} /> : null}
+      <Text variant="bodyMedium" color={variants[variant].text}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+};

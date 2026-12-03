@@ -34,7 +34,7 @@ export const useTabBarItem = ({ active, onSelect }: Options) => {
     press,
     pillStyle,
     iconStyle,
-    pillColor: colors.accent,
+    pillColor: colors.goldSoft,
     iconColor: active ? colors.primary : colors.mutedForeground,
   };
 };

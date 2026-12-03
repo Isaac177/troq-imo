@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { useScreenRefresh } from '@mungini/ui-native';
 import { useCities } from '@/hooks/cities/useCities';
 import { listHomeCategories, listHomeListings } from '@/services/home/home.api';
 import type { CategoryNode, ListingCard } from '@/types/home/home';
 import { useHomeFilters } from '@/hooks/home/useHomeFilters';
-import { toCategoryOptions, toHomeCards, toHomeCategories } from '@/utils/home/cards';
+import { toCategoryBranches, toHomeCards, toHomeCategories } from '@/utils/home/cards';
 
-export const useHomeScreen = () => {
+export const useHomeScreen = (onCategoriesChange?: (open: boolean) => void) => {
   const { client, city, setCity } = useSession();
   const { t, i18n } = useTranslation('guestShell');
   const { t: tPosts } = useTranslation('guestPosts');
@@ -19,6 +18,11 @@ export const useHomeScreen = () => {
   const { filters } = search;
   const [cityOpen, setCityOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  useEffect(() => {
+    onCategoriesChange?.(categoriesOpen);
+    return () => onCategoriesChange?.(false);
+  }, [categoriesOpen, onCategoriesChange]);
+
   const language = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const [items, setItems] = useState<ListingCard[]>([]);
   const [tree, setTree] = useState<CategoryNode[]>([]);
@@ -84,8 +88,7 @@ export const useHomeScreen = () => {
   const copy = useMemo(() => ({ perMonth: tPosts('perMonth'), priceOnRequest: tPosts('priceOnRequest') }), [tPosts]);
   const cards = useMemo(() => toHomeCards(items, language, timeZone, copy), [items, language, timeZone, copy]);
   const categories = useMemo(() => toHomeCategories(tree), [tree]);
-  const categoryOptions = useMemo(() => toCategoryOptions(tree), [tree]);
-  const pull = useScreenRefresh({ onRefresh: refresh });
+  const categoryBranches = useMemo(() => toCategoryBranches(tree), [tree]);
 
   const state = failed ? 'error' : loading ? 'loading' : cards.length === 0 ? 'empty' : 'ready';
 
@@ -95,7 +98,7 @@ export const useHomeScreen = () => {
     categories,
     loadingMore,
     loadMore,
-    refreshControl: pull.refreshControl,
+    refresh,
     retry: () => setReloadKey((value) => value + 1),
     cityOptions: cities.map((item) => ({ value: item.code, label: item.name })),
     city,
@@ -110,7 +113,7 @@ export const useHomeScreen = () => {
     categoriesOpen,
     openCategories: () => setCategoriesOpen(true),
     closeCategories: () => setCategoriesOpen(false),
-    categoryOptions,
+    categoryBranches,
     category: search.category,
     toggleCategory: search.toggleCategory,
     pickCategory: (code: string | null) => {
@@ -126,6 +129,7 @@ export const useHomeScreen = () => {
       heading: t('homeHeading'),
       empty: search.filtered ? t('emptyCategory') : t('emptyHome'),
       allCategories: t('allCategories'),
+      back: tCommon('back'),
       searchPlaceholder: t('searchPlaceholder'),
       find: t('find'),
       close: tCommon('close'),

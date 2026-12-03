@@ -13,12 +13,13 @@ const variants = {
 } as const;
 
 export type TextVariant = keyof typeof variants;
-export type TextColor = TextTone | 'default' | 'muted' | 'primary' | 'onPrimary' | 'destructive';
+export type TextColor = TextTone | 'default' | 'muted' | 'primary' | 'gold' | 'onPrimary' | 'destructive';
 
 const colors: Record<Exclude<TextColor, TextTone>, string> = {
   default: 'text-foreground',
   muted: 'text-muted-foreground',
   primary: 'text-primary',
+  gold: 'text-gold-text',
   onPrimary: 'text-primary-foreground',
   destructive: 'text-destructive',
 };

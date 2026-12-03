@@ -17,7 +17,7 @@ export default function PostSummary({ kind, title, price, place, posted, postedL
         ) : null}
       </div>
       <h1 className="text-[18px] font-bold leading-snug md:text-[22px]">{title}</h1>
-      <p className={cn(textTones.count, 'text-[18px] font-bold tabular-nums md:text-[22px]')}>{price}</p>
+      <p className={cn(textTones.price, 'text-[18px] font-bold tabular-nums md:text-[22px]')}>{price}</p>
       {place ? (
         <p className="flex items-start gap-1.5 text-body text-muted-foreground">
           <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

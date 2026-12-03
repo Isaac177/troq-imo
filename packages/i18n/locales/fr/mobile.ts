@@ -39,6 +39,10 @@ export const mobile = {
     signedOut: 'Connectez-vous pour gérer votre compte.',
     notSet: 'Non renseigné',
   },
+  categories: {
+    allIn: 'Tout dans {{name}}',
+    showAll: 'Toutes les annonces',
+  },
   messages: {
     title: 'Messages',
     unavailable: "Les messages ne sont pas encore disponibles dans l'application. Utilisez le site web pour lire et envoyer des messages.",

@@ -30,6 +30,11 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
   --color-scrim: hsl(var(--scrim));
+  --color-gold: hsl(var(--gold));
+  --color-gold-hover: hsl(var(--gold-hover));
+  --color-gold-foreground: hsl(var(--gold-foreground));
+  --color-gold-soft: hsl(var(--gold-soft));
+  --color-gold-text: hsl(var(--gold-text));
   --color-success: hsl(var(--success));
   --color-warning: hsl(var(--warning));
   --color-info: hsl(var(--info));

@@ -1,0 +1,36 @@
+import type { components } from '@mungini/api';
+
+export type ListingDetail = components['schemas']['PublicListingDetail'];
+
+export type PostFact = { key: string; label: string; value: string };
+
+export type PostPhoto = { id: string; url: string; alt: string };
+
+export type PostGroup = { name: string; items: { code: string; name: string }[] };
+
+export type PostCopy = {
+  perMonth: string;
+  priceOnRequest: string;
+};
+
+export type PostView = {
+  id: string;
+  title: string;
+  kind: string;
+  price: string;
+  place: string;
+  locationName: string;
+  description: string;
+  posted: string;
+  expires: string;
+  recordNumber: string;
+  contactMask: string | null;
+  sellerName: string;
+  sellerSince: string;
+  latitude: number | null;
+  longitude: number | null;
+  photos: PostPhoto[];
+  facts: PostFact[];
+  groups: PostGroup[];
+  shareUrl: string;
+};

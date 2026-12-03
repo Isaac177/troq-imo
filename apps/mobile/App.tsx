@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { I18nextProvider } from '@mungini/i18n';
 import { NativeThemeRoot } from '@mungini/ui-native';
+import AppCatalogCopy from '@/components/copy/AppCatalogCopy';
 import SessionGate from '@/components/session/SessionGate';
 import { i18n } from '@/i18n/instance';
 import { useAppFonts } from '@/hooks/theme/useAppFonts';
@@ -19,7 +20,9 @@ export default function App() {
       <SafeAreaProvider>
         <NativeThemeRoot>
           <StatusBar style="auto" />
-          <SessionGate />
+          <AppCatalogCopy>
+            <SessionGate />
+          </AppCatalogCopy>
         </NativeThemeRoot>
       </SafeAreaProvider>
     </I18nextProvider>

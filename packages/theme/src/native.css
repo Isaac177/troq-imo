@@ -20,6 +20,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-scrim: var(--scrim);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-text: var(--gold-text);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-info: var(--info);
@@ -78,6 +83,11 @@
   --input: hsl(220 13% 88%);
   --ring: hsl(152 62% 30%);
   --scrim: hsl(215 25% 10%);
+  --gold: hsl(38 90% 56%);
+  --gold-hover: hsl(38 90% 49%);
+  --gold-foreground: hsl(30 45% 12%);
+  --gold-soft: hsl(42 95% 93%);
+  --gold-text: hsl(34 92% 33%);
   --success: hsl(142 76% 36%);
   --warning: hsl(38 92% 50%);
   --info: hsl(199 89% 48%);
@@ -120,6 +130,11 @@
     --input: hsl(0 0% 26%);
     --ring: hsl(152 60% 60%);
     --scrim: hsl(0 0% 0%);
+    --gold: hsl(40 90% 58%);
+    --gold-hover: hsl(40 90% 66%);
+    --gold-foreground: hsl(30 45% 10%);
+    --gold-soft: hsl(38 40% 18%);
+    --gold-text: hsl(40 90% 60%);
     --success: hsl(142 76% 46%);
     --warning: hsl(43 96% 56%);
     --info: hsl(199 89% 60%);

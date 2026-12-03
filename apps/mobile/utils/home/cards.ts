@@ -1,5 +1,5 @@
 import { formatCdf, formatDateTime, formatNumber } from '@mungini/utils';
-import type { CategoryNode, CategoryOption, HomeCard, HomeCategory, HomeCopy, ListingCard } from '@/types/home/home';
+import type { CategoryBranch, CategoryNode, CategoryOption, HomeCard, HomeCategory, HomeCopy, ListingCard } from '@/types/home/home';
 
 type Attribute = ListingCard['cardAttributes'][number];
 
@@ -20,7 +20,7 @@ const attributeFact = (language: string) => (attribute: Attribute) => {
   return attribute.unit ? `${value} ${attribute.unit}` : `${value} ${attribute.label.toLowerCase()}`;
 };
 
-const priceText = (price: ListingCard['price'], language: string, copy: HomeCopy) => {
+export const priceText = (price: ListingCard['price'], language: string, copy: HomeCopy) => {
   if (price.model === 'ON_REQUEST' || price.cdf === null || price.cdf === undefined) return copy.priceOnRequest;
   const amount = formatCdf(price.cdf, language, 0);
   return price.period === 'MONTH' ? `${amount} ${copy.perMonth}` : amount;
@@ -52,3 +52,30 @@ export const chunkPairs = <T,>(items: T[]): T[][] => {
   for (let index = 0; index < items.length; index += 2) columns.push(items.slice(index, index + 2));
   return columns;
 };
+
+export const chunkPattern = <T,>(items: T[], pattern: number[]): T[][] => {
+  const rows: T[][] = [];
+  let index = 0;
+  let step = 0;
+  while (index < items.length) {
+    const size = pattern[step % pattern.length] ?? 2;
+    rows.push(items.slice(index, index + size));
+    index += size;
+    step += 1;
+  }
+  return rows;
+};
+
+export const toCategoryBranches = (tree: CategoryNode[]): CategoryBranch[] =>
+  tree.map((node) => ({
+    code: node.path,
+    name: node.name,
+    icon: node.icon,
+    count: node.listingCount,
+    children: node.children.map((child) => ({
+      code: child.path,
+      name: child.shortName ?? child.name,
+      icon: child.icon,
+      count: child.listingCount,
+    })),
+  }));
