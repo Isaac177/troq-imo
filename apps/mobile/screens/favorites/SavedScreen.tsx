@@ -1,114 +1,60 @@
-import { Column, List, Text } from '@expo/ui';
-import AppButton from '@/components/common/AppButton';
-import AppPagination from '@/components/common/AppPagination';
-import ChipRow from '@/components/common/ChipRow';
-import LoadingSpinner from '@/components/common/LoadingSpinner';
-import Panel from '@/components/common/Panel';
-import StateBlock from '@/components/common/StateBlock';
-import TextInputField from '@/components/common/TextInputField';
-import AppScreen from '@/components/layout/AppScreen';
-import AppHeader from '@/components/navigation/AppHeader';
-import SavedItemRow from '@/components/favorites/SavedItemRow';
+import { FlashList } from '@shopify/flash-list';
+import { RefreshHost, Screen } from '@mungini/ui-native';
+import { ActivityIndicator, View } from 'react-native';
+import HomeLoading from '@/components/home/HomeLoading';
+import HomeMessage from '@/components/home/HomeMessage';
+import PostCard from '@/components/home/PostCard';
+import LargeTitle from '@/components/navigation/LargeTitle';
+import ScreenHeader from '@/components/navigation/ScreenHeader';
+import { useHomeList } from '@/hooks/home/useHomeList';
+import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
 import { useSavedScreen } from '@/hooks/favorites/useSavedScreen';
-import { useThemeColors } from '@/hooks/theme/useThemeColors';
-import { plusJakartaSans } from '@/theme/typography';
+import type { HomeCard } from '@/types/home/home';
 
-export default function SavedScreen() {
+type Props = {
+  onOpenPost: (id: string) => void;
+  onOpenNotifications: () => void;
+};
+
+export default function SavedScreen({ onOpenPost, onOpenNotifications }: Props) {
   const view = useSavedScreen();
-  const colors = useThemeColors();
-
-  if (view.status !== 'authenticated') {
-    return (
-      <AppScreen>
-        <StateBlock>
-          <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
-            {view.labels.signedOut}
-          </Text>
-        </StateBlock>
-      </AppScreen>
-    );
-  }
+  const list = useHomeList();
+  const scroll = useScrollHeader();
 
   return (
-    <AppScreen>
-      <AppHeader />
-      <List onRefresh={view.refresh}>
-        <Column spacing={12} style={{ padding: 16, paddingBottom: 32 }}>
-          <Text textStyle={{ color: colors.foreground, fontSize: 15, fontFamily: plusJakartaSans['600'] }}>{view.labels.title}</Text>
-          <Panel>
-            <Column spacing={12} style={{ padding: 12 }}>
-              <TextInputField
-                label={view.labels.name}
-                value={view.name}
-                onChangeText={view.changeName}
-                placeholder={view.labels.name}
-                autoCapitalize="sentences"
-              />
-              {view.nameTooLong ? (
-                <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.labels.nameTooLong}</Text>
-              ) : null}
-              <AppButton label={view.labels.create} busy={view.creating} disabled={!view.canCreate} onPress={view.create} />
-            </Column>
-          </Panel>
-          {view.actionError ? (
-            <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.actionError}</Text>
-          ) : null}
-          {view.listsFailed ? (
-            <StateBlock>
-              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.foreground, fontSize: 12, textAlign: 'center' }}>{view.labels.error}</Text>
-              <AppButton label={view.labels.retry} onPress={view.retry} />
-            </StateBlock>
-          ) : view.loadingLists ? (
-            <StateBlock>
-              <LoadingSpinner color={colors.primary} />
-              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
-                {view.labels.loading}
-              </Text>
-            </StateBlock>
-          ) : view.listOptions.length === 0 ? (
-            <StateBlock>
-              <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
-                {view.labels.emptyLists}
-              </Text>
-            </StateBlock>
-          ) : (
-            <Column spacing={12}>
-              {view.listOptions.length > 1 ? (
-                <ChipRow options={view.listOptions} value={view.selected} onChange={view.selectList} />
-              ) : (
-                <Text textStyle={{ color: colors.foreground, fontSize: 12, fontFamily: plusJakartaSans['600'] }}>{view.selectedName}</Text>
-              )}
-              {view.showListPagination ? <AppPagination pagination={view.listPagination} /> : null}
-              {view.itemsFailed ? (
-                <StateBlock>
-                  <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.foreground, fontSize: 12, textAlign: 'center' }}>{view.labels.error}</Text>
-                  <AppButton label={view.labels.retry} onPress={view.retry} />
-                </StateBlock>
-              ) : view.loadingItems ? (
-                <StateBlock>
-                  <LoadingSpinner color={colors.primary} />
-                  <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
-                    {view.labels.loading}
-                  </Text>
-                </StateBlock>
-              ) : view.emptyItems ? (
-                <StateBlock>
-                  <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>
-                    {view.labels.emptyItems}
-                  </Text>
-                </StateBlock>
-              ) : (
-                <Panel>
-                  {view.rows.map((row) => (
-                    <SavedItemRow key={row.propertyId} row={row} />
-                  ))}
-                </Panel>
-              )}
-              {view.showItemPagination ? <AppPagination pagination={view.itemPagination} /> : null}
-            </Column>
+    <Screen scroll={false}>
+      <ScreenHeader title={view.labels.title} onOpenNotifications={onOpenNotifications} scrollY={scroll.scrollY} />
+      <View className="flex-1 px-2.5">
+        <RefreshHost onRefresh={view.refresh}>
+          {(pull) => (
+            <FlashList<HomeCard>
+              {...pull}
+              onScroll={(event) => {
+                pull.onScroll(event);
+                scroll.onScroll(event);
+              }}
+              ListHeaderComponent={<LargeTitle title={view.labels.title} />}
+              data={view.state === 'ready' ? view.cards : []}
+              numColumns={2}
+              keyExtractor={list.keyExtractor}
+              renderItem={({ item }) => <PostCard card={item} noPhoto={view.labels.noPhoto} onPress={() => onOpenPost(item.id)} />}
+              onEndReached={view.loadMore}
+              onEndReachedThreshold={0.6}
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={
+                view.state === 'loading' ? (
+                  <HomeLoading />
+                ) : view.state === 'error' ? (
+                  <HomeMessage icon="CircleDot" text={view.labels.error} actionLabel={view.labels.retry} onAction={view.retry} />
+                ) : (
+                  <HomeMessage icon="Heart" text={view.labels.empty} />
+                )
+              }
+              ListFooterComponent={view.loadingMore ? <ActivityIndicator color={list.spinnerColor} className="py-4" /> : null}
+            />
           )}
-        </Column>
-      </List>
-    </AppScreen>
+        </RefreshHost>
+      </View>
+    </Screen>
   );
 }

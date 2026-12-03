@@ -19,12 +19,12 @@ export default function AppShell() {
   return (
     <View className="flex-1 bg-background">
       {shell.tab === 'home' ? <HomeScreen onOpenNotifications={shell.openNotifications} onCategoriesChange={shell.setCategoriesOpen} onOpenPost={shell.openPost} /> : null}
-      {shell.needsLogin ? <SignInScreen kind={shell.promptKind} /> : null}
+      {shell.needsLogin ? <SignInScreen kind={shell.promptKind} title={shell.title} onOpenNotifications={shell.tab === 'notifications' ? undefined : shell.openNotifications} /> : null}
       {shell.tab === 'trips' && shell.authenticated ? <TripsScreen /> : null}
-      {shell.tab === 'saved' && shell.authenticated ? <SavedScreen /> : null}
+      {shell.tab === 'saved' ? <SavedScreen onOpenPost={shell.openPost} onOpenNotifications={shell.openNotifications} /> : null}
       {shell.tab === 'messages' && shell.authenticated ? <MessagesScreen /> : null}
       {shell.tab === 'notifications' && shell.authenticated ? <NotificationsScreen /> : null}
-      {shell.tab === 'account' && shell.authenticated ? <AccountScreen /> : null}
+      {shell.tab === 'account' ? <AccountScreen onOpenNotifications={shell.openNotifications} /> : null}
       {shell.postId ? <PostScreen listingId={shell.postId} onClose={shell.closePost} /> : null}
       {shell.immersive ? null : <TabBar selected={shell.tab} onSelect={shell.changeTab} />}
     </View>

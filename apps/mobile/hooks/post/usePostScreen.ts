@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BackHandler } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
+import { useDevice } from '@/hooks/device/useDevice';
+import { recordDeviceView } from '@/services/device/device.api';
 import { useCities } from '@/hooks/cities/useCities';
 import { getListingDetail } from '@/services/post/post.api';
 import type { ListingDetail } from '@/types/post/post';
@@ -14,6 +16,7 @@ export const usePostScreen = (listingId: string, onClose: () => void) => {
   const { t: tPosts } = useTranslation('guestPosts');
   const { t: tCommon } = useTranslation('common');
   const { cities } = useCities(client);
+  const { deviceId } = useDevice();
   const [post, setPost] = useState<ListingDetail | null>(null);
   const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
@@ -42,6 +45,11 @@ export const usePostScreen = (listingId: string, onClose: () => void) => {
       active = false;
     };
   }, [client, listingId, language, reloadKey]);
+
+  useEffect(() => {
+    if (!deviceId) return;
+    void recordDeviceView(client, deviceId, listingId).catch(() => undefined);
+  }, [client, deviceId, listingId]);
 
   const timeZone = cities.find((item) => item.code === city)?.timezone;
   const yes = t('yes');

@@ -1,75 +1,59 @@
-import { Column, ScrollView, Text } from '@expo/ui';
-import AccountFactRow from '@/components/account/AccountFactRow';
-import AppButton from '@/components/common/AppButton';
-import ChipRow from '@/components/common/ChipRow';
-import Panel from '@/components/common/Panel';
-import StateBlock from '@/components/common/StateBlock';
-import TextInputField from '@/components/common/TextInputField';
-import KeyboardAwareScreen from '@/components/layout/KeyboardAwareScreen';
-import AppScreen from '@/components/layout/AppScreen';
-import AppHeader from '@/components/navigation/AppHeader';
-import { useAccountScreen } from '@/hooks/account/useAccountScreen';
-import { useThemeColors } from '@/hooks/theme/useThemeColors';
-import { plusJakartaSans } from '@/theme/typography';
+import { ScrollView, View } from 'react-native';
+import { Button, Languages, LogOut, MapPin, Moon, Pencil, Screen, SegmentedControl } from '@mungini/ui-native';
+import { Sheet, SheetOption } from '@mungini/ui-native';
+import AccountEditSheet from '@/components/account/AccountEditSheet';
+import AccountProfileCard from '@/components/account/AccountProfileCard';
+import SettingsGroup from '@/components/account/SettingsGroup';
+import SettingsRow from '@/components/account/SettingsRow';
+import LargeTitle from '@/components/navigation/LargeTitle';
+import ScreenHeader from '@/components/navigation/ScreenHeader';
+import { useAccountPage } from '@/hooks/account/useAccountPage';
+import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
 
-export default function AccountScreen() {
-  const view = useAccountScreen();
-  const colors = useThemeColors();
+type Props = {
+  onOpenNotifications: () => void;
+};
 
-  if (!view.user) {
-    return (
-      <AppScreen>
-        <AppHeader />
-        <StateBlock>
-          <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 12, textAlign: 'center' }}>{view.labels.signedOut}</Text>
-        </StateBlock>
-      </AppScreen>
-    );
-  }
+export default function AccountScreen({ onOpenNotifications }: Props) {
+  const view = useAccountPage();
+  const scroll = useScrollHeader();
+  const { preferences, profile } = view;
 
   return (
-    <KeyboardAwareScreen>
-      <AppHeader />
-      <ScrollView>
-        <Column spacing={12} style={{ padding: 16, paddingBottom: 32 }}>
-          <Text textStyle={{ color: colors.foreground, fontSize: 15, fontFamily: plusJakartaSans['600'] }}>{view.labels.title}</Text>
-          <Panel>
-            {view.facts.map((fact) => (
-              <AccountFactRow key={fact.key} fact={fact} />
+    <Screen scroll={false}>
+      <ScreenHeader title={view.labels.title} onOpenNotifications={onOpenNotifications} scrollY={scroll.scrollY} />
+      <ScrollView onScroll={scroll.onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} contentContainerClassName="gap-5 pb-8">
+        <LargeTitle title={view.labels.title} />
+        <AccountProfileCard view={view} />
+        {view.signedIn ? (
+          <SettingsGroup title={view.labels.details}>
+            {profile.facts.map((fact) => (
+              <SettingsRow key={fact.key} label={fact.label} value={fact.value} muted={fact.missing} />
             ))}
-          </Panel>
-          <Panel>
-            <Column spacing={12} style={{ padding: 12 }}>
-              <Text textStyle={{ color: colors.foreground, fontSize: 12, fontFamily: plusJakartaSans['600'] }}>{view.labels.personalInfo}</Text>
-              <TextInputField
-                label={view.labels.firstName}
-                value={view.firstName}
-                onChangeText={view.changeFirstName}
-                autoCapitalize="words"
-                autoComplete="given-name"
-              />
-              <TextInputField
-                label={view.labels.lastName}
-                value={view.lastName}
-                onChangeText={view.changeLastName}
-                autoCapitalize="words"
-                autoComplete="family-name"
-              />
-              <Column spacing={6}>
-                <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{view.labels.language}</Text>
-                <ChipRow options={view.languageOptions} value={view.language} onChange={view.changeLanguage} />
-              </Column>
-              {view.languagesError ? (
-                <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.labels.languagesError}</Text>
-              ) : null}
-              {view.error ? <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.destructive, fontSize: 11 }}>{view.error}</Text> : null}
-              {view.saved ? <Text textStyle={{ fontFamily: plusJakartaSans['400'], color: colors.mutedForeground, fontSize: 11 }}>{view.savedLabel}</Text> : null}
-              <AppButton label={view.busy ? view.labels.saving : view.labels.save} busy={view.busy} onPress={view.save} />
-            </Column>
-          </Panel>
-          <AppButton label={view.labels.signOut} variant="outline" onPress={view.signOut} />
-        </Column>
+            <SettingsRow label={view.labels.editProfile} icon={Pencil} onPress={view.openEdit} />
+          </SettingsGroup>
+        ) : null}
+        <SettingsGroup title={preferences.labels.preferences}>
+          <SettingsRow
+            label={preferences.labels.language}
+            icon={Languages}
+            trailing={<SegmentedControl items={preferences.languageItems} value={preferences.language} onChange={preferences.changeLanguage} label={preferences.labels.language} />}
+          />
+          <SettingsRow label={preferences.labels.appearance} icon={Moon} value={preferences.themeValue} onPress={preferences.toggleTheme} />
+          <SettingsRow label={preferences.labels.city} icon={MapPin} value={preferences.cityName} onPress={preferences.openCity} />
+        </SettingsGroup>
+        {view.signedIn ? (
+          <View className="mx-4">
+            <Button label={profile.labels.signOut} variant="outline" icon={LogOut} onPress={profile.signOut} fullWidth />
+          </View>
+        ) : null}
       </ScrollView>
-    </KeyboardAwareScreen>
+      <AccountEditSheet view={view} />
+      <Sheet visible={preferences.cityOpen} title={preferences.labels.chooseCity} closeLabel={preferences.labels.close} onClose={preferences.closeCity}>
+        {preferences.cityOptions.map((option) => (
+          <SheetOption key={option.value} label={option.label} selected={option.value === preferences.city} onPress={() => preferences.pickCity(option.value)} />
+        ))}
+      </Sheet>
+    </Screen>
   );
 }

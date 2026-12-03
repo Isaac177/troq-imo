@@ -21,7 +21,7 @@ export default function PostScreen({ listingId, onClose }: Props) {
   return (
     <Animated.View entering={SlideInRight.duration(260)} exiting={SlideOutRight.duration(220)} className="absolute inset-0 bg-background">
       <Screen scroll={false} edges={['top', 'bottom']}>
-        <PostTopBar backLabel={screen.labels.back} shareLabel={screen.labels.share} onBack={onClose} onShare={share.share} canShare={screen.view !== null} />
+        <PostTopBar backLabel={screen.labels.back} shareLabel={screen.labels.share} onBack={onClose} onShare={share.share} canShare={screen.view !== null} listingId={screen.view?.id ?? null} />
         {screen.state === 'ready' && screen.view ? (
           <>
             <PostBody post={screen.view} labels={screen.labels} />

@@ -13,6 +13,7 @@ export const mobile = {
   favorites: {
     lists: 'Listes',
     savedOn: 'Enregistré le',
+    empty: 'Touchez le cœur d’une annonce pour la garder ici.',
     nameTooLong: 'Les noms de liste ne doivent pas dépasser 80 caractères.',
     retry: 'Réessayer',
   },
@@ -37,6 +38,14 @@ export const mobile = {
     languagesError: 'Impossible de charger les langues.',
     signOut: 'Se déconnecter',
     signedOut: 'Connectez-vous pour gérer votre compte.',
+    preferences: 'Préférences',
+    appearance: 'Apparence',
+    themeLight: 'Clair',
+    themeDark: 'Sombre',
+    details: 'Vos informations',
+    editProfile: 'Modifier le profil',
+    guestTitle: 'Votre compte Mungini',
+    city: 'Ville',
     notSet: 'Non renseigné',
   },
   categories: {

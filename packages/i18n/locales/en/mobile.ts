@@ -11,6 +11,7 @@ export const mobile = {
   favorites: {
     lists: 'Lists',
     savedOn: 'Saved on',
+    empty: 'Tap the heart on a listing to keep it here.',
     nameTooLong: 'List names must contain at most 80 characters.',
     retry: 'Try again',
   },
@@ -35,6 +36,14 @@ export const mobile = {
     languagesError: 'Languages could not be loaded.',
     signOut: 'Sign out',
     signedOut: 'Sign in to manage your account.',
+    preferences: 'Preferences',
+    appearance: 'Appearance',
+    themeLight: 'Light',
+    themeDark: 'Dark',
+    details: 'Your details',
+    editProfile: 'Edit profile',
+    guestTitle: 'Your Mungini account',
+    city: 'City',
     notSet: 'Not set',
   },
   categories: {

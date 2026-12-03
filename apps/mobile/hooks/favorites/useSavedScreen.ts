@@ -1,265 +1,94 @@
-import { useEffect, useRef, useState } from 'react';
-import { LayoutAnimation } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatDay } from '@mungini/utils';
 import { useCities } from '@/hooks/cities/useCities';
-import {
-  createWishlist,
-  favoritesPageSize,
-  listWishlistItems,
-  listWishlists,
-  removeWishlistItem,
-} from '@/services/favorites/favorites.api';
-import type {
-  SavedItemRowModel,
-  SavedPaginationModel,
-  WishlistItemPage,
-  WishlistPage,
-} from '@/types/favorites/favorites';
-
-const nameLimit = 80;
+import { useDevice } from '@/hooks/device/useDevice';
+import { loadSavedPage, savedPageSize } from '@/services/favorites/saved.api';
+import type { ListingDetail } from '@/types/post/post';
+import { toSavedCard } from '@/utils/favorites/savedCards';
 
 export const useSavedScreen = () => {
-  const { client, status, city } = useSession();
-  const { t, i18n } = useTranslation('guest');
-  const { t: tMobile } = useTranslation('mobile');
+  const { client, city } = useSession();
+  const { deviceId } = useDevice();
+  const { t, i18n } = useTranslation('mobile');
+  const { t: tShell } = useTranslation('guestShell');
+  const { t: tPosts } = useTranslation('guestPosts');
+  const { t: tCommon } = useTranslation('common');
   const { cities } = useCities(client);
-  const [listPage, setListPage] = useState(1);
-  const [itemPage, setItemPage] = useState(1);
-  const [lists, setLists] = useState<WishlistPage | null>(null);
-  const [items, setItems] = useState<WishlistItemPage | null>(null);
-  const [selected, setSelected] = useState('');
-  const [name, setName] = useState('');
-  const [creating, setCreating] = useState(false);
-  const [removingId, setRemovingId] = useState('');
-  const [loadingLists, setLoadingLists] = useState(true);
-  const [loadingItems, setLoadingItems] = useState(false);
-  const [listsFailed, setListsFailed] = useState(false);
-  const [itemsFailed, setItemsFailed] = useState(false);
-  const [actionError, setActionError] = useState('');
-  const settleRefresh = useRef<(() => void) | null>(null);
-  const [refreshKey, setRefreshKey] = useState(0);
+  const language = i18n.language.startsWith('fr') ? 'fr' : 'en';
+  const [posts, setPosts] = useState<ListingDetail[]>([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const refresh = useCallback(async () => {
+    if (!deviceId) return;
+    const first = await loadSavedPage(client, deviceId, 1, language);
+    setPosts(first.posts);
+    setTotal(first.total);
+    setPage(1);
+    setFailed(false);
+  }, [client, deviceId, language]);
 
   useEffect(() => {
-    setListPage(1);
-    setItemPage(1);
-    setSelected('');
-  }, [city]);
-
-  useEffect(() => {
-    if (status !== 'authenticated') return;
+    if (!deviceId) return;
     let active = true;
-    setLoadingLists(true);
-    setListsFailed(false);
-    void listWishlists(client, listPage)
-      .then((result) => {
+    setLoading(true);
+    setFailed(false);
+    void loadSavedPage(client, deviceId, 1, language)
+      .then((first) => {
         if (!active) return;
-        setLists(result);
-        setSelected((current) =>
-          result.items.some((list) => list.id === current) ? current : result.items[0]?.id ?? '',
-        );
+        setPosts(first.posts);
+        setTotal(first.total);
+        setPage(1);
       })
       .catch(() => {
-        if (active) setListsFailed(true);
+        if (active) setFailed(true);
       })
       .finally(() => {
-        if (!active) return;
-        setLoadingLists(false);
-        settleRefresh.current?.();
-        settleRefresh.current = null;
+        if (active) setLoading(false);
       });
     return () => {
       active = false;
     };
-  }, [client, status, city, listPage, refreshKey]);
+  }, [client, deviceId, language, reloadKey]);
 
-  useEffect(() => {
-    if (loadingLists || listsFailed || !lists || listPage <= 1) return;
-    if (lists.items.length === 0 && lists.total > 0) setListPage(listPage - 1);
-  }, [loadingLists, listsFailed, lists, listPage]);
-
-  useEffect(() => {
-    if (status !== 'authenticated' || !selected) {
-      setItems(null);
-      return;
-    }
-    let active = true;
-    setLoadingItems(true);
-    setItemsFailed(false);
-    void listWishlistItems(client, selected, itemPage, i18n.language)
-      .then((result) => {
-        if (active) setItems(result);
+  const loadMore = useCallback(() => {
+    if (!deviceId || loading || loadingMore || failed || page * savedPageSize >= total) return;
+    setLoadingMore(true);
+    void loadSavedPage(client, deviceId, page + 1, language)
+      .then((next) => {
+        setPosts((current) => [...current, ...next.posts]);
+        setTotal(next.total);
+        setPage(next.page);
       })
-      .catch(() => {
-        if (active) setItemsFailed(true);
-      })
-      .finally(() => {
-        if (!active) return;
-        setLoadingItems(false);
-        settleRefresh.current?.();
-        settleRefresh.current = null;
-      });
-    return () => {
-      active = false;
-    };
-  }, [client, status, selected, itemPage, i18n.language, refreshKey]);
+      .catch(() => undefined)
+      .finally(() => setLoadingMore(false));
+  }, [client, deviceId, failed, language, loading, loadingMore, page, total]);
 
-  useEffect(() => {
-    if (loadingItems || itemsFailed || !items || itemPage <= 1) return;
-    if (items.items.length === 0 && items.total > 0) setItemPage(itemPage - 1);
-  }, [loadingItems, itemsFailed, items, itemPage]);
-
-  const selectList = (value: string) => {
-    if (value === selected) return;
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setSelected(value);
-    setItemPage(1);
-    setItems(null);
-    setLoadingItems(true);
-    setActionError('');
-  };
-
-  const changeListPage = (value: number) => {
-    if (value < 1) return;
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setListPage(value);
-  };
-
-  const changeItemPage = (value: number) => {
-    if (value < 1) return;
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setItemPage(value);
-  };
-
-  const create = async () => {
-    const trimmed = name.trim();
-    if (!trimmed || creating) return;
-    setCreating(true);
-    setActionError('');
-    try {
-      const created = await createWishlist(client, trimmed);
-      setName('');
-      setListPage(1);
-      setSelected(created.id);
-      setItemPage(1);
-      setRefreshKey((value) => value + 1);
-    } catch {
-      setActionError(t('errorGeneric'));
-    } finally {
-      setCreating(false);
-    }
-  };
-
-  const remove = async (propertyId: string) => {
-    if (!selected || removingId) return;
-    setRemovingId(propertyId);
-    setActionError('');
-    try {
-      await removeWishlistItem(client, selected, propertyId);
-      setRefreshKey((value) => value + 1);
-    } catch {
-      setActionError(t('errorGeneric'));
-    } finally {
-      setRemovingId('');
-    }
-  };
-
-  const reload = () => {
-    setRefreshKey((value) => value + 1);
-  };
-
-  const refresh = () =>
-    new Promise<void>((resolve) => {
-      settleRefresh.current = resolve;
-      reload();
-    });
-
-  const cityName = cities.find((item) => item.code === city)?.name ?? city;
-  const timezone = cities.find((item) => item.code === city)?.timezone ?? 'UTC';
-  const savedOnLabel = tMobile('favorites.savedOn');
-
-  const rows: SavedItemRowModel[] = (items?.items ?? []).map((item, index) => ({
-    propertyId: item.propertyId,
-    name: item.name,
-    meta: `${cityName} · ${savedOnLabel} ${formatDay(item.addedAt, timezone)}`,
-    last: index === (items?.items.length ?? 0) - 1,
-    removing: removingId === item.propertyId,
-    removeLabel: t('favoritesRemove'),
-    onRemove: () => {
-      void remove(item.propertyId);
-    },
-  }));
-
-  const trimmedName = name.trim();
-
-  const listPagination: SavedPaginationModel = {
-    page: listPage,
-    pageCount: Math.max(1, Math.ceil((lists?.total ?? 0) / favoritesPageSize)),
-    disabled: loadingLists,
-    onPageChange: changeListPage,
-    pageLabel: t('invitationPage'),
-    previousLabel: t('invitationPrevious'),
-    nextLabel: t('invitationNext'),
-    canPrevious: listPage > 1 && !loadingLists,
-    canNext: Boolean(lists && listPage * favoritesPageSize < lists.total) && !loadingLists,
-    onPrevious: () => changeListPage(listPage - 1),
-    onNext: () => changeListPage(listPage + 1),
-  };
-
-  const itemPagination: SavedPaginationModel = {
-    page: itemPage,
-    pageCount: Math.max(1, Math.ceil((items?.total ?? 0) / favoritesPageSize)),
-    disabled: loadingItems,
-    onPageChange: changeItemPage,
-    pageLabel: t('invitationPage'),
-    previousLabel: t('invitationPrevious'),
-    nextLabel: t('invitationNext'),
-    canPrevious: itemPage > 1 && !loadingItems,
-    canNext: Boolean(items && itemPage * favoritesPageSize < items.total) && !loadingItems,
-    onPrevious: () => changeItemPage(itemPage - 1),
-    onNext: () => changeItemPage(itemPage + 1),
-  };
+  const timeZone = cities.find((item) => item.code === city)?.timezone;
+  const copy = useMemo(() => ({ perMonth: tPosts('perMonth'), priceOnRequest: tPosts('priceOnRequest') }), [tPosts]);
+  const cards = useMemo(() => posts.map((post) => toSavedCard(post, language, timeZone, copy)), [posts, language, timeZone, copy]);
+  const state = failed ? 'error' : loading || !deviceId ? 'loading' : cards.length === 0 ? 'empty' : 'ready';
 
   return {
-    status,
-    name,
-    changeName: setName,
-    create: () => {
-      void create();
-    },
-    creating,
-    canCreate: trimmedName.length > 0 && trimmedName.length <= nameLimit,
-    nameTooLong: trimmedName.length > nameLimit,
-    listsFailed,
-    loadingLists,
-    listOptions: (lists?.items ?? []).map((list) => ({ value: list.id, label: list.name })),
-    selected,
-    selectedName: lists?.items.find((list) => list.id === selected)?.name ?? '',
-    selectList,
-    loadingItems,
-    itemsFailed,
-    rows,
-    emptyItems: items !== null && items.items.length === 0,
-    actionError,
+    state,
+    cards,
+    loadingMore,
+    loadMore,
     refresh,
-    retry: reload,
-    showListPagination: Boolean(lists && lists.total > favoritesPageSize),
-    showItemPagination: Boolean(items && items.total > favoritesPageSize),
-    listPagination,
-    itemPagination,
+    retry: () => setReloadKey((value) => value + 1),
     labels: {
-      title: t('favoritesTitle'),
-      name: t('favoritesName'),
-      create: t('favoritesCreate'),
-      lists: tMobile('favorites.lists'),
-      nameTooLong: tMobile('favorites.nameTooLong'),
-      emptyLists: t('favoritesEmpty'),
-      emptyItems: t('favoritesNoItems'),
-      loading: t('favoritesLoading'),
-      error: t('errorGeneric'),
-      retry: tMobile('favorites.retry'),
-      signedOut: t('signInSubtitle'),
+      title: t('tabs.saved'),
+      empty: t('favorites.empty'),
+      error: tPosts('error'),
+      retry: tCommon('retry'),
+      noPhoto: tShell('noPhoto'),
     },
   };
 };
+
+export type SavedScreenView = ReturnType<typeof useSavedScreen>;

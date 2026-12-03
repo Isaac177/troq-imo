@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { subscribeShellNavigation } from '@/utils/notifications/shellNavigation';
 import type { AuthIntentKind } from '@/types/auth/auth';
@@ -15,6 +16,7 @@ const promptKinds: Record<ShellTab, AuthIntentKind> = {
 
 export const useAppShell = () => {
   const { status } = useSession();
+  const { t } = useTranslation('mobile');
   const [tab, setTab] = useState<ShellTab>('home');
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [postId, setPostId] = useState<string | null>(null);
@@ -28,7 +30,8 @@ export const useAppShell = () => {
     loading: status === 'loading',
     authenticated,
     promptKind: promptKinds[tab],
-    needsLogin: tab !== 'home' && !authenticated,
+    title: t(`tabs.${tab}`),
+    needsLogin: tab !== 'home' && tab !== 'saved' && tab !== 'account' && !authenticated,
     immersive: categoriesOpen || postId !== null,
     setCategoriesOpen,
     postId,

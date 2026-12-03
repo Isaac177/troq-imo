@@ -10,6 +10,7 @@ const variants = {
   label: 'text-label font-jakarta-regular',
   labelMedium: 'text-label font-jakarta-medium',
   title: 'text-title font-jakarta-semibold',
+  largeTitle: 'text-[32px] leading-[38px] font-jakarta-bold tracking-tight',
 } as const;
 
 export type TextVariant = keyof typeof variants;

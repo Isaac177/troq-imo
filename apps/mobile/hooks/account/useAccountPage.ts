@@ -1,0 +1,52 @@
+import { useState } from 'react';
+import { useTranslation } from '@mungini/i18n';
+import { useNativeTheme } from '@mungini/ui-native';
+import { useAuthGate } from '@/hooks/auth/useAuthGate';
+import { useAccountPreferences } from '@/hooks/account/useAccountPreferences';
+import { useAccountScreen } from '@/hooks/account/useAccountScreen';
+
+const initialsOf = (first: string, last: string, fallback: string) => {
+  const letters = [first, last].map((part) => [...part.trim()][0] ?? '').join('');
+  return (letters || [...fallback.trim()][0] || '').toUpperCase();
+};
+
+export const useAccountPage = () => {
+  const profile = useAccountScreen();
+  const preferences = useAccountPreferences();
+  const gate = useAuthGate();
+  const { t } = useTranslation('mobile');
+  const { t: tGuest } = useTranslation('guestAuth');
+  const { t: tCommon } = useTranslation('common');
+  const colors = useNativeTheme();
+  const [editOpen, setEditOpen] = useState(false);
+  const user = profile.user;
+  const name = [user?.firstName, user?.lastName].filter(Boolean).join(' ');
+
+  return {
+    profile,
+    preferences,
+    signedIn: Boolean(user),
+    iconColor: colors.mutedForeground,
+    displayName: name || user?.email || user?.phone || '',
+    contact: user?.email || user?.phone || '',
+    initials: initialsOf(user?.firstName ?? '', user?.lastName ?? '', user?.email ?? ''),
+    editOpen,
+    openEdit: () => setEditOpen(true),
+    closeEdit: () => setEditOpen(false),
+    openLogin: () => gate.open({ kind: 'account', tab: 'login' }),
+    openRegister: () => gate.open({ kind: 'account', tab: 'register' }),
+    labels: {
+      title: t('account.title'),
+      guestTitle: t('account.guestTitle'),
+      guestText: t('account.signedOut'),
+      signIn: tGuest('tabs.login'),
+      register: tGuest('tabs.register'),
+      details: t('account.details'),
+      editProfile: t('account.editProfile'),
+      close: tCommon('close'),
+      notifications: t('tabs.notifications'),
+    },
+  };
+};
+
+export type AccountPageView = ReturnType<typeof useAccountPage>;

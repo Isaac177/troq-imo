@@ -1,4 +1,5 @@
 import { SessionProvider } from '@mungini/session';
+import DeviceProvider from '@/components/device/DeviceProvider';
 import AuthGateProvider from '@/components/auth/AuthGateProvider';
 import AppShell from '@/components/navigation/AppShell';
 import { useSessionBoot } from '@/hooks/session/useSessionBoot';
@@ -12,9 +13,11 @@ export default function SessionGate() {
 
   return (
     <SessionProvider client={sessionClient}>
-      <AuthGateProvider>
-        <AppShell />
-      </AuthGateProvider>
+      <DeviceProvider>
+        <AuthGateProvider>
+          <AppShell />
+        </AuthGateProvider>
+      </DeviceProvider>
     </SessionProvider>
   );
 }
