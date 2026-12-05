@@ -63,7 +63,7 @@ export default async function PostPage({ params }: Props) {
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <PostGallery photos={view.photos} empty={page('noPhotos')} />
         </div>
-        <aside className="no-scrollbar flex flex-col gap-5 lg:sticky lg:top-[88px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mx-3 lg:max-h-[calc(100dvh-104px)] lg:self-start lg:overflow-y-auto lg:px-3">
+        <aside className="no-scrollbar flex flex-col gap-5 lg:sticky lg:top-[128px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mx-3 lg:max-h-[calc(100dvh-144px)] lg:self-start lg:overflow-y-auto lg:px-3">
           <PostSummary kind={view.kindName} title={view.title} price={view.price} place={view.place} posted={view.posted} postedLabel={page('postedOn')} expires={view.expires} expiresLabel={page('validUntil')} verified={false} verifiedLabel={posts('verified')} recordNumber={post.recordNumber} recordNumberLabel={page('recordNumber')} />
           <PostActions offerId={post.id} city={city} path={view.path} title={view.title} contactMask={post.contactMask} phoneHidden={post.phoneHidden} phoneHiddenNote={posts('phoneHidden')} />
           <PostSeller title={page('seller')} name={post.seller.displayName} since={view.sellerSince} sinceLabel={page('memberSince')} verified={false} verifiedLabel={posts('verified')} href={`/${segmentFromCity(city)}/sellers/${postSlug(post.seller.displayName, post.seller.id)}`} actionLabel={translator('guestSeller')('viewProfile')} />
