@@ -10,12 +10,14 @@ import SearchBar from '@/components/search/SearchBar';
 import SearchCategoryChips from '@/components/search/SearchCategoryChips';
 import { useSearchScreen } from '@/hooks/search/useSearchScreen';
 import type { HomeCard } from '@/types/home/home';
+import { useGridColumns } from '@/hooks/home/useGridColumns';
 
 type Props = { onClose: () => void; onOpenPost: (id: string) => void };
 
 export default function SearchScreen({ onClose, onOpenPost }: Props) {
   const view = useSearchScreen(onClose);
 
+  const columns = useGridColumns();
   return (
     <Animated.View entering={SlideInRight.duration(260)} exiting={SlideOutRight.duration(220)} className="absolute inset-0 bg-background">
       <Screen scroll={false} edges={['top', 'bottom']}>
@@ -29,7 +31,7 @@ export default function SearchScreen({ onClose, onOpenPost }: Props) {
           <View className="flex-1 px-2.5">
             <FlashList<HomeCard>
               data={view.cards}
-              numColumns={2}
+              numColumns={columns}
               keyExtractor={(item) => item.id}
               renderItem={({ item }) => <PostCard card={item} noPhoto={view.labels.noPhoto} onPress={() => onOpenPost(item.id)} />}
               onEndReached={view.loadMore}

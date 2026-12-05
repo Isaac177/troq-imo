@@ -14,7 +14,6 @@ export const auth = {
   errorGeneric: 'Something went wrong. Try again.',
   city: 'City',
   language: 'Language',
-  demoHint: 'Demo accounts use the password MunginiDemo2026!',
 };
 
 export type AuthLocale = typeof auth;

@@ -8,6 +8,7 @@ import PostCard from '@/components/home/PostCard';
 import type { HomeScreenView } from '@/hooks/home/useHomeScreen';
 import { useHomeList } from '@/hooks/home/useHomeList';
 import type { HomeCard } from '@/types/home/home';
+import { useGridColumns } from '@/hooks/home/useGridColumns';
 
 type Props = {
   view: HomeScreenView;
@@ -17,6 +18,7 @@ type Props = {
 export default function HomeList({ view, onOpenPost }: Props) {
   const list = useHomeList();
 
+  const columns = useGridColumns();
   return (
     <View className="flex-1 px-2.5">
       <RefreshHost onRefresh={view.refresh}>
@@ -24,7 +26,7 @@ export default function HomeList({ view, onOpenPost }: Props) {
           <FlashList<HomeCard>
             {...pull}
             data={view.state === 'ready' ? view.cards : []}
-            numColumns={2}
+            numColumns={columns}
             keyExtractor={list.keyExtractor}
             renderItem={({ item }) => <PostCard card={item} noPhoto={view.labels.noPhoto} onPress={() => onOpenPost(item.id)} />}
             onEndReached={view.loadMore}

@@ -11,6 +11,7 @@ import BackTopBar from '@/components/navigation/BackTopBar';
 import { useCategoryScreen } from '@/hooks/categories/useCategoryScreen';
 import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
 import type { HomeCard } from '@/types/home/home';
+import { useGridColumns } from '@/hooks/home/useGridColumns';
 
 type Props = {
   code: string;
@@ -23,6 +24,7 @@ export default function CategoryScreen({ code, onClose, onOpenPost, onOpenCatego
   const view = useCategoryScreen(code, onClose);
   const scroll = useScrollHeader();
 
+  const columns = useGridColumns();
   return (
     <Animated.View entering={SlideInRight.duration(260)} exiting={SlideOutRight.duration(220)} className="absolute inset-0 bg-background">
       <Screen scroll={false} edges={['top', 'bottom']}>
@@ -37,7 +39,7 @@ export default function CategoryScreen({ code, onClose, onOpenPost, onOpenCatego
           <View className="flex-1 px-2.5">
             <FlashList<HomeCard>
               data={view.cards}
-              numColumns={2}
+              numColumns={columns}
               keyExtractor={(item) => item.id}
               renderItem={({ item }) => <PostCard card={item} noPhoto={view.labels.noPhoto} onPress={() => onOpenPost(item.id)} />}
               onScroll={scroll.onScroll}

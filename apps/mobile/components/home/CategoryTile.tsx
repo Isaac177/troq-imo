@@ -10,9 +10,10 @@ type Props = {
   onPress: () => void;
   active?: boolean;
   width?: number;
+  grow?: number;
 };
 
-export default function CategoryTile({ item, onPress, active = false, width = 148 }: Props) {
+export default function CategoryTile({ item, onPress, active = false, width = 148, grow }: Props) {
   const tile = useCategoryTile();
 
   return (
@@ -20,7 +21,7 @@ export default function CategoryTile({ item, onPress, active = false, width = 14
       accessibilityRole="button"
       accessibilityLabel={item.name}
       onPress={onPress}
-      style={{ width }}
+      style={grow === undefined ? { width } : { flexGrow: grow, flexBasis: 0 }}
       className={`h-[60px] overflow-hidden rounded-card px-3 py-2.5 duration-200 active:opacity-80 ${active ? 'bg-primary' : 'bg-muted'}`}
     >
       <TileGlow />

@@ -14,7 +14,6 @@ export const auth = {
   errorGeneric: 'Une erreur est survenue. R\u00e9essayez.',
   city: 'Ville',
   language: 'Langue',
-  demoHint: 'Les comptes de d\u00e9monstration utilisent le mot de passe MunginiDemo2026!',
 };
 
 export type AuthLocale = typeof auth;

@@ -43,7 +43,6 @@ export default function LoginView() {
             <Button type="submit" variant="primary" disabled={view.busy} className="mt-1 w-full">
               {view.busy ? view.labels.signingIn : view.labels.submit}
             </Button>
-            <p className="text-micro text-muted-foreground">{view.labels.demoHint}</p>
           </form>
         )}
       </section>

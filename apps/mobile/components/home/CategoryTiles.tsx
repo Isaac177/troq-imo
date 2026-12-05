@@ -13,6 +13,20 @@ export default function CategoryTiles({ items, onOpen }: Props) {
 
   if (items.length === 0) return null;
 
+  if (tiles.wide) {
+    return (
+      <View className="gap-2 px-1.5 pb-3 pt-1">
+        {tiles.rows.map((row) => (
+          <View key={row[0]?.item.code} className="flex-row gap-2">
+            {row.map(({ item, weight }) => (
+              <CategoryTile key={item.code} item={item} grow={weight} onPress={() => onOpen(item.code)} />
+            ))}
+          </View>
+        ))}
+      </View>
+    );
+  }
+
   return (
     <ScrollView className="h-[144px] grow-0" horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2 px-1.5 pb-3 pt-1">
       {tiles.columns.map((column) => (

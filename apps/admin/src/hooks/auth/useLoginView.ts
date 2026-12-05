@@ -43,7 +43,6 @@ export const useLoginView = () => {
       submit: t('submit'),
       signingIn: t('signingIn'),
       loading: t('loading'),
-      demoHint: t('demoHint'),
     },
   };
 };

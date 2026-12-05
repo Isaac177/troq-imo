@@ -11,6 +11,7 @@ import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
 import { useDevicePosts } from '@/hooks/device/useDevicePosts';
 import type { DevicePostSource } from '@/types/device/device';
 import type { HomeCard } from '@/types/home/home';
+import { useGridColumns } from '@/hooks/home/useGridColumns';
 
 type Props = {
   source: DevicePostSource;
@@ -23,6 +24,7 @@ export default function DevicePostsScreen({ source, onOpenPost, onOpenNotificati
   const list = useHomeList();
   const scroll = useScrollHeader();
 
+  const columns = useGridColumns();
   return (
     <Screen scroll={false}>
       <ScreenHeader title={view.labels.title} onOpenNotifications={onOpenNotifications} scrollY={scroll.scrollY} />
@@ -41,7 +43,7 @@ export default function DevicePostsScreen({ source, onOpenPost, onOpenNotificati
                 </View>
               }
               data={view.state === 'ready' ? view.cards : []}
-              numColumns={2}
+              numColumns={columns}
               keyExtractor={list.keyExtractor}
               renderItem={({ item }) => <PostCard card={item} noPhoto={view.labels.noPhoto} onPress={() => onOpenPost(item.id)} />}
               onEndReached={view.loadMore}

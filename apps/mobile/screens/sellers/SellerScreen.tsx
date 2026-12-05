@@ -9,6 +9,7 @@ import BackTopBar from '@/components/navigation/BackTopBar';
 import { useScrollHeader } from '@/hooks/navigation/useScrollHeader';
 import { useSellerScreen } from '@/hooks/sellers/useSellerScreen';
 import type { HomeCard } from '@/types/home/home';
+import { useGridColumns } from '@/hooks/home/useGridColumns';
 
 type Props = {
   sellerId: string;
@@ -21,6 +22,7 @@ export default function SellerScreen({ sellerId, onClose, onOpenPost }: Props) {
   const colors = useNativeTheme();
   const scroll = useScrollHeader();
 
+  const columns = useGridColumns();
   return (
     <Animated.View entering={SlideInRight.duration(260)} exiting={SlideOutRight.duration(220)} className="absolute inset-0 bg-background">
       <Screen scroll={false} edges={['top', 'bottom']}>
@@ -29,7 +31,7 @@ export default function SellerScreen({ sellerId, onClose, onOpenPost }: Props) {
           <View className="flex-1 px-2.5">
             <FlashList<HomeCard>
               data={view.cards}
-              numColumns={2}
+              numColumns={columns}
               keyExtractor={(item) => item.id}
               renderItem={({ item }) => <PostCard card={item} noPhoto={view.labels.noPhoto} onPress={() => onOpenPost(item.id)} />}
               onScroll={scroll.onScroll}
