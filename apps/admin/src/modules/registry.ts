@@ -31,6 +31,7 @@ import LocationsView from '@/views/locations/LocationsView';
 import OptionSetRoutes from '@/views/optionSets/OptionSetRoutes';
 import CategoryRoutes from '@/views/categories/CategoryRoutes';
 import AgreementsView from '@/views/agreements/AgreementsView';
+import TextPagesView from '@/views/textPages/TextPagesView';
 import SettlementsView from '@/views/settlements/SettlementsView';
 import PostRoutes from '@/views/posts/PostRoutes';
 import PostReportsView from '@/views/postReports/PostReportsView';
@@ -127,6 +128,11 @@ export const moduleRegistry: ModuleDefinition[] = [
     route: '/owners',
     icon: Building2,
     permission: 'owners.review_applications',
+  },
+  {
+    id: 'textPages', component: TextPagesView, labelKey: 'navTextPages',
+    section: 'sectionOperations', route: '/text-pages', icon: FileText,
+    permission: 'pages.write',
   },
   {
     id: 'agreements', component: AgreementsView, labelKey: 'navAgreements',

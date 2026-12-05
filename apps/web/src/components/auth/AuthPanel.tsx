@@ -1,6 +1,7 @@
 'use client';
 
 import { SegmentedControl, UnderlineTabs } from '@mungini/ui-web';
+import AuthLegalNote from '@/components/auth/AuthLegalNote';
 import AuthLoginForm from '@/components/auth/AuthLoginForm';
 import AuthRegisterForm from '@/components/auth/AuthRegisterForm';
 import { useAuthPanel } from '@/hooks/auth/useAuthPanel';
@@ -23,6 +24,7 @@ export default function AuthPanel({ onSuccess, heading = false }: Props) {
         <SegmentedControl items={panel.channels} value={panel.channel} onChange={panel.setChannel} ariaLabel={panel.labels.channels} className="w-full [&>button]:flex-1" />
       </div>
       {panel.tab === 'login' ? <AuthLoginForm onSuccess={onSuccess} /> : <AuthRegisterForm onSuccess={onSuccess} />}
+      <AuthLegalNote legal={panel.legal} />
     </div>
   );
 }

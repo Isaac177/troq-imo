@@ -5,6 +5,7 @@ import { Heart } from 'lucide-react';
 import { ThemeToggle } from '@mungini/ui-web';
 import AccountLinks from '@/components/layout/AccountLinks';
 import BrandLogo from '@/components/layout/BrandLogo';
+import CityPicker from '@/components/layout/CityPicker';
 import LanguagePicker from '@/components/layout/LanguagePicker';
 import { useSiteHeader } from '@/hooks/layout/useSiteHeader';
 import type { HeaderData } from '@/types/layout/header';
@@ -28,9 +29,14 @@ export default function TopStrip({ data }: Props) {
         </Link>
       </nav>
       <div className="flex-1" />
-      <LanguagePicker languages={data.languages} change={header.changeLanguage} />
-      <ThemeToggle lightLabel={header.labels.light} darkLabel={header.labels.dark} />
-      <AccountLinks status={header.status} name={header.name} avatarUrl={header.avatarUrl} ownerUrl={data.ownerUrl} labels={header.labels} logout={header.logout} openLogin={header.openLogin} openRegister={header.openRegister} />
+      <div className="hidden items-center gap-1 md:flex">
+        <LanguagePicker languages={data.languages} change={header.changeLanguage} />
+        <ThemeToggle lightLabel={header.labels.light} darkLabel={header.labels.dark} />
+      </div>
+      <div className="md:hidden">
+        <CityPicker cities={data.cities} initialCity={data.city} />
+      </div>
+      <AccountLinks status={header.status} name={header.name} avatarUrl={header.avatarUrl} labels={header.labels} logout={header.logout} openLogin={header.openLogin} openRegister={header.openRegister} />
     </div>
   );
 }

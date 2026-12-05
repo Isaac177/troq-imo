@@ -5,17 +5,17 @@ import AppShell from '@/components/layout/AppShell';
 import ModuleRoute from '@/components/layout/ModuleRoute';
 import { useModuleRoutes } from '@/hooks/layout/useModuleRoutes';
 import RequireSession from '@/components/layout/RequireSession';
-import LoginView from '@/views/auth/LoginView';
 import { sessionClient } from '@/services/session/sessionClient';
+
+const routerBase = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export default function App() {
   const moduleRoutes = useModuleRoutes();
   return (
     <UiCopyBridge>
       <SessionProvider client={sessionClient}>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBase}>
         <Routes>
-          <Route path="/login" element={<LoginView />} />
           <Route element={<RequireSession />}>
             <Route element={<AppShell />}>
               {moduleRoutes.map((module) => <Route key={module.id} path={module.route === '/' ? '/' : `${module.route}/*`} element={<ModuleRoute module={module} />} />)}

@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { ArrowLeft, Menu, X } from 'lucide-react';
 import { Button, Select, ThemeToggle, ToastViewport, cn } from '@mungini/ui-web';
 import { SidebarNav } from './SidebarNav';
 import NotificationBellMenu from '@/components/notifications/NotificationBellMenu';
@@ -21,7 +21,7 @@ export default function AppShell() {
         )}
       >
         <div className="flex h-[52px] items-center justify-between px-4">
-          <img src="/brand/mungini-logo.svg" alt={shell.common('appName')} className="h-7 w-auto" />
+          <img src={shell.logoUrl} alt={shell.common('appName')} className="h-7 w-auto" />
           <Button variant="ghost" size="icon" onClick={shell.closeMenu} aria-label={shell.common('closeMenu')} title={shell.common('closeMenu')} className="lg:hidden">
             <X aria-hidden="true" />
           </Button>
@@ -38,6 +38,12 @@ export default function AppShell() {
         <header className="relative z-10 flex h-[52px] shrink-0 items-center gap-2 bg-muted px-3 md:px-5">
           <Button variant="ghost" size="icon" onClick={shell.toggleMenu} aria-label={shell.common('openMenu')} title={shell.common('openMenu')} className="lg:hidden">
             <Menu aria-hidden="true" />
+          </Button>
+          <Button asChild variant="ghost" size="sm" className="gap-1.5">
+            <a href="/" aria-label={shell.common('backToSite')} title={shell.common('backToSite')}>
+              <ArrowLeft aria-hidden="true" />
+              <span className="hidden sm:inline">{shell.common('backToSite')}</span>
+            </a>
           </Button>
           <div className="min-w-0 flex-1" />
           {shell.showUsage ? <UsageBadge view={shell.usage} /> : null}

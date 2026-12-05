@@ -23,7 +23,7 @@ export const useNotificationBell = () => {
     api,
     realtime,
     enabled: true,
-    soundUrl: '/sounds/notification.wav',
+    soundUrl: `${import.meta.env.BASE_URL}sounds/notification.wav`,
     navigate: navigate,
     formatTime,
     allPath: '/notifications',

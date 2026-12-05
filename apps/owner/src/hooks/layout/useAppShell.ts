@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useChatUnread, useSectionCounts } from '@mungini/hooks';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
+import { storeLanguage } from '@/utils/language/storedLanguage';
 import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
 import { useDraftCount } from '@/hooks/drafts/useDraftCount';
 import { useProduct } from '@/hooks/layout/useProduct';
@@ -83,15 +84,12 @@ export const useAppShell = () => {
     email: session?.user.email || '',
     owner,
     common,
+    logoUrl: `${import.meta.env.BASE_URL}brand/mungini-logo.svg`,
     language: i18n.language,
     changeLanguage: (language: string) => {
       void i18n.changeLanguage(language);
       document.documentElement.lang = language;
-      try {
-        localStorage.setItem('mungini-language', language);
-      } catch {
-        return;
-      }
+      storeLanguage(language);
     },
   };
 };

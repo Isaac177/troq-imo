@@ -65,6 +65,7 @@ export { adminSellerTrust } from './adminSellerTrust';
 export { adminPlanLimits } from './adminPlanLimits';
 export { adminCatalog } from './adminCatalog';
 export { adminAgreements } from './adminAgreements';
+export { adminTextPages } from './adminTextPages';
 export { adminSettlements } from './adminSettlements';
 export { mobile } from './mobile';
 export { mobileHost } from './mobileHost';

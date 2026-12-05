@@ -58,3 +58,5 @@ export {
 } from './src/catalog/priceForm';
 export { PHONE_COUNTRIES, countryFromDigits, digitsOf, findCountry, flagOf, nationalOf, toE164 } from './src/phone';
 export type { PhoneCountry } from './src/phone';
+export { parseTextPage } from './src/textPage';
+export type { TextBlock } from './src/textPage';

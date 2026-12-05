@@ -8,6 +8,7 @@ export const common = {
   french: 'Français',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
+  backToSite: 'Back to Mungini',
   menu: 'Menu',
   loading: 'Loading',
   retry: 'Retry',

@@ -13,7 +13,8 @@ pub fn public(product: &Product) -> Router<Kernel> {
         .merge(domain::catalog::public_routes::<Kernel>())
         .merge(domain::devices::public_routes::<Kernel>())
         .merge(domain::properties::public_routes::<Kernel>())
-        .merge(domain::notifications::public_routes::<Kernel>());
+        .merge(domain::notifications::public_routes::<Kernel>())
+        .merge(domain::text_pages::public_routes::<Kernel>());
     if product.nightly() {
         router
             .merge(domain::guests::public_routes::<Kernel>())
@@ -83,6 +84,7 @@ pub fn admin(product: &Product) -> Router<Kernel> {
         .merge(domain::applications::admin_routes::<Kernel>())
         .merge(domain::locations::admin_routes::<Kernel>())
         .merge(domain::moderation::admin_routes::<Kernel>())
+        .merge(domain::text_pages::admin_routes::<Kernel>())
         .merge(domain::catalog::admin_routes::<Kernel>())
         .merge(domain::catalog_images::admin_routes::<Kernel>())
         .merge(domain::plans::admin_routes::<Kernel>())
@@ -111,6 +113,7 @@ pub fn documents(product: &Product) -> Vec<OpenApi> {
         domain::announcements::search_core::openapi(),
         domain::applications::openapi(),
         domain::moderation::openapi(),
+        domain::text_pages::openapi(),
         domain::locations::openapi(),
         domain::catalog::openapi(),
         domain::catalog_images::openapi(),

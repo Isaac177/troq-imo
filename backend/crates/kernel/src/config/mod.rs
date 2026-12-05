@@ -91,12 +91,18 @@ fn cors_origins() -> Vec<String> {
         None => FRONTEND_URL_KEYS.iter().filter_map(|key| optional(key)).collect(),
     };
     let mut origins: Vec<String> = Vec::new();
-    for origin in sources.iter().map(|value| value.trim().trim_end_matches('/')).filter(|value| !value.is_empty()) {
-        if !origins.iter().any(|known| known == origin) {
-            origins.push(origin.to_owned());
+    for origin in sources.iter().map(|value| origin_of(value.trim())).filter(|value| !value.is_empty()) {
+        if !origins.iter().any(|known| known == &origin) {
+            origins.push(origin);
         }
     }
     origins
+}
+
+fn origin_of(url: &str) -> String {
+    let start = url.find("://").map_or(0, |index| index + 3);
+    let end = url[start..].find('/').map_or(url.len(), |index| start + index);
+    url[..end].to_owned()
 }
 
 fn known_cities(codes: &str) -> Vec<City> {
@@ -142,6 +148,13 @@ mod tests {
     fn parses_city_codes_and_drops_duplicates() {
         let cities = parse_cities("KIN, goma,KIN").unwrap();
         assert_eq!(cities, vec![City::KIN, City::GOMA]);
+    }
+
+    #[test]
+    fn origins_drop_paths_and_trailing_slashes() {
+        assert_eq!(origin_of("https://mungini.com/owner"), "https://mungini.com");
+        assert_eq!(origin_of("https://mungini.com/"), "https://mungini.com");
+        assert_eq!(origin_of("http://localhost:5174"), "http://localhost:5174");
     }
 
     #[test]

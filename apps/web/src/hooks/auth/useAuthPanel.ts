@@ -26,6 +26,12 @@ export const useAuthPanel = () => {
       { value: 'email', label: t('channels.email') },
       { value: 'whatsapp', label: t('channels.whatsapp') },
     ],
+    legal: {
+      prefix: t('legal.prefix'),
+      terms: t('legal.terms'),
+      and: t('legal.and'),
+      privacy: t('legal.privacy'),
+    },
     labels: { tabs: t('tabsLabel'), channels: t('channelLabel'), title: t('title'), subtitle: t('subtitle') },
   };
 };

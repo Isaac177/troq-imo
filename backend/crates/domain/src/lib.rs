@@ -21,3 +21,4 @@ pub mod billing;
 pub mod inventory;
 pub mod reservations;
 pub mod admin;
+pub mod text_pages;

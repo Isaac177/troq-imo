@@ -51,6 +51,7 @@ export const admin = {
   navCredits: 'Cr\u00e9dits',
   navSettlements: 'D\u00e9comptes',
   navAmenities: '\u00c9quipements',
+  navTextPages: 'Pages l\u00e9gales',
   navAgreements: 'Contrat h\u00f4te',
   navCatalog: 'Catalogue',
   navCategories: 'Catégories',

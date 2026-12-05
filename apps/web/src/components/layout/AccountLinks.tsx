@@ -10,27 +10,26 @@ type Props = {
   status: string;
   name: string;
   avatarUrl?: string | null;
-  ownerUrl: string;
   labels: { account: string; signIn: string; register: string; signOut: string; postListing: string };
   logout: () => void;
   openLogin: () => void;
   openRegister: () => void;
 };
 
-export default function AccountLinks({ status, name, avatarUrl, ownerUrl, labels, logout, openLogin, openRegister }: Props) {
+export default function AccountLinks({ status, name, avatarUrl, labels, logout, openLogin, openRegister }: Props) {
   return (
     <div className="flex items-center gap-1">
       {status === 'authenticated' ? (
         <>
           <MessagesLink />
           <NotificationBellMenu />
-          <Button asChild variant="ghost" size="icon" aria-label={name || labels.account} title={name || labels.account} className="sm:w-auto sm:px-2">
+          <Button asChild variant="ghost" size="icon" aria-label={name || labels.account} title={name || labels.account} className="hidden md:inline-flex md:w-auto md:px-2">
             <Link href="/account">
               {avatarUrl ? <Avatar name={name || labels.account} src={avatarUrl} size="sm" /> : <User aria-hidden="true" />}
               <span className="hidden max-w-[120px] truncate sm:inline">{name || labels.account}</span>
             </Link>
           </Button>
-          <Button variant="ghost" size="icon" icon={<LogOut />} aria-label={labels.signOut} title={labels.signOut} onClick={logout} />
+          <Button variant="ghost" size="icon" icon={<LogOut />} aria-label={labels.signOut} title={labels.signOut} onClick={logout} className="hidden md:inline-flex" />
         </>
       ) : (
         <>
@@ -43,14 +42,12 @@ export default function AccountLinks({ status, name, avatarUrl, ownerUrl, labels
           </Button>
         </>
       )}
-      {ownerUrl ? (
-        <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">
-          <a href={ownerUrl}>
-            <Plus aria-hidden="true" />
-            {labels.postListing}
-          </a>
-        </Button>
-      ) : null}
+      <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">
+        <Link href="/post">
+          <Plus aria-hidden="true" />
+          {labels.postListing}
+        </Link>
+      </Button>
     </div>
   );
 }

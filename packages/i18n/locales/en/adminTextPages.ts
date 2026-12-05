@@ -1,0 +1,30 @@
+export const adminTextPages = {
+  title: 'Legal pages',
+  subtitle: 'The privacy policy and the terms of use shown on the website and in the app, in both languages.',
+  page: 'Page',
+  titleColumn: 'Title',
+  updatedAt: 'Updated',
+  pages: { privacy: 'Privacy policy', terms: 'Terms of use' },
+  editBody: 'Changes are visible to everyone as soon as you save.',
+  fieldTitleEn: 'Title in English',
+  fieldTitleFr: 'Title in French',
+  fieldBodyEn: 'Text in English',
+  fieldBodyFr: 'Text in French',
+  bodyHint: 'Separate paragraphs with a blank line. Start a line with ## for a heading and with - for a list item.',
+  save: 'Save',
+  cancel: 'Cancel',
+  saved: 'The page was saved.',
+  empty: 'No pages found.',
+  forbidden: 'You cannot manage these pages.',
+  forbiddenHint: 'Ask an administrator for the pages permission.',
+  errors: {
+    generic: 'The action could not be completed.',
+    TEXT_PAGE_NOT_FOUND: 'This page no longer exists.',
+    TEXT_PAGE_FIELD_INVALID: 'A title or a text is empty or too long.',
+    MALFORMED_REQUEST: 'A title or a text is empty or too long.',
+    PERMISSION_MISSING: 'You do not have permission for this action.',
+    FORBIDDEN: 'You do not have permission for this action.',
+  },
+};
+
+export type AdminTextPagesLocale = typeof adminTextPages;

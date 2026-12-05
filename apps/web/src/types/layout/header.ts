@@ -15,5 +15,4 @@ export type HeaderData = {
   languages: string[];
   city: string;
   categories: CategoryItem[];
-  ownerUrl: string;
 };

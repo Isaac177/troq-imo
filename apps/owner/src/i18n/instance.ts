@@ -1,5 +1,6 @@
 import { createI18n } from '@mungini/i18n';
+import { readStoredLanguage } from '@/utils/language/storedLanguage';
 
-const stored = typeof localStorage === 'undefined' ? null : localStorage.getItem('mungini-language');
+const stored = readStoredLanguage();
 
 export const i18n = createI18n(stored === 'en' ? 'en' : 'fr');

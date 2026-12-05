@@ -16,7 +16,9 @@ export default function SiteHeader({ data, appName }: Props) {
           <BrandLogo label={appName} className="hidden md:flex" />
           <CategoriesMenu categories={data.categories} city={data.city} />
           <HeaderSearch city={data.city} />
-          <CityPicker cities={data.cities} initialCity={data.city} />
+          <div className="hidden md:block">
+            <CityPicker cities={data.cities} initialCity={data.city} />
+          </div>
         </div>
       </div>
     </>

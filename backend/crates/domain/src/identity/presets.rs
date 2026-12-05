@@ -60,6 +60,7 @@ pub const PLATFORM_ONLY: &[&str] = &[
     names::PROMOTIONS_WRITE,
     names::LOCATIONS_WRITE,
     names::TRUST_MANAGE,
+    names::PAGES_WRITE,
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -225,6 +226,7 @@ pub const PRESETS: &[Preset] = &[
             names::OPTIONS_WRITE,
             names::PROMOTIONS_WRITE,
             names::LOCATIONS_WRITE,
+            names::PAGES_WRITE,
         ],
     },
     Preset {

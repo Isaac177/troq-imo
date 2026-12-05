@@ -26,6 +26,8 @@ export const buildFooter = (language: 'en' | 'fr', city: string, categories: Cat
       { href: `/${segment}/posts`, label: posts('navPosts') },
       { href: '/favorites', label: shell('favorites') },
       { href: '/account', label: guest('account') },
+      { href: '/terms', label: shell('footerTerms') },
+      { href: '/privacy', label: shell('footerPrivacy') },
     ],
     categories: rootCategories(categories).map((item) => ({ href: categoryHref(segment, item), label: item.name })),
     cities: cities.map((item) => ({ href: `/${segmentFromCity(item.code)}/posts`, label: item.name })),

@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM rust:1.93-bookworm AS builder
+FROM --platform=$BUILDPLATFORM rust:1.99-bookworm AS builder
 ARG ZIG_VERSION=0.13.0
 RUN apt-get update && apt-get install -y --no-install-recommends cmake xz-utils && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL https://ziglang.org/download/${ZIG_VERSION}/zig-linux-$(uname -m)-${ZIG_VERSION}.tar.xz | tar -xJ -C /opt && \

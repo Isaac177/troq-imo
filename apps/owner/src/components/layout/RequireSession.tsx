@@ -1,21 +1,16 @@
-import { Outlet, Navigate } from 'react-router-dom';
-import { useSession } from '@mungini/session';
-import { useTranslation } from '@mungini/i18n';
+import { Outlet } from 'react-router-dom';
+import { useRequireSession } from '@/hooks/layout/useRequireSession';
 
 export default function RequireSession() {
-  const { status } = useSession();
-  const { i18n } = useTranslation();
-  const label = i18n.getFixedT(i18n.language, 'common')('loading') as string;
+  const { ready } = useRequireSession();
 
-  if (status === 'loading') {
+  if (!ready) {
     return (
       <main className="flex min-h-dvh items-center justify-center bg-muted text-body text-muted-foreground">
         <span className="animate-fade-in">…</span>
       </main>
     );
   }
-
-  if (status === 'anonymous') return <Navigate to="/login" replace />;
 
   return <Outlet />;
 }

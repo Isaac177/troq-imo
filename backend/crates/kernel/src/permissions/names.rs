@@ -54,6 +54,7 @@ pub const LOCATIONS_WRITE: &str = "locations.write";
 pub const APPLICATIONS_READ: &str = "applications.read";
 pub const APPLICATIONS_WRITE: &str = "applications.write";
 pub const TRUST_MANAGE: &str = "trust.manage";
+pub const PAGES_WRITE: &str = "pages.write";
 
 pub const ALL: &[&str] = &[
     PROPERTIES_READ,
@@ -112,6 +113,7 @@ pub const ALL: &[&str] = &[
     MODERATION_CATEGORY,
     PROMOTIONS_WRITE,
     TRUST_MANAGE,
+    PAGES_WRITE,
 ];
 
 pub const LEGACY: &[(&str, &str)] = &[

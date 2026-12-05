@@ -1,0 +1,30 @@
+import type { AdminTextPagesLocale } from '../en/adminTextPages';
+
+export const adminTextPages: AdminTextPagesLocale = {
+  title: 'Pages légales',
+  subtitle: 'La politique de confidentialité et les conditions d’utilisation affichées sur le site et dans l’application, dans les deux langues.',
+  page: 'Page',
+  titleColumn: 'Titre',
+  updatedAt: 'Modifiée',
+  pages: { privacy: 'Politique de confidentialité', terms: 'Conditions d’utilisation' },
+  editBody: 'Les modifications sont visibles par tous dès l’enregistrement.',
+  fieldTitleEn: 'Titre en anglais',
+  fieldTitleFr: 'Titre en français',
+  fieldBodyEn: 'Texte en anglais',
+  fieldBodyFr: 'Texte en français',
+  bodyHint: 'Séparez les paragraphes par une ligne vide. Commencez une ligne par ## pour un titre et par - pour un élément de liste.',
+  save: 'Enregistrer',
+  cancel: 'Annuler',
+  saved: 'La page a été enregistrée.',
+  empty: 'Aucune page trouvée.',
+  forbidden: 'Vous ne pouvez pas gérer ces pages.',
+  forbiddenHint: 'Demandez la permission des pages à un administrateur.',
+  errors: {
+    generic: 'L’action n’a pas pu être effectuée.',
+    TEXT_PAGE_NOT_FOUND: 'Cette page n’existe plus.',
+    TEXT_PAGE_FIELD_INVALID: 'Un titre ou un texte est vide ou trop long.',
+    MALFORMED_REQUEST: 'Un titre ou un texte est vide ou trop long.',
+    PERMISSION_MISSING: 'Vous n’avez pas la permission pour cette action.',
+    FORBIDDEN: 'Vous n’avez pas la permission pour cette action.',
+  },
+};

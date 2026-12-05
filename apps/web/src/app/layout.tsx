@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import AppProviders from '@/components/app/AppProviders';
+import BottomNav from '@/components/layout/BottomNav';
 import ScrollbarReveal from '@/components/layout/ScrollbarReveal';
 import SiteFooter from '@/components/layout/SiteFooter';
 import SiteHeader from '@/components/layout/SiteHeader';
 import { createServerI18n } from '@mungini/i18n/server';
-import { ownerUrl, siteUrl } from '@/env';
+import { siteUrl } from '@/env';
 import { currentCity, currentLanguage } from '@/services/guest/context.server';
 import { servedCities, servedLanguages } from '@/services/guest/discovery.server';
 import { getCategoryTree } from '@/services/guest/listings.server';
@@ -41,7 +42,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   const [cities, languages, tree] = await Promise.all([servedCities(), servedLanguages(), getCategoryTree(city, language)]);
   const appName = createServerI18n(language).t('appName');
   const categories = buildCategories(tree);
-  const data = { cities, languages, city, categories, ownerUrl };
+  const data = { cities, languages, city, categories };
   const footer = buildFooter(language, city, categories, cities);
 
   return (
@@ -50,8 +51,9 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         <AppProviders language={language}>
           <ScrollbarReveal />
           <SiteHeader data={data} appName={appName} />
-          <div className="flex flex-1 flex-col">{children}</div>
+          <div className="flex flex-1 flex-col pb-16 md:pb-0">{children}</div>
           <SiteFooter data={footer} />
+          <BottomNav city={city} />
         </AppProviders>
       </body>
     </html>

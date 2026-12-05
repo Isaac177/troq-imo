@@ -2,6 +2,39 @@ name: mungini
 
 services:
 
+  db:
+    image: postgis/postgis:17-3.5
+    platform: linux/amd64
+    container_name: mungini-db
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - mungini_db_data:/var/lib/postgresql/data
+      - ./postgres/init-extensions.sql:/docker-entrypoint-initdb.d/init-extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mungini-network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: mungini-redis
+    restart: unless-stopped
+    env_file: .env
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes"]
+    volumes:
+      - mungini_redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mungini-network
+
   api:
     build:
       context: ..
@@ -10,6 +43,11 @@ services:
     container_name: mungini-api
     restart: unless-stopped
     env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     environment:
       - API_PORT=8080
       - GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/firebase-adminsdk.json
@@ -19,6 +57,10 @@ services:
       - "127.0.0.1:8080:8080"
     networks:
       - mungini-network
+
+volumes:
+  mungini_db_data:
+  mungini_redis_data:
 
 networks:
   mungini-network:

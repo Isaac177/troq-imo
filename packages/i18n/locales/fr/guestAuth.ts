@@ -3,6 +3,7 @@ import type { GuestAuthLocale } from '../en/guestAuth';
 export const guestAuth: GuestAuthLocale = {
   title: 'Bienvenue sur Mungini',
   subtitle: 'Connectez-vous ou créez un compte pour continuer.',
+  legal: { prefix: 'En continuant, vous acceptez nos', terms: 'Conditions d\u2019utilisation', and: 'et notre', privacy: 'Politique de confidentialit\u00e9' },
   tabsLabel: 'Accès au compte',
   channelLabel: 'Moyen de contact',
   tabs: { login: 'Connexion', register: 'Créer un compte' },
@@ -17,6 +18,7 @@ export const guestAuth: GuestAuthLocale = {
     booking: 'Connectez-vous pour réserver ce séjour.',
     follow: 'Connectez-vous pour suivre ce vendeur.',
     account: 'Connectez-vous pour gérer votre compte.',
+    post: 'Connectez-vous ou créez un compte pour publier une annonce.',
   },
   fields: {
     email: 'Adresse e-mail',

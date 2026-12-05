@@ -10,7 +10,17 @@ www.mungini.com {
 
 mungini.com {
 	encode zstd gzip
-	reverse_proxy 127.0.0.1:3101
+	handle_path /owner/* {
+		root * /srv/mungini/owner
+		try_files {path} /index.html
+		file_server
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		header /index.html Cache-Control "no-store"
+	}
+	redir /owner /owner/ 308
+	handle {
+		reverse_proxy 127.0.0.1:3101
+	}
 }
 
 api.mungini.com {
@@ -25,12 +35,7 @@ api.mungini.com {
 }
 
 owner.mungini.com {
-	encode zstd gzip
-	root * /srv/mungini/owner
-	try_files {path} /index.html
-	file_server
-	header /assets/* Cache-Control "public, max-age=31536000, immutable"
-	header /index.html Cache-Control "no-store"
+	redir https://mungini.com/owner{uri} 308
 }
 
 admin.mungini.com {

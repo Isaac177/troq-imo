@@ -1,4 +1,4 @@
-.PHONY: dev dev-infra env-encrypt env-decrypt
+.PHONY: dev dev-infra env-encrypt env-decrypt build-prod build-web build-owner build-admin build-api
 SOPS_AGE_KEY_FILE ?= $(HOME)/.config/sops/age/mungini.agekey
 export SOPS_AGE_KEY_FILE
 
@@ -20,3 +20,20 @@ env-decrypt:
 	sops decrypt --input-type dotenv --output-type dotenv infra/.env.dev.enc > infra/.env.dev </dev/null
 	sops decrypt --input-type dotenv --output-type dotenv infra/.env.prod.enc > infra/.env </dev/null
 	sops decrypt --input-type json --output-type json infra/secrets/firebase-adminsdk.json.enc > infra/secrets/firebase-adminsdk.json </dev/null
+
+API_URL ?= https://api.mungini.com
+SITE_URL ?= https://mungini.com
+
+build-prod: build-owner build-admin build-web build-api
+
+build-owner:
+	cd apps/owner && VITE_API_URL=$(API_URL) bunx vite build
+
+build-admin:
+	cd apps/admin && VITE_API_URL=$(API_URL) bunx vite build
+
+build-web:
+	cd apps/web && NEXT_PUBLIC_API_URL=$(API_URL) NEXT_PUBLIC_SITE_URL=$(SITE_URL) bun run build
+
+build-api:
+	docker buildx build --platform linux/amd64 -f infra/Dockerfile -t mungini-api:local --load .

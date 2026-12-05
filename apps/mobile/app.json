@@ -54,6 +54,11 @@
       "permissions": [
         "android.permission.POST_NOTIFICATIONS"
       ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "9c207935-782a-4b5c-8fc1-38c4c45ef925"
+      }
     }
   }
 }

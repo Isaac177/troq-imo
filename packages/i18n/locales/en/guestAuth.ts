@@ -2,6 +2,7 @@ export const guestAuth = {
   title: 'Welcome to Mungini',
   subtitle: 'Sign in or create an account to continue.',
   tabsLabel: 'Account access',
+  legal: { prefix: 'By continuing, you accept our', terms: 'Terms of use', and: 'and', privacy: 'Privacy policy' },
   channelLabel: 'Contact method',
   tabs: { login: 'Sign in', register: 'Create account' },
   channels: { email: 'Email', whatsapp: 'WhatsApp' },
@@ -15,6 +16,7 @@ export const guestAuth = {
     booking: 'Sign in to book this stay.',
     follow: 'Sign in to follow this seller.',
     account: 'Sign in to manage your account.',
+    post: 'Sign in or create an account to post a listing.',
   },
   fields: {
     email: 'Email address',
