@@ -24,6 +24,7 @@ export type HomeCategory = {
   code: string;
   name: string;
   icon: string;
+  imageUrl: string | null;
 };
 
 export type HomeCopy = {
@@ -59,6 +60,7 @@ export type CategoryChoice = {
   code: string;
   name: string;
   icon: string;
+  imageUrl: string | null;
   count: number;
 };
 

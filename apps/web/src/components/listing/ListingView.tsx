@@ -25,7 +25,7 @@ export default function ListingView({ view, header }: Props) {
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <CategoryTrail trail={view.trail} allLabel={view.labels.allCategories} allHref={`/${view.path.split('/')[1]}/posts`} />
           {header ?? <h1 className="text-title font-semibold md:text-[24px]">{view.title}</h1>}
-          {view.subcategories.length > 0 ? <CategoryTiles items={view.subcategories} city={view.city} grid="sm:grid-cols-2 xl:grid-cols-3" /> : null}
+          {view.subcategories.length > 0 ? <CategoryTiles items={view.subcategories} city={view.city} /> : null}
           <ResultsFrame>
             {facets ? <ResultsToolbar facets={facets} total={view.total} /> : null}
             {facets ? <ActiveFilters facets={facets} /> : null}

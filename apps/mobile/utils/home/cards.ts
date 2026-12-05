@@ -36,7 +36,7 @@ export const toHomeCards = (items: ListingCard[], language: string, copy: HomeCo
   }));
 
 export const toHomeCategories = (tree: CategoryNode[]): HomeCategory[] =>
-  tree.map((node) => ({ code: node.path, name: node.name, icon: node.icon }));
+  tree.map((node) => ({ code: node.path, name: node.name, icon: node.icon, imageUrl: node.imageUrl ?? null }));
 
 const flattenNode = (node: CategoryNode, level: number): CategoryOption[] => [
   { code: node.path, name: level === 1 ? node.name : (node.shortName ?? node.name), level },
@@ -69,11 +69,13 @@ export const toCategoryBranches = (tree: CategoryNode[]): CategoryBranch[] =>
     code: node.path,
     name: node.name,
     icon: node.icon,
+    imageUrl: node.imageUrl ?? null,
     count: node.listingCount,
     children: node.children.map((child) => ({
       code: child.path,
       name: child.shortName ?? child.name,
       icon: child.icon,
+      imageUrl: child.imageUrl ?? null,
       count: child.listingCount,
     })),
   }));

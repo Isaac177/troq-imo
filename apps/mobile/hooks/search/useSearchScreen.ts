@@ -97,7 +97,7 @@ export const useSearchScreen = (onClose: () => void) => {
 
   const copy = useCardCopy();
   const cards = useMemo(() => toHomeCards(items, language, copy), [items, language, copy]);
-  const roots = useMemo(() => tree.map((node) => ({ code: node.path, name: node.shortName ?? node.name, icon: node.icon, count: node.listingCount })), [tree]);
+  const roots = useMemo(() => tree.map((node) => ({ code: node.path, name: node.shortName ?? node.name, icon: node.icon, imageUrl: node.imageUrl ?? null, count: node.listingCount })), [tree]);
   const selected = useMemo(() => (category ? findCategory(tree, category) : null), [tree, category]);
   const rootCode = useMemo(() => tree.find((node) => category !== null && (node.path === category || findCategory(node.children, category) !== null))?.path ?? null, [tree, category]);
   const rootNode = useMemo(() => (rootCode ? findCategory(tree, rootCode) : null), [tree, rootCode]);

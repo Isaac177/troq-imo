@@ -14,5 +14,6 @@ export const toCategoryChoices = (node: CategoryNode): CategoryChoice[] =>
     code: child.path,
     name: child.shortName ?? child.name,
     icon: child.icon,
+    imageUrl: child.imageUrl ?? null,
     count: child.listingCount,
   }));
