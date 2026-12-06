@@ -42,6 +42,8 @@ VALUES
     ('seed-grant-admin-plans-manage', 'seed-user-platform-admin', 'plans.manage', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-plans-approve', 'seed-user-platform-admin', 'plans.approve', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-admin-agent-consumption', 'seed-user-platform-admin', 'agent.consumption.read', 'PLATFORM', NULL, NULL, NULL),
+    ('seed-grant-admin-data-trash', 'seed-user-platform-admin', 'data.trash', 'PLATFORM', NULL, NULL, NULL),
+    ('seed-grant-admin-data-purge', 'seed-user-platform-admin', 'data.purge', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-kin-owners-review', 'seed-user-platform-kin', 'owners.review_applications', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-kin-properties-read', 'seed-user-platform-kin', 'properties.read', 'PLATFORM', NULL, NULL, NULL),
     ('seed-grant-kin-reservations-read', 'seed-user-platform-kin', 'reservations.read', 'PLATFORM', NULL, NULL, NULL),

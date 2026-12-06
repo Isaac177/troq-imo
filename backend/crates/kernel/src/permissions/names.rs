@@ -41,6 +41,8 @@ pub const OWNERS_SETTINGS: &str = "owners.settings";
 pub const OWNERS_REVIEW_APPLICATIONS: &str = "owners.review_applications";
 pub const AUDIT_READ: &str = "audit.read";
 pub const AGENT_CONSUMPTION_READ: &str = "agent.consumption.read";
+pub const DATA_TRASH: &str = "data.trash";
+pub const DATA_PURGE: &str = "data.purge";
 pub const USERS_MANAGE: &str = "users.manage";
 pub const CHAT_SUPPORT: &str = "chat.support";
 pub const CHAT_INITIATE: &str = "chat.initiate";
@@ -114,6 +116,8 @@ pub const ALL: &[&str] = &[
     PROMOTIONS_WRITE,
     TRUST_MANAGE,
     PAGES_WRITE,
+    DATA_TRASH,
+    DATA_PURGE,
 ];
 
 pub const LEGACY: &[(&str, &str)] = &[

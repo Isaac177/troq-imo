@@ -6,6 +6,7 @@ import { useCityTimezone } from '@/hooks/credits/useCityTimezone';
 import { useConsumptionLabels } from '@/hooks/assistantConsumption/useConsumptionLabels';
 import { listConsumptionOwners } from '@/services/assistantCredits/consumption.api';
 import type { AssistantConsumptionOwner } from '@/types/assistantCredits/assistantCredits';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 
@@ -57,7 +58,7 @@ export const useConsumptionOwners = (reloadToken: number) => {
       key: 'name', header: t('business'), sortable: true,
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium">{row.ownerName}</p>
+          <NameCell name={row.ownerName} ownerId={row.ownerId} />
           <p className="text-label tabular-nums text-muted-foreground sm:hidden">{t('balance')}: {money(row.balanceCdf)}</p>
         </div>
       ),

@@ -7,6 +7,7 @@ import { formatCdf, formatIsoDay } from '@mungini/utils';
 import { listReservations, listReservationsExport } from '@/services/reservations/reservations.api';
 import { buildReservationsCsv, downloadCsv, reservationsCsvFilename } from '@/utils/reservations/reservationsCsv';
 import type { ReservationRow } from '@/types/reservations/reservations';
+import NameCell from '@/components/table/NameCell';
 
 const pageSize = 20;
 const exportPageSize = 100;
@@ -61,7 +62,8 @@ export const useReservations = () => {
   const columns: TableColumn<ReservationRow>[] = [
     { key: 'property', header: labels.property, cell: row => <div className="min-w-0"><p className="truncate font-medium">{propertyName(row)}</p><RecordNumber value={row.recordNumber} /></div> },
     { key: 'status', header: tr('status'), cell: row => <StatusDot tone={statusToneFor(row.state)} label={stateLabel(row.state)} />, hideBelow: 'sm' },
-    { key: 'guest', header: labels.guest, cell: row => row.guestName || '', hideBelow: 'sm' },
+    { key: 'guest', header: labels.guest, cell: row => (row.guestName ? <NameCell name={row.guestName} className="font-normal" /> : ''), hideBelow: 'sm' },
+    { key: 'owner', header: tr('owner'), cell: row => <NameCell name={row.operatorName} ownerId={row.operatorId} className="font-normal" />, hideBelow: 'md' },
     { key: 'dates', header: labels.dates, cell: row => <span className="tabular-nums">{formatIsoDay(row.checkIn)} – {formatIsoDay(row.checkOut)}</span>, hideBelow: 'sm' },
     { key: 'amount', header: labels.amount, align: 'right', cell: row => <span className="tabular-nums">{formatCdf(row.totalAmount, i18n.language)}</span> },
   ];

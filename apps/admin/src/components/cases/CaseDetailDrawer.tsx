@@ -4,6 +4,7 @@ import { CheckCircle2, FileText, TriangleAlert } from 'lucide-react';
 import { Button, Dialog, Drawer, Skeleton, Textarea } from '@mungini/ui-web';
 import CaseAssignment from '@/components/cases/CaseAssignment';
 import { useCaseDetail } from '@/hooks/cases/useCaseDetail';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { caseId: string | null; onClose: () => void; onChanged: () => void };
 
@@ -24,7 +25,7 @@ export default function CaseDetailDrawer({ caseId, onClose, onChanged }: Props) 
             <RecordNumber value={item.recordNumber} />
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div><dt className="text-label text-muted-foreground">{view.labels.state}</dt><dd>{view.stateLabel(item.state)}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.operator}</dt><dd>{item.operatorName}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.operator}</dt><dd><NameCell name={item.operatorName} ownerId={item.operatorId} className="font-normal" /></dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.reservation}</dt><dd>{item.reservationRecordNumber ?? '—'}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.claimAmount}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.claimAmount)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.createdAt}</dt><dd className="tabular-nums text-muted-foreground">{view.time(item.createdAt)}</dd></div>

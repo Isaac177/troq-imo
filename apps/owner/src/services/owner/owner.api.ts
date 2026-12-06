@@ -5,7 +5,7 @@ import { apiErrorCode } from '@mungini/session';
 export type DashboardFigures = components['schemas']['DashboardFigures'];
 export type PropertyView = components['schemas']['PropertyView'];
 export type OwnerMembership = components['schemas']['OwnerMembership'];
-export type MemberView = components['schemas']['MemberView'];
+export type MemberView = components['schemas']['MemberView'] & { avatarUrl?: string | null };
 export type InvitationView = components['schemas']['InvitationView'];
 export type ApplicationView = components['schemas']['ApplicationView'];
 export type DocumentView = components['schemas']['OwnerDocumentView'];

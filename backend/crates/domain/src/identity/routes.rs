@@ -88,6 +88,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/agreements/:agreement_id/retire", post(admin::retire::<S>))
         .route("/users", get(admin_users::list::<S>))
         .route("/users/:user_id", get(admin_users::get::<S>))
+        .route("/users/:user_id/overview", get(admin_users::detail::handlers::get::<S>))
+        .route("/users/:user_id/sections/:key", get(admin_users::detail::handlers::section::<S>))
         .route("/users/:user_id/platform-permissions", put(admin_users::set_platform_permissions::<S>))
 }
 
@@ -104,7 +106,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
         owner::remove, owner::set_override, owner::clear_override, owner::list_property_access, owner::set_property_access,
         owner::get_agreement, owner::accept_agreement, owner::list_transfers, owner::create_transfer, owner::accept_transfer, owner::cancel_transfer,
         admin::list, admin::create, admin::publish, admin::retire,
-        admin_users::list, admin_users::get, admin_users::set_platform_permissions
+        admin_users::list, admin_users::get, admin_users::set_platform_permissions,
+        admin_users::detail::handlers::get, admin_users::detail::handlers::section
     ),
     components(schemas(
         TokenResponse, ProofResponse, OtpChannelResponse, ChallengeResponse, IssueOtpInput, VerifyOtpInput, RegisterRequest,
@@ -115,7 +118,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
         session::ProfileInput, ContactOtpInput, ContactChangeInput, PasswordChangeInput,
         PropertyGrantView, SetPropertyGrants, AgreementView, OwnerAgreementView, AgreementInput, TransferView, CreateTransfer,
         admin_user_types::AdminUserSummary, admin_user_types::AdminUserCounts, admin_user_types::AdminUserList, admin_user_types::AdminUserOwner,
-        admin_user_types::AdminUserOverride, admin_user_types::AdminUserDetail, admin_user_types::SetPlatformPermissions
+        admin_user_types::AdminUserOverride, admin_user_types::AdminUserDetail, admin_user_types::SetPlatformPermissions,
+        crate::detail::DetailOverview, crate::detail::SectionPage
     ))
 )]
 struct Doc;

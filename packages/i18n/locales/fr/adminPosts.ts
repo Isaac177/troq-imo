@@ -1,6 +1,7 @@
 import type { AdminPostsLocale } from '../en/adminPosts';
 
 export const adminPosts: AdminPostsLocale = {
+  recordNumber: 'N°',
   title: 'Validation des annonces',
   subtitle: 'Examinez les annonces avant leur mise en ligne.',
   reportsTitle: 'Signalements d’annonces',

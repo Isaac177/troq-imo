@@ -122,7 +122,12 @@ pub async fn admin_list<S>(
     input: std::result::Result<Query<ApplicationFilter>, QueryRejection>,
 ) -> Result<Json<Envelope<Page<AdminApplicationView>>>>
 where S: KernelState + Clone + Send + Sync + 'static {
-    let result = admin::list_applications(state.kernel().db.pool(), &actor, filter(input)?).await?;
+    let mut result = admin::list_applications(state.kernel().db.pool(), &actor, filter(input)?).await?;
+    let user_ids: Vec<String> = result.items.iter().map(|item| item.applicant_user_id.clone()).collect();
+    let avatars = crate::profile_images::user_avatars(state.kernel(), &user_ids).await;
+    for item in &mut result.items {
+        item.applicant_avatar_url = avatars.get(&item.applicant_user_id).cloned();
+    }
     Ok(Json(Envelope::ok(result, id)))
 }
 
@@ -179,7 +184,12 @@ pub async fn admin_owners<S>(
     input: std::result::Result<Query<ApplicationFilter>, QueryRejection>,
 ) -> Result<Json<Envelope<Page<AdminOwnerView>>>>
 where S: KernelState + Clone + Send + Sync + 'static {
-    let result = owner_admin::list_owners(state.kernel().db.pool(), &actor, filter(input)?).await?;
+    let mut result = owner_admin::list_owners(state.kernel().db.pool(), &actor, filter(input)?).await?;
+    let owner_ids: Vec<String> = result.items.iter().map(|item| item.id.clone()).collect();
+    let logos = crate::profile_images::owner_logos(state.kernel(), &owner_ids).await;
+    for item in &mut result.items {
+        item.logo_url = logos.get(&item.id).cloned();
+    }
     Ok(Json(Envelope::ok(result, id)))
 }
 

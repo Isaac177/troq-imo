@@ -1,4 +1,5 @@
 export const adminPosts = {
+  recordNumber: 'Number',
   title: 'Post review',
   subtitle: 'Review posts before they go live.',
   reportsTitle: 'Post reports',

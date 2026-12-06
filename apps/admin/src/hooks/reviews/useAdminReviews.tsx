@@ -8,6 +8,7 @@ import { Button, useDebouncedValue, type TableColumn, StatusDot } from '@mungini
 import { formatDateTime } from '@mungini/utils';
 import { decideReview, listCities, listReviews } from '@/services/reviews/reviews.api';
 import type { AdminReview } from '@/types/reviews/reviews';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 const KNOWN_ERRORS = ['REVIEW_NOT_FOUND', 'REVIEW_MODERATION_STATUS_INVALID', 'REVIEW_HIDE_REASON_REQUIRED', 'FORBIDDEN'];
@@ -105,7 +106,7 @@ export const useAdminReviews = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{propertyName(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.guestName || translate('guest')} · {row.reservationReference}</p>
+          <NameCell name={row.guestName || translate('guest')} className="text-label font-normal text-muted-foreground" />
           <p className="truncate text-label text-muted-foreground sm:hidden">{row.comment || ''}</p>
         </div>
       ),

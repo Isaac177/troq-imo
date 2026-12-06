@@ -1,6 +1,7 @@
 mod membership;
 
 pub use membership::{list_my_owners, OwnerMembership};
+pub mod detail;
 mod contact;
 mod contact_validation;
 mod messages;

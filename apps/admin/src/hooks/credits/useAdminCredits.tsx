@@ -8,6 +8,7 @@ import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { getCreditSummary, listCreditAccounts } from '@/services/credits/credits.api';
 import type { CreditAccount, CreditStatus, CreditSummary } from '@/types/credits/credits';
 import { useCityTimezone } from '@/hooks/credits/useCityTimezone';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 
@@ -75,7 +76,7 @@ export const useAdminCredits = () => {
       header: translate('owner'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className={cn(textTones.people, 'truncate font-medium')}>{row.ownerName}</p>
+          <NameCell name={row.ownerName} ownerId={row.ownerId} className={textTones.people} />
           <div className="mt-0.5 sm:hidden">
             <StatusDot tone={toneOf(stateOf(row))} label={stateLabel(stateOf(row))} />
           </div>

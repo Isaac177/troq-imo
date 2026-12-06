@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button, Num } from '@mungini/ui-web';
 import PostDecisionForm from '@/components/posts/PostDecisionForm';
 import type { PostDetailPageView } from '@/hooks/posts/usePostDetailPage';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { page: PostDetailPageView };
 
@@ -15,7 +16,7 @@ export default function PostAdminSidebar({ page }: Props) {
       <PostDecisionForm view={review} />
       <div className="flex flex-col gap-2 pt-4">
         <p className="text-body font-semibold text-foreground">{t('ownerSection')}</p>
-        <p className="text-body text-foreground">{post.owner.displayName}</p>
+        <NameCell name={post.owner.displayName} ownerId={post.owner.id} className="text-body font-normal text-foreground" />
         <p className="text-label text-muted-foreground">{post.owner.city} - {post.owner.status}</p>
         <Button asChild variant="outline" size="sm" className="self-start"><Link to={page.ownersHref}>{t('openOwners')}</Link></Button>
       </div>

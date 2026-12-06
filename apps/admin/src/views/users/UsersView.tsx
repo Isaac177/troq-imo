@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react';
 import { EmptyState, Input, PagedTable, Section, StatusDot, TonePill, UnderlineTabs, type TableColumn } from '@mungini/ui-web';
-import UserAccessDrawer from '@/components/users/UserAccessDrawer';
+import NameCell from '@/components/table/NameCell';
 import { useUsers } from '@/hooks/users/useUsers';
 import type { AdminUserSummary } from '@/services/admin/users.api';
 
@@ -12,10 +12,10 @@ export default function UsersView() {
       key: 'user',
       header: view.labels.colUser,
       cell: (row) => (
-        <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{view.displayName(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{view.contact(row)}</p>
-        </div>
+        <span className="flex min-w-0 items-center gap-2 whitespace-nowrap">
+          <NameCell name={view.displayName(row)} src={row.avatarUrl} className="text-foreground" />
+          <span className="hidden truncate text-label text-muted-foreground sm:inline">{view.contact(row)}</span>
+        </span>
       ),
     },
     {
@@ -75,7 +75,6 @@ export default function UsersView() {
           emptyState={<EmptyState title={view.labels.empty} />}
         />
       </Section>
-      <UserAccessDrawer userId={view.selectedId} onClose={view.closeUser} onSaved={view.refresh} />
     </>
   );
 }

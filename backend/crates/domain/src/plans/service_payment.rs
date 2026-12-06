@@ -20,7 +20,17 @@ pub async fn admin_list(kernel: &Kernel, actor: &Actor, filter: PaymentQuery, pa
     let search = validators::search(filter.q.as_deref());
     let page = page.validated()?;
     let (rows, total) = query_payment::list(kernel.db.pool(), actor.city, None, status, search, page).await?;
-    Ok(Page::new(rows.into_iter().map(PlanPaymentView::from).collect(), total, page))
+    let owner_ids: Vec<String> = rows.iter().map(|row| row.owner_id.clone()).collect();
+    let logos = crate::profile_images::owner_logos(kernel, &owner_ids).await;
+    let items = rows
+        .into_iter()
+        .map(|row| {
+            let mut view = PlanPaymentView::from(row);
+            view.owner_logo_url = logos.get(&view.owner_id).cloned();
+            view
+        })
+        .collect();
+    Ok(Page::new(items, total, page))
 }
 
 pub async fn decide(

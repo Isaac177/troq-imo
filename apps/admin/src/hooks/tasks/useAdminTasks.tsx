@@ -8,6 +8,7 @@ import { formatDateTime } from '@mungini/utils';
 import TaskActionsCell from '@/components/tasks/TaskActionsCell';
 import { createTask, listAdminOwners, listAdminProperties, listCities, listTasks, transitionTask } from '@/services/tasks/tasks.api';
 import { TASK_PRIORITIES, TASK_STATES, TASK_TYPES, type AdminOwner, type AdminProperty, type AdminTask, type TaskAction } from '@/types/tasks/tasks';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 const KNOWN_ERRORS = ['FORBIDDEN', 'PERMISSION_MISSING', 'PROPERTY_NOT_FOUND', 'TASK_PROPERTY_REQUIRED', 'TASK_NOT_FOUND', 'TASK_VERSION_CONFLICT', 'TASK_TRANSITION_INVALID', 'PLATFORM_CANNOT_TAKE_TASK', 'TASK_TYPE_UNKNOWN', 'TASK_PRIORITY_UNKNOWN', 'TASK_ACTION_UNKNOWN', 'TASK_TYPE_FORBIDDEN', 'CHECKLIST_TOO_LONG', 'CHECKLIST_ITEM_TOO_LONG'];
@@ -212,7 +213,7 @@ export const useAdminTasks = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{taskPropertyName(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.operatorName}</p>
+          <NameCell name={row.operatorName} ownerId={row.operatorId} className="text-label font-normal text-muted-foreground" />
           <RecordNumber value={row.recordNumber} />
         </div>
       ),

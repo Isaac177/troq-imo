@@ -33,6 +33,7 @@ pub struct MemberView {
     pub is_primary: bool,
     pub permissions: Vec<String>,
     pub overrides: Vec<MemberOverride>,
+    pub avatar_url: Option<String>,
 }
 
 #[derive(Debug, Deserialize, ToSchema)]
@@ -122,7 +123,7 @@ pub async fn list_members(
                 values
             };
             let overrides = overrides_by_user.remove(&user_id).unwrap_or_default();
-            MemberView { user_id, first_name, last_name, email, phone, is_primary, permissions, overrides }
+            MemberView { user_id, first_name, last_name, email, phone, is_primary, permissions, overrides, avatar_url: None }
         })
         .collect();
     Ok(Page::new(items, total, request))
@@ -238,6 +239,7 @@ async fn load_member(pool: &PgPool, owner_id: &str, user_id: &str) -> Result<Mem
         is_primary: row.5,
         permissions,
         overrides,
+        avatar_url: None,
     })
 }
 

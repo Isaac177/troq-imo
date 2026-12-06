@@ -129,6 +129,8 @@ export const adminUsers = {
     'analytics.read': 'View analytics',
     'analytics.export': 'Export data',
     'audit.read': 'View audit log',
+    'data.trash': 'View and restore the trash',
+    'data.purge': 'Delete data permanently',
     'users.manage': 'Manage users and access',
   },
 };

@@ -2,7 +2,7 @@ import type { components } from '@mungini/api';
 import type { SessionClient } from '@mungini/session';
 import { apiErrorCode } from '@mungini/session';
 
-export type AdminUserSummary = components['schemas']['AdminUserSummary'];
+export type AdminUserSummary = components['schemas']['AdminUserSummary'] & { avatarUrl?: string | null };
 export type AdminUserDetail = components['schemas']['AdminUserDetail'];
 export type AdminUserCounts = components['schemas']['AdminUserCounts'];
 export type AdminUserList = components['schemas']['AdminUserList'];

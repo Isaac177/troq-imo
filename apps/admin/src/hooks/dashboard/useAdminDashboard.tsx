@@ -7,6 +7,7 @@ import { addDays, formatCdf } from '@mungini/utils';
 import type { TableColumn } from '@mungini/ui-web';
 import { adminApi, type OwnerFigures } from '@/services/admin/admin.api';
 import type { components } from '@mungini/api';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -51,7 +52,7 @@ export const useAdminDashboard = () => {
       header: t('ownerName'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className={cn(textTones.people, 'truncate font-medium')}>{row.ownerName}</p>
+          <NameCell name={row.ownerName} ownerId={row.ownerId} className={textTones.people} />
           <p className="truncate text-label text-muted-foreground">{row.city}</p>
         </div>
       ),

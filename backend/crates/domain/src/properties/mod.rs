@@ -4,6 +4,7 @@ pub mod property_types;
 pub mod document_types;
 
 mod activity;
+pub mod detail;
 mod analytics;
 pub mod completeness;
 mod catalog_docs;

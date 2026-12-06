@@ -5,6 +5,7 @@ import { formatDateTime } from '@mungini/utils';
 import { decideReport, listCities, listReports } from '@/services/posts/posts.api';
 import type { ReportItem } from '@/types/posts/posts';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 const STATUSES = ['OPEN', 'REVIEWED', 'DISMISSED'];
@@ -107,7 +108,7 @@ export const useReportQueue = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-foreground">{labels.title({ titleEn: row.offerTitleEn, titleFr: row.offerTitleFr })}</p>
-          <p className="truncate text-label text-muted-foreground">{row.ownerName} - {labels.reportReason(row.reasonCode)}</p>
+          <NameCell name={row.ownerName} ownerId={row.ownerId} className="text-label font-normal text-muted-foreground" />
           <div className="text-label sm:hidden"><StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={labels.reportStatus(row.status)} /></div>
         </div>
       ),

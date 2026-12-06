@@ -43,11 +43,14 @@ pub async fn queue(
     let (rows, total) = query_admin::list(kernel.db.pool(), actor.city, &query, page, &scope).await?;
     let ids: Vec<String> = rows.iter().map(|row| row.id.clone()).collect();
     let mut covers = media_service::cover_urls(kernel, actor.city, &ids).await;
+    let owner_ids: Vec<String> = rows.iter().map(|row| row.owner_id.clone()).collect();
+    let logos = crate::profile_images::owner_logos(kernel, &owner_ids).await;
     let items = rows
         .into_iter()
         .map(|row| {
             let mut item = AdminOfferItem::from(row);
             item.cover_photo_url = covers.remove(&item.id);
+            item.owner_logo_url = logos.get(&item.owner_id).cloned();
             item
         })
         .collect();

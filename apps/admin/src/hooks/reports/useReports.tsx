@@ -7,6 +7,7 @@ import { formatCdf, createNumberFormat } from '@mungini/utils';
 import type { TableColumn } from '@mungini/ui-web';
 import { loadReport, loadReportOwners } from '@/services/reports/reports.api';
 import type { ReportOwnerRow, ReportRange, ReportSummary } from '@/types/reports/reports';
+import NameCell from '@/components/table/NameCell';
 
 const ownerPageSize = 20;
 
@@ -98,7 +99,7 @@ export const useReports = () => {
       header: labels.owner,
       cell: (row) => (
         <div className="min-w-0">
-          <p className={cn(textTones.people, 'truncate font-medium')}>{row.ownerName}</p>
+          <NameCell name={row.ownerName} ownerId={row.ownerId} className={textTones.people} />
           <p className="truncate text-label text-muted-foreground">{row.city}</p>
         </div>
       ),

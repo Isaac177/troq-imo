@@ -89,6 +89,7 @@ pub async fn list_applications(
                 decided_at: row.11,
                 owner_id: row.12,
                 created_at: row.13,
+                applicant_avatar_url: None,
             }
         })
         .collect();

@@ -6,6 +6,8 @@ import { useSession } from '@mungini/session';
 import { formatCdf, formatDateTime } from '@mungini/utils';
 import { decidePayment, listPayments } from '@/services/plans/plans.api';
 import { listCities } from '@/services/posts/posts.api';
+import NameCell from '@/components/table/NameCell';
+import { cell, clip } from '@/utils/table/compact';
 import type { PlanPayment } from '@/types/plans/plans';
 import { usePlanLabels } from '@/hooks/plans/usePlanLabels';
 
@@ -107,21 +109,14 @@ export const usePayments = () => {
   const tone = (value: string) => TONES[value as keyof typeof TONES] ?? 'muted';
 
   const columns: TableColumn<PlanPayment>[] = [
-    {
-      key: 'owner',
-      header: labels.t('owner'),
-      cell: (row) => (
-        <div className="min-w-0">
-          <p className={cn(textTones.people, 'truncate font-medium')}>{row.ownerName}</p>
-          <p className="truncate text-label text-muted-foreground">{planName(row)} - {row.paymentRef ?? ''}</p>
-          <RecordNumber value={row.recordNumber} />
-          <div className="text-label sm:hidden"><StatusDot tone={tone(row.status)} label={labels.paymentStatus(row.status)} /></div>
-        </div>
-      ),
-    },
-    { key: 'amount', header: labels.t('amount'), align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{money(row.amountCdf)}</span> },
-    { key: 'status', header: labels.t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={tone(row.status)} label={labels.paymentStatus(row.status)} /> },
-    { key: 'date', header: labels.t('requestedOn'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
+    { key: 'record', header: labels.t('recordNumber'), className: cell, cell: (row) => <RecordNumber value={row.recordNumber} /> },
+    { key: 'owner', header: labels.t('owner'), className: clip('max-w-[180px]'), cell: (row) => <NameCell name={row.ownerName} src={row.ownerLogoUrl} className={textTones.people} /> },
+    { key: 'plan', header: labels.t('plan'), hideBelow: 'sm', className: clip('max-w-[140px]'), cell: (row) => planName(row) },
+    { key: 'reference', header: labels.t('reference'), hideBelow: 'lg', className: clip('max-w-[160px]'), cell: (row) => <span className="font-mono text-label text-muted-foreground">{row.paymentRef ?? ''}</span> },
+    { key: 'amount', header: labels.t('amount'), align: 'right', className: cell, cell: (row) => <span className="tabular-nums">{money(row.amountCdf)}</span> },
+    { key: 'status', header: labels.t('status'), className: cell, cell: (row) => <StatusDot tone={tone(row.status)} label={labels.paymentStatus(row.status)} /> },
+    { key: 'date', header: labels.t('requestedOn'), hideBelow: 'md', className: cell, cell: (row) => <span className="tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
+    { key: 'decided', header: labels.t('decidedOn'), hideBelow: 'lg', className: cell, cell: (row) => <span className="tabular-nums">{row.decidedAt ? formatDateTime(row.decidedAt, timezone) : ''}</span> },
   ];
 
   return {

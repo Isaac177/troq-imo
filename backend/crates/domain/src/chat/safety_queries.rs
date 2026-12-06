@@ -9,7 +9,7 @@ use super::types::ChatMessageView;
 const REPORT_SELECT: &str = r#"SELECT r.id, r.conversation_id, c.kind, r.message_id, m.body AS message_body,
     COALESCE(NULLIF(trim(concat_ws(' ', ru.first_name, ru.last_name)), ''), ru.email, ru.phone) AS reporter_name,
     COALESCE(NULLIF(trim(concat_ws(' ', du.first_name, du.last_name)), ''), du.email, du.phone) AS reported_name,
-    r.reason_code, r.note, r.status, r.created_at, r.resolved_at
+    r.reporter_user_id, r.reported_user_id, r.reason_code, r.note, r.status, r.created_at, r.resolved_at
    FROM chat_reports r
    JOIN chat_conversations c ON c.id = r.conversation_id
    LEFT JOIN chat_messages m ON m.id = r.message_id

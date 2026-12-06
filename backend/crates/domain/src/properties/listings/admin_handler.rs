@@ -57,7 +57,13 @@ pub async fn list<S>(State(state): State<S>, actor: Actor, RequestId(rid): Reque
 where S: KernelState + Clone + Send + Sync + 'static {
     ensure_moderator(&actor)?;
     let page = paging(query.page, query.page_size)?;
-    Ok(Json(Envelope::ok(admin_list::list(state.kernel().db.pool(), actor.city, &query, page).await?, rid)))
+    let mut result = admin_list::list(state.kernel().db.pool(), actor.city, &query, page).await?;
+    let owner_ids: Vec<String> = result.items.iter().map(|item| item.owner_id.clone()).collect();
+    let logos = crate::profile_images::owner_logos(state.kernel(), &owner_ids).await;
+    for item in &mut result.items {
+        item.owner_logo_url = logos.get(&item.owner_id).cloned();
+    }
+    Ok(Json(Envelope::ok(result, rid)))
 }
 
 #[utoipa::path(

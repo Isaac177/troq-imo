@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
@@ -17,14 +18,13 @@ export const useUsers = () => {
   const [search, setSearch] = useState('');
   const term = useDebouncedValue(search, 250);
   const [page, setPage] = useState(1);
+  const navigate = useNavigate();
   const [items, setItems] = useState<AdminUserSummary[]>([]);
   const [total, setTotal] = useState(0);
   const [counts, setCounts] = useState<AdminUserCounts>({ all: 0, hosts: 0, users: 0 });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [timezone, setTimezone] = useState('UTC');
-  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     setPage(1);
@@ -59,7 +59,7 @@ export const useUsers = () => {
     return () => {
       active = false;
     };
-  }, [client, tab, term, page, city, version, text]);
+  }, [client, tab, term, page, city, text]);
 
   const tabs = useMemo(() => [
     { value: 'all', label: text('tabAll'), count: counts.all },
@@ -69,8 +69,7 @@ export const useUsers = () => {
 
   return {
     tab, setTab: (value: string) => setTab(value as UserTab), tabs, search, setSearch, page, setPage, pageSize: PAGE_SIZE,
-    items, total, loading, error, selectedId, openUser: (user: AdminUserSummary) => setSelectedId(user.id), closeUser: () => setSelectedId(null),
-    refresh: () => setVersion((value) => value + 1),
+    items, total, loading, error, openUser: (user: AdminUserSummary) => navigate(`/users/${user.id}`),
     displayName: (user: AdminUserSummary) => [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email || user.phone || text('unnamed'),
     contact: (user: AdminUserSummary) => user.email || user.phone || '',
     joined: (user: AdminUserSummary) => formatDay(user.createdAt, timezone),

@@ -47,12 +47,20 @@ pub async fn set_revision_decision(
     Ok(())
 }
 
-pub async fn set_property_status(conn: &mut PgConnection, property_id: &str, status: &str) -> Result<()> {
-    sqlx::query(r#"UPDATE assets SET status = $2, version = version + 1, "updatedAt" = now() WHERE id = $1"#)
-        .bind(property_id)
-        .bind(status)
-        .execute(&mut *conn)
-        .await?;
+pub async fn set_property_status(conn: &mut PgConnection, property_id: &str, status: &str, user_id: &str) -> Result<()> {
+    sqlx::query(
+        r#"UPDATE assets SET
+               deleted_from_status = CASE WHEN $2 = 'ARCHIVED' THEN status ELSE deleted_from_status END,
+               deleted_at = CASE WHEN $2 = 'ARCHIVED' THEN now() ELSE deleted_at END,
+               deleted_by = CASE WHEN $2 = 'ARCHIVED' THEN $3 ELSE deleted_by END,
+               status = $2, version = version + 1, "updatedAt" = now()
+           WHERE id = $1"#,
+    )
+    .bind(property_id)
+    .bind(status)
+    .bind(user_id)
+    .execute(&mut *conn)
+    .await?;
     Ok(())
 }
 

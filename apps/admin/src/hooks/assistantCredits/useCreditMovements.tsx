@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, cn, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { createNumberFormat, formatCdf, formatDateTime } from '@mungini/utils';
 import { useAssistantCreditLabels } from '@/hooks/assistantCredits/useAssistantCreditLabels';
 import { listCreditMovements } from '@/services/assistantCredits/payments.api';
 import type { CreditMovement, PaymentFilters } from '@/types/assistantCredits/payments';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 const KINDS = ['TOPUP', 'GRANT', 'REMOVE'];
@@ -52,23 +53,15 @@ export const useCreditMovements = (filters: PaymentFilters, timezone: string, re
   const number = createNumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
   const money = (value: number) => formatCdf(value, labels.language, 0);
 
+  const cell = 'py-1.5 whitespace-nowrap';
   const columns: TableColumn<CreditMovement>[] = [
-    {
-      key: 'owner',
-      header: t('owner'),
-      cell: (row) => (
-        <div className="min-w-0">
-          <p className="truncate font-medium">{row.ownerName}</p>
-          {row.note ? <p className="truncate text-label text-muted-foreground">{row.note}</p> : null}
-          <RecordNumber value={row.recordNumber} />
-          <div className="text-label sm:hidden"><StatusDot tone={tones[row.kind]} label={t(`kinds.${row.kind}`)} /></div>
-        </div>
-      ),
-    },
-    { key: 'kind', header: t('movement'), hideBelow: 'sm', cell: (row) => <StatusDot tone={tones[row.kind]} label={t(`kinds.${row.kind}`)} /> },
-    { key: 'credits', header: t('credits'), align: 'right', cell: (row) => <span className="tabular-nums">{row.credits === null ? '' : number.format(row.kind === 'REMOVE' ? -Math.abs(row.credits) : row.credits)}</span> },
-    { key: 'amount', header: t('amount'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{money(row.amountCdf)}</span> },
-    { key: 'date', header: t('date'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
+    { key: 'record', header: t('number'), className: cell, cell: (row) => <RecordNumber value={row.recordNumber} /> },
+    { key: 'owner', header: t('owner'), className: cn(cell, 'max-w-[160px] truncate font-medium'), cell: (row) => <NameCell name={row.ownerName} ownerId={row.ownerId} /> },
+    { key: 'kind', header: t('movement'), className: cell, cell: (row) => <StatusDot tone={tones[row.kind]} label={t(`kinds.${row.kind}`)} /> },
+    { key: 'credits', header: t('credits'), align: 'right', className: cell, cell: (row) => <span className="tabular-nums">{row.credits === null ? '' : number.format(row.kind === 'REMOVE' ? -Math.abs(row.credits) : row.credits)}</span> },
+    { key: 'amount', header: t('amount'), align: 'right', hideBelow: 'sm', className: cell, cell: (row) => <span className="tabular-nums">{money(row.amountCdf)}</span> },
+    { key: 'note', header: t('note'), hideBelow: 'md', className: cn(cell, 'max-w-[240px] truncate text-muted-foreground'), cell: (row) => row.note ?? '' },
+    { key: 'date', header: t('date'), hideBelow: 'md', className: cell, cell: (row) => <span className="tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
   ];
 
   return {

@@ -40,6 +40,8 @@ pub struct ChatReportView {
     pub message_body: Option<String>,
     pub reporter_name: Option<String>,
     pub reported_name: Option<String>,
+    pub reporter_user_id: Option<String>,
+    pub reported_user_id: Option<String>,
     pub reason_code: String,
     pub note: Option<String>,
     pub status: String,

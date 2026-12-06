@@ -16,7 +16,13 @@ use super::types::*;
 pub async fn list<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId, input: std::result::Result<Query<AdminUserListQuery>, QueryRejection>) -> Result<Json<Envelope<AdminUserList>>>
 where S: KernelState + Clone + Send + Sync + 'static {
     let Query(query) = input.map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))?;
-    Ok(Json(Envelope::ok(service::list(state.kernel().db.pool(), &actor, query).await?, id)))
+    let mut result = service::list(state.kernel().db.pool(), &actor, query).await?;
+    let user_ids: Vec<String> = result.items.iter().map(|item| item.id.clone()).collect();
+    let avatars = crate::profile_images::user_avatars(state.kernel(), &user_ids).await;
+    for item in &mut result.items {
+        item.avatar_url = avatars.get(&item.id).cloned();
+    }
+    Ok(Json(Envelope::ok(result, id)))
 }
 
 #[utoipa::path(

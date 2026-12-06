@@ -4,6 +4,8 @@ import { cn, Num, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
 import { Button, Dialog, EmptyState, Input, PagedTable, Section, Select, StatusDot, type TableColumn } from '@mungini/ui-web';
+import NameCell from '@/components/table/NameCell';
+import { cell, clip } from '@/utils/table/compact';
 import { useOwners } from '@/hooks/owners/useOwners';
 import type { AdminOwnerView } from '@/services/admin/admin.api';
 
@@ -12,46 +14,13 @@ export default function OwnersView() {
   const bulk = useOwnersBulk(view);
 
   const columns: TableColumn<AdminOwnerView>[] = [
-    {
-      key: 'owner',
-      header: view.labels.owner,
-      cell: (row) => (
-        <div className="min-w-0">
-          <p className={cn(textTones.identity, 'truncate font-medium')}>{row.displayName}</p>
-          <p className="truncate text-label text-muted-foreground">{row.cityId}</p>
-          <RecordNumber value={row.recordNumber} />
-        </div>
-      ),
-    },
-    {
-      key: 'status',
-      header: view.labels.status,
-      cell: (row) => <StatusDot tone={row.status === 'ACTIVE' ? 'success' : 'danger'} label={view.labels.statusLabel(row.status)} />,
-    },
-    {
-      key: 'members',
-      header: view.labels.members,
-      align: 'right',
-      cell: (row) => <span className="tabular-nums"><Num value={row.memberCount} /></span>,
-      hideBelow: 'sm',
-    },
-    {
-      key: 'properties',
-      header: view.labels.properties,
-      align: 'right',
-      cell: (row) => <span className="tabular-nums"><Num value={row.propertyCount} /></span>,
-      hideBelow: 'md',
-    },
-    {
-      key: 'actions',
-      header: '',
-      align: 'right',
-      cell: (row) => (
-        <Button variant="ghost" size="sm" onClick={() => view.open(row)}>
-          {view.labels.status}
-        </Button>
-      ),
-    },
+    { key: 'record', header: view.labels.recordNumber, className: cell, cell: (row) => <RecordNumber value={row.recordNumber} /> },
+    { key: 'owner', header: view.labels.owner, className: clip('max-w-[220px]'), cell: (row) => <NameCell name={row.displayName} src={row.logoUrl} className={textTones.identity} /> },
+    { key: 'city', header: view.labels.city, hideBelow: 'sm', className: cell, cell: (row) => <span className="text-muted-foreground">{row.cityId}</span> },
+    { key: 'status', header: view.labels.status, className: cell, cell: (row) => <StatusDot tone={row.status === 'ACTIVE' ? 'success' : 'danger'} label={view.labels.statusLabel(row.status)} /> },
+    { key: 'members', header: view.labels.members, align: 'right', hideBelow: 'sm', className: cell, cell: (row) => <span className="tabular-nums"><Num value={row.memberCount} /></span> },
+    { key: 'properties', header: view.labels.properties, align: 'right', hideBelow: 'md', className: cell, cell: (row) => <span className="tabular-nums"><Num value={row.propertyCount} /></span> },
+    { key: 'actions', header: '', align: 'right', className: cell, cell: (row) => <Button variant="ghost" size="sm" onClick={() => view.open(row)}>{view.labels.status}</Button> },
   ];
 
   return (
@@ -98,7 +67,7 @@ export default function OwnersView() {
           onPageChange={view.setPage}
           ariaLabel={view.labels.title}
           loading={view.loading}
-          onRowClick={(row) => view.open(row)}
+          onRowClick={view.openDetail}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
         <BulkLayer layer={bulk.layer} />

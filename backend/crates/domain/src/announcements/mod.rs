@@ -1,4 +1,5 @@
 mod admin_view;
+pub mod detail;
 mod bulk_types;
 mod category_scope;
 mod contact_mask;
@@ -135,6 +136,7 @@ where
 #[derive(OpenApi)]
 #[openapi(
     paths(
+        detail::handlers::get, detail::handlers::section,
         handler_public::detail,
         seller_handler::profile,
         seller_handler::follow_get,

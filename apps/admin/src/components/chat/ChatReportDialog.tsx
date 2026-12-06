@@ -1,5 +1,6 @@
 import { Button, Dialog } from '@mungini/ui-web';
 import type { ChatReportsView } from '@/hooks/chat/useChatReports';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { view: ChatReportsView };
 
@@ -28,7 +29,7 @@ export default function ChatReportDialog({ view }: Props) {
         <div className="flex flex-col gap-3">
           {view.formError ? <p role="alert" className="text-label text-destructive">{labels.failed}</p> : null}
           <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div><dt className="text-label text-muted-foreground">{labels.reporter}</dt><dd className="text-body text-foreground">{report.reporterName ?? labels.unknown}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{labels.reporter}</dt><dd className="text-body text-foreground"><NameCell name={report.reporterName ?? labels.unknown} userId={report.reporterUserId} className="font-normal" /></dd></div>
             <div><dt className="text-label text-muted-foreground">{labels.reported}</dt><dd className="text-body text-foreground">{report.reportedName ?? labels.unknown}</dd></div>
             <div><dt className="text-label text-muted-foreground">{labels.reason}</dt><dd className="text-body text-foreground">{view.reportedReason}</dd></div>
             <div><dt className="text-label text-muted-foreground">{labels.date}</dt><dd className="text-body tabular-nums text-muted-foreground">{view.reportedAt}</dd></div>

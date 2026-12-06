@@ -2,6 +2,7 @@ import { Ban, Gavel, ShieldCheck } from 'lucide-react';
 import { Button, Dialog, Num, Skeleton } from '@mungini/ui-web';
 import TrustEventList from '@/components/sellerTrust/TrustEventList';
 import type { AdminSellerTrustView } from '@/hooks/sellerTrust/useAdminSellerTrust';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { view: AdminSellerTrustView };
 
@@ -20,6 +21,7 @@ export default function TrustDetailDialog({ view }: Props) {
         <Skeleton className="h-24 w-full" />
       ) : (
         <div className="flex flex-col gap-4">
+          {selected ? <NameCell name={selected.displayName} ownerId={selected.ownerId} /> : null}
           <dl className="grid grid-cols-2 gap-3 text-body">
             <div className="flex flex-col gap-0.5">
               <dt className="text-label text-muted-foreground">{translate('columns.level')}</dt>

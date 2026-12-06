@@ -1,5 +1,6 @@
 import { Button, Checkbox, Drawer, Skeleton, TonePill } from '@mungini/ui-web';
 import { useUserAccess } from '@/hooks/users/useUserAccess';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { userId: string | null; onClose: () => void; onSaved: () => void };
 
@@ -30,6 +31,7 @@ export default function UserAccessDrawer({ userId, onClose, onSaved }: Props) {
         <div className="flex flex-col gap-3"><Skeleton shape="block" /><Skeleton shape="block" /></div>
       ) : (
         <div className="flex flex-col gap-5">
+          <NameCell name={name} userId={detail.user.id} className="text-title" />
           {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
           {view.notice ? <p role="status" className="text-label text-success">{view.notice}</p> : null}
           <dl className="grid grid-cols-2 gap-3 text-body">
@@ -43,7 +45,7 @@ export default function UserAccessDrawer({ userId, onClose, onSaved }: Props) {
               <ul className="flex flex-col divide-y divide-border">
                 {detail.owners.map((owner) => (
                   <li key={owner.ownerId} className="flex items-center justify-between gap-2 py-2 text-body">
-                    <span className="truncate">{owner.displayName}</span>
+                    <NameCell name={owner.displayName} ownerId={owner.ownerId} className="font-normal" />
                     {owner.isPrimary ? <TonePill tone="primary" label={labels.primary} /> : null}
                   </li>
                 ))}

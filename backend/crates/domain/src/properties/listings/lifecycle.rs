@@ -46,7 +46,7 @@ pub async fn apply(
         crate::identity::ensure_agreement_accepted(&mut *tx, &property.operator_id).await?;
     }
     let step = transition(&mut tx, &property, &input.action, platform).await?;
-    queries::set_property_status(&mut tx, &property.id, step.status).await?;
+    queries::set_property_status(&mut tx, &property.id, step.status, actor.user_id().as_str()).await?;
     let data = payload(&mut tx, &property.id, None, json!({ "status": step.status })).await?;
     outbox::enqueue(&mut tx, actor.city, "property", &property.id, step.event, data).await?;
     audit::record(&mut tx, &actor.audit(), AuditEntry {

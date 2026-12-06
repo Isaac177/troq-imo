@@ -10,6 +10,7 @@ import { listTemplates } from '@/services/catalog/catalog.api';
 import { useCatalogError } from './useCatalogError';
 import { pageNumber, useCatalogParams } from './useCatalogParams';
 import { TEMPLATE_STATUSES, type CatalogTemplate } from '@/types/catalog/catalog';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 
@@ -130,7 +131,7 @@ export const useCatalogTemplates = ({ timezone, ownerNameOf, categoryNameOf, own
         </div>
       ),
     },
-    { key: 'owner', header: translate('templates.columns.owner'), hideBelow: 'sm', cell: (row) => ownerNameOf(row.ownerId) },
+    { key: 'owner', header: translate('templates.columns.owner'), hideBelow: 'sm', cell: (row) => <NameCell name={ownerNameOf(row.ownerId)} ownerId={row.ownerId} className="font-normal" /> },
     { key: 'category', header: translate('templates.columns.category'), hideBelow: 'sm', cell: (row) => categoryNameOf(row.categoryCode) },
     { key: 'model', header: translate('templates.columns.model'), hideBelow: 'md', cell: (row) => modelLabel(row.inventoryModel) },
     { key: 'capacity', header: translate('templates.columns.capacity'), hideBelow: 'md', cell: (row) => translate('templates.capacity', { adults: row.maxAdults, children: row.maxChildren }) },

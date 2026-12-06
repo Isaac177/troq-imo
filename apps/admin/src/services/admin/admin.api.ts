@@ -2,8 +2,8 @@ import type { components } from '@mungini/api';
 import type { SessionClient } from '@mungini/session';
 import { apiErrorCode } from '@mungini/session';
 
-export type AdminApplicationView = components['schemas']['AdminApplicationView'];
-export type AdminOwnerView = components['schemas']['AdminOwnerView'];
+export type AdminApplicationView = components['schemas']['AdminApplicationView'] & { applicantAvatarUrl?: string | null };
+export type AdminOwnerView = components['schemas']['AdminOwnerView'] & { logoUrl?: string | null };
 export type ApplicationView = components['schemas']['ApplicationView'];
 export type OwnerDocumentView = components['schemas']['OwnerDocumentView'];
 export type GuestItem = components['schemas']['GuestItem'];

@@ -1,4 +1,6 @@
 export const adminPlans = {
+  plan: 'Plan',
+  recordNumber: 'Number',
   title: 'Plans',
   subtitle: 'Prices and post limits offered to owners.',
   paymentsTitle: 'Plan payments',
@@ -35,8 +37,8 @@ export const adminPlans = {
   amount: 'Amount',
   reference: 'Reference',
   note: 'Note from the owner',
-  requestedOn: 'Requested on',
-  decidedOn: 'Decided on',
+  requestedOn: 'Requested',
+  decidedOn: 'Decided',
   decision: 'Decision',
   decisionPlaceholder: 'Choose a decision',
   reason: 'Reason',

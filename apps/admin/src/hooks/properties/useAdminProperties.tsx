@@ -8,6 +8,8 @@ import { useSession } from '@mungini/session';
 import { RecordNumber, Thumbnail, useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
 import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { listProperties } from '@/services/properties/properties.api';
+import NameCell from '@/components/table/NameCell';
+import { cell, clip } from '@/utils/table/compact';
 import type { AdminProperty } from '@/types/properties/properties';
 
 const PAGE_SIZE = 10;
@@ -62,30 +64,15 @@ export const useAdminProperties = () => {
     return label === key ? value : label;
   };
   const columns: TableColumn<AdminProperty>[] = [
-    {
-      key: 'photo',
-      header: translate('photos'),
-      headerHidden: true,
-      width: 64,
-      cell: (row) => <Thumbnail src={thumb(row)} alt={name(row)} />,
-    },
-    {
-      key: 'property',
-      header: translate('property'),
-      className: 'max-w-0',
-      cell: (row) => (
-        <div className="min-w-0">
-          <p className={cn(textTones.identity, 'truncate font-medium')}>{name(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.ownerName} · {row.neighborhood}</p>
-          <RecordNumber value={row.recordNumber} />
-          <p className="text-label text-muted-foreground sm:hidden">{statusLabel(row.status)}</p>
-        </div>
-      ),
-    },
-    { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={statusLabel(row.status)} /> },
-    { key: 'revisions', header: translate('openRevisions'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.openRevisions} /></span> },
-    { key: 'units', header: translate('unitTypes'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="tabular-nums"><Num value={row.unitTypeCount} /> / <Num value={row.unitCount} /></span> },
-    { key: 'city', header: translate('city'), hideBelow: 'sm', cell: (row) => row.city },
+    { key: 'photo', header: translate('photos'), headerHidden: true, width: 64, className: 'py-1', cell: (row) => <Thumbnail src={thumb(row)} alt={name(row)} /> },
+    { key: 'record', header: translate('recordNumber'), className: cell, cell: (row) => <RecordNumber value={row.recordNumber} /> },
+    { key: 'property', header: translate('property'), className: clip('max-w-[220px]'), cell: (row) => <span className={cn(textTones.identity, 'font-medium')}>{name(row)}</span> },
+    { key: 'owner', header: translate('owner'), hideBelow: 'sm', className: clip('max-w-[160px]'), cell: (row) => <NameCell name={row.ownerName} src={row.ownerLogoUrl} className="font-normal" /> },
+    { key: 'neighborhood', header: translate('neighborhood'), hideBelow: 'lg', className: clip('max-w-[140px]'), cell: (row) => <span className="text-muted-foreground">{row.neighborhood}</span> },
+    { key: 'city', header: translate('city'), hideBelow: 'md', className: cell, cell: (row) => row.city },
+    { key: 'status', header: translate('status'), className: cell, cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={statusLabel(row.status)} /> },
+    { key: 'revisions', header: translate('openRevisions'), align: 'right', hideBelow: 'sm', className: cell, cell: (row) => <span className="tabular-nums"><Num value={row.openRevisions} /></span> },
+    { key: 'units', header: translate('unitTypes'), align: 'right', hideBelow: 'md', className: cell, cell: (row) => <span className="tabular-nums"><Num value={row.unitTypeCount} /> / <Num value={row.unitCount} /></span> },
   ];
 
   return {

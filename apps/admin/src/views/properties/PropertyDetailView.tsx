@@ -12,6 +12,9 @@ import PropertyFacts from '@/components/properties/PropertyFacts';
 import PropertyAdminActions from '@/components/properties/PropertyAdminActions';
 import PropertySuspendDialog from '@/components/properties/PropertySuspendDialog';
 import { useAdminPropertyDetail } from '@/hooks/properties/useAdminPropertyDetail';
+import PropertyTabs from '@/components/entityTabs/PropertyTabs';
+import MoveToTrash from '@/components/trash/MoveToTrash';
+import NameCell from '@/components/table/NameCell';
 
 export default function PropertyDetailView() {
   const { propertyId = '' } = useParams();
@@ -23,12 +26,12 @@ export default function PropertyDetailView() {
       {view.loading && !item ? <div aria-label={view.labels.loading} className="space-y-2"><Skeleton shape="line" /><Skeleton shape="line" /><Skeleton shape="block" /></div> : null}
       {view.error ? <p role="alert" className="text-label text-destructive">{view.labels.error}</p> : null}
       {item ? (
-        <Section title={view.name} description={view.labels.property} actions={<div className="flex flex-wrap items-center gap-2"><RecordNumber value={item.recordNumber} /><StatusDot tone={statusToneFor(item.status)} label={view.statusLabel(item.status)} /></div>}>
+        <Section title={view.name} description={view.labels.property} actions={<div className="flex flex-wrap items-center gap-2"><RecordNumber value={item.recordNumber} /><StatusDot tone={statusToneFor(item.status)} label={view.statusLabel(item.status)} /><MoveToTrash kind="property" id={item.id} name={view.name} backTo="/properties" /></div>}>
           {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
           {view.formError ? <p role="alert" className="text-label text-destructive">{view.formError}</p> : null}
           <PropertyAdminActions view={view} />
           <dl className="grid grid-cols-2 gap-3 text-body md:grid-cols-4">
-            <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd className={textTones.people}>{item.ownerName} · {item.ownerStatus}</dd></div>
+            <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd className={textTones.people}><NameCell name={item.ownerName} ownerId={item.ownerId} className="font-normal" /> {item.ownerStatus}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.city}</dt><dd className={textTones.place}>{item.city}</dd></div>
             <div><dt className="text-label text-muted-foreground">{view.labels.neighborhood}</dt><dd className={textTones.place}>{item.neighborhood}</dd></div>
             <div className="col-span-2 md:col-span-1"><dt className="text-label text-muted-foreground">{view.labels.address}</dt><dd className={textTones.place}>{item.addressLine}</dd></div>
@@ -66,6 +69,7 @@ export default function PropertyDetailView() {
           <PropertyAmenitiesList title={view.labels.amenities} empty={view.labels.noAmenities} items={view.amenities} />
           <PropertyPostsList propertyId={propertyId} timezone={item.timezone} />
           <PropertyRevisionsList propertyId={propertyId} timezone={item.timezone} />
+          <PropertyTabs propertyId={propertyId} />
         </Section>
       ) : null}
       <PropertySuspendDialog view={view} />

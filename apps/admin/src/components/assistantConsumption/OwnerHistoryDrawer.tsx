@@ -4,6 +4,7 @@ import { textTones } from '@mungini/theme/tones';
 import type { ConsumptionOwnersView } from '@/hooks/assistantConsumption/useConsumptionOwners';
 import type { CreditAdjustView } from '@/hooks/assistantConsumption/useCreditAdjust';
 import type { OwnerHistoryView } from '@/hooks/assistantConsumption/useOwnerHistory';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { owners: ConsumptionOwnersView; history: OwnerHistoryView; adjust: CreditAdjustView };
 
@@ -20,6 +21,7 @@ export default function OwnerHistoryDrawer({ owners, history, adjust }: Props) {
       footer={adjust.allowed && owner ? <Button variant="outlinePositive" icon={<Coins />} onClick={() => adjust.openFor(owner)}>{t('adjust')}</Button> : undefined}
     >
       <div className="flex flex-col gap-3">
+        {owner ? <NameCell name={owner.ownerName} ownerId={owner.ownerId} /> : null}
         {owner && !owner.assistantEnabled ? <p className={cn('text-label', textTones.problem)}>{t('assistantOff')}</p> : null}
         <SegmentedControl size="sm" ariaLabel={t('detailsTitle')} items={history.tabItems} value={history.tab} onChange={(value) => history.setTab(value === 'tasks' ? 'tasks' : 'ledger')} />
         {history.error ? <p role="alert" className={cn('text-label', textTones.problem)}>{history.error}</p> : null}

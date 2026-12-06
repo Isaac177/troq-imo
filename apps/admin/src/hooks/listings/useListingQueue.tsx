@@ -9,6 +9,7 @@ import { formatDateTime } from '@mungini/utils';
 import { usePropertyThumbs } from '@/hooks/properties/usePropertyThumbs';
 import { listCities, listQueue } from '@/services/listings/listings.api';
 import type { QueueItem } from '@/types/listings/listings';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 
@@ -79,7 +80,7 @@ export const useListingQueue = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{row.propertyNameEn}</p>
-          <p className="truncate text-label text-muted-foreground">{row.ownerName} · {translate('revision')} <Num value={row.revisionNumber} /></p>
+          <NameCell name={row.ownerName} ownerId={row.ownerId} className="text-label font-normal text-muted-foreground" />
           <p className="text-label text-muted-foreground sm:hidden">{translate(`statuses.${row.reviewStatus}`)}</p>
         </div>
       ),

@@ -53,6 +53,7 @@ pub async fn list_owners(pool: &PgPool, actor: &Actor, filter: ApplicationFilter
             member_count: row.8,
             property_count: row.9,
             record_number: row.10,
+            logo_url: None,
         })
         .collect();
     Ok(Page::new(items, total, request))

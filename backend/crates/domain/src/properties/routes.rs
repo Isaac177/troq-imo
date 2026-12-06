@@ -85,6 +85,8 @@ where
 {
     Router::new()
         .route("/analytics", get(analytics::platform::<S>))
+        .route("/properties/:property_id/overview", get(super::detail::handlers::get::<S>))
+        .route("/properties/:property_id/sections/:key", get(super::detail::handlers::section::<S>))
         .route(
             "/property-types",
             get(property_types::handler::admin_list::<S>)

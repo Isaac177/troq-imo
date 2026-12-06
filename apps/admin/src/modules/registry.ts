@@ -1,9 +1,9 @@
-import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays, TrendingUp } from 'lucide-react';
+import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays, TrendingUp, Trash2, Eraser } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
-import OwnersView from '@/views/owners/OwnersView';
-import UsersView from '@/views/users/UsersView';
+import OwnerRoutes from '@/views/owners/OwnerRoutes';
+import UserRoutes from '@/views/users/UserRoutes';
 import GuestsView from '@/views/guests/GuestsView';
 import ReservationsView from '@/views/reservations/ReservationsView';
 import CalendarView from '@/views/calendar/CalendarView';
@@ -41,6 +41,8 @@ import StatsView from '@/views/stats/StatsView';
 import AssistantCreditsView from '@/views/assistantCredits/AssistantCreditsView';
 import AssistantPricingView from '@/views/assistantPricing/AssistantPricingView';
 import AssistantConsumptionView from '@/views/assistantConsumption/AssistantConsumptionView';
+import TrashView from '@/views/trash/TrashView';
+import DataCleanupView from '@/views/dataCleanup/DataCleanupView';
 import type { ModuleDefinition } from '@/types/modules/module';
 
 export const moduleRegistry: ModuleDefinition[] = [
@@ -116,13 +118,13 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'owners.review_applications',
   },
   {
-    id: 'users', component: UsersView, labelKey: 'navUsers',
+    id: 'users', component: UserRoutes, labelKey: 'navUsers',
     section: 'sectionOperations', route: '/users', icon: UserCog,
     permission: 'users.manage',
   },
   {
     id: 'owners',
-    component: OwnersView,
+    component: OwnerRoutes,
     labelKey: 'navOwners',
     section: 'sectionOperations',
     route: '/owners',
@@ -267,6 +269,16 @@ export const moduleRegistry: ModuleDefinition[] = [
     id: 'chatReports', component: ChatReportsView, labelKey: 'navChatReports',
     section: 'sectionOperations', route: '/message-reports', icon: Flag,
     permission: 'chat.support',
+  },
+  {
+    id: 'trash', component: TrashView, labelKey: 'navTrash',
+    section: 'sectionOperations', route: '/trash', icon: Trash2,
+    permission: 'data.trash',
+  },
+  {
+    id: 'dataCleanup', component: DataCleanupView, labelKey: 'navDataCleanup',
+    section: 'sectionOperations', route: '/data-cleanup', icon: Eraser,
+    permission: 'data.purge',
   },
   {
     id: 'notifications', component: NotificationsView, labelKey: 'navNotifications',

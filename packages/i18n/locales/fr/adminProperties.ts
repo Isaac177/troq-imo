@@ -1,4 +1,5 @@
 export const adminProperties = {
+  recordNumber: 'N°',
   title: 'Hébergements',
   subtitle: 'Annonces de la ville, avec actions de modération.',
   search: 'Rechercher un hébergement, un propriétaire ou une adresse',

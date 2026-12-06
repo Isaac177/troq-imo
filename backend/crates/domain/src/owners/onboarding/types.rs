@@ -117,6 +117,7 @@ pub struct AdminApplicationView {
     pub decided_at: Option<DateTime<Utc>>,
     pub owner_id: Option<String>,
     pub created_at: DateTime<Utc>,
+    pub applicant_avatar_url: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -133,6 +134,7 @@ pub struct AdminOwnerView {
     pub guest_contact_email: String,
     pub member_count: i64,
     pub property_count: i64,
+    pub logo_url: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]

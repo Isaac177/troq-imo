@@ -1,6 +1,7 @@
 import { cn, formatDay, Num, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import type { TrustOwner } from '@/types/sellerTrust/sellerTrust';
+import NameCell from '@/components/table/NameCell';
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
@@ -12,7 +13,7 @@ export const trustOwnerColumns = (translate: Translate): TableColumn<TrustOwner>
     header: translate('columns.owner'),
     cell: (row) => (
       <div className="min-w-0">
-        <p className={cn(textTones.identity, 'truncate font-medium')}>{row.displayName}</p>
+        <NameCell name={row.displayName} ownerId={row.ownerId} className={textTones.identity} />
         <p className="truncate text-label text-muted-foreground">
           {translate(`kinds.${row.kind}`)}
           <span className="sm:hidden">{` · ${translate(`levels.${row.verificationLevel}`)}`}</span>

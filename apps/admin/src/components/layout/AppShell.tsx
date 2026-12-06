@@ -24,7 +24,7 @@ export default function AppShell() {
           </Button>
         </div>
         <div className="max-h-[calc(100dvh-52px)] overflow-y-auto">
-          <SidebarNav modules={shell.modules} label={shell.admin} counts={shell.counts} onNavigate={shell.closeMenu} />
+          <SidebarNav modules={shell.modules} activePath={shell.activePath} label={shell.admin} counts={shell.counts} onNavigate={shell.closeMenu} />
         </div>
       </aside>
 

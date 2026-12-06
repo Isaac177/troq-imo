@@ -31,6 +31,8 @@ pub struct AdminUserSummary {
     pub platform_permission_count: i64,
     pub created_at: DateTime<Utc>,
     pub last_login_at: Option<DateTime<Utc>>,
+    #[sqlx(skip)]
+    pub avatar_url: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, ToSchema)]

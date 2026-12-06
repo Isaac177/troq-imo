@@ -4,6 +4,8 @@ import { RecordNumber, StatusDot, Thumbnail, useDebouncedValue, type TableColumn
 import { useSession } from '@mungini/session';
 import { formatDateTime } from '@mungini/utils';
 import { getPostsSummary, listPosts } from '@/services/posts/posts.api';
+import NameCell from '@/components/table/NameCell';
+import { cell, clip } from '@/utils/table/compact';
 import type { PostItem, PostSummary } from '@/types/posts/posts';
 import { useCityTimezone } from '@/hooks/posts/useCityTimezone';
 import { usePostLabels } from '@/hooks/posts/usePostLabels';
@@ -64,33 +66,17 @@ export const usePostQueue = () => {
   const count = (code: string) => summary?.byStatus.find((item) => item.status === code)?.total ?? 0;
 
   const columns: TableColumn<PostItem>[] = [
-    {
-      key: 'photo',
-      header: labels.t('photos'),
-      headerHidden: true,
-      hideBelow: 'sm',
-      width: 72,
-      cell: (row) => <Thumbnail src={row.coverPhotoUrl} alt={labels.title(row)} />,
-    },
-    {
-      key: 'title',
-      header: labels.t('postTitle'),
-      className: 'max-w-0',
-      cell: (row) => (
-        <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{labels.title(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.ownerName} - {labels.kind(row.listingType)}</p>
-          <RecordNumber value={row.recordNumber} />
-          {row.pendingRevisionId ? <p className="truncate text-label text-tone-attention">{labels.t('revisionOfLive')}</p> : null}
-          <p className="text-label tabular-nums sm:hidden">{labels.price(row.price)}</p>
-          <div className="text-label sm:hidden"><StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /></div>
-        </div>
-      ),
-    },
-    { key: 'price', header: labels.t('price'), hideBelow: 'sm', align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{labels.price(row.price)}</span> },
-    { key: 'status', header: labels.t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={postTone(row.status)} label={labels.status(row.status)} /> },
-    { key: 'reports', header: labels.t('reports'), hideBelow: 'md', align: 'right', cell: (row) => <span className="tabular-nums"><Num value={row.openReports} /></span> },
-    { key: 'updated', header: labels.t('updated'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.updatedAt, timezone)}</span> },
+    { key: 'photo', header: labels.t('photos'), headerHidden: true, hideBelow: 'sm', width: 72, className: 'py-1', cell: (row) => <Thumbnail src={row.coverPhotoUrl} alt={labels.title(row)} /> },
+    { key: 'record', header: labels.t('recordNumber'), className: cell, cell: (row) => <RecordNumber value={row.recordNumber} /> },
+    { key: 'title', header: labels.t('postTitle'), className: clip('max-w-[240px]'), cell: (row) => <span className="font-medium text-foreground">{labels.title(row)}</span> },
+    { key: 'owner', header: labels.t('owner'), hideBelow: 'sm', className: clip('max-w-[160px]'), cell: (row) => <NameCell name={row.ownerName} src={row.ownerLogoUrl} className="font-normal" /> },
+    { key: 'kind', header: labels.t('kind'), hideBelow: 'md', className: cell, cell: (row) => <span className="text-muted-foreground">{labels.kind(row.listingType)}</span> },
+    { key: 'price', header: labels.t('price'), align: 'right', className: cell, cell: (row) => <span className="tabular-nums">{labels.price(row.price)}</span> },
+    { key: 'status', header: labels.t('status'), className: cell, cell: (row) => (
+      <span className="inline-flex items-center gap-2"><StatusDot tone={postTone(row.status)} label={labels.status(row.status)} />{row.pendingRevisionId ? <span className="text-label text-tone-attention">{labels.t('revisionOfLive')}</span> : null}</span>
+    ) },
+    { key: 'reports', header: labels.t('reports'), hideBelow: 'md', align: 'right', className: cell, cell: (row) => <span className="tabular-nums"><Num value={row.openReports} /></span> },
+    { key: 'updated', header: labels.t('updated'), hideBelow: 'lg', className: cell, cell: (row) => <span className="tabular-nums">{formatDateTime(row.updatedAt, timezone)}</span> },
   ];
 
   return {

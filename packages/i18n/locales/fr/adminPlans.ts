@@ -1,6 +1,8 @@
 import type { AdminPlansLocale } from '../en/adminPlans';
 
 export const adminPlans: AdminPlansLocale = {
+  recordNumber: 'N°',
+  plan: 'Offre',
   title: 'Forfaits',
   subtitle: 'Prix et limites d’annonces proposés aux propriétaires.',
   paymentsTitle: 'Paiements de forfaits',
@@ -37,8 +39,8 @@ export const adminPlans: AdminPlansLocale = {
   amount: 'Montant',
   reference: 'Référence',
   note: 'Note du propriétaire',
-  requestedOn: 'Demandé le',
-  decidedOn: 'Décidé le',
+  requestedOn: 'Demandé',
+  decidedOn: 'Décidé',
   decision: 'Décision',
   decisionPlaceholder: 'Choisir une décision',
   reason: 'Motif',

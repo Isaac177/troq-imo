@@ -1,6 +1,7 @@
 import { AmountInput, Button, Dialog, Input, Switch, cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import type { BusinessTermsView } from '@/hooks/assistantPricing/useBusinessTerms';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { view: BusinessTermsView };
 
@@ -19,6 +20,7 @@ export default function BusinessTermsDialog({ view }: Props) {
       }
     >
       <div className="flex flex-col gap-3">
+        {view.selected ? <NameCell name={view.selected.ownerName} ownerId={view.selected.ownerId} /> : null}
         {view.formError ? <p role="alert" className={cn('text-label', textTones.problem)}>{view.formError}</p> : null}
         <div className="flex flex-col gap-1 text-label text-muted-foreground">
           <label htmlFor="terms-price">{t('ownPrice')}</label>

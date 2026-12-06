@@ -3,6 +3,7 @@ import { textTones } from '@mungini/theme/tones';
 import { Banknote, Gavel } from 'lucide-react';
 import { AmountInput, Button, Dialog, Drawer, Input, Select, Skeleton, Textarea } from '@mungini/ui-web';
 import { useClaimDetail } from '@/hooks/claims/useClaimDetail';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { caseId: string | null; onClose: () => void; onChanged: () => void };
 
@@ -20,8 +21,8 @@ export default function ClaimDetailDrawer({ caseId, onClose, onChanged }: Props)
             <RecordNumber value={item.recordNumber} />
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div><dt className="text-label text-muted-foreground">{view.labels.property}</dt><dd className={textTones.identity}>{view.propertyName}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd className={textTones.people}>{item.operatorName}</dd></div>
-              <div><dt className="text-label text-muted-foreground">{view.labels.guest}</dt><dd className={textTones.people}>{item.guestName ?? '—'}</dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.owner}</dt><dd className={textTones.people}><NameCell name={item.operatorName} ownerId={item.operatorId} className="font-normal" /></dd></div>
+              <div><dt className="text-label text-muted-foreground">{view.labels.guest}</dt><dd className={textTones.people}>{item.guestName ? <NameCell name={item.guestName} className="font-normal" /> : '—'}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.reference}</dt><dd className={textTones.identity}>{item.reservationRecordNumber ?? '—'}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.claimAmount}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.claimAmount)}</dd></div>
               <div><dt className="text-label text-muted-foreground">{view.labels.stayTotal}</dt><dd className={cn(textTones.count, 'tabular-nums')}>{view.money(item.stayTotal)}</dd></div>

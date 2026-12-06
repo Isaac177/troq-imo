@@ -61,6 +61,8 @@ pub const PLATFORM_ONLY: &[&str] = &[
     names::LOCATIONS_WRITE,
     names::TRUST_MANAGE,
     names::PAGES_WRITE,
+    names::DATA_TRASH,
+    names::DATA_PURGE,
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -243,6 +245,11 @@ pub const PRESETS: &[Preset] = &[
             names::TRUST_MANAGE,
             names::AUDIT_READ,
         ],
+    },
+    Preset {
+        code: "DATA_STEWARD",
+        audience: PresetAudience::Platform,
+        permissions: &[names::DATA_TRASH, names::DATA_PURGE, names::AUDIT_READ],
     },
 ];
 

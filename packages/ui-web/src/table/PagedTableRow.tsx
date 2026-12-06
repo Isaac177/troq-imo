@@ -44,7 +44,7 @@ export const PagedTableRow = <Row,>({ row, id, rowNumber, columns, selection, on
         <td
           key={column.key}
           className={cn(
-            'px-2 py-2.5 align-middle text-body',
+            'px-2 py-1.5 align-middle text-body',
             columnToneClass(column.tone ?? columnToneFor(column.key)),
             column.align === 'right' && 'text-right tabular-nums',
             column.hideBelow && hideBelowClasses[column.hideBelow],

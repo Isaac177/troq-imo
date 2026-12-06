@@ -39,6 +39,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/owner-applications/:application_id/documents/:document_id/review", post(handlers::admin_review_document::<S>))
         .route("/owners", get(handlers::admin_owners::<S>))
         .route("/owners/:owner_id/status", post(handlers::admin_owner_status::<S>))
+        .route("/owners/:owner_id/overview", get(super::detail::handlers::get::<S>))
+        .route("/owners/:owner_id/sections/:key", get(super::detail::handlers::section::<S>))
 }
 
 #[derive(OpenApi)]
@@ -47,12 +49,14 @@ where S: KernelState + Clone + Send + Sync + 'static {
         handlers::list_mine, handlers::save, handlers::submit, handlers::withdraw,
         handlers::add_document, handlers::remove_document, handlers::admin_list, handlers::admin_detail,
         handlers::admin_decide, handlers::admin_review_document, handlers::admin_owners, handlers::admin_owner_status,
-        handlers::become_owner
+        handlers::become_owner,
+        super::detail::handlers::get, super::detail::handlers::section
     ),
     components(schemas(
         ApplicationInput, ApplicationView, ApplicationFilter, AddDocumentInput, OwnerDocumentView,
         AdminApplicationView, AdminOwnerView, OwnerDecisionInput, DocumentReview, OwnerStatusInput,
-        OwnerStatusView, OperationNotice, BecomeOwnerInput, BecomeOwnerView
+        OwnerStatusView, OperationNotice, BecomeOwnerInput, BecomeOwnerView,
+        crate::detail::DetailOverview, crate::detail::SectionPage
     ))
 )]
 struct Doc;

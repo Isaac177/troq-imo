@@ -177,7 +177,7 @@ pub async fn suspend(
         &["APPROVED", "PUBLISHED", "PAUSED"],
         "suspend",
     )?;
-    queries::set_property_status(&mut tx, &property.id, "SUSPENDED").await?;
+    queries::set_property_status(&mut tx, &property.id, "SUSPENDED", actor.user_id().as_str()).await?;
     let data = payload(&mut tx, &property.id, None, json!({ "reasonCode": reason })).await?;
     outbox::enqueue(
         &mut tx,
@@ -221,7 +221,7 @@ pub async fn reinstate(
     actor.ensure_city(kernel::City::from_code(&property.city)?)?;
     ensure_version(property.version, input.expected_version)?;
     ensure_status(&property.status, &["SUSPENDED"], "reinstate")?;
-    queries::set_property_status(&mut tx, &property.id, "APPROVED").await?;
+    queries::set_property_status(&mut tx, &property.id, "APPROVED", actor.user_id().as_str()).await?;
     let data = payload(&mut tx, &property.id, None, json!({ "status": "APPROVED" })).await?;
     outbox::enqueue(
         &mut tx,

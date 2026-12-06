@@ -227,9 +227,12 @@ pub async fn remove(
     if offer.status == REMOVED {
         return Err(invalid_status(&offer.status, &[DRAFT, PENDING, LIVE, PAUSED, EXPIRED, REJECTED, CHANGES_REQUESTED]));
     }
-    sqlx::query("UPDATE listings SET status = $2, removed_at = now(), version = version + 1, updated_at = now() WHERE id = $1")
+    sqlx::query(
+        "UPDATE listings SET deleted_from_status = status, deleted_at = now(), deleted_by = $3, status = $2, removed_at = now(), version = version + 1, updated_at = now() WHERE id = $1",
+    )
         .bind(offer_id)
         .bind(REMOVED)
+        .bind(actor.user_id().as_str())
         .execute(&mut *tx)
         .await?;
     replace_index(&mut tx, offer_id).await?;

@@ -7,6 +7,7 @@ import { RecordNumber, useDebouncedValue, type TableColumn } from '@mungini/ui-w
 import { formatCdf, formatDateTime } from '@mungini/utils';
 import { getClaimSummary, listCities, listClaims } from '@/services/claims/claims.api';
 import type { ClaimRow, ClaimSummary } from '@/types/claims/claims';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 
@@ -76,9 +77,9 @@ export const useAdminClaims = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{propertyName(row)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.operatorName}{row.reservationRecordNumber ? ` · ${row.reservationRecordNumber}` : ''}</p>
+          <NameCell name={row.operatorName} ownerId={row.operatorId} className="text-label font-normal text-muted-foreground" />
           <RecordNumber value={row.recordNumber} />
-          <p className="truncate text-label text-muted-foreground sm:hidden">{row.guestName || ''}</p>
+          {row.guestName ? <NameCell name={row.guestName} className="text-label font-normal text-muted-foreground" /> : null}
         </div>
       ),
     },

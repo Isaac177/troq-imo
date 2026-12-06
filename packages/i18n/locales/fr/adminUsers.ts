@@ -131,6 +131,8 @@ export const adminUsers: AdminUsersLocale = {
     'analytics.read': 'Voir les statistiques',
     'analytics.export': 'Exporter les données',
     'audit.read': 'Voir le journal d’audit',
+    'data.trash': 'Voir et restaurer la corbeille',
+    'data.purge': 'Supprimer des données définitivement',
     'users.manage': 'Gérer les utilisateurs et les accès',
   },
 };

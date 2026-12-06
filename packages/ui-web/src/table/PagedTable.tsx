@@ -67,7 +67,7 @@ export const PagedTable = <Row,>({
         <table aria-label={ariaLabel} className="w-full border-collapse text-body">
           <thead className="border-b border-border">
             <tr>
-              <th scope="col" className={cn('h-9 text-body font-medium text-muted-foreground', numberColumnClasses, stickyHeadClasses, 'left-0')}>
+              <th scope="col" className={cn('h-8 text-body font-medium text-muted-foreground', numberColumnClasses, stickyHeadClasses, 'left-0')}>
                 #
               </th>
               {selection ? (
@@ -82,7 +82,7 @@ export const PagedTable = <Row,>({
                   return <SortableHeader key={column.key} label={column.header} sortKey={column.key} sort={sort} onSortChange={onSortChange} align={column.align} className={cn(visibility, stickyClasses)} />;
                 }
                 return (
-                  <th key={column.key} scope="col" className={cn('h-9 px-2 text-body font-medium text-muted-foreground', column.align === 'right' ? 'text-right' : 'text-left', visibility, stickyClasses)}>
+                  <th key={column.key} scope="col" title={column.header} className={cn('h-8 max-w-[140px] truncate whitespace-nowrap px-2 text-body font-medium text-muted-foreground', column.align === 'right' ? 'text-right' : 'text-left', visibility, stickyClasses)}>
                     {column.headerHidden ? <span className="sr-only">{column.header}</span> : column.header}
                   </th>
                 );

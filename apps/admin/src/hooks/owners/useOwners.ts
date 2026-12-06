@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useDebouncedValue } from '@mungini/ui-web';
@@ -11,6 +12,7 @@ export const useOwners = () => {
   const translate = t as unknown as (key: string) => string;
   const { client } = useSession();
   const api = useMemo(() => adminApi(client), [client]);
+  const navigate = useNavigate();
   const [status, setStatus] = useState('');
   const [search, setSearch] = useState('');
   const term = useDebouncedValue(search, 250);
@@ -79,6 +81,7 @@ export const useOwners = () => {
   };
 
   return {
+    openDetail: (row: AdminOwnerView) => navigate(`/owners/${row.id}`),
     reload: () => setReloadKey((value) => value + 1),
     errorText: () => t('error'),
     bulkReasons: { suspend: reference?.suspendReasons ?? [], reinstate: reference?.reinstateReasons ?? [] },
@@ -108,6 +111,7 @@ export const useOwners = () => {
       subtitle: t('ownersSubtitle'),
       owner: t('ownerName'),
       city: t('city'),
+      recordNumber: t('recordNumber'),
       members: t('members'),
       properties: t('properties'),
       status: t('status'),

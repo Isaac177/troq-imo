@@ -12,6 +12,8 @@ export default function AssistantCreditsView() {
   const purchases = view.purchases;
   return (
     <div className="flex flex-col gap-4 md:gap-6">
+      {view.summary.error ? <p role="alert" className="text-label text-destructive">{view.summary.error}</p> : null}
+      <PaymentsSummaryCards view={view.summary} />
       <Section
         title={t('title')}
         description={t('subtitle')}
@@ -28,8 +30,6 @@ export default function AssistantCreditsView() {
       >
         {view.exporter.message ? <p role="status" className={view.exporter.failed ? 'text-label text-destructive' : 'text-label text-muted-foreground'}>{view.exporter.message}</p> : null}
         {view.adjust.notice ? <p role="status" className="text-label text-muted-foreground">{view.adjust.notice}</p> : null}
-        {view.summary.error ? <p role="alert" className="text-label text-destructive">{view.summary.error}</p> : null}
-        <PaymentsSummaryCards view={view.summary} />
         <SegmentedControl items={view.tabs} value={view.tab} onChange={view.setTab} ariaLabel={t('title')} size="sm" />
         {view.tab === 'payments' ? (
           <div className="flex flex-col gap-3">

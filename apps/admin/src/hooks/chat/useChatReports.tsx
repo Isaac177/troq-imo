@@ -7,6 +7,7 @@ import { formatDateTime } from '@mungini/utils';
 import { useCityTimezone } from '@/hooks/posts/useCityTimezone';
 import { getChatReport, listChatReports, resolveChatReport } from '@/services/chat/reports.api';
 import type { ChatReport, ChatReportDetail } from '@/types/chat/reports';
+import NameCell from '@/components/table/NameCell';
 
 type Copy = (key: string) => string;
 
@@ -105,13 +106,13 @@ export const useChatReports = () => {
       className: 'max-w-0',
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-foreground">{row.reporterName ?? chat('unknown')}</p>
+          <NameCell name={row.reporterName ?? chat('unknown')} userId={row.reporterUserId} className="text-foreground" />
           <p className="truncate text-label text-muted-foreground">{reasonLabel(row.reasonCode)}</p>
           <div className="text-label sm:hidden"><StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={statusLabel(row.status)} /></div>
         </div>
       ),
     },
-    { key: 'reported', header: chat('reported'), hideBelow: 'sm', cell: (row) => row.reportedName ?? chat('unknown') },
+    { key: 'reported', header: chat('reported'), hideBelow: 'sm', cell: (row) => <NameCell name={row.reportedName ?? chat('unknown')} userId={row.reportedUserId} className="font-normal" /> },
     { key: 'reason', header: chat('reason'), hideBelow: 'md', cell: (row) => reasonLabel(row.reasonCode) },
     { key: 'status', header: chat('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={statusLabel(row.status)} /> },
     { key: 'date', header: chat('date'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },

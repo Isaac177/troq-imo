@@ -176,6 +176,8 @@ where
         .route("/listings/summary", get(summary::<S>))
         .route("/listings/bulk-decision", post(handler_admin_bulk::bulk_decide::<S>))
         .route("/listings/:listing_id", get(handler_admin::detail::<S>))
+        .route("/listings/:listing_id/overview", get(super::detail::handlers::get::<S>))
+        .route("/listings/:listing_id/sections/:key", get(super::detail::handlers::section::<S>))
         .route("/listings/:listing_id/decide", post(handler_admin::decide::<S>))
         .route(
             "/listings/:listing_id/revisions/:revision_id",

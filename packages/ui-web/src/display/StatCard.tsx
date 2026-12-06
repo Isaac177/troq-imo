@@ -15,7 +15,7 @@ type StatCardProps = {
 export const StatCard = ({ label, value, hint, icon, tone = 'count', className }: StatCardProps) => {
   const format = useFormatNumber();
   return (
-  <div className={cn('rounded-card border border-border bg-card px-3 py-2.5 transition-colors duration-200 ease-in-out', className)}>
+  <div className={cn('rounded-card bg-muted px-3 py-2.5 transition-colors duration-200 ease-in-out', className)}>
     <div className="flex items-center justify-between gap-2">
       <p className="text-label text-muted-foreground">{label}</p>
       {icon ? <span className={cn('[&_svg]:size-4', textTones[tone])} aria-hidden="true">{icon}</span> : null}

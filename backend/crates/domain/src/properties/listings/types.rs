@@ -120,6 +120,8 @@ pub struct AdminPropertyItem {
     pub name_fr: String,
     pub owner_id: String,
     pub owner_name: String,
+    #[sqlx(skip)]
+    pub owner_logo_url: Option<String>,
     pub city: String,
     pub neighborhood: String,
     pub status: String,

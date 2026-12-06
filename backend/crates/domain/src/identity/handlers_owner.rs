@@ -99,7 +99,12 @@ pub async fn list_owner_members<S>(
     Path(owner_id): Path<String>, input: std::result::Result<Query<PageRequest>, QueryRejection>,
 ) -> Result<Json<Envelope<Page<MemberView>>>>
 where S: KernelState + Clone + Send + Sync + 'static {
-    let page = list_members(state.kernel().db.pool(), &actor, &owner_id, query(input)?).await?;
+    let mut page = list_members(state.kernel().db.pool(), &actor, &owner_id, query(input)?).await?;
+    let user_ids: Vec<String> = page.items.iter().map(|item| item.user_id.clone()).collect();
+    let avatars = crate::profile_images::user_avatars(state.kernel(), &user_ids).await;
+    for item in &mut page.items {
+        item.avatar_url = avatars.get(&item.user_id).cloned();
+    }
     Ok(Json(Envelope::ok(page, id)))
 }
 

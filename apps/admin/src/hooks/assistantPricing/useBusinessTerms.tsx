@@ -5,6 +5,7 @@ import { createNumberFormat, formatCdf } from '@mungini/utils';
 import { useAssistantPricingLabels } from '@/hooks/assistantPricing/useAssistantPricingLabels';
 import { listAssistantTerms, saveAssistantTerms } from '@/services/assistantCredits/pricing.api';
 import type { AssistantOwnerTerms } from '@/types/assistantCredits/assistantCredits';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 
@@ -61,10 +62,7 @@ export const useBusinessTerms = (platformPrice: number | null) => {
     {
       key: 'owner', header: t('business'),
       cell: (row) => (
-        <div className="min-w-0">
-          <p className="truncate font-medium">{row.ownerName}</p>
-          <div className="text-label sm:hidden"><StatusDot tone={row.assistantEnabled ? 'success' : 'danger'} label={t(row.assistantEnabled ? 'assistantOn' : 'assistantOff')} /></div>
-        </div>
+        <NameCell name={row.ownerName} ownerId={row.ownerId} />
       ),
     },
     { key: 'price', header: t('ownPrice'), align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{priceText_(row)}</span> },

@@ -2,6 +2,8 @@ import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button, RecordNumber, Section, StatusDot } from '@mungini/ui-web';
 import PostAdminSidebar from '@/components/posts/PostAdminSidebar';
+import PostTabs from '@/components/entityTabs/PostTabs';
+import MoveToTrash from '@/components/trash/MoveToTrash';
 import PostReviewBody from '@/components/posts/PostReviewBody';
 import { usePostDetailPage } from '@/hooks/posts/usePostDetailPage';
 import { postTone } from '@/hooks/posts/usePostQueue';
@@ -16,13 +18,14 @@ export default function PostDetailView() {
       <Section
         title={page.title || t('title')}
         description={post ? review.labels.kind(post.listingType) : undefined}
-        actions={post ? <div className="flex flex-wrap items-center gap-2"><RecordNumber value={post.recordNumber} /><StatusDot tone={postTone(post.status)} label={review.labels.status(post.status)} /></div> : undefined}
+        actions={post ? <div className="flex flex-wrap items-center gap-2"><RecordNumber value={post.recordNumber} /><StatusDot tone={postTone(post.status)} label={review.labels.status(post.status)} /><MoveToTrash kind="post" id={post.id} name={page.title} backTo="/posts" /></div> : undefined}
       >
         {review.notice ? <p role="status" className="text-label text-muted-foreground">{review.notice}</p> : null}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2"><PostReviewBody view={review} /></div>
           <PostAdminSidebar page={page} />
         </div>
+        {post ? <PostTabs postId={post.id} /> : null}
       </Section>
     </div>
   );

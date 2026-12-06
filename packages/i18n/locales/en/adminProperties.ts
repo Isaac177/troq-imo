@@ -1,4 +1,5 @@
 export const adminProperties = {
+  recordNumber: 'Number',
   title: 'Properties',
   subtitle: 'Listings across the city, with moderation actions.',
   search: 'Search property, owner or address',

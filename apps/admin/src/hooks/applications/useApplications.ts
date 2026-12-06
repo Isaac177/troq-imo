@@ -132,6 +132,8 @@ export const useApplications = () => {
       title: t('applicationsTitle'),
       subtitle: t('applicationsSubtitle'),
       application: t('application'),
+      owner: t('ownerName'),
+      recordNumber: t('recordNumber'),
       status: t('status'),
       submitted: t('submitted'),
       search: t('search'),

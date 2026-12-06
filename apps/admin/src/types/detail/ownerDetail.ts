@@ -1,0 +1,33 @@
+export type OwnerRecord = {
+  id: string;
+  cityId: string;
+  displayName: string;
+  kind: string;
+  status: string;
+  recordNumber: string;
+  createdAt: string;
+  guestContactPhone: string | null;
+  guestContactEmail: string | null;
+  whatsappNumber: string | null;
+  logoUpdatedAt: string | null;
+  deletedAt: string | null;
+  deletedBy: string | null;
+  deletionReason: string | null;
+  deletedFromStatus: string | null;
+  lastActiveAt: string | null;
+  plan: { name: string; status: string; endsAt: string | null } | null;
+  trust: { verificationLevel: string; strikes: number; limitedUntil: string | null; responseRate: number | null; responseSample: number | null } | null;
+  figures: {
+    activeMembers: number;
+    properties: number;
+    posts: number;
+    livePosts: number;
+    reservations: number;
+    followers: number;
+    views: number;
+    favourites: number;
+    assistantCredits: number;
+    commissionBalance: number | null;
+    commissionRateBps: number | null;
+  };
+};

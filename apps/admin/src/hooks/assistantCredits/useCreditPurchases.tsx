@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, cn, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { statusToneFor } from '@mungini/theme/tones';
@@ -7,6 +7,7 @@ import { useAssistantCreditLabels } from '@/hooks/assistantCredits/useAssistantC
 import { listPaymentPurchases } from '@/services/assistantCredits/payments.api';
 import type { AssistantPurchase } from '@/types/assistantCredits/assistantCredits';
 import type { PaymentFilters } from '@/types/assistantCredits/payments';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 const STATUSES = ['PENDING', 'COMPLETED', 'FAILED', 'CANCELLED'];
@@ -54,23 +55,29 @@ export const useCreditPurchases = (filters: PaymentFilters, timezone: string, re
   const money = (value: number) => formatCdf(value, labels.language, 0);
   const number = createNumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
 
+  const cell = 'py-1.5 whitespace-nowrap';
   const columns: TableColumn<AssistantPurchase>[] = [
+    { key: 'record', header: t('number'), className: cell, cell: (row) => <RecordNumber value={row.recordNumber} /> },
     {
       key: 'owner',
       header: t('owner'),
+      className: cn(cell, 'max-w-[160px] truncate'),
       cell: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium">{row.ownerName}</p>
-          <p className="truncate text-label text-muted-foreground">{labels.provider(row.provider)} - {row.phone}</p>
-          <RecordNumber value={row.recordNumber} />
-          <div className="text-label sm:hidden"><StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} /></div>
+          <NameCell name={row.ownerName} ownerId={row.ownerId} />
+          <span className="block text-label text-muted-foreground sm:hidden">{labels.provider(row.provider)} {row.phone}</span>
         </div>
       ),
     },
-    { key: 'credits', header: t('credits'), align: 'right', cell: (row) => <span className="tabular-nums">{number.format(row.credits)}</span> },
-    { key: 'amount', header: t('amount'), align: 'right', hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{money(row.amountCdf)}</span> },
-    { key: 'status', header: t('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} /> },
-    { key: 'date', header: t('requestedOn'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
+    { key: 'provider', header: t('provider'), hideBelow: 'sm', className: cell, cell: (row) => labels.provider(row.provider) },
+    { key: 'phone', header: t('phone'), hideBelow: 'md', className: cell, cell: (row) => <span className="tabular-nums">{row.phone}</span> },
+    { key: 'credits', header: t('credits'), align: 'right', className: cell, cell: (row) => <span className="tabular-nums">{number.format(row.credits)}</span> },
+    { key: 'amount', header: t('amount'), align: 'right', hideBelow: 'sm', className: cell, cell: (row) => <span className="tabular-nums">{money(row.amountCdf)}</span> },
+    { key: 'status', header: t('status'), className: cell, cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} /> },
+    { key: 'reference', header: t('reference'), hideBelow: 'lg', className: cn(cell, 'max-w-[140px] truncate font-mono text-label'), cell: (row) => row.paymentRef ?? '' },
+    { key: 'reason', header: t('reason'), hideBelow: 'lg', className: cn(cell, 'max-w-[160px] truncate text-label text-muted-foreground'), cell: (row) => (row.reason ? labels.reason(row.reason) : '') },
+    { key: 'date', header: t('requestedOn'), hideBelow: 'md', className: cell, cell: (row) => <span className="tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
+    { key: 'settled', header: t('decidedOn'), hideBelow: 'lg', className: cell, cell: (row) => <span className="tabular-nums">{row.decidedAt ? formatDateTime(row.decidedAt, timezone) : ''}</span> },
   ];
 
   return {

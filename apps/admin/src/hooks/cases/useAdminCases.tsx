@@ -8,6 +8,7 @@ import { RecordNumber, useDebouncedValue, type TableColumn, StatusDot } from '@m
 import { formatCdf, formatDateTime } from '@mungini/utils';
 import { listCities, listCases } from '@/services/cases/cases.api';
 import type { AdminCase } from '@/types/cases/cases';
+import NameCell from '@/components/table/NameCell';
 
 const PAGE_SIZE = 10;
 
@@ -73,7 +74,7 @@ export const useAdminCases = () => {
       cell: (row) => (
         <div className="min-w-0">
           <p className={cn(textTones.identity, 'truncate font-medium')}>{translate(`types.${row.caseType}`)}</p>
-          <p className="truncate text-label text-muted-foreground">{row.operatorName}{row.reservationRecordNumber ? ` · ${row.reservationRecordNumber}` : ''}</p>
+          <NameCell name={row.operatorName} ownerId={row.operatorId} className="text-label font-normal text-muted-foreground" />
           <RecordNumber value={row.recordNumber} />
           <p className="truncate text-label text-muted-foreground sm:hidden">{translate(`states.${row.state}`)}</p>
         </div>

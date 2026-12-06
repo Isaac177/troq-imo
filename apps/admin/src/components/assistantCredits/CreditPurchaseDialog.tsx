@@ -1,6 +1,7 @@
 import { Button, Dialog, RecordNumber, cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import type { CreditPurchasesView } from '@/hooks/assistantCredits/useCreditPurchases';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { view: CreditPurchasesView };
 
@@ -20,7 +21,7 @@ export default function CreditPurchaseDialog({ view }: Props) {
     >
       {purchase ? (
         <div className="flex flex-col gap-3">
-          <RecordNumber value={purchase.recordNumber} />
+          <div className="flex flex-wrap items-center justify-between gap-2"><NameCell name={purchase.ownerName} ownerId={purchase.ownerId} /><RecordNumber value={purchase.recordNumber} /></div>
           <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div><dt className="text-label text-muted-foreground">{t('amount')}</dt><dd className={cn('text-title tabular-nums', textTones.positive)}>{view.selectedAmount}</dd></div>
             <div><dt className="text-label text-muted-foreground">{t('provider')}</dt><dd className="text-body text-foreground">{view.labels.provider(purchase.provider)}</dd></div>

@@ -1,15 +1,25 @@
+mod batch;
+mod directory;
 mod handler;
 mod messages;
 mod service;
 mod types;
 
 use axum::extract::DefaultBodyLimit;
-use axum::routing::put;
+use axum::routing::{get, put};
 use axum::Router;
 use kernel::KernelState;
 use utoipa::OpenApi;
 
+pub use batch::{owner_logos, user_avatars};
 pub use service::{owner_logo_url, url, user_avatar_url};
+
+pub fn admin_routes<S>() -> Router<S>
+where
+    S: KernelState + Clone + Send + Sync + 'static,
+{
+    Router::new().route("/profile-images", get(directory::directory::<S>))
+}
 
 const BODY_LIMIT: usize = 3 * 1024 * 1024;
 
@@ -33,8 +43,8 @@ where
 
 #[derive(OpenApi)]
 #[openapi(
-    paths(handler::set_avatar, handler::remove_avatar, handler::set_logo, handler::remove_logo),
-    components(schemas(types::SetImageInput, types::ImageView))
+    paths(handler::set_avatar, handler::remove_avatar, handler::set_logo, handler::remove_logo, directory::directory),
+    components(schemas(types::SetImageInput, types::ImageView, directory::DirectoryView))
 )]
 struct Doc;
 

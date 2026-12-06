@@ -7,6 +7,7 @@ import CreditLedger from '@/components/credits/CreditLedger';
 import CommissionRateDialog from '@/components/credits/CommissionRateDialog';
 import CommissionRateHistory from '@/components/credits/CommissionRateHistory';
 import { useCreditDetail } from '@/hooks/credits/useCreditDetail';
+import NameCell from '@/components/table/NameCell';
 
 type Props = { ownerId: string | null; ownerName: string; onClose: () => void; onChanged: () => void };
 
@@ -28,6 +29,7 @@ export default function CreditDetailDrawer({ ownerId, ownerName, onClose, onChan
         {view.notice ? <p role="status" className="text-label text-muted-foreground">{view.notice}</p> : null}
         {item ? (
           <div className="flex flex-col gap-4">
+            <NameCell name={ownerName} ownerId={ownerId} />
             <dl className="grid grid-cols-1 gap-3 text-body sm:grid-cols-2">
               <div>
                 <dt className="text-label text-muted-foreground">{view.labels.balance}</dt>
