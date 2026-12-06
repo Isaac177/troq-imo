@@ -43,6 +43,7 @@ export default function TasksView() {
             ariaLabel={view.labels.title}
             loading={view.loading}
             error={view.error}
+            onRowClick={(row) => view.openDetail(row.id)}
             emptyState={<EmptyState title={view.labels.empty} description={view.labels.emptyHint} />}
           />
         )}

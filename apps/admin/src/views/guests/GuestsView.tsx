@@ -1,7 +1,7 @@
 import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Search } from 'lucide-react';
-import { Dialog, EmptyState, Input, PagedTable, Section, Select, type TableColumn } from '@mungini/ui-web';
+import { EmptyState, Input, PagedTable, Section, Select, type TableColumn } from '@mungini/ui-web';
 import { useGuests } from '@/hooks/guests/useGuests';
 import type { GuestItem } from '@/services/admin/admin.api';
 
@@ -77,38 +77,11 @@ export default function GuestsView() {
           onPageChange={view.setPage}
           ariaLabel={view.labels.title}
           loading={view.loading}
-          onRowClick={(row) => void view.open(row)}
+          onRowClick={view.openDetail}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
       </Section>
 
-      <Dialog
-        open={view.selected !== null}
-        onOpenChange={(open) => (open ? undefined : view.close())}
-        title={view.selected?.fullName || view.selected?.userId || ''}
-        description={view.selected?.contactEmail || view.selected?.contactPhone || ''}
-      >
-        {view.selected ? (
-          <dl className="grid grid-cols-2 gap-3 text-body">
-            <div>
-              <dt className="text-label text-muted-foreground">{view.labels.bookings}</dt>
-              <dd className={cn(textTones.count, 'tabular-nums')}><Num value={view.selected.bookings} /></dd>
-            </div>
-            <div>
-              <dt className="text-label text-muted-foreground">{view.labels.active}</dt>
-              <dd className="tabular-nums"><Num value={view.selected.activeBookings} /></dd>
-            </div>
-            <div>
-              <dt className="text-label text-muted-foreground">{view.labels.cancelled}</dt>
-              <dd className="tabular-nums"><Num value={view.selected.cancelledBookings} /></dd>
-            </div>
-            <div>
-              <dt className="text-label text-muted-foreground">{view.labels.spent}</dt>
-              <dd className={cn(textTones.count, 'tabular-nums')}>{view.selected.totalSpent}</dd>
-            </div>
-          </dl>
-        ) : null}
-      </Dialog>
     </>
   );
 }

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { formatDay } from '@mungini/ui-web';
 import { trustOwnerColumns } from './trustOwnerColumns';
@@ -15,11 +16,20 @@ export const useAdminSellerTrust = () => {
   const french = i18n.language.startsWith('fr');
   const [refreshToken, setRefreshToken] = useState(0);
   const refresh = () => setRefreshToken((value) => value + 1);
+  const navigate = useNavigate();
+  const location = useLocation();
   const list = useTrustOwnerList(refreshToken);
   const [selected, setSelected] = useState<TrustOwner | null>(null);
   const detail = useTrustDetail(selected?.ownerId ?? null, refreshToken);
   const actions = useTrustActions({ ownerId: selected?.ownerId ?? null, summary: detail.summary, onChanged: refresh });
   const forbidden = isFailureCode(list.error);
+
+  useEffect(() => {
+    const manage = (location.state as { manage?: TrustOwner } | null)?.manage;
+    if (!manage) return;
+    navigate(location.pathname, { replace: true, state: null });
+    setSelected(manage);
+  }, [location.state]);
 
   return {
     ...list,
@@ -27,7 +37,8 @@ export const useAdminSellerTrust = () => {
     error: forbidden || !list.error ? null : translate('errors.generic'),
     columns: trustOwnerColumns(translate),
     selected,
-    select: setSelected,
+    select: (row: TrustOwner) => navigate(`/seller-trust/${row.ownerId}`),
+    manage: setSelected,
     closeDetail: () => setSelected(null),
     detail,
     actions,

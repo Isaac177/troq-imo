@@ -37,6 +37,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/owner-applications/:application_id", get(handlers::admin_detail::<S>))
         .route("/owner-applications/:application_id/decision", post(handlers::admin_decide::<S>))
         .route("/owner-applications/:application_id/documents/:document_id/review", post(handlers::admin_review_document::<S>))
+        .route("/owner-applications/:application_id/overview", get(super::application_detail::handlers::get::<S>))
+        .route("/owner-applications/:application_id/sections/:key", get(super::application_detail::handlers::section::<S>))
         .route("/owners", get(handlers::admin_owners::<S>))
         .route("/owners/:owner_id/status", post(handlers::admin_owner_status::<S>))
         .route("/owners/:owner_id/overview", get(super::detail::handlers::get::<S>))
@@ -50,7 +52,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
         handlers::add_document, handlers::remove_document, handlers::admin_list, handlers::admin_detail,
         handlers::admin_decide, handlers::admin_review_document, handlers::admin_owners, handlers::admin_owner_status,
         handlers::become_owner,
-        super::detail::handlers::get, super::detail::handlers::section
+        super::detail::handlers::get, super::detail::handlers::section,
+        super::application_detail::handlers::get, super::application_detail::handlers::section
     ),
     components(schemas(
         ApplicationInput, ApplicationView, ApplicationFilter, AddDocumentInput, OwnerDocumentView,

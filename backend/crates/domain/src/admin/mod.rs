@@ -20,6 +20,7 @@ mod dashboard_owners;
 mod dashboard_queries;
 mod dashboard_types;
 mod guest_bookings;
+mod guest_detail;
 mod guest_handlers;
 mod guests;
 mod handlers;
@@ -56,6 +57,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
     Router::new()
         .route("/guests", get(guest_handlers::list::<S>))
         .route("/guests/:user_id", get(guest_handlers::detail::<S>))
+        .route("/guests/:user_id/overview", get(guest_detail::handlers::get::<S>))
+        .route("/guests/:user_id/sections/:key", get(guest_detail::handlers::section::<S>))
         .route("/guests/:userId/bookings", get(handlers::guest_bookings::<S>))
         .route("/dashboard", get(dashboard_handler::summary::<S>))
         .route("/reports/summary", get(platform_report::summary::<S>))
@@ -67,7 +70,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 }
 
 #[derive(OpenApi)]
-#[openapi(paths(platform_report::summary, handlers::guest_bookings, guest_handlers::list, guest_handlers::detail, dashboard_handler::summary, dashboard_handler::owners, dashboard_handler::owner_summary, reservation_handlers::list, reservation_handlers::summary, reservation_handlers::export, reservation_detail_handler::get, report_handler::summary), components(schemas(GuestBooking, GuestItem, CityFigures, DashboardDay, DashboardFigures, DashboardSummary, dashboard_owners::OwnerFigures, ReservationRow, ReservationSummary, report_types::AnalyticsSummary)))]
+#[openapi(paths(platform_report::summary, handlers::guest_bookings, guest_handlers::list, guest_handlers::detail, guest_detail::handlers::get, guest_detail::handlers::section, dashboard_handler::summary, dashboard_handler::owners, dashboard_handler::owner_summary, reservation_handlers::list, reservation_handlers::summary, reservation_handlers::export, reservation_detail_handler::get, report_handler::summary), components(schemas(GuestBooking, GuestItem, CityFigures, DashboardDay, DashboardFigures, DashboardSummary, dashboard_owners::OwnerFigures, ReservationRow, ReservationSummary, report_types::AnalyticsSummary)))]
 struct Doc;
 
 pub fn openapi() -> utoipa::openapi::OpenApi {

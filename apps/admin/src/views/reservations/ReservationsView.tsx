@@ -1,6 +1,5 @@
 import { Download, Search } from 'lucide-react';
 import { Button, EmptyState, Input, PagedTable, Section, Select } from '@mungini/ui-web';
-import ReservationDetails from '@/components/reservations/ReservationDetails';
 import { useReservations } from '@/hooks/reservations/useReservations';
 
 export default function ReservationsView() {
@@ -42,11 +41,10 @@ export default function ReservationsView() {
           onPageChange={view.setPage}
           ariaLabel={view.labels.title}
           loading={view.loading}
-          onRowClick={(row) => view.setSelected(row.id)}
+          onRowClick={(row) => view.openDetail(row.id)}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
       </Section>
-      <ReservationDetails id={view.selected} onClose={() => view.setSelected(null)} />
     </>
   );
 }

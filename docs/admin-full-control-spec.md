@@ -231,4 +231,33 @@ Each step ends with: seeds so the page is not empty, i18n en and fr, `bunx tsc` 
 
 Built: migration 00145 (activity_sessions, activity_events, activity_daily, activity_daily_search, activity_settings, activity_rollup_day), public batched ingestion POST /api/public/activity/events (50 events per batch, 300 per device per minute), hourly summarise and prune triggered by ingestion, admin endpoints under /api/admin/insights (visitors, live, search, favourites, sessions, retention, maintenance), web and mobile senders through the shared tracker in packages/session, Insights sidebar group with four pages, user activity sections (timeline, screens, search terms, visits) and post activity events. Anonymous history joins an account through devices.user_id, set when the device is linked at login. Seed: seeds/activity/01-activity-events.sql.
 
-Not built: activity sections on property and owner detail pages, search result counts from the web (the web search page does not report a result count yet), summarised terms older than the retention window beyond the top 20.
+Not built: summarised terms older than the retention window beyond the top 20. The other gaps are listed under Leftover from the refactoring.
+
+## Detail pages status
+
+Built (work order items 4 to 8): Owners, Users, Properties, Posts, Applications, Guests, Seller trust, Reservations, Cases, Claims, Reviews, Tasks. Each has a backend overview and sections module, a frontend detail page on the shared record detail framework, list rows that open the page, and en and fr text. Cases and claims keep their decision drawers behind a Manage button that needs `properties.moderate`. Code values (case type, task type, priority, role, party) are translated through the `code` column kind and the `codes` list in each namespace. Seeds for the stay pages are in seeds/reservations/11-detail-coverage.sql.
+
+## Leftover from the refactoring
+
+To be added later.
+
+Work order items not started:
+- 9. Money pages.
+- 10. Messaging pages.
+- 11. Catalog and rules pages.
+- 12. Audit log, Authentication events, Sessions.
+- 13. New system items: site settings, cities, notification templates, media library, health.
+- 14. Cross cutting: bulk actions, export, global search, notes, tags, Active/Archived/Deleted filter, owner soft-delete UI, audit read endpoint and Activity tab.
+- Content pages.
+
+Gaps in what is built:
+- Property and owner detail pages have no activity sections.
+- Applications tab has no document preview.
+- Web search events send no result count.
+- User activity timeline shows raw event kind codes.
+- Demo seeds are missing for the application, guest, seller trust and activity detail tabs.
+
+Not verified:
+- Rust is uncompiled for the stay_detail, activity, application, guest and trust modules.
+- No page was viewed in a browser and no 375px check was done in English and French.
+- `bun run generate` is needed for the new endpoints.

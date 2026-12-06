@@ -1,21 +1,21 @@
 import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays, TrendingUp, Trash2, Eraser, MonitorSmartphone, Radio, Search, Heart } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
-import ApplicationsView from '@/views/applications/ApplicationsView';
+import ApplicationRoutes from '@/views/applications/ApplicationRoutes';
 import OwnerRoutes from '@/views/owners/OwnerRoutes';
 import UserRoutes from '@/views/users/UserRoutes';
-import GuestsView from '@/views/guests/GuestsView';
-import ReservationsView from '@/views/reservations/ReservationsView';
+import GuestRoutes from '@/views/guests/GuestRoutes';
+import ReservationRoutes from '@/views/reservations/ReservationRoutes';
 import CalendarView from '@/views/calendar/CalendarView';
-import ReviewsView from '@/views/reviews/ReviewsView';
-import CasesView from '@/views/cases/CasesView';
+import ReviewRoutes from '@/views/reviews/ReviewRoutes';
+import CaseRoutes from '@/views/cases/CaseRoutes';
 import ListingReviewsView from '@/views/listings/ListingReviewsView';
-import ClaimsView from '@/views/claims/ClaimsView';
+import ClaimRoutes from '@/views/claims/ClaimRoutes';
 import PropertyRoutes from '@/views/properties/PropertyRoutes';
 import ChatView from '@/views/chat/ChatView';
 import ChatReportsView from '@/views/chat/ChatReportsView';
 import NotificationsView from '@/views/notifications/NotificationsView';
-import TasksView from '@/views/tasks/TasksView';
+import TaskRoutes from '@/views/tasks/TaskRoutes';
 import CreditsView from '@/views/credits/CreditsView';
 import AmenitiesView from '@/views/amenities/AmenitiesView';
 import CatalogView from '@/views/catalog/CatalogView';
@@ -25,7 +25,7 @@ import PropertyTypesView from '@/views/propertyTypes/PropertyTypesView';
 import DocumentTypesView from '@/views/documentTypes/DocumentTypesView';
 import ReportReasonsView from '@/views/reportReasons/ReportReasonsView';
 import SearchRankingView from '@/views/searchRanking/SearchRankingView';
-import SellerTrustView from '@/views/sellerTrust/SellerTrustView';
+import TrustRoutes from '@/views/sellerTrust/TrustRoutes';
 import ModerationSettingsView from '@/views/moderationSettings/ModerationSettingsView';
 import LocationsView from '@/views/locations/LocationsView';
 import OptionSetRoutes from '@/views/optionSets/OptionSetRoutes';
@@ -114,7 +114,7 @@ export const moduleRegistry: ModuleDefinition[] = [
   },
   {
     id: 'applications',
-    component: ApplicationsView,
+    component: ApplicationRoutes,
     labelKey: 'navApplications',
     section: 'sectionOperations',
     route: '/applications',
@@ -147,7 +147,7 @@ export const moduleRegistry: ModuleDefinition[] = [
   },
   {
     id: 'guests', requires: 'stays',
-    component: GuestsView,
+    component: GuestRoutes,
     labelKey: 'navGuests',
     section: 'sectionOperations',
     route: '/guests',
@@ -160,12 +160,12 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.moderate',
   },
   {
-    id: 'reservations', requires: 'stays', component: ReservationsView, labelKey: 'navReservations',
+    id: 'reservations', requires: 'stays', component: ReservationRoutes, labelKey: 'navReservations',
     section: 'sectionOperations', route: '/reservations', icon: CalendarDays,
     permission: 'properties.moderate',
   },
   {
-    id: 'tasks', requires: 'stays', component: TasksView, labelKey: 'navTasks',
+    id: 'tasks', requires: 'stays', component: TaskRoutes, labelKey: 'navTasks',
     section: 'sectionOperations', route: '/tasks', icon: ListChecks,
     permission: 'properties.moderate',
   },
@@ -240,17 +240,17 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'promotions.write',
   },
   {
-    id: 'sellerTrust', component: SellerTrustView, labelKey: 'navSellerTrust',
+    id: 'sellerTrust', component: TrustRoutes, labelKey: 'navSellerTrust',
     section: 'sectionOperations', route: '/seller-trust', icon: UserCheck,
     permission: 'trust.manage',
   },
   {
-    id: 'reviews', requires: 'stays', component: ReviewsView, labelKey: 'navReviews',
+    id: 'reviews', requires: 'stays', component: ReviewRoutes, labelKey: 'navReviews',
     section: 'sectionOperations', route: '/reviews', icon: Star,
     permission: 'reviews.moderate',
   },
   {
-    id: 'cases', requires: 'stays', component: CasesView, labelKey: 'navCases',
+    id: 'cases', requires: 'stays', component: CaseRoutes, labelKey: 'navCases',
     section: 'sectionOperations', route: '/cases', icon: FolderOpen,
     permission: 'properties.moderate',
   },
@@ -260,7 +260,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.moderate',
   },
   {
-    id: 'claims', requires: 'stays', component: ClaimsView, labelKey: 'navClaims',
+    id: 'claims', requires: 'stays', component: ClaimRoutes, labelKey: 'navClaims',
     section: 'sectionOperations', route: '/claims', icon: ShieldAlert,
     permission: 'properties.moderate',
   },

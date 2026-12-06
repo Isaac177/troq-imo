@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useDebouncedValue } from '@mungini/ui-web';
@@ -10,6 +11,8 @@ export const useApplications = () => {
   const { t } = useTranslation('admin');
   const translate = t as unknown as (key: string) => string;
   const { client } = useSession();
+  const navigate = useNavigate();
+  const location = useLocation();
   const api = useMemo(() => adminApi(client), [client]);
   const [status, setStatus] = useState('PENDING_REVIEW');
   const [search, setSearch] = useState('');
@@ -69,6 +72,14 @@ export const useApplications = () => {
   };
 
   const close = () => setSelected(null);
+  const openDetail = (row: AdminApplicationView) => navigate(`/applications/${row.id}`);
+
+  useEffect(() => {
+    const id = (location.state as { review?: string } | null)?.review;
+    if (!id) return;
+    navigate(location.pathname, { replace: true, state: null });
+    void open({ id } as AdminApplicationView);
+  }, [location.state]);
 
   const decide = async () => {
     if (!selected || !decision || !reason) return;
@@ -116,6 +127,7 @@ export const useApplications = () => {
     error,
     selected,
     open,
+    openDetail,
     close,
     decision,
     setDecision,

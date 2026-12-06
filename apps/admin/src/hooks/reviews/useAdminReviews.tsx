@@ -2,6 +2,7 @@ import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { Button, useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
@@ -28,6 +29,7 @@ export const useAdminReviews = () => {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [target, setTarget] = useState<AdminReview | null>(null);
+  const navigate = useNavigate();
   const [decision, setDecision] = useState('APPROVED');
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
@@ -114,13 +116,14 @@ export const useAdminReviews = () => {
     { key: 'rating', header: translate('rating'), cell: (row) => <span className="tabular-nums font-medium"><Num value={row.rating} /> / 5</span> },
     { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={translate(`statuses.${row.status}`)} /> },
     { key: 'date', header: translate('date'), hideBelow: 'sm', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
-    { key: 'actions', header: '', align: 'right', cell: (row) => <Button size="sm" variant="outline" onClick={() => open(row)}>{translate('moderate')}</Button> },
+    { key: 'actions', header: '', align: 'right', cell: (row) => <Button size="sm" variant="outline" onClick={(event) => { event.stopPropagation(); open(row); }}>{translate('moderate')}</Button> },
   ];
 
   return {
     search, setSearch, status, setStatus, rating, setRating,
     page, setPage, pageSize: PAGE_SIZE, rows, total, loading, error, notice, columns,
     target, setTarget, decision, setDecision, reason, setReason, busy, formError, submit, open,
+    openDetail: (id: string) => navigate(`/reviews/${id}`),
     selectedComment: target?.comment ?? '',
     selectedReply: target?.operatorReply ?? '',
     statusOptions: [

@@ -36,7 +36,7 @@ export default function ReviewsView() {
           onPageChange={view.setPage}
           ariaLabel={view.labels.title}
           loading={view.loading}
-          onRowClick={(row) => view.open(row)}
+          onRowClick={(row) => view.openDetail(row.id)}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
       </Section>

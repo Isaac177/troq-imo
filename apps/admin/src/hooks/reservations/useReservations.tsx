@@ -1,5 +1,6 @@
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useDebouncedValue, type TableColumn, RecordNumber, StatusDot } from '@mungini/ui-web';
@@ -18,7 +19,8 @@ export const useReservations = () => {
   const { client, city } = useSession();
   const [search, setSearch] = useState('');
   const [state, setState] = useState('all');
-  const [selected, setSelected] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const openDetail = (id: string) => navigate(`/reservations/${id}`);
   const term = useDebouncedValue(search, 250);
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<ReservationRow[]>([]);
@@ -107,7 +109,7 @@ export const useReservations = () => {
 
   return {
     labels, columns, search, setSearch, state, setState, stateOptions, statusLabel: tr('status'),
-    selected, setSelected, page, setPage, pageSize, rows, total, loading, error,
+    openDetail, page, setPage, pageSize, rows, total, loading, error,
     exporting, exportError, notice, exportReservations,
   };
 };

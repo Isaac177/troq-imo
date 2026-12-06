@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { useDebouncedValue } from '@mungini/ui-web';
@@ -9,6 +10,7 @@ const PAGE_SIZE = 10;
 export const useGuests = () => {
   const { t } = useTranslation('admin');
   const { client } = useSession();
+  const navigate = useNavigate();
   const api = useMemo(() => adminApi(client), [client]);
   const [search, setSearch] = useState('');
   const term = useDebouncedValue(search, 250);
@@ -18,7 +20,6 @@ export const useGuests = () => {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selected, setSelected] = useState<GuestItem | null>(null);
 
   useEffect(() => {
     setPage(1);
@@ -43,14 +44,7 @@ export const useGuests = () => {
     };
   }, [api, term, flag, page, t]);
 
-  const open = async (row: GuestItem) => {
-    const result = await api.guest(row.userId);
-    if (result.error) {
-      setError(t('error'));
-      return;
-    }
-    setSelected(result.data);
-  };
+  const openDetail = (row: GuestItem) => navigate(`/guests/${row.userId}`);
 
   return {
     search,
@@ -64,9 +58,7 @@ export const useGuests = () => {
     total,
     loading,
     error,
-    selected,
-    open,
-    close: () => setSelected(null),
+    openDetail,
     labels: {
       title: t('guestsTitle'),
       subtitle: t('guestsSubtitle'),

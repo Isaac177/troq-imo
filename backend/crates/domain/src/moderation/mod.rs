@@ -12,6 +12,7 @@ mod service;
 mod settings_handler;
 mod settings_service;
 pub mod settings_types;
+mod trust_detail;
 mod trust_handler;
 mod trust_list;
 pub mod trust_list_types;
@@ -43,6 +44,8 @@ where
     Router::new()
         .route("/trust/owners", get(trust_list::list::<S>))
         .route("/trust/owners/:owner_id", get(trust_handler::get::<S>))
+        .route("/trust/owners/:owner_id/overview", get(trust_detail::handlers::get::<S>))
+        .route("/trust/owners/:owner_id/sections/:key", get(trust_detail::handlers::section::<S>))
         .route("/trust/owners/:owner_id/events", get(trust_handler::events::<S>))
         .route("/trust/owners/:owner_id/verification", post(trust_handler::verification::<S>))
         .route("/trust/owners/:owner_id/strikes", post(trust_handler::strike_add::<S>))
@@ -57,7 +60,7 @@ where
 #[derive(OpenApi)]
 #[openapi(
     paths(
-        trust_handler::get, trust_handler::events, trust_handler::verification, trust_handler::strike_add,
+        trust_handler::get, trust_detail::handlers::get, trust_detail::handlers::section, trust_handler::events, trust_handler::verification, trust_handler::strike_add,
         trust_handler::strike_revoke, trust_handler::limit, trust_handler::reasons, trust_list::list,
         settings_handler::list, settings_handler::update,
         reasons_handler::list, reasons_handler::create, reasons_handler::update

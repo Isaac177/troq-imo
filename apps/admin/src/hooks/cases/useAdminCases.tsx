@@ -2,6 +2,7 @@ import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { RecordNumber, useDebouncedValue, type TableColumn, StatusDot } from '@mungini/ui-web';
@@ -28,6 +29,12 @@ export const useAdminCases = () => {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const location = useLocation();
+  useEffect(() => {
+    const open = (location.state as { open?: string } | null)?.open;
+    if (open) { setSelected(open); navigate(location.pathname, { replace: true, state: null }); }
+  }, [location, navigate]);
   const [timezone, setTimezone] = useState('UTC');
   const [refreshToken, setRefreshToken] = useState(0);
 
@@ -89,6 +96,7 @@ export const useAdminCases = () => {
     search, setSearch, state, setState, caseType, setCaseType, overdue, setOverdue,
     page, setPage, pageSize: PAGE_SIZE, rows, total, loading, error, notice, columns,
     selected, setSelected,
+    openDetail: (id: string) => navigate(`/cases/${id}`),
     onChanged: () => setRefreshToken((value) => value + 1),
     stateOptions: [
       { value: 'all', label: translate('allStates') },

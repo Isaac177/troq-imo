@@ -44,7 +44,7 @@ export default function ClaimsView() {
             onPageChange={view.setPage}
             ariaLabel={view.labels.title}
             loading={view.loading}
-            onRowClick={(row) => view.setSelected(row.caseId)}
+            onRowClick={(row) => view.openDetail(row.caseId)}
             emptyState={<EmptyState title={view.labels.empty} />}
           />
         </Section>

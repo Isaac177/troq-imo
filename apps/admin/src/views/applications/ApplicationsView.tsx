@@ -59,7 +59,7 @@ export default function ApplicationsView() {
           onPageChange={view.setPage}
           ariaLabel={view.labels.title}
           loading={view.loading}
-          onRowClick={(row) => void view.open(row)}
+          onRowClick={view.openDetail}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
         <BulkLayer layer={bulk.layer} />

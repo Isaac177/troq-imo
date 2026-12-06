@@ -51,6 +51,7 @@ reservations/07-reservation-history.sql
 reservations/08-charged-cancellation.sql
 reservations/09-discounted-trip.sql
 reservations/10-message-read-markers.sql
+reservations/11-detail-coverage.sql
 inventory/05-assignments-feeds.sql
 reviews/01-reviews-goma.sql
 reviews/02-reviews-kin.sql

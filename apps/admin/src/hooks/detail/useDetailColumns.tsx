@@ -4,7 +4,7 @@ import { formatCdf, formatDateTime, formatIsoDay } from '@mungini/utils';
 import NameCell from '@/components/table/NameCell';
 import type { ColumnDef, DetailRow } from '@/types/detail/detail';
 
-type Labels = { header: (key: string) => string; status: (code: string) => string; yes: string; no: string; language: string; timezone: string };
+type Labels = { header: (key: string) => string; status: (code: string) => string; code?: (code: string) => string; yes: string; no: string; language: string; timezone: string };
 
 const cell = 'py-1.5 whitespace-nowrap';
 const text = (value: unknown) => (value === null || value === undefined ? '' : String(value));
@@ -19,6 +19,7 @@ const render = (def: ColumnDef, row: DetailRow, labels: Labels) => {
     case 'number': return <span className="tabular-nums"><Num value={Number(value)} /></span>;
     case 'percent': return <span className="tabular-nums">{Math.round(Number(value) * 100)}%</span>;
     case 'bps': return <span className="tabular-nums">{(Number(value) / 100).toFixed(2)}%</span>;
+    case 'code': return <span>{labels.code ? labels.code(String(value)) : String(value)}</span>;
     case 'bool': return <span>{value ? labels.yes : labels.no}</span>;
     case 'status': return <StatusDot tone={statusToneFor(String(value))} label={labels.status(String(value))} />;
     case 'record': return <RecordNumber value={String(value)} />;

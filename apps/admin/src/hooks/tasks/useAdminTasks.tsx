@@ -1,5 +1,6 @@
 import { cn } from '@mungini/ui-web';
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { textTones, type StatusTone } from '@mungini/theme/tones';
@@ -23,6 +24,7 @@ const actionsFor = (state: string): TaskAction[] => {
 };
 
 export const useAdminTasks = () => {
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation('adminTasks');
   const translate = t as unknown as (key: string, options?: Record<string, unknown>) => string;
   const { client, city } = useSession();
@@ -252,6 +254,7 @@ export const useAdminTasks = () => {
     search, setSearch, state, setState, taskType, setTaskType, priority, setPriority, ownerId, changeOwner, propertyId, setPropertyId, assignee, setAssignee,
     page, setPage, pageSize: PAGE_SIZE, rows, total, loading, error, forbidden, notice, actionError, columns,
     openCreate,
+    openDetail: (id: string) => navigate(`/tasks/${id}`),
     ownerOptions: [{ value: 'all', label: translate('allOwners') }, ...owners.map((owner) => ({ value: owner.id, label: ownerName(owner) }))],
     propertyOptions: [{ value: 'all', label: translate('allProperties') }, ...propertyOptions.map((property) => ({ value: property.id, label: propertyName(property) }))],
     stateOptions: [{ value: 'all', label: translate('allStates') }, ...TASK_STATES.map((value) => ({ value, label: label('states', value) }))],

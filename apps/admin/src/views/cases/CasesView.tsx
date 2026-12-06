@@ -38,7 +38,7 @@ export default function CasesView() {
           onPageChange={view.setPage}
           ariaLabel={view.labels.title}
           loading={view.loading}
-          onRowClick={(row) => view.setSelected(row.id)}
+          onRowClick={(row) => view.openDetail(row.id)}
           emptyState={<EmptyState title={view.labels.empty} />}
         />
       </Section>

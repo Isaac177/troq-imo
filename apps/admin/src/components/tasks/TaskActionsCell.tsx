@@ -15,7 +15,7 @@ const icons: Record<TaskAction, ReactNode> = { START: <Play />, COMPLETE: <Check
 
 export default function TaskActionsCell({ actions, taskId, running, labels, onAction }: Props) {
   return (
-    <div className="flex justify-end gap-1">
+    <div className="flex justify-end gap-1" onClick={(event) => event.stopPropagation()}>
       {actions.map((action) => (
         <Button
           key={action}
