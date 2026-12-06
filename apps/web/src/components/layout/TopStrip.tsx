@@ -33,9 +33,7 @@ export default function TopStrip({ data }: Props) {
         <LanguagePicker languages={data.languages} change={header.changeLanguage} />
         <ThemeToggle lightLabel={header.labels.light} darkLabel={header.labels.dark} />
       </div>
-      <div className="md:hidden">
-        <CityPicker cities={data.cities} initialCity={data.city} />
-      </div>
+      <CityPicker cities={data.cities} initialCity={data.city} />
       <AccountLinks status={header.status} name={header.name} avatarUrl={header.avatarUrl} labels={header.labels} logout={header.logout} openLogin={header.openLogin} openRegister={header.openRegister} />
     </div>
   );

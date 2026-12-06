@@ -34,8 +34,7 @@ export const useSessionProvider = (client: SessionClient): SessionContextValue =
   }, [client, city]);
 
   const load = useCallback(async () => {
-    const tokens = client.store.read();
-    if (!tokens.accessToken) {
+    if (!client.hasSession()) {
       setStatus('anonymous');
       setSession(null);
       return null;
@@ -126,7 +125,7 @@ export const useSessionProvider = (client: SessionClient): SessionContextValue =
     async (next: string) => {
       setCityState(next);
       client.setCity(next);
-      if (client.store.read().accessToken) await load();
+      if (client.hasSession()) await load();
     },
     [client, load],
   );

@@ -47,6 +47,7 @@ pub struct LoginRequest {
 #[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct RefreshRequest {
+    #[serde(default)]
     pub refresh_token: String,
 }
 

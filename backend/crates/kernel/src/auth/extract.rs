@@ -8,6 +8,7 @@ use crate::error::{Error, Result};
 use crate::ids::UserId;
 use crate::kernel::{Kernel, KernelState};
 
+use super::cookies;
 use super::actor::{city_access_for, Actor, CityAccess, CurrentUser};
 use super::directory::is_revoked;
 use super::request::{
@@ -45,7 +46,11 @@ where
 }
 
 async fn authenticate(parts: &Parts, kernel: &Kernel) -> Result<CurrentUser> {
-    let claims = kernel.tokens.verify(bearer_token(parts)?)?;
+    let token = match bearer_token(parts) {
+        Ok(token) => token.to_owned(),
+        Err(_) => cookies::access_from_parts(parts, &kernel.config.cors_allowed_origins)?,
+    };
+    let claims = kernel.tokens.verify(&token)?;
     let user_id = UserId::new(claims.sub);
     let revoked_before = kernel.directory.revoked_before(&user_id).await?;
     if is_revoked(revoked_before, claims.iat) {
@@ -116,7 +121,7 @@ where
     type Rejection = Error;
 
     async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self> {
-        if parts.headers.get(axum::http::header::AUTHORIZATION).is_none() {
+        if parts.headers.get(axum::http::header::AUTHORIZATION).is_none() && !cookies::has_credentials(parts) {
             return Ok(Self(None));
         }
         Ok(Self(Actor::from_request_parts(parts, state).await.ok()))

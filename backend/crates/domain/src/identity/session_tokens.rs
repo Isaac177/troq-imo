@@ -5,8 +5,9 @@ use kernel::error::{codes, Error, Result};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-const ACCESS_SECONDS: i64 = 15 * 60;
+pub(super) const ACCESS_SECONDS: i64 = 15 * 60;
 const REFRESH_DAYS: i64 = 7;
+pub(super) const REFRESH_SECONDS: i64 = REFRESH_DAYS * 24 * 60 * 60;
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]

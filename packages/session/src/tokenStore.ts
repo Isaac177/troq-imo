@@ -5,16 +5,20 @@ export type StoredTokens = {
 
 export type StoredState = StoredTokens & {
   city: string | null;
+  signedInAt?: number | null;
 };
 
 export type TokenStore = {
   read: () => StoredState;
   writeTokens: (tokens: StoredTokens) => void;
   writeCity: (city: string | null) => void;
+  markSignedIn?: (at: number | null) => void;
   clear: () => void;
 };
 
-const empty: StoredState = { accessToken: '', refreshToken: '', city: null };
+const LEGACY_PREFIXES = ['mungini-web', 'mungini-owner', 'mungini-admin'];
+
+const empty: StoredState = { accessToken: '', refreshToken: '', city: null, signedInAt: null };
 
 const safe = (action: () => void) => {
   try {
@@ -24,17 +28,25 @@ const safe = (action: () => void) => {
   }
 };
 
-export const browserTokenStore = (prefix: string): TokenStore => {
-  const accessKey = `${prefix}:accessToken`;
-  const refreshKey = `${prefix}:refreshToken`;
+export const browserSessionStore = (prefix: string): TokenStore => {
   const cityKey = `${prefix}:city`;
+  const signedInKey = `${prefix}:signedInAt`;
+
+  safe(() => {
+    for (const legacy of LEGACY_PREFIXES) {
+      localStorage.removeItem(`${legacy}:accessToken`);
+      localStorage.removeItem(`${legacy}:refreshToken`);
+    }
+  });
 
   const read = (): StoredState => {
     try {
+      const signedIn = Number(localStorage.getItem(signedInKey));
       return {
-        accessToken: localStorage.getItem(accessKey) ?? '',
-        refreshToken: localStorage.getItem(refreshKey) ?? '',
+        accessToken: '',
+        refreshToken: '',
         city: localStorage.getItem(cityKey),
+        signedInAt: Number.isFinite(signedIn) && signedIn > 0 ? signedIn : null,
       };
     } catch {
       return empty;
@@ -43,20 +55,20 @@ export const browserTokenStore = (prefix: string): TokenStore => {
 
   return {
     read,
-    writeTokens: (tokens) =>
-      safe(() => {
-        localStorage.setItem(accessKey, tokens.accessToken);
-        localStorage.setItem(refreshKey, tokens.refreshToken);
-      }),
+    writeTokens: () => undefined,
     writeCity: (city) =>
       safe(() => {
         if (city) localStorage.setItem(cityKey, city);
         else localStorage.removeItem(cityKey);
       }),
+    markSignedIn: (at) =>
+      safe(() => {
+        if (at) localStorage.setItem(signedInKey, String(at));
+        else localStorage.removeItem(signedInKey);
+      }),
     clear: () =>
       safe(() => {
-        localStorage.removeItem(accessKey);
-        localStorage.removeItem(refreshKey);
+        localStorage.removeItem(signedInKey);
         localStorage.removeItem(cityKey);
       }),
   };

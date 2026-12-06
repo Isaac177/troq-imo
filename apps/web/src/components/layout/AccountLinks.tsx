@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { LogIn, LogOut, Plus, User } from 'lucide-react';
+import { LogIn, LogOut, User } from 'lucide-react';
 import { Avatar, Button } from '@mungini/ui-web';
 import MessagesLink from '@/components/messages/MessagesLink';
 import NotificationBellMenu from '@/components/notifications/NotificationBellMenu';
@@ -42,12 +42,6 @@ export default function AccountLinks({ status, name, avatarUrl, labels, logout, 
           </Button>
         </>
       )}
-      <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">
-        <Link href="/post">
-          <Plus aria-hidden="true" />
-          {labels.postListing}
-        </Link>
-      </Button>
     </div>
   );
 }

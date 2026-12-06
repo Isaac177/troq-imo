@@ -1,7 +1,7 @@
 import BrandLogo from '@/components/layout/BrandLogo';
 import CategoriesMenu from '@/components/layout/CategoriesMenu';
-import CityPicker from '@/components/layout/CityPicker';
 import HeaderSearch from '@/components/layout/HeaderSearch';
+import PostListingButton from '@/components/layout/PostListingButton';
 import TopStrip from '@/components/layout/TopStrip';
 import type { HeaderData } from '@/types/layout/header';
 
@@ -16,9 +16,7 @@ export default function SiteHeader({ data, appName }: Props) {
           <BrandLogo label={appName} className="hidden md:flex" />
           <CategoriesMenu categories={data.categories} city={data.city} />
           <HeaderSearch city={data.city} />
-          <div className="hidden md:block">
-            <CityPicker cities={data.cities} initialCity={data.city} />
-          </div>
+          <PostListingButton />
         </div>
       </div>
     </header>

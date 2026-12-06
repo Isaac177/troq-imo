@@ -20,7 +20,7 @@ export default function CategoriesMenu({ categories, city }: Props) {
         aria-label={view.label}
         aria-expanded={view.open}
         title={view.label}
-        className="shrink-0 max-sm:w-9 max-sm:px-0"
+        className="shrink-0 max-sm:w-9 max-sm:px-0 md:h-10"
         onMouseEnter={view.show}
         onMouseLeave={view.hide}
         onClick={view.toggle}

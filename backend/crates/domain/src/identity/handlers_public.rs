@@ -1,5 +1,6 @@
 use axum::extract::rejection::JsonRejection;
 use axum::extract::{Json, State};
+use axum::http::HeaderMap;
 use kernel::auth::{ClientIp, RequestCity, RequestId};
 use kernel::city::City;
 use kernel::envelope::Envelope;
@@ -18,6 +19,7 @@ use super::password_login::password_login;
 use super::presets;
 use super::registration_otp::{self, RegistrationChannel};
 use super::sessions::refresh_session;
+use super::token_response::{refresh_token, respond};
 use crate::notifications::NotificationsConfig;
 
 fn body<T>(input: std::result::Result<Json<T>, JsonRejection>) -> Result<T> {
@@ -129,10 +131,11 @@ fn register_input(kernel: &Kernel, input: RegisterRequest) -> Result<RegisterInp
 )]
 pub async fn register<S>(
     State(state): State<S>,
+    headers: HeaderMap,
     RequestId(id): RequestId,
     ClientIp(ip): ClientIp,
     input: std::result::Result<Json<RegisterRequest>, JsonRejection>,
-) -> Result<Json<Envelope<TokenResponse>>>
+) -> Result<(HeaderMap, Json<Envelope<TokenResponse>>)>
 where S: KernelState + Clone + Send + Sync + 'static {
     let kernel = state.kernel();
     let input = body(input)?;
@@ -145,7 +148,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
         register_input(kernel, input)?,
     )
     .await?;
-    Ok(Json(Envelope::ok(TokenResponse { access_token: tokens.access_token, refresh_token: tokens.refresh_token }, id)))
+    Ok(respond(&headers, tokens, id))
 }
 
 #[utoipa::path(
@@ -155,15 +158,16 @@ where S: KernelState + Clone + Send + Sync + 'static {
 )]
 pub async fn login<S>(
     State(state): State<S>,
+    headers: HeaderMap,
     RequestId(id): RequestId,
     ClientIp(ip): ClientIp,
     input: std::result::Result<Json<LoginRequest>, JsonRejection>,
-) -> Result<Json<Envelope<TokenResponse>>>
+) -> Result<(HeaderMap, Json<Envelope<TokenResponse>>)>
 where S: KernelState + Clone + Send + Sync + 'static {
     let input = body(input)?;
     auth_guard::before_login(state.kernel().db.pool(), &ip, &input.identifier).await?;
     let tokens = password_login(state.kernel().db.pool(), &state.kernel().config, &input.identifier, &input.password).await?;
-    Ok(Json(Envelope::ok(TokenResponse { access_token: tokens.access_token, refresh_token: tokens.refresh_token }, id)))
+    Ok(respond(&headers, tokens, id))
 }
 
 #[utoipa::path(
@@ -173,13 +177,15 @@ where S: KernelState + Clone + Send + Sync + 'static {
 )]
 pub async fn refresh<S>(
     State(state): State<S>,
+    headers: HeaderMap,
     RequestId(id): RequestId,
     input: std::result::Result<Json<RefreshRequest>, JsonRejection>,
-) -> Result<Json<Envelope<TokenResponse>>>
+) -> Result<(HeaderMap, Json<Envelope<TokenResponse>>)>
 where S: KernelState + Clone + Send + Sync + 'static {
     let input = body(input)?;
-    let tokens = refresh_session(state.kernel().db.pool(), &state.kernel().config, &input.refresh_token).await?;
-    Ok(Json(Envelope::ok(TokenResponse { access_token: tokens.access_token, refresh_token: tokens.refresh_token }, id)))
+    let token = refresh_token(&headers, &input.refresh_token, &state.kernel().config.cors_allowed_origins)?;
+    let tokens = refresh_session(state.kernel().db.pool(), &state.kernel().config, &token).await?;
+    Ok(respond(&headers, tokens, id))
 }
 
 #[utoipa::path(

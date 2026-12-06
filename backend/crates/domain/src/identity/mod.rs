@@ -67,6 +67,7 @@ pub use session_view::{SessionView, SessionUser};
 pub mod api_types;
 mod handlers_owner;
 mod handlers_invitations;
+mod token_response;
 mod handlers_public;
 mod handlers_session;
 mod handlers_contact;

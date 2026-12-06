@@ -1,5 +1,7 @@
 use axum::extract::rejection::JsonRejection;
 use axum::extract::{Json, State};
+use axum::http::HeaderMap;
+use kernel::auth::cookies::{self, AuthApp};
 use kernel::auth::{Actor, RequestId};
 use kernel::envelope::Envelope;
 use kernel::error::{codes, Error, ErrorBody, Result};
@@ -41,10 +43,11 @@ where S: KernelState + Clone + Send + Sync + 'static {
     post, path = "/api/guest/session/logout", operation_id = "auth_logout",
     responses((status = 200, body = Envelope<MessageResponse>), (status = 401, body = ErrorBody))
 )]
-pub async fn logout<S>(State(state): State<S>, actor: Actor, RequestId(id): RequestId) -> Result<Json<Envelope<MessageResponse>>>
+pub async fn logout<S>(State(state): State<S>, headers: HeaderMap, actor: Actor, RequestId(id): RequestId) -> Result<(HeaderMap, Json<Envelope<MessageResponse>>)>
 where S: KernelState + Clone + Send + Sync + 'static {
     logout_all_sessions(state.kernel().db.pool(), &actor.user).await?;
-    Ok(Json(Envelope::ok(MessageResponse { message: "auth.logged_out".into() }, id)))
+    let cleared = AuthApp::from_headers(&headers).map(cookies::clear_headers).unwrap_or_default();
+    Ok((cleared, Json(Envelope::ok(MessageResponse { message: "auth.logged_out".into() }, id))))
 }
 
 #[utoipa::path(

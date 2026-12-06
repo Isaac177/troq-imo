@@ -15,8 +15,9 @@ pub fn layer(origins: &[String]) -> Result<CorsLayer> {
     }).collect::<Result<Vec<_>>>()?;
     Ok(CorsLayer::new()
         .allow_origin(origins)
+        .allow_credentials(true)
         .allow_methods([Method::GET, Method::POST, Method::PUT, Method::PATCH, Method::DELETE])
-        .allow_headers([header::AUTHORIZATION, header::CONTENT_TYPE, header::HeaderName::from_static("x-city"), header::HeaderName::from_static("x-request-id")])
+        .allow_headers([header::AUTHORIZATION, header::CONTENT_TYPE, header::HeaderName::from_static("x-city"), header::HeaderName::from_static("x-auth-app"), header::HeaderName::from_static("x-request-id")])
         .expose_headers([header::HeaderName::from_static("x-request-id")]))
 }
 
