@@ -104,3 +104,4 @@ export { adminCaseDetail } from './adminCaseDetail';
 export { adminClaimDetail } from './adminClaimDetail';
 export { adminReviewDetail } from './adminReviewDetail';
 export { adminTaskDetail } from './adminTaskDetail';
+export { passwordReset } from './passwordReset';

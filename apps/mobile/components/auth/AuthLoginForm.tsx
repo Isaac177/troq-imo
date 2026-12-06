@@ -5,7 +5,7 @@ import AuthFormError from '@/components/auth/AuthFormError';
 import AuthHoneypot from '@/components/auth/AuthHoneypot';
 import { useAuthLoginForm } from '@/hooks/auth/useAuthLoginForm';
 
-export default function AuthLoginForm({ onSuccess }: { onSuccess: () => void }) {
+export default function AuthLoginForm({ onSuccess, onForgot }: { onSuccess: () => void; onForgot: () => void }) {
   const form = useAuthLoginForm(onSuccess);
 
   return (
@@ -25,6 +25,9 @@ export default function AuthLoginForm({ onSuccess }: { onSuccess: () => void }) 
         returnKeyType="go"
         onSubmitEditing={form.submit}
       />
+      <View className="items-end">
+        <Button label={form.labels.forgot} variant="ghost" onPress={onForgot} />
+      </View>
       <AuthFormError message={form.error} />
       <Button label={form.labels.submit} onPress={form.submit} loading={form.busy} disabled={form.locked} fullWidth />
     </View>

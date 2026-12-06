@@ -12,7 +12,9 @@ use super::messages::{CONTACT_EXISTS, CONTACT_INVALID, OTP_INVALID, OTP_RATE_LIM
 
 type OtpMac = Hmac<Sha256>;
 
-fn channel_name(channel: RegistrationChannel) -> &'static str {
+pub const OTP_TTL_SECONDS: i64 = 120;
+
+pub(super) fn channel_name(channel: RegistrationChannel) -> &'static str {
     match channel { RegistrationChannel::Email => "email", RegistrationChannel::Whatsapp => "whatsapp" }
 }
 
@@ -44,7 +46,7 @@ pub(super) fn destination(channel: RegistrationChannel, value: &str) -> Result<S
     }
 }
 
-fn digest(key: &[u8], purpose: &str, channel: RegistrationChannel, destination: &str, value: &str) -> Result<Vec<u8>> {
+pub(super) fn digest(key: &[u8], purpose: &str, channel: RegistrationChannel, destination: &str, value: &str) -> Result<Vec<u8>> {
     if key.len() < 32 { return Err(Error::internal("OTP signing key must be at least 32 bytes")); }
     let mut mac = OtpMac::new_from_slice(key).map_err(|_| Error::internal("invalid OTP signing key"))?;
     for part in [purpose, channel_name(channel), destination, value] {
@@ -54,7 +56,7 @@ fn digest(key: &[u8], purpose: &str, channel: RegistrationChannel, destination: 
     Ok(mac.finalize().into_bytes().to_vec())
 }
 
-fn valid_digest(key: &[u8], purpose: &str, channel: RegistrationChannel, destination: &str, value: &str, expected: &[u8]) -> Result<bool> {
+pub(super) fn valid_digest(key: &[u8], purpose: &str, channel: RegistrationChannel, destination: &str, value: &str, expected: &[u8]) -> Result<bool> {
     if key.len() < 32 { return Err(Error::internal("OTP signing key must be at least 32 bytes")); }
     let mut mac = OtpMac::new_from_slice(key).map_err(|_| Error::internal("invalid OTP signing key"))?;
     for part in [purpose, channel_name(channel), destination, value] {
@@ -83,8 +85,8 @@ pub async fn issue_registration_otp(
     let hash = digest(key, "code", channel, &contact, &code)?;
     let id = new_id("otp");
     let stored: Option<String> = sqlx::query_scalar(
-        "INSERT INTO identity_registration_otp (id, channel, destination, code_digest, expires_at) VALUES ($1, $2, $3, $4, now() + interval '15 minutes') ON CONFLICT (channel, destination) DO UPDATE SET id = EXCLUDED.id, code_digest = EXCLUDED.code_digest, attempts = 0, issued_at = now(), expires_at = EXCLUDED.expires_at, proof_digest = NULL, verified_until = NULL WHERE identity_registration_otp.issued_at <= now() - interval '1 minute' RETURNING id",
-    ).bind(&id).bind(channel_name(channel)).bind(&contact).bind(hash).fetch_optional(pool).await?;
+        "INSERT INTO identity_registration_otp (id, channel, destination, code_digest, expires_at) VALUES ($1, $2, $3, $4, now() + $5::double precision * interval '1 second') ON CONFLICT (channel, destination) DO UPDATE SET id = EXCLUDED.id, code_digest = EXCLUDED.code_digest, attempts = 0, issued_at = now(), expires_at = EXCLUDED.expires_at, proof_digest = NULL, verified_until = NULL WHERE identity_registration_otp.issued_at <= now() - interval '1 minute' RETURNING id",
+    ).bind(&id).bind(channel_name(channel)).bind(&contact).bind(hash).bind(OTP_TTL_SECONDS as f64).fetch_optional(pool).await?;
     if stored.is_none() { return Err(Error::conflict(OTP_RATE_LIMITED)); }
     let delivery_contact = match channel {
         RegistrationChannel::Email => contact.clone(),
@@ -141,7 +143,10 @@ pub async fn purge_expired_registration_challenges(pool: &PgPool, limit: i64) ->
     let result = sqlx::query(
         "DELETE FROM identity_registration_otp WHERE id IN (SELECT id FROM identity_registration_otp WHERE COALESCE(verified_until, expires_at) <= now() ORDER BY COALESCE(verified_until, expires_at) LIMIT $1 FOR UPDATE SKIP LOCKED)",
     ).bind(limit).execute(pool).await?;
-    Ok(result.rows_affected() + super::throttle::purge(pool, limit).await?)
+    let reset = sqlx::query(
+        "DELETE FROM identity_password_reset_otp WHERE id IN (SELECT id FROM identity_password_reset_otp WHERE COALESCE(verified_until, expires_at) <= now() ORDER BY COALESCE(verified_until, expires_at) LIMIT $1 FOR UPDATE SKIP LOCKED)",
+    ).bind(limit).execute(pool).await?;
+    Ok(result.rows_affected() + reset.rows_affected() + super::throttle::purge(pool, limit).await?)
 }
 
 #[cfg(test)]

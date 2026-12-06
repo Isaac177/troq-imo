@@ -15,3 +15,7 @@ export { createPreferenceTransport } from './src/preferencesApi';
 export type { PreferenceAudience, PreferenceRow, PreferenceTransport } from './src/preferencesApi';
 export { configureActivity, trackActivity, flushActivity } from './src/activity/tracker';
 export type { ActivityEvent, ActivityKind, ActivityTargetType, ActivityConfig } from './src/activity/types';
+export { usePasswordReset } from './src/passwordReset/usePasswordReset';
+export type { PasswordResetFlow } from './src/passwordReset/usePasswordReset';
+export { formatCountdown, phoneDigits } from './src/passwordReset/validation';
+export type { BotProof, ResetChannel, ResetErrorKey, ResetStep } from './src/passwordReset/types';

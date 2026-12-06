@@ -6,11 +6,12 @@ use utoipa::OpenApi;
 use super::api_types::{
     CatalogView, CityView, OwnerReferenceView, ChallengeResponse, IssueOtpInput, LoginRequest, MessageResponse,
     OtpChannelResponse, PermissionView, PresetView, ProofResponse, RefreshRequest, RegisterRequest,
-    TokenResponse, VerifyOtpInput,
+    ResetPasswordRequest, TokenResponse, VerifyOtpInput,
 };
 use super::handlers_owner as owner;
 use super::handlers_invitations as invitations;
 use super::handlers_public as public;
+use super::handlers_password as password;
 use super::handlers_session as session;
 use super::handlers_account as account_handlers;
 use super::account_delete::{DeleteAccountInput, DeletionView};
@@ -36,6 +37,9 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/auth/challenge", get(public::challenge::<S>))
         .route("/auth/register/otp", post(public::issue_otp::<S>))
         .route("/auth/register/verify", post(public::verify_otp::<S>))
+        .route("/auth/password/forgot", post(password::forgot::<S>))
+        .route("/auth/password/verify", post(password::verify::<S>))
+        .route("/auth/password/reset", post(password::reset::<S>))
         .route("/auth/register", post(public::register::<S>))
         .route("/auth/login", post(public::login::<S>))
         .route("/auth/refresh", post(public::refresh::<S>))
@@ -98,6 +102,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
 #[openapi(
     paths(
         public::challenge, public::issue_otp, public::verify_otp, public::register, public::login,
+        password::forgot, password::verify, password::reset,
         public::refresh, public::languages, public::city_context, public::permission_catalog, public::owner_reference,
         session::session, session::logout, session::update_me,
         account_handlers::get, account_handlers::delete,
@@ -111,7 +116,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
         user_detail::get, user_detail::section
     ),
     components(schemas(
-        TokenResponse, ProofResponse, OtpChannelResponse, ChallengeResponse, IssueOtpInput, VerifyOtpInput, RegisterRequest,
+        TokenResponse, ProofResponse, OtpChannelResponse, ResetPasswordRequest, ChallengeResponse, IssueOtpInput, VerifyOtpInput, RegisterRequest,
         LoginRequest, RefreshRequest, CityView, PermissionView, PresetView, CatalogView, OwnerReferenceView,
         AccountView, DeleteAccountInput, DeletionView, MessageResponse, SessionView, SessionUser, PermissionGrantView, SessionOwner, OwnerMembership,
         OwnerContact, UpdateOwnerContact, MemberView, MemberOverride, SetMemberPermissions, OwnerOverride,

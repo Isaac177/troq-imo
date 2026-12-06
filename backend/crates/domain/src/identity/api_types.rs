@@ -75,6 +75,17 @@ pub struct ChallengeResponse {
 #[serde(rename_all = "camelCase")]
 pub struct OtpChannelResponse {
     pub channel: String,
+    pub expires_in_seconds: i64,
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ResetPasswordRequest {
+    pub channel: String,
+    pub contact: String,
+    pub proof: String,
+    pub password: String,
+    pub language: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]

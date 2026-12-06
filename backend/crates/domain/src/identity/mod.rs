@@ -31,6 +31,9 @@ mod auth_guard;
 mod registration_otp;
 pub use registration_otp::{consume_verification, issue_registration_otp, purge_expired_registration_challenges, verify_registration_otp, RegistrationChannel};
 
+mod password_reset;
+pub use password_reset::{issue_reset_otp, reset_password, verify_reset_otp, ResetAttempt};
+
 mod account;
 mod account_view;
 mod account_delete;
@@ -69,6 +72,7 @@ mod handlers_owner;
 mod handlers_invitations;
 mod token_response;
 mod handlers_public;
+mod handlers_password;
 mod handlers_session;
 mod handlers_contact;
 mod handlers_admin_identity;

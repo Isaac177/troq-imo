@@ -1,6 +1,7 @@
 'use client';
 
 import { SegmentedControl, UnderlineTabs } from '@mungini/ui-web';
+import AuthForgotPanel from '@/components/auth/AuthForgotPanel';
 import AuthLegalNote from '@/components/auth/AuthLegalNote';
 import AuthLoginForm from '@/components/auth/AuthLoginForm';
 import AuthRegisterForm from '@/components/auth/AuthRegisterForm';
@@ -19,12 +20,18 @@ export default function AuthPanel({ onSuccess, heading = false }: Props) {
           <p className="mt-1 text-label text-muted-foreground">{panel.labels.subtitle}</p>
         </div>
       ) : null}
-      <UnderlineTabs items={panel.tabs} value={panel.tab} onChange={panel.setTab} ariaLabel={panel.labels.tabs} />
-      <div className={panel.channelLocked ? 'hidden' : 'block'}>
-        <SegmentedControl items={panel.channels} value={panel.channel} onChange={panel.setChannel} ariaLabel={panel.labels.channels} className="w-full [&>button]:flex-1" />
-      </div>
-      {panel.tab === 'login' ? <AuthLoginForm onSuccess={onSuccess} /> : <AuthRegisterForm onSuccess={onSuccess} />}
-      <AuthLegalNote legal={panel.legal} />
+      {panel.forgot ? (
+        <AuthForgotPanel onClose={panel.closeForgot} />
+      ) : (
+        <>
+          <UnderlineTabs items={panel.tabs} value={panel.tab} onChange={panel.setTab} ariaLabel={panel.labels.tabs} />
+          <div className={panel.channelLocked ? 'hidden' : 'block'}>
+            <SegmentedControl items={panel.channels} value={panel.channel} onChange={panel.setChannel} ariaLabel={panel.labels.channels} className="w-full [&>button]:flex-1" />
+          </div>
+          {panel.tab === 'login' ? <AuthLoginForm onSuccess={onSuccess} onForgot={panel.openForgot} /> : <AuthRegisterForm onSuccess={onSuccess} />}
+          <AuthLegalNote legal={panel.legal} />
+        </>
+      )}
     </div>
   );
 }

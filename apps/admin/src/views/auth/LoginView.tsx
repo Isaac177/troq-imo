@@ -1,5 +1,6 @@
 import { Navigate } from 'react-router-dom';
 import { Button, Input, WavePattern } from '@mungini/ui-web';
+import ForgotPasswordPanel from '@/views/auth/ForgotPasswordPanel';
 import { useLoginView } from '@/hooks/auth/useLoginView';
 
 export default function LoginView() {
@@ -14,7 +15,9 @@ export default function LoginView() {
         <img src="/brand/mungini-logo.svg" alt="" className="mb-5 h-10 w-auto" />
         <h1 className="text-title font-semibold md:text-[22px]">{view.labels.title}</h1>
         <p className="mt-1 text-label text-muted-foreground">{view.labels.subtitle}</p>
-        {view.loading ? (
+        {view.forgot ? (
+          <ForgotPasswordPanel onClose={view.closeForgot} />
+        ) : view.loading ? (
           <p className="mt-6 text-body text-muted-foreground">{view.labels.loading}</p>
         ) : (
           <form className="mt-5 flex flex-col gap-3" onSubmit={view.submit}>
@@ -39,6 +42,9 @@ export default function LoginView() {
                 required
               />
             </label>
+            <div className="flex justify-end">
+              <Button variant="ghost" size="sm" onClick={view.openForgot}>{view.forgotLabel}</Button>
+            </div>
             {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
             <Button type="submit" variant="primary" disabled={view.busy} className="mt-1 w-full">
               {view.busy ? view.labels.signingIn : view.labels.submit}

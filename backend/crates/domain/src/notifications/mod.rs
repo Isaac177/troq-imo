@@ -33,6 +33,7 @@ mod plan_events;
 mod prefs;
 mod property_events;
 mod recipients;
+mod password_reset;
 mod registration_otp;
 mod render;
 mod reservation_events;
@@ -48,6 +49,7 @@ pub use codes::{
     PUSH_TOKEN_INVALID,
 };
 pub use config::NotificationsConfig;
+pub use password_reset::{send_password_changed, send_password_reset_otp};
 pub use registration_otp::{send_registration_otp, RegistrationChannel};
 pub use contacts::{Contact, ContactDirectory};
 pub use copy::{find as find_copy, Template};

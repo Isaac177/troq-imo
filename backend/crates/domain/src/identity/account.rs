@@ -59,7 +59,7 @@ fn name(value: Option<String>) -> Result<Option<String>> {
     Ok((!value.is_empty()).then_some(value))
 }
 
-fn hash_password(password: &str) -> Result<String> {
+pub(super) fn hash_password(password: &str) -> Result<String> {
     let salt = SaltString::generate(&mut OsRng);
     Argon2::default()
         .hash_password(password.as_bytes(), &salt)

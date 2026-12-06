@@ -22,15 +22,15 @@ use super::sessions::refresh_session;
 use super::token_response::{refresh_token, respond};
 use crate::notifications::NotificationsConfig;
 
-fn body<T>(input: std::result::Result<Json<T>, JsonRejection>) -> Result<T> {
+pub(super) fn body<T>(input: std::result::Result<Json<T>, JsonRejection>) -> Result<T> {
     input.map(|Json(value)| value).map_err(|_| Error::bad_request(codes::MALFORMED_REQUEST))
 }
 
-fn language(value: Option<&str>) -> String {
+pub(super) fn language(value: Option<&str>) -> String {
     ProfileLanguage::parse(value.unwrap_or("en")).map(|value| value.as_str().to_string()).unwrap_or_else(|_| "en".into())
 }
 
-fn channel(value: &str) -> Result<RegistrationChannel> {
+pub(super) fn channel(value: &str) -> Result<RegistrationChannel> {
     registration_otp::parse_channel(value).ok_or_else(|| Error::bad_request(codes::MALFORMED_REQUEST))
 }
 
@@ -70,10 +70,10 @@ where S: KernelState + Clone + Send + Sync + 'static {
         &language(input.language.as_deref()),
     )
     .await?;
-    Ok(Json(Envelope::ok(OtpChannelResponse { channel: channel_name(channel).into() }, id)))
+    Ok(Json(Envelope::ok(OtpChannelResponse { channel: channel_name(channel).into(), expires_in_seconds: registration_otp::OTP_TTL_SECONDS }, id)))
 }
 
-fn channel_name(channel: RegistrationChannel) -> &'static str {
+pub(super) fn channel_name(channel: RegistrationChannel) -> &'static str {
     match channel {
         RegistrationChannel::Email => "email",
         RegistrationChannel::Whatsapp => "whatsapp",

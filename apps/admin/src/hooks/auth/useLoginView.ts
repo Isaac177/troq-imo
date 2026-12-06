@@ -8,6 +8,8 @@ export const useLoginView = () => {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [forgot, setForgot] = useState(false);
+  const { t: reset } = useTranslation('passwordReset');
 
   const message = (code: string | null) => {
     if (!code) return null;
@@ -31,6 +33,10 @@ export const useLoginView = () => {
     submit,
     error,
     busy,
+    forgot,
+    openForgot: () => setForgot(true),
+    closeForgot: () => setForgot(false),
+    forgotLabel: reset('link'),
     authenticated: status === 'authenticated',
     loading: status === 'loading',
     labels: {

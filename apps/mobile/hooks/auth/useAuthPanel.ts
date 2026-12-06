@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useAuthCopy } from '@/hooks/auth/useAuthCopy';
 import { useAuthFlowContext } from '@/hooks/auth/useAuthFlowContext';
 import type { AuthChannel, AuthTab } from '@/types/auth/auth';
@@ -5,8 +6,15 @@ import type { AuthChannel, AuthTab } from '@/types/auth/auth';
 export const useAuthPanel = () => {
   const { draft, clearErrors, register } = useAuthFlowContext();
   const t = useAuthCopy();
+  const [forgot, setForgot] = useState(false);
 
   return {
+    forgot,
+    openForgot: () => {
+      clearErrors();
+      setForgot(true);
+    },
+    closeForgot: () => setForgot(false),
     tab: draft.tab,
     channel: draft.channel,
     channelLocked: draft.tab === 'register' && register.step > 1,

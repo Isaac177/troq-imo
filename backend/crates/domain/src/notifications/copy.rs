@@ -254,9 +254,25 @@ mod tests {
 pub static REGISTRATION_OTP: Template = tpl(
     "identity.registration_otp",
     "Mungini verification code",
-    "Your registration code is {code}.",
+    "Your registration code is {code}. It expires in 2 minutes.",
     "Code de vérification Mungini",
-    "Votre code d'inscription est {code}.",
+    "Votre code d'inscription est {code}. Il expire dans 2 minutes.",
+);
+
+pub static PASSWORD_RESET_OTP: Template = tpl(
+    "identity.password_reset_otp",
+    "Mungini password reset code",
+    "Your password reset code is {code}. It expires in 2 minutes. If you did not ask for it, ignore this message.",
+    "Code de réinitialisation Mungini",
+    "Votre code de réinitialisation du mot de passe est {code}. Il expire dans 2 minutes. Si vous ne l'avez pas demandé, ignorez ce message.",
+);
+
+pub static PASSWORD_CHANGED: Template = tpl(
+    "identity.password_changed",
+    "Your Mungini password was changed",
+    "Your password was changed and all your sessions were signed out. If this was not you, reset your password again right away.",
+    "Votre mot de passe Mungini a été modifié",
+    "Votre mot de passe a été modifié et toutes vos sessions ont été fermées. Si ce n'était pas vous, réinitialisez-le immédiatement.",
 );
 
 pub static OWNER_INVITATION: Template = tpl(
