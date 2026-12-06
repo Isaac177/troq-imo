@@ -32,8 +32,10 @@ pub async fn owner_of(pool: &PgPool, id: &str) -> Result<Option<(String, String)
     Ok(sqlx::query_as("SELECT owner_id, city_id FROM agent_credit_purchases WHERE id = $1").bind(id).fetch_optional(pool).await?)
 }
 
-pub async fn lock(conn: &mut PgConnection, id: &str) -> Result<Option<(String, String, String, i64, i32, i32)>> {
-    Ok(sqlx::query_as("SELECT owner_id, city_id, status, amount_cdf, version, credits FROM agent_credit_purchases WHERE id = $1 FOR UPDATE").bind(id).fetch_optional(conn).await?)
+pub type SettlementRow = (String, String, String, i64, i32, String);
+
+pub async fn lock_for_settlement(conn: &mut PgConnection, id: &str) -> Result<Option<SettlementRow>> {
+    Ok(sqlx::query_as("SELECT owner_id, city_id, status, amount_cdf, credits, user_id FROM agent_credit_purchases WHERE id = $1 FOR UPDATE").bind(id).fetch_optional(conn).await?)
 }
 
 fn filters(builder: &mut QueryBuilder<'_, Postgres>, owner_id: Option<&str>, status: Option<&str>, search: Option<&str>) {

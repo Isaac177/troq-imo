@@ -144,21 +144,3 @@ impl From<AgentPurchaseRow> for AgentPurchaseView {
         }
     }
 }
-
-#[derive(Debug, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct AgentPurchaseDecisionInput {
-    pub decision: String,
-    pub payment_ref: Option<String>,
-    pub reason: Option<String>,
-    pub expected_version: i32,
-}
-
-#[derive(Debug, Serialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct AgentPurchaseDecisionView {
-    pub id: String,
-    pub status: String,
-    pub version: i32,
-    pub ledger_id: Option<String>,
-}

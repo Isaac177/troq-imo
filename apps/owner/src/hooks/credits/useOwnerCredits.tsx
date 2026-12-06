@@ -26,6 +26,7 @@ export const useOwnerCredits = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [timezone, setTimezone] = useState('UTC');
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     if (!owners.some((owner) => owner.ownerId === ownerId)) setOwnerId(owners[0]?.ownerId ?? '');
@@ -64,7 +65,7 @@ export const useOwnerCredits = () => {
     return () => {
       active = false;
     };
-  }, [client, ownerId, page, translate]);
+  }, [client, ownerId, page, translate, reloadKey]);
 
   const typeLabel = (value: string) => (TYPES.includes(value) ? translate(`types.${value}`) : value);
   const columns: TableColumn<CreditLedgerRow>[] = [
@@ -103,6 +104,8 @@ export const useOwnerCredits = () => {
 
   const statusTone: 'danger' | 'warning' | 'success' = summary?.enabled === false ? 'danger' : summary?.low ? 'warning' : 'success';
   return {
+    timezone,
+    refresh: () => setReloadKey((value) => value + 1),
     owners,
     hasOwner: owners.length > 0,
     ownerId,

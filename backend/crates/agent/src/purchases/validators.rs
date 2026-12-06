@@ -1,6 +1,6 @@
 use kernel::error::{Error, Result};
 
-use crate::messages::{AGENT_DECISION_INVALID, AGENT_DECISION_REASON_REQUIRED, AGENT_PHONE_INVALID, AGENT_PROVIDER_INVALID};
+use crate::messages::{AGENT_DECISION_INVALID, AGENT_PHONE_INVALID, AGENT_PROVIDER_INVALID};
 use super::types::{PROVIDERS, PURCHASE_STATUSES};
 
 pub fn provider(value: &str) -> Result<&'static str> {
@@ -24,28 +24,6 @@ pub fn status(value: Option<&str>) -> Result<Option<&'static str>> {
     }
 }
 
-#[derive(Debug, PartialEq, Eq, Clone, Copy)]
-pub enum Decision {
-    Complete,
-    Fail,
-}
-
-pub fn decision(value: &str, reason: Option<&str>) -> Result<(Decision, Option<String>)> {
-    let reason = reason.map(str::trim).filter(|text| !text.is_empty()).map(|text| text.chars().take(200).collect::<String>());
-    match value {
-        "COMPLETE" => Ok((Decision::Complete, None)),
-        "FAIL" => match reason {
-            Some(text) => Ok((Decision::Fail, Some(text))),
-            None => Err(Error::bad_request(AGENT_DECISION_REASON_REQUIRED)),
-        },
-        _ => Err(Error::bad_request(AGENT_DECISION_INVALID)),
-    }
-}
-
-pub fn payment_ref(value: Option<&str>) -> Option<String> {
-    value.map(str::trim).filter(|text| !text.is_empty()).map(|text| text.chars().take(80).collect())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -61,11 +39,5 @@ mod tests {
     fn knows_the_three_providers() {
         assert_eq!(provider("mpesa").unwrap(), "MPESA");
         assert!(provider("visa").is_err());
-    }
-
-    #[test]
-    fn a_failure_needs_a_reason() {
-        assert!(decision("FAIL", None).is_err());
-        assert_eq!(decision("COMPLETE", None).unwrap().0, Decision::Complete);
     }
 }

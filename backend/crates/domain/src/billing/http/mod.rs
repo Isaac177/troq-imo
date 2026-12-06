@@ -1,12 +1,14 @@
 mod admin_credits;
 mod admin_rates;
-mod extract;
+pub(crate) mod extract;
 mod owner;
 
 use axum::routing::{get, post};
 use axum::Router;
 use kernel::KernelState;
 use utoipa::OpenApi;
+
+use super::topups;
 
 pub fn owner_routes<S>() -> Router<S>
 where
@@ -15,6 +17,8 @@ where
     Router::new()
         .route("/credits", get(owner::summary::<S>))
         .route("/credits/ledger", get(owner::ledger::<S>))
+        .route("/credits/topups", get(topups::handlers::list::<S>).post(topups::handlers::start::<S>))
+        .route("/credits/topups/:topup_id", get(topups::handlers::status::<S>))
         .route("/commission-settlements", get(crate::billing::settlements::settlements::<S>))
         .route("/commission-settlements/:settlement_id", get(crate::billing::settlements::settlement::<S>))
         .route("/owners/:owner_id/payout-account", get(crate::billing::payouts::owner_get::<S>).put(crate::billing::payouts::owner_set::<S>))
@@ -48,6 +52,9 @@ where
 #[openapi(paths(
     owner::summary,
     owner::ledger,
+    topups::handlers::start,
+    topups::handlers::list,
+    topups::handlers::status,
     crate::billing::settlements::settlements,
     crate::billing::settlements::settlement,
     crate::billing::payouts::owner_get,

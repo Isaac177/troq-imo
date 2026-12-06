@@ -13,6 +13,7 @@ export const useAssistantCreditLabels = () => {
     language: i18n.language.startsWith('fr') ? 'fr' : 'en',
     status: (code: string) => lookup('statuses', code),
     provider: (code: string) => lookup('providers', code),
+    reason: (code: string) => lookup('reasons', code),
     error: (code: string | null) => {
       const key = `errors.${code ?? ''}`;
       const text = translate(key);

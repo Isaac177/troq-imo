@@ -1,5 +1,5 @@
 import { Pressable, View } from 'react-native';
-import { Text, X, useNativeTheme } from '@mungini/ui-native';
+import { RefreshCw, Text, useNativeTheme } from '@mungini/ui-native';
 import type { CreditPurchaseView } from '@/hooks/host/assistant/useCreditPurchase';
 
 export default function CreditHistory({ view }: { view: CreditPurchaseView }) {
@@ -22,12 +22,12 @@ export default function CreditHistory({ view }: { view: CreditPurchaseView }) {
                   {row.credits} {labels.unit} · {row.amount}
                 </Text>
                 <Text variant="label" color="muted" numberOfLines={1}>
-                  {row.status} · {row.provider} · {row.date}
+                  {row.status} · {row.provider} · {row.date}{row.reason ? ` · ${row.reason}` : ''}
                 </Text>
               </View>
-              {row.cancellable ? (
-                <Pressable accessibilityRole="button" accessibilityLabel={labels.cancel} hitSlop={8} onPress={() => void view.cancel(row.id)} className="size-8 items-center justify-center rounded-full bg-muted duration-200 active:opacity-70">
-                  <X size={16} color={colors.foreground} />
+              {row.pending ? (
+                <Pressable accessibilityRole="button" accessibilityLabel={labels.check} hitSlop={8} onPress={() => void view.check(row.id)} className="size-8 items-center justify-center rounded-full bg-muted duration-200 active:opacity-70">
+                  <RefreshCw size={16} color={colors.foreground} />
                 </Pressable>
               ) : null}
             </View>

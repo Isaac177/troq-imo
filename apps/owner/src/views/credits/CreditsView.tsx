@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Percent, Wallet } from 'lucide-react';
+import { Percent, Smartphone, Wallet } from 'lucide-react';
 import { Button, EmptyState, PagedTable, Section, Select, StatCard, StatusDot } from '@mungini/ui-web';
+import TopupDrawer from '@/components/credits/TopupDrawer';
+import TopupHistory from '@/components/credits/TopupHistory';
 import { useOwnerCredits } from '@/hooks/credits/useOwnerCredits';
+import { useTopupPanel } from '@/hooks/credits/useTopupPanel';
 
 export default function CreditsView() {
   const view = useOwnerCredits();
+  const topup = useTopupPanel(view.ownerId, view.timezone, view.refresh);
 
   if (!view.hasOwner) {
     return (
@@ -20,11 +24,16 @@ export default function CreditsView() {
         title={view.labels.title}
         description={view.labels.subtitle}
         actions={
-          view.owners.length > 1 ? (
-            <div className="w-full sm:w-[180px]">
-              <Select options={view.owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName }))} value={view.ownerId} onValueChange={view.setOwnerId} ariaLabel={view.labels.title} />
-            </div>
-          ) : null
+          <div className="flex items-center gap-2">
+            {view.owners.length > 1 ? (
+              <div className="w-[140px] sm:w-[180px]">
+                <Select options={view.owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName }))} value={view.ownerId} onValueChange={view.setOwnerId} ariaLabel={view.labels.title} />
+              </div>
+            ) : null}
+            <Button variant="primary" size="sm" collapseLabel icon={<Smartphone />} aria-label={topup.form.t('topup.action')} title={topup.form.t('topup.action')} onClick={() => topup.changeOpen(true)}>
+              {topup.form.t('topup.action')}
+            </Button>
+          </div>
         }
       >
         {view.error ? <p role="alert" className="text-label text-destructive">{view.error}</p> : null}
@@ -43,6 +52,10 @@ export default function CreditsView() {
         ) : null}
       </Section>
 
+      <Section title={topup.form.t('topup.historyTitle')}>
+        <TopupHistory panel={topup} />
+      </Section>
+
       <Section title={view.labels.ledger}>
         <PagedTable
           rows={view.rows}
@@ -57,6 +70,7 @@ export default function CreditsView() {
           emptyState={<EmptyState title={view.labels.empty} />}
         />
       </Section>
+      <TopupDrawer panel={topup} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+use domain::billing::topups::pay::{PayClient, PayRequest};
 use kernel::audit::{self, AuditEntry};
 use kernel::auth::Actor;
 use kernel::error::{Error, Result};
@@ -11,6 +12,7 @@ use serde_json::json;
 use crate::credits;
 use crate::messages::*;
 use super::queries;
+use super::settle;
 use super::types::*;
 use super::validators;
 
@@ -45,6 +47,7 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentPurchaseInput) -
             return queries::one(pool, &id).await?.ok_or_else(|| Error::not_found(AGENT_PURCHASE_NOT_FOUND));
         }
     }
+    let pay = PayClient::from_env().ok_or_else(|| Error::conflict(AGENT_PURCHASE_UNAVAILABLE))?;
     let provider = validators::provider(&input.provider)?;
     let phone = validators::phone(&input.phone)?;
     if !(MIN_CREDITS..=MAX_CREDITS).contains(&input.credits) {
@@ -84,7 +87,41 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentPurchaseInput) -
     })
     .await?;
     tx.commit().await?;
+    let request = PayRequest {
+        reference: id.clone(),
+        amount: amount as f64,
+        phone: phone.trim_start_matches('+').to_owned(),
+        provider: provider.to_owned(),
+        description: "Mungini credits".to_owned(),
+    };
+    match pay.pay(&request).await {
+        Ok(payment) => settle::settle(pool, &payment).await?,
+        Err(error) => {
+            tracing::warn!(purchase = %id, %error, "credit purchase payment request failed");
+            settle::fail(pool, &id, "provider_error").await?;
+            return Err(Error::conflict(AGENT_PURCHASE_PROVIDER_FAILED));
+        }
+    }
     queries::one(pool, &id).await?.ok_or_else(|| Error::not_found(AGENT_PURCHASE_NOT_FOUND))
+}
+
+pub async fn check(kernel: &Kernel, actor: &Actor, purchase_id: &str) -> Result<AgentPurchaseView> {
+    let pool = kernel.db.pool();
+    let (owner_id, city) = queries::owner_of(pool, purchase_id).await?.ok_or_else(|| Error::not_found(AGENT_PURCHASE_NOT_FOUND))?;
+    if city != actor.city.code() {
+        return Err(Error::not_found(AGENT_PURCHASE_NOT_FOUND));
+    }
+    member(actor, &owner_id, PLANS_READ)?;
+    let current = queries::one(pool, purchase_id).await?.ok_or_else(|| Error::not_found(AGENT_PURCHASE_NOT_FOUND))?;
+    if current.status == PENDING {
+        if let Some(pay) = PayClient::from_env() {
+            match pay.status(purchase_id).await {
+                Ok(payment) => settle::settle(pool, &payment).await?,
+                Err(error) => tracing::warn!(purchase = %purchase_id, %error, "credit purchase status check failed"),
+            }
+        }
+    }
+    queries::one(pool, purchase_id).await?.ok_or_else(|| Error::not_found(AGENT_PURCHASE_NOT_FOUND))
 }
 
 pub async fn cancel(kernel: &Kernel, actor: &Actor, purchase_id: &str) -> Result<AgentPurchaseView> {

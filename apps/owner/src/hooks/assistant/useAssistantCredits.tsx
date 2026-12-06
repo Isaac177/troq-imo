@@ -1,13 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button, RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
-import { X } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useCreditConverter } from '@/hooks/assistant/useCreditConverter';
 import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
 import { useCreditLabels } from '@/hooks/assistant/useCreditLabels';
-import { cancelCreditPurchase, createCreditPurchase, listCreditPacks, listCreditPurchases } from '@/services/assistant/credits.api';
+import { checkCreditPurchase, createCreditPurchase, listCreditPacks, listCreditPurchases } from '@/services/assistant/credits.api';
 import { listCities } from '@/services/properties/properties.api';
 import type { CreditOffers, CreditPurchase } from '@/types/assistant/credits';
 
@@ -102,16 +102,33 @@ export const useAssistantCredits = () => {
     }
   };
 
-  const cancel = async (id: string) => {
-    setError(null);
-    try {
-      const result = await cancelCreditPurchase(client, id);
-      if (result.error) setError(labels.error(result.error));
-      else setReload((value) => value + 1);
-    } catch {
-      setError(labels.error(null));
-    }
-  };
+  const pending = useRef<string[]>([]);
+
+  useEffect(() => {
+    pending.current = rows.filter((row) => row.status === 'PENDING').map((row) => row.id);
+  }, [rows]);
+
+  const check = useCallback(
+    async (id: string) => {
+      try {
+        const result = await checkCreditPurchase(client, id);
+        if (result.error) setError(labels.error(result.error));
+        else if (result.data && result.data.status !== 'PENDING') setReload((value) => value + 1);
+      } catch {
+        setError(labels.error(null));
+      }
+    },
+    [client],
+  );
+
+  useEffect(() => {
+    if (!ownerId) return;
+    const timer = setInterval(() => {
+      const first = pending.current[0];
+      if (first) void check(first);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [ownerId, check]);
 
   const money = (value: number) => formatCdf(value, labels.language, 0);
   const number = createNumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
@@ -131,13 +148,23 @@ export const useAssistantCredits = () => {
     },
     { key: 'amount', header: t('colAmount'), align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{money(row.amountCdf)}</span> },
     { key: 'provider', header: t('colProvider'), hideBelow: 'md', cell: (row) => labels.provider(row.provider) },
-    { key: 'status', header: t('colStatus'), hideBelow: 'sm', cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} /> },
+    {
+      key: 'status',
+      header: t('colStatus'),
+      hideBelow: 'sm',
+      cell: (row) => (
+        <div className="min-w-0">
+          <StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} />
+          {row.reason ? <p className="truncate text-label text-muted-foreground">{labels.reason(row.reason)}</p> : null}
+        </div>
+      ),
+    },
     { key: 'date', header: t('colDate'), hideBelow: 'md', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.createdAt, timezone)}</span> },
     {
       key: 'actions',
       header: '',
       align: 'right',
-      cell: (row) => (row.status === 'PENDING' ? <Button variant="ghostDanger" size="icon" icon={<X />} aria-label={t('cancel')} title={t('cancel')} onClick={() => void cancel(row.id)} /> : null),
+      cell: (row) => (row.status === 'PENDING' ? <Button variant="ghost" size="icon" icon={<RefreshCw />} aria-label={t('check')} title={t('check')} onClick={() => void check(row.id)} /> : null),
     },
   ];
 

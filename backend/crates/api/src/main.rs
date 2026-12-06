@@ -7,6 +7,7 @@ mod directory;
 mod docs;
 mod health;
 mod logging;
+mod payment_callback;
 mod product;
 mod registry;
 mod quote_checks;

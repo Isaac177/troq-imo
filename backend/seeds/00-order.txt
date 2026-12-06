@@ -66,6 +66,7 @@ billing/02-reservations.sql
 billing/03-credits.sql
 billing/04-batches.sql
 billing/05-payout-accounts.sql
+billing/06-topups.sql
 announcements/01-owners-buyers.sql
 announcements/03-offers-goma.sql
 announcements/04-offers-kin.sql

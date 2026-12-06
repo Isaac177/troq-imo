@@ -11,6 +11,7 @@ pub mod credits;
 pub mod settlements;
 pub mod settlement_writes;
 pub mod payouts;
+pub mod topups;
 
 pub use settlements::{get_settlement, list_settlements, SettlementDetailView, SettlementItemView, SettlementView};
 

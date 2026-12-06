@@ -37,6 +37,16 @@ Default accepted by the owner: D5. Mungini has its own `billing` module that por
 - `LOW_CREDIT_CDF` (default 50 000 CDF) marks an account as low for staff and host views.
 - City settings in `stay_platform_settings` (per city, with reason codes `PLATFORM_POLICY`, `MARKET_CONDITIONS`, `ERROR_CORRECTED`): `DEFAULT_COMMISSION_BPS`, `MIN_CREDIT_CDF`, `LOW_CREDIT_CDF` and the non-billing windows listed in `reservations-lifecycle.md`.
 
+## Mobile money top-ups
+
+- Owners top up their commission credit with mobile money from the owner app. `POST /api/owner/credits/topups` records a `PENDING` row in `stay_credit_topups` and asks the TROQ payment API (`troq-pay-sdk`, copied into `billing/topups/pay.rs`) to prompt the customer. The reference is `credit-topup-<id>`.
+- The result comes back on `POST /api/public/payments/callback`, shared with the assistant credit purchases and routed by reference prefix (`agent-buy-` goes to the assistant purchases, everything else to commission top-ups), verified with the `X-Troq-Signature` HMAC over the raw body. A completed payment writes one `TOPUP` ledger entry with reason `MOBILE_MONEY_RECEIVED` and the TROQ deposit id as payment reference, in the same transaction that closes the row. A repeated callback changes nothing. A paid amount different from the requested amount is not credited and the row fails with reason `amount_mismatch`.
+- `GET /api/owner/credits/topups/{id}` asks TROQ for the current state of a pending payment and settles it, for the check payment button.
+- Limits: 1 000 to 5 000 000 CDF per top-up, three pending top-ups per owner. Any member with `billing.read` on the owner can start one.
+- Environment: `TROQ_PAY_BASE_URL`, `TROQ_PAY_API_KEY`, `TROQ_PAY_WEBHOOK_SECRET`. Without them top-ups answer `TOPUP_UNAVAILABLE`. A TROQ admin creates the payment client with callback type `HTTP` and this API's public callback address.
+- Staff top-ups and adjustments are unchanged.
+- Assistant credit purchases (`agent_credit_purchases`) use the same client and callback with the purchase id as reference. Creating a purchase starts the payment, a completed callback writes the `TOPUP` row in `agent_credit_ledger` and closes the purchase, and a failed one closes it with the provider reason. A cancelled purchase that is later paid is still credited. There is no staff approval step and the admin decide endpoint is removed. `GET /api/owner/agent/credit-purchases/{id}` refreshes a pending purchase from TROQ. Without the TROQ pay environment, creating a purchase answers `AGENT_PURCHASE_UNAVAILABLE`.
+
 ## Settlements
 
 The schema has `stay_commission_batches` (reference, host, period, count, total, state `PENDING`, `APPROVED`, `PAID`, `FAILED`, payment reference) and `stay_commission_batch_items` (one per reservation). No Rust or front-end code reads or writes them, and the permissions `STAY_MANAGE_SETTLEMENTS`, `STAY_APPROVE_PAYOUTS` and `STAY_APPROVE_REFUNDS` guard no endpoint. The code therefore defines no settlement flow. Under the prepaid credit model the platform already holds the commission, so what a settlement would pay out is not defined. Do not port it without an owner decision.

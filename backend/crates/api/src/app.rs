@@ -1,18 +1,19 @@
 use std::sync::Arc;
 
-use axum::routing::get;
+use axum::routing::{get, post};
 use axum::Extension;
 use domain::pricing::quotes::QuoteChecks;
 use axum::Router;
 use kernel::kernel::Kernel;
 
 use crate::audience::Audience;
-use crate::{amenities, docs, health, product, quote_checks::DomainQuoteChecks, registry, spec};
+use crate::{amenities, docs, health, payment_callback, product, quote_checks::DomainQuoteChecks, registry, spec};
 
 fn public_core() -> Router<Kernel> {
     Router::new()
         .route("/health", get(health::health))
         .route("/product", get(product::product))
+        .route("/payments/callback", post(payment_callback::callback))
         .route("/amenity-groups", get(amenities::groups))
         .route("/amenities", get(amenities::amenities))
 }

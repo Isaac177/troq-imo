@@ -1,4 +1,4 @@
-import { Button, Dialog, Input, RecordNumber, Select, cn } from '@mungini/ui-web';
+import { Button, Dialog, RecordNumber, cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import type { CreditPurchasesView } from '@/hooks/assistantCredits/useCreditPurchases';
 
@@ -14,14 +14,12 @@ export default function CreditPurchaseDialog({ view }: Props) {
       title={purchase ? `${purchase.ownerName} - ${view.selectedCredits} ${t('credits')}` : ''}
       footer={
         <div className="flex justify-end gap-2">
-          <Button variant="outline" disabled={view.busy} onClick={view.close}>{t('close')}</Button>
-          {view.canDecide ? <Button variant="primary" loading={view.busy} disabled={!view.ready} onClick={() => void view.submit()}>{t('submitDecision')}</Button> : null}
+          <Button variant="outline" onClick={view.close}>{t('close')}</Button>
         </div>
       }
     >
       {purchase ? (
         <div className="flex flex-col gap-3">
-          {view.formError ? <p role="alert" className={cn('text-label', textTones.problem)}>{view.formError}</p> : null}
           <RecordNumber value={purchase.recordNumber} />
           <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div><dt className="text-label text-muted-foreground">{t('amount')}</dt><dd className={cn('text-title tabular-nums', textTones.positive)}>{view.selectedAmount}</dd></div>
@@ -31,25 +29,7 @@ export default function CreditPurchaseDialog({ view }: Props) {
             {purchase.paymentRef ? <div><dt className="text-label text-muted-foreground">{t('reference')}</dt><dd className="break-all text-body text-foreground">{purchase.paymentRef}</dd></div> : null}
             {view.decidedAt ? <div><dt className="text-label text-muted-foreground">{t('decidedOn')}</dt><dd className="text-body tabular-nums text-muted-foreground">{view.decidedAt}</dd></div> : null}
           </dl>
-          {purchase.reason ? <div><p className="text-label text-muted-foreground">{t('reason')}</p><p className="text-body text-foreground">{purchase.reason}</p></div> : null}
-          {view.canDecide ? (
-            <>
-              <div className="flex flex-col gap-1 text-label text-muted-foreground">
-                {t('decision')}
-                <Select options={view.decisionOptions} value={view.decision} onValueChange={view.setDecision} placeholder={t('decisionPlaceholder')} ariaLabel={t('decision')} />
-              </div>
-              <label className="flex flex-col gap-1 text-label text-muted-foreground">
-                {t('reference')}
-                <Input value={view.reference} onChange={(event) => view.setReference(event.target.value)} placeholder={t('referencePlaceholder')} aria-label={t('reference')} />
-              </label>
-              {view.needsReason ? (
-                <label className="flex flex-col gap-1 text-label text-muted-foreground">
-                  {t('reason')}
-                  <Input value={view.reason} onChange={(event) => view.setReason(event.target.value)} placeholder={t('reasonPlaceholder')} aria-label={t('reason')} />
-                </label>
-              ) : null}
-            </>
-          ) : null}
+          {purchase.reason ? <div><p className="text-label text-muted-foreground">{t('reason')}</p><p className="text-body text-foreground">{view.labels.reason(purchase.reason)}</p></div> : null}
         </div>
       ) : null}
     </Dialog>

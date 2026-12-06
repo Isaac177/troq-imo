@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDateTime } from '@mungini/utils';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { useAssistantCopy } from '@/hooks/host/assistant/useAssistantCopy';
-import { cancelCreditPurchase, createCreditPurchase, listCreditPacks, listCreditPurchases } from '@/services/host/credits.api';
+import { checkCreditPurchase, createCreditPurchase, listCreditPacks, listCreditPurchases } from '@/services/host/credits.api';
 import { hostTimeZone } from '@/utils/host/zone';
 import type { CreditOffers, CreditPurchase } from '@/types/host/credits';
 
@@ -75,16 +75,32 @@ export const useCreditPurchase = (ownerId: string) => {
     }
   };
 
-  const cancel = async (id: string) => {
-    setError(null);
-    try {
-      const result = await cancelCreditPurchase(client, id);
-      if (result.error) setError(failure(result.error));
-      else await load();
-    } catch {
-      setError(failure(null));
-    }
-  };
+  const pending = useRef<string[]>([]);
+
+  useEffect(() => {
+    pending.current = purchases.filter((row) => row.status === 'PENDING').map((row) => row.id);
+  }, [purchases]);
+
+  const check = useCallback(
+    async (id: string) => {
+      try {
+        const result = await checkCreditPurchase(client, id);
+        if (result.error) setError(failure(result.error));
+        else if (result.data && result.data.status !== 'PENDING') await load();
+      } catch {
+        setError(failure(null));
+      }
+    },
+    [client, load],
+  );
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const first = pending.current[0];
+      if (first) void check(first);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [check]);
 
   const picked = (offers?.packs ?? []).find((pack) => pack.credits === credits);
 
@@ -96,7 +112,7 @@ export const useCreditPurchase = (ownerId: string) => {
     notice,
     canSubmit,
     submit,
-    cancel,
+    check,
     phone,
     setPhone,
     provider,
@@ -118,7 +134,8 @@ export const useCreditPurchase = (ownerId: string) => {
       status: lookup('statuses', row.status),
       provider: lookup('providers', row.provider),
       date: formatDateTime(row.createdAt, hostTimeZone),
-      cancellable: row.status === 'PENDING',
+      pending: row.status === 'PENDING',
+      reason: row.reason ? lookup('reasons', row.reason) : '',
     })),
     labels: {
       title: copy('title'),
@@ -133,7 +150,7 @@ export const useCreditPurchase = (ownerId: string) => {
       total: copy('summaryTotal'),
       history: copy('historyTitle'),
       empty: copy('empty'),
-      cancel: copy('cancel'),
+      check: copy('check'),
       error: copy('error'),
       unit: copy('creditsUnit'),
     },

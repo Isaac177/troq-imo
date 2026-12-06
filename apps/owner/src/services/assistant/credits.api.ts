@@ -1,5 +1,5 @@
 import type { SessionClient } from '@mungini/session';
-import { apiErrorCode } from '@mungini/session';
+import { apiErrorCode, extendedApi } from '@mungini/session';
 import type { AssistantResult } from '@/types/assistant/assistant';
 import type { CreditLedgerRow, CreditOffers, CreditPurchase, CreditPurchaseInput } from '@/types/assistant/credits';
 
@@ -23,8 +23,8 @@ export const createCreditPurchase = async (client: SessionClient, input: CreditP
   return { data: response.data.data, error: null };
 };
 
-export const cancelCreditPurchase = async (client: SessionClient, purchaseId: string): Promise<AssistantResult<CreditPurchase>> => {
-  const response = await client.api.POST('/api/owner/agent/credit-purchases/{purchaseId}/cancel', { params: { path: { purchaseId } } });
+export const checkCreditPurchase = async (client: SessionClient, purchaseId: string): Promise<AssistantResult<CreditPurchase>> => {
+  const response = await extendedApi(client).GET<CreditPurchase>('/api/owner/agent/credit-purchases/{purchaseId}', { params: { path: { purchaseId } } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };

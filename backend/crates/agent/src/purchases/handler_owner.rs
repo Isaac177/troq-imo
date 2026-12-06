@@ -58,3 +58,15 @@ pub async fn cancel<S>(
 where S: KernelState + Clone + Send + Sync + 'static {
     Ok(Json(Envelope::ok(service_owner::cancel(state.kernel(), &actor, &purchase_id).await?, request_id)))
 }
+
+#[utoipa::path(
+    get, path = "/api/owner/agent/credit-purchases/{purchaseId}", operation_id = "owner_agent_credit_purchases_check",
+    params(("purchaseId" = String, Path)),
+    responses((status = 200, body = Envelope<AgentPurchaseView>), (status = 403, body = ErrorBody), (status = 404, body = ErrorBody))
+)]
+pub async fn check<S>(
+    State(state): State<S>, actor: Actor, RequestId(request_id): RequestId, Path(purchase_id): Path<String>,
+) -> Result<Json<Envelope<AgentPurchaseView>>>
+where S: KernelState + Clone + Send + Sync + 'static {
+    Ok(Json(Envelope::ok(service_owner::check(state.kernel(), &actor, &purchase_id).await?, request_id)))
+}
