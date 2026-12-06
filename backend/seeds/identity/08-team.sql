@@ -24,6 +24,8 @@ VALUES
     ('seed-user-platform-kin', 'KIN', 'ACTIVE', 'staff', 'admin.kin@example.com', '+243 800 000 402', '$2y$10$.y3oDCulL5iVh6uD0XadVu.aGlLc7SIN9JuV9FSHVqmm2fB1qg13y', 'Patrick', 'Mbuyi')
 ON CONFLICT (id) DO NOTHING;
 
+UPDATE identity_users SET platform_owner = true WHERE id = 'seed-user-platform-admin';
+
 INSERT INTO identity_grants (id, user_id, permission, scope_type, scope_id, owner_id, expires_at)
 VALUES
     ('seed-grant-admin-properties-read', 'seed-user-platform-admin', 'properties.read', 'PLATFORM', NULL, NULL, NULL),

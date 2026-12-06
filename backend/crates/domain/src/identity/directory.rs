@@ -21,13 +21,13 @@ impl IdentityDirectory {
 impl AccessDirectory for IdentityDirectory {
     fn access_for<'a>(&'a self, user_id: &'a UserId) -> BoxFuture<'a, Result<Access>> {
         Box::pin(async move {
-            let home_city: Option<String> = sqlx::query_scalar(
-                "SELECT home_city_id FROM identity_users WHERE id = $1 AND status = 'ACTIVE'",
+            let account: Option<(String, bool)> = sqlx::query_as(
+                "SELECT home_city_id, platform_owner FROM identity_users WHERE id = $1 AND status = 'ACTIVE'",
             )
             .bind(user_id.as_str())
             .fetch_optional(&self.pool)
             .await?;
-            let auth_city = home_city.ok_or_else(|| Error::unauthorized(codes::AUTH_REQUIRED))?;
+            let (auth_city, platform_owner) = account.ok_or_else(|| Error::unauthorized(codes::AUTH_REQUIRED))?;
             let memberships = sqlx::query_as::<_, (String, bool)>(
                 "SELECT m.owner_id, m.is_primary FROM owner_members m JOIN owners h ON h.id = m.owner_id WHERE m.user_id = $1 AND m.status = 'ACTIVE' AND h.status = 'ACTIVE' ORDER BY m.owner_id",
             )
@@ -88,6 +88,14 @@ impl AccessDirectory for IdentityDirectory {
                 Some(PermissionOverride { grant, effect })
             }).collect();
             apply_overrides(&mut grants, &overrides);
+            if platform_owner {
+                for permission in kernel::permissions::names::ALL {
+                    let grant = Grant::platform(permission);
+                    if !grants.contains(&grant) {
+                        grants.push(grant);
+                    }
+                }
+            }
             Ok(Access { grants, owner_ids, auth_city: Some(auth_city) })
         })
     }
