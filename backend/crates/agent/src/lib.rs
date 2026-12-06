@@ -50,7 +50,7 @@ pub use purchases::settle::{owns as is_purchase_reference, settle as settle_purc
 const CREATE_BODY_LIMIT: usize = 40 * 1024 * 1024;
 
 #[derive(OpenApi)]
-#[openapi(paths(handler::status, handler::list, handler::create, handler::get, handler::answer, handler::cancel, handler::retry, handler::evidence, handler::confirm, handler::reject, handler::usage, handler::forget, handler::batch, handler_assist::field_assist, drafts::handler::list, drafts::handler::create, drafts::handler::get, drafts::handler::save, drafts::handler::discard, drafts::handler::add_photo, drafts::handler::remove_photo, drafts::handler::attach, purchases::handler_owner::packs, purchases::handler_owner::list, purchases::handler_owner::create, purchases::handler_owner::cancel, purchases::handler_owner::check, purchases::handler_admin::packs, credit_admin::handler_pricing::pricing, credit_admin::handler_pricing::set_pricing, credit_admin::handler_pricing::terms, credit_admin::handler_pricing::set_terms, credit_admin::handler_pricing::adjust, credit_admin::handler_packs::create_pack, credit_admin::handler_packs::update_pack, credit_admin::handler_packs::order_packs, credit_admin::handler_consumption::summary, credit_admin::handler_consumption::owners, credit_admin::handler_consumption::ledger, credit_admin::handler_consumption::tasks, credit_admin::handler_owner::ledger, purchases::handler_admin::list))]
+#[openapi(paths(handler::status, handler::list, handler::create, handler::get, handler::answer, handler::cancel, handler::retry, handler::evidence, handler::confirm, handler::reject, handler::usage, handler::forget, handler::batch, handler_assist::field_assist, drafts::handler::list, drafts::handler::create, drafts::handler::get, drafts::handler::save, drafts::handler::discard, drafts::handler::add_photo, drafts::handler::remove_photo, drafts::handler::attach, purchases::handler_owner::packs, purchases::handler_owner::list, purchases::handler_owner::create, purchases::handler_owner::cancel, purchases::handler_owner::check, purchases::handler_admin::packs, credit_admin::handler_pricing::pricing, credit_admin::handler_pricing::set_pricing, credit_admin::handler_pricing::terms, credit_admin::handler_pricing::set_terms, credit_admin::handler_pricing::adjust, credit_admin::handler_packs::create_pack, credit_admin::handler_packs::update_pack, credit_admin::handler_packs::order_packs, credit_admin::handler_consumption::summary, credit_admin::handler_consumption::owners, credit_admin::handler_consumption::ledger, credit_admin::handler_consumption::tasks, credit_admin::handler_owner::ledger, purchases::handler_admin::list, purchases::handler_admin::summary, purchases::handler_admin::movements))]
 struct AgentDoc;
 
 pub fn openapi() -> utoipa::openapi::OpenApi {
@@ -103,6 +103,8 @@ where
         .route("/agent-consumption/owners/:owner_id/ledger", get(credit_admin::handler_consumption::ledger::<S>))
         .route("/agent-consumption/owners/:owner_id/tasks", get(credit_admin::handler_consumption::tasks::<S>))
         .route("/agent-credit-purchases", get(purchases::handler_admin::list::<S>))
+        .route("/agent-credit-purchases/summary", get(purchases::handler_admin::summary::<S>))
+        .route("/agent-credit-movements", get(purchases::handler_admin::movements::<S>))
 }
 
 pub async fn run_due_tasks(kernel: &Kernel, batch: i64) -> kernel::Result<usize> {

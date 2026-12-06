@@ -79,6 +79,8 @@ pub struct AgentPurchaseQuery {
 pub struct AgentPurchaseAdminQuery {
     pub status: Option<String>,
     pub q: Option<String>,
+    pub from: Option<String>,
+    pub to: Option<String>,
     pub page: Option<u32>,
     pub page_size: Option<u32>,
 }

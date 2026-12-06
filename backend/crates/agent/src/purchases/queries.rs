@@ -2,6 +2,7 @@ use kernel::error::Result;
 use kernel::paging::PageRequest;
 use sqlx::{PgConnection, PgPool, Postgres, QueryBuilder};
 
+use super::range::DayRange;
 use super::types::{AgentAdminPackView, AgentPurchaseRow, AgentPurchaseView};
 
 const SELECT_SQL: &str = "SELECT p.id, p.owner_id, o.display_name AS owner_name, p.city_id, p.record_number, p.credits, p.cdf_per_credit, p.amount_cdf, p.provider, p.phone, p.status, p.payment_ref, p.reason, p.decided_at, p.version, p.created_at";
@@ -38,7 +39,7 @@ pub async fn lock_for_settlement(conn: &mut PgConnection, id: &str) -> Result<Op
     Ok(sqlx::query_as("SELECT owner_id, city_id, status, amount_cdf, credits, user_id FROM agent_credit_purchases WHERE id = $1 FOR UPDATE").bind(id).fetch_optional(conn).await?)
 }
 
-fn filters(builder: &mut QueryBuilder<'_, Postgres>, owner_id: Option<&str>, status: Option<&str>, search: Option<&str>) {
+fn filters(builder: &mut QueryBuilder<'_, Postgres>, owner_id: Option<&str>, status: Option<&str>, search: Option<&str>, range: &DayRange) {
     if let Some(owner_id) = owner_id {
         builder.push(" AND p.owner_id = ").push_bind(owner_id.to_string());
     }
@@ -49,16 +50,17 @@ fn filters(builder: &mut QueryBuilder<'_, Postgres>, owner_id: Option<&str>, sta
         let like = format!("%{}%", search.replace('%', "\\%").replace('_', "\\_"));
         builder.push(" AND (o.display_name ILIKE ").push_bind(like.clone()).push(" OR p.phone ILIKE ").push_bind(like.clone()).push(" OR p.payment_ref ILIKE ").push_bind(like).push(")");
     }
+    range.push(builder, "p.created_at");
 }
 
-pub async fn list(pool: &PgPool, city: &str, owner_id: Option<&str>, status: Option<&str>, search: Option<&str>, page: PageRequest) -> Result<(Vec<AgentPurchaseView>, i64)> {
+pub async fn list(pool: &PgPool, city: &str, owner_id: Option<&str>, status: Option<&str>, search: Option<&str>, range: &DayRange, page: PageRequest) -> Result<(Vec<AgentPurchaseView>, i64)> {
     let mut total = QueryBuilder::<Postgres>::new(format!("SELECT COUNT(*){FROM_SQL}"));
     total.push_bind(city.to_string());
-    filters(&mut total, owner_id, status, search);
+    filters(&mut total, owner_id, status, search, range);
     let total: i64 = total.build_query_scalar().fetch_one(pool).await?;
     let mut items = QueryBuilder::<Postgres>::new(format!("{SELECT_SQL}{FROM_SQL}"));
     items.push_bind(city.to_string());
-    filters(&mut items, owner_id, status, search);
+    filters(&mut items, owner_id, status, search, range);
     items.push(" ORDER BY CASE WHEN p.status = 'PENDING' THEN 0 ELSE 1 END, p.created_at DESC, p.id LIMIT ").push_bind(page.limit()).push(" OFFSET ").push_bind(page.offset());
     let rows = items.build_query_as::<AgentPurchaseRow>().fetch_all(pool).await?;
     Ok((rows.into_iter().map(AgentPurchaseView::from).collect(), total))

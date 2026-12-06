@@ -1,52 +1,37 @@
 import { useCallback, useEffect, useState } from 'react';
-import { RecordNumber, StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
+import { RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useAssistantCreditLabels } from '@/hooks/assistantCredits/useAssistantCreditLabels';
-import { listAssistantPurchases } from '@/services/assistantCredits/assistantCredits.api';
-import { listCities } from '@/services/posts/posts.api';
+import { listPaymentPurchases } from '@/services/assistantCredits/payments.api';
 import type { AssistantPurchase } from '@/types/assistantCredits/assistantCredits';
+import type { PaymentFilters } from '@/types/assistantCredits/payments';
 
 const PAGE_SIZE = 10;
 const STATUSES = ['PENDING', 'COMPLETED', 'FAILED', 'CANCELLED'];
 
-export const useCreditPurchases = () => {
+export const useCreditPurchases = (filters: PaymentFilters, timezone: string, reload: number) => {
   const labels = useAssistantCreditLabels();
   const t = labels.t;
   const { client, city } = useSession();
   const [status, setStatus] = useState('all');
-  const [search, setSearch] = useState('');
-  const q = useDebouncedValue(search, 250);
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<AssistantPurchase[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<AssistantPurchase | null>(null);
-  const [timezone, setTimezone] = useState('UTC');
-  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     setPage(1);
-  }, [status, q, city]);
-
-  useEffect(() => {
-    let active = true;
-    void listCities(client).then(({ data }) => {
-      const match = data?.data.find((item) => item.code === city);
-      if (active && match) setTimezone(match.timezone);
-    }).catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, [client, city]);
+  }, [status, filters.q, filters.from, filters.to, city]);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const result = await listAssistantPurchases(client, status === 'all' ? '' : status, q, page, PAGE_SIZE);
+      const result = await listPaymentPurchases(client, filters, status === 'all' ? '' : status, page, PAGE_SIZE);
       if (!result.data) {
         setError(labels.error(result.error));
         setRows([]);
@@ -60,7 +45,7 @@ export const useCreditPurchases = () => {
     } finally {
       setLoading(false);
     }
-  }, [client, city, status, q, page, reload]);
+  }, [client, city, status, page, filters.q, filters.from, filters.to, reload]);
 
   useEffect(() => {
     void load();
@@ -89,9 +74,8 @@ export const useCreditPurchases = () => {
   ];
 
   return {
-    reload: () => setReload((value) => value + 1),
     errorText: labels.error,
-    labels, t, status, setStatus, search, setSearch, rows, total, page, setPage, pageSize: PAGE_SIZE, loading, error, columns,
+    labels, t, status, setStatus, rows, total, page, setPage, pageSize: PAGE_SIZE, loading, error, columns,
     statusOptions: [{ value: 'all', label: t('allStatuses') }, ...STATUSES.map((value) => ({ value, label: labels.status(value) }))],
     selected,
     open: (purchase: AssistantPurchase) => {

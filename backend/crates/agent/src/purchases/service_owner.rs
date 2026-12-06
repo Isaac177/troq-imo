@@ -12,6 +12,7 @@ use serde_json::json;
 use crate::credits;
 use crate::messages::*;
 use super::queries;
+use super::range::DayRange;
 use super::settle;
 use super::types::*;
 use super::validators;
@@ -34,7 +35,7 @@ pub async fn packs(kernel: &Kernel, actor: &Actor, query: AgentPackQuery) -> Res
 pub async fn list(kernel: &Kernel, actor: &Actor, query: AgentPurchaseQuery, page: PageRequest) -> Result<Page<AgentPurchaseView>> {
     member(actor, &query.owner_id, PLANS_READ)?;
     let status = validators::status(query.status.as_deref())?;
-    let (rows, total) = queries::list(kernel.db.pool(), actor.city.code(), Some(&query.owner_id), status, None, page).await?;
+    let (rows, total) = queries::list(kernel.db.pool(), actor.city.code(), Some(&query.owner_id), status, None, &DayRange::default(), page).await?;
     Ok(Page::new(rows, total, page))
 }
 
