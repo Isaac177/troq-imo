@@ -76,6 +76,8 @@ export const ownerSettings = {
   emailChanged: 'E-mail mis à jour.',
   phoneChanged: 'Téléphone mis à jour.',
   otpRateLimited: 'Trop de codes demandés. Patientez une minute puis réessayez.',
+  otpChannelUnavailableEmail: "Impossible d'envoyer le code par e-mail pour le moment. Essayez WhatsApp.",
+  otpChannelUnavailableWhatsapp: "Impossible d'envoyer le code sur WhatsApp pour le moment. Essayez l'e-mail.",
   authRequired: 'Votre session a expiré. Reconnectez-vous.',
   contactInvalid: 'Saisissez une adresse e-mail valide.',
   contactExists: 'Un compte utilise déjà cet e-mail.',

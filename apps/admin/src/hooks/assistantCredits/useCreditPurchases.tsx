@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { RecordNumber, StatusDot, cn, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCharge, formatDateTime, createNumberFormat } from '@mungini/utils';
@@ -22,7 +23,7 @@ export const useCreditPurchases = (filters: PaymentFilters, timezone: string, re
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selected, setSelected] = useState<AssistantPurchase | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     setPage(1);
@@ -83,15 +84,7 @@ export const useCreditPurchases = (filters: PaymentFilters, timezone: string, re
     errorText: labels.error,
     labels, t, status, setStatus, rows, total, page, setPage, pageSize: PAGE_SIZE, loading, error, columns,
     statusOptions: [{ value: 'all', label: t('allStatuses') }, ...STATUSES.map((value) => ({ value, label: labels.status(value) }))],
-    selected,
-    open: (purchase: AssistantPurchase) => {
-      setSelected(purchase);
-    },
-    close: () => setSelected(null),
-    selectedAmount: selected ? formatCharge(selected.chargedAmount, selected.currency, labels.language) : '',
-    selectedCredits: selected ? number.format(selected.credits) : '',
-    requestedAt: selected ? formatDateTime(selected.createdAt, timezone) : '',
-    decidedAt: selected?.decidedAt ? formatDateTime(selected.decidedAt, timezone) : '',
+    open: (purchase: AssistantPurchase) => navigate(`/assistant-credits/purchases/${purchase.id}`),
   };
 };
 

@@ -1,6 +1,10 @@
 import type { GuestShellLocale } from '../en/guestShell';
 
 export const guestShell: GuestShellLocale = {
+  notFoundTitle: 'Cette page est introuvable',
+  notFoundBody: "Le lien est peut-être erroné, ou l'annonce a été retirée. Revenons aux annonces.",
+  notFoundHome: "Retour à l'accueil",
+  notFoundBrowse: 'Parcourir les annonces',
   homeHeading: 'Dernières annonces',
   allCategories: 'Toutes les catégories',
   offerKinds: 'Offres',

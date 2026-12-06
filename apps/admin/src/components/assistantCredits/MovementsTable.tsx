@@ -12,6 +12,7 @@ export default function MovementsTable({ view }: Props) {
         rows={view.rows}
         columns={view.columns}
         getRowId={(row) => row.id}
+        onRowClick={view.open}
         page={view.page}
         pageSize={view.pageSize}
         total={view.total}

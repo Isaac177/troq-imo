@@ -1,7 +1,7 @@
 mod engine;
 mod types;
 
-pub use engine::{counts, find, rows, Section};
+pub use engine::{counts, find, rows, scoped_counts, scoped_rows, Section};
 pub use types::{DetailOverview, SectionPage, SectionQuery};
 
 #[macro_export]

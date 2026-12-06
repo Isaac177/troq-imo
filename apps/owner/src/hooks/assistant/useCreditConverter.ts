@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CreditOffers } from '@/types/assistant/credits';
 
 const digits = (text: string) => text.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
 
-export const useCreditConverter = (offers: CreditOffers | null) => {
+type PayUnits = { currency: string; toUnits: (cdf: number) => number; toCdf: (units: number) => number };
+
+export const useCreditConverter = (offers: CreditOffers | null, pay: PayUnits) => {
   const [creditsText, setCreditsText] = useState('');
   const [amountText, setAmountText] = useState('');
   const price = offers?.cdfPerCredit ?? 0;
@@ -12,10 +14,17 @@ export const useCreditConverter = (offers: CreditOffers | null) => {
   const credits = Number(creditsText || 0);
   const total = credits * price;
   const typedAmount = Number(amountText || 0);
+  const shown = (cdf: number) => (cdf > 0 ? String(pay.toUnits(cdf)) : '');
+  const latest = useRef({ total, shown });
+  latest.current = { total, shown };
+
+  useEffect(() => {
+    setAmountText(latest.current.shown(latest.current.total));
+  }, [pay.currency, pay.toUnits]);
 
   const setCredits = (value: number) => {
     setCreditsText(value > 0 ? String(value) : '');
-    setAmountText(value > 0 ? String(value * price) : '');
+    setAmountText(shown(value * price));
   };
 
   return {
@@ -27,15 +36,16 @@ export const useCreditConverter = (offers: CreditOffers | null) => {
     changeCredits: (text: string) => {
       const clean = digits(text);
       setCreditsText(clean);
-      setAmountText(clean ? String(Number(clean) * price) : '');
+      setAmountText(shown(Number(clean || 0) * price));
     },
     changeAmount: (text: string) => {
       const clean = digits(text);
       setAmountText(clean);
-      const whole = price > 0 ? Math.floor(Number(clean || 0) / price) : 0;
+      const whole = price > 0 ? Math.floor(pay.toCdf(Number(clean || 0)) / price) : 0;
       setCreditsText(whole > 0 ? String(whole) : '');
     },
-    roundedDown: typedAmount > 0 && price > 0 && typedAmount !== total,
+    roundedDown: typedAmount > 0 && price > 0 && typedAmount !== pay.toUnits(total),
+    unit: pay.currency,
   };
 };
 

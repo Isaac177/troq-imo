@@ -50,6 +50,8 @@ export const guest = {
   emailChanged: 'E-mail mis à jour.',
   phoneChanged: 'Téléphone mis à jour.',
   otpRateLimited: 'Trop de codes demandés. Patientez une minute puis réessayez.',
+  otpChannelUnavailableEmail: "Impossible d'envoyer le code par e-mail pour le moment. Essayez WhatsApp.",
+  otpChannelUnavailableWhatsapp: "Impossible d'envoyer le code sur WhatsApp pour le moment. Essayez l'e-mail.",
   authRequired: 'Votre session a expiré. Reconnectez-vous.',
   phoneExists: 'Un compte utilise déjà ce numéro de téléphone.',
   phoneInvalid: 'Saisissez un numéro de téléphone valide.',

@@ -26,7 +26,7 @@ export default function TopupDrawer({ panel }: Props) {
         <p className="text-label text-muted-foreground">{t('topup.description')}</p>
         <label className="flex flex-col gap-1 text-label text-muted-foreground">
           {t('topup.amountLabel')}
-          <AmountInput value={form.amountText} onValueChange={form.changeAmount} ariaLabel={t('topup.amountLabel')} invalid={form.invalid} placeholder="0" />
+          <AmountInput value={form.amountText} onValueChange={form.changeAmount} unit={form.unit} ariaLabel={t('topup.amountLabel')} invalid={form.invalid} placeholder="0" />
         </label>
         <div className="flex flex-wrap gap-2">
           {form.quick.map((item) => (

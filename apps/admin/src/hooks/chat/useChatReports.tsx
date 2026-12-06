@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { StatusDot, type TableColumn } from '@mungini/ui-web';
@@ -23,6 +23,7 @@ export const useChatReports = () => {
   const chat = (key: string) => t(`reports.${key}`);
   const { client, city } = useSession();
   const navigate = useNavigate();
+  const location = useLocation();
   const timezone = useCityTimezone();
   const [status, setStatus] = useState('OPEN');
   const [page, setPage] = useState(1);
@@ -80,6 +81,14 @@ export const useChatReports = () => {
     [client],
   );
 
+  const reopen = (location.state as { open?: string } | null)?.open;
+
+  useEffect(() => {
+    if (!reopen) return;
+    void open({ id: reopen } as ChatReport);
+    navigate(location.pathname, { replace: true, state: null });
+  }, [reopen]);
+
   const resolve = async (outcome: 'DISMISSED' | 'ACTIONED') => {
     if (!detail) return;
     setBusy(true);
@@ -131,7 +140,7 @@ export const useChatReports = () => {
     error,
     notice,
     columns,
-    open,
+    open: (report: ChatReport) => navigate(`/message-reports/${report.id}`),
     detail,
     close: () => setDetail(null),
     canResolve: detail?.report.status === 'OPEN',

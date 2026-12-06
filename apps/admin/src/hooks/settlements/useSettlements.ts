@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { buildSettlementColumns } from '@/hooks/settlements/settlementColumns';
 import { useSettlementActions } from '@/hooks/settlements/useSettlementActions';
 import { useSettlementCopy } from '@/hooks/settlements/useSettlementCopy';
@@ -15,6 +16,16 @@ export const useSettlements = () => {
   const owners = useSettlementOwners();
   const [state, setState] = useState('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const incoming = location.state as { open?: string; ownerId?: string } | null;
+    if (!incoming?.open) return;
+    if (incoming.ownerId) owners.setOwnerId(incoming.ownerId);
+    setSelectedId(incoming.open);
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location, navigate]);
 
   const list = useSettlementList({ ownerId: owners.ownerId, state, translate });
   const detail = useSettlementDetail({ ownerId: owners.ownerId, settlementId: selectedId, timezone, language, translate });
@@ -50,7 +61,7 @@ export const useSettlements = () => {
     owners.setOwnerId(value);
   };
 
-  const openRow = (row: Settlement) => setSelectedId(row.id);
+  const openRow = (row: Settlement) => navigate(`/settlements/${row.id}`);
 
   const onDetailOpenChange = (next: boolean) => {
     if (!next) setSelectedId(null);

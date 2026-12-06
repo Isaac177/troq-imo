@@ -60,6 +60,8 @@ export const guestAuth: GuestAuthLocale = {
     contactExists: 'Un compte utilise déjà ce contact.',
     otpInvalid: 'Le code est invalide ou a expiré.',
     otpRateLimited: 'Trop de codes demandés. Attendez une minute puis réessayez.',
+    otpChannelUnavailableEmail: "Impossible d'envoyer le code par e-mail pour le moment. Essayez WhatsApp.",
+    otpChannelUnavailableWhatsapp: "Impossible d'envoyer le code sur WhatsApp pour le moment. Essayez l'e-mail.",
     codeFormat: 'Saisissez le code à six chiffres.',
     passwordWeak: 'Utilisez au moins 8 caractères avec une lettre et un chiffre.',
     passwordMismatch: 'Les mots de passe ne correspondent pas.',

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useDebouncedValue, type SortState, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { createNumberFormat, formatCdf, formatDateTime } from '@mungini/utils';
@@ -24,7 +25,7 @@ export const useConsumptionOwners = (reloadToken: number) => {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selected, setSelected] = useState<AssistantConsumptionOwner | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => { setPage(1); }, [q, sort, city]);
 
@@ -40,7 +41,6 @@ export const useConsumptionOwners = (reloadToken: number) => {
       }
       setRows(result.data.items);
       setTotal(result.data.total);
-      setSelected((current) => result.data?.items.find((item) => item.ownerId === current?.ownerId) ?? current);
     } catch {
       setError(labels.error(null));
     } finally {
@@ -72,8 +72,8 @@ export const useConsumptionOwners = (reloadToken: number) => {
   ];
 
   return {
-    labels, t, allowed, search, setSearch, sort, setSort, rows, total, page, setPage, pageSize: PAGE_SIZE, loading, error, columns, selected, timezone,
-    open: setSelected, close: () => setSelected(null),
+    labels, t, allowed, search, setSearch, sort, setSort, rows, total, page, setPage, pageSize: PAGE_SIZE, loading, error, columns, timezone,
+    open: (owner: AssistantConsumptionOwner) => navigate(`/assistant-consumption/owners/${owner.ownerId}`),
   };
 };
 

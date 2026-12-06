@@ -22,8 +22,8 @@ export const useAssistantCredits = () => {
   const owners = session?.owners ?? [];
   const [ownerId, setOwnerId] = useState(owners[0]?.ownerId ?? '');
   const [offers, setOffers] = useState<CreditOffers | null>(null);
-  const converter = useCreditConverter(offers);
   const payCurrency = usePayCurrencySelect();
+  const converter = useCreditConverter(offers, payCurrency);
   const [provider, setProvider] = useState('');
   const [phone, setPhone] = useState('');
   const [busy, setBusy] = useState(false);

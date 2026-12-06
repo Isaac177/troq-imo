@@ -12,11 +12,11 @@ import CaseRoutes from '@/views/cases/CaseRoutes';
 import ListingReviewsView from '@/views/listings/ListingReviewsView';
 import ClaimRoutes from '@/views/claims/ClaimRoutes';
 import PropertyRoutes from '@/views/properties/PropertyRoutes';
-import ChatView from '@/views/chat/ChatView';
-import ChatReportsView from '@/views/chat/ChatReportsView';
+import ChatRoutes from '@/views/chat/ChatRoutes';
+import ChatReportRoutes from '@/views/chat/ChatReportRoutes';
 import NotificationsView from '@/views/notifications/NotificationsView';
 import TaskRoutes from '@/views/tasks/TaskRoutes';
-import CreditsView from '@/views/credits/CreditsView';
+import CreditRoutes from '@/views/credits/CreditRoutes';
 import AmenitiesView from '@/views/amenities/AmenitiesView';
 import CatalogView from '@/views/catalog/CatalogView';
 import AttributeDefinitionsView from '@/views/attributes/AttributeDefinitionsView';
@@ -32,15 +32,15 @@ import OptionSetRoutes from '@/views/optionSets/OptionSetRoutes';
 import CategoryRoutes from '@/views/categories/CategoryRoutes';
 import AgreementsView from '@/views/agreements/AgreementsView';
 import TextPagesView from '@/views/textPages/TextPagesView';
-import SettlementsView from '@/views/settlements/SettlementsView';
+import SettlementRoutes from '@/views/settlements/SettlementRoutes';
 import PostRoutes from '@/views/posts/PostRoutes';
 import PostReportsView from '@/views/postReports/PostReportsView';
-import PlansView from '@/views/plans/PlansView';
-import PlanPaymentsView from '@/views/planPayments/PlanPaymentsView';
+import PlanRoutes from '@/views/plans/PlanRoutes';
+import PlanPaymentRoutes from '@/views/planPayments/PlanPaymentRoutes';
 import StatsView from '@/views/stats/StatsView';
-import AssistantCreditsView from '@/views/assistantCredits/AssistantCreditsView';
+import AssistantCreditRoutes from '@/views/assistantCredits/AssistantCreditRoutes';
 import AssistantPricingView from '@/views/assistantPricing/AssistantPricingView';
-import AssistantConsumptionView from '@/views/assistantConsumption/AssistantConsumptionView';
+import AssistantConsumptionRoutes from '@/views/assistantConsumption/AssistantConsumptionRoutes';
 import VisitorsView from '@/views/insights/VisitorsView';
 import LiveView from '@/views/insights/LiveView';
 import SearchInsightsView from '@/views/insights/SearchInsightsView';
@@ -88,17 +88,17 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'reports.read',
   },
   {
-    id: 'plans', component: PlansView, labelKey: 'navPlans',
+    id: 'plans', component: PlanRoutes, labelKey: 'navPlans',
     section: 'sectionOperations', route: '/plans', icon: Layers,
     permission: 'plans.manage',
   },
   {
-    id: 'planPayments', component: PlanPaymentsView, labelKey: 'navPlanPayments',
+    id: 'planPayments', component: PlanPaymentRoutes, labelKey: 'navPlanPayments',
     section: 'sectionOperations', route: '/plan-payments', icon: Banknote,
     permission: 'plans.approve',
   },
   {
-    id: 'assistantCredits', component: AssistantCreditsView, labelKey: 'navAssistantCredits',
+    id: 'assistantCredits', component: AssistantCreditRoutes, labelKey: 'navAssistantCredits',
     section: 'sectionOperations', route: '/assistant-credits', icon: Coins,
     permission: 'plans.approve',
   },
@@ -108,7 +108,7 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'plans.manage',
   },
   {
-    id: 'assistantConsumption', component: AssistantConsumptionView, labelKey: 'navAssistantConsumption',
+    id: 'assistantConsumption', component: AssistantConsumptionRoutes, labelKey: 'navAssistantConsumption',
     section: 'sectionOperations', route: '/assistant-consumption', icon: Activity,
     permission: 'agent.consumption.read',
   },
@@ -170,12 +170,12 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.moderate',
   },
   {
-    id: 'credits', requires: 'stays', component: CreditsView, labelKey: 'navCredits',
+    id: 'credits', requires: 'stays', component: CreditRoutes, labelKey: 'navCredits',
     section: 'sectionOperations', route: '/credits', icon: Wallet,
     permission: 'properties.moderate',
   },
   {
-    id: 'settlements', requires: 'stays', component: SettlementsView, labelKey: 'navSettlements',
+    id: 'settlements', requires: 'stays', component: SettlementRoutes, labelKey: 'navSettlements',
     section: 'sectionOperations', route: '/settlements', icon: ReceiptText,
     permission: 'billing.settlements',
   },
@@ -265,12 +265,12 @@ export const moduleRegistry: ModuleDefinition[] = [
     permission: 'properties.moderate',
   },
   {
-    id: 'chat', component: ChatView, labelKey: 'navChat',
+    id: 'chat', component: ChatRoutes, labelKey: 'navChat',
     section: 'sectionOperations', route: '/messages', icon: MessageSquare,
     permission: 'chat.support',
   },
   {
-    id: 'chatReports', component: ChatReportsView, labelKey: 'navChatReports',
+    id: 'chatReports', component: ChatReportRoutes, labelKey: 'navChatReports',
     section: 'sectionOperations', route: '/message-reports', icon: Flag,
     permission: 'chat.support',
   },

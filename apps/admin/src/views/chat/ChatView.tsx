@@ -1,4 +1,5 @@
-import { ChevronLeft, Search, UserCheck, UserMinus, Plus, Lock, LockOpen } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronLeft, FileText, Search, UserCheck, UserMinus, Plus, Lock, LockOpen } from 'lucide-react';
 import { Button, ChatThread, ConversationList, EmptyState, Input, SegmentedControl, Section, cn } from '@mungini/ui-web';
 import NewConversationDialog from '@/components/chat/NewConversationDialog';
 import { useAdminChat } from '@/hooks/chat/useAdminChat';
@@ -35,6 +36,7 @@ export default function ChatView() {
                   {view.labels.back}
                 </Button>
                 <div className="ml-auto flex gap-2">
+                  <Button asChild variant="outline" size="sm" collapseLabel icon={<FileText />} aria-label={view.labels.details} title={view.labels.details}><Link to={`/messages/conversations/${view.selected}`}>{view.labels.details}</Link></Button>
                   <Button variant="outline" size="sm" collapseLabel icon={view.mine ? <UserMinus /> : <UserCheck />} aria-label={view.labels.assign} title={view.labels.assign} onClick={() => void view.toggleAssign()}>
                     {view.labels.assign}
                   </Button>

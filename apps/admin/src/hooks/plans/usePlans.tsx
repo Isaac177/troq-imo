@@ -1,7 +1,8 @@
 import { cn, Num } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { Layers, Pencil } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCdf, formatNumber } from '@mungini/utils';
@@ -28,6 +29,17 @@ export const usePlans = () => {
   const [creating, setCreating] = useState(false);
   const [limitsPlan, setLimitsPlan] = useState<Plan | null>(null);
   const [reload, setReload] = useState(0);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const wanted = useRef<string | null>(null);
+
+  useEffect(() => {
+    const incoming = location.state as { edit?: string } | null;
+    if (!incoming?.edit) return;
+    wanted.current = incoming.edit;
+    setStatus('all');
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location, navigate]);
 
   useEffect(() => {
     setPage(1);
@@ -48,6 +60,11 @@ export const usePlans = () => {
       }
       setRows(result.data.items);
       setTotal(result.data.total);
+      const target = result.data.items.find((item) => item.id === wanted.current);
+      if (target) {
+        wanted.current = null;
+        setEditing(target);
+      }
     });
     return () => {
       active = false;
@@ -75,7 +92,7 @@ export const usePlans = () => {
       headerHidden: true,
       align: 'right',
       cell: (row) => (
-        <div className="flex justify-end gap-2">
+        <div className="flex justify-end gap-2" onClick={(event) => event.stopPropagation()}>
           <Button size="sm" variant="outline" icon={<Layers />} collapseLabel aria-label={labels.t('categoryLimits')} title={labels.t('categoryLimits')} onClick={() => setLimitsPlan(row)}>{labels.t('categoryLimits')}</Button>
           <Button size="sm" variant="outline" icon={<Pencil />} collapseLabel aria-label={labels.t('editPlan')} title={labels.t('editPlan')} onClick={() => setEditing(row)}>{labels.t('editPlan')}</Button>
         </div>
@@ -97,6 +114,7 @@ export const usePlans = () => {
     error,
     notice,
     columns,
+    open: (plan: Plan) => navigate(`/plans/${plan.id}`),
     editing,
     creating,
     limitsPlan,

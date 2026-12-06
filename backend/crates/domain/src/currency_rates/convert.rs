@@ -15,7 +15,8 @@ pub fn unscaled(rate_scaled: i64) -> f64 {
 pub fn minor_for_cdf(cdf: i64, rate_scaled: i64) -> i64 {
     let numerator = i128::from(cdf) * MINOR_PER_MAJOR * i128::from(RATE_SCALE);
     let divisor = i128::from(rate_scaled);
-    ((numerator + divisor - 1) / divisor) as i64
+    let cents = (numerator + divisor - 1) / divisor;
+    ((cents + MINOR_PER_MAJOR - 1) / MINOR_PER_MAJOR * MINOR_PER_MAJOR) as i64
 }
 
 pub fn cdf_for_minor(minor: i64, rate_scaled: i64) -> i64 {
@@ -31,11 +32,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn cdf_converts_up_to_the_next_cent() {
+    fn cdf_converts_up_to_the_next_whole_unit() {
         let rate = scaled(2800.0).unwrap();
         assert_eq!(minor_for_cdf(28_000, rate), 1_000);
-        assert_eq!(minor_for_cdf(28_001, rate), 1_001);
-        assert_eq!(minor_for_cdf(1, rate), 1);
+        assert_eq!(minor_for_cdf(28_001, rate), 1_100);
+        assert_eq!(minor_for_cdf(1, rate), 100);
     }
 
     #[test]

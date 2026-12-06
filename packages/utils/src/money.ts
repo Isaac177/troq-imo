@@ -31,12 +31,12 @@ export const formatCharge = (minor: string | number | null | undefined, currency
   if (minor === null || minor === undefined || !Number.isFinite(numeric)) return '';
   if (currency && currency !== CDF_CODE) {
     const major = numeric / MINOR_PER_MAJOR;
-    const text = formatNumber(major, locale, 2);
+    const text = formatNumber(major, locale, Number.isInteger(major) ? 0 : 2);
     return `${text}${GROUP_SEPARATOR}${currency}`;
   }
   return formatCdf(numeric, locale, 0);
 };
 
-export const cdfToMinor = (cdf: number, cdfPerUnit: number): number => Math.ceil((cdf * MINOR_PER_MAJOR) / cdfPerUnit - 1e-9);
+export const cdfToMinor = (cdf: number, cdfPerUnit: number): number => Math.ceil(cdf / cdfPerUnit - 1e-9) * MINOR_PER_MAJOR;
 
 export const minorToCdf = (minor: number, cdfPerUnit: number): number => Math.floor((minor * cdfPerUnit) / MINOR_PER_MAJOR + 1e-9);

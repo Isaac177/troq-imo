@@ -12,6 +12,8 @@ export const authErrorKey = (code: string, channel: AuthChannel): string => {
       return 'otpInvalid';
     case 'REGISTRATION_OTP_RATE_LIMITED':
       return 'otpRateLimited';
+    case 'REGISTRATION_OTP_CHANNEL_UNAVAILABLE':
+      return channel === 'email' ? 'otpChannelUnavailableEmail' : 'otpChannelUnavailableWhatsapp';
     case 'REGISTRATION_CONTACT_INVALID':
       return channel === 'email' ? 'contactInvalidEmail' : 'contactInvalidPhone';
     case 'AUTH_RATE_LIMITED':

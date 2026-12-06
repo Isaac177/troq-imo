@@ -35,6 +35,7 @@ export const useContactEditor = (channel: ContactChannel) => {
     if (value === 'REGISTRATION_CONTACT_EXISTS') return channel === 'email' ? translate('contactExists') : translate('phoneExists');
     if (value === 'REGISTRATION_OTP_INVALID') return translate('otpInvalid');
     if (value === 'REGISTRATION_OTP_RATE_LIMITED') return translate('otpRateLimited');
+    if (value === 'REGISTRATION_OTP_CHANNEL_UNAVAILABLE') return channel === 'email' ? translate('otpChannelUnavailableEmail') : translate('otpChannelUnavailableWhatsapp');
     if (value === 'AUTH_REQUIRED') return translate('authRequired');
     return translate('securityError');
   };

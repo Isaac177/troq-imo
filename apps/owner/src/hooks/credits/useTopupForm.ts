@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSession } from '@mungini/session';
-import { formatCdf } from '@mungini/utils';
 import { startTopup } from '@/services/credits/topups.api';
 import { usePayCurrencySelect } from '@/hooks/billing/usePayCurrencySelect';
 import { useTopupLabels } from '@/hooks/credits/useTopupLabels';
@@ -23,9 +22,14 @@ export const useTopupForm = (ownerId: string, onStarted: () => void) => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
-  const amount = Number(amountText || 0);
+  const typed = Number(amountText || 0);
+  const amount = payCurrency.toCdf(typed);
   const inRange = amount >= TOPUP_MIN && amount <= TOPUP_MAX;
   const invalid = amountText !== '' && !inRange;
+
+  useEffect(() => {
+    setAmountText('');
+  }, [payCurrency.currency]);
 
   const reset = () => {
     setAmountText('');
@@ -57,8 +61,9 @@ export const useTopupForm = (ownerId: string, onStarted: () => void) => {
     t,
     amountText,
     changeAmount: (text: string) => setAmountText(digits(text)),
-    pick: (value: number) => setAmountText(String(value)),
-    quick: QUICK_AMOUNTS.map((value) => ({ value, label: formatCdf(value, labels.language, 0) })),
+    pick: (value: number) => setAmountText(String(payCurrency.toUnits(value))),
+    unit: payCurrency.currency,
+    quick: QUICK_AMOUNTS.map((value) => ({ value, label: payCurrency.format(value) })),
     provider,
     setProvider,
     providerOptions: PROVIDERS.map((value) => ({ value, label: labels.provider(value) })),
@@ -69,7 +74,7 @@ export const useTopupForm = (ownerId: string, onStarted: () => void) => {
     notice,
     invalid,
     canSubmit: Boolean(ownerId) && inRange && Boolean(provider) && Boolean(phone) && !busy,
-    rangeText: `${t('topup.range')} ${formatCdf(TOPUP_MIN, labels.language, 0)} - ${formatCdf(TOPUP_MAX, labels.language, 0)}`,
+    rangeText: `${t('topup.range')} ${payCurrency.format(TOPUP_MIN)} - ${payCurrency.format(TOPUP_MAX)}`,
     totalText: inRange ? payCurrency.format(amount) : '',
     payCurrency,
     reset,

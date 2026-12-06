@@ -1,6 +1,6 @@
 import { Num, RecordNumber, StatusDot, cn, type TableColumn } from '@mungini/ui-web';
 import { statusToneFor } from '@mungini/theme/tones';
-import { formatCdf, formatDateTime, formatIsoDay, formatUsd } from '@mungini/utils';
+import { formatCdf, formatCharge, formatDateTime, formatIsoDay, formatUsd } from '@mungini/utils';
 import NameCell from '@/components/table/NameCell';
 import type { ColumnDef, DetailRow } from '@/types/detail/detail';
 
@@ -16,6 +16,7 @@ const render = (def: ColumnDef, row: DetailRow, labels: Labels) => {
     case 'datetime': return <span className="tabular-nums">{formatDateTime(String(value), labels.timezone)}</span>;
     case 'date': return <span className="tabular-nums">{formatIsoDay(String(value).slice(0, 10))}</span>;
     case 'money': return <span className="tabular-nums">{formatCdf(Number(value), labels.language, 0)}</span>;
+    case 'charge': return <span className="tabular-nums">{formatCharge(Number(value), text(row.currency), labels.language)}</span>;
     case 'usd': return <span className="tabular-nums">{formatUsd(Number(value), labels.language)}</span>;
     case 'number': return <span className="tabular-nums"><Num value={Number(value)} /></span>;
     case 'percent': return <span className="tabular-nums">{Math.round(Number(value) * 100)}%</span>;
@@ -39,7 +40,7 @@ export const detailColumns = (defs: ColumnDef[], labels: Labels): TableColumn<De
     key: def.key,
     header: labels.header(def.key),
     hideBelow: def.hideBelow,
-    align: def.kind === 'money' || def.kind === 'usd' || def.kind === 'number' || def.kind === 'percent' || def.kind === 'bps' ? 'right' : 'left',
+    align: def.kind === 'money' || def.kind === 'charge' || def.kind === 'usd' || def.kind === 'number' || def.kind === 'percent' || def.kind === 'bps' ? 'right' : 'left',
     className: cn(cell, def.kind === 'text' || def.kind === 'person' || def.kind === 'json' ? 'max-w-[240px] truncate' : ''),
     cell: (row) => render(def, row, labels),
   }));

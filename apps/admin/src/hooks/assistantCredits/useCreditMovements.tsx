@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { RecordNumber, StatusDot, cn, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { createNumberFormat, formatCdf, formatDateTime } from '@mungini/utils';
@@ -21,6 +22,7 @@ export const useCreditMovements = (filters: PaymentFilters, timezone: string, re
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     setPage(1);
@@ -65,6 +67,7 @@ export const useCreditMovements = (filters: PaymentFilters, timezone: string, re
   ];
 
   return {
+    open: (row: CreditMovement) => navigate(`/assistant-credits/movements/${row.id}`),
     labels, t, kind, setKind, rows, total, page, setPage, pageSize: PAGE_SIZE, loading, error, columns,
     kindOptions: [{ value: 'all', label: t('allKinds') }, ...KINDS.map((value) => ({ value, label: t(`kinds.${value}`) }))],
   };

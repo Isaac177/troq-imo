@@ -122,3 +122,51 @@ html { scroll-behavior: smooth; }
 .scroll-gutter {
   scrollbar-gutter: stable;
 }
+
+.nf-art .nf-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: nf-draw 900ms var(--motion-ease) 100ms forwards;
+}
+.nf-art .nf-draw path.nf-delay { animation-delay: 450ms; }
+.nf-art .nf-draw-house {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: nf-draw 1100ms var(--motion-ease) 250ms forwards;
+}
+.nf-art .nf-house {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: nf-bob 4s ease-in-out 1.4s infinite;
+}
+.nf-art .nf-search {
+  animation: nf-search 5s ease-in-out 1s infinite;
+}
+.nf-art .nf-cloud-a { animation: nf-drift 9s ease-in-out infinite; }
+.nf-art .nf-cloud-b { animation: nf-drift 11s ease-in-out 1s infinite reverse; }
+
+@keyframes nf-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes nf-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes nf-search {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-70px, -6px) rotate(-8deg); }
+  50% { transform: translate(-96px, 6px) rotate(4deg); }
+  75% { transform: translate(-30px, -4px) rotate(-4deg); }
+}
+@keyframes nf-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-art .nf-draw path,
+  .nf-art .nf-draw-house { animation: none; stroke-dashoffset: 0; }
+  .nf-art .nf-house,
+  .nf-art .nf-search,
+  .nf-art .nf-cloud { animation: none; }
+}

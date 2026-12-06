@@ -1,6 +1,7 @@
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
 import { useEffect, useState, type ChangeEvent } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
 import { StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
@@ -33,6 +34,15 @@ export const useAdminCredits = () => {
   const [forbidden, setForbidden] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [refreshToken, setRefreshToken] = useState(0);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const incoming = location.state as { open?: string } | null;
+    if (!incoming?.open) return;
+    setSelected(incoming.open);
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location, navigate]);
 
   useEffect(() => {
     setPage(1);
@@ -118,7 +128,7 @@ export const useAdminCredits = () => {
     columns, selected, selectedName, rowId: (row: CreditAccount) => row.ownerId,
     tableKey: `${status}:${term}:${page}`,
     summaryLoading: loading && !summary,
-    openRow: (row: CreditAccount) => setSelected(row.ownerId),
+    openRow: (row: CreditAccount) => navigate(`/credits/owners/${row.ownerId}`),
     closeDrawer: () => setSelected(null),
     onChanged: () => setRefreshToken((value) => value + 1),
     statusOptions: [

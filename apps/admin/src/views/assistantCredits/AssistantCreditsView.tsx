@@ -1,6 +1,5 @@
 import { Coins, Download, Search } from 'lucide-react';
 import { Button, DateRangePicker, EmptyState, Input, PagedTable, SegmentedControl, Section, Select } from '@mungini/ui-web';
-import CreditPurchaseDialog from '@/components/assistantCredits/CreditPurchaseDialog';
 import MovementsTable from '@/components/assistantCredits/MovementsTable';
 import PaymentsSummaryCards from '@/components/assistantCredits/PaymentsSummaryCards';
 import CreditAdjustDialog from '@/components/assistantConsumption/CreditAdjustDialog';
@@ -53,7 +52,6 @@ export default function AssistantCreditsView() {
           <MovementsTable view={view.movements} />
         )}
       </Section>
-      <CreditPurchaseDialog view={purchases} />
       <CreditAdjustDialog view={view.adjust} />
     </div>
   );

@@ -1,0 +1,44 @@
+export type ConversationRecord = {
+  id: string;
+  recordNumber: string;
+  kind: string;
+  status: string;
+  subjectType: string | null;
+  subjectId: string | null;
+  subjectTitle: string | null;
+  userId: string | null;
+  userName: string | null;
+  ownerId: string | null;
+  ownerName: string | null;
+  assignedStaffId: string | null;
+  assignedStaffName: string | null;
+  createdById: string | null;
+  createdByName: string | null;
+  blockedSide: string | null;
+  blockedAt: string | null;
+  createdAt: string;
+  lastMessageAt: string | null;
+  figures: { messages: number; userMessages: number; ownerMessages: number; staffMessages: number; images: number; openReports: number };
+};
+
+export type ChatReportRecord = {
+  id: string;
+  status: string;
+  reasonCode: string;
+  note: string | null;
+  conversationId: string;
+  conversationNumber: string;
+  messageId: string | null;
+  messageBody: string | null;
+  messageHasImage: boolean | null;
+  messageAt: string | null;
+  reporterId: string;
+  reporterName: string | null;
+  reportedId: string;
+  reportedName: string | null;
+  resolvedById: string | null;
+  resolvedByName: string | null;
+  resolvedAt: string | null;
+  createdAt: string;
+  figures: { reporterReports: number; reportedReports: number; reportedMessages: number; conversationMessages: number };
+};

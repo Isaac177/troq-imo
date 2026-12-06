@@ -18,7 +18,7 @@ export default function CreditCalculator({ view }: Props) {
       <div className="grid grid-cols-1 items-end gap-2 sm:grid-cols-[1fr_auto_1fr]">
         <label className="flex flex-col gap-1 text-label text-muted-foreground">
           {t('amountLabel')}
-          <AmountInput value={converter.amountText} onValueChange={converter.changeAmount} ariaLabel={t('amountLabel')} placeholder="0" />
+          <AmountInput value={converter.amountText} onValueChange={converter.changeAmount} unit={converter.unit} ariaLabel={t('amountLabel')} placeholder="0" />
         </label>
         <ArrowLeftRight className="mb-2.5 hidden size-4 text-muted-foreground sm:block" aria-hidden="true" />
         <label className="flex flex-col gap-1 text-label text-muted-foreground">

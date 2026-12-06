@@ -1,4 +1,8 @@
 export const guestShell = {
+  notFoundTitle: 'This page could not be found',
+  notFoundBody: 'The link may be broken, or the post may have been taken down. Let us get you back to the listings.',
+  notFoundHome: 'Back to home',
+  notFoundBrowse: 'Browse listings',
   homeHeading: 'Latest listings',
   allCategories: 'All categories',
   offerKinds: 'Offers',

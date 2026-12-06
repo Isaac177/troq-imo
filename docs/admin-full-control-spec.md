@@ -235,14 +235,15 @@ Not built: summarised terms older than the retention window beyond the top 20. T
 
 ## Detail pages status
 
-Built (work order items 4 to 8): Owners, Users, Properties, Posts, Applications, Guests, Seller trust, Reservations, Cases, Claims, Reviews, Tasks. Each has a backend overview and sections module, a frontend detail page on the shared record detail framework, list rows that open the page, and en and fr text. Cases and claims keep their decision drawers behind a Manage button that needs `properties.moderate`. Code values (case type, task type, priority, role, party) are translated through the `code` column kind and the `codes` list in each namespace. Seeds for the stay pages are in seeds/reservations/11-detail-coverage.sql.
+Built (work order items 4 to 8): Owners, Users, Properties, Posts, Applications, Guests, Seller trust, Reservations, Cases, Claims, Reviews, Tasks. Money pages started (item 9): Plan payments (backend `money_detail/plan_payment`, route `/plan-payments/:id`, decision dialog reached with the Decide button) Assistant credit purchases (`money_detail/credit_purchase`, route `/assistant-credits/purchases/:id`, replaces the old read-only dialog) and Assistant credit movements (`money_detail/credit_movement`, route `/assistant-credits/movements/:id`, with balance before and after) and Assistant consumption owner page (`agent/src/consumption_detail`, route `/assistant-consumption/owners/:id`, replaces the old history drawer, keeps the adjust action) and Plans (`money_detail/plan`, route `/plans/:id`, subscribers, payments, revenue by month, category limits, audit; Edit opens the existing form on the list), Settlements (`money_detail/settlement`, route `/settlements/:id`, lines with linked reservations, payout account masked, Manage opens the existing drawer) and Credit accounts (`money_detail/credit_account`, route `/credits/owners/:id`, entries, top-ups, rate history, settlements, audit). Each has a backend overview and sections module, a frontend detail page on the shared record detail framework, list rows that open the page, and en and fr text. Cases and claims keep their decision drawers behind a Manage button that needs `properties.moderate`. Code values (case type, task type, priority, role, party) are translated through the `code` column kind and the `codes` list in each namespace. Messaging pages (item 10): Conversations (`chat_detail/conversation`, route `/messages/conversations/:id`, reached with the Details button in the support inbox; messages, reports, audit; Open thread returns to the inbox) and Reported messages (`chat_detail/report`, route `/message-reports/:id`, the conversation with the reported message flagged, reporter and reported history, messages sent by the reported user; Resolve reopens the existing dialog). Chat actions write no audit records yet, so the audit tabs stay empty until they do. Seeds for the stay pages are in seeds/reservations/11-detail-coverage.sql.
 
 ## Leftover from the refactoring
 
 To be added later.
 
 Work order items not started:
-- 9. Money pages.
+- 10. Messaging pages are done.
+- 9. Money pages are done. Plan payments have no provider payload or refund tabs because payments are manual and no refund table exists.
 - 10. Messaging pages.
 - 11. Catalog and rules pages.
 - 12. Audit log, Authentication events, Sessions.
@@ -258,6 +259,6 @@ Gaps in what is built:
 - Demo seeds are missing for the application, guest, seller trust and activity detail tabs.
 
 Not verified:
-- Rust is uncompiled for the stay_detail, activity, application, guest and trust modules.
+- Rust is uncompiled for the stay_detail, money_detail, chat_detail, activity, application, guest and trust modules.
 - No page was viewed in a browser and no 375px check was done in English and French.
 - `bun run generate` is needed for the new endpoints.

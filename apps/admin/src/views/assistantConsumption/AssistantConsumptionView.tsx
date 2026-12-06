@@ -5,7 +5,6 @@ import ConsumptionChart from '@/components/assistantConsumption/ConsumptionChart
 import ConsumptionOwnersTable from '@/components/assistantConsumption/ConsumptionOwnersTable';
 import ConsumptionSummaryCards from '@/components/assistantConsumption/ConsumptionSummaryCards';
 import CreditAdjustDialog from '@/components/assistantConsumption/CreditAdjustDialog';
-import OwnerHistoryDrawer from '@/components/assistantConsumption/OwnerHistoryDrawer';
 import { useAssistantConsumption } from '@/hooks/assistantConsumption/useAssistantConsumption';
 
 export default function AssistantConsumptionView() {
@@ -23,7 +22,6 @@ export default function AssistantConsumptionView() {
       <ConsumptionSummaryCards view={view.summary} />
       <ConsumptionChart view={view.summary} />
       <ConsumptionOwnersTable view={view.owners} />
-      <OwnerHistoryDrawer owners={view.owners} history={view.history} adjust={view.adjust} />
       <CreditAdjustDialog view={view.adjust} />
     </div>
   );

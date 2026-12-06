@@ -76,6 +76,8 @@ export const ownerSettings = {
   emailChanged: 'Email updated.',
   phoneChanged: 'Phone updated.',
   otpRateLimited: 'Too many codes requested. Wait a minute and try again.',
+  otpChannelUnavailableEmail: "We could not send the code by email right now. Try WhatsApp instead.",
+  otpChannelUnavailableWhatsapp: "We could not send the code on WhatsApp right now. Try email instead.",
   authRequired: 'Your session expired. Sign in again.',
   contactInvalid: 'Enter a valid email address.',
   contactExists: 'An account already uses this email.',

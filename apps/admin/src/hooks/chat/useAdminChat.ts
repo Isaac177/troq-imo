@@ -121,6 +121,7 @@ export const useAdminChat = (timezone: string) => {
       title: t('admin.title'),
       subtitle: t('admin.subtitle'),
       newConversation: t('admin.newConversation'),
+      details: t('admin.details'),
       assign: current?.assignedStaffId === me ? t('admin.unassign') : t('admin.assignMe'),
       status: current?.status === 'OPEN' ? t('admin.close') : t('admin.reopen'),
       empty: filter === 'unread' ? t('emptyUnread') : t('empty'),

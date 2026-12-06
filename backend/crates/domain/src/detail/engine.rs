@@ -31,6 +31,28 @@ async fn count(pool: &PgPool, section: &Section, id: &str) -> Result<i64> {
     Ok(sqlx::query_scalar(&sql).bind(id).fetch_one(pool).await?)
 }
 
+pub async fn scoped_rows(pool: &PgPool, section: &Section, id: &str, city: &str, page: PageRequest) -> Result<(Value, i64)> {
+    let sql = format!(
+        "SELECT COALESCE(jsonb_agg(to_jsonb(r)), '[]'::jsonb) FROM (SELECT {} FROM {} ORDER BY {} LIMIT $3 OFFSET $4) r",
+        section.select, section.from, section.order
+    );
+    let items: Value = sqlx::query_scalar(&sql).bind(id).bind(city).bind(page.limit()).bind(page.offset()).fetch_one(pool).await?;
+    Ok((items, scoped_count(pool, section, id, city).await?))
+}
+
+async fn scoped_count(pool: &PgPool, section: &Section, id: &str, city: &str) -> Result<i64> {
+    let sql = format!("SELECT COUNT(*) FROM {}", section.from);
+    Ok(sqlx::query_scalar(&sql).bind(id).bind(city).fetch_one(pool).await?)
+}
+
+pub async fn scoped_counts(pool: &PgPool, sections: &[Section], id: &str, city: &str) -> Result<BTreeMap<String, i64>> {
+    let mut result = BTreeMap::new();
+    for section in sections {
+        result.insert(section.key.to_owned(), scoped_count(pool, section, id, city).await?);
+    }
+    Ok(result)
+}
+
 pub async fn counts(pool: &PgPool, sections: &[Section], id: &str) -> Result<BTreeMap<String, i64>> {
     let mut result = BTreeMap::new();
     for section in sections {

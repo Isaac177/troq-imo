@@ -41,5 +41,9 @@ export const usePayCurrency = ({ fetchRates, language }: Options) => {
     [charge, language],
   );
 
-  return { currency, setCurrency: setPicked, options, rate, rates, charge, format, multi: options.length > 1 };
+  const toUnits = useCallback((cdf: number) => (rate ? cdfToMinor(cdf, rate.cdfPerUnit) / 100 : cdf), [rate]);
+
+  const toCdf = useCallback((units: number) => (rate ? Math.floor(units * rate.cdfPerUnit + 1e-9) : units), [rate]);
+
+  return { currency, setCurrency: setPicked, options, rate, rates, charge, format, toUnits, toCdf, multi: options.length > 1 };
 };

@@ -58,6 +58,8 @@ export const guestAuth = {
     contactExists: 'An account already uses this contact.',
     otpInvalid: 'The code is not valid or has expired.',
     otpRateLimited: 'Too many codes requested. Wait a minute and try again.',
+    otpChannelUnavailableEmail: "We could not send the code by email right now. Try WhatsApp instead.",
+    otpChannelUnavailableWhatsapp: "We could not send the code on WhatsApp right now. Try email instead.",
     codeFormat: 'Enter the six digit code.',
     passwordWeak: 'Use at least 8 characters with a letter and a number.',
     passwordMismatch: 'The passwords do not match.',

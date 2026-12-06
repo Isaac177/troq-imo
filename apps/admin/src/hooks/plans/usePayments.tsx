@@ -1,6 +1,7 @@
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { RecordNumber, StatusDot, useDebouncedValue, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
 import { formatCharge, formatDateTime } from '@mungini/utils';
@@ -38,6 +39,18 @@ export const usePayments = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const [timezone, setTimezone] = useState('UTC');
   const [reload, setReload] = useState(0);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const wanted = useRef<string | null>(null);
+
+  useEffect(() => {
+    const incoming = location.state as { open?: string; search?: string } | null;
+    if (!incoming?.open) return;
+    wanted.current = incoming.open;
+    setStatus('all');
+    setSearch(incoming.search ?? '');
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location, navigate]);
 
   useEffect(() => {
     setPage(1);
@@ -69,13 +82,18 @@ export const usePayments = () => {
       }
       setRows(result.data.items);
       setTotal(result.data.total);
+      const target = result.data.items.find((item) => item.id === wanted.current);
+      if (target) {
+        wanted.current = null;
+        select(target);
+      }
     });
     return () => {
       active = false;
     };
   }, [client, city, status, q, page, reload]);
 
-  const open = useCallback((payment: PlanPayment) => {
+  const select = useCallback((payment: PlanPayment) => {
     setSelected(payment);
     setDecision('');
     setReason('');
@@ -137,7 +155,7 @@ export const usePayments = () => {
     notice,
     columns,
     selected,
-    open,
+    open: (payment: PlanPayment) => navigate(`/plan-payments/${payment.id}`),
     close: () => setSelected(null),
     canDecide: selected?.status === 'PENDING',
     decision,
