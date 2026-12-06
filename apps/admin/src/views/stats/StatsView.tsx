@@ -11,7 +11,7 @@ export default function StatsView() {
       <Section title={t('statsTitle')} description={t('platformSubtitle')}>
         <AnalyticsOverview view={view} />
       </Section>
-      <AnalyticsSections view={view} />
+      <AnalyticsSections view={view} tabbed />
     </div>
   );
 }
