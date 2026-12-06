@@ -10,5 +10,4 @@ pub mod settle;
 mod service_admin;
 mod service_owner;
 pub mod types;
-pub use reports_types::{AgentMovementQuery, AgentMovementView, AgentPaymentsSummary, AgentPaymentsSummaryQuery};
 mod validators;

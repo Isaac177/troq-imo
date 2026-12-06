@@ -10,7 +10,7 @@ export const USER_GROUPS: TabGroup[] = [
   { key: 'business', sections: ['ownerPosts', 'reservations', 'reviews'] },
   { key: 'messaging', sections: ['conversations', 'messages', 'threads', 'notifications', 'deliveries'] },
   { key: 'trust', sections: ['postReportsFiled', 'chatReportsFiled', 'chatReportsReceived'] },
-  { key: 'activity', sections: ['activityDevices', 'activityViews', 'activityFavourites', 'activityFollowing', 'activityReveals', 'activitySearches', 'activityLogins', 'activitySessions', 'activityResumeViews'] },
+  { key: 'activity', sections: ['activityDevices', 'activityViews', 'activityFavourites', 'activityFollowing', 'activityReveals', 'activitySearches', 'activityLogins', 'activitySessions', 'activityResumeViews', 'activityTimeline', 'activityScreens', 'activityTerms', 'activityVisits'] },
   { key: 'audit', sections: ['audit', 'auditActions'] },
 ];
 
@@ -44,6 +44,10 @@ export const USER_SECTIONS: SectionDef[] = [
   { key: 'activityLogins', columns: [c('success', 'bool'), c('attemptedAt', 'datetime')] },
   { key: 'activitySessions', columns: [c('createdAt', 'datetime'), c('expiresAt', 'datetime', 'sm'), c('revokedAt', 'datetime')] },
   { key: 'activityResumeViews', columns: [c('listingId', 'text', 'sm'), c('viewedAt', 'datetime')] },
+  { key: 'activityTimeline', columns: [c('kind'), c('screen', 'text', 'sm'), c('title', 'text', 'md'), c('query', 'text', 'lg'), c('platform', 'text', 'lg'), c('occurredAt', 'datetime')] },
+  { key: 'activityScreens', columns: [c('screen'), c('views', 'number'), c('visits', 'number', 'sm'), c('lastViewedAt', 'datetime')] },
+  { key: 'activityTerms', columns: [c('term'), c('searches', 'number'), c('lastSearchedAt', 'datetime')] },
+  { key: 'activityVisits', columns: [c('platform', 'text', 'sm'), c('events', 'number'), c('screens', 'number', 'sm'), c('durationSeconds', 'number', 'md'), c('startedAt', 'datetime', 'lg'), c('lastEventAt', 'datetime')] },
   { key: 'audit', columns: [c('action'), user('actorName', 'actorId'), c('reason', 'text', 'md'), c('change', 'json', 'lg'), c('createdAt', 'datetime')] },
   { key: 'auditActions', columns: [c('action'), c('resourceType', 'text', 'sm'), c('resourceId', 'text', 'md'), c('reason', 'text', 'lg'), c('createdAt', 'datetime')] },
 ];

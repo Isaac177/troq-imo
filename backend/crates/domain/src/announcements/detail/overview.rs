@@ -1,7 +1,7 @@
 use kernel::auth::Actor;
 use kernel::error::{codes::NOT_FOUND, Error, Result};
 use kernel::paging::PageRequest;
-use kernel::permissions::names::OFFERS_MODERATE;
+use kernel::permissions::names::{ANALYTICS_READ, OFFERS_MODERATE};
 use sqlx::PgPool;
 
 use super::sections::SECTIONS;
@@ -36,6 +36,9 @@ pub async fn overview(pool: &PgPool, actor: &Actor, listing_id: &str) -> Result<
 
 pub async fn section(pool: &PgPool, actor: &Actor, listing_id: &str, key: &str, page: PageRequest) -> Result<SectionPage> {
     actor.require_platform(OFFERS_MODERATE)?;
+    if key.starts_with("activity") {
+        actor.require_platform(ANALYTICS_READ)?;
+    }
     let section = detail::find(&SECTIONS, key).ok_or_else(|| Error::not_found(NOT_FOUND))?;
     let found: Option<String> = sqlx::query_scalar("SELECT id FROM listings WHERE id = $1 AND city_id = $2").bind(listing_id).bind(actor.city.code()).fetch_optional(pool).await?;
     if found.is_none() {

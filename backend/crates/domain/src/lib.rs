@@ -22,5 +22,6 @@ pub mod inventory;
 pub mod reservations;
 pub mod admin;
 pub mod text_pages;
+pub mod activity;
 pub mod trash;
 pub mod detail;

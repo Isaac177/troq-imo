@@ -9,7 +9,7 @@ export const POST_GROUPS: TabGroup[] = [
   { key: 'moderation', sections: ['revisions', 'checks', 'reports', 'trustEvents'] },
   { key: 'conversations', sections: ['threads', 'messages', 'reveals', 'applications'] },
   { key: 'promotion', sections: ['promotions'] },
-  { key: 'activity', sections: ['activityViewers', 'activityFavourites', 'activityDaily'] },
+  { key: 'activity', sections: ['activityViewers', 'activityFavourites', 'activityDaily', 'activityEvents'] },
   { key: 'audit', sections: ['audit'] },
 ];
 
@@ -37,5 +37,6 @@ export const POST_SECTIONS: SectionDef[] = [
   { key: 'activityViewers', columns: [user('userName', 'userId'), c('platform', 'text', 'sm'), c('appVersion', 'text', 'lg'), c('views', 'number'), c('firstViewedAt', 'datetime', 'lg'), c('lastViewedAt', 'datetime')] },
   { key: 'activityFavourites', columns: [user('userName', 'userId'), c('platform', 'text', 'sm'), c('createdAt', 'datetime')] },
   { key: 'activityDaily', columns: [c('day', 'date'), c('event'), c('count', 'number'), c('visitors', 'number', 'sm'), c('mobile', 'number', 'md'), c('desktop', 'number', 'md'), c('search', 'number', 'lg'), c('direct', 'number', 'lg'), c('share', 'number', 'lg'), c('clicks', 'number', 'lg')] },
+  { key: 'activityEvents', columns: [c('kind'), user('userName', 'userId'), c('platform', 'text', 'sm'), c('screen', 'text', 'md'), c('occurredAt', 'datetime')] },
   { key: 'audit', columns: [c('action'), user('actorName', 'actorId'), c('reason', 'text', 'md'), c('change', 'json', 'lg'), c('createdAt', 'datetime')] },
 ];

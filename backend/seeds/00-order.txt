@@ -124,3 +124,4 @@ moderation/01-seller-trust.sql
 properties/20-asset-categories.sql
 listings/19-contact-visibility.sql
 trash/01-soft-deleted.sql
+activity/01-activity-events.sql

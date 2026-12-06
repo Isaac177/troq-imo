@@ -1,4 +1,4 @@
-import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays, TrendingUp, Trash2, Eraser } from 'lucide-react';
+import { MessageSquare, Activity, UserCog, Coins, Banknote, Tag, Layers, Megaphone, Flag, BarChart3, Bell, Building2, ClipboardList, FileCheck2, FileText, Gauge, Siren, UserCheck, FolderOpen, Group, ListTree, MapPin, Home, LayoutDashboard, LayoutTemplate, ListChecks, Network, SlidersHorizontal, ReceiptText, ScrollText, ShieldAlert, Star, Tags, Users, Wallet, CalendarDays, TrendingUp, Trash2, Eraser, MonitorSmartphone, Radio, Search, Heart } from 'lucide-react';
 import ReportsView from '@/views/reports/ReportsView';
 import DashboardView from '@/views/dashboard/DashboardView';
 import ApplicationsView from '@/views/applications/ApplicationsView';
@@ -41,6 +41,10 @@ import StatsView from '@/views/stats/StatsView';
 import AssistantCreditsView from '@/views/assistantCredits/AssistantCreditsView';
 import AssistantPricingView from '@/views/assistantPricing/AssistantPricingView';
 import AssistantConsumptionView from '@/views/assistantConsumption/AssistantConsumptionView';
+import VisitorsView from '@/views/insights/VisitorsView';
+import LiveView from '@/views/insights/LiveView';
+import SearchInsightsView from '@/views/insights/SearchInsightsView';
+import FavouritesInsightsView from '@/views/insights/FavouritesInsightsView';
 import TrashView from '@/views/trash/TrashView';
 import DataCleanupView from '@/views/dataCleanup/DataCleanupView';
 import type { ModuleDefinition } from '@/types/modules/module';
@@ -274,6 +278,26 @@ export const moduleRegistry: ModuleDefinition[] = [
     id: 'trash', component: TrashView, labelKey: 'navTrash',
     section: 'sectionOperations', route: '/trash', icon: Trash2,
     permission: 'data.trash',
+  },
+  {
+    id: 'insightsVisitors', component: VisitorsView, labelKey: 'navInsightsVisitors',
+    section: 'sectionOperations', route: '/insights/visitors', icon: MonitorSmartphone,
+    permission: 'analytics.read',
+  },
+  {
+    id: 'insightsLive', component: LiveView, labelKey: 'navInsightsLive',
+    section: 'sectionOperations', route: '/insights/live', icon: Radio,
+    permission: 'analytics.read',
+  },
+  {
+    id: 'insightsSearch', component: SearchInsightsView, labelKey: 'navInsightsSearch',
+    section: 'sectionOperations', route: '/insights/search', icon: Search,
+    permission: 'analytics.read',
+  },
+  {
+    id: 'insightsFavourites', component: FavouritesInsightsView, labelKey: 'navInsightsFavourites',
+    section: 'sectionOperations', route: '/insights/favourites', icon: Heart,
+    permission: 'analytics.read',
   },
   {
     id: 'dataCleanup', component: DataCleanupView, labelKey: 'navDataCleanup',

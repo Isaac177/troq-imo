@@ -11,7 +11,6 @@ pub const MASTER_KEY: &str = "*";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Medium {
-    InApp,
     Push,
     Email,
 }
@@ -28,7 +27,6 @@ impl Channels {
 
     pub fn allows(self, medium: Medium) -> bool {
         match medium {
-            Medium::InApp => self.in_app,
             Medium::Push => self.push,
             Medium::Email => self.email,
         }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
-import { useSession } from '@mungini/session';
+import { trackActivity, useSession } from '@mungini/session';
 import { toast } from '@mungini/ui-web';
 import { useRequireSignIn } from '@/hooks/posts/useRequireSignIn';
 import { revealWhatsapp } from '@/services/guest/offerActions.api';
@@ -18,8 +18,10 @@ export const usePostReveal = (offerId: string, mask: string | null | undefined, 
     setBusy(true);
     try {
       const value = await revealWhatsapp(client, offerId);
-      if (value) setNumber(value);
-      else toast({ title: t('actionFailed'), tone: 'danger' });
+      if (value) {
+        setNumber(value);
+        trackActivity({ kind: 'contact_reveal', screen: 'post', targetType: 'listing', targetId: offerId });
+      } else toast({ title: t('actionFailed'), tone: 'danger' });
     } catch {
       toast({ title: t('actionFailed'), tone: 'danger' });
     } finally {

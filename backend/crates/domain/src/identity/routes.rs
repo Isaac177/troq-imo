@@ -18,6 +18,7 @@ use super::account_view::AccountView;
 use super::handlers_contact as contact;
 use super::handlers_admin_identity as admin;
 use super::admin_users::{handler as admin_users, types as admin_user_types};
+use super::admin_users::detail::handlers as user_detail;
 use super::contact_change::{ContactChangeInput, ContactOtpInput, PasswordChangeInput};
 use super::agreements::{AgreementInput, AgreementView, OwnerAgreementView};
 use super::transfers::{CreateTransfer, TransferView};
@@ -88,8 +89,8 @@ where S: KernelState + Clone + Send + Sync + 'static {
         .route("/agreements/:agreement_id/retire", post(admin::retire::<S>))
         .route("/users", get(admin_users::list::<S>))
         .route("/users/:user_id", get(admin_users::get::<S>))
-        .route("/users/:user_id/overview", get(admin_users::detail::handlers::get::<S>))
-        .route("/users/:user_id/sections/:key", get(admin_users::detail::handlers::section::<S>))
+        .route("/users/:user_id/overview", get(user_detail::get::<S>))
+        .route("/users/:user_id/sections/:key", get(user_detail::section::<S>))
         .route("/users/:user_id/platform-permissions", put(admin_users::set_platform_permissions::<S>))
 }
 
@@ -107,7 +108,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
         owner::get_agreement, owner::accept_agreement, owner::list_transfers, owner::create_transfer, owner::accept_transfer, owner::cancel_transfer,
         admin::list, admin::create, admin::publish, admin::retire,
         admin_users::list, admin_users::get, admin_users::set_platform_permissions,
-        admin_users::detail::handlers::get, admin_users::detail::handlers::section
+        user_detail::get, user_detail::section
     ),
     components(schemas(
         TokenResponse, ProofResponse, OtpChannelResponse, ChallengeResponse, IssueOtpInput, VerifyOtpInput, RegisterRequest,

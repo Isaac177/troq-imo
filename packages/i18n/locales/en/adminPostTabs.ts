@@ -27,6 +27,7 @@ export const adminPostTabs = {
     activityViewers: 'Visitors',
     activityFavourites: 'Favourites',
     activityDaily: 'Daily traffic',
+    activityEvents: 'Activity events',
     audit: 'Audit log',
   },
   figures: {
@@ -43,6 +44,8 @@ export const adminPostTabs = {
     promotions: 'Promotions',
   },
   columns: {
+    occurredAt: 'When',
+    screen: 'Screen',
     fileName: 'File',
     status: 'Status',
     isCover: 'Cover',

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Linking } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
-import { useSession } from '@mungini/session';
+import { trackActivity, useSession } from '@mungini/session';
 import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { revealWhatsapp } from '@/services/post/post.api';
 import { groupPhone, telHref, whatsappHref } from '@/utils/post/phone';
@@ -19,8 +19,10 @@ export const usePostReveal = (listingId: string, mask: string | null, title: str
     setFailed(false);
     try {
       const value = await revealWhatsapp(client, listingId);
-      if (value) setNumber(value);
-      else setFailed(true);
+      if (value) {
+        setNumber(value);
+        trackActivity({ kind: 'contact_reveal', screen: 'post', targetType: 'listing', targetId: listingId });
+      } else setFailed(true);
     } catch {
       setFailed(true);
     } finally {

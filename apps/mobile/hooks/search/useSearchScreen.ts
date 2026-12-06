@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BackHandler } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
-import { useSession } from '@mungini/session';
+import { trackActivity, useSession } from '@mungini/session';
 import { formatNumber } from '@mungini/utils';
 import { useCardCopy } from '@/hooks/home/useCardCopy';
 import { homePageSize, listHomeCategories, listHomeListings } from '@/services/home/home.api';
@@ -39,6 +39,11 @@ export const useSearchScreen = (onClose: () => void) => {
     const timer = setTimeout(() => setQuery(draft.trim()), typingDelay);
     return () => clearTimeout(timer);
   }, [draft]);
+
+  useEffect(() => {
+    if (!query || loading) return;
+    trackActivity({ kind: 'search', screen: 'search', query, props: { results: total } });
+  }, [query, loading]);
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {

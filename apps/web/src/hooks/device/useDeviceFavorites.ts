@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useSession } from '@mungini/session';
+import { trackActivity, useSession } from '@mungini/session';
 import { addDeviceFavorite, listDeviceFavorites, removeDeviceFavorite } from '@/services/device/device.api';
 
 const PAGE_SIZE = 100;
@@ -35,6 +35,7 @@ export const useDeviceFavorites = (deviceId: string | null) => {
       try {
         if (adding) await addDeviceFavorite(client, deviceId, offerId);
         else await removeDeviceFavorite(client, deviceId, offerId);
+        trackActivity({ kind: adding ? 'favorite_add' : 'favorite_remove', targetType: 'listing', targetId: offerId });
       } catch {
         setFavorites(before);
       }

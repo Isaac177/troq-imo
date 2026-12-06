@@ -13,7 +13,7 @@ macro_rules! title {
     };
 }
 
-pub static SECTIONS: [Section; 31] = [
+pub static SECTIONS: [Section; 35] = [
     Section {
         key: "memberships",
         select: "m.id, m.owner_id AS \"ownerId\", o.display_name AS \"ownerName\", m.is_primary AS \"isPrimary\", m.status, m.created_at AS \"createdAt\", m.removed_at AS \"removedAt\"",
@@ -163,6 +163,30 @@ pub static SECTIONS: [Section; 31] = [
         select: "v.id, v.resume_listing_id AS \"listingId\", v.viewed_at AS \"viewedAt\"",
         from: "resume_views v WHERE v.viewer_user_id = $1",
         order: "v.viewed_at DESC",
+    },
+    Section {
+        key: "activityTimeline",
+        select: concat!("e.id, e.kind, e.screen, e.query, l.id AS \"listingId\", ", title!("l"), " AS title, d.platform, e.occurred_at AS \"occurredAt\""),
+        from: "activity_events e JOIN devices d ON d.id = e.device_id LEFT JOIN listings l ON e.target_type = 'listing' AND l.id = e.target_id WHERE d.user_id = $1",
+        order: "e.occurred_at DESC",
+    },
+    Section {
+        key: "activityScreens",
+        select: "g.screen, g.views, g.visits, g.\"lastAt\" AS \"lastViewedAt\"",
+        from: "(SELECT e.screen, COUNT(*) AS views, COUNT(DISTINCT e.session_id) AS visits, MAX(e.occurred_at) AS \"lastAt\" FROM activity_events e JOIN devices d ON d.id = e.device_id WHERE d.user_id = $1 AND e.screen IS NOT NULL GROUP BY e.screen) g",
+        order: "g.views DESC, g.screen",
+    },
+    Section {
+        key: "activityTerms",
+        select: "g.term, g.searches, g.\"lastAt\" AS \"lastSearchedAt\"",
+        from: "(SELECT lower(btrim(e.query)) AS term, COUNT(*) AS searches, MAX(e.occurred_at) AS \"lastAt\" FROM activity_events e JOIN devices d ON d.id = e.device_id WHERE d.user_id = $1 AND e.kind = 'search' AND e.query IS NOT NULL AND btrim(e.query) <> '' GROUP BY lower(btrim(e.query))) g",
+        order: "g.searches DESC, g.term",
+    },
+    Section {
+        key: "activityVisits",
+        select: "s.id, s.platform, s.started_at AS \"startedAt\", s.last_event_at AS \"lastEventAt\", s.event_count AS events, s.screen_count AS screens, EXTRACT(EPOCH FROM (s.last_event_at - s.started_at))::bigint AS \"durationSeconds\"",
+        from: "activity_sessions s JOIN devices d ON d.id = s.device_id WHERE d.user_id = $1",
+        order: "s.last_event_at DESC",
     },
     Section {
         key: "audit",

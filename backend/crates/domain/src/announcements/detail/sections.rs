@@ -1,7 +1,7 @@
 use crate::detail::Section;
 use crate::{person_sql as person, record_number_sql as rn};
 
-pub static SECTIONS: [Section; 16] = [
+pub static SECTIONS: [Section; 17] = [
     Section {
         key: "translations",
         select: "t.locale, t.title, left(t.description, 240) AS description, t.origin, t.reviewed_at AS \"reviewedAt\", t.created_at AS \"createdAt\", t.updated_at AS \"updatedAt\"",
@@ -85,6 +85,12 @@ pub static SECTIONS: [Section; 16] = [
         select: "e.id, e.kind, e.reason_code AS \"reasonCode\", e.note, e.level, e.created_at AS \"createdAt\"",
         from: "seller_trust_events e WHERE e.listing_id = $1",
         order: "e.created_at DESC",
+    },
+    Section {
+        key: "activityEvents",
+        select: concat!("e.id, e.kind, d.platform, e.screen, u.id AS \"userId\", ", person!("u"), " AS \"userName\", e.occurred_at AS \"occurredAt\""),
+        from: "activity_events e JOIN devices d ON d.id = e.device_id LEFT JOIN identity_users u ON u.id = d.user_id WHERE e.target_type = 'listing' AND e.target_id = $1",
+        order: "e.occurred_at DESC",
     },
     Section {
         key: "audit",

@@ -74,6 +74,7 @@ export { adminAssistantCredits } from './adminAssistantCredits';
 export { adminAssistantPricing } from './adminAssistantPricing';
 export { adminAssistantConsumption } from './adminAssistantConsumption';
 export { adminTrash } from './adminTrash';
+export { adminInsights } from './adminInsights';
 export { adminOwnerDetail } from './adminOwnerDetail';
 export { adminUserDetail } from './adminUserDetail';
 export { adminPropertyTabs } from './adminPropertyTabs';

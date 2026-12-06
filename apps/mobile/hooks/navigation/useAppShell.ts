@@ -5,6 +5,7 @@ import { useSession } from '@mungini/session';
 import { becomeOwner } from '@/services/host/becomeOwner.api';
 import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { useOwnerContext } from '@/hooks/host/useOwnerContext';
+import { useScreenTracking } from '@/hooks/navigation/useScreenTracking';
 import type { ShellTarget } from '@/utils/notifications/deepLink';
 import { subscribeShellNavigation } from '@/utils/notifications/shellNavigation';
 import type { AuthIntentKind } from '@/types/auth/auth';
@@ -36,6 +37,8 @@ export const useAppShell = () => {
   const [hostEntry, setHostEntry] = useState<HostEntry | null>(null);
   const [hostKey, setHostKey] = useState(0);
   const [target, setTarget] = useState<ShellTarget | null>(null);
+
+  useScreenTracking(tab, stack);
 
   useEffect(() => subscribeShellNavigation(setTarget), []);
 

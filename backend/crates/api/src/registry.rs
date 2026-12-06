@@ -12,6 +12,7 @@ pub fn public(product: &Product) -> Router<Kernel> {
         .merge(domain::moderation::public_routes::<Kernel>())
         .merge(domain::catalog::public_routes::<Kernel>())
         .merge(domain::devices::public_routes::<Kernel>())
+        .merge(domain::activity::public_routes::<Kernel>())
         .merge(domain::properties::public_routes::<Kernel>())
         .merge(domain::notifications::public_routes::<Kernel>())
         .merge(domain::text_pages::public_routes::<Kernel>());
@@ -91,6 +92,7 @@ pub fn admin(product: &Product) -> Router<Kernel> {
         .merge(domain::plans::admin_routes::<Kernel>())
         .merge(domain::properties::admin_routes::<Kernel>())
         .merge(domain::trash::admin_routes::<Kernel>())
+        .merge(domain::activity::admin_routes::<Kernel>())
         .merge(domain::chat::admin_routes::<Kernel>())
         .merge(domain::notifications::admin_routes::<Kernel>())
         .merge(agent::admin_routes::<Kernel>());
@@ -125,6 +127,7 @@ pub fn documents(product: &Product) -> Vec<OpenApi> {
         domain::plans::openapi(),
         domain::properties::openapi(),
         domain::trash::openapi(),
+        domain::activity::openapi(),
         domain::identity::openapi(),
         domain::owners::openapi(),
         agent::openapi(),

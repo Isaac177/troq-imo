@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BackHandler } from 'react-native';
 import { useTranslation } from '@mungini/i18n';
-import { useSession } from '@mungini/session';
+import { trackActivity, useSession } from '@mungini/session';
 import { useDevice } from '@/hooks/device/useDevice';
 import { recordDeviceView } from '@/services/device/device.api';
 import { useCardCopy } from '@/hooks/home/useCardCopy';
@@ -51,6 +51,7 @@ export const usePostScreen = (listingId: string, onClose: () => void) => {
   useEffect(() => {
     if (!deviceId) return;
     void recordDeviceView(client, deviceId, listingId).catch(() => undefined);
+    trackActivity({ kind: 'listing_view', screen: 'post', targetType: 'listing', targetId: listingId });
   }, [client, deviceId, listingId]);
 
   const timeZone = cities.find((item) => item.code === city)?.timezone;

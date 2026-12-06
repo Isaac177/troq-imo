@@ -226,3 +226,9 @@ Each step ends with: seeds so the page is not empty, i18n en and fr, `bunx tsc` 
 - Soft delete, restore and purge work from the page.
 - Checked at 375px in English and French.
 - No hardcoded text, no comments, files under 300 lines, logic in hooks.
+
+## Pipeline status
+
+Built: migration 00145 (activity_sessions, activity_events, activity_daily, activity_daily_search, activity_settings, activity_rollup_day), public batched ingestion POST /api/public/activity/events (50 events per batch, 300 per device per minute), hourly summarise and prune triggered by ingestion, admin endpoints under /api/admin/insights (visitors, live, search, favourites, sessions, retention, maintenance), web and mobile senders through the shared tracker in packages/session, Insights sidebar group with four pages, user activity sections (timeline, screens, search terms, visits) and post activity events. Anonymous history joins an account through devices.user_id, set when the device is linked at login. Seed: seeds/activity/01-activity-events.sql.
+
+Not built: activity sections on property and owner detail pages, search result counts from the web (the web search page does not report a result count yet), summarised terms older than the retention window beyond the top 20.

@@ -11,6 +11,10 @@ use axum::Router;
 use kernel::KernelState;
 use utoipa::OpenApi;
 
+pub fn checked_device_id(value: &str) -> kernel::error::Result<&str> {
+    validators::checked_id(value)
+}
+
 pub fn public_routes<S>() -> Router<S>
 where
     S: KernelState + Clone + Send + Sync + 'static,

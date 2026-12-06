@@ -13,3 +13,5 @@ export type { SessionContextValue, SessionStatus, RegisterInput } from './src/co
 export type { SessionView, TokenPair } from './src/types';
 export { createPreferenceTransport } from './src/preferencesApi';
 export type { PreferenceAudience, PreferenceRow, PreferenceTransport } from './src/preferencesApi';
+export { configureActivity, trackActivity, flushActivity } from './src/activity/tracker';
+export type { ActivityEvent, ActivityKind, ActivityTargetType, ActivityConfig } from './src/activity/types';
