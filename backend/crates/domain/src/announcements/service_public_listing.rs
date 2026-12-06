@@ -22,6 +22,8 @@ fn price_of(row: &PublicListingRow) -> PriceView {
         model: row.price_model.clone(),
         cdf: cdf_optional(row.price_cdf),
         max_cdf: cdf_optional(row.price_max_cdf),
+        usd: cdf_optional(row.price_usd),
+        max_usd: cdf_optional(row.price_max_usd),
         period: row.price_period.clone(),
         unit: row.price_unit.clone(),
     }

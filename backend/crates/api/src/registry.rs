@@ -15,7 +15,8 @@ pub fn public(product: &Product) -> Router<Kernel> {
         .merge(domain::activity::public_routes::<Kernel>())
         .merge(domain::properties::public_routes::<Kernel>())
         .merge(domain::notifications::public_routes::<Kernel>())
-        .merge(domain::text_pages::public_routes::<Kernel>());
+        .merge(domain::text_pages::public_routes::<Kernel>())
+        .merge(domain::currency_rates::public_routes::<Kernel>());
     if product.nightly() {
         router
             .merge(domain::guests::public_routes::<Kernel>())
@@ -90,6 +91,7 @@ pub fn admin(product: &Product) -> Router<Kernel> {
         .merge(domain::catalog::admin_routes::<Kernel>())
         .merge(domain::catalog_images::admin_routes::<Kernel>())
         .merge(domain::plans::admin_routes::<Kernel>())
+        .merge(domain::currency_rates::admin_routes::<Kernel>())
         .merge(domain::properties::admin_routes::<Kernel>())
         .merge(domain::trash::admin_routes::<Kernel>())
         .merge(domain::activity::admin_routes::<Kernel>())
@@ -126,6 +128,7 @@ pub fn documents(product: &Product) -> Vec<OpenApi> {
         domain::chat::openapi(),
         domain::profile_images::openapi(),
         domain::plans::openapi(),
+        domain::currency_rates::openapi(),
         domain::properties::openapi(),
         domain::trash::openapi(),
         domain::activity::openapi(),

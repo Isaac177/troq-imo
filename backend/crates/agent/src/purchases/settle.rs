@@ -1,3 +1,4 @@
+use domain::currency_rates::convert;
 use domain::billing::topups::pay::{PayStatus, Payment};
 use kernel::error::Result;
 use kernel::ids::new_id;
@@ -21,7 +22,7 @@ pub async fn settle(pool: &PgPool, payment: &Payment) -> Result<()> {
         return Ok(());
     }
     let mut tx = pool.begin().await?;
-    let Some((owner_id, city, status, amount, credits, user_id)) = queries::lock_for_settlement(&mut tx, &payment.reference).await? else {
+    let Some((owner_id, city, status, amount, credits, user_id, currency, charged)) = queries::lock_for_settlement(&mut tx, &payment.reference).await? else {
         tracing::warn!(reference = %payment.reference, "credit purchase callback for an unknown reference");
         return Ok(());
     };
@@ -30,12 +31,13 @@ pub async fn settle(pool: &PgPool, payment: &Payment) -> Result<()> {
     if !open {
         return Ok(());
     }
-    let in_full = (payment.amount - amount as f64).abs() < 0.005;
+    let expected = convert::major(&currency, charged);
+    let in_full = (payment.amount - expected).abs() < 0.005;
     let completed = paid && in_full;
     let reason: Option<&str> = if completed {
         None
     } else if paid {
-        tracing::error!(reference = %payment.reference, paid = payment.amount, expected = amount, "credit purchase amount mismatch, not credited");
+        tracing::error!(reference = %payment.reference, paid = payment.amount, expected, "credit purchase amount mismatch, not credited");
         Some(AMOUNT_MISMATCH)
     } else {
         payment.reason.as_deref()
@@ -72,7 +74,7 @@ pub async fn settle(pool: &PgPool, payment: &Payment) -> Result<()> {
 
 pub async fn fail(pool: &PgPool, purchase_id: &str, reason: &str) -> Result<()> {
     let mut tx = pool.begin().await?;
-    if let Some((owner_id, city, status, amount, credits, _)) = queries::lock_for_settlement(&mut tx, purchase_id).await? {
+    if let Some((owner_id, city, status, amount, credits, _, _, _)) = queries::lock_for_settlement(&mut tx, purchase_id).await? {
         if status == PENDING {
             sqlx::query("UPDATE agent_credit_purchases SET status = $2, reason = $3, decided_at = now(), version = version + 1, updated_at = now() WHERE id = $1")
                 .bind(purchase_id)

@@ -57,7 +57,9 @@ describe('price form', () => {
 
   test('converts to a listing price', () => {
     const form = changePriceModel({ ...EMPTY_PRICE_FORM, cdf: '2500' }, 'FIXED', rules);
-    expect(priceFromForm(form)).toEqual({ model: 'FIXED', cdf: 2500, maxCdf: null, period: 'ONE_TIME', unit: null });
+    expect(priceFromForm(form)).toEqual({ model: 'FIXED', cdf: 2500, maxCdf: null, usd: null, maxUsd: null, period: 'ONE_TIME', unit: null });
+    const usd = changePriceModel({ ...EMPTY_PRICE_FORM, currency: 'USD', cdf: '150.5' }, 'FIXED', rules);
+    expect(priceFromForm(usd)).toEqual({ model: 'FIXED', cdf: null, maxCdf: null, usd: 150.5, maxUsd: null, period: 'ONE_TIME', unit: null });
     expect(priceFromForm(EMPTY_PRICE_FORM)).toBeNull();
   });
 });

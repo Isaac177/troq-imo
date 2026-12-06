@@ -37,6 +37,9 @@ export default function FiltersSheet({ open, applied, onApply, onClose }: Props)
         <FilterSection title={labels.sort}>
           <ChoiceChips items={sheet.sorts} value={draft.sort} onChange={sheet.changeSort} label={labels.sort} />
         </FilterSection>
+        <FilterSection title={labels.currency}>
+          <ChoiceChips items={sheet.currencies} value={draft.currency} onChange={sheet.changeCurrency} label={labels.currency} />
+        </FilterSection>
         <FilterSection title={labels.price}>
           <View className="flex-row gap-3">
             <View className="flex-1">

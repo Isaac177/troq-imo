@@ -12,6 +12,7 @@ pub mod catalog_images;
 pub mod profile_images;
 pub mod devices;
 pub mod plans;
+pub mod currency_rates;
 pub mod properties;
 pub mod guests;
 pub mod reviews;

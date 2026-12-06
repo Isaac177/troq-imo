@@ -1,4 +1,4 @@
-export type ColumnKind = 'text' | 'datetime' | 'date' | 'money' | 'number' | 'status' | 'record' | 'person' | 'bool' | 'json' | 'percent' | 'bps' | 'code';
+export type ColumnKind = 'text' | 'datetime' | 'date' | 'money' | 'usd' | 'number' | 'status' | 'record' | 'person' | 'bool' | 'json' | 'percent' | 'bps' | 'code';
 
 export type PersonRef = { name: string; id: string; type: 'user' | 'owner' };
 

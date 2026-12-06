@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
-import type { CategoryRules, ListingPrice, PriceFormValue, PriceModel, PricePeriod, ValidationViolation } from '@mungini/types';
+import type { PriceCurrency, CategoryRules, ListingPrice, PriceFormValue, PriceModel, PricePeriod, ValidationViolation } from '@mungini/types';
 import {
+  changePriceCurrency,
   changePriceModel,
   changePricePeriod,
   priceFormFromPrice,
@@ -45,6 +46,8 @@ export const usePriceModelForm = ({ rules, initial = null, onChange }: Options) 
     showPeriod: priceUsesPeriod(model) && (rules?.pricePeriods.length ?? 0) > 1,
     showUnit: form.period === 'PER_UNIT',
     setModel: (next: PriceModel) => update(changePriceModel(form, next, rules)),
+    currencies: ['CDF', 'USD'] as PriceCurrency[],
+    setCurrency: (currency: PriceCurrency) => update(changePriceCurrency(form, currency)),
     setCdf: (cdf: string) => update({ ...form, cdf }),
     setMaxCdf: (maxCdf: string) => update({ ...form, maxCdf }),
     setPeriod: (period: PricePeriod) => update(changePricePeriod(form, period)),

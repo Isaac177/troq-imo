@@ -26,6 +26,8 @@ pub struct PayRequest {
     pub phone: String,
     pub provider: String,
     pub description: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
@@ -42,6 +44,8 @@ pub struct Payment {
     pub deposit_id: String,
     pub reference: String,
     pub amount: f64,
+    #[serde(default)]
+    pub currency: Option<String>,
     pub status: PayStatus,
     pub reason: Option<String>,
 }

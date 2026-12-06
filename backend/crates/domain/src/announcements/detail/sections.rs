@@ -16,7 +16,7 @@ pub static SECTIONS: [Section; 17] = [
     },
     Section {
         key: "revisions",
-        select: concat!("r.id, ", rn!("V", "r"), " AS \"recordNumber\", r.status, r.price_cdf AS \"priceCdf\", r.listing_type AS \"listingType\", ", person!("p"), " AS \"proposedByName\", r.proposed_by_user_id AS \"proposedById\", ", person!("d"), " AS \"decidedByName\", r.decided_by_user_id AS \"decidedById\", r.decision_reason_code AS \"reasonCode\", r.submitted_at AS \"submittedAt\", r.decided_at AS \"decidedAt\", r.created_at AS \"createdAt\""),
+        select: concat!("r.id, ", rn!("V", "r"), " AS \"recordNumber\", r.status, (r.price_cdf / 100.0)::float8 AS \"priceCdf\", (r.price_usd / 100.0)::float8 AS \"priceUsd\", r.listing_type AS \"listingType\", ", person!("p"), " AS \"proposedByName\", r.proposed_by_user_id AS \"proposedById\", ", person!("d"), " AS \"decidedByName\", r.decided_by_user_id AS \"decidedById\", r.decision_reason_code AS \"reasonCode\", r.submitted_at AS \"submittedAt\", r.decided_at AS \"decidedAt\", r.created_at AS \"createdAt\""),
         from: "listing_revisions r LEFT JOIN identity_users p ON p.id = r.proposed_by_user_id LEFT JOIN identity_users d ON d.id = r.decided_by_user_id WHERE r.listing_id = $1",
         order: "r.created_at DESC",
     },

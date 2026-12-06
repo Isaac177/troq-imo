@@ -10,7 +10,7 @@ export const paymentsCsvFilename = (kind: string): string => `mungini-admin-cred
 
 export const buildPurchasesCsv = (rows: AssistantPurchase[], headers: string[], provider: (code: string) => string, status: (code: string) => string): string =>
   `${BOM}${line(headers)}${rows.map((row) => line([
-    row.recordNumber, row.ownerName, provider(row.provider), row.phone, String(row.credits), String(row.amountCdf), status(row.status), row.paymentRef ?? '', formatIsoDay(row.createdAt.slice(0, 10)),
+    row.recordNumber, row.ownerName, provider(row.provider), row.phone, String(row.credits), String(row.currency === 'CDF' ? row.chargedAmount : row.chargedAmount / 100), row.currency, status(row.status), row.paymentRef ?? '', formatIsoDay(row.createdAt.slice(0, 10)),
   ])).join('')}`;
 
 export const buildMovementsCsv = (rows: CreditMovement[], headers: string[], kind: (code: string) => string): string =>

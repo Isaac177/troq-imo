@@ -5,7 +5,7 @@ use sqlx::{PgConnection, PgPool, Postgres, QueryBuilder};
 use super::range::DayRange;
 use super::types::{AgentAdminPackView, AgentPurchaseRow, AgentPurchaseView};
 
-const SELECT_SQL: &str = "SELECT p.id, p.owner_id, o.display_name AS owner_name, p.city_id, p.record_number, p.credits, p.cdf_per_credit, p.amount_cdf, p.provider, p.phone, p.status, p.payment_ref, p.reason, p.decided_at, p.version, p.created_at";
+const SELECT_SQL: &str = "SELECT p.id, p.owner_id, o.display_name AS owner_name, p.city_id, p.record_number, p.credits, p.cdf_per_credit, p.amount_cdf, p.currency, p.charged_amount, p.provider, p.phone, p.status, p.payment_ref, p.reason, p.decided_at, p.version, p.created_at";
 const FROM_SQL: &str = " FROM agent_credit_purchases p JOIN owners o ON o.id = p.owner_id WHERE p.city_id = ";
 
 pub async fn active_packs(pool: &PgPool) -> Result<Vec<i32>> {
@@ -33,10 +33,10 @@ pub async fn owner_of(pool: &PgPool, id: &str) -> Result<Option<(String, String)
     Ok(sqlx::query_as("SELECT owner_id, city_id FROM agent_credit_purchases WHERE id = $1").bind(id).fetch_optional(pool).await?)
 }
 
-pub type SettlementRow = (String, String, String, i64, i32, String);
+pub type SettlementRow = (String, String, String, i64, i32, String, String, i64);
 
 pub async fn lock_for_settlement(conn: &mut PgConnection, id: &str) -> Result<Option<SettlementRow>> {
-    Ok(sqlx::query_as("SELECT owner_id, city_id, status, amount_cdf, credits, user_id FROM agent_credit_purchases WHERE id = $1 FOR UPDATE").bind(id).fetch_optional(conn).await?)
+    Ok(sqlx::query_as("SELECT owner_id, city_id, status, amount_cdf, credits, user_id, currency, charged_amount FROM agent_credit_purchases WHERE id = $1 FOR UPDATE").bind(id).fetch_optional(conn).await?)
 }
 
 fn filters(builder: &mut QueryBuilder<'_, Postgres>, owner_id: Option<&str>, status: Option<&str>, search: Option<&str>, range: &DayRange) {

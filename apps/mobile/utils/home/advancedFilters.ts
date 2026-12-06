@@ -2,6 +2,7 @@ import type { AdvancedFilters } from '@/types/home/home';
 
 export const emptyAdvancedFilters: AdvancedFilters = {
   sort: 'relevance',
+  currency: 'CDF',
   priceMin: '',
   priceMax: '',
   postedWithin: null,
@@ -12,6 +13,7 @@ export const emptyAdvancedFilters: AdvancedFilters = {
 export const countAdvancedFilters = (filters: AdvancedFilters) =>
   [
     filters.sort !== 'relevance',
+    filters.currency !== 'CDF',
     filters.priceMin !== '',
     filters.priceMax !== '',
     filters.postedWithin !== null,

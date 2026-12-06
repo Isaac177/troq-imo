@@ -2,6 +2,7 @@ use kernel::auth::Actor;
 use kernel::ids::new_id;
 use kernel::{Error, Page, PageRequest, Result};
 
+use crate::currency_rates::{convert, quote};
 use super::pay::{PayClient, PayRequest, Payment};
 use super::queries::{self, NewTopup};
 use super::settle::settle;
@@ -13,6 +14,10 @@ use sqlx::PgPool;
 
 async fn authorize(pool: &PgPool, actor: &Actor, owner_id: &str) -> Result<()> {
     scope::authorize_owner_read(pool, actor, owner_id).await
+}
+
+fn pay_currency(currency: &str) -> Option<String> {
+    (currency != convert::CDF).then(|| currency.to_owned())
 }
 
 fn client() -> Result<PayClient> {
@@ -27,7 +32,9 @@ pub async fn start(pool: &PgPool, actor: &Actor, input: TopupInput) -> Result<To
     actor.ensure_writable()?;
     authorize(pool, actor, &input.owner_id).await?;
     let pay = client()?;
+    let currency = quote::parse(input.currency.as_deref())?;
     let amount = validators::amount(input.amount)?;
+    let charge = quote::from_cdf(pool, amount, &currency).await?;
     let provider = validators::provider(&input.provider)?;
     let phone = validators::phone(&input.phone)?;
     if queries::pending_count(pool, &input.owner_id).await? >= PENDING_LIMIT {
@@ -43,6 +50,9 @@ pub async fn start(pool: &PgPool, actor: &Actor, input: TopupInput) -> Result<To
             owner_id: &input.owner_id,
             reference: &reference,
             amount,
+            currency: &charge.currency,
+            charged_amount: charge.amount,
+            rate_scaled: charge.rate_scaled,
             provider,
             phone: &phone,
             user_id: actor.user_id().as_str(),
@@ -51,10 +61,11 @@ pub async fn start(pool: &PgPool, actor: &Actor, input: TopupInput) -> Result<To
     .await?;
     let request = PayRequest {
         reference: reference.clone(),
-        amount: amount as f64,
+        amount: convert::major(&charge.currency, charge.amount),
         phone: phone.trim_start_matches('+').to_owned(),
         provider: provider.to_owned(),
         description: "Mungini credit".to_owned(),
+        currency: pay_currency(&charge.currency),
     };
     match pay.pay(&request).await {
         Ok(payment) => {

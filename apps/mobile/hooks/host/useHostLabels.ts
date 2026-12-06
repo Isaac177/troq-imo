@@ -1,7 +1,7 @@
 import { useTranslation } from '@mungini/i18n';
-import { formatCdf } from '@mungini/utils';
+import { formatListingAmount } from '@mungini/utils';
 
-type PriceLike = { model?: string | null; cdf?: string | null; period?: string | null };
+type PriceLike = { model?: string | null; cdf?: string | null; usd?: string | null; period?: string | null };
 type TitleLike = { title?: string; translations?: { locale: string; title: string }[] };
 
 export const useHostLabels = () => {
@@ -35,8 +35,8 @@ export const useHostLabels = () => {
     },
     price: (price: PriceLike) => {
       if (price.model === 'ON_REQUEST') return translate('priceOnRequest');
-      if (!price.cdf) return '';
-      const amount = formatCdf(price.cdf, i18n.language, 0);
+      const amount = formatListingAmount(price, i18n.language);
+      if (amount === '') return '';
       return price.period === 'MONTH' ? `${amount} ${translate('perMonth')}` : amount;
     },
     title: (post: TitleLike) => post.translations?.find((item) => item.locale === language)?.title || post.title || '',

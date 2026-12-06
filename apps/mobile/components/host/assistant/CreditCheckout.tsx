@@ -8,6 +8,22 @@ export default function CreditCheckout({ view }: { view: CreditPurchaseView }) {
   return (
     <View className="mx-4 gap-3 rounded-2xl bg-card p-3">
       <Text variant="bodySemibold">{labels.checkout}</Text>
+      {view.currencyItems.length > 0 ? (
+        <View className="gap-1">
+          <Text variant="label" color="muted">
+            {labels.payIn}
+          </Text>
+          <View className="flex-row flex-wrap gap-2">
+            {view.currencyItems.map((item) => (
+              <Pressable key={item.value} accessibilityRole="button" accessibilityState={{ selected: item.active }} onPress={() => view.setCurrency(item.value)} className={`h-8 justify-center rounded-full border px-3 duration-200 active:opacity-70 ${item.active ? 'border-primary bg-primary' : 'border-border bg-background'}`}>
+                <Text variant="label" color={item.active ? 'onPrimary' : 'default'}>
+                  {item.label}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      ) : null}
       <View className="gap-1">
         <Text variant="label" color="muted">
           {labels.provider}

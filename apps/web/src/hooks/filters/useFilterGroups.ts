@@ -32,7 +32,7 @@ export const useFilterGroups = (facets: ListingFacets): FilterGroupView[] => {
     title: filter.key === 'price' ? t('price') : filter.label,
     minParam: `${filter.key}_min`,
     maxParam: `${filter.key}_max`,
-    unit: filter.key === 'price' ? 'CDF' : (filter.unit ?? ''),
+    unit: filter.key === 'price' ? params.read('currency') || 'CDF' : (filter.unit ?? ''),
     plain: filter.valueType === 'YEAR',
     steps: stepsOf(filter),
     range: { min: filter.min ?? null, max: filter.max ?? null, selectedMin: number(`${filter.key}_min`), selectedMax: number(`${filter.key}_max`), buckets: filter.buckets },

@@ -61,10 +61,10 @@ fn mirror_falls_back_to_the_source_text() {
 
 #[test]
 fn price_input_is_parsed_in_minor_units_and_unit_needs_per_unit() {
-    let input = PriceInput { model: "RANGE".into(), cdf: Some("10".into()), max_cdf: Some("20".into()), period: None, unit: None };
+    let input = PriceInput { model: "RANGE".into(), cdf: Some("10".into()), max_cdf: Some("20".into()), usd: None, max_usd: None, period: None, unit: None };
     let values = price_values(&input).unwrap();
     assert_eq!((values.cdf, values.max_cdf), (Some(1000), Some(2000)));
-    let bad = PriceInput { model: "FIXED".into(), cdf: Some("1".into()), max_cdf: None, period: Some("MONTH".into()), unit: Some("kg".into()) };
+    let bad = PriceInput { model: "FIXED".into(), cdf: Some("1".into()), max_cdf: None, usd: None, max_usd: None, period: Some("MONTH".into()), unit: Some("kg".into()) };
     assert!(price_values(&bad).is_err());
     let unknown = PriceInput { model: "CHEAP".into(), ..PriceInput::default() };
     assert!(price_values(&unknown).is_err());

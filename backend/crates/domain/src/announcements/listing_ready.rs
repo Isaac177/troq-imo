@@ -62,7 +62,7 @@ pub fn check_content(
             publishing: ctx.publishing,
         },
     )?;
-    check_price(&model, content.price.cdf, content.price.max_cdf)?;
+    check_price(&model, content.price.cdf.or(content.price.usd), content.price.max_cdf.or(content.price.max_usd))?;
     violations_into_result(validate_attributes(schema, &content.attributes, ctx.publishing))?;
     if ctx.publishing {
         let (title, description) = content.source_text();

@@ -9,6 +9,8 @@ pub struct PriceInput {
     pub model: String,
     pub cdf: Option<String>,
     pub max_cdf: Option<String>,
+    pub usd: Option<String>,
+    pub max_usd: Option<String>,
     pub period: Option<String>,
     pub unit: Option<String>,
 }

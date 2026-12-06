@@ -14,6 +14,8 @@ export const owner = {
   pendingRequests: 'Demandes en attente',
   openCases: 'Dossiers ouverts',
   noOwner: 'Vous ne g\u00e9rez encore aucun h\u00f4te dans cette ville.',
+  payIn: 'Payer en',
+  payInHint: "Les montants en dollars suivent le taux de la plateforme au moment de l'envoi.",
   noOwnerAction: 'D\u00e9marrer une candidature',
   propertiesTitle: 'H\u00e9bergements',
   propertiesSubtitle: 'Tous les h\u00e9bergements que vous pouvez g\u00e9rer.',

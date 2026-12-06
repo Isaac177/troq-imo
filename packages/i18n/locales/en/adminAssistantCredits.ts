@@ -9,6 +9,7 @@ export const adminAssistantCredits = {
   phone: 'Phone',
   credits: 'Credits',
   amount: 'Amount',
+  currency: 'Currency',
   reference: 'Ref.',
   requestedOn: 'Requested',
   decidedOn: 'Settled',
@@ -38,7 +39,7 @@ export const adminAssistantCredits = {
   creditsGranted: 'Credits granted by staff',
   creditsRemoved: 'Credits removed by staff',
   kinds: { TOPUP: 'Purchase', GRANT: 'Granted by staff', REMOVE: 'Removed by staff' },
-  csv: { recordNumber: 'Number', owner: 'Business', provider: 'Provider', phone: 'Phone', credits: 'Credits', amount: 'Amount (CDF)', status: 'Status', reference: 'Payment reference', date: 'Date', movement: 'Movement', note: 'Note' },
+  csv: { recordNumber: 'Number', owner: 'Business', provider: 'Provider', phone: 'Phone', credits: 'Credits', amount: 'Amount (CDF)', charged: 'Amount charged', currency: 'Currency', status: 'Status', reference: 'Payment reference', date: 'Date', movement: 'Movement', note: 'Note' },
   providers: { MPESA: 'M-Pesa', ORANGE: 'Orange Money', AIRTEL: 'Airtel Money' },
   statuses: { PENDING: 'Waiting for payment', COMPLETED: 'Credits added', FAILED: 'Failed', CANCELLED: 'Cancelled' },
   reasons: {

@@ -124,5 +124,7 @@ applications/02-events-resumes.sql
 moderation/01-seller-trust.sql
 properties/20-asset-categories.sql
 listings/19-contact-visibility.sql
+listings/20-usd-prices.sql
 trash/01-soft-deleted.sql
 activity/01-activity-events.sql
+billing/07-currency-rates.sql

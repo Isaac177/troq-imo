@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { formatNumber } from '@mungini/utils';
 import { cn, RecordNumber } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
@@ -8,11 +9,16 @@ import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { createServerI18n } from '@mungini/i18n/server';
 import { getStay } from '@/services/guest/discovery.server';
+import { stayMetadata } from '@/services/seo/detailMetadata.server';
 
 type StayProps = {
   params: Promise<{ propertyId: string }>;
   searchParams: Promise<{ city?: string }>;
 };
+
+export async function generateMetadata({ params, searchParams }: StayProps): Promise<Metadata> {
+  return stayMetadata((await params).propertyId, (await searchParams).city);
+}
 
 export default async function StayPage({ params, searchParams }: StayProps) {
   const { propertyId } = await params;

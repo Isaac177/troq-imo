@@ -19,6 +19,7 @@ export const ownerAssistantCredits: OwnerAssistantCreditsLocale = {
   chargedLabel: 'Vous payez des crédits entiers',
   checkoutTitle: 'Payer par mobile money',
   providerLabel: 'Mobile money',
+  payIn: 'Payer en',
   providerPlaceholder: 'Choisissez un opérateur',
   providers: { MPESA: 'M-Pesa', ORANGE: 'Orange Money', AIRTEL: 'Airtel Money' },
   phoneLabel: 'Numéro depuis lequel vous payez',

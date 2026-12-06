@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CalendarClock, Layers, ListChecks, Ticket } from 'lucide-react';
 import { Button, EmptyState, PagedTable, Section, Select, StatCard, UnderlineTabs } from '@mungini/ui-web';
+import PayCurrencySelect from '@/components/billing/PayCurrencySelect';
 import PlanCardGrid from '@/components/plans/PlanCardGrid';
 import PlanPendingNotice from '@/components/plans/PlanPendingNotice';
 import PlanRequestDialog from '@/components/plans/PlanRequestDialog';
@@ -48,7 +49,12 @@ export default function PlanView() {
         ) : null}
         <div className="flex flex-col gap-4">
           <UnderlineTabs items={tabs.items} value={tabs.tab} onChange={tabs.choose} ariaLabel={tabs.label} />
-          {tabs.tab === 'plans' ? <div className="animate-rise"><PlanCardGrid view={view} /></div> : null}
+          {tabs.tab === 'plans' ? (
+            <div className="animate-rise flex flex-col gap-3">
+              <div className="w-full sm:w-[260px]"><PayCurrencySelect pay={view.payCurrency} /></div>
+              <PlanCardGrid view={view} />
+            </div>
+          ) : null}
           {tabs.tab === 'history' ? (
             <div className="animate-rise">
               <PagedTable

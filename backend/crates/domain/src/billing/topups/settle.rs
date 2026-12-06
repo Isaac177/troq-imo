@@ -1,6 +1,7 @@
 use kernel::{City, Result};
 use sqlx::PgPool;
 
+use crate::currency_rates::convert;
 use super::pay::{PayStatus, Payment};
 use super::queries;
 use super::types::{COMPLETED, FAILED, PENDING};
@@ -26,7 +27,8 @@ pub async fn settle(pool: &PgPool, payment: &Payment) -> Result<Settled> {
     if row.state != PENDING {
         return Ok(Settled::AlreadyFinal);
     }
-    let paid_in_full = (payment.amount - row.amount as f64).abs() < 0.005;
+    let expected = convert::major(&row.currency, row.charged_amount);
+    let paid_in_full = (payment.amount - expected).abs() < 0.005;
     match (payment.status, paid_in_full) {
         (PayStatus::Completed, true) => {
             let city = City::from_code(&row.city_id)?;
@@ -48,7 +50,7 @@ pub async fn settle(pool: &PgPool, payment: &Payment) -> Result<Settled> {
             queries::finish(&mut tx, &row.id, COMPLETED, Some(&payment.deposit_id), None).await?;
         }
         (PayStatus::Completed, false) => {
-            tracing::error!(reference = %payment.reference, paid = payment.amount, expected = row.amount, "top-up amount mismatch, not credited");
+            tracing::error!(reference = %payment.reference, paid = payment.amount, expected, "top-up amount mismatch, not credited");
             queries::finish(&mut tx, &row.id, FAILED, Some(&payment.deposit_id), Some(AMOUNT_MISMATCH)).await?;
         }
         _ => {

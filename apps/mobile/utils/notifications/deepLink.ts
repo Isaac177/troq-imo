@@ -7,6 +7,9 @@ export type ShellTarget =
   | { kind: 'tab'; tab: ShellTab }
   | { kind: 'post'; id: string }
   | { kind: 'chat'; id: string }
+  | { kind: 'seller'; id: string }
+  | { kind: 'category'; id: string }
+  | { kind: 'search' }
   | { kind: 'host'; tab?: HostTab; route?: HostRoute };
 
 const parse = (link: string) => {

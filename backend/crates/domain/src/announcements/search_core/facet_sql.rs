@@ -1,7 +1,7 @@
 use kernel::error::Result;
 use sqlx::{FromRow, PgPool, Postgres, QueryBuilder};
 
-use super::filter_sql::{push_where, Skip, FROM_SQL};
+use super::filter_sql::{push_money_scope, push_where, Skip, FROM_SQL};
 use super::types::SearchQuery;
 
 #[derive(Debug, FromRow)]
@@ -32,6 +32,7 @@ pub async fn attribute_rows(
     builder.push_bind(numeric_keys.to_vec()).push(") THEN i.value_number END AS option_number");
     builder.push(FROM_SQL).push(" JOIN listing_attribute_index i ON i.listing_id = ls.listing_id");
     push_where(&mut builder, query, skip);
+    push_money_scope(&mut builder, query);
     builder
         .push(" AND i.attribute_key = ANY(")
         .push_bind(keys.to_vec())
@@ -42,7 +43,8 @@ pub async fn attribute_rows(
 }
 
 pub async fn price_range(pool: &PgPool, query: &SearchQuery) -> Result<(Option<f64>, Option<f64>)> {
-    let mut builder = QueryBuilder::<Postgres>::new("SELECT MIN(ls.price_cdf)::float8 / 100.0, MAX(ls.price_cdf)::float8 / 100.0");
+    let column = query.price_column();
+    let mut builder = QueryBuilder::<Postgres>::new(format!("SELECT MIN({column})::float8 / 100.0, MAX({column})::float8 / 100.0"));
     builder.push(FROM_SQL);
     push_where(&mut builder, query, Skip::Price);
     Ok(builder.build_query_as().fetch_one(pool).await?)

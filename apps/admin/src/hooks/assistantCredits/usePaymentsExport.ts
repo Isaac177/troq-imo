@@ -39,7 +39,7 @@ export const usePaymentsExport = (tab: string, filters: PaymentFilters, status: 
       if (tab === 'payments') {
         const rows = await collect(async (page) => (await listPaymentPurchases(client, filters, status === 'all' ? '' : status, page, EXPORT_PAGE_SIZE)).data);
         if (!rows) throw new Error('export');
-        const headers = ['recordNumber', 'owner', 'provider', 'phone', 'credits', 'amount', 'status', 'reference', 'date'].map((key) => t(`csv.${key}`));
+        const headers = ['recordNumber', 'owner', 'provider', 'phone', 'credits', 'charged', 'currency', 'status', 'reference', 'date'].map((key) => t(`csv.${key}`));
         downloadCsv(buildPurchasesCsv(rows, headers, labels.provider, labels.status), paymentsCsvFilename('payments'));
         setMessage(t('exported').replace('{count}', String(rows.length)));
       } else {

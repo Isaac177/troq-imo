@@ -4,9 +4,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime, formatDay, formatNumber } from '@mungini/utils';
+import { formatCharge, formatDateTime, formatDay, formatNumber } from '@mungini/utils';
 import { cancelPayment, getQuota, listPayments, listPlans, requestPayment } from '@/services/plans/plans.api';
 import { listCities } from '@/services/credits/credits.api';
+import { usePayCurrencySelect } from '@/hooks/billing/usePayCurrencySelect';
 import type { PlanPayment, PlanSummary, QuotaSummary } from '@/types/plans/plans';
 
 const PAGE_SIZE = 10;
@@ -22,6 +23,7 @@ export const useOwnerPlan = () => {
   const translateOwner = th as unknown as (key: string) => string;
   const { session, client, city } = useSession();
   const owners = session?.owners ?? [];
+  const payCurrency = usePayCurrencySelect();
   const [ownerId, setOwnerId] = useState(owners[0]?.ownerId ?? '');
   const [quota, setQuota] = useState<QuotaSummary | null>(null);
   const [plans, setPlans] = useState<PlanSummary[]>([]);
@@ -102,7 +104,7 @@ export const useOwnerPlan = () => {
     if (!target) return;
     setBusy(true);
     setFormError(null);
-    const result = await requestPayment(client, ownerId, { planId: target.id, paymentRef, note: note.trim() || null });
+    const result = await requestPayment(client, ownerId, { planId: target.id, paymentRef, note: note.trim() || null, currency: payCurrency.currency });
     setBusy(false);
     if (result.error) {
       setFormError(errorText(result.error));
@@ -128,7 +130,6 @@ export const useOwnerPlan = () => {
     setReload((value) => value + 1);
   };
 
-  const money = (value: number) => formatCdf(value, i18n.language, 0);
   const planName = (plan: { nameEn: string; nameFr: string }) => (i18n.language === 'fr' ? plan.nameFr : plan.nameEn);
   const paymentPlanName = (payment: PlanPayment) => (i18n.language === 'fr' ? payment.planNameFr : payment.planNameEn);
   const statusLabel = (status: string) => {
@@ -162,7 +163,7 @@ export const useOwnerPlan = () => {
         </div>
       ),
     },
-    { key: 'amount', header: translate('amount'), align: 'right', cell: (row) => <span className="tabular-nums">{money(row.amountCdf)}</span> },
+    { key: 'amount', header: translate('amount'), align: 'right', cell: (row) => <span className="tabular-nums">{formatCharge(row.chargedAmount, row.currency, i18n.language)}</span> },
     { key: 'status', header: translate('status'), hideBelow: 'sm', cell: (row) => <StatusDot tone={TONES[row.status as keyof typeof TONES] ?? 'muted'} label={statusLabel(row.status)} /> },
   ];
 
@@ -195,8 +196,8 @@ export const useOwnerPlan = () => {
       name: planName(row),
       limit: formatNumber(row.activeOfferLimit, i18n.language),
       period: row.periodDays ? `${formatNumber(row.periodDays, i18n.language)} ${translate('days')}` : '',
-      price: row.isFree ? translate('free') : money(row.priceCdf),
-      monthly: !row.isFree && (row.periodDays ?? 0) > 30 ? money(Math.round(row.priceCdf / ((row.periodDays ?? 30) / 30))) : '',
+      price: row.isFree ? translate('free') : payCurrency.format(row.priceCdf),
+      monthly: !row.isFree && (row.periodDays ?? 0) > 30 ? payCurrency.format(Math.round(row.priceCdf / ((row.periodDays ?? 30) / 30))) : '',
       isCurrent: quota?.plan.id === row.id,
       canChoose: !row.isFree && quota?.plan.id !== row.id,
     })),
@@ -209,7 +210,8 @@ export const useOwnerPlan = () => {
     statusLabel,
     target,
     targetName: target ? planName(target) : '',
-    targetAmount: target ? money(target.priceCdf) : '',
+    targetAmount: target ? payCurrency.format(target.priceCdf) : '',
+    payCurrency,
     closeRequest,
     paymentRef,
     setPaymentRef,

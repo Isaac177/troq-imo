@@ -9,7 +9,7 @@ export type ListingSeed = {
   regionId: string;
   hideAddress: boolean;
   hidePhone: boolean;
-  price: { model?: string | null; cdf?: string | null; maxCdf?: string | null; period?: string | null; unit?: string | null } | null;
+  price: { model?: string | null; cdf?: string | null; maxCdf?: string | null; usd?: string | null; maxUsd?: string | null; period?: string | null; unit?: string | null } | null;
   attributes: AttributeValues;
 };
 

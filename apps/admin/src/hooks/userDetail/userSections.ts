@@ -24,7 +24,7 @@ export const USER_SECTIONS: SectionDef[] = [
   { key: 'agreements', columns: [c('ownerName'), c('versionId', 'text', 'md'), c('acceptedAt', 'datetime')] },
   { key: 'invitations', columns: [owner('ownerName', 'ownerId'), c('email', 'text', 'sm'), c('status', 'status'), c('createdAt', 'datetime')] },
   { key: 'statusHistory', columns: [c('ownerName'), c('status', 'status'), c('reasonCode', 'text', 'sm'), c('createdAt', 'datetime')] },
-  { key: 'ownerPosts', columns: [c('recordNumber', 'record'), c('title'), owner('ownerName', 'ownerId'), c('status', 'status'), c('priceCdf', 'money', 'md'), c('createdAt', 'datetime', 'lg')] },
+  { key: 'ownerPosts', columns: [c('recordNumber', 'record'), c('title'), owner('ownerName', 'ownerId'), c('status', 'status'), c('priceCdf', 'money', 'md'), c('priceUsd', 'usd', 'md'), c('createdAt', 'datetime', 'lg')] },
   { key: 'reservations', columns: [c('recordNumber', 'record'), c('reference', 'text', 'md'), c('property'), c('state', 'status'), c('totalAmount', 'money', 'sm'), c('createdAt', 'datetime', 'md')] },
   { key: 'reviews', columns: [c('rating', 'number'), c('comment'), c('status', 'status'), c('createdAt', 'datetime')] },
   { key: 'conversations', columns: [c('recordNumber', 'record'), c('kind'), c('subjectType', 'text', 'md'), c('status', 'status'), c('lastMessageAt', 'datetime', 'md'), c('createdAt', 'datetime', 'lg')] },

@@ -17,6 +17,7 @@ export const ownerAssistantCredits = {
   chargedLabel: 'You pay for whole credits',
   checkoutTitle: 'Pay with mobile money',
   providerLabel: 'Mobile money',
+  payIn: 'Pay in',
   providerPlaceholder: 'Choose a provider',
   providers: { MPESA: 'M-Pesa', ORANGE: 'Orange Money', AIRTEL: 'Airtel Money' },
   phoneLabel: 'Number you will pay from',

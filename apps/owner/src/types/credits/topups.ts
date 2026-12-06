@@ -3,6 +3,8 @@ export type TopupState = 'PENDING' | 'COMPLETED' | 'FAILED';
 export type CreditTopup = {
   id: string;
   amount: number;
+  currency: string;
+  chargedAmount: number;
   provider: string;
   phoneMasked: string;
   state: TopupState;
@@ -13,6 +15,6 @@ export type CreditTopup = {
 
 export type CreditTopupPage = { items: CreditTopup[]; total: number; page: number; pageSize: number };
 
-export type TopupInput = { ownerId: string; amount: number; provider: string; phone: string };
+export type TopupInput = { ownerId: string; amount: number; provider: string; phone: string; currency?: string };
 
 export type TopupResult<T> = { data: T | null; error: string | null };

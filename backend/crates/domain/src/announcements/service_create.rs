@@ -45,8 +45,8 @@ pub async fn create(
     let mut tx = pool.begin().await?;
     let issued = kernel::numbering::issue(&mut tx, NumberScope::Post, actor.city).await?;
     sqlx::query(
-        "INSERT INTO listings (id, city_id, owner_id, property_id, status, price_period, record_number, price_model, price_cdf, price_max_cdf, price_unit, category_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+        "INSERT INTO listings (id, city_id, owner_id, property_id, status, price_period, record_number, price_model, price_cdf, price_max_cdf, price_usd, price_max_usd, price_unit, category_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)",
     )
     .bind(&listing_id)
     .bind(actor.city.code())
@@ -58,6 +58,8 @@ pub async fn create(
     .bind(prepared.content.price.model.as_deref())
     .bind(prepared.content.price.cdf)
     .bind(prepared.content.price.max_cdf)
+    .bind(prepared.content.price.usd)
+    .bind(prepared.content.price.max_usd)
     .bind(prepared.content.price.unit.as_deref())
     .bind(prepared.content.category_id.as_deref())
     .execute(&mut *tx)

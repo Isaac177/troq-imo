@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button, RecordNumber, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { RefreshCw } from 'lucide-react';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
+import { formatCharge, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { statusToneFor } from '@mungini/theme/tones';
+import { usePayCurrencySelect } from '@/hooks/billing/usePayCurrencySelect';
 import { useCreditConverter } from '@/hooks/assistant/useCreditConverter';
 import { useAssistantUsage } from '@/hooks/assistant/useAssistantUsage';
 import { useCreditLabels } from '@/hooks/assistant/useCreditLabels';
@@ -22,6 +23,7 @@ export const useAssistantCredits = () => {
   const [ownerId, setOwnerId] = useState(owners[0]?.ownerId ?? '');
   const [offers, setOffers] = useState<CreditOffers | null>(null);
   const converter = useCreditConverter(offers);
+  const payCurrency = usePayCurrencySelect();
   const [provider, setProvider] = useState('');
   const [phone, setPhone] = useState('');
   const [busy, setBusy] = useState(false);
@@ -88,7 +90,7 @@ export const useAssistantCredits = () => {
     setError(null);
     setNotice('');
     try {
-      const result = await createCreditPurchase(client, { ownerId, credits: converter.credits, provider, phone });
+      const result = await createCreditPurchase(client, { ownerId, credits: converter.credits, provider, phone, currency: payCurrency.currency });
       if (result.error) setError(labels.error(result.error));
       else {
         setNotice(t('requested'));
@@ -130,7 +132,6 @@ export const useAssistantCredits = () => {
     return () => clearInterval(timer);
   }, [ownerId, check]);
 
-  const money = (value: number) => formatCdf(value, labels.language, 0);
   const number = createNumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
 
   const columns: TableColumn<CreditPurchase>[] = [
@@ -146,7 +147,7 @@ export const useAssistantCredits = () => {
         </div>
       ),
     },
-    { key: 'amount', header: t('colAmount'), align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{money(row.amountCdf)}</span> },
+    { key: 'amount', header: t('colAmount'), align: 'right', cell: (row) => <span className="whitespace-nowrap tabular-nums">{formatCharge(row.chargedAmount, row.currency, labels.language)}</span> },
     { key: 'provider', header: t('colProvider'), hideBelow: 'md', cell: (row) => labels.provider(row.provider) },
     {
       key: 'status',
@@ -173,11 +174,12 @@ export const useAssistantCredits = () => {
     rows, total, page, setPage, pageSize: PAGE_SIZE, loading, columns,
     ownerOptions: owners.map((owner) => ({ value: owner.ownerId, label: owner.displayName })),
     providerOptions: PROVIDERS.map((value) => ({ value, label: labels.provider(value) })),
-    totalText: converter.credits > 0 ? money(converter.total) : '',
+    totalText: converter.credits > 0 ? payCurrency.format(converter.total) : '',
+    payCurrency,
     creditsText: number.format(converter.credits),
     tokensText: number.format(converter.tokens),
     rangeText: `${t('rangeMin')} ${number.format(converter.min)}, ${t('rangeMax')} ${number.format(converter.max)}`,
-    packView: (offers?.packs ?? []).map((pack) => ({ credits: pack.credits, credits_text: number.format(pack.credits), price: money(pack.amountCdf), tokens: number.format(pack.credits * (offers?.tokensPerCredit ?? 0)), active: pack.credits === converter.credits })),
+    packView: (offers?.packs ?? []).map((pack) => ({ credits: pack.credits, credits_text: number.format(pack.credits), price: payCurrency.format(pack.amountCdf), tokens: number.format(pack.credits * (offers?.tokensPerCredit ?? 0)), active: pack.credits === converter.credits })),
     canSubmit: Boolean(ownerId && converter.credits && converter.inRange && provider && phone.trim()) && !busy,
   };
 };

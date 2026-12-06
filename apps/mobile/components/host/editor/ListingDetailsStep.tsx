@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { AttributeField, Button, FieldFrame, PickerField, PriceModelField, SegmentedControl, Text, TextField } from '@mungini/ui-native';
+import { AttributeField, Button, MoneyCurrencyContext, FieldFrame, PickerField, PriceModelField, SegmentedControl, Text, TextField } from '@mungini/ui-native';
 import CategoryPicker from '@/components/host/editor/CategoryPicker';
 import DescriptionField from '@/components/host/editor/DescriptionField';
 import ToggleRow from '@/components/host/editor/ToggleRow';
@@ -48,14 +48,16 @@ export default function ListingDetailsStep({ view }: { view: PostEditorView }) {
             <ToggleRow label={fields.t('privacy.hideAddress')} hint={fields.t('privacy.hideAddressHint')} value={form.hideAddress} onChange={form.setHideAddress} disabled={disabled} />
             <ToggleRow label={fields.t('privacy.hidePhone')} hint={fields.t('privacy.hidePhoneHint')} value={form.hidePhone} onChange={form.setHidePhone} disabled={disabled} />
           </View>
-          {fields.sections.map((section) => (
-            <View key={section.key} className="gap-3">
-              <Text variant="bodySemibold">{section.label}</Text>
-              {section.fields.map((field) => (
-                <AttributeField key={field.definition.key} {...field} disabled={disabled} />
-              ))}
-            </View>
-          ))}
+          <MoneyCurrencyContext.Provider value={form.price.form.currency}>
+            {fields.sections.map((section) => (
+              <View key={section.key} className="gap-3">
+                <Text variant="bodySemibold">{section.label}</Text>
+                {section.fields.map((field) => (
+                  <AttributeField key={field.definition.key} {...field} disabled={disabled} />
+                ))}
+              </View>
+            ))}
+          </MoneyCurrencyContext.Provider>
         </View>
       ) : null}
       {view.error ? (

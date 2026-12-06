@@ -12,6 +12,7 @@ export const useFilterLabels = () => {
     max: t('max'),
     remove: t('remove'),
     sort: t('sort'),
+    currency: t('currency'),
     noResults: t('noResults'),
     results: (count: number, total: string) => t('results', { count, total }),
     sortOptions: [

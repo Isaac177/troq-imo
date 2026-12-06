@@ -14,7 +14,8 @@ const KINDS: [&str; 3] = ["TOPUP", "GRANT", "REMOVE"];
 pub async fn summary(kernel: &Kernel, actor: &Actor, query: AgentPaymentsSummaryQuery) -> Result<AgentPaymentsSummary> {
     actor.require_platform(PLANS_APPROVE)?;
     let range = DayRange::parse(query.from.as_deref(), query.to.as_deref(), actor.city.timezone())?;
-    reports::summary(kernel.db.pool(), actor.city.code(), &range).await
+    let currency = domain::currency_rates::quote::parse(query.currency.as_deref())?;
+    reports::summary(kernel.db.pool(), actor.city.code(), &currency, &range).await
 }
 
 pub async fn movements(kernel: &Kernel, actor: &Actor, query: AgentMovementQuery, page: PageRequest) -> Result<Page<AgentMovementView>> {

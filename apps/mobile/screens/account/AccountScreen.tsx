@@ -1,5 +1,5 @@
 import { ScrollView, View } from 'react-native';
-import { Button, Languages, LogOut, MapPin, Moon, Pencil, Screen, SegmentedControl } from '@mungini/ui-native';
+import { Button, Languages, LogOut, MapPin, Moon, Pencil, Screen, Smartphone, Star, SegmentedControl } from '@mungini/ui-native';
 import { Sheet, SheetOption } from '@mungini/ui-native';
 import AccountEditSheet from '@/components/account/AccountEditSheet';
 import AccountProfileCard from '@/components/account/AccountProfileCard';
@@ -56,6 +56,10 @@ export default function AccountScreen({ onOpenNotifications, onOpenSection, onOp
           />
           <SettingsRow label={preferences.labels.appearance} icon={Moon} value={preferences.themeValue} onPress={preferences.toggleTheme} />
           <SettingsRow label={preferences.labels.city} icon={MapPin} value={preferences.cityName} onPress={preferences.openCity} />
+        </SettingsGroup>
+        <SettingsGroup title={view.about.title}>
+          <SettingsRow label={view.about.versionLabel} icon={Smartphone} value={view.about.versionValue} onPress={view.about.canUpdate ? view.about.openStore : undefined} />
+          {view.about.canRate ? <SettingsRow label={view.about.rateLabel} icon={Star} onPress={view.about.openStore} /> : null}
         </SettingsGroup>
         {view.signedIn ? (
           <View className="mx-4">

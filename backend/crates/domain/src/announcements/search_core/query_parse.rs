@@ -10,7 +10,7 @@ use super::params::{amount, invalid, list, number, whole, RawParams};
 use super::terms::Terms;
 use super::types::{CategoryScope, GeoFilter, SearchQuery, SortKey};
 use crate::catalog::messages::CATEGORY_NOT_FOUND;
-use crate::catalog::vocab::{contains, LISTING_TYPES};
+use crate::catalog::vocab::{contains, ValueType, LISTING_TYPES};
 use crate::catalog::{load_effective, EffectiveSchema};
 
 const MAX_RADIUS_KM: f64 = 500.0;
@@ -67,6 +67,11 @@ pub fn assemble(
     if matches!((price_min, price_max), (Some(low), Some(high)) if low > high) {
         return Err(invalid("price_min", "range"));
     }
+    let usd = match raw.currency.as_deref().map(str::trim).map(str::to_ascii_uppercase).as_deref() {
+        None | Some("") | Some("CDF") => false,
+        Some("USD") => true,
+        Some(_) => return Err(invalid("currency", "unknown_value")),
+    };
     let posted_within = whole("posted_within", raw.posted_within.as_deref())?;
     if posted_within.is_some_and(|days| !POSTED_WINDOWS.contains(&days)) {
         return Err(invalid("posted_within", "unknown_value"));
@@ -93,6 +98,11 @@ pub fn assemble(
     };
     let specs = schema.as_ref().map(|schema| schema.attributes.as_slice()).unwrap_or(&[]);
     let attributes = attribute_filters::build(specs, &raw.attributes)?;
+    let money_keys = specs
+        .iter()
+        .filter(|spec| matches!(spec.value_type, ValueType::MoneyCdf | ValueType::RangeMoneyCdf))
+        .map(|spec| spec.key.clone())
+        .collect();
     Ok(SearchQuery {
         city: city.to_string(),
         lang,
@@ -103,6 +113,8 @@ pub fn assemble(
         seller: raw.seller.as_deref().map(str::trim).filter(|value| !value.is_empty()).map(str::to_string),
         price_min,
         price_max,
+        usd,
+        money_keys,
         posted_within,
         badges,
         terms,

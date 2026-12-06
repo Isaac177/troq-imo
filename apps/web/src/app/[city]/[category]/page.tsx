@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ListingView from '@/components/listing/ListingView';
-import { categoryMeta, loadListing } from '@/services/guest/listing.server';
+import { loadListing } from '@/services/guest/listing.server';
+import { categoryMetadata } from '@/services/seo/listingMetadata.server';
 import type { RawParams } from '@/utils/filters/params';
 
 type Props = {
@@ -9,10 +10,9 @@ type Props = {
   searchParams: Promise<RawParams>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { city, category } = await params;
-  const meta = await categoryMeta(city, category);
-  return meta ? { title: meta.name, alternates: { canonical: meta.path } } : {};
+  return categoryMetadata(city, category, await searchParams);
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {

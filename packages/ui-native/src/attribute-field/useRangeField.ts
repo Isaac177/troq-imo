@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import type { AttributeDefinition, RangeValue } from '@mungini/types';
-import { CDF_CODE } from '@mungini/utils';
+import { useMoneyCurrency } from './MoneyCurrencyContext';
 import { useCatalogCopy } from '../copy/useCatalogCopy';
 import { useAmountRaw } from './useAmountRaw';
 
@@ -23,7 +23,8 @@ export const useRangeField = ({ definition, value, onChange }: Options) => {
   );
   const min = useAmountRaw(value?.min ?? null, useCallback((next: number | null) => emit({ min: next, max: latest.current.max }), [emit]));
   const max = useAmountRaw(value?.max ?? null, useCallback((next: number | null) => emit({ min: latest.current.min, max: next }), [emit]));
+  const currency = useMoneyCurrency();
   const money = definition.valueType === 'RANGE_MONEY_CDF';
-  const unit = money ? CDF_CODE : definition.unit === null ? '' : (copy.units[definition.unit] ?? definition.unit);
+  const unit = money ? currency : definition.unit === null ? '' : (copy.units[definition.unit] ?? definition.unit);
   return { copy, unit, min: min.raw, max: max.raw, setMin: min.change, setMax: max.change };
 };

@@ -27,6 +27,7 @@ export type CatalogCopy = {
     model: string;
     amount: string;
     maxAmount: string;
+    currency: string;
     period: string;
     unit: string;
     models: Record<string, string>;
@@ -68,6 +69,7 @@ export const createCatalogCopy = ({ locale, attributes, priceModels }: CopySourc
   price: {
     model: priceModels('field.model'),
     amount: priceModels('field.amount'),
+    currency: priceModels('field.currency'),
     maxAmount: priceModels('field.maxAmount'),
     period: priceModels('field.period'),
     unit: priceModels('field.unit'),

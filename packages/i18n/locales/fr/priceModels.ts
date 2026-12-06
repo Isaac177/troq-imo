@@ -4,6 +4,7 @@ export const priceModels = {
   field: {
     model: 'Type de prix',
     amount: 'Prix',
+    currency: 'Devise',
     maxAmount: 'Prix maximum',
     period: 'Période du prix',
     unit: 'Unité du prix',

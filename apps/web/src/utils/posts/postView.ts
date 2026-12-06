@@ -1,10 +1,10 @@
 import type { ListingDetail } from '@/services/guest/listings.server';
-import { siteUrl } from '@/env';
 import { categorySlug } from '@/utils/layout/categories';
 import { postDateTime, postDay } from '@/utils/posts/dates';
 import { priceLabel } from '@/utils/posts/format';
 import { segmentFromCity } from '@/utils/posts/city';
 import { postSlug } from '@/utils/posts/slug';
+import { breadcrumbData, productData } from '@/utils/seo/structuredData';
 
 type Translate = (key: string) => string;
 type Input = { post: ListingDetail; language: string; city: string; posts: Translate; page: Translate };
@@ -53,10 +53,21 @@ export const buildPostView = ({ post, language, city, posts, page }: Input) => {
     facts,
     groups,
     photos: [...post.photos].sort((a, b) => a.position - b.position).map((photo) => ({ id: photo.id, url: photo.url, alt: photo.alt || post.title })),
-    jsonLd: JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.label, ...('href' in crumb && crumb.href ? { item: `${siteUrl}${crumb.href}` } : {}) })),
-    }),
+    structuredData: [
+      breadcrumbData(crumbs),
+      productData({
+        name: post.title,
+        description: post.description,
+        path,
+        images: post.photos.map((photo) => photo.url),
+        price: post.price.usd ? Number(post.price.usd) : post.price.cdf ? Number(post.price.cdf) : null,
+        currency: post.price.usd ? 'USD' : 'CDF',
+        sellerName: post.seller.displayName,
+        published: post.publishedAt ?? null,
+        expires: post.expiresAt ?? null,
+        city: post.city,
+        category: post.category.name,
+      }),
+    ],
   };
 };

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSession } from '@mungini/session';
 import { formatCdf } from '@mungini/utils';
 import { startTopup } from '@/services/credits/topups.api';
+import { usePayCurrencySelect } from '@/hooks/billing/usePayCurrencySelect';
 import { useTopupLabels } from '@/hooks/credits/useTopupLabels';
 
 export const TOPUP_MIN = 1000;
@@ -15,6 +16,7 @@ export const useTopupForm = (ownerId: string, onStarted: () => void) => {
   const labels = useTopupLabels();
   const t = labels.translate;
   const { client } = useSession();
+  const payCurrency = usePayCurrencySelect();
   const [amountText, setAmountText] = useState('');
   const [provider, setProvider] = useState('');
   const [phone, setPhone] = useState('');
@@ -37,7 +39,7 @@ export const useTopupForm = (ownerId: string, onStarted: () => void) => {
     setError(null);
     setNotice('');
     try {
-      const result = await startTopup(client, { ownerId, amount, provider, phone });
+      const result = await startTopup(client, { ownerId, amount, provider, phone, currency: payCurrency.currency });
       if (result.error) setError(labels.error(result.error));
       else {
         setNotice(t('topup.requested'));
@@ -68,7 +70,8 @@ export const useTopupForm = (ownerId: string, onStarted: () => void) => {
     invalid,
     canSubmit: Boolean(ownerId) && inRange && Boolean(provider) && Boolean(phone) && !busy,
     rangeText: `${t('topup.range')} ${formatCdf(TOPUP_MIN, labels.language, 0)} - ${formatCdf(TOPUP_MAX, labels.language, 0)}`,
-    totalText: inRange ? formatCdf(amount, labels.language, 0) : '',
+    totalText: inRange ? payCurrency.format(amount) : '',
+    payCurrency,
     reset,
     submit,
   };

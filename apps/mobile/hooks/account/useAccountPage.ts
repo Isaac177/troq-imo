@@ -4,6 +4,8 @@ import { Bell, BellRing, LayoutGrid, Heart, ShieldAlert, ShieldCheck, useNativeT
 import { useOwnerContext } from '@/hooks/host/useOwnerContext';
 import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { useAccountPreferences } from '@/hooks/account/useAccountPreferences';
+import { useAppRelease } from '@/hooks/app/useAppRelease';
+import { Linking } from 'react-native';
 import { useAccountScreen } from '@/hooks/account/useAccountScreen';
 
 const initialsOf = (first: string, last: string, fallback: string) => {
@@ -21,6 +23,7 @@ export const useAccountPage = () => {
   const { t: tAccount } = useTranslation('guestAccount');
   const { t: tHost } = useTranslation('mobileHost');
   const host = useOwnerContext();
+  const release = useAppRelease();
   const colors = useNativeTheme();
   const [editOpen, setEditOpen] = useState(false);
   const user = profile.user;
@@ -47,6 +50,20 @@ export const useAccountPage = () => {
       { kind: 'notification-settings' as const, label: tAccount('tabs.notifications'), icon: BellRing },
       { kind: 'privacy' as const, label: tAccount('tabs.privacy'), icon: ShieldAlert },
     ],
+    about: {
+      title: t('app.about'),
+      versionLabel: t('app.version'),
+      versionValue: `${release.current} · ${
+        release.status === 'checking' ? t('app.checking')
+        : release.status === 'unknown' ? t('app.updateUnknown')
+        : release.status === 'current' ? t('app.upToDate')
+        : t(release.status === 'required' ? 'app.updateRequired' : 'app.updateAvailable', { version: release.latest })
+      }`,
+      canUpdate: release.status === 'optional' || release.status === 'required',
+      rateLabel: t('app.rate'),
+      canRate: release.storeUrl !== '',
+      openStore: () => void Linking.openURL(release.storeUrl),
+    },
     labels: {
       manage: t('account.manage'),
       title: t('account.title'),

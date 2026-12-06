@@ -55,6 +55,7 @@ export {
   Share2,
   SlidersHorizontal,
   Star,
+  Smartphone,
   SunMedium,
   Trash2,
   TriangleAlert,

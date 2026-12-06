@@ -11,6 +11,7 @@ export const adminAssistantCredits: AdminAssistantCreditsLocale = {
   phone: 'Tél.',
   credits: 'Crédits',
   amount: 'Montant',
+  currency: 'Devise',
   reference: 'Réf.',
   requestedOn: 'Demandé',
   decidedOn: 'Réglé',
@@ -40,7 +41,7 @@ export const adminAssistantCredits: AdminAssistantCreditsLocale = {
   creditsGranted: 'Crédits accordés par le personnel',
   creditsRemoved: 'Crédits retirés par le personnel',
   kinds: { TOPUP: 'Achat', GRANT: 'Accordé par le personnel', REMOVE: 'Retiré par le personnel' },
-  csv: { recordNumber: 'Numéro', owner: 'Entreprise', provider: 'Opérateur', phone: 'Téléphone', credits: 'Crédits', amount: 'Montant (CDF)', status: 'Statut', reference: 'Référence de paiement', date: 'Date', movement: 'Mouvement', note: 'Note' },
+  csv: { recordNumber: 'Numéro', owner: 'Entreprise', provider: 'Opérateur', phone: 'Téléphone', credits: 'Crédits', amount: 'Montant (CDF)', charged: 'Montant facturé', currency: 'Devise', status: 'Statut', reference: 'Référence de paiement', date: 'Date', movement: 'Mouvement', note: 'Note' },
   providers: { MPESA: 'M-Pesa', ORANGE: 'Orange Money', AIRTEL: 'Airtel Money' },
   statuses: { PENDING: 'En attente de paiement', COMPLETED: 'Crédits ajoutés', FAILED: 'Échoué', CANCELLED: 'Annulé' },
   reasons: {

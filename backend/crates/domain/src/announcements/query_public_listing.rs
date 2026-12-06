@@ -26,6 +26,8 @@ pub struct PublicListingRow {
     pub price_model: Option<String>,
     pub price_cdf: Option<i64>,
     pub price_max_cdf: Option<i64>,
+    pub price_usd: Option<i64>,
+    pub price_max_usd: Option<i64>,
     pub price_period: String,
     pub price_unit: Option<String>,
     pub region_id: Option<String>,
@@ -52,7 +54,7 @@ pub struct PublicListingRow {
 }
 
 const COLUMNS: &str = r#"SELECT o.id, o.record_number, o.city_id, o.status, o.category_id, c.path AS category_path,
-    o.listing_type, o.source_locale, o.price_model, o.price_cdf, o.price_max_cdf, o.price_period, o.price_unit,
+    o.listing_type, o.source_locale, o.price_model, o.price_cdf, o.price_max_cdf, o.price_usd, o.price_max_usd, o.price_period, o.price_unit,
     o.region_id, rg.name_en AS region_name_en, rg.name_fr AS region_name_fr,
     ST_Y(o.location::geometry) AS latitude, ST_X(o.location::geometry) AS longitude, o.location_precision, o.hide_address, o.hide_phone,
     o.contact_mode, o.attributes,

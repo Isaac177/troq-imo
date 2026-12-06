@@ -1,11 +1,13 @@
 import type { AttributeDefinition, FilterControls } from '@mungini/types';
-import { CDF_CODE, rangeParams } from '@mungini/utils';
+import { rangeParams } from '@mungini/utils';
+import { useMoneyCurrency } from './MoneyCurrencyContext';
 import { useCatalogCopy } from '../copy/useCatalogCopy';
 
 export const useRangeFilter = (definition: AttributeDefinition, controls: FilterControls) => {
   const copy = useCatalogCopy();
+  const currency = useMoneyCurrency();
   const params = rangeParams(definition.key);
-  const unit = definition.valueType === 'MONEY_CDF' ? CDF_CODE : definition.unit === null ? '' : (copy.units[definition.unit] ?? definition.unit);
+  const unit = definition.valueType === 'MONEY_CDF' ? currency : definition.unit === null ? '' : (copy.units[definition.unit] ?? definition.unit);
   return {
     copy,
     unit,

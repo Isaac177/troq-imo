@@ -5,6 +5,7 @@ import { useSession } from '@mungini/session';
 import { becomeOwner } from '@/services/host/becomeOwner.api';
 import { useAuthGate } from '@/hooks/auth/useAuthGate';
 import { useOwnerContext } from '@/hooks/host/useOwnerContext';
+import { useIncomingLinks } from '@/hooks/links/useIncomingLinks';
 import { useScreenTracking } from '@/hooks/navigation/useScreenTracking';
 import type { ShellTarget } from '@/utils/notifications/deepLink';
 import { subscribeShellNavigation } from '@/utils/notifications/shellNavigation';
@@ -39,6 +40,7 @@ export const useAppShell = () => {
   const [target, setTarget] = useState<ShellTarget | null>(null);
 
   useScreenTracking(tab, stack);
+  useIncomingLinks();
 
   useEffect(() => subscribeShellNavigation(setTarget), []);
 
@@ -56,6 +58,16 @@ export const useAppShell = () => {
     if (target.kind === 'post') {
       setHostOpen(false);
       setStack((current) => [...current, { kind: 'post', id: target.id }]);
+      return;
+    }
+    if (target.kind === 'seller' || target.kind === 'category') {
+      setHostOpen(false);
+      setStack((current) => [...current, { kind: target.kind, id: target.id }]);
+      return;
+    }
+    if (target.kind === 'search') {
+      setHostOpen(false);
+      setStack((current) => (current.some((route) => route.kind === 'search') ? current : [...current, { kind: 'search', id: 'search' }]));
       return;
     }
     if (target.kind === 'chat') {

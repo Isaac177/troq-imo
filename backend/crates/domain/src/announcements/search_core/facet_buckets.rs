@@ -1,7 +1,7 @@
 use kernel::error::Result;
 use sqlx::{PgPool, Postgres, QueryBuilder};
 
-use super::filter_sql::{push_where, Skip, FROM_SQL};
+use super::filter_sql::{push_money_scope, push_where, Skip, FROM_SQL};
 use super::types::{FacetBucket, SearchQuery};
 use crate::catalog::schema::AttributeSpec;
 use crate::catalog::vocab::{Filterable, ValueType};
@@ -31,11 +31,12 @@ pub async fn price(pool: &PgPool, query: &SearchQuery, low: f64, high: f64) -> R
     if high <= low {
         return Ok(Vec::new());
     }
-    let mut builder = QueryBuilder::<Postgres>::new("SELECT width_bucket(ls.price_cdf::float8 / 100.0, ");
+    let column = query.price_column();
+    let mut builder = QueryBuilder::<Postgres>::new(format!("SELECT width_bucket({column}::float8 / 100.0, "));
     builder.push_bind(low).push(", ").push_bind(high).push(", ").push_bind(BUCKETS).push(")::int4 AS bucket, COUNT(*)::bigint");
     builder.push(FROM_SQL);
     push_where(&mut builder, query, Skip::Price);
-    builder.push(" AND ls.price_cdf IS NOT NULL GROUP BY bucket");
+    builder.push(format!(" AND {column} IS NOT NULL GROUP BY bucket"));
     let counted: Vec<(i32, i64)> = builder.build_query_as().fetch_all(pool).await?;
     Ok(assemble(low, high, counted))
 }
@@ -48,6 +49,7 @@ pub async fn attribute(pool: &PgPool, query: &SearchQuery, key: &str, low: f64, 
     builder.push_bind(low).push(", ").push_bind(high).push(", ").push_bind(BUCKETS).push(")::int4 AS bucket, COUNT(*)::bigint");
     builder.push(FROM_SQL).push(" JOIN listing_attribute_index i ON i.listing_id = ls.listing_id");
     push_where(&mut builder, query, Skip::Attribute(key));
+    push_money_scope(&mut builder, query);
     builder.push(" AND i.attribute_key = ").push_bind(key.to_string()).push(" AND i.value_number IS NOT NULL GROUP BY bucket");
     let counted: Vec<(i32, i64)> = builder.build_query_as().fetch_all(pool).await?;
     Ok(assemble(low, high, counted))

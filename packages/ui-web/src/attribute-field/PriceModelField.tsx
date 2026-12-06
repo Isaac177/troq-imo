@@ -1,4 +1,4 @@
-import type { PriceModel, PricePeriod } from '@mungini/types';
+import type { PriceCurrency, PriceModel, PricePeriod } from '@mungini/types';
 import { AmountInput } from '../form/AmountInput';
 import type { SelectOption } from '../form/selectOption';
 import { Select } from '../form/Select';
@@ -15,6 +15,7 @@ type PriceModelFieldProps = {
 
 export const PriceModelField = ({ view, unitOptions, errors = {}, disabled }: PriceModelFieldProps) => {
   const { copy, modelOptions, periodOptions } = usePriceModelFieldOptions(view.allowedModels, view.allowedPeriods);
+  const currencyOptions = view.currencies.map((code) => ({ value: code, label: code }));
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <AttributeFieldFrame label={copy.price.model} error={errors.model} required>
@@ -22,15 +23,22 @@ export const PriceModelField = ({ view, unitOptions, errors = {}, disabled }: Pr
       </AttributeFieldFrame>
       {view.showAmount ? (
         <div className="animate-fade-in">
+          <AttributeFieldFrame label={copy.price.currency}>
+            <Select options={currencyOptions} value={view.form.currency} onValueChange={(value) => view.setCurrency(value as PriceCurrency)} ariaLabel={copy.price.currency} disabled={disabled} />
+          </AttributeFieldFrame>
+        </div>
+      ) : null}
+      {view.showAmount ? (
+        <div className="animate-fade-in">
           <AttributeFieldFrame label={copy.price.amount} error={errors.cdf} required={view.amountRequired}>
-            <AmountInput value={view.form.cdf} onValueChange={view.setCdf} ariaLabel={copy.price.amount} disabled={disabled} invalid={errors.cdf !== undefined} />
+            <AmountInput fractionDigits={view.form.currency === 'USD' ? 2 : 0} unit={view.form.currency} value={view.form.cdf} onValueChange={view.setCdf} ariaLabel={copy.price.amount} disabled={disabled} invalid={errors.cdf !== undefined} />
           </AttributeFieldFrame>
         </div>
       ) : null}
       {view.showMax ? (
         <div className="animate-fade-in">
           <AttributeFieldFrame label={copy.price.maxAmount} error={errors.maxCdf} required>
-            <AmountInput value={view.form.maxCdf} onValueChange={view.setMaxCdf} ariaLabel={copy.price.maxAmount} disabled={disabled} invalid={errors.maxCdf !== undefined} />
+            <AmountInput fractionDigits={view.form.currency === 'USD' ? 2 : 0} unit={view.form.currency} value={view.form.maxCdf} onValueChange={view.setMaxCdf} ariaLabel={copy.price.maxAmount} disabled={disabled} invalid={errors.maxCdf !== undefined} />
           </AttributeFieldFrame>
         </div>
       ) : null}

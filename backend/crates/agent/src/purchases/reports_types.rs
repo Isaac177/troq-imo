@@ -9,6 +9,7 @@ use utoipa::{IntoParams, ToSchema};
 pub struct AgentPaymentsSummaryQuery {
     pub from: Option<String>,
     pub to: Option<String>,
+    pub currency: Option<String>,
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
@@ -27,7 +28,7 @@ pub struct AgentMovementQuery {
 #[serde(rename_all = "camelCase")]
 pub struct PaymentBucket {
     pub count: i64,
-    pub amount_cdf: i64,
+    pub amount: i64,
     pub credits: i64,
 }
 
@@ -36,7 +37,7 @@ pub struct PaymentBucket {
 pub struct ProviderTotal {
     pub provider: String,
     pub count: i64,
-    pub amount_cdf: i64,
+    pub amount: i64,
 }
 
 #[derive(Debug, Default, Clone, Serialize, ToSchema)]
@@ -50,6 +51,8 @@ pub struct AdjustmentBucket {
 #[derive(Debug, Clone, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AgentPaymentsSummary {
+    pub currency: String,
+    pub currencies: Vec<String>,
     pub pending: PaymentBucket,
     pub completed: PaymentBucket,
     pub failed: PaymentBucket,

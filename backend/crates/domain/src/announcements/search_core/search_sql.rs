@@ -22,10 +22,10 @@ fn push_order(builder: &mut QueryBuilder<'_, Postgres>, query: &SearchQuery, wei
             builder.push("ls.published_at DESC NULLS LAST, ls.listing_id");
         }
         SortKey::PriceAsc => {
-            builder.push("ls.price_cdf ASC NULLS LAST, ls.listing_id");
+            builder.push(query.price_column()).push(" ASC NULLS LAST, ls.listing_id");
         }
         SortKey::PriceDesc => {
-            builder.push("ls.price_cdf DESC NULLS LAST, ls.listing_id");
+            builder.push(query.price_column()).push(" DESC NULLS LAST, ls.listing_id");
         }
         SortKey::Distance => {
             if let Some(geo) = query.geo {
@@ -80,6 +80,8 @@ mod tests {
             seller: None,
             price_min: None,
             price_max: None,
+            usd: false,
+            money_keys: Vec::new(),
             posted_within: None,
             badges: Vec::new(),
             terms: Terms::parse(Some("toyota")),

@@ -5,6 +5,9 @@ import DiscoveryPagination from '@/components/pagination/DiscoveryPagination';
 import PostGrid from '@/components/posts/PostGrid';
 import { rootCategories } from '@/utils/layout/categories';
 import { loadHome } from '@/services/guest/home.server';
+import { homeMetadata } from '@/services/seo/listingMetadata.server';
+
+export const generateMetadata = homeMetadata;
 
 type Props = { searchParams: Promise<{ page?: string }> };
 

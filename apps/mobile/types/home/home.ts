@@ -39,6 +39,7 @@ export type SellerBadge = 'VERIFIED' | 'BUSINESS';
 
 export type AdvancedFilters = {
   sort: SortKey;
+  currency: 'CDF' | 'USD';
   priceMin: string;
   priceMax: string;
   postedWithin: number | null;

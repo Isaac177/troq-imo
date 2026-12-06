@@ -35,3 +35,5 @@ export { MASTER_KEY, labelKey, groupId } from './src/preferences/groupPreference
 export { useNotificationPreferences } from './src/preferences/useNotificationPreferences';
 export { useNotificationSettingsModel } from './src/preferences/useNotificationSettingsModel';
 export type { SettingsGroup, SettingsRow } from './src/preferences/useNotificationSettingsModel';
+export type { FetchRates, PublicRate } from './src/billing/types';
+export { usePayCurrency } from './src/billing/usePayCurrency';

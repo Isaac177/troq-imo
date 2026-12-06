@@ -24,6 +24,14 @@ const translate = (key: string, params: Record<string, string | number> = {}): s
 const price = (overrides: Partial<ListingPrice>): ListingPrice => ({ model: 'FIXED', cdf: null, maxCdf: null, period: null, unit: null, ...overrides });
 const show = (value: ListingPrice, locale = 'en') => formatPrice(value, { locale, translate });
 
+describe('formatPrice usd', () => {
+  test('usd amounts show decimals only when needed', () => {
+    expect(show(price({ usd: 150 }))).toBe('150\u00a0USD');
+    expect(show(price({ usd: 150.5 }))).toBe('150,50\u00a0USD'.replace(',', '.'));
+    expect(show(price({ model: 'RANGE', usd: 350, maxUsd: 520 }))).toBe('350 to 520\u00a0USD');
+  });
+});
+
 describe('formatPrice', () => {
   test('fixed groups with a non breaking space', () => {
     expect(show(price({ cdf: 250000 }))).toBe('250\u00a0000\u00a0CDF');

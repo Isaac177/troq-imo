@@ -11,6 +11,7 @@ export const guestFilters: GuestFiltersLocale = {
   noResults: 'Aucune annonce ne correspond à ces filtres.',
   sort: 'Trier',
   sortRelevance: 'Pertinence',
+  currency: 'Devise',
   sortNewest: 'Plus récentes',
   sortPriceAsc: 'Prix croissant',
   sortPriceDesc: 'Prix décroissant',

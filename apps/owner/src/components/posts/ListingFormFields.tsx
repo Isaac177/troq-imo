@@ -1,4 +1,4 @@
-import { AttributeField, AttributeFieldFrame, CatalogCopyProvider, Input, PriceModelField, SearchableSelect, Select, Textarea } from '@mungini/ui-web';
+import { AttributeField, AttributeFieldFrame, CatalogCopyProvider, Input, MoneyCurrencyContext, PriceModelField, SearchableSelect, Select, Textarea } from '@mungini/ui-web';
 import type { ListingFormView } from '@/hooks/posts/useListingForm';
 import ListingPrivacyFields from '@/components/posts/ListingPrivacyFields';
 import { useListingFormFields } from '@/hooks/posts/useListingFormFields';
@@ -55,16 +55,18 @@ export default function ListingFormFields({ view, disabled, lockCategory }: Prop
               />
             </AttributeFieldFrame>
             <ListingPrivacyFields view={view} disabled={disabled} />
-            {fields.sections.map((section) => (
-              <section key={section.key} className="flex flex-col gap-3">
-                <h3 className="text-body font-semibold">{section.label}</h3>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {section.fields.map((field) => (
-                    <AttributeField key={field.definition.key} {...field} disabled={disabled} />
-                  ))}
-                </div>
-              </section>
-            ))}
+            <MoneyCurrencyContext.Provider value={view.price.form.currency}>
+              {fields.sections.map((section) => (
+                <section key={section.key} className="flex flex-col gap-3">
+                  <h3 className="text-body font-semibold">{section.label}</h3>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {section.fields.map((field) => (
+                      <AttributeField key={field.definition.key} {...field} disabled={disabled} />
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </MoneyCurrencyContext.Provider>
           </div>
         ) : null}
       </div>

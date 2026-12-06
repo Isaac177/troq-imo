@@ -27,7 +27,7 @@ pub async fn evaluate(pool: &PgPool, conn: &mut PgConnection, listing_id: &str) 
         if let Some(rule) = &rules.price {
             let min_samples = settings.get("price_min_samples").copied().unwrap_or(15);
             let median = queries::price_median(conn, &facts, min_samples).await?;
-            flags.extend(checks::price_flag(rule, facts.price_cdf, median));
+            flags.extend(checks::price_flag(rule, facts.price_usd.or(facts.price_cdf), median));
         }
         if let Some(rule) = &rules.ticket {
             flags.extend(checks::ticket_flag(rule, facts.price_cdf, &facts.attributes));

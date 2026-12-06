@@ -108,10 +108,10 @@ pub fn push_where(builder: &mut QueryBuilder<'_, Postgres>, query: &SearchQuery,
     }
     if skip != Skip::Price {
         if let Some(min) = query.price_min {
-            builder.push(" AND ls.price_cdf >= ").push_bind(min.saturating_mul(100));
+            builder.push(" AND ").push(query.price_column()).push(" >= ").push_bind(min.saturating_mul(100));
         }
         if let Some(max) = query.price_max {
-            builder.push(" AND ls.price_cdf <= ").push_bind(max.saturating_mul(100));
+            builder.push(" AND ").push(query.price_column()).push(" <= ").push_bind(max.saturating_mul(100));
         }
     }
     if skip != Skip::Posted {
@@ -134,8 +134,23 @@ pub fn push_where(builder: &mut QueryBuilder<'_, Postgres>, query: &SearchQuery,
         if skip == Skip::Attribute(filter.key.as_str()) {
             continue;
         }
+        if query.money_keys.contains(&filter.key) {
+            builder.push(" AND (ls.price_usd IS NOT NULL) = ").push_bind(query.usd);
+        }
         push_attribute(builder, filter);
     }
+}
+
+pub fn push_money_scope(builder: &mut QueryBuilder<'_, Postgres>, query: &SearchQuery) {
+    if query.money_keys.is_empty() {
+        return;
+    }
+    builder
+        .push(" AND (i.attribute_key <> ALL(")
+        .push_bind(query.money_keys.clone())
+        .push(") OR (ls.price_usd IS NOT NULL) = ")
+        .push_bind(query.usd)
+        .push(")");
 }
 
 #[cfg(test)]
@@ -159,6 +174,8 @@ mod tests {
             seller: None,
             price_min: None,
             price_max: None,
+            usd: false,
+            money_keys: Vec::new(),
             posted_within: None,
             badges: Vec::new(),
             terms: None,

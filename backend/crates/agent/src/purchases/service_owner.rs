@@ -1,4 +1,5 @@
 use domain::billing::topups::pay::{PayClient, PayRequest};
+use domain::currency_rates::{convert, quote};
 use kernel::audit::{self, AuditEntry};
 use kernel::auth::Actor;
 use kernel::error::{Error, Result};
@@ -59,12 +60,14 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentPurchaseInput) -
     }
     let price = credits::terms(pool, &input.owner_id).await?.cdf_per_credit;
     let amount = i64::from(input.credits) * price;
+    let currency = quote::parse(input.currency.as_deref())?;
+    let charge = quote::from_cdf(pool, amount, &currency).await?;
     let id = new_id("agent-buy");
     let mut tx = pool.begin().await?;
     let number = numbering::issue(&mut tx, NumberScope::CreditPurchase, actor.city).await?;
     sqlx::query(
-        "INSERT INTO agent_credit_purchases (id, city_id, owner_id, user_id, credits, cdf_per_credit, amount_cdf, provider, phone, idempotency_key, record_number)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
+        "INSERT INTO agent_credit_purchases (id, city_id, owner_id, user_id, credits, cdf_per_credit, amount_cdf, currency, charged_amount, rate_scaled, provider, phone, idempotency_key, record_number)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)",
     )
     .bind(&id)
     .bind(actor.city.code())
@@ -73,6 +76,9 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentPurchaseInput) -
     .bind(input.credits)
     .bind(price as i32)
     .bind(amount)
+    .bind(&charge.currency)
+    .bind(charge.amount)
+    .bind(charge.rate_scaled)
     .bind(provider)
     .bind(&phone)
     .bind(input.idempotency_key.as_deref())
@@ -84,16 +90,17 @@ pub async fn create(kernel: &Kernel, actor: &Actor, input: AgentPurchaseInput) -
         resource_type: "agent_credit_purchase",
         resource_id: &id,
         reason: None,
-        change: json!({ "ownerId": input.owner_id, "credits": input.credits, "amountCdf": amount, "provider": provider }),
+        change: json!({ "ownerId": input.owner_id, "credits": input.credits, "amountCdf": amount, "currency": charge.currency, "chargedAmount": charge.amount, "provider": provider }),
     })
     .await?;
     tx.commit().await?;
     let request = PayRequest {
         reference: id.clone(),
-        amount: amount as f64,
+        amount: convert::major(&charge.currency, charge.amount),
         phone: phone.trim_start_matches('+').to_owned(),
         provider: provider.to_owned(),
         description: "Mungini credits".to_owned(),
+        currency: (charge.currency != convert::CDF).then(|| charge.currency.clone()),
     };
     match pay.pay(&request).await {
         Ok(payment) => settle::settle(pool, &payment).await?,

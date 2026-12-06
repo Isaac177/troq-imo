@@ -3,7 +3,7 @@ use sqlx::{PgPool, Postgres, Transaction};
 
 use super::types::{TopupRow, PENDING};
 
-const COLUMNS: &str = r#"id, city_id, "operatorId" AS owner_id, reference, amount::bigint AS amount, provider, phone, state,
+const COLUMNS: &str = r#"id, city_id, "operatorId" AS owner_id, reference, amount::bigint AS amount, currency, charged_amount, rate_scaled, provider, phone, state,
     "depositId" AS deposit_id, reason, "requestedByUserId" AS requested_by, "createdAt" AS created_at, "settledAt" AS settled_at"#;
 
 pub struct NewTopup<'a> {
@@ -12,6 +12,9 @@ pub struct NewTopup<'a> {
     pub owner_id: &'a str,
     pub reference: &'a str,
     pub amount: i64,
+    pub currency: &'a str,
+    pub charged_amount: i64,
+    pub rate_scaled: Option<i64>,
     pub provider: &'a str,
     pub phone: &'a str,
     pub user_id: &'a str,
@@ -19,14 +22,17 @@ pub struct NewTopup<'a> {
 
 pub async fn insert(pool: &PgPool, topup: NewTopup<'_>) -> Result<()> {
     sqlx::query(
-        r#"INSERT INTO stay_credit_topups (id, city_id, "operatorId", reference, amount, provider, phone, "requestedByUserId")
-           VALUES ($1, $2, $3, $4, $5::bigint::numeric, $6, $7, $8)"#,
+        r#"INSERT INTO stay_credit_topups (id, city_id, "operatorId", reference, amount, currency, charged_amount, rate_scaled, provider, phone, "requestedByUserId")
+           VALUES ($1, $2, $3, $4, $5::bigint::numeric, $6, $7, $8, $9, $10, $11)"#,
     )
     .bind(topup.id)
     .bind(topup.city)
     .bind(topup.owner_id)
     .bind(topup.reference)
     .bind(topup.amount)
+    .bind(topup.currency)
+    .bind(topup.charged_amount)
+    .bind(topup.rate_scaled)
     .bind(topup.provider)
     .bind(topup.phone)
     .bind(topup.user_id)

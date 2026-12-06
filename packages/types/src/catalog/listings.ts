@@ -1,9 +1,13 @@
 import type { ListingType, PriceModel, PricePeriod } from './vocabularies';
 
+export type PriceCurrency = 'CDF' | 'USD';
+
 export type ListingPrice = {
   model: PriceModel;
   cdf: number | null;
   maxCdf: number | null;
+  usd?: number | null;
+  maxUsd?: number | null;
   period: PricePeriod | null;
   unit: string | null;
 };

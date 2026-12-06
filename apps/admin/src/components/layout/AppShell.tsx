@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { Button, Select, ThemeToggle, ToastViewport, cn } from '@mungini/ui-web';
 import { SidebarNav } from './SidebarNav';
 import NotificationBellMenu from '@/components/notifications/NotificationBellMenu';
+import ShellRateInput from './ShellRateInput';
 import { AccountMenu } from './AccountMenu';
 import { useAppShell } from '@/hooks/layout/useAppShell';
 
@@ -36,6 +37,7 @@ export default function AppShell() {
             <Menu aria-hidden="true" />
           </Button>
           <div className="min-w-0 flex-1" />
+          <ShellRateInput />
           <div className="w-[130px] md:w-[160px]">
             <Select options={shell.cities} value={shell.city} onValueChange={shell.setCity} ariaLabel={shell.common('city')} placeholder={shell.common('city')} />
           </div>

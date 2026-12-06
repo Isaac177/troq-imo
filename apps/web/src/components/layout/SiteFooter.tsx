@@ -1,3 +1,4 @@
+import { buildVersion } from '@/env';
 import BrandLogo from '@/components/layout/BrandLogo';
 import FooterColumn from '@/components/layout/FooterColumn';
 import SocialLinks from '@/components/layout/SocialLinks';
@@ -20,9 +21,12 @@ export default function SiteFooter({ data }: Props) {
           <FooterColumn title={data.labels.categories} links={data.categories} />
           <FooterColumn title={data.labels.cities} links={data.cities} />
         </div>
-        <p className="text-label text-muted-foreground">
-          © {data.year} {data.appName}. {data.labels.rights}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-label text-muted-foreground">
+          <p>
+            © {data.year} {data.appName}. {data.labels.rights}
+          </p>
+          {buildVersion ? <p>v{buildVersion}</p> : null}
+        </div>
       </div>
     </footer>
   );

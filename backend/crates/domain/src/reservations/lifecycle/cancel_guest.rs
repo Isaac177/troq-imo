@@ -89,7 +89,7 @@ pub async fn cancel_stay_in(pool: &PgPool, actor: &AuditActor, reservation_id: &
         state: CANCELLED.into(),
         cancelled_at: now,
         reason: evaluation.reason.into(),
-        currency: "CDF".into(),
+        currency: source.currency.clone(),
         refund: wire_minor(0),
         charge_due_at_property: charge,
     };

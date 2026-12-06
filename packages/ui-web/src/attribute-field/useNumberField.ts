@@ -1,5 +1,6 @@
 import type { AttributeDefinition } from '@mungini/types';
 import { useAmountText } from './useAmountText';
+import { useMoneyCurrency } from './MoneyCurrencyContext';
 import { useCatalogCopy } from './useCatalogCopy';
 
 const decimalsOf = (step: number | null): number => {
@@ -16,8 +17,9 @@ type Options = {
 
 export const useNumberField = ({ definition, value, onChange }: Options) => {
   const copy = useCatalogCopy();
+  const currency = useMoneyCurrency();
   const amount = useAmountText(value, onChange);
-  const fractionDigits = definition.valueType === 'DECIMAL' ? decimalsOf(definition.step) : 0;
-  const unit = definition.valueType === 'MONEY_CDF' ? undefined : definition.unit === null ? '' : (copy.units[definition.unit] ?? definition.unit);
+  const fractionDigits = definition.valueType === 'DECIMAL' ? decimalsOf(definition.step) : definition.valueType === 'MONEY_CDF' && currency === 'USD' ? 2 : 0;
+  const unit = definition.valueType === 'MONEY_CDF' ? currency : definition.unit === null ? '' : (copy.units[definition.unit] ?? definition.unit);
   return { text: amount.text, change: amount.change, fractionDigits, unit };
 };

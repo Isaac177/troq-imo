@@ -14,6 +14,7 @@ pub struct Facts {
     pub category_id: Option<String>,
     pub listing_type: Option<String>,
     pub price_cdf: Option<i64>,
+    pub price_usd: Option<i64>,
     pub attributes: Value,
     pub has_location: bool,
     pub owner_age_days: i32,
@@ -35,7 +36,7 @@ pub struct TrustRow {
 
 pub async fn facts(conn: &mut PgConnection, listing_id: &str) -> Result<Option<Facts>> {
     let row = sqlx::query_as::<_, Facts>(
-        r#"SELECT l.id, l.owner_id, l.city_id, l.category_id, l.listing_type, l.price_cdf, l.attributes,
+        r#"SELECT l.id, l.owner_id, l.city_id, l.category_id, l.listing_type, l.price_cdf, l.price_usd, l.attributes,
                   l.location IS NOT NULL AS has_location,
                   GREATEST(0, EXTRACT(DAY FROM now() - o.created_at))::int AS owner_age_days
            FROM listings l JOIN owners o ON o.id = l.owner_id
@@ -89,12 +90,14 @@ pub async fn posted_today(conn: &mut PgConnection, owner_id: &str, listing_id: &
 }
 
 pub async fn price_median(conn: &mut PgConnection, facts: &Facts, min_samples: i64) -> Result<Option<f64>> {
-    let row: (Option<f64>, i64) = sqlx::query_as(
-        r#"SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY price_cdf)::float8, count(*)
+    let column = if facts.price_usd.is_some() { "price_usd" } else { "price_cdf" };
+    let sql = format!(
+        r#"SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY {column})::float8, count(*)
            FROM listings
            WHERE city_id = $1 AND category_id = $2 AND listing_type = $3 AND status = 'LIVE'
-             AND price_cdf IS NOT NULL AND price_cdf > 0 AND id <> $4"#,
-    )
+             AND {column} IS NOT NULL AND {column} > 0 AND id <> $4"#
+    );
+    let row: (Option<f64>, i64) = sqlx::query_as(&sql)
     .bind(&facts.city_id)
     .bind(&facts.category_id)
     .bind(&facts.listing_type)

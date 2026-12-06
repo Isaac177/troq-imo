@@ -18,6 +18,7 @@ export const listHomeListings = async (
         ...(filters.query ? { q: filters.query } : {}),
         ...(filters.category ? { category: filters.category } : {}),
         ...(filters.sort !== 'relevance' ? { sort: filters.sort } : {}),
+        ...(filters.currency === 'USD' ? { currency: filters.currency } : {}),
         ...(filters.priceMin ? { price_min: Number(filters.priceMin) } : {}),
         ...(filters.priceMax ? { price_max: Number(filters.priceMax) } : {}),
         ...(filters.postedWithin ? { posted_within: filters.postedWithin } : {}),

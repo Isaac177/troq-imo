@@ -128,6 +128,9 @@ pub struct PaymentRow {
     pub plan_name_en: String,
     pub plan_name_fr: String,
     pub amount_cdf: i64,
+    pub currency: String,
+    pub charged_amount: i64,
+    pub rate_scaled: Option<i64>,
     pub status: String,
     pub payment_ref: Option<String>,
     pub note: Option<String>,
@@ -152,6 +155,9 @@ pub struct PlanPaymentView {
     pub plan_name_en: String,
     pub plan_name_fr: String,
     pub amount_cdf: i64,
+    pub currency: String,
+    pub charged_amount: i64,
+    pub cdf_per_unit: Option<f64>,
     pub status: String,
     pub payment_ref: Option<String>,
     pub note: Option<String>,
@@ -174,6 +180,9 @@ impl From<PaymentRow> for PlanPaymentView {
             plan_name_en: row.plan_name_en,
             plan_name_fr: row.plan_name_fr,
             amount_cdf: row.amount_cdf,
+            currency: row.currency,
+            charged_amount: row.charged_amount,
+            cdf_per_unit: row.rate_scaled.map(crate::currency_rates::convert::unscaled),
             status: row.status,
             payment_ref: row.payment_ref,
             note: row.note,
@@ -201,6 +210,7 @@ pub struct PlanPaymentRequestInput {
     pub plan_id: String,
     pub payment_ref: String,
     pub note: Option<String>,
+    pub currency: Option<String>,
 }
 
 #[derive(Debug, Deserialize, ToSchema)]

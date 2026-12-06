@@ -13,6 +13,7 @@ export { CatalogCopyProvider } from './src/copy/CatalogCopyProvider';
 export { useCatalogCopy } from './src/copy/useCatalogCopy';
 export { createCatalogCopy } from '@mungini/utils';
 export type { CatalogCopy } from '@mungini/utils';
+export { MoneyCurrencyContext } from './src/attribute-field/MoneyCurrencyContext';
 export { FieldFrame } from './src/attribute-field/FieldFrame';
 export { OptionChip } from './src/attribute-field/OptionChip';
 export { PickerField } from './src/attribute-field/PickerField';

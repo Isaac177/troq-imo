@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { I18nextProvider } from '@mungini/i18n';
 import { NativeThemeRoot } from '@mungini/ui-native';
+import AppPromptSheet from '@/components/app/AppPromptSheet';
 import AppCatalogCopy from '@/components/copy/AppCatalogCopy';
 import AppMediaUrls from '@/components/media/AppMediaUrls';
 import AnimatedSplash from '@/components/splash/AnimatedSplash';
@@ -29,6 +30,7 @@ export default function App() {
               <AppMediaUrls>
                 <AppCatalogCopy>
                   <SessionGate ready={sessionReady} />
+                  {sessionReady ? <AppPromptSheet /> : null}
                 </AppCatalogCopy>
               </AppMediaUrls>
             </NativeThemeRoot>

@@ -78,6 +78,11 @@ export const useFiltersSheet = ({ open, applied, onApply, onClose }: Options) =>
     changePosted: (value: string) => patch({ postedWithin: value === '' ? null : Number(value) }),
     changeBadge: (value: string) => patch({ badge: value === '' ? null : (value as SellerBadge) }),
     changeRegion: (value: string) => patch({ region: value === '' ? null : value }),
+    currencies: [
+      { value: 'CDF', label: 'CDF' },
+      { value: 'USD', label: 'USD' },
+    ],
+    changeCurrency: (value: string) => patch({ currency: value === 'USD' ? 'USD' : 'CDF', priceMin: '', priceMax: '' }),
     changePriceMin: (value: string) => patch({ priceMin: digitsOnly(value) }),
     changePriceMax: (value: string) => patch({ priceMax: digitsOnly(value) }),
     apply: () => {
@@ -94,6 +99,7 @@ export const useFiltersSheet = ({ open, applied, onApply, onClose }: Options) =>
       show: t('show'),
       sort: t('sort'),
       price: t('price'),
+      currency: t('currency'),
       min: t('min'),
       max: t('max'),
       posted: t('postedWithin'),

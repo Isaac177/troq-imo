@@ -162,7 +162,7 @@ pub async fn compute(pool: &PgPool, query: &SearchQuery) -> Result<Arc<FacetResp
             max: price.1,
             step: None,
             unit: None,
-            value_type: "MONEY_CDF".to_string(),
+            value_type: if query.usd { "MONEY_USD" } else { "MONEY_CDF" }.to_string(),
             buckets: price_buckets,
         });
     }

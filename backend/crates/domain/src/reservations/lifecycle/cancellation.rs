@@ -19,6 +19,7 @@ pub struct CancellationSource {
     pub state: String,
     pub version: i32,
     pub total_amount: String,
+    pub currency: String,
     pub contract: Value,
 }
 
@@ -32,7 +33,7 @@ pub fn cancellation_terms(policies: &[PolicyEntry]) -> Result<CancellationTerms>
 
 pub async fn load_source(pool: &PgPool, city: City, reservation_id: &str) -> Result<Option<CancellationSource>> {
     let row = sqlx::query_as::<_, CancellationSource>(
-        r#"SELECT "guestUserId" AS guest_user_id, state, version, "totalAmount"::text AS total_amount,
+        r#"SELECT "guestUserId" AS guest_user_id, state, version, "totalAmount"::text AS total_amount, currency,
                   "contractSnapshot" AS contract
            FROM stay_reservations WHERE id = $1 AND city_id = $2"#,
     )
@@ -65,7 +66,7 @@ pub async fn evaluate_cancellation(kernel: &Kernel, actor: &Actor, reservation_i
     let evaluation = evaluate(terms, deadline, now, paid_minor);
     Ok(CancellationView {
         reservation_id: reservation_id.to_string(),
-        currency: "CDF".into(),
+        currency: source.currency.clone(),
         total: wire_minor(paid_minor),
         deadline,
         evaluated_at: now,

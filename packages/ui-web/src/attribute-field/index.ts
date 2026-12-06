@@ -1,4 +1,5 @@
 export { CatalogCopyProvider } from './CatalogCopyProvider';
+export { MoneyCurrencyContext } from './MoneyCurrencyContext';
 export { useCatalogCopy } from './useCatalogCopy';
 export { AttributeFieldFrame } from './AttributeFieldFrame';
 export { OptionChip } from './OptionChip';

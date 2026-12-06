@@ -35,7 +35,7 @@ pub static SECTIONS: [Section; 28] = [
     },
     Section {
         key: "posts",
-        select: concat!("l.id, ", rn!("A", "l"), " AS \"recordNumber\", COALESCE(NULLIF(listing_title(l, 'en'), ''), NULLIF(listing_title(l, 'fr'), ''), l.id) AS title, l.status, l.listing_type AS \"listingType\", l.price_cdf AS \"priceCdf\", l.published_at AS \"publishedAt\", l.expires_at AS \"expiresAt\", l.created_at AS \"createdAt\", l.deleted_at AS \"deletedAt\""),
+        select: concat!("l.id, ", rn!("A", "l"), " AS \"recordNumber\", COALESCE(NULLIF(listing_title(l, 'en'), ''), NULLIF(listing_title(l, 'fr'), ''), l.id) AS title, l.status, l.listing_type AS \"listingType\", (l.price_cdf / 100.0)::float8 AS \"priceCdf\", (l.price_usd / 100.0)::float8 AS \"priceUsd\", l.published_at AS \"publishedAt\", l.expires_at AS \"expiresAt\", l.created_at AS \"createdAt\", l.deleted_at AS \"deletedAt\""),
         from: "listings l WHERE l.owner_id = $1",
         order: "l.created_at DESC",
     },

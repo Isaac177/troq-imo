@@ -1,6 +1,7 @@
 import { Smartphone } from 'lucide-react';
 import { AmountInput, Button, Drawer, PhoneField, Select, cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
+import PayCurrencySelect from '@/components/billing/PayCurrencySelect';
 import type { TopupPanelView } from '@/hooks/credits/useTopupPanel';
 
 type Props = { panel: TopupPanelView };
@@ -33,6 +34,7 @@ export default function TopupDrawer({ panel }: Props) {
           ))}
         </div>
         <p className={cn('text-label', form.invalid ? textTones.problem : 'text-muted-foreground')}>{form.rangeText}</p>
+        <PayCurrencySelect pay={form.payCurrency} />
         <div className="flex flex-col gap-1 text-label text-muted-foreground">
           {t('topup.providerLabel')}
           <Select options={form.providerOptions} value={form.provider} onValueChange={form.setProvider} placeholder={t('topup.providerPlaceholder')} ariaLabel={t('topup.providerLabel')} />

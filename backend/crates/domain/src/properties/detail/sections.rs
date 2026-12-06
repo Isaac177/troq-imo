@@ -52,7 +52,7 @@ pub static SECTIONS: [Section; 18] = [
     },
     Section {
         key: "posts",
-        select: concat!("l.id, ", rn!("A", "l"), " AS \"recordNumber\", ", title!("l"), " AS title, l.status, l.listing_type AS \"listingType\", l.price_cdf AS \"priceCdf\", l.published_at AS \"publishedAt\", l.expires_at AS \"expiresAt\", l.created_at AS \"createdAt\""),
+        select: concat!("l.id, ", rn!("A", "l"), " AS \"recordNumber\", ", title!("l"), " AS title, l.status, l.listing_type AS \"listingType\", (l.price_cdf / 100.0)::float8 AS \"priceCdf\", (l.price_usd / 100.0)::float8 AS \"priceUsd\", l.published_at AS \"publishedAt\", l.expires_at AS \"expiresAt\", l.created_at AS \"createdAt\""),
         from: "listings l WHERE l.property_id = $1",
         order: "l.created_at DESC",
     },

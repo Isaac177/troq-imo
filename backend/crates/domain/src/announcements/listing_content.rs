@@ -25,6 +25,8 @@ pub struct PriceValues {
     pub model: Option<String>,
     pub cdf: Option<i64>,
     pub max_cdf: Option<i64>,
+    pub usd: Option<i64>,
+    pub max_usd: Option<i64>,
     pub period: Option<String>,
     pub unit: Option<String>,
 }
@@ -88,10 +90,19 @@ pub fn price_values(input: &PriceInput) -> Result<PriceValues> {
     if unit.is_some() && period.as_deref() != Some("PER_UNIT") {
         return Err(field_error("price.unit", "invalid"));
     }
+    let cdf = amount("cdf", input.cdf.as_deref())?;
+    let max_cdf = amount("maxCdf", input.max_cdf.as_deref())?;
+    let usd = amount("usd", input.usd.as_deref())?;
+    let max_usd = amount("maxUsd", input.max_usd.as_deref())?;
+    if (cdf.is_some() || max_cdf.is_some()) && (usd.is_some() || max_usd.is_some()) {
+        return Err(field_error("price.currency", "mixed"));
+    }
     Ok(PriceValues {
         model: Some(model),
-        cdf: amount("cdf", input.cdf.as_deref())?,
-        max_cdf: amount("maxCdf", input.max_cdf.as_deref())?,
+        cdf,
+        max_cdf,
+        usd,
+        max_usd,
         period,
         unit,
     })

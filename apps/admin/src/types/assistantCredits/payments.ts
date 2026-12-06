@@ -1,8 +1,10 @@
-export type PaymentBucket = { count: number; amountCdf: number; credits: number };
-export type ProviderTotal = { provider: string; count: number; amountCdf: number };
+export type PaymentBucket = { count: number; amount: number; credits: number };
+export type ProviderTotal = { provider: string; count: number; amount: number };
 export type AdjustmentBucket = { count: number; credits: number; amountCdf: number };
 
 export type PaymentsSummary = {
+  currency: string;
+  currencies: string[];
   pending: PaymentBucket;
   completed: PaymentBucket;
   failed: PaymentBucket;

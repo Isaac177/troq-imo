@@ -9,6 +9,7 @@ export const guestFilters = {
   noResults: 'No listing matches these filters.',
   sort: 'Sort',
   sortRelevance: 'Best match',
+  currency: 'Currency',
   sortNewest: 'Newest',
   sortPriceAsc: 'Price: low to high',
   sortPriceDesc: 'Price: high to low',

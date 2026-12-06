@@ -14,6 +14,8 @@ export const owner = {
   pendingRequests: 'Pending requests',
   openCases: 'Open cases',
   noOwner: 'You do not manage an owner in this city yet.',
+  payIn: 'Pay in',
+  payInHint: 'Amounts in dollars follow the rate set by the platform when you submit.',
   noOwnerAction: 'Start an application',
   propertiesTitle: 'Properties',
   propertiesSubtitle: 'Every property you can manage.',

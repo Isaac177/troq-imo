@@ -11,13 +11,15 @@ export const priceNeedsMax = (model: ListingPrice['model']): boolean => model ==
 
 export const validatePrice = (price: ListingPrice, rules: CategoryRules): ValidationViolation[] => {
   const found: ValidationViolation[] = [];
+  const amount = price.cdf ?? price.usd ?? null;
+  const maxAmount = price.maxCdf ?? price.maxUsd ?? null;
   if (!rules.priceModels.includes(price.model)) found.push({ code: 'CATEGORY_PRICE_MODEL_NOT_ALLOWED', key: 'price_model' });
   if (price.period !== null && !rules.pricePeriods.includes(price.period)) found.push({ code: 'CATEGORY_PRICE_PERIOD_NOT_ALLOWED', key: 'price_period' });
-  if (priceRequiresAmount(price.model) && (price.cdf === null || price.cdf <= 0)) found.push({ code: 'PRICE_REQUIRED', key: 'price_cdf' });
-  if (price.model === 'NEGOTIABLE' && price.cdf !== null && price.cdf <= 0) found.push({ code: 'PRICE_REQUIRED', key: 'price_cdf' });
+  if (priceRequiresAmount(price.model) && (amount === null || amount <= 0)) found.push({ code: 'PRICE_REQUIRED', key: 'price_cdf' });
+  if (price.model === 'NEGOTIABLE' && amount !== null && amount <= 0) found.push({ code: 'PRICE_REQUIRED', key: 'price_cdf' });
   if (priceNeedsMax(price.model)) {
-    if (price.maxCdf === null || price.maxCdf <= 0) found.push({ code: 'PRICE_REQUIRED', key: 'price_max_cdf' });
-    else if (price.cdf !== null && price.maxCdf < price.cdf) found.push({ code: 'PRICE_RANGE_INVALID', key: 'price_max_cdf' });
+    if (maxAmount === null || maxAmount <= 0) found.push({ code: 'PRICE_REQUIRED', key: 'price_max_cdf' });
+    else if (amount !== null && maxAmount < amount) found.push({ code: 'PRICE_RANGE_INVALID', key: 'price_max_cdf' });
   }
   return found;
 };

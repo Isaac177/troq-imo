@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePayCurrency } from '@mungini/hooks';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime } from '@mungini/utils';
+import { formatCharge, formatDateTime } from '@mungini/utils';
 import { useNamespaceCopy } from '@/hooks/account/useNamespaceCopy';
 import { useAssistantCopy } from '@/hooks/host/assistant/useAssistantCopy';
+import { fetchPublicRates } from '@/services/host/currency.api';
 import { checkCreditPurchase, createCreditPurchase, listCreditPacks, listCreditPurchases } from '@/services/host/credits.api';
 import { hostTimeZone } from '@/utils/host/zone';
 import type { CreditOffers, CreditPurchase } from '@/types/host/credits';
@@ -23,6 +25,8 @@ export const useCreditPurchase = (ownerId: string) => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
+  const fetchRates = useCallback(() => fetchPublicRates(client), [client]);
+  const pay = usePayCurrency({ fetchRates, language });
 
   const lookup = (prefix: string, code: string) => {
     const key = `${prefix}.${code}`;
@@ -34,7 +38,6 @@ export const useCreditPurchase = (ownerId: string) => {
     const text = copy(key);
     return text === key ? copy('error') : text;
   };
-  const money = (value: number) => formatCdf(value, language, 0);
 
   const load = useCallback(async () => {
     const [packs, history] = await Promise.all([listCreditPacks(client, ownerId), listCreditPurchases(client, ownerId, 1, pageSize)]);
@@ -60,7 +63,7 @@ export const useCreditPurchase = (ownerId: string) => {
     setError(null);
     setNotice('');
     try {
-      const result = await createCreditPurchase(client, { ownerId, credits, provider, phone });
+      const result = await createCreditPurchase(client, { ownerId, credits, provider, phone, currency: pay.currency });
       if (result.error) {
         setError(failure(result.error));
         return;
@@ -120,17 +123,19 @@ export const useCreditPurchase = (ownerId: string) => {
     packs: (offers?.packs ?? []).map((pack) => ({
       credits: pack.credits,
       credits_text: pack.credits.toLocaleString('fr-FR'),
-      price: money(pack.amountCdf),
+      price: pay.format(pack.amountCdf),
       tokens: (pack.credits * (offers?.tokensPerCredit ?? 0)).toLocaleString('fr-FR'),
       active: pack.credits === credits,
     })),
     pick: setCredits,
-    total: picked ? money(picked.amountCdf) : '',
+    total: picked ? pay.format(picked.amountCdf) : '',
+    currencyItems: pay.multi ? pay.options.map((value) => ({ value, label: value, active: pay.currency === value })) : [],
+    setCurrency: pay.setCurrency,
     providerItems: providers.map((value) => ({ value, label: lookup('providers', value), active: provider === value })),
     history: purchases.map((row) => ({
       id: row.id,
       credits: row.credits.toLocaleString('fr-FR'),
-      amount: money(row.amountCdf),
+      amount: formatCharge(row.chargedAmount, row.currency, language),
       status: lookup('statuses', row.status),
       provider: lookup('providers', row.provider),
       date: formatDateTime(row.createdAt, hostTimeZone),
@@ -144,6 +149,7 @@ export const useCreditPurchase = (ownerId: string) => {
       tokens: copy('tokensAbout'),
       checkout: copy('checkoutTitle'),
       provider: copy('providerLabel'),
+      payIn: copy('payIn'),
       phone: copy('phoneLabel'),
       help: copy('howItWorks'),
       submit: copy('submit'),

@@ -41,4 +41,5 @@ VALUES
      'kin/offers/seed-omedia-kin-apartment-rent-2.jpg', 'interior-open-plan.jpg', 'image/jpeg', 151452, 'READY', now() - interval '16 days'),
     ('seed-omedia-goma-standalone-room-1', 'seed-offer-goma-standalone-room-pending', 1, TRUE,
      'Furnished room', 'Chambre meublée',
-     'kin/offers/seed-omedia-kin-apartment-rent-1.jpg', 'interior-dining.jpg', 'image/jpeg', 176456, 'READY', now() - interval '2 days');
+     'kin/offers/seed-omedia-kin-apartment-rent-1.jpg', 'interior-dining.jpg', 'image/jpeg', 176456, 'READY', now() - interval '2 days')
+ON CONFLICT DO NOTHING;

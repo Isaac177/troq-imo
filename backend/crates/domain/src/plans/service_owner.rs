@@ -11,6 +11,7 @@ use kernel::permissions::names::{PLANS_PURCHASE, PLANS_READ};
 use serde_json::json;
 
 use super::events;
+use crate::currency_rates::quote;
 use super::messages::{
     PLAN_NOT_AVAILABLE, PLAN_NOT_FOUND, PLAN_OWNER_NOT_ACTIVE, PLAN_OWNER_NOT_FOUND, PLAN_PAYMENT_INVALID_STATUS,
     PLAN_PAYMENT_NOT_FOUND, PLAN_PAYMENT_PENDING_EXISTS, PLAN_VERSION_CONFLICT,
@@ -70,22 +71,27 @@ pub async fn request_payment(
     let city = authorize(kernel, actor, owner_id, PLANS_PURCHASE).await?;
     let payment_ref = validators::payment_ref(&input.payment_ref)?;
     let note = validators::note(input.note)?;
+    let currency = quote::parse(input.currency.as_deref())?;
     let pool = kernel.db.pool();
     let mut tx = pool.begin().await?;
     let plan = query::lock(&mut tx, &input.plan_id).await?.ok_or_else(|| Error::not_found(PLAN_NOT_FOUND))?;
     if plan.is_free || plan.status != ACTIVE {
         return Err(Error::conflict(PLAN_NOT_AVAILABLE));
     }
+    let charge = quote::from_cdf(pool, plan.price_cdf, &currency).await?;
     let id = new_id("payment");
     let number = numbering::issue(&mut tx, NumberScope::PlanPayment, city).await?;
     let inserted = sqlx::query(
-        "INSERT INTO plan_payments (id, city_id, owner_id, plan_id, amount_cdf, status, method, payment_ref, note, requested_by, record_number) VALUES ($1, $2, $3, $4, $5, 'PENDING', 'MANUAL', $6, $7, $8, $9)",
+        "INSERT INTO plan_payments (id, city_id, owner_id, plan_id, amount_cdf, currency, charged_amount, rate_scaled, status, method, payment_ref, note, requested_by, record_number) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'PENDING', 'MANUAL', $9, $10, $11, $12)",
     )
     .bind(&id)
     .bind(city.code())
     .bind(owner_id)
     .bind(&plan.id)
     .bind(plan.price_cdf)
+    .bind(&charge.currency)
+    .bind(charge.amount)
+    .bind(charge.rate_scaled)
     .bind(&payment_ref)
     .bind(note.as_deref())
     .bind(actor.user_id().as_str())
@@ -103,7 +109,7 @@ pub async fn request_payment(
         resource_type: "plan_payment",
         resource_id: &id,
         reason: None,
-        change: json!({ "ownerId": owner_id, "planId": plan.id, "amountCdf": plan.price_cdf }),
+        change: json!({ "ownerId": owner_id, "planId": plan.id, "amountCdf": plan.price_cdf, "currency": charge.currency, "chargedAmount": charge.amount }),
     })
     .await?;
     let row = query_payment::lock(&mut tx, &id).await?.ok_or_else(|| Error::not_found(PLAN_PAYMENT_NOT_FOUND))?;

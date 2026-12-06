@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import type { PriceFieldErrors, PriceModel, PriceModelFormView, PricePeriod } from '@mungini/types';
+import type { PriceCurrency, PriceFieldErrors, PriceModel, PriceModelFormView, PricePeriod } from '@mungini/types';
 import { AmountTextInput } from './AmountTextInput';
 import { FieldFrame } from './FieldFrame';
 import { PickerField } from './PickerField';
@@ -15,19 +15,25 @@ type PriceModelFieldProps = {
 
 export const PriceModelField = ({ view, unitOptions, errors = {}, disabled }: PriceModelFieldProps) => {
   const { copy, modelOptions, periodOptions } = usePriceModelFieldOptions(view.allowedModels, view.allowedPeriods);
+  const currencyOptions = view.currencies.map((code) => ({ value: code, label: code }));
   return (
     <View style={{ gap: 12 }}>
       <FieldFrame label={copy.price.model} error={errors.model} required>
         <PickerField options={modelOptions} value={view.form.model} onChange={(value) => view.setModel(value as PriceModel)} placeholder={copy.choose} accessibilityLabel={copy.price.model} disabled={disabled} invalid={errors.model !== undefined} />
       </FieldFrame>
       {view.showAmount ? (
+        <FieldFrame label={copy.price.currency}>
+          <PickerField options={currencyOptions} value={view.form.currency} onChange={(value) => view.setCurrency(value as PriceCurrency)} placeholder={copy.choose} accessibilityLabel={copy.price.currency} disabled={disabled} />
+        </FieldFrame>
+      ) : null}
+      {view.showAmount ? (
         <FieldFrame label={copy.price.amount} error={errors.cdf} required={view.amountRequired}>
-          <AmountTextInput raw={view.form.cdf} onRaw={view.setCdf} unit="CDF" accessibilityLabel={copy.price.amount} disabled={disabled} invalid={errors.cdf !== undefined} />
+          <AmountTextInput fractionDigits={view.form.currency === 'USD' ? 2 : 0} raw={view.form.cdf} onRaw={view.setCdf} unit={view.form.currency} accessibilityLabel={copy.price.amount} disabled={disabled} invalid={errors.cdf !== undefined} />
         </FieldFrame>
       ) : null}
       {view.showMax ? (
         <FieldFrame label={copy.price.maxAmount} error={errors.maxCdf} required>
-          <AmountTextInput raw={view.form.maxCdf} onRaw={view.setMaxCdf} unit="CDF" accessibilityLabel={copy.price.maxAmount} disabled={disabled} invalid={errors.maxCdf !== undefined} />
+          <AmountTextInput fractionDigits={view.form.currency === 'USD' ? 2 : 0} raw={view.form.maxCdf} onRaw={view.setMaxCdf} unit={view.form.currency} accessibilityLabel={copy.price.maxAmount} disabled={disabled} invalid={errors.maxCdf !== undefined} />
         </FieldFrame>
       ) : null}
       {view.showPeriod ? (

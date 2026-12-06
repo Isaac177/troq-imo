@@ -1,5 +1,5 @@
 import type { ListingPrice } from '@mungini/types';
-import { formatCdf } from '../money';
+import { formatCdf, formatUsd } from '../money';
 import { formatNumber } from '../number';
 import { translateOr, type Translate } from './translate';
 
@@ -9,7 +9,12 @@ type PriceFormatOptions = {
   showPeriod?: boolean;
 };
 
-const amountText = (value: number | null, locale: string): string => (value === null ? '' : formatCdf(value, locale, 0));
+const isUsd = (price: ListingPrice): boolean => (price.usd ?? null) !== null || (price.maxUsd ?? null) !== null;
+
+const amountText = (value: number | null | undefined, locale: string, usd: boolean): string => {
+  if (value === null || value === undefined) return '';
+  return usd ? formatUsd(value, locale) : formatCdf(value, locale, 0);
+};
 
 const periodSuffix = (price: ListingPrice, translate: Translate): string => {
   if (price.period === null || price.period === 'ONE_TIME') return '';
@@ -24,7 +29,9 @@ const withSuffix = (text: string, suffix: string): string => (suffix === '' ? te
 
 export const formatPrice = (price: ListingPrice, { locale, translate, showPeriod = true }: PriceFormatOptions): string => {
   const suffix = showPeriod ? periodSuffix(price, translate) : '';
-  const amount = amountText(price.cdf, locale);
+  const usd = isUsd(price);
+  const base = usd ? (price.usd ?? null) : price.cdf;
+  const amount = amountText(base, locale, usd);
   if (price.model === 'ON_REQUEST') return translate('display.onRequest');
   if (price.model === 'FREE') return translate('display.free');
   if (price.model === 'EXCHANGE') return translate('display.exchange');
@@ -33,7 +40,7 @@ export const formatPrice = (price: ListingPrice, { locale, translate, showPeriod
   if (price.model === 'FIXED') return withSuffix(amount, suffix);
   if (price.model === 'NEGOTIABLE') return withSuffix(translate('display.negotiable', { price: amount }), suffix);
   if (price.model === 'FROM') return withSuffix(translate('display.from', { price: amount }), suffix);
-  const max = amountText(price.maxCdf, locale);
+  const max = amountText(usd ? price.maxUsd : price.maxCdf, locale, usd);
   if (max === '') return withSuffix(translate('display.from', { price: amount }), suffix);
-  return withSuffix(translate('display.range', { min: formatNumber(price.cdf, locale, 0), max }), suffix);
+  return withSuffix(translate('display.range', { min: formatNumber(base, locale, usd && !Number.isInteger(base) ? 2 : 0), max }), suffix);
 };

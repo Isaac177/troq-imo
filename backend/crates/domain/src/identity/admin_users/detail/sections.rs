@@ -46,7 +46,7 @@ pub static SECTIONS: [Section; 35] = [
     },
     Section {
         key: "ownerPosts",
-        select: concat!("l.id, ", rn!("A", "l"), " AS \"recordNumber\", ", title!("l"), " AS title, o.display_name AS \"ownerName\", l.owner_id AS \"ownerId\", l.status, l.price_cdf AS \"priceCdf\", l.created_at AS \"createdAt\""),
+        select: concat!("l.id, ", rn!("A", "l"), " AS \"recordNumber\", ", title!("l"), " AS title, o.display_name AS \"ownerName\", l.owner_id AS \"ownerId\", l.status, (l.price_cdf / 100.0)::float8 AS \"priceCdf\", (l.price_usd / 100.0)::float8 AS \"priceUsd\", l.created_at AS \"createdAt\""),
         from: "listings l JOIN owners o ON o.id = l.owner_id JOIN owner_members m ON m.owner_id = l.owner_id AND m.status = 'ACTIVE' WHERE m.user_id = $1",
         order: "l.created_at DESC",
     },

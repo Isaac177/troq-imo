@@ -2,9 +2,9 @@ import type { ListingFacets } from '@/types/filters/filters';
 
 export type RawParams = Record<string, string | string[] | undefined>;
 
-export const KEPT_ON_CLEAR = ['q', 'sort'];
+export const KEPT_ON_CLEAR = ['q', 'sort', 'currency'];
 
-const BASE_KEYS = ['q', 'sort', 'region', 'type', 'price_min', 'price_max', 'posted_within', 'badge'];
+const BASE_KEYS = ['q', 'sort', 'region', 'type', 'price_min', 'price_max', 'currency', 'posted_within', 'badge'];
 const BASE_FACETS = ['price', 'posted_within', 'badge'];
 
 export const pickFilters = (raw: RawParams): Record<string, string> => {

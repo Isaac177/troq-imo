@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from '@mungini/i18n';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDay, formatNumber } from '@mungini/utils';
+import { formatCdf, formatCharge, formatDay, formatNumber } from '@mungini/utils';
 import { hostTimeZone } from '@/utils/host/zone';
 import { getQuota, listPayments, listPlans } from '@/services/host/plans.api';
 import type { HostPayment, HostPlan, HostPlanCard, HostQuota } from '@/types/host/plans';
@@ -65,7 +65,7 @@ export const useHostPlan = (ownerId: string) => {
     payments: payments.map((payment) => ({
       id: payment.id,
       plan: name({ nameEn: payment.planNameEn, nameFr: payment.planNameFr }),
-      amount: formatCdf(payment.amountCdf, i18n.language, 0),
+      amount: formatCharge(payment.chargedAmount, payment.currency, i18n.language),
       date: formatDay(payment.createdAt, hostTimeZone),
       status: plansCopy(`statuses.${payment.status}`),
     })),

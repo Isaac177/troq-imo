@@ -30,6 +30,14 @@ export const useFilterParams = () => {
       else params.delete(key);
     });
 
+  const setCurrency = (currency: string) =>
+    commit((params) => {
+      if (currency && currency !== 'CDF') params.set('currency', currency);
+      else params.delete('currency');
+      params.delete('price_min');
+      params.delete('price_max');
+    });
+
   const setRange = (minKey: string, maxKey: string, min: string, max: string) =>
     commit((params) => {
       if (min) params.set(minKey, min);
@@ -45,5 +53,5 @@ export const useFilterParams = () => {
 
   const activeCount = [...new URLSearchParams(query).keys()].filter((key) => !KEPT_ON_CLEAR.includes(key) && key !== 'page').length;
 
-  return { pending, read, list, setValue, toggleValue, setRange, clearAll, activeCount };
+  return { pending, read, list, setValue, toggleValue, setCurrency, setRange, clearAll, activeCount };
 };

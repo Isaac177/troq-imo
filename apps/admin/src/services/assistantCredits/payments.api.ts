@@ -9,8 +9,8 @@ const fail = <T>(error: unknown): AssistantCreditsResult<T> => ({ data: null, er
 
 const dates = (filters: PaymentFilters) => ({ ...(filters.from ? { from: filters.from } : {}), ...(filters.to ? { to: filters.to } : {}) });
 
-export const getPaymentsSummary = async (client: SessionClient, filters: PaymentFilters): Promise<AssistantCreditsResult<PaymentsSummary>> => {
-  const response = await extendedApi(client).GET<PaymentsSummary>('/api/admin/agent-credit-purchases/summary', { params: { query: dates(filters) } });
+export const getPaymentsSummary = async (client: SessionClient, filters: PaymentFilters, currency: string): Promise<AssistantCreditsResult<PaymentsSummary>> => {
+  const response = await extendedApi(client).GET<PaymentsSummary>('/api/admin/agent-credit-purchases/summary', { params: { query: { ...dates(filters), currency } } });
   if (response.error || !response.data) return fail(response.error);
   return { data: response.data.data, error: null };
 };

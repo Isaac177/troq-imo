@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { RecordNumber, StatusDot, cn, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime, createNumberFormat } from '@mungini/utils';
+import { formatCharge, formatDateTime, createNumberFormat } from '@mungini/utils';
 import { statusToneFor } from '@mungini/theme/tones';
 import { useAssistantCreditLabels } from '@/hooks/assistantCredits/useAssistantCreditLabels';
 import { listPaymentPurchases } from '@/services/assistantCredits/payments.api';
@@ -52,7 +52,6 @@ export const useCreditPurchases = (filters: PaymentFilters, timezone: string, re
     void load();
   }, [load]);
 
-  const money = (value: number) => formatCdf(value, labels.language, 0);
   const number = createNumberFormat(labels.language === 'fr' ? 'fr-FR' : 'en-US');
 
   const cell = 'py-1.5 whitespace-nowrap';
@@ -72,7 +71,7 @@ export const useCreditPurchases = (filters: PaymentFilters, timezone: string, re
     { key: 'provider', header: t('provider'), hideBelow: 'sm', className: cell, cell: (row) => labels.provider(row.provider) },
     { key: 'phone', header: t('phone'), hideBelow: 'md', className: cell, cell: (row) => <span className="tabular-nums">{row.phone}</span> },
     { key: 'credits', header: t('credits'), align: 'right', className: cell, cell: (row) => <span className="tabular-nums">{number.format(row.credits)}</span> },
-    { key: 'amount', header: t('amount'), align: 'right', hideBelow: 'sm', className: cell, cell: (row) => <span className="tabular-nums">{money(row.amountCdf)}</span> },
+    { key: 'amount', header: t('amount'), align: 'right', hideBelow: 'sm', className: cell, cell: (row) => <span className="tabular-nums">{formatCharge(row.chargedAmount, row.currency, labels.language)}</span> },
     { key: 'status', header: t('status'), className: cell, cell: (row) => <StatusDot tone={statusToneFor(row.status)} label={labels.status(row.status)} /> },
     { key: 'reference', header: t('reference'), hideBelow: 'lg', className: cn(cell, 'max-w-[140px] truncate font-mono text-label'), cell: (row) => row.paymentRef ?? '' },
     { key: 'reason', header: t('reason'), hideBelow: 'lg', className: cn(cell, 'max-w-[160px] truncate text-label text-muted-foreground'), cell: (row) => (row.reason ? labels.reason(row.reason) : '') },
@@ -89,7 +88,7 @@ export const useCreditPurchases = (filters: PaymentFilters, timezone: string, re
       setSelected(purchase);
     },
     close: () => setSelected(null),
-    selectedAmount: selected ? money(selected.amountCdf) : '',
+    selectedAmount: selected ? formatCharge(selected.chargedAmount, selected.currency, labels.language) : '',
     selectedCredits: selected ? number.format(selected.credits) : '',
     requestedAt: selected ? formatDateTime(selected.createdAt, timezone) : '',
     decidedAt: selected?.decidedAt ? formatDateTime(selected.decidedAt, timezone) : '',

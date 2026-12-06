@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { Button, StatusDot, type TableColumn } from '@mungini/ui-web';
 import { useSession } from '@mungini/session';
-import { formatCdf, formatDateTime } from '@mungini/utils';
+import { formatCharge, formatDateTime } from '@mungini/utils';
 import { statusToneFor } from '@mungini/theme/tones';
 import { checkTopup, listTopups } from '@/services/credits/topups.api';
 import { useTopupLabels } from '@/hooks/credits/useTopupLabels';
@@ -75,7 +75,6 @@ export const useCreditTopups = (ownerId: string, timezone: string, reloadKey: nu
     return () => clearInterval(timer);
   }, [ownerId, check]);
 
-  const money = (value: number) => formatCdf(value, labels.language, 0);
 
   const columns: TableColumn<CreditTopup>[] = [
     {
@@ -84,7 +83,7 @@ export const useCreditTopups = (ownerId: string, timezone: string, reloadKey: nu
       align: 'right',
       cell: (row) => (
         <div className="min-w-0">
-          <p className="whitespace-nowrap tabular-nums">{money(row.amount)}</p>
+          <p className="whitespace-nowrap tabular-nums">{formatCharge(row.chargedAmount, row.currency, labels.language)}</p>
           <p className="truncate text-label text-muted-foreground">{row.phoneMasked}</p>
           <div className="text-label sm:hidden"><StatusDot tone={statusToneFor(row.state)} label={labels.state(row.state)} /></div>
         </div>

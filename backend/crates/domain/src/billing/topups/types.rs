@@ -19,6 +19,7 @@ pub struct TopupInput {
     pub amount: i64,
     pub provider: String,
     pub phone: String,
+    pub currency: Option<String>,
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
@@ -44,6 +45,9 @@ pub struct TopupRow {
     pub owner_id: String,
     pub reference: String,
     pub amount: i64,
+    pub currency: String,
+    pub charged_amount: i64,
+    pub rate_scaled: Option<i64>,
     pub provider: String,
     pub phone: String,
     pub state: String,
@@ -59,6 +63,8 @@ pub struct TopupRow {
 pub struct TopupView {
     pub id: String,
     pub amount: i64,
+    pub currency: String,
+    pub charged_amount: i64,
     pub provider: String,
     pub phone_masked: String,
     pub state: String,
@@ -82,6 +88,8 @@ impl From<TopupRow> for TopupView {
         Self {
             id: row.id,
             amount: row.amount,
+            currency: row.currency,
+            charged_amount: row.charged_amount,
             provider: row.provider,
             phone_masked: mask_phone(&row.phone),
             state: row.state,

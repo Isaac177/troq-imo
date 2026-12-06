@@ -34,6 +34,8 @@ struct ContentRow {
     price_model: Option<String>,
     price_cdf: Option<i64>,
     price_max_cdf: Option<i64>,
+    price_usd: Option<i64>,
+    price_max_usd: Option<i64>,
     price_period: String,
     price_unit: Option<String>,
     region_id: Option<String>,
@@ -55,7 +57,7 @@ struct TranslationRow {
 
 pub async fn load_content(conn: &mut PgConnection, target: Target, id: &str) -> Result<ListingContent> {
     let sql = format!(
-        "SELECT category_id, listing_type, source_locale, price_model, price_cdf, price_max_cdf, price_period, price_unit, \
+        "SELECT category_id, listing_type, source_locale, price_model, price_cdf, price_max_cdf, price_usd, price_max_usd, price_period, price_unit, \
          region_id, ST_Y(location::geometry) AS latitude, ST_X(location::geometry) AS longitude, location_precision, hide_address, hide_phone, attributes \
          FROM {} WHERE id = $1",
         target.table()
@@ -76,6 +78,8 @@ pub async fn load_content(conn: &mut PgConnection, target: Target, id: &str) -> 
             model: row.price_model,
             cdf: row.price_cdf,
             max_cdf: row.price_max_cdf,
+            usd: row.price_usd,
+            max_usd: row.price_max_usd,
             period: Some(row.price_period),
             unit: row.price_unit,
         },
@@ -96,15 +100,15 @@ pub async fn write_content(
     contact_mode: Option<&str>,
 ) -> Result<()> {
     let contact = match target {
-        Target::Listing => ", contact_mode = COALESCE($17, contact_mode)",
+        Target::Listing => ", contact_mode = COALESCE($19, contact_mode)",
         Target::Revision => "",
     };
     let sql = format!(
         "UPDATE {} SET category_id = $2, listing_type = $3, source_locale = $4, price_model = $5, price_cdf = $6, \
-         price_max_cdf = $7, price_period = COALESCE($8, price_period), price_unit = $9, region_id = $10, \
-         location = CASE WHEN $11::float8 IS NULL OR $12::float8 IS NULL THEN NULL \
-           ELSE ST_SetSRID(ST_MakePoint($12::float8, $11::float8), 4326)::geography END, \
-         location_precision = $13, attributes = $14, hide_address = $15, hide_phone = $16{contact} WHERE id = $1",
+         price_max_cdf = $7, price_usd = $8, price_max_usd = $9, price_period = COALESCE($10, price_period), price_unit = $11, region_id = $12, \
+         location = CASE WHEN $13::float8 IS NULL OR $14::float8 IS NULL THEN NULL \
+           ELSE ST_SetSRID(ST_MakePoint($14::float8, $13::float8), 4326)::geography END, \
+         location_precision = $15, attributes = $16, hide_address = $17, hide_phone = $18{contact} WHERE id = $1",
         target.table()
     );
     let precision = content
@@ -119,6 +123,8 @@ pub async fn write_content(
         .bind(content.price.model.as_deref())
         .bind(content.price.cdf)
         .bind(content.price.max_cdf)
+        .bind(content.price.usd)
+        .bind(content.price.max_usd)
         .bind(content.price.period.as_deref())
         .bind(content.price.unit.as_deref())
         .bind(content.region_id.as_deref())

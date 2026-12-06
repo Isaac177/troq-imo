@@ -61,6 +61,7 @@ pub struct AgentPurchaseInput {
     pub provider: String,
     pub phone: String,
     pub idempotency_key: Option<String>,
+    pub currency: Option<String>,
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
@@ -95,6 +96,8 @@ pub struct AgentPurchaseRow {
     pub credits: i32,
     pub cdf_per_credit: i32,
     pub amount_cdf: i64,
+    pub currency: String,
+    pub charged_amount: i64,
     pub provider: String,
     pub phone: String,
     pub status: String,
@@ -115,6 +118,8 @@ pub struct AgentPurchaseView {
     pub credits: i32,
     pub cdf_per_credit: i32,
     pub amount_cdf: i64,
+    pub currency: String,
+    pub charged_amount: i64,
     pub provider: String,
     pub phone: String,
     pub status: String,
@@ -135,6 +140,8 @@ impl From<AgentPurchaseRow> for AgentPurchaseView {
             credits: row.credits,
             cdf_per_credit: row.cdf_per_credit,
             amount_cdf: row.amount_cdf,
+            currency: row.currency,
+            charged_amount: row.charged_amount,
             provider: row.provider,
             phone: row.phone,
             status: row.status,

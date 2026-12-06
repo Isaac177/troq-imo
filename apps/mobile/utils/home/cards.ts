@@ -1,4 +1,4 @@
-import { formatCdf, formatNumber } from '@mungini/utils';
+import { formatListingAmount, formatNumber } from '@mungini/utils';
 import type { CategoryBranch, CategoryNode, CategoryOption, HomeCard, HomeCategory, HomeCopy, ListingCard } from '@/types/home/home';
 
 type Attribute = ListingCard['cardAttributes'][number];
@@ -19,8 +19,8 @@ const attributeFact = (language: string) => (attribute: Attribute) => {
 };
 
 export const priceText = (price: ListingCard['price'], language: string, copy: Pick<HomeCopy, 'perMonth' | 'priceOnRequest'>) => {
-  if (price.model === 'ON_REQUEST' || price.cdf === null || price.cdf === undefined) return copy.priceOnRequest;
-  const amount = formatCdf(price.cdf, language, 0);
+  const amount = price.model === 'ON_REQUEST' ? '' : formatListingAmount({ cdf: price.cdf, usd: price.usd }, language);
+  if (amount === '') return copy.priceOnRequest;
   return price.period === 'MONTH' ? `${amount} ${copy.perMonth}` : amount;
 };
 

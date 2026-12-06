@@ -23,6 +23,8 @@ pub fn payment_data(payment: &PaymentRow, owner_user_id: Option<String>, reason_
         "planName": payment.plan_name_en,
         "planNameFr": payment.plan_name_fr,
         "amountCdf": payment.amount_cdf,
+        "currency": payment.currency,
+        "chargedAmount": payment.charged_amount,
         "reasonCode": reason_code,
     })
 }

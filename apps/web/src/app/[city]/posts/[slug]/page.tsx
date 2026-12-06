@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { createServerI18n } from '@mungini/i18n/server';
+import JsonLd from '@/components/seo/JsonLd';
 import PostActions from '@/components/post/PostActions';
 import PostAmenities from '@/components/post/PostAmenities';
 import PostBreadcrumb from '@/components/post/PostBreadcrumb';
@@ -14,6 +15,7 @@ import PostGallery from '@/components/gallery/PostGallery';
 import PostEngagement from '@/components/posts/PostEngagement';
 import PostView from '@/components/posts/PostView';
 import { getListing } from '@/services/guest/listings.server';
+import { postDetailMetadata } from '@/services/seo/detailMetadata.server';
 import { buildPostView } from '@/utils/posts/postView';
 import { cityFromSegment, segmentFromCity } from '@/utils/posts/city';
 import { postIdFromSlug, postSlug } from '@/utils/posts/slug';
@@ -23,21 +25,8 @@ type Props = { params: Promise<{ city: string; slug: string }> };
 const languageOf = async () => ((await cookies()).get('mungini-language')?.value === 'en' ? 'en' : 'fr');
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { city: segment, slug } = await params;
-  const city = cityFromSegment(segment);
-  if (!city) return {};
-  const language = await languageOf();
-  const post = await getListing(city, postIdFromSlug(slug), language);
-  if (!post) return {};
-  const title = post.title;
-  const canonical = `/${segmentFromCity(city)}/posts/${postSlug(post.title, post.id)}`;
-  const image = post.photos.find((photo) => photo.isCover)?.url ?? post.photos[0]?.url;
-  return {
-    title,
-    description: post.description.slice(0, 160),
-    alternates: { canonical },
-    openGraph: { title, description: post.description.slice(0, 160), url: canonical, images: image ? [image] : undefined },
-  };
+  const { city, slug } = await params;
+  return postDetailMetadata(city, slug);
 }
 
 export default async function PostPage({ params }: Props) {
@@ -57,7 +46,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <main className="mx-auto flex w-full max-w-[1280px] flex-col gap-4 px-3 pb-12 pt-2 md:gap-6 md:px-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: view.jsonLd }} />
+      <JsonLd data={view.structuredData} />
       <PostBreadcrumb label={page('breadcrumb')} items={view.crumbs} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-x-8">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">

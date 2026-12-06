@@ -10,7 +10,7 @@ use super::validators::{clean_search, escape_like};
 
 pub const COLUMNS: &str = r#"o.id, o.record_number, o.city_id, o.owner_id, o.property_id, o.status,
     o.category_id, c.path AS category_path, o.listing_type, o.source_locale, o.price_model, o.price_cdf,
-    o.price_max_cdf, o.price_period, o.price_unit, o.region_id, rg.name_en AS region_name_en, rg.name_fr AS region_name_fr,
+    o.price_max_cdf, o.price_usd, o.price_max_usd, o.price_period, o.price_unit, o.region_id, rg.name_en AS region_name_en, rg.name_fr AS region_name_fr,
     ST_Y(o.location::geometry) AS latitude, ST_X(o.location::geometry) AS longitude, o.location_precision, o.hide_address, o.hide_phone,
     o.contact_mode, o.attributes,
     COALESCE((SELECT jsonb_agg(jsonb_build_object('locale', t.locale, 'title', t.title, 'description', t.description, 'origin', t.origin) ORDER BY t.locale)

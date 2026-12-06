@@ -58,6 +58,8 @@ pub struct SearchQuery {
     pub seller: Option<String>,
     pub price_min: Option<i64>,
     pub price_max: Option<i64>,
+    pub usd: bool,
+    pub money_keys: Vec<String>,
     pub posted_within: Option<u32>,
     pub badges: Vec<String>,
     pub terms: Option<Terms>,
@@ -68,6 +70,10 @@ pub struct SearchQuery {
 }
 
 impl SearchQuery {
+    pub fn price_column(&self) -> &'static str {
+        if self.usd { "ls.price_usd" } else { "ls.price_cdf" }
+    }
+
     pub fn signature(&self) -> u64 {
         let mut hasher = std::collections::hash_map::DefaultHasher::new();
         self.lang.hash(&mut hasher);
@@ -76,6 +82,7 @@ impl SearchQuery {
         self.seller.hash(&mut hasher);
         self.price_min.hash(&mut hasher);
         self.price_max.hash(&mut hasher);
+        self.usd.hash(&mut hasher);
         self.posted_within.hash(&mut hasher);
         self.badges.hash(&mut hasher);
         self.terms.hash(&mut hasher);
@@ -99,6 +106,8 @@ pub struct PriceView {
     pub model: String,
     pub cdf: Option<i64>,
     pub max_cdf: Option<i64>,
+    pub usd: Option<f64>,
+    pub max_usd: Option<f64>,
     pub period: String,
     pub unit: Option<String>,
 }

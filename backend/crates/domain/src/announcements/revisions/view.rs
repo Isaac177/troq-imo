@@ -21,6 +21,8 @@ pub struct OfferRevisionRow {
     pub price_model: Option<String>,
     pub price_cdf: Option<i64>,
     pub price_max_cdf: Option<i64>,
+    pub price_usd: Option<i64>,
+    pub price_max_usd: Option<i64>,
     pub price_period: String,
     pub price_unit: Option<String>,
     pub region_id: Option<String>,
@@ -125,6 +127,8 @@ impl OfferRevisionRow {
             model: self.price_model.clone(),
             cdf: cdf_optional(self.price_cdf),
             max_cdf: cdf_optional(self.price_max_cdf),
+            usd: cdf_optional(self.price_usd),
+            max_usd: cdf_optional(self.price_max_usd),
             period: self.price_period.clone(),
             unit: self.price_unit.clone(),
         }

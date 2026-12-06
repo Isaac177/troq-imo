@@ -1,4 +1,4 @@
-export { CDF_CODE, formatCdf } from './src/money';
+export { CDF_CODE, USD_CODE, cdfToMinor, formatCdf, formatCharge, formatListingAmount, formatUsd, minorToCdf } from './src/money';
 export { GROUP_SEPARATOR, createNumberFormat, decimalSeparator, formatNumber } from './src/number';
 export { addDays, compareIsoDay, pad2, parseDisplayDay, parseIsoDay, toIsoDay } from './src/date/dayParts';
 export type { DayParts } from './src/date/dayParts';
@@ -49,6 +49,7 @@ export { childrenOf, findNode, flattenTree, isLeaf, pathTo } from './src/catalog
 export { applyAttributeValue, missingRequiredKeys, toAttributePayload } from './src/catalog/formState';
 export {
   EMPTY_PRICE_FORM,
+  changePriceCurrency,
   changePriceModel,
   changePricePeriod,
   defaultPeriod,
