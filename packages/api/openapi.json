@@ -39703,6 +39703,12 @@
               "string",
               "null"
             ]
+          },
+          "whatsappNotifications": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         },
         "type": "object"
@@ -43768,13 +43774,17 @@
           },
           "role": {
             "type": "string"
+          },
+          "whatsappNotifications": {
+            "type": "boolean"
           }
         },
         "required": [
           "id",
           "role",
           "city",
-          "preferredLanguage"
+          "preferredLanguage",
+          "whatsappNotifications"
         ],
         "type": "object"
       },

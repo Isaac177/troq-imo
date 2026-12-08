@@ -17198,6 +17198,7 @@ export interface components {
             firstName?: string | null;
             lastName?: string | null;
             preferredLanguage?: string | null;
+            whatsappNotifications?: boolean | null;
         };
         PromotionView: {
             capAmount?: string | null;
@@ -18056,6 +18057,7 @@ export interface components {
             phone?: string | null;
             preferredLanguage: string;
             role: string;
+            whatsappNotifications: boolean;
         };
         SessionView: {
             owners: components["schemas"]["SessionOwner"][];
