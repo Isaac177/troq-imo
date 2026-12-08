@@ -50,6 +50,7 @@ services:
         condition: service_healthy
     environment:
       - API_PORT=8080
+      - AUTO_MIGRATE=${AUTO_MIGRATE:-true}
       - GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/firebase-adminsdk.json
     volumes:
       - ./secrets/firebase-adminsdk.json:/run/secrets/firebase-adminsdk.json:ro

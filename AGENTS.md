@@ -91,8 +91,8 @@ Mungini is not allowed to grow new services, apps or databases for a new capabil
 
 - Every schema change is a numbered, forward-only SQL migration in `backend/migrations/`.
 - A rename is `ALTER TABLE ... RENAME` or `ALTER ... RENAME COLUMN`, never DROP plus CREATE. Read generated or drafted SQL before applying and correct a drop-and-create into a rename.
-- Before applying a schema-touching migration to a local dev database, dump that database into a `backups/` folder (gitignored). The owner handles shared and production databases.
-- After a rename migration, verify row counts per renamed table against the pre-migration dump.
+- Never create database dumps or backups. Do not fill `backups/` or any other folder with copies of a database. The owner handles backups for shared and production databases.
+- After a rename migration, check that each renamed table still holds its rows.
 - A migration that touches a table referenced by a view drops and recreates the view in the same migration.
 - Enum changes are additive only (`ADD VALUE`). Never remove or rename an enum value in place.
 - Public URLs are an SEO surface and do not change because of internal renames.
