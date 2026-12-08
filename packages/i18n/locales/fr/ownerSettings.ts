@@ -11,6 +11,8 @@ export const ownerSettings = {
     fr: 'Français',
   },
   accountSaved: 'Compte mis à jour.',
+  whatsappNotifications: 'Notifications WhatsApp',
+  whatsappHint: 'Mises à jour de vos réservations et de votre compte sur WhatsApp. Les codes de connexion sont toujours envoyés.',
   save: 'Enregistrer',
   close: 'Fermer',
   name: 'Nom',

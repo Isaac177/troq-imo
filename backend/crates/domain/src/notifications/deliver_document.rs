@@ -23,6 +23,18 @@ fn failure(error: impl std::fmt::Display) -> kernel::Error {
     kernel::Error::internal(error.to_string())
 }
 
+async fn whatsapp_consented(contacts: Option<&dyn ContactDirectory>, snapshot: &Value) -> Result<bool> {
+    let (Some(directory), Some(user_id)) = (contacts, snapshot.get("guestUserId").and_then(Value::as_str)) else {
+        return Ok(false);
+    };
+    let ids = [user_id.to_string()];
+    Ok(directory
+        .contacts(&ids)
+        .await?
+        .into_iter()
+        .any(|entry| entry.user_id == user_id && entry.whatsapp_notifications))
+}
+
 pub async fn run(kernel: &Kernel, config: &NotificationsConfig, contacts: Option<&dyn ContactDirectory>, delivery: &Delivery) -> Result<&'static str> {
     let kind = delivery
         .payload
@@ -65,14 +77,14 @@ pub async fn run(kernel: &Kernel, config: &NotificationsConfig, contacts: Option
         return Ok("emailed");
     }
     if let Some(phone) = phone_number.as_deref() {
+        if !whatsapp_consented(contacts, &snapshot).await? {
+            return Ok("no consent");
+        }
         let reservation_id = snapshot.get("reservationId").and_then(Value::as_str);
-        let link = format!(
-            "{}/{}{}",
-            config.base_url("guest").trim_end_matches('/'),
-            locale.code(),
-            deep_link("guest", Some("reservation"), reservation_id)
-        );
-        let text = whatsapp::compact(&issued.subject, "", Some(&link));
+        let link = config.public_base("guest").map(|base| {
+            format!("{base}/{}{}", locale.code(), deep_link("guest", Some("reservation"), reservation_id))
+        });
+        let text = whatsapp::compact(&config.product_name, &issued.subject, "", link.as_deref());
         whatsapp::send_message(config, phone, &text).await.map_err(failure)?;
         return Ok("whatsapp");
     }

@@ -9,6 +9,7 @@ pub struct NotificationsConfig {
     pub resend_api_url: String,
     pub email_logo_url: String,
     pub whatsapp_access_token: String,
+    pub app_env: String,
     pub fcm_server_key: String,
     pub fcm_send_endpoint: String,
     pub google_application_credentials: String,
@@ -44,6 +45,7 @@ impl NotificationsConfig {
             resend_api_url: text("RESEND_API_URL", "https://api.resend.com/emails"),
             email_logo_url: text("EMAIL_LOGO_URL", ""),
             whatsapp_access_token: text("WHATSAPP_ACCESS_TOKEN", ""),
+            app_env: text("APP_ENV", "development"),
             fcm_server_key: text("FCM_SERVER_KEY", ""),
             fcm_send_endpoint: text("FCM_SEND_ENDPOINT", "https://fcm.googleapis.com/fcm/send"),
             google_application_credentials: text("GOOGLE_APPLICATION_CREDENTIALS", ""),
@@ -73,6 +75,23 @@ impl NotificationsConfig {
             _ => &self.guest_base_url,
         }
     }
+
+    pub fn is_production(&self) -> bool {
+        self.app_env == "production"
+    }
+
+    pub fn public_base(&self, audience: &str) -> Option<String> {
+        let base = self.base_url(audience).trim_end_matches('/');
+        if self.is_production() && is_local_address(base) {
+            None
+        } else {
+            Some(base.to_string())
+        }
+    }
+}
+
+fn is_local_address(url: &str) -> bool {
+    ["localhost", "127.0.0.1", "[::1]", "0.0.0.0"].iter().any(|host| url.contains(*host))
 }
 
 fn assets_dir() -> PathBuf {

@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Input, Section, Select } from '@mungini/ui-web';
+import { Button, Input, Section, Select, Switch } from '@mungini/ui-web';
 import { useProfileForm } from '@/hooks/account/useProfileForm';
 
 export const ProfileForm = ({ onSaved }: { onSaved?: () => Promise<void> | void }) => {
@@ -24,6 +24,10 @@ export const ProfileForm = ({ onSaved }: { onSaved?: () => Promise<void> | void 
           <Select value={form.language} onValueChange={form.setLanguage} options={form.languageOptions} ariaLabel={form.labels.language} disabled={form.busy || form.languageOptions.length === 0} />
         </label>
         {form.languageError ? <p role="alert" className="text-label text-destructive">{form.labels.languageError}</p> : null}
+        <div className="flex flex-col gap-1">
+          <Switch checked={form.whatsappNotifications} onCheckedChange={form.setWhatsappNotifications} label={form.labels.whatsappNotifications} disabled={form.busy} />
+          <p className="text-label text-muted-foreground">{form.labels.whatsappHint}</p>
+        </div>
         {form.error ? <p role="alert" className="text-label text-destructive">{form.error}</p> : null}
         {form.saved ? <p role="status" className="text-label text-muted-foreground">{form.labels.saved}</p> : null}
         <div>

@@ -54,6 +54,7 @@ export const passwordReset = {
     otpExpired: 'This code has expired. Request a new one.',
     rateLimited: 'Too many attempts. Wait a few minutes and try again.',
     botBlocked: 'We could not verify this request. Wait a moment and try again.',
+    channelUnavailable: 'We could not send the code right now. Try again in a few minutes or use the other method.',
     network: 'Network problem. Check your connection and try again.',
     passwordWeak: 'Use at least 8 characters with a letter and a number.',
     passwordMismatch: 'The two passwords do not match.',

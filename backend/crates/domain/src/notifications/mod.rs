@@ -38,6 +38,8 @@ mod registration_otp;
 mod render;
 mod reservation_events;
 mod types;
+mod whatsapp_copy;
+mod whatsapp_events;
 
 use axum::Router;
 use kernel::KernelState;

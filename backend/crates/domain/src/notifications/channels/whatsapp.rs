@@ -24,15 +24,25 @@ fn shorten(text: &str) -> String {
     format!("{}…", cut.trim_end())
 }
 
-pub fn compact(title: &str, body: &str, link: Option<&str>) -> String {
-    let mut lines = vec![format!("*{}*", title.trim())];
+pub fn recipient(phone: &str) -> String {
+    let digits: String = phone.chars().filter(|c| c.is_ascii_digit()).collect();
+    format!("+{digits}")
+}
+
+pub fn compact(brand: &str, title: &str, body: &str, link: Option<&str>) -> String {
+    let title = title.trim();
+    let mut lines = Vec::new();
+    if !title.is_empty() {
+        lines.push(format!("*{title}*"));
+    }
     let body = shorten(body);
-    if !body.is_empty() && body != title.trim() {
+    if !body.is_empty() && body != title {
         lines.push(body);
     }
     if let Some(link) = link.map(str::trim).filter(|value| !value.is_empty()) {
         lines.push(link.to_string());
     }
+    lines.push(format!("_{}_", brand.trim()));
     lines.join("\n")
 }
 
@@ -48,6 +58,7 @@ pub async fn send_message(config: &NotificationsConfig, to: &str, message: &str)
     if config.whatsapp_access_token.is_empty() {
         bail!("WHATSAPP_ACCESS_TOKEN is empty");
     }
+    let to = recipient(to);
     let response = reqwest::Client::new()
         .post(ENDPOINT)
         .bearer_auth(&config.whatsapp_access_token)
@@ -60,7 +71,7 @@ pub async fn send_message(config: &NotificationsConfig, to: &str, message: &str)
     }
     let body = response.text().await.unwrap_or_default();
     let preview: String = body.chars().take(300).collect();
-    tracing::warn!(to = %mask_phone(to), status = %status, "notifications.whatsapp.request_failed");
+    tracing::warn!(to = %mask_phone(&to), status = %status, "notifications.whatsapp.request_failed");
     bail!("whatsapp provider error: status={status} body={preview}");
 }
 
@@ -82,17 +93,24 @@ mod tests {
     }
 
     #[test]
-    fn compact_message_has_title_body_and_link() {
-        let text = compact("Title", "Body text", Some(" https://x.example "));
-        assert_eq!(text, "*Title*\nBody text\nhttps://x.example");
-        assert_eq!(compact("Same", "Same", None), "*Same*");
+    fn compact_message_has_title_body_link_and_signature() {
+        let text = compact("Mungini", "Title", "Body text", Some(" https://x.example "));
+        assert_eq!(text, "*Title*\nBody text\nhttps://x.example\n_Mungini_");
+        assert_eq!(compact("Mungini", "Same", "Same", None), "*Same*\n_Mungini_");
+        assert_eq!(compact("Mungini", "", "Your code is *123456*.", None), "Your code is *123456*.\n_Mungini_");
     }
 
     #[test]
     fn long_bodies_are_cut_with_an_ellipsis() {
-        let text = compact("T", &"word ".repeat(100), None);
-        assert!(text.ends_with('…'));
-        assert!(text.chars().count() < MAX_BODY_CHARS + 10);
+        let text = compact("Mungini", "T", &"word ".repeat(100), None);
+        assert!(text.contains('…'));
+        assert!(text.chars().count() < MAX_BODY_CHARS + 40);
+    }
+
+    #[test]
+    fn recipients_are_normalised_to_e164() {
+        assert_eq!(recipient("+243 811 111 111"), "+243811111111");
+        assert_eq!(recipient("243811111111"), "+243811111111");
     }
 
     #[test]

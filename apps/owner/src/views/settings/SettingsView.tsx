@@ -1,6 +1,6 @@
 import { cn } from '@mungini/ui-web';
 import { textTones } from '@mungini/theme/tones';
-import { Button, Dialog, Input, Section, Select } from '@mungini/ui-web';
+import { Button, Dialog, Input, Section, Select, Switch } from '@mungini/ui-web';
 import { useOwnerSettings } from '@/hooks/settings/useOwnerSettings';
 import { ProfileImagesSection } from '@/components/settings/ProfileImagesSection';
 import { AccountSecuritySection } from '@/components/settings/AccountSecuritySection';
@@ -75,6 +75,10 @@ export default function SettingsView() {
             {view.labels.preferredLanguage}
             <Select options={view.languageOptions} value={view.preferredLanguage} onValueChange={view.setPreferredLanguage} ariaLabel={view.labels.preferredLanguage} />
           </label>
+          <div className="flex flex-col gap-1">
+            <Switch checked={view.whatsappNotifications} onCheckedChange={view.setWhatsappNotifications} label={view.labels.whatsappNotifications} disabled={view.accountBusy} />
+            <p className="text-label text-muted-foreground">{view.labels.whatsappHint}</p>
+          </div>
         </div>
       </Dialog>
     </div>

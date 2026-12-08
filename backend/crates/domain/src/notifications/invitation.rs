@@ -36,7 +36,7 @@ pub async fn deliver(kernel: &Kernel, config: &NotificationsConfig, delivery: &D
     let city = kernel::City::from_code(&delivery.city)?;
     let body_en = template.body_en.replace("{owner}", &owner).replace("{city}", city.name());
     let body_fr = template.body_fr.replace("{owner}", &owner).replace("{city}", city.name());
-    let url = format!("{}/account", config.guest_base_url.trim_end_matches('/'));
+    let url = config.public_base("guest").map(|base| format!("{base}/account"));
     let logo = config.logo_url();
     let mail = NotificationMail {
         brand: &config.product_name,
@@ -45,7 +45,7 @@ pub async fn deliver(kernel: &Kernel, config: &NotificationsConfig, delivery: &D
         title_en: template.title_en,
         body_fr: &body_fr,
         body_en: &body_en,
-        action_url: Some(&url),
+        action_url: url.as_deref(),
     };
     let text = mail.text();
     let subject = mail.subject();

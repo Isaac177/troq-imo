@@ -16,6 +16,7 @@ pub struct SessionUser {
     pub role: String,
     pub city: String,
     pub preferred_language: String,
+    pub whatsapp_notifications: bool,
     pub avatar_url: Option<String>,
 }
 
@@ -45,7 +46,7 @@ pub struct SessionView {
     pub owners: Vec<SessionOwner>,
 }
 
-type AccountRow = (String, Option<String>, Option<String>, Option<String>, Option<String>, Option<String>, String);
+type AccountRow = (String, Option<String>, Option<String>, Option<String>, Option<String>, Option<String>, String, bool);
 
 fn scope_view(scope: &Scope) -> (String, Option<String>) {
     match scope {
@@ -66,13 +67,13 @@ fn owner_for(scope: &Scope, property_owners: &std::collections::HashMap<String, 
 
 pub async fn session_view(pool: &PgPool, actor: &Actor) -> Result<SessionView> {
     let row = sqlx::query_as::<_, AccountRow>(
-        "SELECT id, first_name, last_name, email, phone, role, preferred_language FROM identity_users WHERE id = $1 AND status = 'ACTIVE'",
+        "SELECT id, first_name, last_name, email, phone, role, preferred_language, whatsapp_notifications FROM identity_users WHERE id = $1 AND status = 'ACTIVE'",
     )
     .bind(actor.user_id().as_str())
     .fetch_optional(pool)
     .await?
     .ok_or_else(|| Error::unauthorized(codes::AUTH_REQUIRED))?;
-    let (id, first_name, last_name, email, phone, role, preferred_language) = row;
+    let (id, first_name, last_name, email, phone, role, preferred_language, whatsapp_notifications) = row;
     let owners = sqlx::query_as::<_, (String, String, bool)>(
         "SELECT h.id, h.display_name, m.is_primary FROM owner_members m JOIN owners h ON h.id = m.owner_id WHERE m.user_id = $1 AND m.status = 'ACTIVE' AND h.status = 'ACTIVE' ORDER BY h.display_name, h.id",
     )
@@ -116,6 +117,7 @@ pub async fn session_view(pool: &PgPool, actor: &Actor) -> Result<SessionView> {
             role: role.unwrap_or_else(|| "guest".into()),
             city: actor.city.code().to_string(),
             preferred_language,
+            whatsapp_notifications,
             avatar_url: None,
         },
         permissions,

@@ -19,6 +19,8 @@ const failure = (code: string, channel: ResetChannel): ResetErrorKey => {
       return 'passwordWeak';
     case 'PASSWORD_RESET_INVALID':
       return 'resetInvalid';
+    case 'REGISTRATION_OTP_CHANNEL_UNAVAILABLE':
+      return 'channelUnavailable';
     case 'NETWORK_ERROR':
       return 'network';
     default:

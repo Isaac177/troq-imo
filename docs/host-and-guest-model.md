@@ -7,7 +7,7 @@ Defaults accepted by the owner: D1 (separate identity, no shared database) and D
 - Table `identity_users`: `id`, `home_city_id`, `status` (`ACTIVE` or `SUSPENDED`), `revoked_before`, `created_at`. It is a minimal access record. Profile fields (name, phone, email, language) are not defined yet.
 - Tokens carry `sub`, `role` (`Guest`, `Host` or `Staff`), optional `authCity` and `cityAccessMode`, `iat` and `exp`. A token issued before `revoked_before` is rejected as a revoked session.
 - A user whose `authCity` differs from the requested city gets view-only access there: reads work, writes fail with `CITY_VIEW_ONLY`.
-- Login by one-time code. `AUTH_OTP_CHANNEL` defaults to email; the WhatsApp code is kept for later. User creation, OTP and sessions are not implemented in Mungini yet (ledger B1).
+- Login by one-time code, sent by email or WhatsApp as the client chooses. User creation, OTP and sessions are not implemented in Mungini yet (ledger B1).
 - Role split: the role is coarse (who you are), permissions are fine (what you may do).
 
 ## Hosts

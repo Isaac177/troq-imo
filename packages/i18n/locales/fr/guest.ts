@@ -16,6 +16,8 @@ export const guest = {
   profileSaving: 'Enregistrement...',
   profileSaved: 'Profil mis à jour.',
   profileSaveError: 'Impossible de mettre à jour votre profil. Réessayez.',
+  profileWhatsappNotifications: 'Notifications WhatsApp',
+  profileWhatsappHint: 'Mises à jour de vos réservations et de votre compte sur WhatsApp. Les codes de connexion sont toujours envoyés.',
   profileNameRequired: 'Saisissez un nom au lieu de le supprimer.',
   profileNameTooLong: 'Les noms ne doivent pas dépasser 80 caractères.',
   email: 'E-mail',

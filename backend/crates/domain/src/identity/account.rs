@@ -179,6 +179,7 @@ pub struct UpdateProfileInput {
     pub first_name: Option<String>,
     pub last_name: Option<String>,
     pub preferred_language: Option<String>,
+    pub whatsapp_notifications: Option<bool>,
 }
 
 pub async fn update_profile(
@@ -194,12 +195,13 @@ pub async fn update_profile(
         .map(ProfileLanguage::parse)
         .transpose()?;
     let updated = sqlx::query(
-        "UPDATE identity_users SET first_name = COALESCE($2, first_name), last_name = COALESCE($3, last_name), preferred_language = COALESCE($4, preferred_language) WHERE id = $1 AND status = 'ACTIVE'",
+        "UPDATE identity_users SET first_name = COALESCE($2, first_name), last_name = COALESCE($3, last_name), preferred_language = COALESCE($4, preferred_language), whatsapp_notifications = COALESCE($5, whatsapp_notifications) WHERE id = $1 AND status = 'ACTIVE'",
     )
     .bind(user_id)
     .bind(first_name)
     .bind(last_name)
     .bind(language.map(ProfileLanguage::as_str))
+    .bind(input.whatsapp_notifications)
     .execute(pool)
     .await?;
     if updated.rows_affected() == 0 {

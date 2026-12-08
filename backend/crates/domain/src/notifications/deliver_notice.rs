@@ -22,7 +22,7 @@ pub fn action_url(config: &NotificationsConfig, audience: &str, deep_link: &str)
     if !deep_link.starts_with('/') || deep_link.starts_with("//") {
         return None;
     }
-    Some(format!("{}{}", config.base_url(audience).trim_end_matches('/'), deep_link))
+    config.public_base(audience).map(|base| format!("{base}{deep_link}"))
 }
 
 pub async fn still_wanted(pool: &PgPool, delivery: &Delivery, medium: Medium) -> Result<bool> {
@@ -96,6 +96,41 @@ pub async fn run_email(
     };
     email::send(config, &contact.email, &mail.subject(), &mail.text(), Some(&mail.html()), &[]).await.map_err(failure)?;
     Ok("emailed")
+}
+
+pub async fn run_whatsapp(
+    config: &NotificationsConfig,
+    delivery: &Delivery,
+    contacts: Option<&dyn ContactDirectory>,
+) -> Result<&'static str> {
+    let Some(user_id) = delivery.user_id.clone() else {
+        return Ok("no user");
+    };
+    let Some(directory) = contacts else {
+        return Ok("no contact directory");
+    };
+    let Some(contact) = directory
+        .contacts(std::slice::from_ref(&user_id))
+        .await?
+        .into_iter()
+        .find(|found| found.user_id == user_id)
+    else {
+        return Ok("no contact");
+    };
+    if !contact.whatsapp_notifications {
+        return Ok("no consent");
+    }
+    if !whatsapp::has_phone(&contact.phone) {
+        return Ok("no contact");
+    }
+    let payload = &delivery.payload;
+    let language = contact.language.as_str();
+    let title = pick(language, text(payload, "titleEn"), text(payload, "titleFr"));
+    let body = pick(language, text(payload, "bodyEn"), text(payload, "bodyFr"));
+    let link = action_url(config, text(payload, "audience"), text(payload, "deepLink"));
+    let message = whatsapp::compact(&config.product_name, title, body, link.as_deref());
+    whatsapp::send_message(config, &contact.phone, &message).await.map_err(failure)?;
+    Ok("whatsapp")
 }
 
 #[cfg(test)]

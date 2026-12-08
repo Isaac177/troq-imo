@@ -21,17 +21,18 @@ impl ContactDirectory for IdentityContacts {
             if user_ids.is_empty() {
                 return Ok(Vec::new());
             }
-            let rows = sqlx::query_as::<_, (String, Option<String>, Option<String>, String)>(
-                "SELECT id, email, phone, preferred_language FROM identity_users WHERE id = ANY($1) AND status = 'ACTIVE' ORDER BY id",
+            let rows = sqlx::query_as::<_, (String, Option<String>, Option<String>, String, bool)>(
+                "SELECT id, email, phone, preferred_language, whatsapp_notifications FROM identity_users WHERE id = ANY($1) AND status = 'ACTIVE' ORDER BY id",
             )
             .bind(user_ids)
             .fetch_all(&self.pool)
             .await?;
-            Ok(rows.into_iter().map(|(user_id, email, phone, language)| Contact {
+            Ok(rows.into_iter().map(|(user_id, email, phone, language, whatsapp_notifications)| Contact {
                 user_id,
                 email: email.unwrap_or_default(),
                 phone: phone.unwrap_or_default(),
                 language,
+                whatsapp_notifications,
             }).collect())
         })
     }

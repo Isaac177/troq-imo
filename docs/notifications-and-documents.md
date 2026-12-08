@@ -18,7 +18,7 @@ Sources: `backend/crates/domain/src/notifications`, migration `00009_notificatio
 | In-app | always written for an event the user has not switched off |
 | Push | Firebase (`FCM_SERVER_KEY`), device tokens in `fcm_tokens` (`ANDROID`, `IOS`, `WEB`, `DESKTOP`), attempts logged |
 | Email | sent through Resend (`RESEND_API_KEY`, `RESEND_API_URL`) from `EMAIL_FROM` with the Mungini logo (`EMAIL_LOGO_URL`, default `{GUEST_BASE_URL}/brand/mungini-logo.png`); skipped with a warning when no key is set |
-| WhatsApp | code present, but the delivery loop skips it as unsupported |
+| WhatsApp | sent through the WaSender API (`WHATSAPP_ACCESS_TOKEN`) to the user's verified phone. Notices use a short bold title, the body, the link and an `_Mungini_` signature, and only for the transactional events listed in `notifications/whatsapp_events.rs` (no chat or offer messages). Auth codes (registration, password reset, password changed) use short copy in `whatsapp_copy.rs`. Documents send the link only. Links are omitted when the base URL is local and `APP_ENV=production` |
 | Document | issues a PDF (below) |
 
 Preferences: per user and per event (`notification_event_preferences`: `in_app`, `push`, `email`). Without a stored choice the default is in-app on, push on, and email on only for events marked so in the catalog. A more specific key (event) beats a `category:` key.

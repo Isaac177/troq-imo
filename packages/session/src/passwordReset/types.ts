@@ -12,6 +12,7 @@ export type ResetErrorKey =
   | 'otpExpired'
   | 'rateLimited'
   | 'botBlocked'
+  | 'channelUnavailable'
   | 'network'
   | 'passwordWeak'
   | 'passwordMismatch'

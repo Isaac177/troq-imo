@@ -3,6 +3,9 @@ use kernel::{Error, Result};
 
 use super::channels::{email, whatsapp};
 use super::config::NotificationsConfig;
+use super::copy::{Template, REGISTRATION_OTP};
+use super::render::pick;
+use super::whatsapp_copy::REGISTRATION_OTP_WHATSAPP;
 
 const CHANNEL_UNAVAILABLE: ErrorCode = ErrorCode::new("REGISTRATION_OTP_CHANNEL_UNAVAILABLE");
 
@@ -10,6 +13,13 @@ const CHANNEL_UNAVAILABLE: ErrorCode = ErrorCode::new("REGISTRATION_OTP_CHANNEL_
 pub enum RegistrationChannel {
     Email,
     Whatsapp,
+}
+
+pub(super) fn template_for(channel: RegistrationChannel, email: &'static Template, whatsapp: &'static Template) -> &'static Template {
+    match channel {
+        RegistrationChannel::Email => email,
+        RegistrationChannel::Whatsapp => whatsapp,
+    }
 }
 
 pub(super) async fn deliver(
@@ -24,7 +34,7 @@ pub(super) async fn deliver(
         match channel {
             RegistrationChannel::Email => {
                 if config.resend_api_key.is_empty() {
-                    if std::env::var("APP_ENV").as_deref() == Ok("production") {
+                    if config.is_production() {
                         tracing::error!(channel = "email", "OTP email provider is not configured");
                         return Err(Error::conflict(CHANNEL_UNAVAILABLE));
                     }
@@ -37,11 +47,12 @@ pub(super) async fn deliver(
                 })
             }
             RegistrationChannel::Whatsapp => {
-                if config.whatsapp_access_token.is_empty() && std::env::var("APP_ENV").as_deref() != Ok("production") {
+                if config.whatsapp_access_token.is_empty() && !config.is_production() {
                     tracing::warn!(destination = %destination, code = %code, "WhatsApp provider not configured, OTP logged for local testing");
                     return Ok(());
                 }
-                whatsapp::send_message(config, destination, body).await.map_err(|error| {
+                let message = whatsapp::compact(&config.product_name, "", body, None);
+                whatsapp::send_message(config, destination, &message).await.map_err(|error| {
                     tracing::error!(channel = "whatsapp", %error, "OTP delivery failed");
                     Error::conflict(CHANNEL_UNAVAILABLE)
                 })
@@ -62,8 +73,8 @@ pub async fn send_registration_otp(
     language: &str,
     code: &str,
 ) -> Result<()> {
-    let template = &super::copy::REGISTRATION_OTP;
-    let subject = super::render::pick(language, template.title_en, template.title_fr);
-    let body = super::render::pick(language, template.body_en, template.body_fr).replace("{code}", code);
+    let template = template_for(channel, &REGISTRATION_OTP, &REGISTRATION_OTP_WHATSAPP);
+    let subject = pick(language, template.title_en, template.title_fr);
+    let body = pick(language, template.body_en, template.body_fr).replace("{code}", code);
     deliver(config, channel, destination, subject, &body, code).await
 }

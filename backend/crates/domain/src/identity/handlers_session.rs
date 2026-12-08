@@ -22,6 +22,7 @@ pub struct ProfileInput {
     pub first_name: Option<String>,
     pub last_name: Option<String>,
     pub preferred_language: Option<String>,
+    pub whatsapp_notifications: Option<bool>,
 }
 
 #[utoipa::path(
@@ -70,6 +71,7 @@ where S: KernelState + Clone + Send + Sync + 'static {
             first_name: input.first_name,
             last_name: input.last_name,
             preferred_language: input.preferred_language,
+            whatsapp_notifications: input.whatsapp_notifications,
         },
     )
     .await?;

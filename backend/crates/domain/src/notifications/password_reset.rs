@@ -1,7 +1,10 @@
 use kernel::Result;
 
 use super::config::NotificationsConfig;
-use super::registration_otp::{deliver, RegistrationChannel};
+use super::copy::{PASSWORD_CHANGED, PASSWORD_RESET_OTP};
+use super::registration_otp::{deliver, template_for, RegistrationChannel};
+use super::render::pick;
+use super::whatsapp_copy::{PASSWORD_CHANGED_WHATSAPP, PASSWORD_RESET_OTP_WHATSAPP};
 
 pub async fn send_password_reset_otp(
     config: &NotificationsConfig,
@@ -10,9 +13,9 @@ pub async fn send_password_reset_otp(
     language: &str,
     code: &str,
 ) -> Result<()> {
-    let template = &super::copy::PASSWORD_RESET_OTP;
-    let subject = super::render::pick(language, template.title_en, template.title_fr);
-    let body = super::render::pick(language, template.body_en, template.body_fr).replace("{code}", code);
+    let template = template_for(channel, &PASSWORD_RESET_OTP, &PASSWORD_RESET_OTP_WHATSAPP);
+    let subject = pick(language, template.title_en, template.title_fr);
+    let body = pick(language, template.body_en, template.body_fr).replace("{code}", code);
     deliver(config, channel, destination, subject, &body, code).await
 }
 
@@ -22,8 +25,8 @@ pub async fn send_password_changed(
     destination: &str,
     language: &str,
 ) -> Result<()> {
-    let template = &super::copy::PASSWORD_CHANGED;
-    let subject = super::render::pick(language, template.title_en, template.title_fr);
-    let body = super::render::pick(language, template.body_en, template.body_fr);
+    let template = template_for(channel, &PASSWORD_CHANGED, &PASSWORD_CHANGED_WHATSAPP);
+    let subject = pick(language, template.title_en, template.title_fr);
+    let body = pick(language, template.body_en, template.body_fr);
     deliver(config, channel, destination, subject, body, "").await
 }

@@ -13,6 +13,7 @@ export const useProfileForm = (onSaved?: () => Promise<void> | void) => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [language, setLanguage] = useState('');
+  const [whatsappNotifications, setWhatsappNotifications] = useState(true);
   const [languages, setLanguages] = useState<string[]>([]);
   const [languageError, setLanguageError] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -23,7 +24,8 @@ export const useProfileForm = (onSaved?: () => Promise<void> | void) => {
     setFirstName(session?.user.firstName ?? '');
     setLastName(session?.user.lastName ?? '');
     setLanguage(session?.user.preferredLanguage ?? '');
-  }, [session?.user.id, session?.user.firstName, session?.user.lastName, session?.user.preferredLanguage]);
+    setWhatsappNotifications(session?.user.whatsappNotifications ?? true);
+  }, [session?.user.id, session?.user.firstName, session?.user.lastName, session?.user.preferredLanguage, session?.user.whatsappNotifications]);
 
   useEffect(() => {
     let active = true;
@@ -52,7 +54,7 @@ export const useProfileForm = (onSaved?: () => Promise<void> | void) => {
     setBusy(true);
     try {
       const preferredLanguage = languages.includes(language) ? language : undefined;
-      await updateProfile(client, { firstName: first || undefined, lastName: last || undefined, preferredLanguage });
+      await updateProfile(client, { firstName: first || undefined, lastName: last || undefined, preferredLanguage, whatsappNotifications });
       await reload();
       await onSaved?.();
       if (preferredLanguage) {
@@ -71,6 +73,7 @@ export const useProfileForm = (onSaved?: () => Promise<void> | void) => {
 
   return {
     firstName, lastName, language, setLanguage, busy, error, saved, save, languageError,
+    whatsappNotifications, setWhatsappNotifications,
     languageOptions: languages.map((code) => ({ value: code, label: t(`languages.${code}`) })),
     changeFirstName: (event: ChangeEvent<HTMLInputElement>) => setFirstName(event.target.value),
     changeLastName: (event: ChangeEvent<HTMLInputElement>) => setLastName(event.target.value),
@@ -78,6 +81,7 @@ export const useProfileForm = (onSaved?: () => Promise<void> | void) => {
       title: t('profile'), firstName: t('firstName'), lastName: t('lastName'),
       save: t('profileSave'), saving: t('profileSaving'), saved: t('profileSaved'),
       language: t('language'), languageError: t('profileLanguagesError'),
+      whatsappNotifications: t('profileWhatsappNotifications'), whatsappHint: t('profileWhatsappHint'),
     },
   };
 };

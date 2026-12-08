@@ -60,6 +60,7 @@ export const passwordReset = {
     passwordWeak: 'Utilisez au moins 8 caractères avec une lettre et un chiffre.',
     passwordMismatch: 'Les deux mots de passe ne correspondent pas.',
     resetInvalid: 'Cette session de réinitialisation a expiré. Recommencez.',
+    channelUnavailable: "Impossible d'envoyer le code pour le moment. Réessayez dans quelques minutes ou utilisez l'autre méthode.",
     generic: 'Une erreur est survenue. Réessayez.',
   },
 } satisfies PasswordResetLocale;

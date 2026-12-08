@@ -98,7 +98,7 @@ Cross-cutting files in `stay-service` (`audit.rs`, `outbox.rs`, `outbox_enrich.r
 
 - Plain HTTP with axum 0.7. Routes are grouped by audience: `/api/public`, `/api/guest`, `/api/owner`, `/api/admin`.
 - OpenAPI generated from the handlers. `packages/api` is generated from it and committed.
-- Auth: the `identity` module issues tokens, the kernel extractor verifies them. Keep the `AUTH_OTP_CHANNEL` switch (email until WhatsApp is paid) and the WhatsApp code.
+- Auth: the `identity` module issues tokens, the kernel extractor verifies them. The one-time code channel (email or WhatsApp) is chosen by the client; the server has no channel switch.
 - No NATS in the first version. If an external consumer ever needs events, add a publisher in `jobs` that reads the same outbox.
 
 ### What is deliberately dropped

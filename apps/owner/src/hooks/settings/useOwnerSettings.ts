@@ -13,6 +13,7 @@ export const useOwnerSettings = () => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [preferredLanguage, setPreferredLanguage] = useState('en');
+  const [whatsappNotifications, setWhatsappNotifications] = useState(true);
   const [accountBusy, setAccountBusy] = useState(false);
   const [accountError, setAccountError] = useState<string | null>(null);
 
@@ -31,6 +32,7 @@ export const useOwnerSettings = () => {
     setFirstName(user?.firstName ?? '');
     setLastName(user?.lastName ?? '');
     setPreferredLanguage(user?.preferredLanguage ?? 'en');
+    setWhatsappNotifications(user?.whatsappNotifications ?? true);
     setAccountError(null);
     setEditOpen(true);
   };
@@ -38,7 +40,7 @@ export const useOwnerSettings = () => {
   const saveAccount = async () => {
     setAccountBusy(true);
     setAccountError(null);
-    const result = await updateProfile(client, { firstName, lastName, preferredLanguage });
+    const result = await updateProfile(client, { firstName, lastName, preferredLanguage, whatsappNotifications });
     setAccountBusy(false);
     if (result.error) {
       setAccountError(translate('error'));
@@ -58,7 +60,7 @@ export const useOwnerSettings = () => {
       phone: user?.phone || '—',
       city: cityName,
     },
-    editOpen, setEditOpen, openAccount, firstName, setFirstName, lastName, setLastName, preferredLanguage, setPreferredLanguage, accountBusy, accountError, saveAccount,
+    editOpen, setEditOpen, openAccount, firstName, setFirstName, lastName, setLastName, preferredLanguage, setPreferredLanguage, whatsappNotifications, setWhatsappNotifications, accountBusy, accountError, saveAccount,
     languageOptions: [
       { value: 'en', label: translate('languages.en') },
       { value: 'fr', label: translate('languages.fr') },
@@ -80,6 +82,8 @@ export const useOwnerSettings = () => {
       city: translate('city'),
       notifications: translate('notifications'),
       notificationsHint: translate('notificationsHint'),
+      whatsappNotifications: translate('whatsappNotifications'),
+      whatsappHint: translate('whatsappHint'),
     },
   };
 };

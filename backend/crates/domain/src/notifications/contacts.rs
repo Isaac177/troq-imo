@@ -7,6 +7,7 @@ pub struct Contact {
     pub email: String,
     pub phone: String,
     pub language: String,
+    pub whatsapp_notifications: bool,
 }
 
 pub trait ContactDirectory: Send + Sync {

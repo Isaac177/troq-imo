@@ -30,7 +30,8 @@ async fn process(
             None => Ok(Some("no contact directory")),
         },
         Some(Channel::Document) => deliver_document::run(kernel, config, contacts, delivery).await.map(Some),
-        Some(Channel::Whatsapp) | None => Ok(Some("unsupported channel")),
+        Some(Channel::Whatsapp) => deliver_notice::run_whatsapp(config, delivery, contacts).await.map(Some),
+        None => Ok(Some("unsupported channel")),
     }
 }
 
@@ -40,7 +41,7 @@ pub async fn deliver_pending(
     contacts: Option<&dyn ContactDirectory>,
     limit: usize,
 ) -> Result<usize> {
-    let channels = vec![Channel::Push.as_str(), Channel::Document.as_str(), Channel::Email.as_str()];
+    let channels = vec![Channel::Push.as_str(), Channel::Document.as_str(), Channel::Email.as_str(), Channel::Whatsapp.as_str()];
     let mut handled = 0;
     while handled < limit {
         let mut tx = kernel.db.pool().begin().await?;

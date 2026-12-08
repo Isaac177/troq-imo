@@ -11,6 +11,7 @@ use super::notice::Notice;
 use super::prefs;
 use super::recipients;
 use super::render::fill;
+use super::whatsapp_events;
 
 pub struct EventContext<'a> {
     pub event_id: &'a str,
@@ -78,7 +79,8 @@ pub async fn send(conn: &mut PgConnection, ctx: &EventContext<'_>, notice: Notic
         };
         delivered += 1;
         let payload = json!({ "titleEn": title_en, "titleFr": title_fr, "bodyEn": body_en, "bodyFr": body_fr, "audience": def.audience, "deepLink": link });
-        for (wanted, channel) in [(chosen.push, Channel::Push), (chosen.email, Channel::Email)] {
+        let whatsapp = chosen.in_app && whatsapp_events::wanted(def.key);
+        for (wanted, channel) in [(chosen.push, Channel::Push), (chosen.email, Channel::Email), (whatsapp, Channel::Whatsapp)] {
             if wanted {
                 let key = format!("{}:{}:{user_id}:{}", ctx.event_id, channel.as_str(), def.key);
                 let delivery = NewDelivery {
