@@ -72,4 +72,5 @@ Build backend gaps first (image columns, SEO fields, missing endpoints), regener
 ## Other open items
 - Every new feature, including each admin catalog screen, follows `MUNGINI_AGENTIC_PROPERTY_PLAN.md` for assistant entry points and `MUNGINI_AGENT_RULES.md`.
 - Mobile app slice (deferred by the owner).
+- WhatsApp notifications: sender, per-user switch (migration 00151) and auth code copy are built and read-checked. Not sent live yet; needs `JOBS_ENABLED=true` in production for notices, and a provider rate limit check.
 - Browser checks not done: admin decisions, owner live revision edit and submit, French screens, web contact actions.

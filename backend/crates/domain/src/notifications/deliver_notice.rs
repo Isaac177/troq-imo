@@ -146,6 +146,57 @@ mod tests {
         }
     }
 
+    struct FixedDirectory(Contact);
+
+    impl ContactDirectory for FixedDirectory {
+        fn contacts<'a>(&'a self, _user_ids: &'a [String]) -> futures::future::BoxFuture<'a, Result<Vec<Contact>>> {
+            let contact = self.0.clone();
+            Box::pin(async move { Ok(vec![contact]) })
+        }
+    }
+
+    fn whatsapp_delivery() -> Delivery {
+        Delivery {
+            id: "seed-delivery-whatsapp".into(),
+            city: "GOMA".into(),
+            channel: "WHATSAPP".into(),
+            user_id: Some("seed-user".into()),
+            notification_id: None,
+            payload: serde_json::json!({}),
+            attempts: 0,
+        }
+    }
+
+    fn whatsapp_contact(phone: &str, enabled: bool) -> Contact {
+        Contact {
+            user_id: "seed-user".into(),
+            email: String::new(),
+            phone: phone.into(),
+            language: "en".into(),
+            whatsapp_notifications: enabled,
+        }
+    }
+
+    #[tokio::test]
+    async fn opted_out_users_get_no_whatsapp() {
+        let directory = FixedDirectory(whatsapp_contact("+243800000101", false));
+        let outcome = run_whatsapp(&NotificationsConfig::from_env(), &whatsapp_delivery(), Some(&directory)).await.unwrap();
+        assert_eq!(outcome, "no consent");
+    }
+
+    #[tokio::test]
+    async fn users_without_a_phone_get_no_whatsapp() {
+        let directory = FixedDirectory(whatsapp_contact("", true));
+        let outcome = run_whatsapp(&NotificationsConfig::from_env(), &whatsapp_delivery(), Some(&directory)).await.unwrap();
+        assert_eq!(outcome, "no contact");
+    }
+
+    #[tokio::test]
+    async fn whatsapp_needs_a_contact_directory() {
+        let outcome = run_whatsapp(&NotificationsConfig::from_env(), &whatsapp_delivery(), None).await.unwrap();
+        assert_eq!(outcome, "no contact directory");
+    }
+
     #[tokio::test]
     async fn missing_identity_contact_is_reported_for_retry() {
         let delivery = Delivery {

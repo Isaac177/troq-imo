@@ -21,7 +21,7 @@ Sources: `backend/crates/domain/src/notifications`, migration `00009_notificatio
 | WhatsApp | sent through the WaSender API (`WHATSAPP_ACCESS_TOKEN`) to the user's verified phone. Notices use a short bold title, the body, the link and an `_Mungini_` signature, and only for the transactional events listed in `notifications/whatsapp_events.rs` (no chat or offer messages). Auth codes (registration, password reset, password changed) use short copy in `whatsapp_copy.rs`. Documents send the link only. Links are omitted when the base URL is local and `APP_ENV=production` |
 | Document | issues a PDF (below) |
 
-Preferences: per user and per event (`notification_event_preferences`: `in_app`, `push`, `email`). Without a stored choice the default is in-app on, push on, and email on only for events marked so in the catalog. A more specific key (event) beats a `category:` key.
+Preferences: per user and per event (`notification_event_preferences`: `in_app`, `push`, `email`). Without a stored choice the default is in-app on, push on, and email on only for events marked so in the catalog. A more specific key (event) beats a `category:` key. WhatsApp is not part of that matrix: one switch per user, `identity_users.whatsapp_notifications` (default on), edited in the profile of the web, owner and mobile apps. It gates WhatsApp notices and the WhatsApp fallback for documents, never auth codes. The delivery worker rechecks it at send time and skips with `no consent`.
 
 ## Events
 
@@ -69,8 +69,9 @@ The NATS subjects, the `STAY_EVENTS` stream and the CRM consumer that created TR
 
 ## Unverified
 
-- Delivery worker startup and rendering engine runtime behaviour (read from code only).
-- WhatsApp enablement and templates.
+- Delivery worker startup and rendering engine runtime behaviour (read from code only). The worker runs inside the API process only when `JOBS_ENABLED=true`; every push, email, WhatsApp notice and document delivery depends on it. Auth codes are sent inline and do not.
+- WhatsApp: the sender targets WaSender; provider rate limits per plan are not handled, and the WhatsApp event list has not been sent live.
+- Notification deep links to `/applications` (guest and owner) have no page in the web or owner apps, so those events are kept off WhatsApp.
 - Email provider and the contact directory implementation.
 - Legal content of the voucher and cancellation documents (tax, terms).
 - Quiet hours, rate limits and digest rules; none found in the code.

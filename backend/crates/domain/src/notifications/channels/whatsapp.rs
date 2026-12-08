@@ -5,6 +5,7 @@ use crate::notifications::config::NotificationsConfig;
 const MAX_BODY_CHARS: usize = 220;
 const PLACEHOLDER_DOMAIN: &str = "@mungini.local";
 const ENDPOINT: &str = "https://www.wasenderapi.com/api/send-message";
+const REQUEST_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
 
 pub fn has_deliverable_email(email: &str) -> bool {
     let email = email.trim();
@@ -61,6 +62,7 @@ pub async fn send_message(config: &NotificationsConfig, to: &str, message: &str)
     let to = recipient(to);
     let response = reqwest::Client::new()
         .post(ENDPOINT)
+        .timeout(REQUEST_TIMEOUT)
         .bearer_auth(&config.whatsapp_access_token)
         .json(&serde_json::json!({ "to": to, "text": message }))
         .send()

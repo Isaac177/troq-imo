@@ -1,5 +1,5 @@
-import { ScrollView, View } from 'react-native';
-import { Button, Languages, LogOut, MapPin, Moon, Pencil, Screen, Smartphone, Star, SegmentedControl } from '@mungini/ui-native';
+import { ScrollView, Switch, View } from 'react-native';
+import { Button, Languages, LogOut, MapPin, MessageCircle, Moon, Pencil, Screen, Smartphone, Star, SegmentedControl } from '@mungini/ui-native';
 import { Sheet, SheetOption } from '@mungini/ui-native';
 import AccountEditSheet from '@/components/account/AccountEditSheet';
 import AccountProfileCard from '@/components/account/AccountProfileCard';
@@ -54,6 +54,13 @@ export default function AccountScreen({ onOpenNotifications, onOpenSection, onOp
             icon={Languages}
             trailing={<SegmentedControl items={preferences.languageItems} value={preferences.language} onChange={preferences.changeLanguage} label={preferences.labels.language} />}
           />
+          {preferences.signedIn ? (
+            <SettingsRow
+              label={preferences.labels.whatsappNotifications}
+              icon={MessageCircle}
+              trailing={<Switch accessibilityLabel={preferences.labels.whatsappNotifications} value={preferences.whatsappNotifications} onValueChange={preferences.changeWhatsapp} trackColor={preferences.whatsappTrack} />}
+            />
+          ) : null}
           <SettingsRow label={preferences.labels.appearance} icon={Moon} value={preferences.themeValue} onPress={preferences.toggleTheme} />
           <SettingsRow label={preferences.labels.city} icon={MapPin} value={preferences.cityName} onPress={preferences.openCity} />
         </SettingsGroup>

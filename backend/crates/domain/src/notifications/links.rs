@@ -1,6 +1,7 @@
 fn guest(entity_type: &str, id: &str) -> String {
     match entity_type {
-        "reservation" | "stay" => format!("/trips?reservation={id}"),
+        "reservation" | "stay" if id.is_empty() => "/trips".to_string(),
+        "reservation" | "stay" => format!("/trips/{id}"),
         "offer" => format!("/offers/{id}"),
         "chat" => format!("/messages?conversation={id}"),
         "application" => format!("/applications/{id}"),
@@ -52,8 +53,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn guest_reservation_links_to_trips() {
-        assert_eq!(deep_link("guest", Some("reservation"), Some("r1")), "/trips?reservation=r1");
+    fn guest_reservation_links_to_the_trip_page() {
+        assert_eq!(deep_link("guest", Some("reservation"), Some("r1")), "/trips/r1");
+        assert_eq!(deep_link("guest", Some("reservation"), None), "/trips");
     }
 
     #[test]

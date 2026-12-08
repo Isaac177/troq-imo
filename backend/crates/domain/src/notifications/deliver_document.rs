@@ -6,6 +6,7 @@ use super::channels::whatsapp;
 use super::config::NotificationsConfig;
 use super::contacts::ContactDirectory;
 use super::deliveries::Delivery;
+use super::deliver_notice::action_url;
 use super::documents::{self, DocumentKind, Locale};
 use super::links::deep_link;
 use super::prefs::{self, Medium};
@@ -24,7 +25,10 @@ fn failure(error: impl std::fmt::Display) -> kernel::Error {
 }
 
 async fn whatsapp_consented(contacts: Option<&dyn ContactDirectory>, snapshot: &Value) -> Result<bool> {
-    let (Some(directory), Some(user_id)) = (contacts, snapshot.get("guestUserId").and_then(Value::as_str)) else {
+    let Some(user_id) = snapshot.get("guestUserId").and_then(Value::as_str) else {
+        return Ok(true);
+    };
+    let Some(directory) = contacts else {
         return Ok(false);
     };
     let ids = [user_id.to_string()];
@@ -62,12 +66,11 @@ pub async fn run(kernel: &Kernel, config: &NotificationsConfig, contacts: Option
     let Some(issued) = documents::issue(kernel, config, kind, city, &snapshot, locale, &delivery.id).await? else {
         return Ok("already issued or not applicable");
     };
-    if let Some(user_id) = snapshot.get("guestUserId").and_then(Value::as_str) {
-        if !prefs::allows(kernel.db.pool(), user_id, kind.event_key(), Medium::Email).await? {
-            return Ok("no consent");
-        }
-    }
-    if let Some(to) = email_address.as_deref() {
+    let email_allowed = match snapshot.get("guestUserId").and_then(Value::as_str) {
+        Some(user_id) => prefs::allows(kernel.db.pool(), user_id, kind.event_key(), Medium::Email).await?,
+        None => true,
+    };
+    if let (Some(to), true) = (email_address.as_deref(), email_allowed) {
         let attachment = Attachment {
             filename: issued.generated.file_name.clone(),
             content: issued.generated.bytes.clone(),
@@ -81,12 +84,10 @@ pub async fn run(kernel: &Kernel, config: &NotificationsConfig, contacts: Option
             return Ok("no consent");
         }
         let reservation_id = snapshot.get("reservationId").and_then(Value::as_str);
-        let link = config.public_base("guest").map(|base| {
-            format!("{base}/{}{}", locale.code(), deep_link("guest", Some("reservation"), reservation_id))
-        });
+        let link = action_url(config, "guest", &deep_link("guest", Some("reservation"), reservation_id));
         let text = whatsapp::compact(&config.product_name, &issued.subject, "", link.as_deref());
         whatsapp::send_message(config, phone, &text).await.map_err(failure)?;
         return Ok("whatsapp");
     }
-    Ok("no contact")
+    Ok(if email_address.is_some() { "no consent" } else { "no contact" })
 }

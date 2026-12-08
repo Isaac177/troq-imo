@@ -47,6 +47,7 @@ export const mobile = {
     language: 'Preferred language',
     languageEnglish: 'English',
     languageFrench: 'French',
+    whatsappNotifications: 'WhatsApp notifications',
     save: 'Save changes',
     saving: 'Saving...',
     saved: 'Profile updated.',
